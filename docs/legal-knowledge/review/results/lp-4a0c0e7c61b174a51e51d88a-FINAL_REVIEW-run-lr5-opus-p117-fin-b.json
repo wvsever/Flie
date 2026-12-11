@@ -1,0 +1,1228 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-4a0c0e7c61b174a51e51d88a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p117-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d3ae8d13720da101ef630f43908a656a9d87c664",
+  "startedAt": "2026-12-11T14:07:25Z",
+  "completedAt": "2026-12-11T14:11:01Z",
+  "assigned": [
+    "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "lk-00b63d79-caa6-485a-a2cf-d518d1bc842d",
+    "lk-017aaee7-dbd6-45d5-86a8-58ba02875f4a",
+    "lk-030d6808-eb3e-4e6d-b681-86201c0065db",
+    "lk-07072692-523a-4e06-b749-a34be7e14a85",
+    "lk-09ca9762-712a-4efc-8b99-92effc3af163",
+    "lk-0ac401d0-cad6-48d7-9e97-6e86fc4b7769",
+    "lk-2183b719-5e3f-4007-911a-286df4e5f530",
+    "lk-2c2378f8-00f6-4637-89a5-c1a8f64fde06",
+    "lk-32225c9f-2db2-48a1-b677-5d8d2dccafc0",
+    "lk-5cb88eea-8dd3-48f9-8dd3-60d8f2af6275",
+    "lk-66c3afb4-d0cc-4a2a-b6fa-fae99f8096bb",
+    "lk-7548eb83-1237-4b98-8181-7bcba7a31fc5",
+    "lk-860a999c-5a7c-4fec-9e45-dca311dc4967",
+    "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+      "inputSha256": "d862395b2b65bbc4e44bd07f26af8d2b805eb4ca6910ced927e945ad0b9e73d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The GPSR condition presents the art. 9 and art. 12 duties as applying to all consumer products, but art. 2(1)(b) of Regulation (EU) 2023/988 excludes chapter III, section 1 (arts. 9-18) for products covered by Union harmonisation legislation, which includes many products a construction company handles (e.g. CE-marked construction products, gas appliances, machinery).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e14"],
+          "proposedCorrection": "Add to the GPSR condition: 'Arts. 9 and 12 do not apply to products subject to Union harmonisation legislation (art. 2(1)(b)); for such products the sector legislation sets the operator duties.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-079af55e27f611c7eedc1011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a477824d9305f5fd7385fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b20ddfa76729baac29d8b7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad18d4123f90c2fe021a64dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518950a2ee62ab0e96a44a73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e4ee6ae619c3255f475cb79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7669e636baf40268e7dd5617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba817b723e3f2a7150affcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf99b401a6a0978c28583c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Union harmonisation legislation for construction products and gas appliances (e.g. Regulations (EU) 305/2011, 2024/3110, 2016/426), not archived",
+        "Belgian Official Gazette and French text of Book IX after 4 August 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "d862395b2b65bbc4e44bd07f26af8d2b805eb4ca6910ced927e945ad0b9e73d6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be a producer (service provider or employer making products for its own workplace) or distributor under Book IX, so the duties can apply to it.",
+        "blind": true
+      },
+      "notes": "Art. IX.8 §§ 1-3 accurately reproduced against the Justel text; actor matches art. I.10, 8° and 9°. GPSR condition correct on its text but omits the harmonised-products carve-out of art. 2(1)(b)."
+    },
+    {
+      "propositionId": "lk-00b63d79-caa6-485a-a2cf-d518d1bc842d",
+      "inputSha256": "08f098d80f9cc8ef15266c2a16daa2be6a477a5421c41ca38f312a7e9c077c15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-613e820b61420953290a7c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3d94733eea2e54e9ea2cb23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0690b4b4186fac732ddacc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69aadf019756ac9b460fd406",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9bec3a37834d84cdc3003e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREL (Flemish Government decree of 19 November 2010 on environmental recognitions), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "08f098d80f9cc8ef15266c2a16daa2be6a477a5421c41ca38f312a7e9c077c15",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish construction and HVAC companies maintain central heating appliances in buildings, and the user's duty sets the work they are asked to do.",
+        "blind": true
+      },
+      "notes": "Art. 8, 4° table, thresholds, frequencies and technician levels match the archived text; art. 2 definitions identical in both versions. Maximum-interval rule (+3 months) is covered by a separate proposition."
+    },
+    {
+      "propositionId": "lk-017aaee7-dbd6-45d5-86a8-58ba02875f4a",
+      "inputSha256": "c803fdefc1b8521b0cb8c5b4d1dd2a7fbd7a48e7619daa857397b8fa18c0a135",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 12, § 1 covers the inspection of every new central heating appliance, including solid fuel, but the actor names only gas- and liquid-fuel technicians (§ 4); art. 7, § 2 allows a trained professional (geschoolde vakman) to inspect a solid-fuel appliance, which the record does not mention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e11", "e12", "e13"],
+          "proposedCorrection": "Add to the actor: 'For a solid-fuel appliance art. 12, § 4 names no recognition; art. 7, § 2 allows a trained professional (geschoolde vakman) to carry out the inspection.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59e20135c7215adfdd4f05ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403eed89bc5d4059435b4392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b19cf23e724632c16637e503",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2d204e1f0b70367db2d72e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2411e7969d69f2c274a99f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65e7c95e296ffef41dc4b3a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216254c2b17d185f574fd3a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex III model III (inspection report) fields, archived separately and not read here",
+        "VLAREL (decree of 19 November 2010), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c803fdefc1b8521b0cb8c5b4d1dd2a7fbd7a48e7619daa857397b8fa18c0a135",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers in Flanders who commission new central heating appliances carry out or commission this first-use inspection.",
+        "blind": true
+      },
+      "notes": "Art. 12, §§ 1-4 accurately reproduced; § 2 correctly framed as an appliance requirement. § 5 (ventilation standards) is outside the title."
+    },
+    {
+      "propositionId": "lk-030d6808-eb3e-4e6d-b681-86201c0065db",
+      "inputSha256": "443df1e42a023aad7677b0e59d61ae86283cc2745de10d38306e51d6666ca2d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4349d07046d77e070535bf8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9bec3a37834d84cdc3003e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0690b4b4186fac732ddacc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-178b902654ab8d3bc7127a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42d23617a98176e931166fb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67cafe0ca06abf01d37d0bd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dff0a7c7fb70f6ad900e563d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-438ff8416e5252361bc1ca61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0244687648bdc1e30819462",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "443df1e42a023aad7677b0e59d61ae86283cc2745de10d38306e51d6666ca2d3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Replacing a boiler or burner, rebuilding or moving an appliance is construction/installer work in Flanders that makes the appliance 'new' and triggers art. 7.",
+        "blind": true
+      },
+      "notes": "Definitions 10° and 11° identical in both art. 2 versions; entry into force 1 June 2007 matches art. 45 with publication 27 April 2007; art. 7, § 1 derogation correctly added."
+    },
+    {
+      "propositionId": "lk-07072692-523a-4e06-b749-a34be7e14a85",
+      "inputSha256": "e15a78294752b5065014db747ca0a12f2de852e805afe041ac9ff9c0148af954",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2e0fec7625ad7abbc5b792d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00526488d4926a907a319a47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dff0a7c7fb70f6ad900e563d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4349d07046d77e070535bf8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9bec3a37834d84cdc3003e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0690b4b4186fac732ddacc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69aadf019756ac9b460fd406",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e15a78294752b5065014db747ca0a12f2de852e805afe041ac9ff9c0148af954",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines which heating appliances Flemish heating installers and building contractors must treat under the decree.",
+        "blind": true
+      },
+      "notes": "Art. 1 and art. 2, 6°, 9°, 40°, 41° match the archived text; limitations bound heat pumps and local appliances correctly."
+    },
+    {
+      "propositionId": "lk-09ca9762-712a-4efc-8b99-92effc3af163",
+      "inputSha256": "202f99bec25e0fe61ff46cf87d3f1955fb2ce54212c7a0441d896a8d864e7f6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The GPSR condition states the manufacturer (art. 9(8)) and distributor (art. 12(4)) notification duties for consumer products without noting that art. 2(1)(b) disapplies chapter III, section 1 (arts. 9-18) for products under Union harmonisation legislation; art. 20 (section 2) does still apply to them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16", "e19"],
+          "proposedCorrection": "Add: 'Arts. 9(8) and 12(4) do not apply to products covered by Union harmonisation legislation (art. 2(1)(b)); the accident notification of art. 20 does.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-079af55e27f611c7eedc1011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a477824d9305f5fd7385fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b20ddfa76729baac29d8b7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a783c52c4ac285f4112a67b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a2c80065603be6ebfb10e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-badc45cbcb7b8c73777959cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad18d4123f90c2fe021a64dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518950a2ee62ab0e96a44a73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7669e636baf40268e7dd5617",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba817b723e3f2a7150affcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da682d833262ce8f778e5cc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf99b401a6a0978c28583c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6728193639864f8e822ccb46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b40ae8bf84203d41c205cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d86d60bd455678522ffdd6f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Union harmonisation legislation (e.g. Regulation (EU) 2019/1020, 305/2011, 2016/426), not archived",
+        "Belgian Official Gazette text of Book IX after 4 August 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "202f99bec25e0fe61ff46cf87d3f1955fb2ce54212c7a0441d896a8d864e7f6b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as service provider or as employer making products for its own workplace is a producer under art. I.10, 8°, so the notification duty can apply to it.",
+        "blind": true
+      },
+      "notes": "Art. IX.8 §§ 4-5, IX.1 and I.10 accurately used; art. 20 GPSR narrowing correct. Harmonised-products carve-out missing from the GPSR condition."
+    },
+    {
+      "propositionId": "lk-0ac401d0-cad6-48d7-9e97-6e86fc4b7769",
+      "inputSha256": "59d4c1c2b872f4760db04cdfb0fb58bb45b75e952d041568e8b4ed8edb5e27f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation summarises the binding rule as 'eight days from being informed of an aggravation', but art. 2, third paragraph of the royal decree of 12 March 2003 counts the eight days from the day after the day the employer was informed of the aggravation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace with 'eight days counted from the day after the day the employer was informed of the aggravation'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1aab744dd6cd721fc27fc925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d107be8281dbb3f80130e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44cdd56b368d19b98ba00953",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5716650b89f3fdddafa7ca4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "fedris-accident-declaration-fields-and-codes (archived, not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "59d4c1c2b872f4760db04cdfb0fb58bb45b75e952d041568e8b4ed8edb5e27f8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian private-sector construction employer uses this declaration form, and its temporary or mobile site field is directly relevant to construction sites.",
+        "blind": true
+      },
+      "notes": "Form fields quoted correctly from both versions; correctly marked as form, not law."
+    },
+    {
+      "propositionId": "lk-2183b719-5e3f-4007-911a-286df4e5f530",
+      "inputSha256": "592151d761fbbd4184a1d7478d6c3224b8c8131c443fc3e6be57e6fa8f0d9dc1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-613e820b61420953290a7c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3d94733eea2e54e9ea2cb23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1768a981f56d7b4162ca6d6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4d97d15bd035a72b5d970f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fecdf90e5ea11102de39a6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0690b4b4186fac732ddacc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69aadf019756ac9b460fd406",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24437e1e456317a01ab919d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f5ca7d2af33a96900233515",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4349d07046d77e070535bf8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216254c2b17d185f574fd3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-910ae0620e37d8bb5f03dc27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c3b8ad68492e012d6b0283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad58c1b1539a112debaa0b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd6a71735b1c71e642d60cd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4b80101451184c3d1708af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "592151d761fbbd4184a1d7478d6c3224b8c8131c443fc3e6be57e6fa8f0d9dc1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers and chimney sweeps working in Flanders split flue cleaning and appliance maintenance under these rules.",
+        "blind": true
+      },
+      "notes": "Art. 8, 4° (last paragraphs), art. 13, § 5 second paragraph and art. 15, § 6 second paragraph accurately reproduced."
+    },
+    {
+      "propositionId": "lk-2c2378f8-00f6-4637-89a5-c1a8f64fde06",
+      "inputSha256": "28348dedc252b8859e6ddfeb887d3c46361f330243e7ac7c76251a029c1908fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cd6a71735b1c71e642d60cd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e4b80101451184c3d1708af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a022ca93d454d31e0ef82d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5acedb64a5058babe22b88ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4db5ba1e0c0dba5fe9fc1e62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24437e1e456317a01ab919d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f5ca7d2af33a96900233515",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad58c1b1539a112debaa0b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1ebba03d7c0f35c00e493f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f5340122ad94406b7018ebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8d1be09c7566dd253abf29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0690b4b4186fac732ddacc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69aadf019756ac9b460fd406",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex III models (archived separately as flemish-central-heating-annex-iii-forms-gazette-2019-09-26), not read for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "28348dedc252b8859e6ddfeb887d3c46361f330243e7ac7c76251a029c1908fa",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating technicians employed by Flemish construction or HVAC companies issue these reports and certificates and keep the duplicates.",
+        "blind": true
+      },
+      "notes": "Art. 15, §§ 1, 2, 5 accurately reproduced; § 7 VEKA notification is outside the title."
+    },
+    {
+      "propositionId": "lk-32225c9f-2db2-48a1-b677-5d8d2dccafc0",
+      "inputSha256": "ea7250f0e7c122e341688ec780015f6757b9852c3d99941e058fcffa3d724c10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1768a981f56d7b4162ca6d6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4d97d15bd035a72b5d970f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fecdf90e5ea11102de39a6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24437e1e456317a01ab919d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f5ca7d2af33a96900233515",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4349d07046d77e070535bf8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216254c2b17d185f574fd3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-910ae0620e37d8bb5f03dc27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c3b8ad68492e012d6b0283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad58c1b1539a112debaa0b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd6a71735b1c71e642d60cd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4b80101451184c3d1708af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-613e820b61420953290a7c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3d94733eea2e54e9ea2cb23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0690b4b4186fac732ddacc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69aadf019756ac9b460fd406",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VLAREL (decree of 19 November 2010), not archived"],
+      "attestation": {
+        "propositionSha256": "ea7250f0e7c122e341688ec780015f6757b9852c3d99941e058fcffa3d724c10",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish heating companies must assign gas and liquid-fuel maintenance and certificates to recognised technicians.",
+        "blind": true
+      },
+      "notes": "Art. 13, § 5 and art. 15, § 6 accurately reproduced, with the chimney-sweep exception. The 'hoofdstuk IV' reference plausibly points to arts. 12, § 4 and 13, § 5 in chapter IV; the limitation's caution is acceptable."
+    },
+    {
+      "propositionId": "lk-5cb88eea-8dd3-48f9-8dd3-60d8f2af6275",
+      "inputSha256": "00d31783e3d7c208a36ba889f6d350419cc96602e46ebceda714dea650500791",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Annex I, chapter I, point 1 requires 'bepaling' (determination) of CO2 and expressly allows the CO2 content to be calculated from the fuel characteristics and the O2 content; the title and action say CO2 is measured.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Say the tests determine O2, CO2, CO and flue-gas temperature, noting that CO2 may be calculated from the fuel characteristics and the measured O2.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1768a981f56d7b4162ca6d6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4d97d15bd035a72b5d970f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fecdf90e5ea11102de39a6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce8d7856126ffff1431b59b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c253d8e660cc2b3a493dfd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "00d31783e3d7c208a36ba889f6d350419cc96602e46ebceda714dea650500791",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Technicians of Flemish heating companies carry out these control tests at maintenance and first-use inspection.",
+        "blind": true
+      },
+      "notes": "Annex I chapter I triggers, series, multi-stage and smoke-index rules accurately reproduced; art. 32, § 2 lapse correctly added."
+    },
+    {
+      "propositionId": "lk-66c3afb4-d0cc-4a2a-b6fa-fae99f8096bb",
+      "inputSha256": "5d46645963c79a8faf3703b367b0b98808e4203368200fdfb5d4bfe0d568f6ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0a0c67c4c5a4da5de35f8ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3dc7606d4a56c4e966936e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40be6e32ad6337c525edbb48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e7c86649098153e1c1f8e06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad58c1b1539a112debaa0b2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd6a71735b1c71e642d60cd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a939981ffdebae50174e0fa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdeea76992234cf025f4f318",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24a3835b1ef6c304c843741c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67cafe0ca06abf01d37d0bd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6d82b5b2abaa6ede61457e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-463db650dad03c9d68dd0a6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a6ce9e8de9e024a216827c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1586f2dd7645ba5ac21b7a18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149a7c95df6858720309442b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9bec3a37834d84cdc3003e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0690b4b4186fac732ddacc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69aadf019756ac9b460fd406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7b849b57cb9a277fcaf553b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREL (decree of 19 November 2010), not archived",
+        "Repealing acts for arts. 9, 14 and 16-30, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "5d46645963c79a8faf3703b367b0b98808e4203368200fdfb5d4bfe0d568f6ef",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish heating companies looking for heating-audit or recognition rules must know that this decree no longer holds them.",
+        "blind": true
+      },
+      "notes": "Absence correctly recorded and bounded; the record does not claim no heating-audit duty exists."
+    },
+    {
+      "propositionId": "lk-7548eb83-1237-4b98-8181-7bcba7a31fc5",
+      "inputSha256": "4193dbb91daa6c08a8fa4577d9e29ee1878e281b1508851c5744c112311c884e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c8e0bd46d44c37c7b3e80e6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e832278539db8ce66a2ad256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b974077dd15f440a0d1cf067",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a095fc0e9766471d3e38c4c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c19af3920a3d10845507490",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89462a497601aba8de3ce736",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afaffc73a95847dbf6311859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddb37ea9a1cf3bd9f36fdb26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-944d2b380dbce80696c973cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex art. I.5-6 § 3 (first-aid dossier), archived, not quoted"
+      ],
+      "attestation": {
+        "propositionSha256": "4193dbb91daa6c08a8fa4577d9e29ee1878e281b1508851c5744c112311c884e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers follow this accident-reporting sequence for their workers.",
+        "blind": true
+      },
+      "notes": "Correctly marked as guidance; legal light-accident definition from art. 1, 4° of the RD of 12 March 2003 is quoted accurately with the amendment markers."
+    },
+    {
+      "propositionId": "lk-860a999c-5a7c-4fec-9e45-dca311dc4967",
+      "inputSha256": "964cd6ee2c165784f2cbbdda72737eb986c01c1ea54a58c6ac6aedae5d738bce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The archived Accidents at Work Act contains art. 50 ('De werkgever die geen verzekering heeft afgesloten is ambtshalve aangesloten bij Fedris') and art. 73 (direct claim of the victim against Fedris if the employer did not insure); the record treats the ex officio affiliation only as Fedris' reading and does not cite art. 50.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e10"],
+          "proposedCorrection": "Add art. 50 of the Act as the legal basis of the ex officio affiliation with Fedris (and optionally art. 73), and keep only the declaration to Fedris itself as the authority's reading.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db060a5c70e8aae0b4883ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8e0bd46d44c37c7b3e80e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e832278539db8ce66a2ad256",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b968e8130aa7036b1a0e423b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7af1b31dcb0f4cb9c2a3575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8044d196ab679571fb9bacfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25cec757ed9375cc157ed7d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c87e294c8664ceff8cd2f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3a03a2cce2cae62d70cb4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a54f897316dbc0858988ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bc9147f9de271dac5e269fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1205376c5705ef6da7f312db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aeca9e3986c680113eea2bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b744d2eda87c8f77bda075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ff3aed606d15e8ace0a8e67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree on ex officio affiliation and art. 59quater recovery, not archived",
+        "Penal provisions of the Accidents at Work Act (arts. 91 ff.), archived but not read by the record"
+      ],
+      "attestation": {
+        "propositionSha256": "964cd6ee2c165784f2cbbdda72737eb986c01c1ea54a58c6ac6aedae5d738bce",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns any Belgian private-sector construction employer that has failed to insure the accident-at-work risk.",
+        "blind": true
+      },
+      "notes": "Arts. 49, 58, § 1, 3° and 59, 4°-5° quoted accurately; kind 'reference' is appropriate."
+    },
+    {
+      "propositionId": "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
+      "inputSha256": "bce169f9ecca36d8d4510f622fba8c9617c6ddb47f958b15f3933c43ef8d70e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89462a497601aba8de3ce736",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f011e9bb235d13734e7a55be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8944b7009570aea86b4ba040",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0f1d69657ae3aed42e1b51d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e1d632445ab2aa7730b9525",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594bf35437be6fd8e339f920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44cdd56b368d19b98ba00953",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5716650b89f3fdddafa7ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf3691478be5d4e346367b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f877ed8226495ca3167a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9142c973ab519ae51f0a8330",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df56bb43394b3598c3ac2b2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 4 August 1996, art. 94nonies, not read",
+        "Annexes I.6-1 to I.6-3 of the Codex, not reproduced"
+      ],
+      "attestation": {
+        "propositionSha256": "bce169f9ecca36d8d4510f622fba8c9617c6ddb47f958b15f3933c43ef8d70e3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers in Belgium face serious accidents and must declare those of art. I.6-2, 1° and 2°, a) to the labour inspectorate.",
+        "blind": true
+      },
+      "notes": "Art. I.6-3 scope (1° and 2°, a) only) correctly distinguished from the broader Fedris wording, with Q-e694eb3e row 68 verified to exist; content of the notification accurate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 71.4,
+      "detail": "run once by the orchestrator at d3ae8d13720da101ef630f43908a656a9d87c664 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at d3ae8d13720da101ef630f43908a656a9d87c664 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

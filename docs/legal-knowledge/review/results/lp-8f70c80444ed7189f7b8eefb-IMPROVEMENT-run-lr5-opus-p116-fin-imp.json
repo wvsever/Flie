@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8f70c80444ed7189f7b8eefb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p116-fin-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d3ae8d13720da101ef630f43908a656a9d87c664",
+  "startedAt": "2026-12-11T14:12:02Z",
+  "completedAt": "2026-12-11T14:13:51Z",
+  "assigned": ["lk-370dc726-e0bf-4284-b1b0-f8cf59f32248"],
+  "items": [
+    {
+      "propositionId": "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248",
+      "inputSha256": "cf24ccdf0d01a53e0d4461a49cd1589db3371806e6308efdf1d87b86b711faa5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "outputSha256": "c885eea1f13f8141de78a2c2c6cf9be12abda2bfaf3c5795fd0631339efbf2ff",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Reviewer run-lr5-opus-p116-fin-a, f1: the record concluded that a recognised company may not subcontract to a listed-only company, overgeneralising art. VI.4-4, 11° and ignoring art. VI.4-21, 9°, which names the recognised company and allows listed or recognised subcontractors for simple handlings.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified in the amending decree (art. 43 inserting VI.4-4, 11°; VI.4-21, 9°) and the consolidated Codex. Title and condition 0 now state both provisions per regime, quote VI.4-21, 9° in full (new e22) and say the text does not settle whether a recognised company may give simple-handling work to a listed-only subcontractor; the 'therefore may not' conclusion is withdrawn. Open-question registration under D-047877e9 is left to the register owner (no Flie behaviour depends on it).",
+          "resolutionEvidence": [
+            "e8",
+            "e10",
+            "e22",
+            "p-e64752d0d4feb172021e1518",
+            "p-f16021452b9061c6423efdf5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Reviewer run-lr5-opus-p116-fin-b, f1: VI.4-21, 9° expressly names a recognised company and allows listed subcontractors for simple handlings, while VI.4-4, 11° requires recognised subcontractors; the record stated only the stricter reading as a definite conclusion and described VI.4-21, 9° as a rule for listed companies only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as f1 (reviewer a, f1); this is reviewer b, f1: VI.4-21, 9° quoted in full (e22) and described as applying to 'the listed or recognised company'; both readings left open and unknown, no conclusion either way.",
+          "resolutionEvidence": [
+            "e8",
+            "e22",
+            "p-e64752d0d4feb172021e1518",
+            "p-f16021452b9061c6423efdf5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Reviewer run-lr5-opus-p116-fin-b, f2: the fixed storage place was described as a listed-only condition, but art. VI.4-4, 6° of the consolidated Codex imposes it on recognised companies too.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: the consolidated Codex (wellbeing-at-work-code-2017, passage p-255f3e3cc540e047213b6c92) shows unamended VI.4-4, 6° with the same fixed-place wording. Condition 3 now attributes the fixed place to simple handlings (VI.4-21, 6°) and notes that VI.4-4, 6° sets the same condition for recognition (not claimed); only the two-year method validation stays listed-only.",
+          "resolutionEvidence": [
+            "e12",
+            "p-f16021452b9061c6423efdf5",
+            "p-255f3e3cc540e047213b6c92"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d8a3673af76c0df7875102",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Title and subcontracting condition restated per regime with both provisions and the unsettled point left unknown; fixed storage place attributed to both regimes; review set to null; one LR5 improvement line added; not split."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 10
+  }
+}
