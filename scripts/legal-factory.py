@@ -257,6 +257,38 @@ def cmd_runs(args):
     return 1 if errors else 0
 
 
+PRECHECKS = (("EVIDENCE", ["scripts/legal-review.py", "check", "--blind"]),
+             ("GRAPH", ["scripts/legal-factory.py", "graph"]))
+
+
+def precheck_entries(run=None, commit=None):
+    """Run the two corpus checks a reviewer result records (kinds EVIDENCE and GRAPH) once, and return the check
+    entries to copy into each result of the wave. Each entry holds what the command actually returned: PASS on exit
+    status 0, FAIL otherwise. `run(argv) -> exit status` is injectable for tests."""
+    import subprocess
+    run = run or (lambda argv: subprocess.run([sys.executable] + argv, cwd=ROOT, stdout=subprocess.DEVNULL,
+                                              stderr=subprocess.DEVNULL).returncode)
+    if commit is None:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    entries = []
+    for kind, argv in PRECHECKS:
+        started = time.monotonic()
+        status = run(argv)
+        entries.append({"command": "python3 " + " ".join(argv), "result": "PASS" if status == 0 else "FAIL",
+                        "kind": kind, "seconds": round(time.monotonic() - started, 1),
+                        "detail": f"run once by the orchestrator at {commit or 'an unknown commit'} for the wave"})
+    return entries
+
+
+def cmd_precheck(args):
+    entries = precheck_entries()
+    raw = json.dumps(entries, ensure_ascii=False, indent=1) + "\n"
+    if args.output:
+        pathlib.Path(args.output).write_text(raw, encoding="utf-8")
+    print(raw, end="")
+    return 0 if all(e["result"] == "PASS" for e in entries) else 1
+
+
 def cmd_navindex(args):
     files = navindex.build(ROOT)
     if args.check:
@@ -398,6 +430,9 @@ def main(argv=None):
     s.add_argument("--as-of")
     s = add("runs", cmd_runs, help="validate the orchestration run log")
     s.add_argument("--dir")
+    s = add("precheck", cmd_precheck, help="run the evidence and graph checks once for a review wave and write the "
+                                          "check entries reviewers copy (LR5 cost trial)")
+    s.add_argument("--output")
     s = add("navindex", cmd_navindex, help="regenerate the proposition navigation index; --check fails if stale")
     s.add_argument("--check", action="store_true")
     args = p.parse_args(argv)

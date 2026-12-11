@@ -18,6 +18,12 @@ _spec.loader.exec_module(tlf)
 _gspec = importlib.util.spec_from_file_location("tlfg", HERE / "test-legal-factory-graph.py")
 gt = importlib.util.module_from_spec(_gspec)
 _gspec.loader.exec_module(gt)
+_fspec = importlib.util.spec_from_file_location("legal_factory_cli", HERE / "legal-factory.py")
+FACTORY = importlib.util.module_from_spec(_fspec)
+_fspec.loader.exec_module(FACTORY)
+_pspec = importlib.util.spec_from_file_location("legal_review_package", HERE / "legal-review-package.py")
+PACKAGE = importlib.util.module_from_spec(_pspec)
+_pspec.loader.exec_module(PACKAGE)
 pid, tprop, item, result, package_for = tlf.pid, tlf.prop, tlf.item, tlf.result, tlf.package_for
 
 
@@ -405,6 +411,61 @@ class RunLog(unittest.TestCase):
         self.assertTrue(s["allRunsHaveTotalTokens"])
         self.assertEqual(sorted(s["byFamily"]), ["Fable", "Opus"])
         self.assertEqual(len(s["byPackage"]), 2)
+
+
+    def test_variant_and_records(self):
+        runs.validate_run(run(1, variant="lean-1", records=20))
+        for bad in (run(1, variant="Lean"), run(1, variant="standard"), run(1, variant=""), run(1, records=0),
+                    run(1, records=True), run(1, records=2.5)):
+            with self.assertRaises(runs.RunError, msg=str(bad)):
+                runs.validate_run(bad)
+        s = runs.summarize([run(1, totalTokens=200, records=10), run(2, totalTokens=300, records=20, variant="lean-1"),
+                            run(3, totalTokens=100, variant="lean-1"), run(4, totalTokens=90, records=3, role="IMPROVER")])
+        self.assertEqual(sorted(s["byVariant"]), ["lean-1", "standard"])
+        self.assertEqual(s["byVariant"]["standard"]["REVIEWER"]["tokensPerRecord"], 20)
+        self.assertEqual(s["byVariant"]["standard"]["IMPROVER"]["tokensPerRecord"], 30)
+        lean = s["byVariant"]["lean-1"]["REVIEWER"]
+        self.assertEqual((lean["tokensPerRecord"], lean["recordsRecorded"], lean["totalTokens"]), (15, 1, 400))
+        self.assertEqual(runs.summarize([run(1, totalTokens=5)])["byVariant"]["standard"]["REVIEWER"]["tokensPerRecord"],
+                         "unknown")
+
+
+class Precheck(unittest.TestCase):
+    def test_entries_record_what_the_commands_returned(self):
+        calls = []
+
+        def fake(argv):
+            calls.append(argv)
+            return 0 if "graph" in argv else 1
+
+        entries = FACTORY.precheck_entries(run=fake, commit="c" * 40)
+        self.assertEqual([e["kind"] for e in entries], ["EVIDENCE", "GRAPH"])
+        self.assertEqual([e["result"] for e in entries], ["FAIL", "PASS"])
+        self.assertIn("--blind", entries[0]["command"])
+        self.assertIn("c" * 40, entries[1]["detail"])
+        self.assertEqual(len(calls), 2)
+
+
+class BundleHelpers(unittest.TestCase):
+    def test_lean_drops_empty_values_and_hashes_only(self):
+        value = {"a": "", "b": [], "c": {}, "d": None, "e": 0, "f": False, "evidence": [
+            {"id": "e1", "sourceSha256": "x" * 64, "versionId": "", "quote": "q"}], "g": {"h": ""}}
+        self.assertEqual(PACKAGE.lean_value(value), {"e": 0, "f": False, "evidence": [{"id": "e1", "quote": "q"}]})
+
+    def test_with_findings_keeps_only_flagged_ids_at_current_digest(self):
+        a, b, c = (f"lk-{n}" for n in "abc")
+        digests = {a: "1" * 64, b: "2" * 64, c: "3" * 64}
+        result = {"phase": "INITIAL_REVIEW", "items": [
+            {"propositionId": a, "inputSha256": "1" * 64, "findings": [{"severity": "MINOR"}]},
+            {"propositionId": b, "inputSha256": "9" * 64, "findings": [{"severity": "MAJOR"}]},
+            {"propositionId": c, "inputSha256": "3" * 64, "findings": []}], "blocked": []}
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "r.json"
+            path.write_text(json.dumps(result))
+            self.assertEqual(PACKAGE.select_with_findings([a, b, c], [path], digests), ([a], [b, c]))
+            path.write_text(json.dumps(dict(result, phase="IMPROVEMENT")))
+            with self.assertRaises(SystemExit):
+                PACKAGE.select_with_findings([a], [path], digests)
 
 
 class MetricsExtras(unittest.TestCase):
