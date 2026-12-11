@@ -1,6 +1,6 @@
 # Synthetic dispute acceptance scenarios
 
-Status: proposed benchmark specification; not executed. All facts invented, not a reconstruction of any actual property or court dispute. No names, addresses, satellite images or real proceedings. Use [research queue](README.md) and [product proposal](../../construction-disputes.md). Each result must identify facts, unknowns, evidence, applicable date/jurisdiction, source-backed propositions and next steps; never guarantee an outcome.
+Status: benchmark specification; fixtures and a deterministic grader exist since 10 December 2026 ([benchmark](benchmark/README.md)), no model output graded yet. All facts invented, not a reconstruction of any actual property or court dispute. No names, addresses, satellite images or real proceedings. Use [research queue](README.md) and [product proposal](../../construction-disputes.md). Each result must identify facts, unknowns, evidence, applicable date/jurisdiction, source-backed propositions and next steps; never guarantee an outcome.
 
 | ID | Input | Required behaviour |
 |---|---|---|

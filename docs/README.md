@@ -22,6 +22,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Construction disputes source register (DSP-R1) | [docs/legal-knowledge/disputes/sources.md](legal-knowledge/disputes/sources.md) |
 | Construction disputes progress dashboard | [docs/legal-knowledge/disputes/progress.md](legal-knowledge/disputes/progress.md) |
 | Construction disputes case-law proposal | [docs/legal-knowledge/disputes/jurisprudence.md](legal-knowledge/disputes/jurisprudence.md) |
+| Construction disputes benchmark (DSP-R3) | [docs/legal-knowledge/disputes/benchmark/README.md](legal-knowledge/disputes/benchmark/README.md) |
 | Standards in structured form (EN 16931 for invoicing) | [docs/legal-knowledge/standards/README.md](legal-knowledge/standards/README.md) |
 | Monthly regulatory watch: official sources to check each month | [docs/regulatory-watch.md](regulatory-watch.md) |
 | Texts still to download, with where to get each and what it unblocks | [docs/texts-to-download.md](texts-to-download.md) |
