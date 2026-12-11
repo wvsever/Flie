@@ -1,0 +1,679 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d1b860b2c1c87ba8be8c0244",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n43-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "528874d832bfacbfbf148253e62b82732eeda14a",
+  "startedAt": "2026-12-11T04:04:37Z",
+  "completedAt": "2026-12-11T04:09:11Z",
+  "assigned": [
+    "lk-110377b1-8485-4e3d-a7bd-856be708a419",
+    "lk-2b2dca7a-afa3-4341-a868-e4bc8458612b",
+    "lk-4c0758e1-a6d5-407f-b86e-24cff272902b",
+    "lk-4da50b71-aa03-4c62-a61d-d3dfbc2ae778",
+    "lk-9292201f-6ad0-475f-b1c2-eee0cf0b99a3",
+    "lk-940116fc-c2fe-44fd-b947-c654e43af560",
+    "lk-9747ec07-467f-4889-8ef5-66d5a5dcd787",
+    "lk-9a4b9d71-d7be-4442-a816-9feda8d5a654",
+    "lk-bb5b8562-4c48-40a0-ac89-33f9eb0268a4",
+    "lk-ece96708-d8c6-4371-9e52-e46475574612"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-110377b1-8485-4e3d-a7bd-856be708a419",
+      "inputSha256": "2302778885cd3868a7d38a72aa0bac827d07dad51e10bc44ee829f3a376d93e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The amendments of 26 June 2023 (181686/CO/124) and 5 February 2026 (198496/CO/124), read in full, replace only art. 5 § 4 (table), art. 6 and art. 10 first paragraph and add a paragraph to art. 1; art. 5 §§ 1-3 are unchanged. The archived scale B valid from 1 February 2026 (pc124-barema-b-2026-02-01) still applies the § 3 passenger rates (1 km 0.0619; 60 km 4.0560 = 60 x 0.0676; 260 km 22.5680 = 260 x 0.0868). The limitation that later indexation of §§ 2-3 was not checked and the amounts must not be used for current payroll can be narrowed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Replace the limitation with: art. 5 §§ 1-3 not amended by the 2023 and 2026 agreements; the deposited scale B of 1 February 2026 applies the same § 3 rates; § 2 train rate not cross-checked against scale A.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "The bicycle exception cites the 2019 wording of art. 6 (e7, e8). Art. 6 was replaced from 1 September 2023 (amount per NAR CAO 164) and again by art. 4 of the 2026 agreement from 1 October 2026 (EUR 0.32 per km, or the CAO 164 amount if higher); the substitution principle in the exception text is unchanged, so no edit is required, but the replaced wording could be noted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc1636ff40310e1a9f2150de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4819a2ab68bd4209906f1bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43f9ce0dcb244d3b48eab490",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64e5cffe60d8112a01a355a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-614438400750d4ea88618e54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-264f6e03578ba20b36661db6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a910bceff0f4254eb4fbd28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b5ec290cac86673e76c17a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbfdef2d688257b87aea9eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad7d129ea825d1542ad3d7ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree declaring CAO 198496/CO/124 (5 February 2026) generally binding: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "2302778885cd3868a7d38a72aa0bac827d07dad51e10bc44ee829f3a376d93e9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in Joint Committee 124 (construction) and their blue-collar workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 5 §§ 1-3 read with §§ 4-6, art. 6, art. 12 and both amending agreements and scale B 2026; content correct and still current."
+    },
+    {
+      "propositionId": "lk-2b2dca7a-afa3-4341-a868-e4bc8458612b",
+      "inputSha256": "6a778adef9dee768ec22fd843678b34be6ef636ce3a503ea97641ff21c9739db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Labour Act art. 26bis § 1bis in its archived consolidated wording (labour-act-1971; replaced by the Act of 5 March 2017, in force 1 February 2017; third paragraph repealed by the Act of 18 May 2026 from 1 April 2026) sets the internal limit at 143 hours and provides that only 'een collectieve arbeidsovereenkomst die door de Koning algemeen verbindend verklaard is' can raise it. The 280-hour limit of CAO 155213/CO/124 therefore has legal effect only if that agreement was declared generally binding by royal decree. No such decree is archived, yet the action states the raise unconditionally and conditions are empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "missingSource": "Royal decree declaring PC 124 CAO of 30 September 2019 (155213/CO/124) generally binding",
+          "proposedCorrection": "Add a condition: the raise to 280 hours applies only if and from when CAO 155213/CO/124 is declared generally binding by royal decree (art. 26bis § 1bis Labour Act); record that binding status as unknown until the decree is archived. State the statutory baseline of 143 hours.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation leaves the statutory internal limit unread and quotes 91 hours (raised to 143 by adhesion) from the 2014 CAO. Since 1 February 2017 the statutory limit in art. 26bis § 1bis is 143 hours, so the 2014 CAO's 91-hour figure is superseded for § 1bis.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace with: statutory internal limit 143 hours since 1 February 2017 (art. 26bis § 1bis, archived labour-act-1971); the 2014 CAO's 91/143 figures predate that change.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Confirmed against the 2014 CAO (pc124-cao-2014-06-12-working-time-organisation): art. 14 § 3 repeals CAO 77062/CO/124 and art. 6 sets a one-year period 1 April-31 March (1 July-30 June for HVAC and sanitary work). The reference-period inconsistency is correctly kept as an unresolved limitation; it should stay bounded, not be resolved by assumption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35148df82e9733aa26c683c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-983c4adb0deff4873e4f408f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b598563343eeff8ddeafc83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc7f4071dd1e6ed5a2da3d6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05bc3b6005ea6dae6bf31998",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree declaring CAO 155213/CO/124 generally binding: not archived, so whether the 280-hour limit has legal effect is unknown.",
+        "Wording of the third paragraph of art. 26bis § 1bis repealed on 1 April 2026: not visible in the archived consolidated text."
+      ],
+      "attestation": {
+        "propositionSha256": "6a778adef9dee768ec22fd843678b34be6ef636ce3a503ea97641ff21c9739db",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 employers mainly doing road works that authorities require at weekends, holidays or night, a Belgian construction company segment.",
+        "blind": true
+      },
+      "notes": "Scope and 280-hour figure match the text; legal effect depends on general binding force required by art. 26bis § 1bis."
+    },
+    {
+      "propositionId": "lk-4c0758e1-a6d5-407f-b86e-24cff272902b",
+      "inputSha256": "1ceb6c9831713f3ca5dff3e0075f7b6f6c55718e909f1ce4e138f3a0ff133b51",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The suspensive condition of art. 12 § 4 is resolved by an archived source: the royal decree of 26 March 2020 (mobility-allowance-ceiling-royal-decree-2020-03-26; Official Gazette 6 April 2020, in force 1 May 2020) replaced '0,1316 euro' by '0,1579 euro' in art. 19 § 2, 4°, second paragraph, c) of the royal decree of 28 November 1969. The transitional EUR 0.1316 regime therefore applied only from 1 December 2019 to 30 April 2020, and art. 5 § 5 (EUR 0.1579) applies from 1 May 2020. The ceiling was raised again to EUR 0.1929 by the royal decree of 18 May 2024 (from 1 July 2024), which does not change the sector amount; scale B of 1 February 2026 still shows 0.1579 for the staff driver. Leaving the applicable amount 'unknown' risks EUR 0.1316 being applied to current periods.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Add timing: transitional rule (EUR 0.1316, two drivers above 2 hours, driver allowance for the whole trip) in force 1 December 2019 to 30 April 2020; art. 5 § 5 effective from 1 May 2020 by RD 26 March 2020. Mark the proposition as historical and replace limitation 2.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty although the proposition is a transitional rule whose start (1 December 2019, art. 12 § 1) and end (entry into force of the ceiling decree) are determinable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record start 1 December 2019 and end 30 April 2020.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e70e0e4e2753fab4c9855d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fa09f1af2612c418597140",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1ceb6c9831713f3ca5dff3e0075f7b6f6c55718e909f1ce4e138f3a0ff133b51",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in Joint Committee 124 (construction) and their blue-collar workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Transitional PC 124 rule; now historical after the RSZ ceiling decree of 26 March 2020."
+    },
+    {
+      "propositionId": "lk-4da50b71-aa03-4c62-a61d-d3dfbc2ae778",
+      "inputSha256": "d6cd12026e0f1ddfc294b49ec57f3cf99f4cd296b23807b76057d5317716c1e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'If the travel time per trip exceeds 2 hours, there are two drivers' is an organisational requirement in § 5, not a prerequisite for the corrected allowance. Modelled as a condition, it could be read as making the allowance depend on there being two drivers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the two-driver rule to a limitation or separate proposition; leave conditions for the actual prerequisites (staff transported, outside working hours, employer-provided vehicle).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The deferred effect under art. 12 § 4 was satisfied on 1 May 2020 (archived royal decree of 26 March 2020 raising the RSZ ceiling to EUR 0.1579). The 2023 and 2026 amendments do not change § 5, and scale B of 1 February 2026 shows 0.1579 per km for the staff driver.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that EUR 0.1579 applies from 1 May 2020 (RD 26 March 2020) and was unchanged by the 2023 and 2026 amendments.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-264f6e03578ba20b36661db6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad7d129ea825d1542ad3d7ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a910bceff0f4254eb4fbd28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b5ec290cac86673e76c17a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6cd12026e0f1ddfc294b49ec57f3cf99f4cd296b23807b76057d5317716c1e7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in Joint Committee 124 (construction) and their blue-collar workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 5 driver allowance applies to PC 124 worker-drivers carrying colleagues in an employer vehicle."
+    },
+    {
+      "propositionId": "lk-9292201f-6ad0-475f-b1c2-eee0cf0b99a3",
+      "inputSha256": "afeaf907b8f535f295f5a5896243f357e77c6702e56d1f307285be9eb1365aea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "Art. 1 (scope) was completed by a fourth paragraph from 1 January 2026 (198496/CO/124 art. 3) and art. 10, first paragraph, was replaced in 2023 and 2026; art. 5 § 5's deferred effect ended on 1 May 2020. These later changes do not affect the entry-into-force statement, but amended-by edges to the 2023 and 2026 agreements would help navigation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "afeaf907b8f535f295f5a5896243f357e77c6702e56d1f307285be9eb1365aea",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in Joint Committee 124 (construction) and their blue-collar workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Entry into force and replacement of the PC 124 travel-cost agreement; confirmed against art. 12 and the binding royal decree of 6 September 2020."
+    },
+    {
+      "propositionId": "lk-940116fc-c2fe-44fd-b947-c654e43af560",
+      "inputSha256": "9589a0b35f549ac5a4af6f065dcd2ae78cfb9433c29488c77d2029419df3c2ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 3 of the amending agreement of 5 February 2026 (198496/CO/124, in force 1 January 2026) adds to art. 1 that trips to and from places where planned winter training is given give rise to travel-cost reimbursement and mobility allowance under the agreement's rules. The proposition, citing art. 1 for scope, omits this extension.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add to the scope or a limitation: from 1 January 2026 the contributions also cover trips to and from planned winter training (198496/CO/124 art. 3; no general-binding decree archived).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ecb9ec4a302af2a5bdaebec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52cfe2e7cc6b5001e5b36441",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8262e0ee12922336ba6a91dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-046873c5553234bdf81b9b70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da68a93dc586a20c53ab09c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ba45ddbf2eeb0f0158a3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ee22c1f441bc55334569a5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree declaring CAO 198496/CO/124 generally binding: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "9589a0b35f549ac5a4af6f065dcd2ae78cfb9433c29488c77d2029419df3c2ec",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in Joint Committee 124 (construction) and their blue-collar workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Core PC 124 employer travel-cost obligation; arts. 1-2 checked with both amending agreements."
+    },
+    {
+      "propositionId": "lk-9747ec07-467f-4889-8ef5-66d5a5dcd787",
+      "inputSha256": "7d6b717dcaf1bee6ee08eaf170732322f9e097f8f2bb13d9cdb6628bf4ab38fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6 (2019 wording and the 2023 and 2026 replacements) provides that a worker travelling by bicycle receives a bicycle allowance instead of the travel-cost reimbursement of art. 4. This direct exception to the art. 4 reimbursement is not recorded, though it is cited in the sibling propositions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add exception: a worker travelling by bicycle receives the art. 6 bicycle allowance instead of the art. 4 reimbursement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ee22c1f441bc55334569a5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222b8229f807b0af64a20df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc1636ff40310e1a9f2150de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4819a2ab68bd4209906f1bc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7d6b717dcaf1bee6ee08eaf170732322f9e097f8f2bb13d9cdb6628bf4ab38fe",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in Joint Committee 124 (construction) and their blue-collar workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 4 reimbursement scales A/B for PC 124 blue-collar workers; scale B of 1 February 2026 confirms the mechanism."
+    },
+    {
+      "propositionId": "lk-9a4b9d71-d7be-4442-a816-9feda8d5a654",
+      "inputSha256": "60acbd4bcaf87a638478fc765d47293f6f90d77e8c1e3dc8f1fb0a1e473a010e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The derogation is from art. 4, 2° of the Act of 6 April 1960; the archived consolidated text (construction-works-act-1960) shows 2° still in force (1° and art. 4bis were repealed by the Act of 18 May 2026 from 1 June 2026). Art. 5 of that Act requires the competent Minister to be informed when work is carried out outside the art. 4 limits under derogating provisions; whether this applies to student Saturday work under art. 53bis was not assessed and is not asserted here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c04d81409493c53a50f6ece7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7501ccc4566278d7b99bb676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140dbe4cb05ef28e3466cd5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a96c0153c34f6189fde5f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189c3f2443bd948b13928702",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-737caa05983cc18140f14dab",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree declaring CAO 123592/CO/124 generally binding: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "60acbd4bcaf87a638478fc765d47293f6f90d77e8c1e3dc8f1fb0a1e473a010e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in Joint Committee 124 (construction) and their blue-collar workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Prior notice to the PC 124 chair for student Saturday work; art. 53bis as replaced in 2023 and 1960 Act art. 4, 2° checked."
+    },
+    {
+      "propositionId": "lk-bb5b8562-4c48-40a0-ac89-33f9eb0268a4",
+      "inputSha256": "80c7e383c08272324ae342ca6d4a67f8bb3909cfbb452f83f5463010ccd3c528",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0402e8414bda4cacbce3074",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58ae6a35eb29b7e06bee24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1afff080f2d15a104b222dca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c88d93ec392b712f2f892b8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree declaring CAO 198496/CO/124 generally binding: not archived (already stated in the proposition)."
+      ],
+      "attestation": {
+        "propositionSha256": "80c7e383c08272324ae342ca6d4a67f8bb3909cfbb452f83f5463010ccd3c528",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in Joint Committee 124 (construction) and their blue-collar workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Mobility-day thresholds checked against all three agreements; 30,000 km from 1 September 2023 and 28,500 km from 1 January 2026 correct."
+    },
+    {
+      "propositionId": "lk-ece96708-d8c6-4371-9e52-e46475574612",
+      "inputSha256": "cb27d7ad720c97bbd9d1557b9ba31f5ec58ad94aa3df10122f731058205bd568",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Since 1 February 2017 art. 26bis § 1bis of the Labour Act (archived consolidated text) sets the internal limit at 143 hours by law and allows only a generally binding CAO to raise it, so the adhesion act's § 1bis part (91 to 143 hours) has no remaining effect. The act's validity and termination rules stay relevant for the § 2bis part (91 hours of voluntary non-recovery, raisable to 130 or 143 hours by the procedures set by the King). The 2023 working-time agreement does not amend arts. 4-7 or the annex.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: since 1 February 2017 the statutory internal limit is 143 hours; the adhesion act now matters only for art. 26bis § 2bis.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1182da4cc16037ac6cd8124c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df649aa6ff5733ce7b86891",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4e6bb684fc0f9040f26060",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee793ac7622b9a3c29ff5127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12060ed289e63dd6dec66a61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e90d85483f36adb78f2e2c2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a3a759d24ed8328955d1db2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Wording of the third paragraph of art. 26bis § 1bis repealed on 1 April 2026: not visible in the archived consolidated text."
+      ],
+      "attestation": {
+        "propositionSha256": "cb27d7ad720c97bbd9d1557b9ba31f5ec58ad94aa3df10122f731058205bd568",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in Joint Committee 124 (construction) and their blue-collar workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Validity options and notice of the PC 124 adhesion act match the annexed form (NL and FR); reference year per art. 6 of the 2014 CAO."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 6233 propositions; version warnings only for unrelated propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6233 records, 151 edges: 0 errors, 2 warnings (unrelated propositions), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 46
+  },
+  "notes": "Blind initial review against archived sources, including the 2023 and 2026 PC 124 travel amendments, scale B of 1 February 2026, the RSZ mobility-ceiling decrees of 2020 and 2024, Labour Act art. 26bis and the Act of 6 April 1960."
+}
