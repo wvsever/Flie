@@ -847,7 +847,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-7a70ee11-dfd9-484f-9035-9d54d5ab9773](lk-7a70ee11-dfd9-484f-9035-9d54d5ab9773.json) | Social Penal Code, article 171/6: mandatory training free of charge and during working… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-39fb0d38-5c12-4477-b459-56f132054553](lk-39fb0d38-5c12-4477-b459-56f132054553.json) | Social Penal Code, article 174/1: prohibiting work for other employers outside the… | PROPOSED | ACTIVE |
 | [lk-79fc0b3b-7e19-42d7-a796-c2e83bf202f4](lk-79fc0b3b-7e19-42d7-a796-c2e83bf202f4.json) | Social Penal Code, article 183/1: a worker knowingly performing undeclared work (level 3) | RESEARCH_REVIEWED | ACTIVE |
-| [lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33](lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33.json) | Social Penal Code, article 201 § 2: missing mandatory items in the work rules (level 1) | RESEARCH_REVIEWED | ACTIVE |
+| [lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33](lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33.json) | Social Penal Code, article 201 § 2: missing mandatory items in the work rules (level 1) | PROPOSED | ACTIVE |
 | [lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4](lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4.json) | Social Penal Code, article 202: notices for alternative schedules and temporary schedule… | PROPOSED | ACTIVE |
 | [lk-da21432f-bb3d-45d2-b8de-f4257d203351](lk-da21432f-bb3d-45d2-b8de-f4257d203351.json) | Social security contributions are calculated on wages as defined by the Wage Protection… | PROPOSED | ACTIVE |
 | [lk-d56c9991-e973-482e-a213-5946826ecaba](lk-d56c9991-e973-482e-a213-5946826ecaba.json) | Special wage moderation contribution owed to RSZ on moderated wages during the moderation… | PROPOSED | ACTIVE |
@@ -1843,7 +1843,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-7710ef61-015a-4fb2-be14-de71231966e1](lk-7710ef61-015a-4fb2-be14-de71231966e1.json) | Bill: transitional deadline for registering existing working partners and helpers | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e444775a-755b-4395-b6bf-274d1e920f87](lk-e444775a-755b-4395-b6bf-274d1e920f87.json) | Committee report: mandataries of construction and cleaning companies to register active… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8ad73718-709b-419a-9d63-ccd02e910c52](lk-8ad73718-709b-419a-9d63-ccd02e910c52.json) | Committee report: register of active partners intended to let inspectors verify on… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1](lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1.json) | Companies with working partners and self-employed persons with helpers must send the art.… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1](lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1.json) | Transitional (art. 78 Programme Act 22 December 2023): companies and self-employed… | PROPOSED | ACTIVE |
 
 ### REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4 · Mandatory professional liability insurance (22)
 
