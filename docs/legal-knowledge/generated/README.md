@@ -37,6 +37,7 @@ Sources: 1143. Passage ranges: 150362.
 - [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (4 explicitly linked sources)
 - [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (2 explicitly linked sources)
 - [Flanders: soil movement (grondverzet) (P1)](topics/reg-1cc2f949-a294-424f-92f2-1da01744e317.md) (2 explicitly linked sources)
+- [Flanders: soil investigation and remediation duties (P2)](topics/reg-13bb05c1-4dc9-4261-abea-04c747b06c05.md) (0 explicitly linked sources)
 - [Wallonia: soil and excavated soil traceability (Walterre) (P1)](topics/reg-a72cab9c-7b96-411c-93f5-a0770ae45bca.md) (0 explicitly linked sources)
 - [Brussels: construction and demolition waste (P1)](topics/reg-c7c04735-ee42-4472-93d3-adda0b5d6c4a.md) (0 explicitly linked sources)
 - [Asbestos by region (P1)](topics/reg-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740.md) (0 explicitly linked sources)
