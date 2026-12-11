@@ -1,10 +1,12 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-00105970-1905-4e15-979b-9894e588b6ca",
   "kind": "obligation",
   "title": "REACH Annex XII — downstream-user additional assessment information",
   "jurisdiction": "EU",
-  "regulatoryIds": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+  "regulatoryIds": [
+    "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+  ],
   "evidence": [
     {
       "id": "e1",
@@ -15,20 +17,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Wanneer de downstreamgebruiker van oordeel is dat voor de opstelling van zijn chemischeveiligheidsrapport meer informatie nodig is dan die welke de leverancier heeft verstrekt, dient de downstreamgebruiker die informatie te verzamelen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+      "passageId": "p-e5eba2ac8f73340b35fe4a69",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "stelt een chemischeveiligheidsrapport overeenkomstig bijlage XII op voor elk gebruik dat niet overeenkomt met de voorwaarden"
     }
   ],
   "actor": {
     "text": "Downstream user preparing a chemical safety report.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "action": {
     "text": "Collect further information needed for the report.",
-    "evidenceIds": ["e1"]
+    "evidenceIds": [
+      "e1"
+    ]
   },
   "conditions": [
     {
       "text": "Downstream user considers supplier-provided information insufficient for the report.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": [
+        "e1"
+      ]
     }
   ],
   "exceptions": [],
@@ -36,16 +54,19 @@
   "quantities": [],
   "limitations": [
     "Annex XII; check Article 37 report triggers and Annex XII provisions on testing proposals. Not a general requirement for every chemical user.",
-    "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
+    "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule.",
+    "External QA draft 2026-12-11: Article 37(4) dependency recorded as unresolved rather than inventing a graph target. Re-review this revision independently; do not infer a report obligation for all chemical users."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "f6f701c6a0e4ec0529b79f1f9a81a13dd758905a4eb8f5df5f532e30c30dfdba",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Annex XII, step 2, of REACH was read with art. 37(4) and art. 38; the downstream user's duty to collect further information for its own chemical safety report is quoted as written, and the limitation says it is not a duty of every user. It applies to a company only where it must prepare such a report as a downstream user."
-  }
+  "review": null,
+  "unresolvedReferences": [
+    {
+      "type": "DEPENDS_ON",
+      "citation": "REACH Article 37(4)(a)–(f), read together with Article 37(8)",
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "evidenceIds": [
+        "e2"
+      ],
+      "note": "The Annex XII information-collection duty does not itself trigger the report. Resolve to an existing or new Article 37(4) proposition after checking all exceptions; no target ID assumed."
+    }
+  ]
 }
