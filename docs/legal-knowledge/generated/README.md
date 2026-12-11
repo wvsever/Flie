@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1128. Passage ranges: 149043.
+Sources: 1130. Passage ranges: 149060.
 
 ## Extraction status
 
-- EXTRACTED: 1103
+- EXTRACTED: 1105
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -474,6 +474,7 @@ Sources: 1128. Passage ranges: 149043.
 | [Decree-law of 28 December 1944 on the social security of workers, Justel (French)](sources/decree-law-1944-12-28-social-security-workers-fr.md) | VERIFIED | EXTRACTED | 93 |
 | [Act of 11 July 2018 on the Deposit and Consignment Office, Justel consolidated text](sources/deposit-consignment-office-act-2018-07-11.md) | VERIFIED | EXTRACTED | 60 |
 | [Ministerial decree of 23 January 1937 on the global security lodged with the Deposit and Consignment Office, Justel text](sources/deposit-consignment-office-global-security-ministerial-decree-1937-01-23.md) | VERIFIED | EXTRACTED | 16 |
+| [Royal decree of 23 January 2026 amending the royal decree of 4 May 2020 on the Deposit and Consignment Office, zero interest on dormant assets and assets of untraceable holders, Gazette text (30 January 2026, numac 2026000527)](sources/deposit-consignment-office-interest-royal-decree-2026-01-23.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree no. 150 of 18 March 1935 coordinating the laws on the organisation and working of the Deposit and Consignment Office, Justel page (repealed from 1 January 2019 by the Act of 11 July 2018; title and amendment list only)](sources/deposit-consignment-office-royal-decree-150-1935-03-18.md) | SUPERSEDED | EXTRACTED | 8 |
 | [Royal decree of 4 May 2020 on the Deposit and Consignment Office, in particular consignments in foreign currencies, Justel consolidated text](sources/deposit-consignment-office-royal-decree-2020-05-04.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 5 November 2002 introducing the immediate declaration of employment (Dimona)](sources/dimona-royal-decree-2002.md) | VERIFIED | EXTRACTED | 58 |
@@ -955,6 +956,7 @@ Sources: 1128. Passage ranges: 149043.
 | [Code on amicable and forced recovery of 13 April 2019, art. 58 (private principals excluded), FisconetPlus](sources/recovery-code-art-58.md) | VERIFIED | EXTRACTED | 2 |
 | [Code on amicable and forced recovery of 13 April 2019, art. 59 (insolvency and assignment), FisconetPlus](sources/recovery-code-art-59.md) | VERIFIED | EXTRACTED | 2 |
 | [Flemish ministerial decree of 19 April 2018 replacing the annex (the unit regulation for recycled granulates) to the ministerial decree of 25 July 2011, with the annex, as published in the Belgian Official Gazette of 8 May 2018, first edition (excerpt: PDF pages 122 to 211, printed pages 38620 to 38709)](sources/recycled-granulates-unit-regulation-2018-gazette.md) | VERIFIED | EXTRACTED | 257 |
+| [Flemish ministerial decree of 9 April 2015 amending the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates, Gazette text (11 May 2015, numac 2015035557)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2015-04-09.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish ministerial decree of 19 April 2018 amending the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates, Gazette text (8 May 2018, numac 2018012013)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-04-19.md) | VERIFIED | EXTRACTED | 6 |
 | [Flemish ministerial decree of 3 July 2018 amending the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates as regards the test value for physical contamination, Gazette text (8 August 2018, numac 2018013199)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-07-03.md) | VERIFIED | EXTRACTED | 12 |
 | [Flemish ministerial decree of 19 December 2019 amending the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates and the ministerial decree of 3 July 2018, Gazette text (28 January 2020, numac 2020020032)](sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2019-12-19.md) | VERIFIED | EXTRACTED | 9 |
