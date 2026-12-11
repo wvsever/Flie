@@ -342,6 +342,19 @@ def cmd_record(args):
     return 0
 
 
+def cmd_improvement_plan(args):
+    from legalfactory import improvement
+    package = load_package(args.queue, args.package)
+    snap = snapshot_for(args)[0]
+    plan = improvement.plan(snap, package, args.follow_up)
+    data = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
+    if args.output:
+        pathlib.Path(args.output).write_text(data, encoding="utf-8")
+    else:
+        print(data, end="")
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -371,6 +384,11 @@ def main(argv=None):
     s.add_argument("--protocol-version", default=protocol.CURRENT_PROTOCOL_VERSION, choices=protocol.SUPPORTED_VERSIONS)
     s.add_argument("--skip-evidence-validation", action="store_true",
                    help="do not run the per-proposition validator; records are then NOT_VALIDATED and none is ready")
+    s = add("improvement-plan", cmd_improvement_plan, help="route a pinned review package without editing clean records")
+    s.add_argument("--queue", required=True, help="queue or package file")
+    s.add_argument("--package", required=True)
+    s.add_argument("--follow-up", nargs="*", default=[], metavar="ID", help="explicit follow-up IDs in the package")
+    s.add_argument("--output")
     s = add("claim", cmd_claim)
     claim_args(s)
     s.add_argument("--queue", required=True, help="queue file")

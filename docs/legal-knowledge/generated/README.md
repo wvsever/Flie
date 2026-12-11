@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1133. Passage ranges: 149132.
+Sources: 1135. Passage ranges: 149152.
 
 ## Extraction status
 
-- EXTRACTED: 1108
+- EXTRACTED: 1110
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -19,12 +19,12 @@ Sources: 1133. Passage ranges: 149132.
 - [CIAW and CIaO attendance](topics/reg-2c4bad74-a7af-4510-89b3-81d0c6065a48.md) (0 explicitly linked sources)
 - [Invoice withholding and joint liability](topics/reg-d2071c64-671b-403c-ba2f-cf46b0781181.md) (0 explicitly linked sources)
 - [Posted workers, subcontracting and KBO](topics/reg-780d9ef1-f339-41fe-8732-1c158757b304.md) (15 explicitly linked sources)
-- [Employment, PC 124 and mobility](topics/reg-f8914123-76ae-408a-ad42-755998d8c635.md) (5 explicitly linked sources)
+- [Employment, PC 124 and mobility](topics/reg-f8914123-76ae-408a-ad42-755998d8c635.md) (6 explicitly linked sources)
 - [Temporary unemployment and weather](topics/reg-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.md) (7 explicitly linked sources)
 - [Safety, qualifications and inspections](topics/reg-1f24a830-60a9-4314-9290-4bfaa728e3d2.md) (0 explicitly linked sources)
-- [Structured invoicing, tax and payment](topics/reg-019a5498-2f02-43db-8529-6529811af2ee.md) (2 explicitly linked sources)
+- [Structured invoicing, tax and payment](topics/reg-019a5498-2f02-43db-8529-6529811af2ee.md) (3 explicitly linked sources)
 - [Contracts, insurance and handover](topics/reg-600e2dda-9c52-4d23-9743-554e20fddcca.md) (1 explicitly linked sources)
-- [Regional permits, environment and utilities](topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md) (3 explicitly linked sources)
+- [Regional permits, environment and utilities](topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md) (5 explicitly linked sources)
 - [Privacy and retention](topics/reg-5a30188b-8bc3-42d2-917c-918d4c67b5fd.md) (3 explicitly linked sources)
 - [Customer signatures on completed work](topics/reg-50f8ba6a-1828-4cd3-b829-393a2fc28e1d.md) (0 explicitly linked sources)
 - [Low-emission zones](topics/reg-a369e077-a654-4e3f-b307-d2831aaaa87f.md) (5 explicitly linked sources)
@@ -1063,6 +1063,7 @@ Sources: 1133. Passage ranges: 149132.
 | [Royal decree of 15 March 1968, general regulation on technical requirements for motor vehicles (art. 1: categories, mobile crane), consolidated](sources/vehicle-technical-royal-decree-1968.md) | VERIFIED | EXTRACTED | 749 |
 | [Act of 18 May 2026 amending the rules on voluntary overtime and the Social Penal Code, Justel text](sources/voluntary-overtime-social-penal-code-act-2026-05-18.md) | VERIFIED | EXTRACTED | 25 |
 | [Act of 12 April 1965 on the protection of employees’ wages, Justel consolidated text](sources/wage-protection-act-1965.md) | VERIFIED | EXTRACTED | 128 |
+| [Walloon ministerial decree of 24 September 2026 amending the ministerial decree of 29 June 2023 on the ranking principles of the work packages in a dwelling audit](sources/walloon-audit-work-packages-ministerial-decree-2026-09-24.md) | VERIFIED | EXTRACTED | 10 |
 | [Walloon CoDT regulatory part, annex to art. R.IV.1-1 (nomenclature of exempt, limited-impact and architect-free works), Wallex consolidated version applicable from 1 May 2025, French](sources/walloon-codt-r-iv-1-1-nomenclature-wallex-2025.md) | VERIFIED | EXTRACTED | 126 |
 | [Walloon government decree of 27 May 2004 on temporary storage of waste on construction or demolition sites, unofficial coordination including 2009 and 2017 amendments](sources/walloon-construction-waste-storage-2004.md) | SECONDARY_SOURCE | EXTRACTED | 27 |
 | [Walloon decree of 11 March 1999 on environmental permits, Wallex consolidation](sources/walloon-environmental-permit-decree-1999.md) | VERIFIED | EXTRACTED | 608 |
@@ -1087,6 +1088,7 @@ Sources: 1133. Passage ranges: 149132.
 | [Walloon ministerial decree of 27 May 2019 implementing the Walloon government decree of 4 April 2019 on audit, energy-saving and renovation premiums, consolidated](sources/walloon-premiums-ministerial-decree-2019-05-27.md) | VERIFIED | EXTRACTED | 128 |
 | [Walloon ministerial decree of 31 March 2025 amending the ministerial decree of 29 June 2023 on energy-saving and renovation premiums, repealed from 30 September 2026, French consolidated text](sources/walloon-premiums-ministerial-decree-2025-03-31.md) | VERIFIED | EXTRACTED | 54 |
 | [Walloon ministerial decree of 24 September 2026 amending the ministerial premium decree of 31 March 2025, with effect from 14 February 2025](sources/walloon-premiums-ministerial-decree-2026-09-24.md) | VERIFIED | EXTRACTED | 15 |
+| [Walloon ministerial decree of 24 September 2026 amending the ministerial decree of 29 June 2023 on the premiums for an audit, works follow-up reports and energy-saving and renovation investments in a dwelling](sources/walloon-premiums-ministerial-decree-2026-09-24-2023-amendment.md) | VERIFIED | EXTRACTED | 10 |
 | [Walloon ministerial decree of 10 November 2026 amending art. 36 of the ministerial decree of 31 March 2025 on premiums, French text](sources/walloon-premiums-ministerial-decree-2026-11-10.md) | VERIFIED | EXTRACTED | 11 |
 | [Walloon government decree of 17 July 2025 on the regionalised rules of the code of the public road, in force 1 June 2027, consolidated](sources/walloon-public-road-code-decree-2025.md) | FUTURE_EFFECTIVE | EXTRACTED | 66 |
 | [Walloon government decree of 17 July 2025 (public road code), French consolidated text](sources/walloon-public-road-code-decree-2025-fr.md) | FUTURE_EFFECTIVE | EXTRACTED | 66 |
