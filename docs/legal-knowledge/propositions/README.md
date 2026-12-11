@@ -386,11 +386,12 @@ Propositions: 6230. P0: 1325, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-82b534c6-49a5-4a90-9712-baf863dd9de5](lk-82b534c6-49a5-4a90-9712-baf863dd9de5.json) | Labour Act art. 39: maternity leave: prenatal leave from six weeks before the expected… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4b6baf6f-b67d-4c3b-8cea-d24825e9fd97](lk-4b6baf6f-b67d-4c3b-8cea-d24825e9fd97.json) | Labour Act art. 39bis: pregnant employee may be absent with normal pay for pregnancy… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bcb9134e-2986-48e7-b0f6-4bd3bb337d6e](lk-bcb9134e-2986-48e7-b0f6-4bd3bb337d6e.json) | Labour Act art. 40: no dismissal of a pregnant employee from notice of pregnancy until… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73](lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73.json) | Labour Act art. 40bis: non-renewal of a fixed-term or temporary-agency contract of a… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73](lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73.json) | Labour Act art. 40bis: when the employer knows of the pregnancy or birth (§ 1) or was… | PROPOSED | ACTIVE |
 | [lk-bc90678a-e18c-43b6-a186-198a98bc976c](lk-bc90678a-e18c-43b6-a186-198a98bc976c.json) | Labour Act art. 43: pregnant employees may not be required to do night work in the eight… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7](lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7.json) | Labour Act art. 45/1 (from 28 April 2024): no dismissal for two months after medical… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8](lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8.json) | Labour Act art. 48: employers must comply with the decrees under the Act of 26 January… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8](lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8.json) | Labour Act art. 48: employers must comply with the decrees under the Act of 26 January… | PROPOSED | HISTORICAL |
 | [lk-2aac1156-e69c-45af-b1bc-4f62f3c7cfce](lk-2aac1156-e69c-45af-b1bc-4f62f3c7cfce.json) | Labour Act art. 7.15 (inserted by the Act of 18 December 2025): light work by… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-db446cc7-9391-4144-9873-c8fdbe55272a](lk-db446cc7-9391-4144-9873-c8fdbe55272a.json) | Labour Act art. 9: young workers may not do work beyond their strength, threatening their… | PROPOSED | ACTIVE |
 | [lk-5c74040e-41bd-4c0a-b16f-e80d163069e4](lk-5c74040e-41bd-4c0a-b16f-e80d163069e4.json) | Labour Act scope: employees and employers, plus persons working under another's authority… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bce06d57-3c25-4e3b-969a-e6a5c016af1b](lk-bce06d57-3c25-4e3b-969a-e6a5c016af1b.json) | Late payment of contributions: surcharge up to 10% and 7% late-payment interest; fixed… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-45a68c5e-4e1d-496e-8dfa-7b1d806a03eb](lk-45a68c5e-4e1d-496e-8dfa-7b1d806a03eb.json) | Late payment of the Constructiv contributions of statutes art. 33 (those of art. 29, 1°)… | RESEARCH_REVIEWED | ACTIVE |
@@ -918,7 +919,6 @@ Propositions: 6230. P0: 1325, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-6b68e949-2db0-47b8-b717-900467974ffb](lk-6b68e949-2db0-47b8-b717-900467974ffb.json) | Worker who was blue-collar earlier in the holiday service year: new white-collar employer… | PROPOSED | ACTIVE |
 | [lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba](lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba.json) | Working and rest time chapter does not apply to public-sector staff, family undertakings… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-72064e21-63f7-4e94-a74c-ea15809960af](lk-72064e21-63f7-4e94-a74c-ea15809960af.json) | Working-time chapter also excluded for homeworkers, doctors and aircrew, with royal power… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-db446cc7-9391-4144-9873-c8fdbe55272a](lk-db446cc7-9391-4144-9873-c8fdbe55272a.json) | Young workers may not do work beyond their strength, threatening their health or morality | RESEARCH_REVIEWED | ACTIVE |
 
 ### REG-d2071c64-671b-403c-ba2f-cf46b0781181 · Invoice withholding and joint liability (185)
 
