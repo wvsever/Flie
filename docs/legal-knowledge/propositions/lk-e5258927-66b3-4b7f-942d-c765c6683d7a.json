@@ -205,6 +205,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Ze treedt in werking op 1 januari 2009 en houdt op van kracht te zijn op 31 december 2010."
+    },
+    {
+      "id": "e21",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-b",
+      "sourceSha256": "28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407",
+      "passageId": "p-84cc046cd1651c18646e7a28",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als alle nodige gegevens voor de berekening van het overeenstemmend bedrag niet kunnen worden teruggevonden in de barema's, wordt voor de ontbrekende afstanden van minder dan 10 km gebruik gemaakt van een"
     }
   ],
   "actor": {
@@ -229,8 +239,8 @@
       "evidenceIds": ["e18"]
     },
     {
-      "text": "When several means of transport are used, scale A applies to the train section and scale B to the other section, and the amounts are added; missing distances below 10 km are valued at EUR 0.25 per weekly kilometre.",
-      "evidenceIds": ["e12", "e13"]
+      "text": "When several means of transport are used, scale A applies to the train section and scale B to the other section, and the amounts are added. Where the scales do not contain all the data needed to calculate the corresponding amount, missing distances below 10 km are valued at a uniform rate of EUR 0.25 per weekly kilometre.",
+      "evidenceIds": ["e12", "e21", "e13"]
     }
   ],
   "exceptions": [
@@ -251,8 +261,8 @@
   ],
   "quantities": [
     {
-      "text": "Threshold 10 km real total distance per day; EUR 0.25 per weekly kilometre for missing distances below 10 km.",
-      "evidenceIds": ["e8", "e13"]
+      "text": "Threshold 10 km real total distance per day; EUR 0.25 per weekly kilometre for missing distances below 10 km, only where the scales lack the data needed.",
+      "evidenceIds": ["e8", "e21", "e13"]
     }
   ],
   "limitations": [
@@ -262,16 +272,8 @@
     "Art. 37 (social peace obligations of the signatory organisations, in p-dbdc65da98e08760d0f47616) is institutional and not proposed. The 2011 equivalents are lk-23236fa4, lk-238ccbaf and lk-8b66ad3e; the current regime is the travel CAO of 30 September 2019 as amended in 2023 and 2026.",
     "HTML Gazette text extracted per block; characters such as é and § are partly replaced by '�' in the extraction and quotes stop before them; OCR errors (for example 'ais' for 'als', 'nninimumlonen') are kept exactly.",
     "For Flie: historical value only (wage, allowance or rule as applied in 2009-2010, for example when correcting old records); current rules come from later PC 124 agreements.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: the EUR 0.25 per weekly kilometre rate is now stated with its prerequisite from § 4, last paragraph (quoted in e21): it applies only where the scales do not contain all the data needed for the calculation."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "288dedb111c16d7021a29bb860d19c1bcc3081d70fa9a6e3e7bbd0d5ec027d6f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the claim matches the quoted 2009-2010 PC 124 agreement, which has expired. It is recorded as history only."
-  }
+  "review": null
 }
