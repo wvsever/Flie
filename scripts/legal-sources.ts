@@ -11678,6 +11678,28 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
   },
   {
+    id: 'deposit-consignment-office-interest-royal-decree-2026-01-23',
+    title:
+      'Royal decree of 23 January 2026 amending the royal decree of 4 May 2020 on the Deposit and Consignment Office, zero interest on dormant assets and assets of untraceable holders, Gazette text (30 January 2026, numac 2026000527)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-01-30&numac=2026000527',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'f850569174ef46d32370c1376bc7243485c1b8b125f039a49b052978a45376f6',
+  },
+  {
+    id: 'recycled-granulates-unit-regulation-amendment-ministerial-decree-2015-04-09',
+    title:
+      'Flemish ministerial decree of 9 April 2015 amending the annex to the ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates, Gazette text (11 May 2015, numac 2015035557)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-11&numac=2015035557',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c005175c123f13a31adfd332b819e1dc012476d8ec88bd871251b07b58a50b4a',
+  },
+  {
     id: 'pc124-application-procedures-binding-royal-decree-2024-01-24',
     title:
       'Royal decree of 24 January 2024 making binding the PC 124 agreement of 26 June 2023 on organising the application procedures of the training and employment schemes for workers (181722/CO/124), with the agreement annexed; Gazette 12 February 2024',
