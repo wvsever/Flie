@@ -2,7 +2,7 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-a884e0ee6591f70dcd183432`
+Batch identity: `rb-2579e766de522de068369430`
 Packages: 10. Research priority: Actionable signals.
 
 Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -71,12 +71,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-c4b0fdd93ee720a921afefb1`
 - `p-6e8b2131019dd94a83844fd5`
 
-## rq-b393637ee9b3060dd9c6dd5e9594f0bd
+## rq-096660c29830b18fd105365b837cc6ce
 
 - Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
 - Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 22
+- Passages: 10; candidate signals: 45
 
 Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
 
@@ -89,6 +89,9 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-6a8f90adc26fa2debe90e37f`
 - `p-dc1d6867b9b90ea6cfc3be94`
 - `p-c8a4a3d264a87226098f1907`
+- `p-2e2c33bc3ebbf70ab7e90d6f`
+- `p-cf818ff501e3fafd31dd7e68`
+- `p-512517ad10fca0575061b2f2`
 
 ## rq-d1b31cc021c7a4bff55d78f63c97e83c
 

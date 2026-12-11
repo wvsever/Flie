@@ -42,14 +42,14 @@ Batches P1-001 to P1-020 keep the order in which they were assigned. All later b
 | [legal-research-p1-008.md](legal-research-p1-008.md) | `rb-c9f9de40cea077c707996a02` | 10 | 196 | 803 | frozen (assigned before relevance ordering) |
 | [legal-research-p1-009.md](legal-research-p1-009.md) | `rb-9144f3dff5a7e36a69ffab5d` | 10 | 187 | 875 | frozen (assigned before relevance ordering) |
 | [legal-research-p1-010.md](legal-research-p1-010.md) | `rb-8ed9a05a3521f67695cb9fe2` | 10 | 187 | 596 | frozen (assigned before relevance ordering) |
-| [legal-research-p1-011.md](legal-research-p1-011.md) | `rb-2d0e7ee7061240be7d3e26d0` | 10 | 181 | 536 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-011.md](legal-research-p1-011.md) | `rb-b4a1a8b9215f1eaa9a12fbc5` | 10 | 198 | 629 | frozen (assigned before relevance ordering) |
 | [legal-research-p1-012.md](legal-research-p1-012.md) | `rb-e1ae4ffb4a5608cb5e090765` | 10 | 200 | 776 | frozen (assigned before relevance ordering) |
 | [legal-research-p1-013.md](legal-research-p1-013.md) | `rb-91dc4b1741a2961fbb715375` | 10 | 200 | 968 | frozen (assigned before relevance ordering) |
-| [legal-research-p1-014.md](legal-research-p1-014.md) | `rb-3db3431bd5b09132cc1b6cc2` | 10 | 199 | 1378 | frozen (assigned before relevance ordering) |
-| [legal-research-p1-015.md](legal-research-p1-015.md) | `rb-a884e0ee6591f70dcd183432` | 10 | 187 | 476 | frozen (assigned before relevance ordering) |
-| [legal-research-p1-016.md](legal-research-p1-016.md) | `rb-9313456512a30097dc2cca19` | 10 | 190 | 641 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-014.md](legal-research-p1-014.md) | `rb-51373afcfa08b48487b1122d` | 10 | 200 | 1396 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-015.md](legal-research-p1-015.md) | `rb-2579e766de522de068369430` | 10 | 190 | 499 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-016.md](legal-research-p1-016.md) | `rb-43752014ab64dbe8fc6571a7` | 10 | 197 | 667 | frozen (assigned before relevance ordering) |
 | [legal-research-p1-017.md](legal-research-p1-017.md) | `rb-ec0a3b90c791026ea3b65b9d` | 10 | 200 | 669 | frozen (assigned before relevance ordering) |
-| [legal-research-p1-018.md](legal-research-p1-018.md) | `rb-7016b71a2f4a24a2f92387d1` | 10 | 186 | 718 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-018.md](legal-research-p1-018.md) | `rb-b58d1bef2c2823db966f342d` | 10 | 189 | 736 | frozen (assigned before relevance ordering) |
 | [legal-research-p1-019.md](legal-research-p1-019.md) | `rb-de2b898a9efaf56a7e6abac7` | 10 | 200 | 674 | frozen (assigned before relevance ordering) |
 | [legal-research-p1-020.md](legal-research-p1-020.md) | `rb-84e6076d09ac1ee845394b8a` | 10 | 200 | 549 | frozen (assigned before relevance ordering) |
 | [legal-research-p1-021.md](legal-research-p1-021.md) | `rb-376a7ffb2f352d5cba3d3c0c` | 10 | 186 | 993 | Official attendance, declarations of works, chain liability and payment withholding |

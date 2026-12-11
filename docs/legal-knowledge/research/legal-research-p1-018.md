@@ -2,7 +2,7 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-7016b71a2f4a24a2f92387d1`
+Batch identity: `rb-b58d1bef2c2823db966f342d`
 Packages: 10. Research priority: Actionable signals.
 
 Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -135,12 +135,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-990f9b3d806bd59c10b6452d`
 - `p-0d4e61040bc680532b01e772`
 
-## rq-1873ae66b96ba4a3f264aa50573d8b42
+## rq-4864ab3e6b91b4f0b1b9735d3b649acc
 
 - Source: [flemish-vlarebo-2007](../generated/sources/flemish-vlarebo-2007.md)
 - Archived SHA-256: `a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 40
+- Passages: 9; candidate signals: 58
 
 Topic hints: REG-1cc2f949-a294-424f-92f2-1da01744e317.
 
@@ -152,6 +152,9 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-ce427f07557b031792203344`
 - `p-241032ecd55b56e1cd20f96f`
 - `p-3cd2049d10a34e66593de49b`
+- `p-7c728a530bf1d49eef8e78a9`
+- `p-045fe57661a60ca50b4c3485`
+- `p-529dfc6fc5716972f44ea88e`
 
 ## rq-c736bb709eb17e2213e91deb90bc439a
 

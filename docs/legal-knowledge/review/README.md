@@ -1,12 +1,12 @@
 # Legal knowledge review and improvement factory
 
-Status: LR1 to LR4 implemented on 10 December 2026 (ADR 0058); the 100-proposition pilot is finished and its [evaluation](pilot/evaluation-2026-12-10.md) was accepted by the owner. LR5 is in progress under review policy 2.0.0; progress is in the [factory plan](implementation-plan.md). A factory-ready proposition is reviewed research, not a compliance rule.
+Status: LR1 to LR4 implemented on 10 December 2026 (ADR 0058); the 100-proposition pilot is finished and its [evaluation](pilot/evaluation-2026-12-10.md) was accepted by the owner. LR5 is in progress under review policy 2.1.0; progress is in the [factory plan](implementation-plan.md). A factory-ready proposition is reviewed research, not a compliance rule.
 
 [Legal knowledge navigation](../README.md) · [Review protocol](review-protocol.md) · [Schema and graph](schema-and-graph.md) · [Orchestration and metrics](orchestration.md) · [Tooling](tooling.md) · [Implementation and pilot](implementation-plan.md) · [Cost trial 11 December 2026](cost-trial-2026-12-11.md) · [Independent corrections 11 December](independent-corrections-2026-12-11.md)
 
 ## Objective
 
-Turn the authored propositions into consistent, versioned, independently reviewed research knowledge, suitable for retrieval by agents and eventual separate implementation of deterministic compliance rules. Preserve original sources, exact evidence, historical versions and regulatory registers. A research review by Fable or Opus is not professional legal validation, a compliance certification or authorization to implement a rule.
+Turn the authored propositions into consistent, versioned, independently reviewed research knowledge, suitable for retrieval by agents and eventual separate implementation of deterministic compliance rules. Preserve original sources, exact evidence, historical versions and regulatory registers. A research review by Fable, Opus or GPT-6.2 is not professional legal validation, a compliance certification or authorization to implement a rule.
 
 | Workstream | Owning document | Deliverable |
 |---|---|---|
@@ -15,14 +15,22 @@ Turn the authored propositions into consistent, versioned, independently reviewe
 | LR3 | [Orchestration](orchestration.md) | Deterministic packages, exclusive claims, results and quality dashboard |
 | LR4 | [Implementation plan](implementation-plan.md) | Stratified 100-proposition pilot, measurable gates and backlog rollout |
 
-Follow the ordered tickets in the implementation plan. Existing research generation must continue throughout. Read [AGENTS.md](../../../AGENTS.md), the [existing research workflow](../README.md#from-candidate-signals-to-reviewed-research-propositions), [schema](../proposition.schema.json) and [compliance engine ADR](../../adr/0025-compliance-engine.md) before implementation.
+Follow the ordered tickets in the implementation plan. **Owner-directed stabilization priority (11 December 2026):** prioritize factory readiness of existing propositions over proposition growth. Suspend routine expansion; create a new proposition only to close a verified legal coverage gap, including an independently verified missing atomic claim that cannot be represented correctly by an existing record. Preserve historical records and any necessary successor chains. Read [AGENTS.md](../../../AGENTS.md), the [existing research workflow](../README.md#from-candidate-signals-to-reviewed-research-propositions), [schema](../proposition.schema.json) and [compliance engine ADR](../../adr/0025-compliance-engine.md) before implementation.
+
+## Stabilization acceptance
+
+- Route unresolved CRITICAL/MAJOR findings, stale reviews and evidence failures first, with P0 before lower priorities unless a documented urgent exception applies. Finish in-flight corrections and final-digest independent reviews before starting speculative extraction.
+- Read authentic primary instruments, archived evidence, amendments, definitions, exceptions and applicable dates; distinguish legislation from guidance and record unavailable evidence explicitly.
+- Resolve duplicate candidates semantically before merging; retain distinct actors, periods, conditions and exceptions. Preserve the graph and review history. Register unresolved behaviour-changing conflicts once and leave the affected interpretation bounded or blocked.
+- Before creating any proposition, record the verified uncovered claim, its primary evidence, the existing-record search and why correction or reuse cannot close the gap. A split or successor needed for correctness is not a growth target.
+- Measure readiness, open material findings, stale reviews, duplicate dispositions and missing evidence separately from raw proposition count. Do not waive current review policy, evidence/graph checks or exclusive claims. Existing generation-only assignments must be reconciled with this priority.
 
 ## Boundaries
 
 - No executable rules, production deployment, external paid services, government submissions or customer data as part of this initiative.
 - Legislation, official guidance and secondary commentary remain separately identified; current publisher wording does not prove applicability. Unresolved conflict remains unknown, using the existing open-question register for behaviour-changing conflicts.
 - Maintain fast deterministic CI; no model calls in CI. AI review runs outside CI.
-- Preserve the existing formal status vocabulary and regulatory-register linkage. Existing Fable and Opus review authorizations remain in force; dual-model review of P0 is an additional proposed factory quality gate, not a retroactive claim about existing records.
+- Preserve the existing formal status vocabulary and regulatory-register linkage. Fable and Opus review authorizations remain in force, with GPT-6.2 added by policy 2.1.0; P0 still requires two blind Opus sessions.
 - Do not claim completion from JSON counts alone. Record exact commit, source snapshot, checks, evidence coverage, known gaps and review findings.
 
 ## Follow-up findings

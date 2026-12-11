@@ -11148,8 +11148,9 @@ const SOURCES: readonly LegalSource[] = [
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553446',
     how: 'fetch',
     authority: 'LEGISLATION',
-    status: 'FUTURE_EFFECTIVE',
+    status: 'VERIFIED',
     effectiveFrom: '2026-12-11',
+    effectiveTo: '2026-12-11',
     ext: 'json',
     sha256: 'aba42d1b1c19b1c185b6d8a49b3f4c93b778e4799cfd8c8d6742d8bf2a4abcea',
   },
@@ -11730,6 +11731,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '0e553316644fc85783afe5656a90cdcbf732c3f7d3308c2f8c71846113006ccc',
+  },
+  {
+    id: 'flemish-road-signs-dimensions-amendment-ministerial-decree-2021-04-09',
+    title:
+      'Flemish ministerial decree of 9 April 2021 amending various provisions of the ministerial decree of 11 October 1976 on the minimum dimensions and special placement conditions of road signs (numac 2021031392, Gazette 21 May 2021, in force 31 May 2021), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1035572/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'ecd8e011ad029ae378dd764c7de84e1003d356c1e0ce7a16f2224f1b20fae848',
   },
   {
     id: 'road-discs-ministerial-decree-1975-12-01',
