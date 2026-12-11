@@ -4,6 +4,8 @@ Status: LR1 to LR4 implemented on 10 December 2026 (ADR 0058); the 100-propositi
 
 [Legal knowledge navigation](../README.md) · [Review protocol](review-protocol.md) · [Schema and graph](schema-and-graph.md) · [Orchestration and metrics](orchestration.md) · [Tooling](tooling.md) · [Implementation and pilot](implementation-plan.md) · [Cost trial 11 December 2026](cost-trial-2026-12-11.md)
 
+Independent review follow-up: [seven proposition findings, 11 December 2026](independent-followup-2026-12-11.md) (pending authorized improver).
+
 ## Objective
 
 Turn the authored propositions into consistent, versioned, independently reviewed research knowledge, suitable for retrieval by agents and eventual separate implementation of deterministic compliance rules. Preserve original sources, exact evidence, historical versions and regulatory registers. A research review by Fable or Opus is not professional legal validation, a compliance certification or authorization to implement a rule.
