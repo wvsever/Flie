@@ -1,0 +1,639 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9328a2edc459667d6818d580",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p20-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:59:23Z",
+  "completedAt": "2026-12-11T23:01:34Z",
+  "assigned": [
+    "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+    "lk-54fce78e-6bc2-4c37-9332-48c6ed119245",
+    "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+    "lk-89086708-f962-42dd-ad41-f5640f4891e1",
+    "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+    "lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8",
+    "lk-069f8763-be82-40b5-8204-c5abfae8db9d",
+    "lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9",
+    "lk-67e95639-28d3-4660-bd83-c3159f4635fd",
+    "lk-78649ed2-bfa6-45ec-8e24-992c787ced06"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+      "inputSha256": "07b1526757513f2f1a3d4bc6434ba1e6b73eadf918e6b8d1af7855e480d1f63c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The flat 90% deduction is only the first phase. Art. 48 as replaced (passage p-bd6827b9b3b661ca8f3fab1f, fourth and last paragraphs) adds the December or end-of-contract correction and treats overpaid single holiday pay as a cash advance under art. 23 of the Wage Protection Act. Those rules sit in lk-89086708-f962-42dd-ad41-f5640f4891e1 and lk-8b0a87cc-42ef-4b49-a13b-c027e380c181, but this record neither mentions nor links them. Read alone, the title suggests the flat deduction is final. Evidence e7 and e8 are taken from the Report to the King, which is commentary; the binding e2 and e4 carry the claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7", "e8"],
+          "proposedCorrection": "Add a limitation or relationship saying that the flat deduction is provisional and is corrected in December of the holiday year or, at the earliest, at the end of the contract (lk-89086708-f962-42dd-ad41-f5640f4891e1), with overpayments recovered as an art. 23 cash advance (lk-8b0a87cc-42ef-4b49-a13b-c027e380c181). Label e7 and e8 as report commentary.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82b9c1a9382390ce2f57f661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccb139501b9d650fe25c7ac1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "07b1526757513f2f1a3d4bc6434ba1e6b73eadf918e6b8d1af7855e480d1f63c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules of the royal decree of 30 March 1967 (as amended by the royal decree of 28 September 2023) on white-collar holiday pay paid by the employer apply to a Belgian construction company's white-collar staff (PC 200) and to workers moving from PC 124 blue-collar to white-collar status.",
+        "blind": true
+      },
+      "notes": "Checked the quotes against arts. 1, 2 and 4 and against art. 48 of the consolidated 1967 text. The flat 90% rule, the cap and the right to an actual deduction are correct. MINOR: the December correction and the art. 23 advance are not linked."
+    },
+    {
+      "propositionId": "lk-54fce78e-6bc2-4c37-9332-48c6ed119245",
+      "inputSha256": "3b4c26c9788b814fe5ca90dc1b1416c813f3f54d05e566059959b9423a606c13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4bdc530efbc37f0188fbceea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3b4c26c9788b814fe5ca90dc1b1416c813f3f54d05e566059959b9423a606c13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules of the royal decree of 30 March 1967 (as amended by the royal decree of 28 September 2023) on white-collar holiday pay paid by the employer apply to a Belgian construction company's white-collar staff (PC 200) and to workers moving from PC 124 blue-collar to white-collar status.",
+        "blind": true
+      },
+      "notes": "Reference record on the preamble and the Report to the King, labelled as such. The quotes match. No operative claim."
+    },
+    {
+      "propositionId": "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+      "inputSha256": "cd8854c9872e4691ec098e76d699e4a7c063b1f6f03089f885a278051f8c579a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-095f7ad0064a182bc2470f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cd8854c9872e4691ec098e76d699e4a7c063b1f6f03089f885a278051f8c579a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules of the royal decree of 30 March 1967 (as amended by the royal decree of 28 September 2023) on white-collar holiday pay paid by the employer apply to a Belgian construction company's white-collar staff (PC 200) and to workers moving from PC 124 blue-collar to white-collar status.",
+        "blind": true
+      },
+      "notes": "Art. 49 as replaced matches the consolidated text, including the art. 15 deduction of 1%, the employer's right to an actual deduction, the pay-slip notice and the overview on request. The report's statements are labelled as guidance. The dependency digest is bound.",
+      "dependencyDigests": {
+        "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181": "2f850a33c46c0472b2d15045120a1c1584dbbb974b2cb775d62a4aa6e46530e4"
+      }
+    },
+    {
+      "propositionId": "lk-89086708-f962-42dd-ad41-f5640f4891e1",
+      "inputSha256": "2d298290209f99b10515552db1f5212f6f09ec776dd3a4d117190baea60a48e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition states that overpaid single holiday pay is an art. 23 cash advance. It does not say that recovery is therefore capped at one fifth of the net cash pay at each payment, and it has no link to lk-8b0a87cc-42ef-4b49-a13b-c027e380c181, which records that cap. The same December correction also applies under art. 49 (net of the holiday fund's payment, after the art. 15 deduction), which this record does not mention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a DEPENDS_ON relationship to lk-8b0a87cc-42ef-4b49-a13b-c027e380c181 for the art. 23 one-fifth cap, and add a limitation noting that art. 49 provides a parallel correction for workers who were blue-collar during the holiday service year.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82b9c1a9382390ce2f57f661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2d298290209f99b10515552db1f5212f6f09ec776dd3a4d117190baea60a48e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules of the royal decree of 30 March 1967 (as amended by the royal decree of 28 September 2023) on white-collar holiday pay paid by the employer apply to a Belgian construction company's white-collar staff (PC 200) and to workers moving from PC 124 blue-collar to white-collar status.",
+        "blind": true
+      },
+      "notes": "The December or end-of-contract correction and the pay-slip notice match art. 48 as replaced. MINOR: no link to the art. 23 cap record."
+    },
+    {
+      "propositionId": "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+      "inputSha256": "2f850a33c46c0472b2d15045120a1c1584dbbb974b2cb775d62a4aa6e46530e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-095f7ad0064a182bc2470f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2f850a33c46c0472b2d15045120a1c1584dbbb974b2cb775d62a4aa6e46530e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules of the royal decree of 30 March 1967 (as amended by the royal decree of 28 September 2023) on white-collar holiday pay paid by the employer apply to a Belgian construction company's white-collar staff (PC 200) and to workers moving from PC 124 blue-collar to white-collar status.",
+        "blind": true
+      },
+      "notes": "Art. 23 of the Wage Protection Act was checked in full: 4° cash advances, the one-fifth cap on the total of the deductions, and both exceptions in its last paragraph. The report's two-month spreading is correctly marked as non-binding."
+    },
+    {
+      "propositionId": "lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8",
+      "inputSha256": "8a030b60920eb6cb31c8c21b9bc969b554d098ab60bbcbdf71637a048f130b4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a030b60920eb6cb31c8c21b9bc969b554d098ab60bbcbdf71637a048f130b4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rules of the royal decree of 30 March 1967 (as amended by the royal decree of 28 September 2023) on white-collar holiday pay paid by the employer apply to a Belgian construction company's white-collar staff (PC 200) and to workers moving from PC 124 blue-collar to white-collar status.",
+        "blind": true
+      },
+      "notes": "The overview on request matches arts. 48 and 49 as replaced. The channel example is attributed to the report."
+    },
+    {
+      "propositionId": "lk-069f8763-be82-40b5-8204-c5abfae8db9d",
+      "inputSha256": "d215c2d2fe13ec2f3a0edb14ddc85f3f872ab32b49cd5836081f868cd20ba06a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says that the committee 'attaches on a \"normal\" (gewone) activity, which need not be the employer's main activity'. Art. 1 of the royal decree of 4 March 1975 says only 'ondernemingen waarvan de gewone activiteiten bestaan in ...'. It does not address whether an activity that is not the employer's main activity is enough. The statement is therefore a legal conclusion with no evidence behind it. It also contradicts the sibling records on the same article (lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9, lk-67e95639-28d3-4660-bd83-c3159f4635fd and lk-78649ed2-bfa6-45ec-8e24-992c787ced06), which state that membership follows the undertaking's main activity. As far as I know, Belgian case law and FPS Employment practice attach the joint committee to the undertaking's main activity, but neither source is archived. A company reading this P0 scope record could place manual workers under PC 124 because of a secondary but regular construction activity, and so apply the wrong sector wages, holiday fund and contributions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e13"],
+          "proposedCorrection": "Delete the clause 'which need not be the employer's main activity'. State instead that art. 1 uses 'gewone activiteiten' and does not itself settle how a secondary activity relates to the main one. Say that the rule attaching the committee to the main activity comes from case law and administrative practice, which are not archived, so the point is unverified here. Align the wording with the sibling records.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-745e480109323b9b33e6180e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04da8b3d83423cf8d15a45d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c957955013400e8f33dcfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b16c88961bad4436d0d111c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd0be7256cbbc5a42d1534df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1a28a8a2ad714e296ad38d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dff8a330b9fe75ac23da43ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbc2ebb03757a58b682b095e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87150b8ed5571b7e039a88b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9019546cbeccacc75dc80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe60992d7820e45523daae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714fdb1e8832d7c4d0ae4e2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3e6aa8505422bb9cbdec621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477c493de4364d36d50e2b60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Case law and FPS Employment guidance on attaching a joint committee to the undertaking's main activity (not archived)",
+        "Amending royal decrees of 15 October 1982, 1 October 1987, 13 February 2001, 7 May 2007 and 4 August 2014 (not archived; read through the Justel consolidation)",
+        "French text of the royal decree of 4 March 1975"
+      ],
+      "attestation": {
+        "propositionSha256": "d215c2d2fe13ec2f3a0edb14ddc85f3f872ab32b49cd5836081f868cd20ba06a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 4 March 1975 sets the scope of the construction joint committee, which decides the collective agreements binding a Belgian construction company's manual workers.",
+        "blind": true
+      },
+      "notes": "The action, the works list and the exclusions match art. 1 of the 1975 decree (Justel, updated to 21 August 2014). MAJOR: an unsupported claim that the committee attaches to a 'normal' activity even if it is not the main one."
+    },
+    {
+      "propositionId": "lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9",
+      "inputSha256": "4ca27c44a7ad4126d023723a60af4d9ed5fc06c3ac93a133ff3b2db7933ceb08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 4 March 1975 after 21 August 2014 (not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "4ca27c44a7ad4126d023723a60af4d9ed5fc06c3ac93a133ff3b2db7933ceb08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 4 March 1975 sets the scope of the construction joint committee, which decides the collective agreements binding a Belgian construction company's manual workers.",
+        "blind": true
+      },
+      "notes": "The works listed in the action carry no carve-outs in art. 1. The carve-outs on other items are covered by lk-78649ed2. The quotes match."
+    },
+    {
+      "propositionId": "lk-67e95639-28d3-4660-bd83-c3159f4635fd",
+      "inputSha256": "ec2fcf8bf4d9e0347d46294e4f347df7a954bbc1e9736c92a2599e835a79c122",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 18 May 1973 (woodworking committee scope), for the border of point b)"
+      ],
+      "attestation": {
+        "propositionSha256": "ec2fcf8bf4d9e0347d46294e4f347df7a954bbc1e9736c92a2599e835a79c122",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 4 March 1975 sets the scope of the construction joint committee, which decides the collective agreements binding a Belgian construction company's manual workers.",
+        "blind": true
+      },
+      "notes": "Point b) and the occasional-builder extension, with its limit in time and to those workers, match art. 1."
+    },
+    {
+      "propositionId": "lk-78649ed2-bfa6-45ec-8e24-992c787ced06",
+      "inputSha256": "62568b3c18ad84f23f0b7908c283cff7053886bd53338340ee265bc4d316a1a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 7 May 2007 (logistics exclusion) in its original wording (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "62568b3c18ad84f23f0b7908c283cff7053886bd53338340ee265bc4d316a1a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 4 March 1975 sets the scope of the construction joint committee, which decides the collective agreements binding a Belgian construction company's manual workers.",
+        "blind": true
+      },
+      "notes": "The carve-outs match art. 1. The wholesale and waste-treatment exclusions are not listed here but are covered in lk-069f8763."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
