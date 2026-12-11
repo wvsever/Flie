@@ -2760,7 +2760,7 @@ Propositions: 6258. P0: 1335, P1: 1516, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-7eb9ae45-e540-4716-8705-ad7411eaf88f](lk-7eb9ae45-e540-4716-8705-ad7411eaf88f.json) | Royal decree no. 1 on VAT art. 12 (with art. 8 of the royal decree of 17 December 2025… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f290fec1-fd88-4011-9384-27a354280b22](lk-f290fec1-fd88-4011-9384-27a354280b22.json) | Royal decree no. 1 on VAT art. 13: a simplified invoice is allowed when the amount is at… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-644cebcc-c752-4eec-85fc-0829830115bf](lk-644cebcc-c752-4eec-85fc-0829830115bf.json) | Royal decree no. 1 on VAT art. 14: taxable persons keep accounts suited to their… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3286fe95-48b3-4249-875d-1d57c923554d](lk-3286fe95-48b3-4249-875d-1d57c923554d.json) | Royal decree no. 1 on VAT art. 15: book entries must rest on dated supporting documents… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3286fe95-48b3-4249-875d-1d57c923554d](lk-3286fe95-48b3-4249-875d-1d57c923554d.json) | Royal decree no. 1 on VAT art. 15: book entries must rest on dated supporting documents… | PROPOSED | ACTIVE |
 | [lk-274a43b0-ab6e-4d81-856e-1f95def255d2](lk-274a43b0-ab6e-4d81-856e-1f95def255d2.json) | Royal decree no. 1 on VAT art. 17 (with art. 6 of the royal decree of 17 December 2025)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c31b9dc1-f0e9-470b-8efa-4379cf9c49e0](lk-c31b9dc1-f0e9-470b-8efa-4379cf9c49e0.json) | Royal decree no. 1 on VAT art. 17bis (with art. 7 of the royal decree of 17 December… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2f38ff0a-fb8d-4f07-8e0a-0996a588c9b1](lk-2f38ff0a-fb8d-4f07-8e0a-0996a588c9b1.json) | Royal decree no. 1 on VAT art. 1: a taxable person must issue an invoice to a private… | RESEARCH_REVIEWED | ACTIVE |
@@ -2832,7 +2832,7 @@ Propositions: 6258. P0: 1335, P1: 1516, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-b4477854-c051-499f-8ed2-6c9db09540ee](lk-b4477854-c051-499f-8ed2-6c9db09540ee.json) | Rubric XXXII: 6% VAT applies to immovable work (and rubric XXXI § 3, 3° to 6° operations)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8769c1df-123f-476a-83c4-1e2c3800abe9](lk-8769c1df-123f-476a-83c4-1e2c3800abe9.json) | Rubric XXXIII: 6% VAT applies to immovable work (and rubric XXXI § 3, 3° to 6°… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-874b6806-1bae-4cb2-95ec-35eddef1c943](lk-874b6806-1bae-4cb2-95ec-35eddef1c943.json) | Rubric XXXVII from 1 January 2024 to 31 May 2024 (Act of 22 December 2023, historical)… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-2a54079a-88ee-4434-820a-5de1c195729e](lk-2a54079a-88ee-4434-820a-5de1c195729e.json) | Rubric XXXVII replaced from 29 July 2025 (Act of 18 July 2025, art. 53): the 6% sale of a… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2a54079a-88ee-4434-820a-5de1c195729e](lk-2a54079a-88ee-4434-820a-5de1c195729e.json) | Rubric XXXVII replaced from 29 July 2025 (Act of 18 July 2025, art. 53): the 6% sale of a… | PROPOSED | ACTIVE |
 | [lk-87eca3cb-f1a8-4866-b652-f33cd08f3571](lk-87eca3cb-f1a8-4866-b652-f33cd08f3571.json) | Rubric XXXVII transitional rule (historical): the former urban-area demolition-rebuild… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-48b177b4-479a-4123-899c-9115c414bd08](lk-48b177b4-479a-4123-899c-9115c414bd08.json) | Rubric XXXVII § 1: 6% VAT applies to demolishing a building and rebuilding a dwelling on… | PROPOSED | ACTIVE |
 | [lk-5fa860c0-9733-4295-870d-02999252b09c](lk-5fa860c0-9733-4295-870d-02999252b09c.json) | Rubric XXXVII § 2: 6% VAT applies to demolishing a building and rebuilding a dwelling on… | RESEARCH_REVIEWED | ACTIVE |
