@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-31d35d32-4684-4c76-8581-3f4028fef066",
   "kind": "financial",
-  "title": "Public contracts, part payment on suspension (royal decree of 14 January 2013, art. 66, § 2): when performance is suspended for at least thirty days by order or through the fault of the contracting authority, the contractor receives a part payment pro rata to the work done",
+  "title": "Public contracts, part payment on suspension (royal decree of 14 January 2013, art. 66, § 2): when performance is suspended for at least thirty days by order of the contracting authority or caused by it (door toedoen van de aanbesteder), the contractor receives a part payment pro rata to the work done",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-019a5498-2f02-43db-8529-6529811af2ee",
@@ -18,6 +18,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de uitvoering van de opdracht voor een periode van minstens dertig dagen wordt geschorst, ontvangt de opdrachtnemer een betaling in mindering naar rato van de uitgevoerde prestaties."
+    },
+    {
+      "id": "e2",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zijn de in dit besluit vermelde termijnen in dagen te begrijpen als termijnen in kalenderdagen, behoudens wanneer een termijn uitdrukkelijk in werkdagen is bepaald."
     }
   ],
   "actor": {
@@ -30,15 +40,15 @@
   },
   "conditions": [
     {
-      "text": "Performance of the contract is suspended for a period of at least thirty days, either by order of the contracting authority or through its fault (both alternatives suffice).",
+      "text": "Performance of the contract is suspended for a period of at least thirty days, either by order of the contracting authority or caused by it (door toedoen van de aanbesteder); either alternative suffices, and the text requires no fault of the authority.",
       "evidenceIds": ["e1"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Triggered once the suspension has lasted at least thirty days; whether these are calendar days was not checked against the decree's definitions.",
-      "evidenceIds": ["e1"]
+      "text": "Triggered once the suspension has lasted at least thirty days; under art. 4 of the decree these are calendar days, since art. 66, § 2 does not express the period in working days.",
+      "evidenceIds": ["e1", "e2"]
     }
   ],
   "quantities": [
@@ -49,6 +59,8 @@
   ],
   "limitations": [
     "LR5 improvement 2026-12-11: split from the compound record lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7, which a blind final review (ATOMICITY, MAJOR) found joined four independently amendable rules (art. 66 § 1 payment and claim, art. 66 § 2 part payment on suspension, art. 67 of the decree on advances and arts. 12/1 to 12/8 of the Public Procurement Act). This successor holds art. 66, § 2, an entitlement of its own that the original filed as an exception to the payment rule, based on the same archived passages; the original keeps its text, evidence and history.",
+    "LR5 improvement 2026-12-11: 'door toedoen van de aanbesteder' was rendered as 'through the fault of' the contracting authority; the text only requires that the authority caused the suspension, not fault, so the title and condition now read 'caused by it' (final review CONDITIONS, MAJOR).",
+    "LR5 improvement 2026-12-11: the thirty days are now stated as calendar days under art. 4 of the decree (evidence e2, operative text, passage p-2243daaf7e88c9c65cd0a3bc), replacing the 'not checked' wording. No French text of the decree is archived, so the French version was not compared.",
     "Source: royal decree of 14 January 2013 laying down the general implementing rules for public contracts (algemene uitvoeringsregels), archived Justel consolidated Dutch text ('Inwerkingtreding : 1 juli 2013'; text updated to 16 September 2024; amended by royal decrees of 2014, 2017, 2018, 2023 and 2024). The archived HTML renders legacy-encoded characters (§, °, é, ë) as U+FFFD; quotes avoid them. Amendments after 16 September 2024 and force on 9 December 2026 were not verified.",
     "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules. The decree's art. 5 and 6 were not quoted here.",
     "The quotation starts after 'Wanneer op bevel of door toedoen van de [1 aanbesteder]1,' because of the bracketed amendment marker; the full sentence is in passage p-22363f1786abe4bff8dd9257.",
