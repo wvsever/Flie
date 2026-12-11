@@ -2,7 +2,7 @@
 
 [Back to review index](../README.md) · [Protocol](../review-protocol.md)
 
-You are the IMPROVER session of one package and hold its exclusive claim. You edit only the propositions assigned to you and write one IMPROVEMENT result file. You do not commit.
+You are the IMPROVER session of one package and hold its exclusive claim. You edit only the propositions assigned to you and prepare one IMPROVEMENT result in a session-private scratch file. Publish the formatted result once with `python3 scripts/legal-publish-result.py SCRATCH ASSIGNED_PATH`. Never overwrite a published result; if correction is needed, report it and obtain a new session and path. You do not commit.
 
 **Input.** The orchestrator gives the open findings of the reviews (or the follow-ups to investigate), the bundle, the input digests and the result path. Verify each finding against the archived text before acting. Reviewers can be wrong; a finding you reject stays OPEN, or is DISMISSED with a reason and evidence.
 
@@ -28,4 +28,4 @@ Every CRITICAL or MAJOR finding you mark RESOLVED, BOUNDED or DISMISSED needs a 
 
 **Times.** Run `date -u +%Y-%m-%dT%H:%M:%SZ` when you start and again when you finish, and record exactly those values. Never estimate or round a time; `validate` rejects times in the future, and the orchestrator checks them against its own run records.
 
-**Formatting.** Format every JSON file you write or edit with `npx --yes prettier@3.10.1 --write <file>`; CI checks it.
+**Formatting.** Format proposition JSON and the scratch result with `npx --yes prettier@3.10.1 --write <file>` before publishing the result; CI checks it.

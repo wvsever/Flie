@@ -95,6 +95,28 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(self.rules(problems), ["a"])
         self.assertEqual(len(problems), 3)  # a.json edited, b.json renamed away (delete), c.json deleted
 
+    def test_trial_results_are_immutable_but_not_gate_improvements(self):
+        trial = pathlib.Path(guard.TRIALS) / "2026-12-11" / "results"
+        (self.root / trial).mkdir(parents=True)
+        self.write(trial / "original.json", result("trial", []))
+        d0 = digest(record(1))
+        self.base(record(1), results_={"r.json": result("r", [item(1, d0, d0)], phase="INITIAL_REVIEW")})
+        self.write(trial / "new.json", result("new trial", []))
+        self.commit()
+        self.assertEqual(self.check(), [])
+        self.write(trial / "original.json", result("overwritten", []))
+        self.commit()
+        self.assertEqual(self.rules(self.check()), ["a"])
+        self.git("reset", "-q", "--hard", "base")
+        edited = record(1, "improved")
+        self.prop(edited)
+        self.write(trial / "improvement.json", result("trial improvement", [item(1, d0, digest(edited))]))
+        self.commit()
+        self.assertEqual(self.rules(self.check()), ["c"])
+        (self.root / trial / "original.json").unlink()
+        self.commit()
+        self.assertEqual(self.rules(self.check()), ["a", "c"])
+
     def test_worktree_mode_sees_uncommitted_changes(self):
         self.base(record(1), results_={"a.json": result("a", [])})
         self.assertEqual(self.check(worktree=True), [])
