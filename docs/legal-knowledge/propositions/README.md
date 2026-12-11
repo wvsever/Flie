@@ -288,7 +288,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-2e634006-dfbf-4305-a627-793dff04b422](lk-2e634006-dfbf-4305-a627-793dff04b422.json) | Early termination of fixed-term contracts: indemnity up to double the notice pay; notice… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ac60b371-5051-41d9-8176-9572107a1d0a](lk-ac60b371-5051-41d9-8176-9572107a1d0a.json) | Electrical installation and lighting fitting fall under the metal committee only when the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c51b2965-6a0b-4883-a8c7-72f4e4777864](lk-c51b2965-6a0b-4883-a8c7-72f4e4777864.json) | Electronic meal vouchers granted from 1 January 2026: the EUR 6.91 amount in art. 38/1 §… | PROPOSED | ACTIVE |
-| [lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2](lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2.json) | Employability budget of EUR 1,800 for workers dismissed with at least 30 weeks' notice… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2](lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2.json) | Employability budget (EUR 1,800 base amount, indexed yearly) for workers dismissed by the… | PROPOSED | ACTIVE |
 | [lk-f412646f-964f-4f50-bfb7-511af6a0f6c9](lk-f412646f-964f-4f50-bfb7-511af6a0f6c9.json) | Employee duties: careful work at agreed time and place, follow instructions… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bd45fcae-a818-4a8a-9c71-895ba921368c](lk-bd45fcae-a818-4a8a-9c71-895ba921368c.json) | Employee liability limited to fraud, serious fault and habitual light fault; deductions… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-60c39269-9105-4655-8fa2-7c9115176ab7](lk-60c39269-9105-4655-8fa2-7c9115176ab7.json) | Employee may reclaim a transferred mobile number within one month after the contract ends | RESEARCH_REVIEWED | ACTIVE |
@@ -319,7 +319,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-aca9cdcf-6e41-4e10-8795-0f56f5b0a306](lk-aca9cdcf-6e41-4e10-8795-0f56f5b0a306.json) | FOD WASO guidance: part-time extra hours, when they open a right to an overtime premium… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-cdf16042-0bae-485c-9609-f7a238c273ed](lk-cdf16042-0bae-485c-9609-f7a238c273ed.json) | FOD WASO minimum-wage database (instruction): wages of PC 124 dredging, dump and… | PROPOSED | ACTIVE |
 | [lk-9cf39851-dd75-45ad-a20b-92193a11f351](lk-9cf39851-dd75-45ad-a20b-92193a11f351.json) | FOD WASO minimum-wage database (instruction, not law): PC 124 minimum hourly wages listed… | PROPOSED | ACTIVE |
-| [lk-c66770c6-cd4f-48cf-88e2-529996182bb1](lk-c66770c6-cd4f-48cf-88e2-529996182bb1.json) | Foster parents: absence of up to five days a year (King may raise to ten per family) | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c66770c6-cd4f-48cf-88e2-529996182bb1](lk-c66770c6-cd4f-48cf-88e2-529996182bb1.json) | Foster parents: right to absence for placement duties; the Act's 5 days a year must be… | PROPOSED | ACTIVE |
 | [lk-ec9b74cb-750b-47e4-bab8-a5a86df4da33](lk-ec9b74cb-750b-47e4-bab8-a5a86df4da33.json) | Foster-parent leave for long-term placements: up to six weeks plus phased extra weeks… | PROPOSED | ACTIVE |
 | [lk-74a993af-cb6c-414c-9b0d-39fcbb96a03c](lk-74a993af-cb6c-414c-9b0d-39fcbb96a03c.json) | Gazette deposit notice of 1 April 2026: PC 124 agreements of 5 February 2026 registered… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3c96b801-afdb-44a2-b792-8c48a0704b56](lk-3c96b801-afdb-44a2-b792-8c48a0704b56.json) | Generally binding collective agreement: the binding royal decree takes effect from the… | RESEARCH_REVIEWED | ACTIVE |
@@ -333,11 +333,11 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-6fc5fae8-b5e7-45e8-af87-c1b9d86b8a94](lk-6fc5fae8-b5e7-45e8-af87-c1b9d86b8a94.json) | Illness during annual holiday: employer owes normal pay for the coinciding days | RESEARCH_REVIEWED | ACTIVE |
 | [lk-86541588-24e4-4a89-8af1-bf61d911611e](lk-86541588-24e4-4a89-8af1-bf61d911611e.json) | Illness during annual holiday: request to keep holiday days is due at the latest with the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7e293d99-5592-4fee-b8ea-f24ea75483a6](lk-7e293d99-5592-4fee-b8ea-f24ea75483a6.json) | Illness during annual holiday: worker reports a stay address and always hands in a… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-743f70c5-4d32-4360-8d6f-678420f71758](lk-743f70c5-4d32-4360-8d6f-678420f71758.json) | Illness during annual holidays: always a medical certificate; normal pay for those days… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-743f70c5-4d32-4360-8d6f-678420f71758](lk-743f70c5-4d32-4360-8d6f-678420f71758.json) | Illness during annual holidays: always a medical certificate; normal pay for those days… | PROPOSED | ACTIVE |
 | [lk-aeb744d8-7a1a-4fd2-8f9c-ec2736536d37](lk-aeb744d8-7a1a-4fd2-8f9c-ec2736536d37.json) | In a transfer of an enterprise under judicial authority the transferee chooses which… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ab850b00-e2fa-46e0-9eea-1f608a7d744e](lk-ab850b00-e2fa-46e0-9eea-1f608a7d744e.json) | In the public reorganisation of large enterprises a reorganisation plan may not reduce or… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-5a9b2e15-d768-4124-95d3-d6ce682831ea](lk-5a9b2e15-d768-4124-95d3-d6ce682831ea.json) | Incapacity: inform the employer immediately and submit a medical certificate within two… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-970173de-ea33-4718-b95c-5d23cc163107](lk-970173de-ea33-4718-b95c-5d23cc163107.json) | Indemnity in lieu of notice equals current pay and benefits for the notice period, with… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-5a9b2e15-d768-4124-95d3-d6ce682831ea](lk-5a9b2e15-d768-4124-95d3-d6ce682831ea.json) | Incapacity: inform the employer immediately and submit a medical certificate within two… | PROPOSED | ACTIVE |
+| [lk-970173de-ea33-4718-b95c-5d23cc163107](lk-970173de-ea33-4718-b95c-5d23cc163107.json) | Indemnity in lieu of notice equals current pay and benefits for the notice period, with… | PROPOSED | ACTIVE |
 | [lk-0b0d6e78-56cf-4318-8c5a-3b84443ff9cf](lk-0b0d6e78-56cf-4318-8c5a-3b84443ff9cf.json) | Individual contract tacitly modified by a collective agreement stays unchanged after the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ecb35ede-df15-407e-b77d-40b916fa75a4](lk-ecb35ede-df15-407e-b77d-40b916fa75a4.json) | Individual derogations for child performers carry additional conditions on hours… | REJECTED | ACTIVE |
 | [lk-371f255e-45f2-42fe-afd7-792b08a1b634](lk-371f255e-45f2-42fe-afd7-792b08a1b634.json) | Institution confirms registered Dimona data within ten working days; uncontested within… | RESEARCH_REVIEWED | ACTIVE |
@@ -720,7 +720,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-54fce78e-6bc2-4c37-9332-48c6ed119245](lk-54fce78e-6bc2-4c37-9332-48c6ed119245.json) | Purpose of the 2023 change: settle white-collar departure holiday pay in line with art.… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-12652118-1aff-4fa8-9e1b-4f04c856b794](lk-12652118-1aff-4fa8-9e1b-4f04c856b794.json) | Quorum and unanimity for joint committee deliberations | REJECTED | ACTIVE |
 | [lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0](lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0.json) | Recognised temporary-work agencies pay the construction contributions for workers placed… | PROPOSED | ACTIVE |
-| [lk-4a87503f-a2c6-45c5-a806-049693287cd9](lk-4a87503f-a2c6-45c5-a806-049693287cd9.json) | Replacement contract for a suspended worker: written reason, identity and conditions by… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-4a87503f-a2c6-45c5-a806-049693287cd9](lk-4a87503f-a2c6-45c5-a806-049693287cd9.json) | Replacement contract for a suspended worker: written reason, identity and conditions by… | PROPOSED | ACTIVE |
 | [lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9](lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9.json) | Report to the King on the royal decree of 10 June 2001: the employer is the authentic… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07](lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07.json) | Report to the King: full removal from work for maternity protection keeps the 12-month… | PROPOSED | ACTIVE |
 | [lk-24edc851-3593-404e-9177-f4367515f921](lk-24edc851-3593-404e-9177-f4367515f921.json) | Retail Sunday work: 08:00 to noon in other retail shops; up to 39 Sundays a year in… | PROPOSED | ACTIVE |
@@ -853,7 +853,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-d56c9991-e973-482e-a213-5946826ecaba](lk-d56c9991-e973-482e-a213-5946826ecaba.json) | Special wage moderation contribution owed to RSZ on moderated wages during the moderation… | PROPOSED | ACTIVE |
 | [lk-1a8ff38e-abec-443a-af85-2af7d5816c8f](lk-1a8ff38e-abec-443a-af85-2af7d5816c8f.json) | Statutory notice periods by seniority (employer and employee notice), capped at 52 weeks… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-de593022-dac8-4286-97ca-44c8d7b64efb](lk-de593022-dac8-4286-97ca-44c8d7b64efb.json) | Student contract copy to the designated official within seven days unless the data were… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-d669b23c-e04d-46f2-95a1-aca2c01fd825](lk-d669b23c-e04d-46f2-95a1-aca2c01fd825.json) | Student contract notice periods: employer three days and student one day, or seven and… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-d669b23c-e04d-46f2-95a1-aca2c01fd825](lk-d669b23c-e04d-46f2-95a1-aca2c01fd825.json) | Student contract notice periods: employer three days and student one day, or seven and… | PROPOSED | ACTIVE |
 | [lk-e53ded3a-6476-4e41-b038-181dc63802c4](lk-e53ded3a-6476-4e41-b038-181dc63802c4.json) | Student contract: first three working days are probation; successive probation periods in… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ff95a101-97b7-423b-ac4e-0a917e9acce0](lk-ff95a101-97b7-423b-ac4e-0a917e9acce0.json) | Student employment contract in writing per student by the start of work, with mandatory… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6](lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6.json) | Students: extra Dimona data, including the workplace address replacing sending the… | RESEARCH_REVIEWED | ACTIVE |
