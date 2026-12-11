@@ -4,6 +4,7 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -11,11 +12,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
-# Select a conservative PR scope; main always runs full CI because passing main
-# commits are eligible for demo deployment. Preserve the required check name.
+# Select a conservative scope on PRs and pushes; manual dispatch runs full CI.
+# Demo deployment separately requires a successful full CI suite. Preserve the required check name.
 jobs:
   scope:
     name: Classify changes and check documentation
@@ -27,7 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '2' }}
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
       - name: Classify changes
