@@ -35,6 +35,8 @@ Follow the ordered tickets in the implementation plan. **Owner-directed stabiliz
 
 ## Follow-up findings
 
+- [Second spot-check of already-passed packages, 11 December 2026](passed-spot-check-2-2026-12-11.md): 3 of 184 more factory-ready records had a MAJOR defect (7 of 249, 2.8%, over both rounds, all P0); corrected and re-reviewed.
+
 - [Spot-check of already-passed packages, 11 December 2026](passed-spot-check-2026-12-11.md): 4 of 65 factory-ready records had a MAJOR defect; corrected and re-reviewed.
 
 - [Seven-record independent follow-up](independent-followup-2026-12-11.md): five additional corrections and two reconciled with the more recent main versions; final review pending.
