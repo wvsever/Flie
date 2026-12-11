@@ -77,3 +77,7 @@ The summary also groups runs by variant and role, with tokens per handed-over re
 | `--checks F` | Prints the entries of a `legal-factory.py precheck` file under **Checks run by the orchestrator**; reviewers copy them instead of running the checks. |
 | `--with-findings RESULT...` | Keeps only propositions that have a finding of any severity, or a blocked entry, at their current digest in the given review results, and names the ones left out. For improver bundles. |
 
+
+### No-overwrite publication
+
+Use `python3 scripts/legal-publish-result.py STAGING DESTINATION --package PACKAGE --phase PHASE --session SESSION` after formatting the private staged result. It checks the protocol and assigned identity, then publishes complete bytes using a same-directory temporary file and an exclusive hard link. Unsupported filesystems fail closed. An existing destination is never replaced. Git guard rule (a) also covers committed experimental result files below `review/trials/<trial>/results/`; those files still cannot supply improvement edges or gate evidence. Staging isolation and exclusive publication are orchestrator responsibilities. Tests: `python3 scripts/test-legal-publish-result.py` and `python3 scripts/test-legal-factory-guard.py`. Do not repair a published file in place; quarantine an invalid result through a separately documented incident and new session.
