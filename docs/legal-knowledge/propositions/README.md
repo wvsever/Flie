@@ -301,7 +301,6 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-267d0d16-dedc-4950-9b47-60cf7e3e4257](lk-267d0d16-dedc-4950-9b47-60cf7e3e4257.json) | Employer releasing a worker from work during notice must inform him in writing to… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68](lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68.json) | Employer that stops employing insured staff for at least a calendar quarter must notify… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c262bc5d-131c-4f9a-beb4-cc456398b539](lk-c262bc5d-131c-4f9a-beb4-cc456398b539.json) | Employer withholds the employee contribution at each wage payment and pays it to RSZ… | PROPOSED | ACTIVE |
-| [lk-9cadcb26-d791-40e3-82c3-62f6096c0b68](lk-9cadcb26-d791-40e3-82c3-62f6096c0b68.json) | Employers must comply with the decrees implementing the Act of 26 January 1951 on… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a](lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a.json) | Employers must keep the part-time control documents from the last mandatory entry until… | PROPOSED | ACTIVE |
 | [lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5](lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5.json) | Employers must publish part-time work schedules: keep a copy or extract of the part-time… | PROPOSED | ACTIVE |
 | [lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab](lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab.json) | Employers of part-time workers must keep a document recording every deviation from the… | PROPOSED | ACTIVE |
@@ -721,7 +720,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-4a87503f-a2c6-45c5-a806-049693287cd9](lk-4a87503f-a2c6-45c5-a806-049693287cd9.json) | Replacement contract for a suspended worker: written reason, identity and conditions by… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9](lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9.json) | Report to the King on the royal decree of 10 June 2001: the employer is the authentic… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07](lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07.json) | Report to the King: full removal from work for maternity protection keeps the 12-month… | PROPOSED | ACTIVE |
-| [lk-24edc851-3593-404e-9177-f4367515f921](lk-24edc851-3593-404e-9177-f4367515f921.json) | Retail Sunday work: 08:00 to noon in other retail shops; up to 39 Sundays a year in… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-24edc851-3593-404e-9177-f4367515f921](lk-24edc851-3593-404e-9177-f4367515f921.json) | Retail Sunday work: 08:00 to noon in other retail shops; up to 39 Sundays a year in… | PROPOSED | ACTIVE |
 | [lk-c0fe1091-ab57-4673-82f8-90c6bcf65f53](lk-c0fe1091-ab57-4673-82f8-90c6bcf65f53.json) | Royal decree 18 April 1974 art. 11: absences on the usual working day before or after a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-29e349ed-9058-46d9-b9e7-bf8926cee4be](lk-29e349ed-9058-46d9-b9e7-bf8926cee4be.json) | Royal decree 18 April 1974 art. 14: the employer still pays one public holiday falling… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5](lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5.json) | Royal decree 18 April 1974 art. 5: a worker paid by the piece or by the task receives for… | RESEARCH_REVIEWED | ACTIVE |
@@ -766,18 +765,18 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-22741d4b-a464-4839-a0a4-c3f626ea8cab](lk-22741d4b-a464-4839-a0a4-c3f626ea8cab.json) | Royal decree No. 5 of 23 October 1978, articles 4 to 6bis: the list of social documents | PROPOSED | ACTIVE |
 | [lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9](lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9.json) | Royal decree of 1 September 2024 (Gazette 7 January 2025) declares generally binding the… | PROPOSED | ACTIVE |
 | [lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1](lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1.json) | Royal decree of 10 June 2001 (uniform working-time definitions) art. 34bis: 'paternity or… | PROPOSED | ACTIVE |
-| [lk-83dfe980-c30e-483e-b95a-086a252d2f25](lk-83dfe980-c30e-483e-b95a-086a252d2f25.json) | Royal decree of 10 June 2001 art. 12: 'normal actual work' is contractual work paid at… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-83dfe980-c30e-483e-b95a-086a252d2f25](lk-83dfe980-c30e-483e-b95a-086a252d2f25.json) | Royal decree of 10 June 2001 art. 12: 'normal actual work' is contractual work paid at… | PROPOSED | ACTIVE |
 | [lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f](lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f.json) | Royal decree of 10 June 2001 art. 16: catch-up rest, including 'construction catch-up… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b](lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b.json) | Royal decree of 10 June 2001 art. 20: public holiday during the employment contract (paid… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b](lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b.json) | Royal decree of 10 June 2001 art. 20: public holiday during the employment contract (paid… | PROPOSED | ACTIVE |
 | [lk-e50aead9-0b34-4d1d-8eb4-3c99fe1bc804](lk-e50aead9-0b34-4d1d-8eb4-3c99fe1bc804.json) | Royal decree of 10 June 2001 art. 21: replacement day for a public holiday that falls on… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-486ae3d4-ff65-45b0-969e-d76bc17de046](lk-486ae3d4-ff65-45b0-969e-d76bc17de046.json) | Royal decree of 10 June 2001 art. 2: working-time data in hours, days and/or periods; a… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-7809be0b-4986-464f-ac4a-bcc279b400ca](lk-7809be0b-4986-464f-ac4a-bcc279b400ca.json) | Royal decree of 10 June 2001 art. 30: unpaid absence for incapacity for work or… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-486ae3d4-ff65-45b0-969e-d76bc17de046](lk-486ae3d4-ff65-45b0-969e-d76bc17de046.json) | Royal decree of 10 June 2001 art. 2: working-time data in hours, days and/or periods; a… | PROPOSED | ACTIVE |
+| [lk-7809be0b-4986-464f-ac4a-bcc279b400ca](lk-7809be0b-4986-464f-ac4a-bcc279b400ca.json) | Royal decree of 10 June 2001 art. 30: unpaid absence for incapacity for work or… | PROPOSED | ACTIVE |
 | [lk-c55d8418-e48e-475c-a095-feb18a8ac2e2](lk-c55d8418-e48e-475c-a095-feb18a8ac2e2.json) | Royal decree of 10 June 2001 art. 32: adapted work with loss of wage, as a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-cfdcc921-b497-4f0d-915d-88ced2d735ef](lk-cfdcc921-b497-4f0d-915d-88ced2d735ef.json) | Royal decree of 10 June 2001 art. 34bis: paternity or birth leave is the period of ten… | PROPOSED | SPLIT |
 | [lk-66714027-7f80-4cd2-945d-b04826de9e10](lk-66714027-7f80-4cd2-945d-b04826de9e10.json) | Royal decree of 10 June 2001 art. 40: unpaid absence while sitting as a social judge or… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7b9c29e6-c8f4-4a20-83d7-d614aa2883f8](lk-7b9c29e6-c8f4-4a20-83d7-d614aa2883f8.json) | Royal decree of 10 June 2001 art. 62: partial career break is the temporary reduction of… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c](lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c.json) | Royal decree of 10 June 2001 art. 69: its definitions replace, by operation of law… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b](lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b.json) | Royal decree of 10 June 2001: uniform working-time definitions for the employee… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b](lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b.json) | Royal decree of 10 June 2001: uniform working-time definitions for the employee… | PROPOSED | ACTIVE |
 | [lk-14c2e3bf-2b90-41b0-b00a-c1c54b66c47d](lk-14c2e3bf-2b90-41b0-b00a-c1c54b66c47d.json) | Royal decree of 16 April 1998 art. 1: definition of a work regime with night performances… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2f33f0a0-e7cb-49ff-8169-52aef548c277](lk-2f33f0a0-e7cb-49ff-8169-52aef548c277.json) | Royal decree of 16 April 1998 art. 2: mandatory topics of the consultation on introducing… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f](lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f.json) | Royal decree of 3 July 1996 (health insurance) art. 223bis: the worker on birth leave is… | PROPOSED | ACTIVE |
@@ -826,7 +825,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0](lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0.json) | RSZ royal decree 1969 arts. 43octies and 43decies: on request, RSZ may grant a payment… | PROPOSED | ACTIVE |
 | [lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73](lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73.json) | Scope of the Act of 6 April 1960 on the execution of construction works (arts. 1-3; royal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f](lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f.json) | Scope of the Employment Contracts Act: manual workers, white-collar employees, sales… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a](lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a.json) | Second shift-work exemption from paying over payroll withholding tax (Income Tax Code… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a](lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a.json) | Second shift-work exemption from paying over payroll withholding tax (Income Tax Code… | PROPOSED | ACTIVE |
 | [lk-f15c361a-df2c-4f84-be82-9d7db4a79987](lk-f15c361a-df2c-4f84-be82-9d7db4a79987.json) | Securex (secondary): workers need not work during a PC 124 collective holiday closure… | PROPOSED | ACTIVE |
 | [lk-2854b3fe-092b-43b2-b0d8-8599fbce8693](lk-2854b3fe-092b-43b2-b0d8-8599fbce8693.json) | Security deposits from employees only as a collective agreement allows; deposited within… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af](lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af.json) | Shift premium and night premium definitions for the withholding tax exemption for shift… | RESEARCH_REVIEWED | ACTIVE |
@@ -835,7 +834,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-b142ce78-f8e2-4431-973e-53baa9fdfe83](lk-b142ce78-f8e2-4431-973e-53baa9fdfe83.json) | Shortened notice periods: seven days for employee notice in reemployment programmes; at… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d5bd52f3-42dd-46f6-8dff-14b9cf419166](lk-d5bd52f3-42dd-46f6-8dff-14b9cf419166.json) | SIOD checklist 2026: conditions under which inspectors accept authorised absence | PROPOSED | ACTIVE |
 | [lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5](lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5.json) | Social Penal Code art. 156: an employer who, in breach of royal decree no. 213, has a… | PROPOSED | ACTIVE |
-| [lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63](lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63.json) | Social Penal Code art. 163: unlawful wage deductions punished at level 3, fine multiplied… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63](lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63.json) | Social Penal Code art. 163: unlawful wage deductions punished at level 3, fine multiplied… | PROPOSED | ACTIVE |
 | [lk-ba48a37d-152b-41f7-8455-d6961b84bf49](lk-ba48a37d-152b-41f7-8455-d6961b84bf49.json) | Social Penal Code art. 164: level 3 for not giving a pay slip at each final wage payment… | PROPOSED | ACTIVE |
 | [lk-c8bd5893-1177-4075-94ac-944be24cb219](lk-c8bd5893-1177-4075-94ac-944be24cb219.json) | Social Penal Code art. 166/1 (new): failure to grant due eco-cheques on time punished at… | PROPOSED | ACTIVE |
 | [lk-ea5cea5f-95d7-4333-8c60-11acd4743d89](lk-ea5cea5f-95d7-4333-8c60-11acd4743d89.json) | Social Penal Code, article 138: work beyond eight hours a day or 40 hours a week (level 2) | RESEARCH_REVIEWED | ACTIVE |
@@ -862,11 +861,11 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-f0e8b51a-2ffe-42a1-a785-579d82ffe94a](lk-f0e8b51a-2ffe-42a1-a785-579d82ffe94a.json) | Temporary Work Act art. 10bis: during the assignment the agency worker has access to the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f3611271-e3ab-4645-acf0-5525a8475811](lk-f3611271-e3ab-4645-acf0-5525a8475811.json) | Temporary Work Act art. 16: contract clauses forbidding an agency worker to be hired by… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ea436308-d21d-412c-b7c0-ca986c576a60](lk-ea436308-d21d-412c-b7c0-ca986c576a60.json) | Temporary Work Act art. 17: the agency-user contract must be in writing within seven… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d](lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d.json) | Temporary Work Act art. 1: temporary work means replacing a permanent worker, a temporary… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d](lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d.json) | Temporary Work Act art. 1: temporary work means replacing a permanent worker, a temporary… | PROPOSED | ACTIVE |
 | [lk-7617a483-8306-4b02-a0d1-0e82138c4c13](lk-7617a483-8306-4b02-a0d1-0e82138c4c13.json) | Temporary Work Act art. 20: the user and the agency worker are deemed bound by an… | PROPOSED | ACTIVE |
 | [lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae](lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae.json) | Temporary Work Act art. 21: agencies may make agency workers available to users, and… | PROPOSED | ACTIVE |
 | [lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f](lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f.json) | Temporary Work Act art. 23 (from 9 April 2018): provisions of collective labour… | PROPOSED | ACTIVE |
-| [lk-1a8dd339-ff40-47c9-9824-77aeb099ac62](lk-1a8dd339-ff40-47c9-9824-77aeb099ac62.json) | Temporary Work Act art. 4: a contract for temporary work must be in writing by the start… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1a8dd339-ff40-47c9-9824-77aeb099ac62](lk-1a8dd339-ff40-47c9-9824-77aeb099ac62.json) | Temporary Work Act art. 4: a contract for temporary work must be in writing by the start… | PROPOSED | ACTIVE |
 | [lk-24ca045a-49c6-4a52-8e8b-182f70caabc7](lk-24ca045a-49c6-4a52-8e8b-182f70caabc7.json) | Temporary Work Act art. 5: unless agreed otherwise, the first three working days are a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18](lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18.json) | Temporary Work Act art. 8: the temporary agency contract must be in writing (or… | REJECTED | ACTIVE |
 | [lk-e3535fea-65e8-49d5-842e-95019cfa7b82](lk-e3535fea-65e8-49d5-842e-95019cfa7b82.json) | Temporary Work Act art. 8bis: successive daily agency contracts at the same user are… | RESEARCH_REVIEWED | ACTIVE |
@@ -878,7 +877,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798](lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798.json) | Training repayment clause: written per worker by start of training, open-ended contracts… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1](lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1.json) | Transition path during notice: dismissed worker placed with a user-employer via an agency… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-efebddf2-3795-4da6-b062-6448ca7171e1](lk-efebddf2-3795-4da6-b062-6448ca7171e1.json) | Transitional designation of Constructiv's directors, chair and vice-chairs for 3 years… | REJECTED | ACTIVE |
-| [lk-24b4292e-4f85-4b5e-89da-835d975f72b3](lk-24b4292e-4f85-4b5e-89da-835d975f72b3.json) | Unemployment royal decree art. 152quater: an employer hiring a worker with activation… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-24b4292e-4f85-4b5e-89da-835d975f72b3](lk-24b4292e-4f85-4b5e-89da-835d975f72b3.json) | Unemployment royal decree art. 152quater: an employer hiring a worker with activation… | PROPOSED | ACTIVE |
 | [lk-36f92498-94d3-444c-9f92-1e626db6be3a](lk-36f92498-94d3-444c-9f92-1e626db6be3a.json) | Voluntary dissolution of Constructiv: joint committee appoints liquidators and allocates… | REJECTED | ACTIVE |
 | [lk-1e726090-8493-47b8-870d-a33168998cd6](lk-1e726090-8493-47b8-870d-a33168998cd6.json) | Voluntary extra benefits may not distinguish between employees of the same category… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e28fad42-2512-4d0b-b508-050150199e3f](lk-e28fad42-2512-4d0b-b508-050150199e3f.json) | Wage assignments made under consumer or mortgage credit agreements follow arts. 27-35 of… | RESEARCH_REVIEWED | ACTIVE |
@@ -888,7 +887,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be](lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be.json) | Wage Protection Act art. 23: only listed deductions (tax, social security, fines under… | PROPOSED | ACTIVE |
 | [lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64](lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64.json) | Wage Protection Act art. 36: employers must comply with the decrees implementing royal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5e1470a1-fe23-44cd-bae0-11b281316c46](lk-5e1470a1-fe23-44cd-bae0-11b281316c46.json) | Wage Protection Act art. 3: the employer may not restrict in any way the worker's freedom… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905](lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905.json) | Wage Protection Act art. 4: cash wages are paid in legal Belgian currency; for work… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905](lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905.json) | Wage Protection Act art. 4: wages in money (as opposed to in kind) are paid in legal… | PROPOSED | ACTIVE |
 | [lk-c20d2f0c-a3dc-4076-8657-4621c6776516](lk-c20d2f0c-a3dc-4076-8657-4621c6776516.json) | Wage Protection Act art. 5: wages are paid in scriptural money; cash payment only by… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-569ee0e7-91c7-4100-8451-1561735bebb5](lk-569ee0e7-91c7-4100-8451-1561735bebb5.json) | Wage Protection Act art. 6: part of the wage may be paid in kind only where customary… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03](lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03.json) | Wage Protection Act art. 9: wages are paid at least twice a month at most 16 days apart… | RESEARCH_REVIEWED | ACTIVE |
@@ -897,9 +896,9 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-41d3e82c-e754-44c3-b43d-2d1fee09b066](lk-41d3e82c-e754-44c3-b43d-2d1fee09b066.json) | Wage Protection Act arts. 1, 1bis and 2: scope (workers, apprentices and persons paid… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19](lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19.json) | Wage Protection Act arts. 13 and 14: wages are paid so the worker need not travel on a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-30491791-cb74-4e13-a1c7-a16fa35a6506](lk-30491791-cb74-4e13-a1c7-a16fa35a6506.json) | Wage Protection Act arts. 16 and 17: no one may hand over a worker's wage to, or have it… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1d464a31-d961-4a1a-bb96-94b8707180e4](lk-1d464a31-d961-4a1a-bb96-94b8707180e4.json) | Wage Protection Act arts. 19, 20 and 22: work measured by length, area or volume for pay… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3](lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3.json) | Wage Protection Act arts. 27 to 30: wage assignment needs a separate deed; the employer… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-142913a9-0634-4aa3-a4e1-80164f887643](lk-142913a9-0634-4aa3-a4e1-80164f887643.json) | Wage Protection Act arts. 31bis and 34bis: the assigning worker's declaration of… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1d464a31-d961-4a1a-bb96-94b8707180e4](lk-1d464a31-d961-4a1a-bb96-94b8707180e4.json) | Wage Protection Act arts. 19 and 20: work measured by length, area or volume for pay must… | PROPOSED | ACTIVE |
+| [lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3](lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3.json) | Wage Protection Act arts. 27 to 30: wage assignment needs a separate deed; the employer… | PROPOSED | ACTIVE |
+| [lk-142913a9-0634-4aa3-a4e1-80164f887643](lk-142913a9-0634-4aa3-a4e1-80164f887643.json) | Wage Protection Act arts. 31bis and 34bis: the assigning worker's declaration of… | PROPOSED | ACTIVE |
 | [lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4](lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4.json) | Wages can be assigned or seized only in slices: the net monthly amount up to a protected… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b1388be4-9947-404f-a859-d782b12fab45](lk-b1388be4-9947-404f-a859-d782b12fab45.json) | Wages of a minor are validly paid to the minor unless a parent or guardian has objected | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3](lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3.json) | Ways an employment contract ends: term, completion of work, will of a party, death of the… | RESEARCH_REVIEWED | ACTIVE |
@@ -914,18 +913,19 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4](lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4.json) | Wooden building products: woodworking committee for makers, but construction working… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d089d470-fc13-4907-9a6c-dc29d9598565](lk-d089d470-fc13-4907-9a6c-dc29d9598565.json) | Work bonus reduction of employee social security contributions split into parts A and B… | PROPOSED | ACTIVE |
 | [lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac](lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac.json) | Work Rules Act art. 11: with a works council, drafts of work rules are posted and… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0](lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0.json) | Work Rules Act art. 12: without a works council, draft work rules are posted with a… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-7adc52ab-5c89-44bd-9265-a70d04946de3](lk-7adc52ab-5c89-44bd-9265-a70d04946de3.json) | Work Rules Act art. 12quater: no dismissal for six months of a worker who entered… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6](lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6.json) | Work Rules Act art. 13: work rules and amendments are dated and signed by the employer… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb](lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb.json) | Work Rules Act art. 14: temporary changes of working-day start and end or breaks need no… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0](lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0.json) | Work Rules Act art. 12: without a works council, draft work rules are posted with a… | PROPOSED | ACTIVE |
+| [lk-7adc52ab-5c89-44bd-9265-a70d04946de3](lk-7adc52ab-5c89-44bd-9265-a70d04946de3.json) | Work Rules Act art. 12quater: no dismissal for six months of a worker who entered… | PROPOSED | ACTIVE |
+| [lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6](lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6.json) | Work Rules Act art. 13: work rules and amendments are dated and signed by the employer… | PROPOSED | ACTIVE |
+| [lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb](lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb.json) | Work Rules Act art. 14: temporary changes of working-day start and end or breaks made… | PROPOSED | ACTIVE |
+| [lk-9cadcb26-d791-40e3-82c3-62f6096c0b68](lk-9cadcb26-d791-40e3-82c3-62f6096c0b68.json) | Work Rules Act art. 20: employers must comply with the decrees implementing the Act of 26… | PROPOSED | ACTIVE |
 | [lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8](lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8.json) | Work Rules Act art. 4: every employer must draw up work rules; they bind employer and… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-429928d6-6cc8-4a85-93ea-a513fdabc641](lk-429928d6-6cc8-4a85-93ea-a513fdabc641.json) | Work Rules Act art. 6, § 1, 1°: variable part-time schedules are notified by a written… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-35b121b4-28a4-4735-8f67-c25f279fa0ba](lk-35b121b4-28a4-4735-8f67-c25f279fa0ba.json) | Work Rules Act art. 6, § 1, 1°: work rules must state the working hours or a framework of… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6](lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6.json) | Work Rules Act art. 6, § 1, 2° to 20°: further mandatory contents of the work rules (pay… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6](lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6.json) | Work Rules Act art. 6, § 1, 2° to 20°: further mandatory contents of the work rules (pay… | PROPOSED | ACTIVE |
 | [lk-88434593-6337-457f-91b4-3de21c9dd3c0](lk-88434593-6337-457f-91b4-3de21c9dd3c0.json) | Work Rules Act art. 6/1: work rules for flexitime (glijdend uurrooster) must state core… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-96e357b5-c507-470e-91e5-39b6c8f49c80](lk-96e357b5-c507-470e-91e5-39b6c8f49c80.json) | Work Rules Act art. 6/2: work rules for an alternating-week regime must set the average… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e8be9cca-d83c-4476-98b8-65ad54e11fde](lk-e8be9cca-d83c-4476-98b8-65ad54e11fde.json) | Work Rules Act arts. 1 to 3: the Act applies to employers and workers, including persons… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-ffd0e074-058b-4a32-af04-7b59c8050628](lk-ffd0e074-058b-4a32-af04-7b59c8050628.json) | Work Rules Act arts. 6/1 § 3, 12bis, 12ter and 12ter/1: collective agreements on night… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-ffd0e074-058b-4a32-af04-7b59c8050628](lk-ffd0e074-058b-4a32-af04-7b59c8050628.json) | Work Rules Act arts. 6/1 § 3, 12bis, 12ter and 12ter/1: collective agreements on night… | PROPOSED | ACTIVE |
 | [lk-6b68e949-2db0-47b8-b717-900467974ffb](lk-6b68e949-2db0-47b8-b717-900467974ffb.json) | Worker who was blue-collar earlier in the holiday service year: new white-collar employer… | PROPOSED | ACTIVE |
 | [lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba](lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba.json) | Working and rest time chapter does not apply to public-sector staff, family undertakings… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-72064e21-63f7-4e94-a74c-ea15809960af](lk-72064e21-63f7-4e94-a74c-ea15809960af.json) | Working-time chapter also excluded for homeworkers, doctors and aircrew, with royal power… | RESEARCH_REVIEWED | ACTIVE |
@@ -953,7 +953,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-0dae53ba-b891-4acc-917a-91bb5adc9269](lk-0dae53ba-b891-4acc-917a-91bb5adc9269.json) | Art. 30quinquies § 6: surcharge equal to the unpaid withholding, reduction and appeal… | PROPOSED | ACTIVE |
 | [lk-97ef1089-7ae4-4f10-90ef-001d107603b8](lk-97ef1089-7ae4-4f10-90ef-001d107603b8.json) | Art. 30quinquies § 8: declaration of removals activities to RSZ before start | RESEARCH_REVIEWED | ACTIVE |
 | [lk-219f41cb-f037-4619-a0e1-71faa4b464fc](lk-219f41cb-f037-4619-a0e1-71faa4b464fc.json) | Art. 30quinquies §§ 9-11: 5% sum for undeclared removals works, private-client exclusion… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c4ab9a63-bd18-429e-872e-edd801514b85](lk-c4ab9a63-bd18-429e-872e-edd801514b85.json) | Art. 30ter: 35% withholding, EUR 7,143 debt certificate and surcharge for designated… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c4ab9a63-bd18-429e-872e-edd801514b85](lk-c4ab9a63-bd18-429e-872e-edd801514b85.json) | Art. 30ter: 35% withholding, EUR 7,143 debt certificate and surcharge for designated… | PROPOSED | ACTIVE |
 | [lk-309c8e54-e915-4a12-980f-9b952e00bf34](lk-309c8e54-e915-4a12-980f-9b952e00bf34.json) | Art. 30ter: joint liability for social debts in activities designated by the King, capped… | PROPOSED | ACTIVE |
 | [lk-6269f266-f26d-419c-bed4-074fe42cdc1a](lk-6269f266-f26d-419c-bed4-074fe42cdc1a.json) | Bill text: 15% withholding for RSVZ on payments to contractors listed with self-employed… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-af28442c-efe7-45ce-b7b3-15ea6f595905](lk-af28442c-efe7-45ce-b7b3-15ea6f595905.json) | Calculation base for the construction team-work withholding exemption | PROPOSED | ACTIVE |
@@ -1220,7 +1220,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-85daf5d7-908f-4fa6-9771-a6f0d9d0e76d](lk-85daf5d7-908f-4fa6-9771-a6f0d9d0e76d.json) | NLC collective agreement no. 81, arts. 12 § 2, 15 and 16: individualisation is direct… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8164fa99-86e9-4bcc-ad15-621143253fd6](lk-8164fa99-86e9-4bcc-ad15-621143253fd6.json) | NLC collective agreement no. 81, arts. 4-6: control of online communication data is… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3e26750c-3862-4998-a4df-0f468e39f90d](lk-3e26750c-3862-4998-a4df-0f468e39f90d.json) | NLC collective agreement no. 81, arts. 7-10: an employer installing control of online… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-55446441-3bc1-49aa-aea7-039f6601394a](lk-55446441-3bc1-49aa-aea7-039f6601394a.json) | Psychosocial files stay confidential: prevention adviser and confidential person are… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-55446441-3bc1-49aa-aea7-039f6601394a](lk-55446441-3bc1-49aa-aea7-039f6601394a.json) | Psychosocial files stay confidential: prevention adviser and confidential person are… | PROPOSED | ACTIVE |
 | [lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728](lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728.json) | Royal decree 30 March 1967 art. 21, para. 2: employer keeps supporting documents for… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4859c3bd-3733-499e-996c-dfd98eca403a](lk-4859c3bd-3733-499e-996c-dfd98eca403a.json) | Royal decree of 8 August 1980, articles 22 to 25: keeping social documents for five years… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7](lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7.json) | RSVZ withholding database: data kept at most five years (royal decree no. 38 art. 15/1, §… | RESEARCH_REVIEWED | ACTIVE |
