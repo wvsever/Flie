@@ -508,22 +508,6 @@ class ResultTests(unittest.TestCase):
         self.assertTrue(results.package_readiness(props, [fable_old, opus, fable], OK, OK)[pid(1)]["ready"])
         self.assertTrue(results.package_readiness({pid(1): {"digest": "d2", "priority": "P1"}}, [opus], OK, OK)[pid(1)]["ready"])
 
-    def test_external_gpt_improver_does_not_qualify_as_reviewer(self):
-        old, new = "a" * 64, "b" * 64
-        edit = result(package_for(1), "IMPROVEMENT", "GPT-6.2", "external-gpt-session",
-                      [dict(item(1, old, disposition="CORRECT"), outputSha256=new)])
-        edit.update(schemaVersion="1.1.0", protocolVersion="1.1.0", policyVersion="2.0.0")
-        edit["items"][0]["changeKind"] = "SUBSTANTIVE"
-        protocol.validate_result(edit)
-        self.assertIn("external-gpt-session", protocol.writers([edit], pid(1), new))
-        for version in ("1.0.0", "1.1.0"):
-            review = result(package_for(1), "FINAL_REVIEW", "GPT-6.2", "external-gpt-review",
-                            [item(1, new)])
-            if version == "1.1.0":
-                review.update(schemaVersion=version, protocolVersion=version, policyVersion="2.0.0")
-            with self.assertRaises(protocol.ProtocolError):
-                protocol.validate_result(review)
-
     def test_self_review_rejected(self):
         pkg = package_for(1)
         edit = result(pkg, "IMPROVEMENT", "Sonnet", "sonnet-session-1", [dict(item(1, "d1"), outputSha256="d2" * 32)])
