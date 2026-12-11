@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-a585201b-fd68-4e71-9a52-7bec74379e87",
   "kind": "reference",
-  "title": "Asbestos FAQ (guidance, not law): a plumber, electrician, construction worker or handyman must always ascertain whether the material worked on contains asbestos, because even small works such as drilling or sawing cause exposure, and the works may not start until the relevant parts of the inventory are made available; in the Codex these duties lie on the employer of the outside undertaking (art. VI.3-10), not on its employees personally",
+  "title": "Asbestos FAQ (guidance, not law): a plumber, electrician, construction worker or handyman must always ascertain whether the material worked on contains asbestos, because even small works such as drilling or sawing cause exposure; when the works are carried out in a company (for an employer), they may not start until the relevant parts of that employer's inventory are made available; in the Codex these duties lie on the employer of the outside undertaking (art. VI.3-10), not on its employees personally, and the inventory request and no-start rule apply only to works for an employer, not to works for a self-employed person or a private individual",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
@@ -58,6 +58,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het is hem verboden de werkzaamheden aan te vatten, zolang de relevante delen van de inventaris hem niet ter beschikking zijn gesteld."
+    },
+    {
+      "id": "e6",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-15775ccd20faffdcf69643af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer u als werknemer van buitenaf in een bedrijf dergelijke werken moet uitvoeren"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-2d82f22ddfead13acfa39e12",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer hij deze werken voor een werkgever uitvoert vraagt hij aan deze werkgever de delen van de inventaris"
     }
   ],
   "actor": {
@@ -77,8 +97,8 @@
   "exceptions": [],
   "timing": [
     {
-      "text": "The works may not start as long as the relevant parts of the inventory have not been made available; in the Codex this prohibition binds the employer of the outside undertaking working for an employer.",
-      "evidenceIds": ["e3", "e5"]
+      "text": "Only for works carried out for an employer: the works may not start as long as the relevant parts of that employer's inventory have not been made available. In the FAQ the sentence closes the answer on working in a company (een bedrijf); in the Codex (art. VI.3-10 § 1) the inventory request and this prohibition bind the employer of the outside undertaking when it carries out the works for an employer. For works for a self-employed person or a private individual only the identification duty applies.",
+      "evidenceIds": ["e3", "e5", "e6", "e7"]
     }
   ],
   "quantities": [],
@@ -88,6 +108,7 @@
     "The FAQ's construction-year proportionality (for buildings built after 2001 a correct statement of the construction year normally suffices) is given for the employer's own inventory, not in this answer; whether it limits the identification steps of an outside employer is not stated and stays unknown.",
     "For Flie: a work order could record that the company checked for asbestos and holds the inventory extract before work starts; Flie does not decide whether material contains asbestos and never blocks check-in on it.",
     "LR5 improvement 2026-12-11: created as a successor of lk-981b0c8e-6d72-4e95-ae19-c053ca2d0b1e after the initial reviews run-lr5-opus-w2-053a-a and run-lr5-opus-w2-053a-b (ATOMICITY); claims re-read against the original passages cited here.",
+    "LR5 improvement 2026-12-11: after the final reviews run-lr5-opus-w2-finF3-a and run-lr5-opus-w2-finF3-b (SCOPE) the title limits the no-start rule to works for an employer (in a company), as art. VI.3-10 § 1, second and third sentences, does (e7); at a private individual's home or for a self-employed client the Codex sets only the identification duty. Reading: the FAQ's no-start sentence closes its paragraphs on working in a company (e6), and its separate answer on renovating a private home asks only for identification before the works.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "relationships": [
@@ -100,7 +121,7 @@
     {
       "type": "DEPENDS_ON",
       "target": "lk-c00e6613-0b49-4f7c-a7c4-3843a08623cf",
-      "evidenceIds": ["e4", "e5"],
+      "evidenceIds": ["e4", "e5", "e7"],
       "note": "The binding identification duty and no-start rule of art. VI.3-10 § 1 are recorded in the target; this record holds the FAQ's worker-level phrasing."
     }
   ],
