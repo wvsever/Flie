@@ -291,6 +291,9 @@ jobs:
       - name: Test legal knowledge candidate extraction
         run: python3 scripts/test-legal-knowledge.py
 
+      - name: Test legal context bundle
+        run: python3 scripts/test-legal-context.py
+
       - name: Test legal research review
         run: python3 scripts/test-legal-review.py
 
