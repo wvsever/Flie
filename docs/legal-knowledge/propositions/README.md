@@ -721,7 +721,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-4a87503f-a2c6-45c5-a806-049693287cd9](lk-4a87503f-a2c6-45c5-a806-049693287cd9.json) | Replacement contract for a suspended worker: written reason, identity and conditions by… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9](lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9.json) | Report to the King on the royal decree of 10 June 2001: the employer is the authentic… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07](lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07.json) | Report to the King: full removal from work for maternity protection keeps the 12-month… | PROPOSED | ACTIVE |
-| [lk-24edc851-3593-404e-9177-f4367515f921](lk-24edc851-3593-404e-9177-f4367515f921.json) | Retail Sunday work: 08:00 to noon in other retail shops; up to 39 Sundays a year in… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-24edc851-3593-404e-9177-f4367515f921](lk-24edc851-3593-404e-9177-f4367515f921.json) | Retail Sunday work: 08:00 to noon in other retail shops; up to 39 Sundays a year in… | PROPOSED | ACTIVE |
 | [lk-c0fe1091-ab57-4673-82f8-90c6bcf65f53](lk-c0fe1091-ab57-4673-82f8-90c6bcf65f53.json) | Royal decree 18 April 1974 art. 11: absences on the usual working day before or after a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-29e349ed-9058-46d9-b9e7-bf8926cee4be](lk-29e349ed-9058-46d9-b9e7-bf8926cee4be.json) | Royal decree 18 April 1974 art. 14: the employer still pays one public holiday falling… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5](lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5.json) | Royal decree 18 April 1974 art. 5: a worker paid by the piece or by the task receives for… | RESEARCH_REVIEWED | ACTIVE |
@@ -826,7 +826,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0](lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0.json) | RSZ royal decree 1969 arts. 43octies and 43decies: on request, RSZ may grant a payment… | PROPOSED | ACTIVE |
 | [lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73](lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73.json) | Scope of the Act of 6 April 1960 on the execution of construction works (arts. 1-3; royal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f](lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f.json) | Scope of the Employment Contracts Act: manual workers, white-collar employees, sales… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a](lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a.json) | Second shift-work exemption from paying over payroll withholding tax (Income Tax Code… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a](lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a.json) | Second shift-work exemption from paying over payroll withholding tax (Income Tax Code… | PROPOSED | ACTIVE |
 | [lk-f15c361a-df2c-4f84-be82-9d7db4a79987](lk-f15c361a-df2c-4f84-be82-9d7db4a79987.json) | Securex (secondary): workers need not work during a PC 124 collective holiday closure… | PROPOSED | ACTIVE |
 | [lk-2854b3fe-092b-43b2-b0d8-8599fbce8693](lk-2854b3fe-092b-43b2-b0d8-8599fbce8693.json) | Security deposits from employees only as a collective agreement allows; deposited within… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af](lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af.json) | Shift premium and night premium definitions for the withholding tax exemption for shift… | RESEARCH_REVIEWED | ACTIVE |
@@ -835,7 +835,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-b142ce78-f8e2-4431-973e-53baa9fdfe83](lk-b142ce78-f8e2-4431-973e-53baa9fdfe83.json) | Shortened notice periods: seven days for employee notice in reemployment programmes; at… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d5bd52f3-42dd-46f6-8dff-14b9cf419166](lk-d5bd52f3-42dd-46f6-8dff-14b9cf419166.json) | SIOD checklist 2026: conditions under which inspectors accept authorised absence | PROPOSED | ACTIVE |
 | [lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5](lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5.json) | Social Penal Code art. 156: an employer who, in breach of royal decree no. 213, has a… | PROPOSED | ACTIVE |
-| [lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63](lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63.json) | Social Penal Code art. 163: unlawful wage deductions punished at level 3, fine multiplied… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63](lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63.json) | Social Penal Code art. 163: unlawful wage deductions punished at level 3, fine multiplied… | PROPOSED | ACTIVE |
 | [lk-ba48a37d-152b-41f7-8455-d6961b84bf49](lk-ba48a37d-152b-41f7-8455-d6961b84bf49.json) | Social Penal Code art. 164: level 3 for not giving a pay slip at each final wage payment… | PROPOSED | ACTIVE |
 | [lk-c8bd5893-1177-4075-94ac-944be24cb219](lk-c8bd5893-1177-4075-94ac-944be24cb219.json) | Social Penal Code art. 166/1 (new): failure to grant due eco-cheques on time punished at… | PROPOSED | ACTIVE |
 | [lk-ea5cea5f-95d7-4333-8c60-11acd4743d89](lk-ea5cea5f-95d7-4333-8c60-11acd4743d89.json) | Social Penal Code, article 138: work beyond eight hours a day or 40 hours a week (level 2) | RESEARCH_REVIEWED | ACTIVE |
@@ -862,11 +862,11 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-f0e8b51a-2ffe-42a1-a785-579d82ffe94a](lk-f0e8b51a-2ffe-42a1-a785-579d82ffe94a.json) | Temporary Work Act art. 10bis: during the assignment the agency worker has access to the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f3611271-e3ab-4645-acf0-5525a8475811](lk-f3611271-e3ab-4645-acf0-5525a8475811.json) | Temporary Work Act art. 16: contract clauses forbidding an agency worker to be hired by… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ea436308-d21d-412c-b7c0-ca986c576a60](lk-ea436308-d21d-412c-b7c0-ca986c576a60.json) | Temporary Work Act art. 17: the agency-user contract must be in writing within seven… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d](lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d.json) | Temporary Work Act art. 1: temporary work means replacing a permanent worker, a temporary… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d](lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d.json) | Temporary Work Act art. 1: temporary work means replacing a permanent worker, a temporary… | PROPOSED | ACTIVE |
 | [lk-7617a483-8306-4b02-a0d1-0e82138c4c13](lk-7617a483-8306-4b02-a0d1-0e82138c4c13.json) | Temporary Work Act art. 20: the user and the agency worker are deemed bound by an… | PROPOSED | ACTIVE |
 | [lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae](lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae.json) | Temporary Work Act art. 21: agencies may make agency workers available to users, and… | PROPOSED | ACTIVE |
 | [lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f](lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f.json) | Temporary Work Act art. 23 (from 9 April 2018): provisions of collective labour… | PROPOSED | ACTIVE |
-| [lk-1a8dd339-ff40-47c9-9824-77aeb099ac62](lk-1a8dd339-ff40-47c9-9824-77aeb099ac62.json) | Temporary Work Act art. 4: a contract for temporary work must be in writing by the start… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1a8dd339-ff40-47c9-9824-77aeb099ac62](lk-1a8dd339-ff40-47c9-9824-77aeb099ac62.json) | Temporary Work Act art. 4: a contract for temporary work must be in writing by the start… | PROPOSED | ACTIVE |
 | [lk-24ca045a-49c6-4a52-8e8b-182f70caabc7](lk-24ca045a-49c6-4a52-8e8b-182f70caabc7.json) | Temporary Work Act art. 5: unless agreed otherwise, the first three working days are a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18](lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18.json) | Temporary Work Act art. 8: the temporary agency contract must be in writing (or… | REJECTED | ACTIVE |
 | [lk-e3535fea-65e8-49d5-842e-95019cfa7b82](lk-e3535fea-65e8-49d5-842e-95019cfa7b82.json) | Temporary Work Act art. 8bis: successive daily agency contracts at the same user are… | RESEARCH_REVIEWED | ACTIVE |
@@ -878,7 +878,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798](lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798.json) | Training repayment clause: written per worker by start of training, open-ended contracts… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1](lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1.json) | Transition path during notice: dismissed worker placed with a user-employer via an agency… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-efebddf2-3795-4da6-b062-6448ca7171e1](lk-efebddf2-3795-4da6-b062-6448ca7171e1.json) | Transitional designation of Constructiv's directors, chair and vice-chairs for 3 years… | REJECTED | ACTIVE |
-| [lk-24b4292e-4f85-4b5e-89da-835d975f72b3](lk-24b4292e-4f85-4b5e-89da-835d975f72b3.json) | Unemployment royal decree art. 152quater: an employer hiring a worker with activation… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-24b4292e-4f85-4b5e-89da-835d975f72b3](lk-24b4292e-4f85-4b5e-89da-835d975f72b3.json) | Unemployment royal decree art. 152quater: an employer hiring a worker with activation… | PROPOSED | ACTIVE |
 | [lk-36f92498-94d3-444c-9f92-1e626db6be3a](lk-36f92498-94d3-444c-9f92-1e626db6be3a.json) | Voluntary dissolution of Constructiv: joint committee appoints liquidators and allocates… | REJECTED | ACTIVE |
 | [lk-1e726090-8493-47b8-870d-a33168998cd6](lk-1e726090-8493-47b8-870d-a33168998cd6.json) | Voluntary extra benefits may not distinguish between employees of the same category… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e28fad42-2512-4d0b-b508-050150199e3f](lk-e28fad42-2512-4d0b-b508-050150199e3f.json) | Wage assignments made under consumer or mortgage credit agreements follow arts. 27-35 of… | RESEARCH_REVIEWED | ACTIVE |
@@ -888,7 +888,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be](lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be.json) | Wage Protection Act art. 23: only listed deductions (tax, social security, fines under… | PROPOSED | ACTIVE |
 | [lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64](lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64.json) | Wage Protection Act art. 36: employers must comply with the decrees implementing royal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5e1470a1-fe23-44cd-bae0-11b281316c46](lk-5e1470a1-fe23-44cd-bae0-11b281316c46.json) | Wage Protection Act art. 3: the employer may not restrict in any way the worker's freedom… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905](lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905.json) | Wage Protection Act art. 4: cash wages are paid in legal Belgian currency; for work… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905](lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905.json) | Wage Protection Act art. 4: wages in money (as opposed to in kind) are paid in legal… | PROPOSED | ACTIVE |
 | [lk-c20d2f0c-a3dc-4076-8657-4621c6776516](lk-c20d2f0c-a3dc-4076-8657-4621c6776516.json) | Wage Protection Act art. 5: wages are paid in scriptural money; cash payment only by… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-569ee0e7-91c7-4100-8451-1561735bebb5](lk-569ee0e7-91c7-4100-8451-1561735bebb5.json) | Wage Protection Act art. 6: part of the wage may be paid in kind only where customary… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03](lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03.json) | Wage Protection Act art. 9: wages are paid at least twice a month at most 16 days apart… | RESEARCH_REVIEWED | ACTIVE |
@@ -897,9 +897,9 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-41d3e82c-e754-44c3-b43d-2d1fee09b066](lk-41d3e82c-e754-44c3-b43d-2d1fee09b066.json) | Wage Protection Act arts. 1, 1bis and 2: scope (workers, apprentices and persons paid… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19](lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19.json) | Wage Protection Act arts. 13 and 14: wages are paid so the worker need not travel on a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-30491791-cb74-4e13-a1c7-a16fa35a6506](lk-30491791-cb74-4e13-a1c7-a16fa35a6506.json) | Wage Protection Act arts. 16 and 17: no one may hand over a worker's wage to, or have it… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1d464a31-d961-4a1a-bb96-94b8707180e4](lk-1d464a31-d961-4a1a-bb96-94b8707180e4.json) | Wage Protection Act arts. 19, 20 and 22: work measured by length, area or volume for pay… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3](lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3.json) | Wage Protection Act arts. 27 to 30: wage assignment needs a separate deed; the employer… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-142913a9-0634-4aa3-a4e1-80164f887643](lk-142913a9-0634-4aa3-a4e1-80164f887643.json) | Wage Protection Act arts. 31bis and 34bis: the assigning worker's declaration of… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1d464a31-d961-4a1a-bb96-94b8707180e4](lk-1d464a31-d961-4a1a-bb96-94b8707180e4.json) | Wage Protection Act arts. 19, 20 and 22: work measured by length, area or volume for pay… | PROPOSED | ACTIVE |
+| [lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3](lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3.json) | Wage Protection Act arts. 27 to 30: wage assignment needs a separate deed; the employer… | PROPOSED | ACTIVE |
+| [lk-142913a9-0634-4aa3-a4e1-80164f887643](lk-142913a9-0634-4aa3-a4e1-80164f887643.json) | Wage Protection Act arts. 31bis and 34bis: the assigning worker's declaration of… | PROPOSED | ACTIVE |
 | [lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4](lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4.json) | Wages can be assigned or seized only in slices: the net monthly amount up to a protected… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b1388be4-9947-404f-a859-d782b12fab45](lk-b1388be4-9947-404f-a859-d782b12fab45.json) | Wages of a minor are validly paid to the minor unless a parent or guardian has objected | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3](lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3.json) | Ways an employment contract ends: term, completion of work, will of a party, death of the… | RESEARCH_REVIEWED | ACTIVE |
