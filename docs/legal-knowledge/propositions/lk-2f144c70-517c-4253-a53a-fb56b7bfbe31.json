@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1.0",
   "id": "lk-2f144c70-517c-4253-a53a-fb56b7bfbe31",
-  "kind": "obligation",
-  "title": "Mijn VerbouwPremie / Mijn VerbouwLening contractor information sheet (published 1 June 2026): invoices are needed to have a renovation loan paid out and to apply for the premium, for which they may be at most two years old and at least EUR 1,000 excluding VAT; the invoice must state the contractor's address, company data and VAT number, invoice number and date, site address and customer contact data, prices excluding and including VAT, the technical and energy properties of the materials or installation as specified per category and the renovated areas; where details cannot be included the invoice refers to the detailed quote by number and date, and the premium application must always be accompanied by correctly completed contractor certificates",
+  "kind": "threshold",
+  "title": "Mijn VerbouwPremie eligibility of the applicant's invoices: under the Besluit Vlaamse Codex Wonen van 2021 (art. 5.189, § 6 and art. 5.191, § 1, from 1 January 2026) and, for its listed energy premiums, the Energiebesluit (art. 6.4.1/6, § 5), the eligible investment is at least EUR 1,000 excluding VAT per category of works (not per invoice), invoices may be dated at most two years (24 months) before the application date (for works on the common parts of an apartment building, before the application of the association of co-owners, art. 5.191, § 5), the premium is applied for only after the works are carried out (Codex art. 5.190, § 1) or the final invoice is drawn up (Energiebesluit), and invoices already used for an earlier allowance are excluded (Codex art. 5.194); the application contains copies of the invoices and a contractor certificate on the works (single-desk decree of 4 February 2022, art. 3, second paragraph), and for applications from 1 March 2026 the application form, the contractor's completed and signed certificate, the invoices and other evidence together contain at least the particulars the ministerial decree of 25 February 2026 lists per category (arts. 3 and 6); the contractor information sheet of 1 June 2026 (agency guidance, not law) lists the items the agency expects on the invoice and the reference to the detailed quote where details do not fit",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -148,47 +148,368 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De facturen mogen weliswaar niet ouder zijn dan 2 jaar op de datum van de premieaanvraag."
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-6bd16e53a7ef76b59c53ff96",
+      "versionId": "1535853",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Het in aanmerking te nemen investeringsbedrag is de kostprijs van de werken, exclusief btw, zoals vermeld op de facturen, vermeld in artikel 5.191, § 1 en bedraagt minstens 1.000 euro, exclusief btw, per categorie van werkzaamheden, vermeld in paragraaf 2."
+    },
+    {
+      "id": "e16",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-ae008a4f13c92912eeb01d14",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Het bedrag van de tegemoetkoming wordt berekend op basis van de facturen die daarvoor voorgelegd zijn op naam van de aanvrager of de meerderjarige persoon of personen met wie de aanvrager samenwoont, of de woonmaatschappij, en die niet dateren van meer dan twee jaar voor de aanvraagdatum, noch van na de aanvraagdatum."
+    },
+    {
+      "id": "e17",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-ae008a4f13c92912eeb01d14",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "werkzaamheden die uitgevoerd zijn door een aannemer die daarvoor facturen afgeeft conform het koninklijk besluit nr. 1 van 29 december 1992 met betrekking tot de regeling voor de voldoening van de belasting over de toegevoegde waarde"
+    },
+    {
+      "id": "e18",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-ae008a4f13c92912eeb01d14",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De facturen bevatten voldoende informatie over de juiste aard en omvang van de werkzaamheden."
+    },
+    {
+      "id": "e19",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2a1acc49ff737f3dd350cc60",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "De premies, vermeld in artikel 6.4.1/1, 6.4.1/1/1, 6.4.1/5 en 6.4.1/5/1, kunnen alleen worden uitbetaald voor facturen die zijn gedateerd in de periode van 24 maanden die voorafgaan aan de aanvraagdatum."
+    },
+    {
+      "id": "e20",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2a1acc49ff737f3dd350cc60",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "Het in aanmerking komend investeringsbedrag bedraagt minstens 1000 euro, exclusief btw, per categorie van energiebesparende werkzaamheden, vermeld in artikel 6.4.1/1, 6.4.1/1/1, 6.4.1/5 en 6.4.1/5/1."
+    },
+    {
+      "id": "e21",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-ae008a4f13c92912eeb01d14",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "of op werkzaamheden uitgevoerd door een dienst die erkend is voor de lokale diensteneconomie conform artikel 4 van het decreet van 22 december 2006 houdende de lokale diensteneconomie"
+    },
+    {
+      "id": "e22",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-ae008a4f13c92912eeb01d14",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "de aankoop van materialen of uitrustingsgoederen die de aanvrager zelf heeft verwerkt of geplaatst voor werkzaamheden uit te voeren in de categorieën, vermeld in artikel 5.189, § 2, eerste lid, 6°"
+    },
+    {
+      "id": "e23",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-35edb1bf69889c5331b2f853",
+      "versionId": "1535853",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Voor de werkzaamheden, vermeld in paragraaf 2, eerste lid, 1° tot en met 6°, die worden uitgevoerd in een appartementsgebouw en betrekking hebben op de gemeenschappelijke delen, kan de aanvrager een tegemoetkoming aanvragen conform artikel 5.191, §5."
+    },
+    {
+      "id": "e24",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "die worden uitgevoerd aan de gemeenschappelijke delen in een appartementsgebouw, dient eerst de vereniging van mede-eigenaars de aanvraag in bij het unieke loket."
+    },
+    {
+      "id": "e25",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De vereniging van mede-eigenaars voegt alle facturen bij de aanvraag die betrekking hebben op de werkzaamheden, vermeld in artikel 5.189, §2, eerste lid, 1° tot en met 6°, die worden uitgevoerd aan de gemeenschappelijke delen en die niet dateren van meer dan twee jaar voor de aanvraagdatum, noch van na de aanvraagdatum van de aanvraag van de vereniging van mede-eigenaars."
+    },
+    {
+      "id": "e26",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Als er voor het appartementsgebouw geen vereniging van mede-eigenaars werd opgericht, wordt de aanvraag, vermeld in het eerste lid, ingediend door één individuele investeerder, vermeld in artikel 1.1.1, §2, 55/1° van het Energiebesluit van 19 november 2010, samen met het schriftelijk akkoord van alle eigenaars van het appartementsgebouw."
+    },
+    {
+      "id": "e27",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De aanvrager kan uiterlijk twee jaar na de datum van deze melding een aanvraag indienen bij het unieke loket voor de werkzaamheden aan de gemeenschappelijke delen in een appartementsgebouw waar de premiewoning deel van uitmaakt."
+    },
+    {
+      "id": "e28",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "In afwijking van paragraaf 1, zal de tegemoetkoming die wordt toegekend aan de aanvrager, voor de werkzaamheden, vermeld in het eerste lid, die worden uitgevoerd aan de gemeenschappelijke delen, berekend worden op basis van de in aanmerking genomen facturen, gevoegd bij de aanvraag, vermeld in het eerste lid."
+    },
+    {
+      "id": "e29",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De tegemoetkoming die wordt toegekend aan de aanvrager, wordt beperkt overeenkomstig het proportionele aandeel dat de premiewoning heeft in de gemeenschappelijke delen van het appartementsgebouw."
+    },
+    {
+      "id": "e30",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-2a1acc49ff737f3dd350cc60",
+      "versionId": "1527401",
+      "versionStart": "2025-07-01",
+      "versionEnd": "2026-12-31",
+      "quote": "De premies, vermeld in artikel 6.4.1/1 tot en met 6.4.1/5/2, § 1, kunnen pas worden aangevraagd nadat de eindfactuur voor de uitgevoerde werkzaamheden is opgemaakt."
+    },
+    {
+      "id": "e31",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-ac52bfad5e28fefa8e518381",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De aanvragen, vermeld in artikel 1, bevatten:"
+    },
+    {
+      "id": "e32",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-ac52bfad5e28fefa8e518381",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een gedetailleerde opsomming van de uitgevoerde werkzaamheden;"
+    },
+    {
+      "id": "e33",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-ac52bfad5e28fefa8e518381",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een kopie van de facturen die betrekking hebben op de in aanmerking komende investeringskosten;"
+    },
+    {
+      "id": "e34",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-ac52bfad5e28fefa8e518381",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een attest van de aannemer over de uitgevoerde werkzaamheden;"
+    },
+    {
+      "id": "e35",
+      "sourceId": "flemish-single-desk-premiums-decree-2022-02-04",
+      "sourceSha256": "45e5fcbea196fb32ebf81778849327194cc624bbb96465dd22c3c6557c9ada0b",
+      "passageId": "p-ac52bfad5e28fefa8e518381",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "alle bewijsstukken die opgelegd zijn door de Vlaamse minister, bevoegd voor de energie, en de Vlaamse minister, bevoegd voor het woonbeleid;"
+    },
+    {
+      "id": "e36",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-5a70408ba277ba7fcefa3b02",
+      "versionId": "1539777",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "h) het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken, vermeld in artikel 3, tweede lid, 7°, van het besluit van de Vlaamse Regering van 4 februari 2022 tot oprichting van een uniek loket voor de aanvraag en behandeling van bepaalde woon- en energiepremies en tot wijziging van het Energiebesluit van 19 november 2010 en het Besluit Vlaamse Codex Wonen van 2021, bevatten samen minstens:"
+    },
+    {
+      "id": "e37",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-c74da19f7d08e35c0cc05983",
+      "versionId": "1539780",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "p) het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken, vermeld in artikel 3, tweede lid, 7°, van het besluit van de Vlaamse Regering van 4 februari 2022 tot oprichting van een uniek loket voor de aanvraag en behandeling van bepaalde woon- en energiepremies en tot wijziging van het Energiebesluit van 19 november 2010 en het Besluit Vlaamse Codex Wonen van 2021, bevatten samen minstens:"
+    },
+    {
+      "id": "e38",
+      "sourceId": "mvp-technical-ministerial-decree-2026",
+      "sourceSha256": "905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436",
+      "passageId": "p-785b981678b3fbf508619d1c",
+      "versionId": "1539782",
+      "versionStart": "2026-03-01",
+      "versionEnd": "",
+      "quote": "De bepalingen van het ministerieel besluit van 26 juni 2025 tot vaststelling van de nadere regels en technische vereisten, vermeld in artikels 6.4.1/1, 6.4.1/1/1, 6.4.1/5, 6.4.1/1/4 en 6.4.1/5/1 van het Energiebesluit van 19 november 2010 blijven van toepassing op de premie-aanvragen die zijn aangevraagd voor 1 maart 2026."
+    },
+    {
+      "id": "e39",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-a123eb0f3464e53b694472de",
+      "versionId": "1527421",
+      "versionStart": "2025-07-01",
+      "versionEnd": "",
+      "quote": "§ 1. De aanvraag van de tegemoetkoming wordt ingediend na de uitvoering van de werkzaamheden, vermeld in artikel 5.189, § 2, eerste lid, 1° tot en met 6°, bij het unieke loket."
+    },
+    {
+      "id": "e40",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-06b96f6f112cc5194a622f67",
+      "versionId": "1527425",
+      "versionStart": "2025-07-01",
+      "versionEnd": "",
+      "quote": "Facturen, of gedeelten van facturen, die in aanmerking genomen zijn om een tegemoetkoming conform dit hoofdstuk van dit besluit, en artikel 6.4.1/1 van het Energiebesluit van 19 november 2010, zoals van kracht vóór 1 juli 2025, en artikel 6.4.1/9 van het voormelde besluit, te berekenen en waarbij de aanvraag is ingediend vóór 1 juli 2025, komen niet in aanmerking voor een tegemoetkoming conform dit hoofdstuk."
+    },
+    {
+      "id": "e41",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-06b96f6f112cc5194a622f67",
+      "versionId": "1527425",
+      "versionStart": "2025-07-01",
+      "versionEnd": "",
+      "quote": "Facturen, of gedeelten van facturen, die in aanmerking genomen zijn om een tegemoetkoming conform hoofdstuk 2, te berekenen, komen niet in aanmerking voor een tegemoetkoming conform dit hoofdstuk."
     }
   ],
   "actor": {
-    "text": "The contractor invoicing works for which its customer applies for Mijn VerbouwPremie or Mijn VerbouwLening.",
-    "evidenceIds": ["e3"]
+    "text": "The applicant for Mijn VerbouwPremie (and, per the agency's guidance, for a Mijn VerbouwLening payout), whose application rests on invoices issued by the contractor; the contractor supplies the invoices and certificates but is not the addressee of these conditions.",
+    "evidenceIds": ["e16", "e1", "e3"]
   },
   "action": {
-    "text": "Issues an invoice stating the mandatory items the sheet lists, and refers to the detailed quote by number and date where the invoice cannot hold the details.",
-    "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"]
+    "text": "Supports the premium application with invoices that meet the eligibility conditions: under the Besluit Vlaamse Codex Wonen van 2021, invoices in the name of the applicant (or of a cohabiting adult or the housing company), issued by a contractor in accordance with royal decree no. 1 and with enough information on the nature and extent of the works (the contractor route is one of the alternatives of art. 5.191, § 1, second paragraph; the others archived are works by a service recognised for the local service economy and, for the category of art. 5.189, § 2, first paragraph, 6°, materials or equipment the applicant processed or installed himself); under the agency's guidance (not law), invoices stating the items the information sheet lists, or referring to the detailed quote by number and date where they cannot.",
+    "evidenceIds": [
+      "e16",
+      "e17",
+      "e18",
+      "e21",
+      "e22",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9",
+      "e10",
+      "e11"
+    ]
   },
   "conditions": [
     {
-      "text": "Invoices are needed to have (part of) a Mijn VerbouwLening paid out and to apply for Mijn VerbouwPremie.",
+      "text": "Binding: under art. 6.4.1/6, § 5, first paragraph of the Energiebesluit (version 1 July 2025 to 31 December 2026) the premiums of arts. 6.4.1/1 to 6.4.1/5/2, § 1 can be applied for only after the final invoice for the works performed has been drawn up.",
+      "evidenceIds": ["e30"]
+    },
+    {
+      "text": "Agency guidance (not law): invoices are needed to have (part of) a Mijn VerbouwLening paid out and to apply for Mijn VerbouwPremie.",
       "evidenceIds": ["e1", "e2"]
     },
     {
-      "text": "Insulation, glazing or asbestos removal costs are split, as far as possible, from other renovation work within one category of works.",
+      "text": "Agency guidance (not law): insulation, glazing or asbestos removal costs are split, as far as possible, from other renovation work within one category of works.",
       "evidenceIds": ["e13"]
     },
     {
-      "text": "The premium application must always be accompanied by one or more correctly completed contractor certificates.",
-      "evidenceIds": ["e12"]
+      "text": "Binding: under art. 3, second paragraph of the single-desk decree of 4 February 2022 (version after BVR of 23 May 2025), every application for the premiums and allowances of its art. 1 contains, among other documents, a detailed list of the works carried out (2°), a copy of the invoices for the eligible investment costs (3°), a certificate of the contractor on the works carried out (4°) and all evidence imposed by the Flemish ministers for energy and housing (7°). The information sheet's statement that the application is always accompanied by one or more correctly completed contractor certificates (agency guidance) restates this; its 'correctly completed' and 'one or more' wording is the agency's.",
+      "evidenceIds": ["e31", "e32", "e33", "e34", "e35", "e12"]
+    },
+    {
+      "text": "Binding from 1 March 2026: under the ministerial decree of 25 February 2026, arts. 3 (Energiebesluit premiums) and 6 (Codex Wonen allowance), the application form, the contractor's completed and signed certificate, the invoices and other evidence of art. 3, second paragraph, 7° of the single-desk decree together contain at least the particulars listed for each category of works (for example, for roof or attic-floor insulation, 1° h) and 1° p)). The minimum is met by these documents together, not by the invoice alone; the per-category lists are recorded in separate propositions (for example lk-6f77973c-2efe-4c90-be0d-a0bf3676c999). Under art. 8 the ministerial decree of 26 June 2025 still applies to premium applications made before 1 March 2026. The information sheet's own list of invoice items (see action) is agency guidance where it goes beyond these particulars.",
+      "evidenceIds": ["e36", "e37", "e38"]
+    },
+    {
+      "text": "Binding: under art. 5.190, § 1 of the Besluit Vlaamse Codex Wonen van 2021 (version from 1 July 2025) the application for the allowance is filed at the single desk after the works of art. 5.189, § 2, first paragraph, 1° to 6° have been carried out.",
+      "evidenceIds": ["e39"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Binding (Besluit Vlaamse Codex Wonen van 2021, art. 5.189, § 9 and art. 5.191, § 5, versions from 1 January 2026): for works of the categories of art. 5.189, § 2, first paragraph, 1° to 6° on the common parts of an apartment building, the association of co-owners (or, where none was set up, one individual investor with the written consent of all owners) applies first and attaches all invoices for those works dated not more than two years before, nor after, the date of the association's application; the individual applicant may apply up to two years after the one-stop shop's notification, and, by derogation from § 1, that applicant's premium is calculated on the invoices attached to the association's application and limited to the dwelling's proportional share of the common parts.",
+      "evidenceIds": ["e23", "e24", "e26", "e25", "e27", "e28", "e29"]
+    },
+    {
+      "text": "Binding (art. 5.191, § 1, second paragraph, version from 1 January 2026): besides contractor invoices under royal decree no. 1, the invoices may relate to works performed by a service recognised for the local service economy, or to the purchase of materials or equipment the applicant processed or installed himself for works in the category of art. 5.189, § 2, first paragraph, 6°.",
+      "evidenceIds": ["e21", "e22"]
+    },
+    {
+      "text": "Binding (Besluit Vlaamse Codex Wonen van 2021, art. 5.194, second and third paragraphs, version from 1 July 2025): invoices or parts of invoices taken into account to calculate an allowance under this chapter, under art. 6.4.1/1 of the Energiebesluit as in force before 1 July 2025 or under its art. 6.4.1/9, where the application was filed before 1 July 2025, or to calculate an allowance under chapter 2, are not eligible for an allowance under this chapter. The full art. 5.194 is recorded in lk-8ddf65e8-de23-420c-914b-9b010ff4e51e.",
+      "evidenceIds": ["e40", "e41"]
+    }
+  ],
   "timing": [
     {
-      "text": "For the premium, an invoice may be at most two years old on the date of the premium application (reference date from the agency's windows page).",
+      "text": "Binding: under art. 5.191, § 1 of the Besluit Vlaamse Codex Wonen van 2021 (version from 1 January 2026) the premium is calculated on invoices dated not more than two years before the application date, nor after it; under art. 6.4.1/6, § 5 of the Energiebesluit the premiums of arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1 are paid only for invoices dated in the 24 months before the application date (version 1 July 2025 to 31 December 2026; the version from 1 January 2027, p-340f1787b5a6bce02506ad24, repeats the wording). For works on the common parts of an apartment building the two years are counted from the application of the association of co-owners (art. 5.191, § 5; see exceptions).",
+      "evidenceIds": ["e16", "e19", "e25"]
+    },
+    {
+      "text": "Agency guidance (not law): the sheet states 'max. 2 jaar oud' and the agency's windows page takes the date of the premium application as the reference date.",
       "evidenceIds": ["e2", "e14"]
     }
   ],
   "quantities": [
     {
-      "text": "For the premium, an invoice of at least EUR 1,000 excluding VAT.",
+      "text": "Binding: the eligible investment amount is the cost of the works excluding VAT as stated on the invoices and is at least EUR 1,000 excluding VAT per category of works (Besluit Vlaamse Codex Wonen van 2021, art. 5.189, § 6, from 1 January 2026); for the Energiebesluit premiums of arts. 6.4.1/1, 6.4.1/1/1, 6.4.1/5 and 6.4.1/5/1, at least EUR 1,000 excluding VAT per category of energy-saving works (art. 6.4.1/6, § 5). The minimum is set per category of works, not per invoice.",
+      "evidenceIds": ["e15", "e20"]
+    },
+    {
+      "text": "Agency guidance (not law): the sheet's shorthand 'min. €1.000 excl. btw' next to the invoice; it does not set the threshold, which the decrees set per category of works.",
       "evidenceIds": ["e2"]
     }
   ],
   "limitations": [
     "Source: Flemish 'Informatieblad aannemers' for Mijn VerbouwPremie (MVP) and Mijn VerbouwLening (MVL), quotes, invoices and certificates, marked 'gepubliceerd op 1-jun-26', as archived (SHA-256 96b5ee5d…ed9b0). It is agency guidance (INSTRUCTION), not law; the binding conditions are in the Energiebesluit of 19 November 2010 (archived as flemish-energy-decree-2010), the Besluit Vlaamse Codex Wonen van 2021 and the ministerial decrees, and the guidance itself points to the agency web pages for the most recent information. Whether the sheet is still current on 9 December 2026 was not verified.",
-    "The two-year and EUR 1,000 limits are stated in agency guidance. Follow-up 10 December 2026: the agency's windows page gives the application date as the reference date of 'two years'. For the Energiebesluit premiums, art. 6.4.1/6, § 5 of the Energiebesluit (flemish-energy-decree-2010, version 1 July 2025 to 31 December 2026, p-2a1acc49ff737f3dd350cc60, repeated in the version from 1 January 2027, p-340f1787b5a6bce02506ad24) allows payment only for invoices dated in the 24 months before the application date and sets a minimum eligible amount of EUR 1,000 excluding VAT per category of works; these are not quoted here because the current version ends on 31 December 2026. The corresponding rules for the housing premium in the Besluit Vlaamse Codex Wonen van 2021 were not found by search.",
+    "The sheet's two-year and EUR 1,000 limits are agency guidance; the binding rules are quoted in timing and quantities. Follow-up 10 December 2026: the agency's windows page gives the application date as the reference date of 'two years'. Energiebesluit art. 6.4.1/6, § 5 is quoted from the version of 1 July 2025 to 31 December 2026 (p-2a1acc49ff737f3dd350cc60); the archived version from 1 January 2027 (p-340f1787b5a6bce02506ad24) repeats the 24-month and EUR 1,000 per-category wording and should replace these quotations when it enters into force. Which categories of Mijn VerbouwPremie rest on the Besluit Vlaamse Codex Wonen van 2021 and which on the Energiebesluit was not established; earlier versions of art. 5.189 and art. 5.191 were not checked.",
     "General invoicing rules (VAT Code, structured e-invoicing from 2026) are separate and not covered by this proposition.",
+    "LR5 improvement 2026-12-11: the minimum was re-anchored on the binding texts (Besluit Vlaamse Codex Wonen van 2021 art. 5.189, § 6 and art. 5.191, § 1, p-6bd16e53a7ef76b59c53ff96 and p-ae008a4f13c92912eeb01d14; Energiebesluit art. 6.4.1/6, § 5) as at least EUR 1,000 excluding VAT per category of works rather than per invoice; the information sheet is labelled guidance; the proposition was reframed from a contractor's invoicing obligation to an eligibility rule for the applicant (kind changed from obligation to threshold); the stale note that the Codex Wonen rules were not found was replaced.",
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i83): added the common-parts exception of art. 5.191, § 5 with art. 5.189, § 9 (p-73cea6099c65273d8e6d19a3, p-35edb1bf69889c5331b2f853), the other invoice routes of art. 5.191, § 1, second paragraph (local service economy; materials the applicant installs himself for category 6°) and the Energiebesluit art. 6.4.1/6, § 5, first paragraph condition that the premium is applied for only after the final invoice. The archived text of art. 5.191, § 1, second paragraph, 3° reads only '...'; its content is unknown. The Energiebesluit version from 1 January 2027 (p-340f1787b5a6bce02506ad24) is not added as evidence because the record's quoted-version period is the intersection of all quotations (latest start, earliest end): adding a quotation starting 2027-01-01 next to e19, e20 and e30 (ending 2026-12-31) would leave an empty period. That version repeats the 24-month and EUR 1,000 per-category sentences word for word, but its first paragraph names the premiums of arts. 6.4.1/1 to 6.4.1/5/1 (without 6.4.1/5/2, § 1).",
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i87): the contractor-certificate condition was re-anchored on binding law (single-desk decree of 4 February 2022, art. 3, second paragraph, 2°, 3°, 4° and 7°, p-ac52bfad5e28fefa8e518381; the review called it the first paragraph, but the list follows the first paragraph on filing from 1 September 2025 and the ministerial decree of 25 February 2026 itself cites 'artikel 3, tweede lid, 7°'); the binding minimum particulars of the application form, signed contractor certificate, invoices and other evidence taken together (ministerial decree of 25 February 2026, arts. 3 and 6, from 1 March 2026; art. 8 transitional rule) were added; the information sheet stays labelled as guidance. Also added: Codex Wonen art. 5.190, § 1 (apply after the works) and art. 5.194, second and third paragraphs (invoices already used excluded). The particulars required for applications before 1 March 2026 under the ministerial decree of 26 June 2025 were not checked. The art. 3 text has no version identifier in the archive; its version dates rest on the amendment note (BVR 2025-05-23, in force 1 July 2025). Related records: lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769 (single-desk art. 3), lk-c8998190-acc5-4661-b8b3-2aec8c54432b (art. 5.190), lk-8ddf65e8-de23-420c-914b-9b010ff4e51e (art. 5.194).",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, building, work or person is covered, nor that anyone complies or that a premium will be granted. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [

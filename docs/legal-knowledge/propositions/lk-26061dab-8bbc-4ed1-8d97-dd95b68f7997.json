@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-26061dab-8bbc-4ed1-8d97-dd95b68f7997",
   "kind": "threshold",
-  "title": "Rubric XXXI: immovable work on a dwelling (conversion, renovation, rehabilitation, improvement, repair or maintenance, not cleaning) is taxed at 6% when the dwelling is used afterwards exclusively or mainly as a private home, was first occupied in a calendar year at least ten years before the first invoice, the work is supplied and invoiced to an end consumer, and the invoice and copy state the justifying elements and a fixed \"Btw-tarief\" statement; without written contest within one month the contractor is relieved of liability for the rate, except collusion (royal decree no. 20, table A, rubric XXXI § 1)",
+  "title": "Rubric XXXI: immovable work on a dwelling (conversion, renovation, rehabilitation, improvement, repair or maintenance, not cleaning) is taxed at 6% when the dwelling is used afterwards exclusively or mainly as a private home, was first occupied in a calendar year at least ten years before the first invoice, the work is supplied and invoiced to an end consumer, and the invoice and copy state the justifying elements and a fixed \"Btw-tarief\" statement; without written contest within one month the contractor is relieved of liability for the rate, except collusion; the reduced rate never applies to work not concerning the dwelling itself (such as landscaping, gardens and fences), to parts of pools, saunas, mini-golf courses, tennis courts and similar installations, and, from 29 July 2025, to supplying and attaching the specific part of a central-heating installation running on fossil fuels (royal decree no. 20, table A, rubric XXXI §§ 1 and 4)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -95,6 +95,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "XXXI. Werk in onroerende staat met betrekking tot privé-woningen."
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "sourceSha256": "dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc",
+      "passageId": "p-f28ccbca03deb6c33de4c2c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 4. Het verlaagd tarief is in geen geval van toepassing op:"
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "sourceSha256": "dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc",
+      "passageId": "p-f28ccbca03deb6c33de4c2c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° werk in onroerende staat en andere onroerende handelingen die geen betrekking hebben op de eigenlijke woning, zoals bebouwingswerkzaamheden, tuinaanleg en oprichten van afsluitingen;"
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "sourceSha256": "dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc",
+      "passageId": "p-f28ccbca03deb6c33de4c2c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2° werk in onroerende staat en andere onroerende handelingen die tot voorwerp hebben de bestanddelen of een gedeelte van de bestanddelen van zwembaden, sauna's, midget-golfbanen, tennisterreinen en dergelijke installaties."
+    },
+    {
+      "id": "e13",
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "sourceSha256": "dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc",
+      "passageId": "p-f28ccbca03deb6c33de4c2c9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "3° handelingen die tot voorwerp hebben zowel de levering als de aanhechting aan een gebouw van de bestanddelen of een gedeelte van de bestanddelen van het specifieke gedeelte van een installatie voor centrale verwarming die werkt op fossiele brandstoffen, daaronder begrepen de branders en de regel- en controletoestellen verbonden aan de ketel."
+    },
+    {
+      "id": "e14",
+      "sourceId": "vat-rates-royal-decree-20-coordinated",
+      "sourceSha256": "dba90345cee8e62a2883293b7b60717e2350df0f223450f5fd1d6badb201fbbc",
+      "passageId": "p-78b53db80212a9973871b931",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De tekst van KB nr. 20, Tabel A, rubriek XXXI, § 4, 3°, werd ingevoegd (Art. 52, W 18.07.2025, B.S. 29.07.2025, pg. 63555, Numac: 2025005578) met ingang van 29.07.2025 (Art. 55, W 18.07.2025)"
     }
   ],
   "actor": {
@@ -102,8 +152,8 @@
     "evidenceIds": ["e9"]
   },
   "action": {
-    "text": "Apply 6% VAT only when all conditions are met, and state on the invoice and the kept copy the justifying elements and the prescribed \"Btw-tarief\" statement.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+    "text": "Apply 6% VAT only when all conditions are met and the work is not excluded by § 4, and state on the invoice and the kept copy the justifying elements and the prescribed \"Btw-tarief\" statement.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e10"]
   },
   "conditions": [
     {
@@ -119,12 +169,28 @@
     {
       "text": "Except in case of collusion, the contractor is relieved of liability for the rate conditions if the customer does not contest the invoice in writing within one month.",
       "evidenceIds": ["e6", "e8"]
+    },
+    {
+      "text": "Never at the reduced rate (§ 4, 1°): immovable work and other immovable operations not concerning the dwelling itself, such as cultivation work, landscaping (gardens) and putting up fences.",
+      "evidenceIds": ["e10", "e11"]
+    },
+    {
+      "text": "Never at the reduced rate (§ 4, 2°): immovable work and other immovable operations on parts of swimming pools, saunas, mini-golf courses, tennis courts and similar installations.",
+      "evidenceIds": ["e10", "e12"]
+    },
+    {
+      "text": "Never at the reduced rate (§ 4, 3°, from 29 July 2025): operations covering both the supply and the attachment to a building of the parts of the specific part of a central-heating installation running on fossil fuels, including the burners and the regulating and control devices connected to the boiler.",
+      "evidenceIds": ["e10", "e13", "e14"]
     }
   ],
   "timing": [
     {
       "text": "Customer's contest period: one month from receipt of the invoice.",
       "evidenceIds": ["e6"]
+    },
+    {
+      "text": "§ 4, 3° (fossil-fuel central heating) was inserted by the Act of 18 July 2025, art. 52, with effect from 29 July 2025 (art. 55), according to the coordination's note; §§ 4, 1° and 2° carry no start date in this source.",
+      "evidenceIds": ["e14"]
     }
   ],
   "quantities": [
@@ -138,6 +204,7 @@
     "Source: royal decree no. 20 of 20 July 1970 on VAT rates, unofficial FisconetPlus coordination no. 39 (last amended by the royal decree of 14 February 2026); this is a secondary source, not the Official Gazette text, and force on 8 December 2026 was not verified. The coordination prints [historiek] links whose earlier versions were not read.",
     "The prescribed statement is quoted only in part. § 2 (end consumers for certain collective housing) is outside the packages. For Flie: a quote or invoice template could carry the statement chosen by the office, and a work order could record the dwelling's first-occupation year and private use as office-entered facts; Flie must not determine the rate.",
     "Second-opinion note: the history of these conditions is in propositions from the per-rubric FisconetPlus page vat-rates-table-a-xxxi: lk-a3ace574-425d-4d8e-abd1-c74b1e369985 (age condition: ten calendar years before the first invoice from 3 November 2022) and lk-3c08b2c6-2c36-4db8-a0e4-a0b4798018c8 (invoice statement instead of the customer's attestation from 1 January 2022, with a conflict in the source on that start date). The passages say \"het verlaagd tarief\" without a figure; 6% follows from the rubric being in table A (see lk-c381475b-69f8-4224-baeb-a5ebe079d6c4 on art. 1) and the statement itself names 21% as the normal rate.",
+    "LR5 improvement 2026-12-11: the three exclusions of rubric XXXI § 4 (p-f28ccbca03deb6c33de4c2c9, same coordination) were added as exceptions with verbatim quotes (e10-e13), the 29 July 2025 start of § 4, 3° from the coordination's note (e14) was added to timing, and the title and action now name § 4. The same exclusions and their history are also recorded from the per-rubric page in lk-cb1a8540-6cf1-46ae-b005-24149f7a0883 (outside this package); the review binding the earlier digest was cleared.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -148,14 +215,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "c0738c920d6dfd30a67d370ee56f6a2123cd15316b86d3341ba0ca27e21ab15d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Table A rubric XXXI § 1 of royal decree no. 20 read in full in the saved FisconetPlus coordination (a secondary source); the five conditions, the invoice statement and the relief except collusion are as stated, and it applies to a contractor invoicing renovation of private dwellings."
-  }
+  "review": null
 }

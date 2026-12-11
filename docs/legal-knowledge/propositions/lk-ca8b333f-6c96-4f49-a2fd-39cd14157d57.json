@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57",
   "kind": "financial",
-  "title": "Performance bond (borgtocht) in public contracts (royal decree of 14 January 2013, arts. 25, 27, 32, 33, 33/1 and 93): the bond is five percent of the contract value unless the authority sets a lower rate or none in the documents, may not be required for contracts awarded below EUR 50,000 and is rounded up to the next ten euro; it is lodged within thirty days after contract conclusion unless the contract documents give a longer period (suspended during the contractor's closure for paid annual holidays and regulated compensatory rest days) in cash, public funds, a joint guarantee or a bank or insurance guarantee, with proof to the authority; it carries over automatically to extensions; for works it is released in halves after provisional and final acceptance (at once if only one acceptance), within fifteen days after acceptance, failing which the contractor is entitled to interest or guarantee costs; authorities state in the award notice form whether a bond is required and its amount",
+  "title": "Performance bond (borgtocht) in public contracts (royal decree of 14 January 2013, arts. 25, 27, 32, 33, 33/1 and 93): the bond is five percent of the contract value unless the authority sets a lower rate or none in the documents, may not be required for contracts awarded below EUR 50,000 and is rounded up to the next ten euro; it is lodged within thirty days after contract conclusion unless the contract documents give a longer period (suspended during the contractor's closure for paid annual holidays and regulated compensatory rest days) in cash, public funds, a joint guarantee or a bank or insurance guarantee, with proof to the authority; unless the documents provide otherwise it carries over automatically to extensions; for works it is released in halves after provisional and final acceptance (at once if only one acceptance), within fifteen days after acceptance, failing which the contractor is entitled to interest or guarantee costs; authorities state in the award notice form whether a bond is required and its amount",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
@@ -178,6 +178,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het bewijs wordt geleverd door overlegging aan de"
+    },
+    {
+      "id": "e18",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-c47c54acaac189ebdb465ee6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Behoudens andersluidende bepaling in de opdrachtdocumenten, indien de opdracht"
     }
   ],
   "actor": {
@@ -200,8 +210,8 @@
       "evidenceIds": ["e6"]
     },
     {
-      "text": "The bond carries over automatically to contract extensions.",
-      "evidenceIds": ["e8"]
+      "text": "Unless the contract documents provide otherwise, the bond carries over automatically to extensions of the contract within art. 57, second paragraph, of the Act.",
+      "evidenceIds": ["e18", "e8"]
     }
   ],
   "timing": [
@@ -227,7 +237,8 @@
     "Art. 24 (insurance for work accidents and third-party liability, with a certificate within thirty days) sits in passage p-a4478b77541cf4ed08354d09, assigned to another research batch, and is not covered here.",
     "Read but not stated as claims: art. 25 §§ 2 to 4 (for supplies and services without a total price the base is six times the estimated monthly amount; for framework agreements the bond is per contract, or a global bond of three percent of the estimated amount where there is one contractor and the documents say so; for contracts in parts the bond is per part), the adjustment of the bond under art. 28 on extension, and the deduction under art. 93 of sums the contractor owes the authority before each half is released. The cash form (art. 27 § 2, 1°) is not quoted because of damaged characters.",
     "For Flie: no behaviour; the company's holiday closure periods recorded in Flie could help the office see when the bond deadline is suspended, but Flie computes no bond deadline.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: both reviews (CONDITIONS, MINOR): added the art. 32 qualifier 'behoudens andersluidende bepaling in de opdrachtdocumenten' to the carry-over of the bond."
   ],
   "secondOpinions": [
     {
@@ -237,14 +248,5 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "50442be14c7c21f00737584f43d29e0349928c64ee40637453d2eced35c578aa",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 25, 27, 32, 33, 33/1 and 93 of the royal decree of 14 January 2013 were read in full with art. 5 on scope; the longer period the documents may give, the forms of the bond, the proof and the right to interest or costs after fifteen days were added with exact quotes, and every claim now has a quote that says it. It applies to a company running Flie when it performs a public contract within the decree's scope."
-  }
+  "review": null
 }
