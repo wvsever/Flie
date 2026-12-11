@@ -2649,9 +2649,7 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-1047a272-376a-499f-8d51-6bd4d2dc9235](lk-1047a272-376a-499f-8d51-6bd4d2dc9235.json) | French wording of the mandatory 6% VAT rate statement on invoices for renovation of… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-15218c55-c49b-4153-8f07-45df833ba8ed](lk-15218c55-c49b-4153-8f07-45df833ba8ed.json) | From 1 January 2026 a taxable person established in Belgium (not a taxable person to… | PROPOSED | ACTIVE |
 | [lk-40a87494-ab3b-4944-a54e-fce900c88cbc](lk-40a87494-ab3b-4944-a54e-fce900c88cbc.json) | From 1 January 2026 to 31 December 2030 the 6% VAT rate applies to supplying and… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068](lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068.json) | Guidance (circular 2026/C/65, not law): for structured e-invoices under VAT Code art. 53… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-687789ed-2829-454a-8fe8-2083193b1790](lk-687789ed-2829-454a-8fe8-2083193b1790.json) | Guidance (circular 2026/C/65, not law): from 10 January 2026 taxable persons keeping a… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-7e4cb249-958d-4de6-be58-09be5efd730f](lk-7e4cb249-958d-4de6-be58-09be5efd730f.json) | Guidance (circular 2026/C/65, not law): since 1 January 2026 the customer needs, in… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-7e4cb249-958d-4de6-be58-09be5efd730f](lk-7e4cb249-958d-4de6-be58-09be5efd730f.json) | Guidance (circular 2026/C/65, not law): since 1 January 2026 the customer needs, in… | PROPOSED | ACTIVE |
 | [lk-cdb64af2-6b6b-4f70-aa39-0c73e06f3d7c](lk-cdb64af2-6b6b-4f70-aa39-0c73e06f3d7c.json) | Guidance (circular 2026/C/65, not law): since January 2026 a taxable person records the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-49d1cd25-7710-4df0-8918-687b06868cf8](lk-49d1cd25-7710-4df0-8918-687b06868cf8.json) | Historical (2007 text): Programme Act (I) 2006 art. 56 (from 1 January 2007): new rubric… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452](lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452.json) | Historical (2017 wording; third paragraph replaced from 1 January 2020, current text in… | PROPOSED | ACTIVE |
@@ -2661,7 +2659,7 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-63dd3214-d156-4105-bd4b-2c831e95ecfb](lk-63dd3214-d156-4105-bd4b-2c831e95ecfb.json) | In consumer contracts, terms raising the announced price because the consumer refuses to… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-233411d0-29a2-4580-bfad-992a4c85757c](lk-233411d0-29a2-4580-bfad-992a4c85757c.json) | Income Tax Code 1992 art. 315: taxpayers must produce, on request and without removal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f3e0eb2f-2bf8-40bb-9899-f87366e2907c](lk-f3e0eb2f-2bf8-40bb-9899-f87366e2907c.json) | Income tax: costs (other than depreciation) of invoicing software packages for drawing… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-84486baa-81aa-489d-ac00-1d108aa03a32](lk-84486baa-81aa-489d-ac00-1d108aa03a32.json) | Increased thematic investment deduction (Income Tax Code arts. 69/1 and 69/3, Act of 12… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-84486baa-81aa-489d-ac00-1d108aa03a32](lk-84486baa-81aa-489d-ac00-1d108aa03a32.json) | Increased thematic investment deduction (Income Tax Code arts. 69/1 and 69/3, Act of 12… | PROPOSED | ACTIVE |
 | [lk-a5663e1e-d5b6-4cff-9dea-b06e870511a7](lk-a5663e1e-d5b6-4cff-9dea-b06e870511a7.json) | Information on newly constructed buildings for VAT (royal decree no. 58 of 28 May 2019… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5f52fafa-3d23-4a6b-83fa-2dbd0355f8b1](lk-5f52fafa-3d23-4a6b-83fa-2dbd0355f8b1.json) | Investment deduction for fixed assets acquired or created from 1 January 2025 (Income Tax… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8e64b19f-ff35-41e3-bbc1-625769f03e21](lk-8e64b19f-ff35-41e3-bbc1-625769f03e21.json) | Issuing a structured e-invoice by the customer in the name and for the account of the… | PROPOSED | ACTIVE |
@@ -2676,7 +2674,7 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-4d2775c5-bfa9-46f4-8f86-bc198a56cb89](lk-4d2775c5-bfa9-46f4-8f86-bc198a56cb89.json) | Legal units of measurement must be used in professional writings, in pricing services and… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2f144c70-517c-4253-a53a-fb56b7bfbe31](lk-2f144c70-517c-4253-a53a-fb56b7bfbe31.json) | Mijn VerbouwPremie eligibility of the applicant's invoices: under the Besluit Vlaamse… | PROPOSED | ACTIVE |
 | [lk-6cdf2ad2-a1eb-4587-8bd7-ea9f9c9930dd](lk-6cdf2ad2-a1eb-4587-8bd7-ea9f9c9930dd.json) | New VAT chain: a proposal for a replacement VAT return is notified by ordinary letter… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1](lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1.json) | No duty to issue a structured electronic invoice when the recipient cannot receive one… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1](lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1.json) | No duty to issue a structured electronic invoice when the recipient cannot receive one… | PROPOSED | ACTIVE |
 | [lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf](lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf.json) | Non-derogable provisions and payment-term protection in public contracts (royal decree of… | PROPOSED | ACTIVE |
 | [lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e](lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e.json) | Non-proportional VAT fines for invoices (royal decree no. 44 of 9 July 2012, annex… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a55fcf40-d233-499e-b897-16f38378f7e1](lk-a55fcf40-d233-499e-b897-16f38378f7e1.json) | Non-proportional VAT fines for the annual customer listing (royal decree no. 44 of 9 July… | RESEARCH_REVIEWED | ACTIVE |
@@ -2819,6 +2817,8 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-400f2731-7bbd-4021-ab6a-dcd05822d7a1](lk-400f2731-7bbd-4021-ab6a-dcd05822d7a1.json) | Royal decree no. 8 art. 1 version history: in force from 1 January 1971 with rounding to… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3046470d-fa43-495b-98fe-9f0ebae82cef](lk-3046470d-fa43-495b-98fe-9f0ebae82cef.json) | Royal decree no. 8 on VAT rounding, arts. 1-2 (unofficial FisconetPlus coordination… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-eaa260c2-0acb-48bc-ab3b-689c533dba15](lk-eaa260c2-0acb-48bc-ab3b-689c533dba15.json) | Royal decree of 17 December 2025 art. 10 (adds a paragraph to royal decree no. 8, art. 1… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-687789ed-2829-454a-8fe8-2083193b1790](lk-687789ed-2829-454a-8fe8-2083193b1790.json) | Royal decree of 17 December 2025, art. 2 (explained by circular 2026/C/65, guidance)… | PROPOSED | ACTIVE |
+| [lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068](lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068.json) | Royal decree of 17 December 2025, arts. 10 and 11 (explained by circular 2026/C/65… | PROPOSED | ACTIVE |
 | [lk-8f941c35-1dfc-4789-8fc8-4b273b0c3735](lk-8f941c35-1dfc-4789-8fc8-4b273b0c3735.json) | Royal decree of 21 October 1971 implementing the Breyne Act, art. 1 §§ 1-4 (with Act art.… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a3ace574-425d-4d8e-abd1-c74b1e369985](lk-a3ace574-425d-4d8e-abd1-c74b1e369985.json) | Rubric XXXI (6% VAT on work on private dwellings) age condition history: the dwelling had… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8b5d293e-fd2c-41da-8ac7-23abfbbf59af](lk-8b5d293e-fd2c-41da-8ac7-23abfbbf59af.json) | Rubric XXXI (historical): until 16 June 2010 the 6% rate for work on private dwellings… | RESEARCH_REVIEWED | ACTIVE |
@@ -2862,7 +2862,7 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-a649bfb5-04e6-4069-b7da-637f90ad5b64](lk-a649bfb5-04e6-4069-b7da-637f90ad5b64.json) | The first payment reminder to a consumer must state the balance due and the damages… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c381475b-69f8-4224-baeb-a5ebe079d6c4](lk-c381475b-69f8-4224-baeb-a5ebe079d6c4.json) | The standard Belgian VAT rate is 21%; by way of exception the reduced rates are 6% for… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-adbc7d22-9c15-4079-b0a6-afbfc378fe68](lk-adbc7d22-9c15-4079-b0a6-afbfc378fe68.json) | Valid payment (Civil Code arts. 5.194 and 5.197-5.199): payment is the voluntary… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-493207d0-2fa9-4b50-a465-0839a5c81473](lk-493207d0-2fa9-4b50-a465-0839a5c81473.json) | VAT Code art. 48 version history: the immovable-goods revision period went from 10 years… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-493207d0-2fa9-4b50-a465-0839a5c81473](lk-493207d0-2fa9-4b50-a465-0839a5c81473.json) | VAT Code art. 48 version history: the immovable-goods revision period went from 10 years… | PROPOSED | ACTIVE |
 | [lk-7d4e5829-4f3d-4f5d-8b7b-cf981cb12c37](lk-7d4e5829-4f3d-4f5d-8b7b-cf981cb12c37.json) | VAT Code art. 49 (current text from 11 December 2023): the King sets when the right to… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-dc71d830-9345-43a8-a665-f3b2988b97d0](lk-dc71d830-9345-43a8-a665-f3b2988b97d0.json) | VAT Code art. 53, § 1 (FisconetPlus text from 20 February 2026): a taxable person with… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-174f904e-23f4-4a54-a2ab-cbbdb35c0de1](lk-174f904e-23f4-4a54-a2ab-cbbdb35c0de1.json) | VAT Code art. 53, § 1, second paragraph, history: the taxable persons limited to the… | RESEARCH_REVIEWED | ACTIVE |
@@ -2879,11 +2879,11 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-3f01fe4b-ea48-49f3-b39c-1dbedc9ee135](lk-3f01fe4b-ea48-49f3-b39c-1dbedc9ee135.json) | VAT Code art. 60, §§ 1-2 (current FisconetPlus text): every taxable person keeps copies… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bcdfd2a0-e1c4-4743-96f2-300948ae051b](lk-bcdfd2a0-e1c4-4743-96f2-300948ae051b.json) | VAT Code art. 60, §§ 3-4 (current FisconetPlus text, seven years since the Act of 18… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d5bb5ea9-c6ec-4c4c-b9e3-e05e39ba5b22](lk-d5bb5ea9-c6ec-4c4c-b9e3-e05e39ba5b22.json) | VAT Code art. 60, §§ 5-6 (current FisconetPlus text): the authenticity of origin… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0bd52087-75a0-4a4d-ae07-ce93a3ee209f](lk-0bd52087-75a0-4a4d-ae07-ce93a3ee209f.json) | VAT credit refund (VAT Code art. 76, § 1 as replaced by the Act of 10 February 2026): on… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4](lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4.json) | VAT deduction revision (VAT Code art. 48, text from 20 February 2026): a provisional… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-0bd52087-75a0-4a4d-ae07-ce93a3ee209f](lk-0bd52087-75a0-4a4d-ae07-ce93a3ee209f.json) | VAT credit refund (VAT Code art. 76, § 1 as replaced by the Act of 10 February 2026): on… | PROPOSED | ACTIVE |
+| [lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4](lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4.json) | VAT deduction revision (VAT Code art. 48, text from 20 February 2026): a provisional… | PROPOSED | ACTIVE |
 | [lk-02e5c0de-3190-48c0-a1ce-fd436148e27a](lk-02e5c0de-3190-48c0-a1ce-fd436148e27a.json) | When a consumer pays in euro in the enterprise's physical presence, the enterprise also… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-75b130a9-87f5-4c55-92a7-255e0d6788cd](lk-75b130a9-87f5-4c55-92a7-255e0d6788cd.json) | When a consumer pays in euro in the enterprise's physical presence, the enterprise… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0](lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0.json) | When delivery of goods or a service is deferred and the consumer pays a deposit, the… | PROPOSED | ACTIVE |
+| [lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0](lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0.json) | When delivery of goods or a service is deferred and the consumer pays an advance… | PROPOSED | ACTIVE |
 
 ### REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd · Temporary unemployment and weather (139)
 
