@@ -1,12 +1,12 @@
 # Legal knowledge review and improvement factory
 
-Status: LR1 to LR4 implemented on 10 December 2026 (ADR 0058); the 100-proposition pilot is finished and its [evaluation](pilot/evaluation-2026-12-10.md) was accepted by the owner. LR5 is in progress under review policy 2.0.0; progress is in the [factory plan](implementation-plan.md). A factory-ready proposition is reviewed research, not a compliance rule.
+Status: LR1 to LR4 implemented on 10 December 2026 (ADR 0058); the 100-proposition pilot is finished and its [evaluation](pilot/evaluation-2026-12-10.md) was accepted by the owner. LR5 is in progress under review policy 2.1.0; progress is in the [factory plan](implementation-plan.md). A factory-ready proposition is reviewed research, not a compliance rule.
 
 [Legal knowledge navigation](../README.md) · [Review protocol](review-protocol.md) · [Schema and graph](schema-and-graph.md) · [Orchestration and metrics](orchestration.md) · [Tooling](tooling.md) · [Implementation and pilot](implementation-plan.md) · [Cost trial 11 December 2026](cost-trial-2026-12-11.md) · [Independent corrections 11 December](independent-corrections-2026-12-11.md)
 
 ## Objective
 
-Turn the authored propositions into consistent, versioned, independently reviewed research knowledge, suitable for retrieval by agents and eventual separate implementation of deterministic compliance rules. Preserve original sources, exact evidence, historical versions and regulatory registers. A research review by Fable or Opus is not professional legal validation, a compliance certification or authorization to implement a rule.
+Turn the authored propositions into consistent, versioned, independently reviewed research knowledge, suitable for retrieval by agents and eventual separate implementation of deterministic compliance rules. Preserve original sources, exact evidence, historical versions and regulatory registers. A research review by Fable, Opus or GPT-6.2 is not professional legal validation, a compliance certification or authorization to implement a rule.
 
 | Workstream | Owning document | Deliverable |
 |---|---|---|
@@ -30,7 +30,7 @@ Follow the ordered tickets in the implementation plan. **Owner-directed stabiliz
 - No executable rules, production deployment, external paid services, government submissions or customer data as part of this initiative.
 - Legislation, official guidance and secondary commentary remain separately identified; current publisher wording does not prove applicability. Unresolved conflict remains unknown, using the existing open-question register for behaviour-changing conflicts.
 - Maintain fast deterministic CI; no model calls in CI. AI review runs outside CI.
-- Preserve the existing formal status vocabulary and regulatory-register linkage. Existing Fable and Opus review authorizations remain in force; dual-model review of P0 is an additional proposed factory quality gate, not a retroactive claim about existing records.
+- Preserve the existing formal status vocabulary and regulatory-register linkage. Fable and Opus review authorizations remain in force, with GPT-6.2 added by policy 2.1.0; P0 still requires two blind Opus sessions.
 - Do not claim completion from JSON counts alone. Record exact commit, source snapshot, checks, evidence coverage, known gaps and review findings.
 
 ## Follow-up findings

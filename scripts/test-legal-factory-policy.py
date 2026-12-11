@@ -20,6 +20,7 @@ CHECKS = [{"command": "legal-review validate", "result": "PASS", "kind": "EVIDEN
           {"command": "legal-factory graph", "result": "PASS", "kind": "GRAPH"}]
 POLICIES = policy.load()
 V2 = POLICIES["2.0.0"]
+V21 = POLICIES["2.1.0"]
 
 
 def pid_n(n):
@@ -84,8 +85,9 @@ def selected_ids(priority, want, count=1):
 
 class PolicyFiles(unittest.TestCase):
     def test_loads_and_current_is_highest(self):
-        self.assertEqual(set(POLICIES), {"1.0.0", "2.0.0"})
-        self.assertEqual(policy.current(POLICIES)["policyVersion"], "2.0.0")
+        self.assertEqual(set(POLICIES), {"1.0.0", "2.0.0", "2.1.0"})
+        self.assertEqual(policy.current(POLICIES)["policyVersion"], "2.1.0")
+        self.assertEqual(policy.honoured(POLICIES, "2.1.0"), ["2.0.0", "1.0.0"])
         self.assertEqual(policy.honoured(POLICIES, "2.0.0"), ["1.0.0"])
         self.assertEqual(policy.accepted(POLICIES, "2.0.0"), ["2.0.0", "1.0.0"])
         self.assertEqual(policy.honoured(POLICIES, "1.0.0"), [])
@@ -190,7 +192,7 @@ class Readiness(unittest.TestCase):
         rs = [make("Opus", "run-opus-1", blind=True), make("Opus", "run-opus-2", blind=True)]
         out = ev("P0", rs)
         self.assertTrue(out["ready"], out["reasons"])
-        self.assertEqual(out["gatePolicy"], "2.0.0")
+        self.assertEqual(out["gatePolicy"], "2.1.0")
         self.assertEqual(out["applicability"], "VERIFIED")
 
     def test_p0_same_session_twice_or_not_blind_fails(self):
@@ -457,7 +459,7 @@ class SnapshotValidation(unittest.TestCase):
             self.assertTrue(rec["ready"], rec["reasons"])
             self.assertEqual((rec["structural"], rec["graph"], rec["formalStatus"]), ("PASS", "PASS", "PROPOSED"))
             self.assertEqual((rec["applicability"], rec["gatePolicy"], rec["auditSelected"]),
-                             ("VERIFIED", "2.0.0", policy.audit_selected(policy.current(), rec["gatePriority"], PID)))
+                             ("VERIFIED", "2.1.0", policy.audit_selected(policy.current(), rec["gatePriority"], PID)))
 
     def test_source_drift_fails_even_if_the_caller_says_pass(self):
         with tempfile.TemporaryDirectory() as d:
@@ -531,6 +533,74 @@ class FormalRecord(unittest.TestCase):
         self.assertTrue(record.applicability_confirmed(old["items"][0]))
         self.assertFalse(record.applicability_confirmed(legacy("Opus", "run-opus-5", notes="looks fine")["items"][0]))
 
+
+
+
+class GPT62Policy(unittest.TestCase):
+    def gpt(self, session="run-gpt62-1", **kw):
+        return make("GPT-6.2", session, policy_version="2.1.0", **kw)
+
+    def test_new_family_is_valid_only_under_authorizing_policy(self):
+        self.gpt()
+        with self.assertRaises(protocol.ProtocolError):
+            make("GPT-6.2", "run-gpt62-1", policy_version="2.0.0")
+        with self.assertRaises(protocol.ProtocolError):
+            legacy("GPT-6.2", "run-gpt62-1")
+        # main already authorizes GPT-6.2 as an improver under the earlier policy.
+        make("GPT-6.2", "run-gpt62-1", policy_version="2.0.0",
+             phase="IMPROVEMENT", disposition="CORRECT", output=D2, change="SUBSTANTIVE", checks=[])
+
+    def test_p0_two_opus_slots_unchanged(self):
+        opus = make("Opus", "run-opus-1", blind=True)
+        self.assertFalse(ev("P0", [opus, self.gpt(blind=True)])["ready"])
+        self.assertTrue(ev("P0", [opus, make("Opus", "run-opus-2", blind=True), self.gpt(blind=True)])["ready"])
+
+    def test_p1_and_unknown_require_separate_opus(self):
+        gpt = self.gpt()
+        for tier in ("P1", "UNKNOWN"):
+            self.assertFalse(ev(tier, [gpt])["ready"])
+            self.assertFalse(ev(tier, [gpt, self.gpt("run-gpt62-2")])["ready"])
+            self.assertFalse(ev(tier, [gpt, make("Opus", "run-gpt62-1")])["ready"])
+            self.assertTrue(ev(tier, [gpt, make("Opus", "run-opus-1")])["ready"])
+
+    def test_lower_tiers_keep_same_audit_sample_and_opus_requirement(self):
+        for tier in ("P2", "P3"):
+            chosen, plain = selected_ids(tier, True)[0], selected_ids(tier, False)[0]
+            self.assertTrue(policy.audit_selected(V21, tier, chosen))
+            self.assertFalse(policy.audit_selected(V21, tier, plain))
+            for n in range(1, 100):
+                self.assertEqual(policy.audit_selected(V21, tier, pid_n(n)), policy.audit_selected(V2, tier, pid_n(n)))
+            def evaluate(pid, rs):
+                return protocol.evaluate(pid, D1, tier, rs, graph_ok=True, evidence_ok=True)
+            self.assertTrue(evaluate(plain, [self.gpt(pid=plain)])["ready"])
+            self.assertFalse(evaluate(chosen, [self.gpt(pid=chosen)])["ready"])
+            self.assertTrue(evaluate(chosen, [self.gpt(pid=chosen), make("Opus", "run-opus-1", pid=chosen)])["ready"])
+
+    def test_formal_review_and_own_revision_exclusion(self):
+        edit = self.gpt(phase="IMPROVEMENT", disposition="CORRECT", output=D2, change="SUBSTANTIVE", checks=[])
+        own = self.gpt(digest=D2)
+        other = self.gpt("run-gpt62-2", digest=D2)
+        self.assertEqual([x["family"] for x in record.passing([("review.json", other)], PID, D2)], ["GPT-6.2"])
+        self.assertEqual(record.passing([("edit.json", edit), ("own.json", own)], PID, D2), [])
+        self.assertFalse(protocol.evaluate(PID, D2, "P1", [edit, own, make("Opus", "run-opus-1", digest=D2)],
+                                           graph_ok=True, evidence_ok=True)["ready"])
+        self.assertTrue(protocol.evaluate(PID, D2, "P1", [edit, other, make("Opus", "run-opus-1", digest=D2)],
+                                          graph_ok=True, evidence_ok=True)["ready"])
+
+    def test_open_gpt_finding_blocks_even_two_opus_passes(self):
+        bad = self.gpt(disposition="CORRECT", findings=[finding()], checks=[])
+        rs = [bad, make("Opus", "run-opus-1", blind=True), make("Opus", "run-opus-2", blind=True)]
+        self.assertFalse(ev("P0", rs)["ready"])
+
+    def test_gpt_dependency_and_validation_gates_remain(self):
+        rels = [{"type": "DEPENDS_ON", "target": DEP}]
+        passes_ = [self.gpt(), make("Opus", "run-opus-1", deps={DEP: DEP1})]
+        self.assertFalse(ev("P1", passes_, relationships=rels, digests={DEP: DEP1})["ready"])
+        bound = [self.gpt(deps={DEP: DEP1}), passes_[1]]
+        self.assertTrue(ev("P1", bound, relationships=rels, digests={DEP: DEP1})["ready"])
+        self.assertFalse(ev("P1", bound, relationships=rels, digests={DEP: DEP2})["ready"])
+        self.assertFalse(ev("P1", bound, evidence_ok=None)["ready"])
+        self.assertFalse(ev("P1", bound, graph_ok=None)["ready"])
 
 
 class PairwiseBlindness(unittest.TestCase):
