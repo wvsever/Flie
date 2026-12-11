@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-19f84a49f37cd9b04a537549",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "run-gpt-6.2-owner-20261211-4",
+    "assignedBy": "owner-direct"
+  },
+  "baseCommit": "d3ae8d13720da101ef630f43908a656a9d87c664",
+  "startedAt": "2026-12-11T14:27:02Z",
+  "completedAt": "2026-12-11T14:31:01.227Z",
+  "assigned": [
+    "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "lk-09ca9762-712a-4efc-8b99-92effc3af163",
+    "lk-0080b41b-efcd-4abf-8aee-7cfc59376363",
+    "lk-00105970-1905-4e15-979b-9894e588b6ca"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+      "inputSha256": "d862395b2b65bbc4e44bd07f26af8d2b805eb4ca6910ced927e945ad0b9e73d6",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "GPSR sector-specific and harmonisation exclusions missing; distributor trigger too broad.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e22", "e23", "e24", "e25"],
+          "resolutionNote": "Explicit conditions and article cross-references added.",
+          "resolutionEvidence": ["e22", "e23", "e24", "e25"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Different actors and legal regimes still share one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Check complete corpus for existing atomic successors, split with lifecycle and separate register links where available."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "outputSha256": "1a730e5a7dd3c3413960bcb07ae2a6873e01b05ad58a5b310cb51ece6670b57e",
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Owner-directed non-blind draft improvement; no independent review or gate attestation."
+    },
+    {
+      "propositionId": "lk-09ca9762-712a-4efc-8b99-92effc3af163",
+      "inputSha256": "202f99bec25e0fe61ff46cf87d3f1955fb2ce54212c7a0441d896a8d864e7f6b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Missing responsible person and delegated accident report duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e23", "e24", "e25", "e26"],
+          "resolutionNote": "Added Article 20(3) delegation and Article 20(4) responsible person.",
+          "resolutionEvidence": ["e23", "e24", "e25", "e26"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Distinguish notification jurisdictions and Chapter III sections.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e27", "e28"],
+          "resolutionNote": "Separated product marketing State and accident occurrence State; Section 1 exclusion does not automatically exclude Section 2.",
+          "resolutionEvidence": ["e27", "e28"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Belgian and EU channels are still within one compound proposition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e23"],
+          "proposedCorrection": "Reconcile existing records, separate notification duties and archive Belgian guidance; confirm statutory relationship."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3b40ae8bf84203d41c205cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "outputSha256": "c6c1558e9dd0571963d9ebbe6702054104e6662d2a93dca91c385f453b383531",
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Owner-directed non-blind draft improvement; no independent review or gate attestation."
+    },
+    {
+      "propositionId": "lk-0080b41b-efcd-4abf-8aee-7cfc59376363",
+      "inputSha256": "7fd2334734339ba611bc78f9a8c62184166f481a218c3fe6c867675797de1ade",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Role and inclusive boundary should be separate conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "Clarified role and conjunctive conditions.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [],
+      "outputSha256": "d6b18bbe3ca6c7a83d2796abeb3a6992cc75905d736eee0fd5edefdae0c6936d",
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Owner-directed non-blind draft improvement; no independent review or gate attestation."
+    },
+    {
+      "propositionId": "lk-00105970-1905-4e15-979b-9894e588b6ca",
+      "inputSha256": "f6f701c6a0e4ec0529b79f1f9a81a13dd758905a4eb8f5df5f532e30c30dfdba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Report-trigger exemptions were only mentioned in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "resolutionNote": "Added Article 37(4) trigger and all six exceptions to mandatory report preparation, without claiming they waive other duties.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "outputSha256": "380e3343c71270b72cf2454dbb2b1129d3a388d58a54b3f3cc5a5d6c4199331f",
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Owner-directed non-blind draft improvement; no independent review or gate attestation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "kind": "EVIDENCE",
+      "result": "NOT_RUN",
+      "detail": "Archived excerpts examined via GitHub; full validator not run."
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "kind": "GRAPH",
+      "result": "NOT_RUN",
+      "detail": "No local checkout or exclusive factory claim; draft only."
+    }
+  ],
+  "notes": "GPT-6.2 is an improver only. No qualifying reviewer policy changed. Draft isolated from concurrent factory work; reconcile claims and current base before merge. No factory-ready status asserted."
+}

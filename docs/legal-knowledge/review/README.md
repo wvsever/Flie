@@ -2,9 +2,7 @@
 
 Status: LR1 to LR4 implemented on 10 December 2026 (ADR 0058); the 100-proposition pilot is finished and its [evaluation](pilot/evaluation-2026-12-10.md) was accepted by the owner. LR5 is in progress under review policy 2.0.0; progress is in the [factory plan](implementation-plan.md). A factory-ready proposition is reviewed research, not a compliance rule.
 
-[Legal knowledge navigation](../README.md) · [Review protocol](review-protocol.md) · [Schema and graph](schema-and-graph.md) · [Orchestration and metrics](orchestration.md) · [Tooling](tooling.md) · [Implementation and pilot](implementation-plan.md) · [Cost trial 11 December 2026](cost-trial-2026-12-11.md)
-
-Independent review follow-up: [seven proposition findings, 11 December 2026](independent-followup-2026-12-11.md) (targeted corrections applied; final review pending).
+[Legal knowledge navigation](../README.md) · [Review protocol](review-protocol.md) · [Schema and graph](schema-and-graph.md) · [Orchestration and metrics](orchestration.md) · [Tooling](tooling.md) · [Implementation and pilot](implementation-plan.md) · [Cost trial 11 December 2026](cost-trial-2026-12-11.md) · [Independent corrections 11 December](independent-corrections-2026-12-11.md)
 
 ## Objective
 
@@ -26,6 +24,12 @@ Follow the ordered tickets in the implementation plan. Existing research generat
 - Maintain fast deterministic CI; no model calls in CI. AI review runs outside CI.
 - Preserve the existing formal status vocabulary and regulatory-register linkage. Existing Fable and Opus review authorizations remain in force; dual-model review of P0 is an additional proposed factory quality gate, not a retroactive claim about existing records.
 - Do not claim completion from JSON counts alone. Record exact commit, source snapshot, checks, evidence coverage, known gaps and review findings.
+
+## Follow-up findings
+
+- [Seven-record independent follow-up](independent-followup-2026-12-11.md): five additional corrections and two reconciled with the more recent main versions; final review pending.
+
+- [Independent spot-check, 11 December 2026](follow-up-2026-12-11.md): four records requiring targeted verification and improvement under their existing factory claims; not gate attestations.
 
 ## Tooling
 

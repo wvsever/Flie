@@ -6,8 +6,8 @@
   "phase": "IMPROVEMENT",
   "actor": {
     "role": "IMPROVER",
-    "family": "GPT",
-    "sessionId": "run-gpt62-followup-2026-12-11",
+    "family": "GPT-6.2",
+    "sessionId": "run-gpt62-followup-2026-12-11-reconciled",
     "assignedBy": "owner-request"
   },
   "baseCommit": "d3ae8d13720da101ef630f43908a656a9d87c664",
@@ -62,74 +62,6 @@
         },
         {
           "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
-          "outcome": "CONTEXT_ONLY",
-          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
-        }
-      ],
-      "unreadSources": [
-        "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
-      ],
-      "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
-    },
-    {
-      "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
-      "inputSha256": "d862395b2b65bbc4e44bd07f26af8d2b805eb4ca6910ced927e945ad0b9e73d6",
-      "outputSha256": "93f7b0354da9a362ef71d01f9b94d135a6e02b70c20e539c56d7da0f61446a69",
-      "digestVersion": "2",
-      "disposition": "CORRECT",
-      "changeKind": "SUBSTANTIVE",
-      "findings": [
-        {
-          "id": "f1",
-          "code": "SCOPE",
-          "severity": "MAJOR",
-          "path": "/conditions/0",
-          "explanation": "EU-specific condition could qualify all Belgian duties; residual national scope was overstated.",
-          "evidenceIds": ["e11", "e12", "e14", "e15", "e16"],
-          "resolution": "BOUNDED",
-          "resolutionNote": "Separated the regimes and removed the categorical inference. Current Belgian alignment and scope remain unknown.",
-          "resolutionEvidence": ["e11", "e12", "e14", "e15", "e16"]
-        },
-        {
-          "id": "f2",
-          "code": "LOGIC",
-          "severity": "MAJOR",
-          "path": "/exceptions",
-          "explanation": "A warning is not an exemption.",
-          "evidenceIds": ["e9"],
-          "resolution": "RESOLVED",
-          "resolutionNote": "Moved the non-exemption into conditions.",
-          "resolutionEvidence": ["e9"]
-        }
-      ],
-      "passages": [
-        {
-          "passageId": "p-518950a2ee62ab0e96a44a73",
-          "outcome": "CONTEXT_ONLY",
-          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
-        },
-        {
-          "passageId": "p-7669e636baf40268e7dd5617",
-          "outcome": "CONTEXT_ONLY",
-          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
-        },
-        {
-          "passageId": "p-efa125f589d9348593c551e1",
-          "outcome": "CONTEXT_ONLY",
-          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
-        },
-        {
-          "passageId": "p-99d22f97f8c4baa3b5863ec3",
-          "outcome": "CONTEXT_ONLY",
-          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
-        },
-        {
-          "passageId": "p-211ef79f446aac98e1f4a1ab",
-          "outcome": "CONTEXT_ONLY",
-          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
-        },
-        {
-          "passageId": "p-a2558c21d2d67dfdad41813b",
           "outcome": "CONTEXT_ONLY",
           "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
         }
@@ -303,46 +235,20 @@
         "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
       ],
       "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+      "inputSha256": "d862395b2b65bbc4e44bd07f26af8d2b805eb4ca6910ced927e945ad0b9e73d6",
+      "reason": "Concurrent improvement on main supersedes this draft; retain the newer main record and its independent improvement history."
     },
     {
       "propositionId": "lk-00105970-1905-4e15-979b-9894e588b6ca",
       "inputSha256": "f6f701c6a0e4ec0529b79f1f9a81a13dd758905a4eb8f5df5f532e30c30dfdba",
-      "outputSha256": "4b4c6d1c122173a840907742f974d2f6b6cfc37edafc31154cbef6fbb002976d",
-      "digestVersion": "2",
-      "disposition": "INCOMPLETE",
-      "changeKind": "SUBSTANTIVE",
-      "findings": [
-        {
-          "id": "f1",
-          "code": "GRAPH",
-          "severity": "MINOR",
-          "path": "/unresolvedReferences",
-          "explanation": "Annex XII depends on Article 37(4) report applicability.",
-          "evidenceIds": ["e1", "e2"],
-          "resolution": "BOUNDED",
-          "resolutionNote": "Added unresolved dependency with exact Article 37(4) evidence; no invented target.",
-          "resolutionEvidence": ["e1", "e2"]
-        }
-      ],
-      "passages": [
-        {
-          "passageId": "p-20be1faa4da3e2d8bfb0271c",
-          "outcome": "CONTEXT_ONLY",
-          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
-        },
-        {
-          "passageId": "p-e5eba2ac8f73340b35fe4a69",
-          "outcome": "CONTEXT_ONLY",
-          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
-        }
-      ],
-      "unreadSources": [
-        "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
-      ],
-      "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
+      "reason": "Concurrent improvement on main supersedes this draft; retain the newer main record and its independent improvement history."
     }
   ],
-  "blocked": [],
   "checks": [
     {
       "command": "SHA-256 known vector and existing review digest comparisons",
@@ -366,5 +272,5 @@
       "kind": "SCHEMA"
     }
   ],
-  "notes": "No PASS item or attestation. Explicit owner request to process these seven; no change to gate qualifying families. All edits pending normal independent review."
+  "notes": "No PASS item or attestation. Explicit owner request to process these seven; no change to gate qualifying families. All edits pending normal independent review. Reconciled with main c75f6dee: two original inputs are stale; retained main's newer product-safety and REACH edits. Original draft is preserved in PR commit 5d5b2c6."
 }

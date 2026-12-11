@@ -48,8 +48,8 @@ def validate_run(record):
         raise RunError(f"role must be one of {ROLES}")
     if record["family"] not in FAMILIES:
         raise RunError(f"family must be one of {FAMILIES}")
-    if record["family"] == "GPT" and record["role"] != "IMPROVER":
-        raise RunError("GPT is accepted only as an improver")
+    if record["family"] == "GPT-6.2" and record["role"] != "IMPROVER":
+        raise RunError("GPT-6.2 is accepted only as an improver")
     if not isinstance(record["model"], str) or not record["model"].strip():
         raise RunError("model must be a non-empty string")
     if record["source"] != "orchestrator":

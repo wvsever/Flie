@@ -6,6 +6,8 @@ This page records which texts the dispute research needs, whether Flie has saved
 
 ## Blocker on 10 December 2026
 
+*Resolved 11 December 2026:* a later session reached Justel and saved the seven missing Justel texts; they are now under *Saved and usable*.
+
 The session that made this inventory could not reach `www.ejustice.just.fgov.be` (the network proxy refused the host), and could not download GitHub Actions artifacts. No new text was saved. Every missing Justel text below waits for a session with access to Justel, or for the owner to save it from a browser and add it with `node scripts/legal-sources.ts add`. This was not worked around with another host or a copy from a third-party site.
 
 ## Saved and usable
@@ -25,6 +27,10 @@ The session that made this inventory could not reach `www.ejustice.just.fgov.be`
 | Payment and consumer debt | `late-payment-act-2002`, `economic-law-code-2013` | The Code contains Book VI (incl. art. VI.83 unfair terms), Book XIX (consumer debt, incl. title 2 amicable recovery, arts. XIX.4 et seq.) and Book XX (insolvency). |
 | Permits and enforcement | `vcro-codex`, `flemish-permit-decree-2014`, `flemish-enforcement-framework-decree-2023-codex`, `brussels-planning-code-cobat-2004`, `walloon-planning-code-codt-2016` (and `-fr`) | Already used by the permit research; DSP-L08 reuses them. |
 | Architects | `architect-profession-act-1939-02-20`, `order-of-architects-act-1963-06-26` | Professional liability context. |
+| Property, nuisance, views, servitudes | `civil-code-book-3-property-2020`, `civil-code-book-3-act-2020-02-04` | Saved 11 December 2026. Book 3 copy updated to 16 February 2026; contains arts. 3.101, 3.114 and 3.132. The Act: transition in arts. 37 and 38, entry into force in art. 39 (first day of the eighteenth month after publication; Justel: 1 September 2021). Not yet read for disputes. |
+| Limitation, ten-year discharge | `civil-code-1804-limitation-part` | Saved 11 December 2026, numac 1804032155. Old Civil Code arts. 2011 to 2281, copy updated to 10 March 2026; contains arts. 2219, 2244, 2262bis, 2270 and 2277ter. Art. 2270 is repealed from 1 September 2027 by the Act of 22 July 2026. Not yet read for disputes. |
+| Service, time limits, competence | `judicial-code-part-1-general-principles-1967`, `judicial-code-part-3-competence-1967` | Saved 11 December 2026, numacs 1967101052 and 1967101054. Part I (arts. 1 to 57) updated to 2 April 2026; Part III (arts. 556 to 663, incl. art. 584) updated to 12 June 2026. Not yet read for disputes. |
+| Arbitration and mediation | `judicial-code-part-6-arbitration-1967`, `judicial-code-part-7-mediation-1967` | Saved 11 December 2026, numacs 1967101057 and 1967101063. Part VI (arts. 1676 to 1723) and Part VII (arts. 1723/1 to 1737), both updated to 2 April 2026. Not yet read for disputes. |
 | Privacy and evidence preservation | `gdpr-2016-679`, `privacy-act-2018`, `eidas-regulation-910-2014-consolidated-2024-05-20` | DSP-L12. |
 | Case law | 8 CASE_LAW sources, all Constitutional Court or Council of State | None concerns private construction disputes; see *Jurisprudence*. |
 
@@ -32,13 +38,6 @@ The session that made this inventory could not reach `www.ejustice.just.fgov.be`
 
 | Text | Needed for | Where to get it | State |
 |---|---|---|---|
-| Civil Code Book 3 (property), consolidated | DSP-L01: arts. 3.101 and 3.102 (neighbour nuisance), 3.132 (views), boundaries, party walls, servitudes, encroachment | [Justel 2020A20347](https://www.ejustice.just.fgov.be/eli/wet/2020/02/04/2020A20347/justel) | Not saved; blocked (host unreachable from this session) |
-| Act of 4 February 2020 introducing Book 3, as published | DSP-L01: commencement and transition | [Justel 2020020347](https://www.ejustice.just.fgov.be/eli/wet/2020/02/04/2020020347/justel) | Not saved; blocked |
-| Old Civil Code, Book III titles XIV to XX (arts. 2011 to 2283) | Limitation periods and their interruption and suspension (arts. 2219 et seq., 2244, 2262bis), ten-year discharge of architects and contractors (art. 2270), art. 2277ter named by Book 6 art. 6.52 | Justel, old Civil Code; the numac of this part is not confirmed (the contracts part is 1804032154) | Not saved; numac to confirm with `lookup justel` |
-| Judicial Code Part I (arts. 1 to 57) | Service (arts. 32 et seq.), computation of time limits (arts. 48 to 57, incl. 52, 53, 53bis, 55) | Justel, Judicial Code; numac not confirmed | Not saved |
-| Judicial Code Part III (arts. 556 to 663) | Competence, incl. art. 584 (president's interim jurisdiction, urgency) and the justice of the peace's competence | Justel; numac not confirmed | Not saved |
-| Judicial Code Part VI (arts. 1676 to 1723) | Arbitration (DSP-L10) | Justel; numac not confirmed | Not saved |
-| Judicial Code Part VII (arts. 1723/1 et seq.) | Mediation (DSP-L10) | Justel; numac not confirmed | Not saved |
 | Construction Reconciliation Commission, current procedure and eligibility (*not law*) | DSP-L10, scenario DSP-S09 | [FPS Economy page](https://economie.fgov.be/en/themes/online/belmed-online-mediation/alternative-dispute-resolution/forms-dispute-resolution/conciliation/construction-reconciliation) | Not saved; guidance only |
 | Municipal regulations (building, noise, working hours) for a plot | DSP-L08, scenario DSP-S01 | The municipality concerned | Case-specific input, not a corpus gap; never inferred |
 
@@ -54,7 +53,7 @@ The session that made this inventory could not reach `www.ejustice.just.fgov.be`
 
 ## Unverified
 
-- The commencement of Book 3 (believed 1 September 2021) and its transitional rules: not stated until the introducing Act is saved and read.
+- The commencement of Book 3 and its transitional rules: the introducing Act is saved (`civil-code-book-3-act-2020-02-04`, arts. 37 to 39; Justel: in force 1 September 2021) but not yet read for disputes.
 - The transitional provision of the Act of 19 October 2015 (art. 50) for Judicial Code art. 1397 (appeal no longer suspends enforcement): not read; noted in the art. 1397 proposition.
 - Whether the Construction Reconciliation Commission still operates and for which disputes: not checked.
 

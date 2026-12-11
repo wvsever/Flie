@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.2.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
   "kind": "obligation",
   "title": "Producers must inform users of non-obvious risks and monitor product and service risks; distributors must not supply products they know to be unsafe and must keep traceability documentation (Code of Economic Law art. IX.8 §§ 1-3)",
@@ -13,25 +13,43 @@
   },
   "conditions": [
     {
-      "text": "Separately from the Belgian duties described above, for products within the scope of Regulation (EU) 2023/988, that Regulation applies from 13 December 2024 (Directive 2001/95/EC repealed): manufacturers ensure products meet the general safety requirement and retain technical documentation for ten years after placing the product on the market; a distributor must not make a non-compliant product available until brought into conformity. Services as such are outside the Regulation. This EU scope is not a condition of the Belgian duties; the interaction of the regimes requires a separate applicability analysis.",
-      "evidenceIds": ["e11", "e12", "e13", "e14", "e15", "e16"]
+      "text": "Belgian Book IX applies only to risks not regulated by product- or service-specific safety rules.",
+      "evidenceIds": ["e25"]
     },
     {
-      "text": "A warning does not release the producer from the other requirements of Book IX; this is a non-exemption.",
+      "text": "GPSR applies from 13 December 2024 to consumer products, subject to Article 2: specific EU safety rules take precedence for the aspects and risks they cover. For products subject to specific Union harmonisation legislation, Chapter III Section 1 (including Articles 9 and 12) does not apply; Article 2(2) also excludes specified categories. Services as such are outside GPSR.",
+      "evidenceIds": ["e11", "e15", "e16", "e23", "e24"]
+    },
+    {
+      "text": "Where GPSR Article 9 applies, manufacturers placing products on the market must ensure conformity with the general safety requirement in Article 5.",
+      "evidenceIds": ["e12", "e24"]
+    },
+    {
+      "text": "Where GPSR Article 12 applies, a distributor that considers or has reason to believe from information available to it that a product fails the requirements of Articles 5, 9(5)–(7) or 11(3)–(4), as applicable, must not make it available until brought into conformity.",
+      "evidenceIds": ["e14", "e22", "e24"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "A warning does not release the producer from the other requirements of Book IX.",
       "evidenceIds": ["e9"]
     }
   ],
-  "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Separate GPSR Article 9(3) manufacturer obligation, where applicable: keep the technical documentation available to market surveillance authorities for ten years after the product is placed on the market.",
+      "evidenceIds": ["e13", "e24"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Research package rq-9aea75221d6e055c2e0c00226b8b9723 (art. IX.8). 8 December 2026 follow-up: Regulation (EU) 2023/988 is now archived (eu-gpsr-regulation-2023-988) and was read for scope (arts. 2-3 and the recital on services), manufacturer and distributor duties (arts. 9 and 12), repeal and application (arts. 50 and 52). The Regulation governs products within its scope; it does not by itself establish the residual scope of Book IX. The interaction of the national and EU provisions, sector-specific rules and the treatment of products intended for professional use require separate verification. Whether Book IX was amended to align was not verified (the archived Code still cites Directive 2001/95/EC). Arts. 9(4)-(7) (traceability and labelling details), 10-11 and 13 were not analysed.",
+    "Research package rq-9aea75221d6e055c2e0c00226b8b9723 (art. IX.8). 8 December 2026 follow-up: Regulation (EU) 2023/988 is now archived (eu-gpsr-regulation-2023-988) and was read for scope (arts. 2-3 and the recital on services), manufacturer and distributor duties (arts. 9 and 12), repeal and application (arts. 50 and 52). For consumer products the Regulation’s own duties apply in addition to, and where they conflict instead of, Book IX; for services and for products used only by workers Book IX remains on the Regulation’s text. Whether Book IX was amended to align was not verified (the archived Code still cites Directive 2001/95/EC). Arts. 9(4)-(7) (traceability and labelling details), 10-11 and 13 were not analysed.",
     "Definitions of producer and distributor from art. I.10 (p-dd329d209ce47abc3168075b), outside this batch.",
     "For Flie: a construction company acting as a service provider might keep complaint and incident records; Flie offers no product-safety register and must not present a record as fulfilling this duty.",
     "Evidence is the archived Dutch Justel consolidated text of the Code of Economic Law (copy updated to 4 August 2026, saved 4 December 2026; it already shows amendments by the Act of 20 July 2026 with later commencement dates). The passage has no versionId; Justel consolidations are reading aids, so check the Belgian Official Gazette, the French text and amendments after 4 August 2026. Current force not certified (research date 8 December 2026).",
     "LR5 improvement 2026-12-11: the action now lists all measures of art. IX.8, § 2 (marking of the producer's identity and the product or batch reference, e19; informing distributors of product monitoring, e20) and the distributors' cooperation with the measures of producers and authorities in § 3 (e21).",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "LR5 improvement 2026-12-11 (GPT-6.2, owner-requested): Separated the EU product-safety summary from the Belgian conditions, removed the unsupported categorical residual-scope inference and classified e9 as a non-exemption. A complete actor-specific applicability analysis and any split remain unresolved; the proposition must not be used as a single executable duty."
+    "LR5 improvement 2026-12-11 (GPT-6.2, owner-directed draft): explicit Book IX and GPSR scope, harmonisation exclusions, the precise Article 12(3) conformity trigger and Article 9(3) retention start. The Belgian and EU obligations are distinguished by field but remain compound pending duplicate/successor analysis. Do not infer Book IX applies to all professional products or that GPSR Chapter III Section 1 applies to harmonised construction products."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
@@ -245,6 +263,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "medewerking te verlenen aan de door de producenten en de bevoegde autoriteiten genomen maatregelen om de risico's te vermijden"
+    },
+    {
+      "id": "e22",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "sourceSha256": "993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243",
+      "passageId": "p-efa125f589d9348593c551e1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "artikel 5, artikel 9, leden 5, 6 en 7, en artikel 11, leden 3 en 4, naargelang het geval"
+    },
+    {
+      "id": "e23",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "sourceSha256": "993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243",
+      "passageId": "p-a441e697c0c565a64799de71",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ten aanzien van producten waarvoor krachtens het Unierecht specifieke veiligheidsvoorschriften gelden, is deze verordening alleen van toepassing wat de aspecten en risico’s of risicocategorieën betreft die niet onder die voorschriften vallen."
+    },
+    {
+      "id": "e24",
+      "sourceId": "eu-gpsr-regulation-2023-988",
+      "sourceSha256": "993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243",
+      "passageId": "p-a441e697c0c565a64799de71",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hoofdstuk III, afdeling 1, de hoofdstukken V en VII, en de hoofdstukken IX tot en met XI zijn niet van toepassing."
+    },
+    {
+      "id": "e25",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-a30738163014614f6839f9d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is dit boek alleen van toepassing voor de risico's die niet gereglementeerd worden in die specifieke reglementering."
     }
   ],
   "secondOpinions": [
