@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b47958544fb2b32b0fa9d12d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-gpsr-minors-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6804b12c11b769d42dc4eb4dc029de2386295c82",
+  "startedAt": "2026-12-11T18:22:00Z",
+  "completedAt": "2026-12-11T18:22:42Z",
+  "assigned": [
+    "lk-690a2d73-f3c5-4003-adca-f3fee1b5d693",
+    "lk-867545f5-29d4-4337-b73d-b950e6b4620d",
+    "lk-25db440f-3c61-41a0-b37a-581de726cf10",
+    "lk-81ce6e49-cac2-4460-b2d4-50148de168c9",
+    "lk-6ee6d497-9fe6-44f0-ba68-2fe17bc10621",
+    "lk-6196290e-9e5f-4f53-894e-85132ce066a8",
+    "lk-1da9ff85-0bfd-4953-be37-23f1fd03a5b5",
+    "lk-252305ad-67f0-4146-bef7-cad08f743421"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-690a2d73-f3c5-4003-adca-f3fee1b5d693",
+      "inputSha256": "edf70cda670c1d26f6920c404c6917b53e9549daa52b0d560f8983d527ab66aa",
+      "outputSha256": "c09c0e6b9367ab7ee5957503ffead50f261810739fc6d6f8e878cccf157ed2e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus gpsr-split-a f1] The actor is limited to the art. 3(8) manufacturer. Art. 13(1)-(2) (passage p-87f4ea9806ec6e63ceffc810) also makes subject to the art. 9 obligations a person placing a product on the market under its own name and a person other than the manufacturer that substantially modifies a product (for the modified part, or the whole product where safety is affected, under the art. 13(3) criteria). For a construction company that alters products during installation this is the more likely route into the role; the record neither mentions nor excludes it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or condition noting that persons treated as manufacturers under art. 13(1)-(2) (including substantial modification meeting art. 13(3)) carry this art. 9 duty, citing art. 13.",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus gpsr-split-b f1] The Flie limitation names only a company that makes or has products made under its own name as manufacturer. Art. 13(1)-(2) (in the bundle as context, p-87f4ea9806ec6e63ceffc810) also treats as manufacturer any person who places a product on the market under its own name or substantially modifies it in a way that affects safety (art. 13(3) criteria); a construction company that substantially modifies a consumer product during installation could thus carry this duty. Non-material to the legal statement, which correctly quotes art. 3(8), but worth a note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the actor or limitations: persons treated as manufacturer under art. 13(1)-(2) (own name or substantial modification affecting safety, art. 13(3)) carry the art. 9 duties; cite p-87f4ea9806ec6e63ceffc810.",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Opus improvement after initial reviews gpsr-split-a/-b."
+    },
+    {
+      "propositionId": "lk-867545f5-29d4-4337-b73d-b950e6b4620d",
+      "inputSha256": "c18e611a1265eb8b841c80cb36b8988f86d7a6325542a40ecf71adfccb718e27",
+      "outputSha256": "a79af313ac1ccb89be5cfc0e5e0a0760a796665599022ecd29dde6a654d3e8f8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus gpsr-split-a f1] The actor is limited to the art. 3(8) manufacturer. Art. 13(1)-(2) (passage p-87f4ea9806ec6e63ceffc810) also makes subject to the art. 9 obligations a person placing a product on the market under its own name and a person other than the manufacturer that substantially modifies a product (for the modified part, or the whole product where safety is affected, under the art. 13(3) criteria). For a construction company that alters products during installation this is the more likely route into the role; the record neither mentions nor excludes it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or condition noting that persons treated as manufacturers under art. 13(1)-(2) (including substantial modification meeting art. 13(3)) carry this art. 9 duty, citing art. 13.",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus gpsr-split-b f1] The Flie limitation names only a company that makes or has products made under its own name as manufacturer. Art. 13(1)-(2) (in the bundle as context, p-87f4ea9806ec6e63ceffc810) also treats as manufacturer any person who places a product on the market under its own name or substantially modifies it in a way that affects safety (art. 13(3) criteria); a construction company that substantially modifies a consumer product during installation could thus carry this duty. Non-material to the legal statement, which correctly quotes art. 3(8), but worth a note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the actor or limitations: persons treated as manufacturer under art. 13(1)-(2) (own name or substantial modification affecting safety, art. 13(3)) carry the art. 9 duties; cite p-87f4ea9806ec6e63ceffc810.",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus gpsr-split-b f2] The content items a) (risk analysis and measures, including test reports) and b) (list of European standards or other elements of arts. 7(1) and 8) and the partial-application sentence are summarised but only the lead-in is quoted (e5). The summary is accurate against p-7669e636baf40268e7dd5617.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add quotes for art. 9(2) second subparagraph a) and b) and the third subparagraph.",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Opus improvement after initial reviews gpsr-split-a/-b."
+    },
+    {
+      "propositionId": "lk-25db440f-3c61-41a0-b37a-581de726cf10",
+      "inputSha256": "f3276dae6fa818d4661bdee3dd903a1451b9426adf86fc962e233cf0240476d2",
+      "outputSha256": "a97d41183415d047e29b85873463487fdcdc109873c28d5e06c69957c50b3bf9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Opus improvement after initial reviews gpsr-split-a/-b. No finding on this record; art. 2(1), first subparagraph added for consistency with the other GPSR successors."
+    },
+    {
+      "propositionId": "lk-81ce6e49-cac2-4460-b2d4-50148de168c9",
+      "inputSha256": "9678b3b0205cad106a5dbb30b6ff09d5305ffb0018db3f9219316e68b42d5573",
+      "outputSha256": "ec1c400ec5a760ce600494feb065e95f696c5be4c08ac37c2628c4b4d85ba844",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus gpsr-split-a f1] The actor is limited to the art. 3(8) manufacturer. Art. 13(1)-(2) (passage p-87f4ea9806ec6e63ceffc810) also makes subject to the art. 9 obligations a person placing a product on the market under its own name and a person other than the manufacturer that substantially modifies a product (for the modified part, or the whole product where safety is affected, under the art. 13(3) criteria). For a construction company that alters products during installation this is the more likely route into the role; the record neither mentions nor excludes it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or condition noting that persons treated as manufacturers under art. 13(1)-(2) (including substantial modification meeting art. 13(3)) carry this art. 9 duty, citing art. 13.",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus gpsr-split-b f1] The Flie limitation names only a company that makes or has products made under its own name as manufacturer. Art. 13(1)-(2) (in the bundle as context, p-87f4ea9806ec6e63ceffc810) also treats as manufacturer any person who places a product on the market under its own name or substantially modifies it in a way that affects safety (art. 13(3) criteria); a construction company that substantially modifies a consumer product during installation could thus carry this duty. Non-material to the legal statement, which correctly quotes art. 3(8), but worth a note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the actor or limitations: persons treated as manufacturer under art. 13(1)-(2) (own name or substantial modification affecting safety, art. 13(3)) carry the art. 9 duties; cite p-87f4ea9806ec6e63ceffc810.",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus gpsr-split-b f2] The quantities item includes 'where available, the quantity of products still on the market per Member State', which e8 does not quote; the wording is in p-3ba817b723e3f2a7150affcb and the statement is accurate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Extend e8 or add a quote covering 'indien deze beschikbaar zijn, over de hoeveelheid producten die nog in de handel zijn, per lidstaat'.",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Opus improvement after initial reviews gpsr-split-a/-b."
+    },
+    {
+      "propositionId": "lk-6ee6d497-9fe6-44f0-ba68-2fe17bc10621",
+      "inputSha256": "a31f7263f2413e0ef2717c087954aca45354eeafe81ad6dd28a0168e418fbfa5",
+      "outputSha256": "a60ef77bec664f77715d0fc7a09ce1e2f22cd187637bb1e37d02ab9cbab5b67c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Opus improvement after initial reviews gpsr-split-a/-b. No finding on this record; art. 2(1), first subparagraph added for consistency with the other GPSR successors."
+    },
+    {
+      "propositionId": "lk-6196290e-9e5f-4f53-894e-85132ce066a8",
+      "inputSha256": "c456a3aca58152a7528d64f6a1d9a37a894b0f1d4401498b3582a989be27fa75",
+      "outputSha256": "99d7114d8be608f7afc0dd8c9f8186c147f0c71d6ef63c3cee3adef411396eb5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus gpsr-split-a f1] The scope condition cites only art. 2(1), second subparagraph (aspects and risks not covered). Art. 2(1), first subparagraph, applies the Regulation only in so far as there are no specific provisions in Union law with the same objective regulating the safety of the products concerned, and recital 8 states that the accident duties apply to harmonised products only where that legislation has no specific provisions with the same objective. For an accident-reporting duty the 'same objective' displacement (sector incident or vigilance reporting) is the more relevant limit and is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add to the scope condition that, under art. 2(1) first subparagraph, the duty does not apply where Union law contains specific provisions with the same objective (for example a sector-specific incident reporting regime), citing the first subparagraph of art. 2(1).",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus gpsr-split-b f1] The Flie limitation names only a company that makes or has products made under its own name as manufacturer. Art. 13(1)-(2) (in the bundle as context, p-87f4ea9806ec6e63ceffc810) also treats as manufacturer any person who places a product on the market under its own name or substantially modifies it in a way that affects safety (art. 13(3) criteria); a construction company that substantially modifies a consumer product during installation could thus carry this duty. Non-material to the legal statement, which correctly quotes art. 3(8), but worth a note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the actor or limitations: persons treated as manufacturer under art. 13(1)-(2) (own name or substantial modification affecting safety, art. 13(3)) carry the art. 9 duties; cite p-87f4ea9806ec6e63ceffc810.",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Opus improvement after initial reviews gpsr-split-a/-b."
+    },
+    {
+      "propositionId": "lk-1da9ff85-0bfd-4953-be37-23f1fd03a5b5",
+      "inputSha256": "e749313d953417618cb86d297a92d3fce8acda5ec8790929d881d1ad947bb4f4",
+      "outputSha256": "3ac8028d856cdd1653a6046edd446c9df1ee6b9ccec45924cb69e1a8c4630198",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus gpsr-split-a f1] The scope condition cites only art. 2(1), second subparagraph (aspects and risks not covered). Art. 2(1), first subparagraph, applies the Regulation only in so far as there are no specific provisions in Union law with the same objective regulating the safety of the products concerned, and recital 8 states that the accident duties apply to harmonised products only where that legislation has no specific provisions with the same objective. For an accident-reporting duty the 'same objective' displacement (sector incident or vigilance reporting) is the more relevant limit and is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add to the scope condition that, under art. 2(1) first subparagraph, the duty does not apply where Union law contains specific provisions with the same objective (for example a sector-specific incident reporting regime), citing the first subparagraph of art. 2(1).",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Opus improvement after initial reviews gpsr-split-a/-b."
+    },
+    {
+      "propositionId": "lk-252305ad-67f0-4146-bef7-cad08f743421",
+      "inputSha256": "b4217b8e3feb188c06a64efed2cc1028ecd3b5810a4edc03fa3bc1658cefc937",
+      "outputSha256": "6c379b4c735a736a63760078eb571530f7678e4bf1d02c97ce5f8d9f8449774e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus gpsr-split-a f1] The scope condition cites only art. 2(1), second subparagraph (aspects and risks not covered). Art. 2(1), first subparagraph, applies the Regulation only in so far as there are no specific provisions in Union law with the same objective regulating the safety of the products concerned, and recital 8 states that the accident duties apply to harmonised products only where that legislation has no specific provisions with the same objective. For an accident-reporting duty the 'same objective' displacement (sector incident or vigilance reporting) is the more relevant limit and is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add to the scope condition that, under art. 2(1) first subparagraph, the duty does not apply where Union law contains specific provisions with the same objective (for example a sector-specific incident reporting regime), citing the first subparagraph of art. 2(1).",
+          "resolutionNote": "Added art. 2(1), first subparagraph to the scope condition for every GPSR successor; art. 13 (own-name and substantial-modification manufacturers, with the art. 13(3) criteria) to the actor of the manufacturer records; quotes for the art. 9(2) content items and the art. 9(8) quantity item.",
+          "resolutionEvidence": [
+            "p-a441e697c0c565a64799de71",
+            "p-87f4ea9806ec6e63ceffc810"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Opus improvement after initial reviews gpsr-split-a/-b."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "Closes the minor findings of the initial reviews of the GPSR successors."
+}
