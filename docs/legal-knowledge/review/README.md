@@ -25,6 +25,10 @@ Follow the ordered tickets in the implementation plan. Existing research generat
 - Preserve the existing formal status vocabulary and regulatory-register linkage. Existing Fable and Opus review authorizations remain in force; dual-model review of P0 is an additional proposed factory quality gate, not a retroactive claim about existing records.
 - Do not claim completion from JSON counts alone. Record exact commit, source snapshot, checks, evidence coverage, known gaps and review findings.
 
+## Follow-up findings
+
+- [Independent spot-check, 11 December 2026](follow-up-2026-12-11.md): four records requiring targeted verification and improvement under their existing factory claims; not gate attestations.
+
 ## Tooling
 
 - `scripts/legalfactory/graph.py`: pure checks over a dict of propositions (`check_graph`, `inverse`, `impact`, `duplicate_candidates`, `validate_semantics`). It rejects missing targets, self-edges, duplicate edges, replacement cycles, inconsistent lifecycle/successor links and edge evidence IDs the record does not have. Cycles over dependency and reference edges are reported in `dependencyCycles`, not rejected. Duplicate candidates and impact lists are advisory reasons, never legal conclusions or automatic merges. Tests: `python3 scripts/test-legal-factory-graph.py`.

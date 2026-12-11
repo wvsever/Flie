@@ -9,3 +9,7 @@ Base: d3ae8d13720da101ef630f43908a656a9d87c664. GPT-6.2 improvement only; not a 
 - lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378: 8 split successors. Article 9 cannot override buffer-zone or nature-conservation regime; notification and register are separate. Check missing annexes and implementing decrees.
 
 All amended and new records are PROPOSED. Preserve earlier attestations as history; obtain independent current-digest reviews. Local checkout and Python factory checks were unavailable. Navigation rebuilt for changed P1 group using deterministic row/count rules in navindex.py, pending canonical check. Run fill, evidence/graph checks, navindex --check, and applicable CI before merge. Do not activate product rules.
+
+## Synchronisation with main
+
+Preserved the newer review of asbestos art. VI.4-4 and VI.4-21 from main at 895015fa3399dd5b94dd6f1abcc15e1b9f233c56. The relationship between the recognition and simple-handling subcontracting conditions remains unknown. The two successors now retain that ambiguity and the complete statutory quotation. The storage requirement is distinguished from the listed-only method-validation obligation. No approval or compliance rule is implied.

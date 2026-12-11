@@ -77,3 +77,19 @@ The summary also groups runs by variant and role, with tokens per handed-over re
 | `--checks F` | Prints the entries of a `legal-factory.py precheck` file under **Checks run by the orchestrator**; reviewers copy them instead of running the checks. |
 | `--with-findings RESULT...` | Keeps only propositions that have a finding of any severity, or a blocked entry, at their current digest in the given review results, and names the ones left out. For improver bundles. |
 
+
+## Findings-only improvement routing
+
+After the standard independent reviews are committed, generate a read-only routing manifest for a pinned package:
+
+```bash
+python3 scripts/legal-factory.py improvement-plan --queue QUEUE.json --package PACKAGE_ID --output plan.json
+```
+
+Use the manifest's `packages` as the input to the existing claim and bundle commands. An empty list means no improvement session is needed. The manifest accounts for every original member: IMPROVE (any current review finding or explicit follow-up), NO_EDIT (current readiness gate passed, no findings), RECHECK (missing/stale review, changed digest, blocker or failed/uncomputed structural or graph validation), EXCLUDED (historical or rejected). RECHECK remains outstanding and must be investigated or requeued; EXCLUDED remains visible in population reconciliation. Pass explicit trial or source follow-up IDs using `--follow-up ID...` on the same package and provide their evidence to the improver. No findings-only routing changes the standard review gates, marks a review passed, or writes a proposition. Review the current manifest before dispatch, hold an exclusive lease for the improvement subset, and revalidate changed digests and dependencies before merge. Do not copy previous attestations to a changed digest. If an additional affected proposition needs editing, expand the claimed scope explicitly before editing it. The original package is not complete merely because the improvement subset is empty.
+
+This optimization targets the 423 of 1,055 improver items that previously had no finding and came back unchanged ([cost trial](cost-trial-2026-12-11.md)). Actual savings remain unmeasured; keep the two standard semantic gate reviews unchanged.
+
+### No-overwrite publication
+
+Use `python3 scripts/legal-publish-result.py STAGING DESTINATION --package PACKAGE --phase PHASE --session SESSION` after formatting the private staged result. It checks the protocol and assigned identity, then publishes complete bytes using a same-directory temporary file and an exclusive hard link. Unsupported filesystems fail closed. An existing destination is never replaced. Git guard rule (a) also covers committed experimental result files below `review/trials/<trial>/results/`; those files still cannot supply improvement edges or gate evidence. Staging isolation and exclusive publication are orchestrator responsibilities. Tests: `python3 scripts/test-legal-publish-result.py` and `python3 scripts/test-legal-factory-guard.py`. Do not repair a published file in place; quarantine an invalid result through a separately documented incident and new session.

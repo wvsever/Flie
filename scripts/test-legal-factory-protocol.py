@@ -94,6 +94,13 @@ class Independence(unittest.TestCase):
         with self.assertRaises(protocol.ProtocolError):
             result(family="Sonnet")
 
+    def test_gpt_improver_is_not_a_qualifying_reviewer(self):
+        edit = result(family="GPT-6.2", session="run-gpt-improver", phase="IMPROVEMENT",
+                      disposition="CORRECT", digest=D1, output=D2)
+        self.assertFalse(protocol.readiness(PID, D2, "P1", [edit])[0])
+        with self.assertRaises(protocol.ProtocolError):
+            result(family="GPT-6.2", digest=D2)
+
     def test_improver_role_required_for_improvement(self):
         r = copy.deepcopy(result(family="Sonnet", phase="IMPROVEMENT", disposition="CORRECT", output=D2))
         r["actor"]["role"] = "REVIEWER"

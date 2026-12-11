@@ -16,6 +16,7 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
+| Independent QA stabilization audit (29 corrected propositions) | [QA audit, 11 December 2026](qa-stabilization-audit-2026-12-11.md) |
 | Construction dispute prevention and management (proposed) | [docs/construction-disputes.md](construction-disputes.md) |
 | Construction disputes legal research backlog | [docs/legal-knowledge/disputes/README.md](legal-knowledge/disputes/README.md) |
 | Construction dispute synthetic acceptance scenarios | [docs/legal-knowledge/disputes/scenarios.md](legal-knowledge/disputes/scenarios.md) |

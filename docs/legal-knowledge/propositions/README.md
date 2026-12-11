@@ -2250,13 +2250,13 @@ Propositions: 6302. P0: 1335, P1: 1560, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-2f529a8b-1c7d-4c65-90a1-4c6bf85fe1a2](lk-2f529a8b-1c7d-4c65-90a1-4c6bf85fe1a2.json) | Asbestos recognition art. VI.4-4: durable relationships and trained removal personnel | PROPOSED | ACTIVE |
 | [lk-2a786cd3-fc85-4fc7-a773-cc95eb27b2f6](lk-2a786cd3-fc85-4fc7-a773-cc95eb27b2f6.json) | Asbestos recognition art. VI.4-4: hermetically sealed zone staffing requirement | PROPOSED | ACTIVE |
 | [lk-8c925c0e-e6f3-475b-907d-ec08b4335c91](lk-8c925c0e-e6f3-475b-907d-ec08b4335c91.json) | Asbestos recognition art. VI.4-4: no personnel placed at the undertaking's disposal for… | PROPOSED | ACTIVE |
-| [lk-0fe7b2c4-a28c-41d9-9184-c88e037142fa](lk-0fe7b2c4-a28c-41d9-9184-c88e037142fa.json) | Asbestos recognition art. VI.4-4: recognised contractors subcontract removal only to… | PROPOSED | ACTIVE |
 | [lk-8d0b4bfe-0349-4c8c-82c6-1a527aef95c1](lk-8d0b4bfe-0349-4c8c-82c6-1a527aef95c1.json) | Asbestos recognition art. VI.4-4: required notifications under arts. VI.3-27 and VI.3-28 | PROPOSED | ACTIVE |
+| [lk-0fe7b2c4-a28c-41d9-9184-c88e037142fa](lk-0fe7b2c4-a28c-41d9-9184-c88e037142fa.json) | Asbestos recognition art. VI.4-4: subcontractor recognition condition | PROPOSED | ACTIVE |
 | [lk-94216ba2-5791-4da8-b439-1ebd8c451085](lk-94216ba2-5791-4da8-b439-1ebd8c451085.json) | Asbestos removal technical referential: for each site a specific risk analysis and work… | PROPOSED | ACTIVE |
 | [lk-c95a2e3b-5182-42d1-84bf-2f7b19d1137a](lk-c95a2e3b-5182-42d1-84bf-2f7b19d1137a.json) | Asbestos simple-handling art. VI.4-21: durable relationships and trained removal personnel | PROPOSED | ACTIVE |
-| [lk-b813046a-33e1-4f82-b348-8761a5b84f8d](lk-b813046a-33e1-4f82-b348-8761a5b84f8d.json) | Asbestos simple-handling art. VI.4-21: fixed equipment storage and validation of notified… | PROPOSED | ACTIVE |
+| [lk-b813046a-33e1-4f82-b348-8761a5b84f8d](lk-b813046a-33e1-4f82-b348-8761a5b84f8d.json) | Asbestos simple-handling art. VI.4-21: fixed equipment storage and listed-company method… | PROPOSED | ACTIVE |
+| [lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf](lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf.json) | Asbestos simple-handling art. VI.4-21: listed or recognised subcontractors in the… | PROPOSED | ACTIVE |
 | [lk-0d8c6b51-09f7-482a-a25d-91b728be43f0](lk-0d8c6b51-09f7-482a-a25d-91b728be43f0.json) | Asbestos simple-handling art. VI.4-21: no workers placed at the undertaking's disposal | PROPOSED | ACTIVE |
-| [lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf](lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf.json) | Asbestos simple-handling art. VI.4-21: subcontractors must be listed or recognised within… | PROPOSED | ACTIVE |
 | [lk-1a816371-209e-4a16-9ce1-baeef27d87e8](lk-1a816371-209e-4a16-9ce1-baeef27d87e8.json) | ASTRID Act of 8 June 1998 art. 22 (paragraphs added by Programme Act (I) 2006 art. 265)… | PROPOSED | ACTIVE |
 | [lk-bf37fc01-3a65-47b2-8551-6b77d10c9a12](lk-bf37fc01-3a65-47b2-8551-6b77d10c9a12.json) | Basic safety training FAQ (guidance, not law): a contractor breaching the safety rules… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ad367c61-e47b-4d90-a445-a3df1371ffcb](lk-ad367c61-e47b-4d90-a445-a3df1371ffcb.json) | Basic safety training FAQ (guidance, not law): any organiser applying a quality assurance… | RESEARCH_REVIEWED | ACTIVE |
