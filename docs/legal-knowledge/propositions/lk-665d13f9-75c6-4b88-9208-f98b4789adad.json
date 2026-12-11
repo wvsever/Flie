@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
   "kind": "obligation",
-  "title": "Mijn VerbouwPremie heat pump certificate for a non-residential building MVP-01-220630 (official form, not law): the heat pump must be installed or validated by a RESCERT installer whose certification number is given; the contractor declares on-site control after installation by a certified installer, that it keeps responsibility for its work, that active cooling is possible only if the heat pump is the sole central heating of the whole building, heat emission at a maximum of 55°C, the efficiency requirement as COP divided by 2.5 per EN 14511 and, for a hybrid air-water heat pump, a package label of at least 110% seasonal efficiency",
+  "title": "Historical (applications up to 28 February 2026): Mijn VerbouwPremie heat pump certificate for a non-residential building MVP-01-220630 (official form, not law): the heat pump must be installed or validated by a RESCERT installer whose certification number is given; the contractor declares on-site control after installation by a certified installer, that it keeps responsibility for its work, that an air-water heat pump is always the sole central heating of the whole building and that active cooling is possible only if the heat pump is the sole central heating, heat emission at a maximum of 55°C, the efficiency requirement as COP divided by 2.5 per EN 14511 and, for a hybrid air-water heat pump, a package label under Delegated Regulation (EU) No 811/2013 of at least 110% seasonal efficiency",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -178,6 +178,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Geothermisch 150% ≤ Ns 150% ≤ Ns 150% ≤ Ns\nLucht-lucht\n160% ≤ Ns\n137% ≤ Ns\n137% ≤ Ns\nLucht-water\n123% ≤ Ns 123% ≤ Ns 123% ≤ Ns"
+    },
+    {
+      "id": "e18",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "sourceSha256": "dc16bc17e75b1c2724b65ef9d9912aaf0c229e75e1b90bceeff059a2454f5b0f",
+      "passageId": "p-cfaff2a37f76a6460d4616f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De warmtepomp is de enige centrale verwarming voor het hele gebouw."
+    },
+    {
+      "id": "e19",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "sourceSha256": "dc16bc17e75b1c2724b65ef9d9912aaf0c229e75e1b90bceeff059a2454f5b0f",
+      "passageId": "p-cfaff2a37f76a6460d4616f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit is altijd van toepassing bij een lucht-waterwarmtepomp; bij de andere types is dit van toepassing als de"
+    },
+    {
+      "id": "e20",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "sourceSha256": "dc16bc17e75b1c2724b65ef9d9912aaf0c229e75e1b90bceeff059a2454f5b0f",
+      "passageId": "p-cfaff2a37f76a6460d4616f1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit hoeft niet ingevuld te worden voor een hybride lucht-waterwarmtepomp."
+    },
+    {
+      "id": "e21",
+      "sourceId": "mvp-contractor-certificate-heat-pump-non-residential",
+      "sourceSha256": "dc16bc17e75b1c2724b65ef9d9912aaf0c229e75e1b90bceeff059a2454f5b0f",
+      "passageId": "p-4450aeb3965c931ea249e7d5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ik verklaar dat de hybride lucht-waterwarmtepomp beschikt over een pakketlabel volgens gedelegeerde verordening"
     }
   ],
   "actor": {
@@ -189,6 +229,10 @@
     "evidenceIds": ["e1", "e2", "e5", "e13"]
   },
   "conditions": [
+    {
+      "text": "The heat pump is the sole central heating of the whole building: the form says this always applies to an air-water heat pump, and to the other types where the heat pump is used for active cooling.",
+      "evidenceIds": ["e18", "e19"]
+    },
     {
       "text": "Active cooling is allowed only if the heat pump is the sole central heating of the whole building; otherwise it cannot actively cool by default or an option was bought and installed that permanently disables active cooling.",
       "evidenceIds": ["e3", "e7", "e8"]
@@ -202,12 +246,12 @@
       "evidenceIds": ["e10", "e11", "e14", "e16", "e17"]
     },
     {
-      "text": "A hybrid air-water heat pump has a package label with a minimum seasonal efficiency Ns of 110% for the combination of gas boiler, air-water heat pump and control.",
-      "evidenceIds": ["e12"]
+      "text": "A hybrid air-water heat pump has a package label under Delegated Regulation (EU) No 811/2013 with a minimum seasonal efficiency Ns of 110% for the combination of gas boiler, air-water heat pump and control.",
+      "evidenceIds": ["e21", "e12"]
     },
     {
-      "text": "The form asks whether the building can be connected to the natural gas grid.",
-      "evidenceIds": ["e4"]
+      "text": "The form asks whether the building can be connected to the natural gas grid; this need not be filled in for a hybrid air-water heat pump.",
+      "evidenceIds": ["e4", "e20"]
     }
   ],
   "exceptions": [],
@@ -226,8 +270,9 @@
   "limitations": [
     "Source: Mijn VerbouwPremie form MVP-01-220630 ('Attest van de aannemer over een warmtepomp in een niet-woongebouw'), an administrative model form of the Flemish Government archived as a PDF and extracted line by line; it is not law. The legal basis (the single-desk decree of 4 February 2022, art. 3, and the technical ministerial decrees of 26 June 2025 and 25 February 2026) is not read in this proposition. The extracted text carries no publication or validity date; whether this form version is the one currently in use, and for which application dates, was not verified.",
     "Follow-up 10 December 2026: the 'normen en eisen vermeld op www.vlaanderen.be/mijnverbouwpremie' lead to the Mijn VerbouwPremie category page, archived on 10 December 2026 as mvp-guidance-heat-pump (vlaanderen.be has no page by that name). That page is guidance, not law, carries no version date and changes without notice; it is quoted here only where it confirms or adds to the form. It names Regulation (EU) No 813/2013 (ecodesign of space heaters) and No 206/2012 (air conditioners) for non-residential buildings; neither is archived. The table's column headers (up to 12 kW, 12 to 70 kW, above 70 kW) are read from the extracted layout.",
-    "RESCERT certification of installers is not archived and was not read; whether the contractor's own or the validating installer's certificate number must be valid on the installation date is not stated in the passages. EN 14511 is not archived (paid standard). Regulation (EU) No 811/2013 is now archived (eu-space-heater-energy-labelling-regulation-811-2013) but the category page does not apply it to non-residential buildings, so it was not used here.",
+    "RESCERT certification of installers is not archived and was not read; whether the contractor's own or the validating installer's certificate number must be valid on the installation date is not stated in the passages. EN 14511 is not archived (paid standard). The form itself requires the hybrid package label under Delegated Regulation (EU) No 811/2013; that regulation is archived (eu-space-heater-energy-labelling-regulation-811-2013) but its text was not read for this record.",
     "The contractor, not the validating certified installer, keeps responsibility and liability for the quality of the work, according to the declaration.",
+    "LR5 improvement 2026-12-11: per two LR5 reviews, added the form's note that an air-water heat pump is always the sole central heating of the whole building, the note that the gas-grid question is not filled in for a hybrid, and the form's reference to Delegated Regulation (EU) No 811/2013 for the hybrid package label; the title now marks the record as historical (the category page says applications for non-residential buildings are no longer possible since 1 March 2026). The legal basis for applications up to 28 February 2026 was still not read.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
   "secondOpinions": [

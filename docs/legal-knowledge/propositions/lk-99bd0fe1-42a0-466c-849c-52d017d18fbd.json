@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
   "kind": "obligation",
-  "title": "Mijn VerbouwPremie heat pump certificate for a residential building MVP-03-260501 (official form, not law): the heat pump must be installed or validated by a RESCERT installer whose number is given; the form asks the refrigerant, whether the heat pump replaces existing electric heating in the whole dwelling and whether the building is fossil-free; active cooling by an air-air heat pump is allowed only if it is the sole central heating and the whole building is fossil-free; the contractor declares on-site control by a certified installer, the COP/2.5 efficiency rule and a 110% package label for hybrids",
+  "title": "Mijn VerbouwPremie heat pump certificate for a residential building MVP-03-260501 (official form, not law): the heat pump must be installed or validated by a RESCERT installer whose number is given; the form asks the refrigerant, whether the heat pump replaces existing electric heating in the whole dwelling, whether it is the only central heating (always so for an air-water heat pump) and whether the building is fossil-free; an air-air heat pump may actively cool only if it is the sole central heating and the whole building is fossil-free, otherwise active cooling must be unavailable by default or permanently disabled; the contractor declares on-site control by a certified installer, that the minimum efficiency is calculated as COP/2.5, and a 110% package label for hybrids",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -188,6 +188,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "ruimteverwarmingstoestellen en combinatieverwarmingstoestellen met een nominale warmteafgifte van ≤ 70 kW, pakketten van ruimteverwarmingstoestellen ≤ 70 kW"
+    },
+    {
+      "id": "e19",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "sourceSha256": "0ed5f10145c0caf4056628b128c103a950623d3cf99c07bce8f8d66bbffe7cef",
+      "passageId": "p-4daaeb61aa2d5006eeec9837",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Is de warmtepomp de enige centrale verwarming voor de hele premiewoning?"
+    },
+    {
+      "id": "e20",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "sourceSha256": "0ed5f10145c0caf4056628b128c103a950623d3cf99c07bce8f8d66bbffe7cef",
+      "passageId": "p-4daaeb61aa2d5006eeec9837",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit is altijd van toepassing bij een lucht-waterwarmtepomp."
+    },
+    {
+      "id": "e21",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "sourceSha256": "0ed5f10145c0caf4056628b128c103a950623d3cf99c07bce8f8d66bbffe7cef",
+      "passageId": "p-38203f32f22fc10aa9d90864",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- als de lucht-luchtwarmtepomp niet de enige centrale verwarming is voor het hele gebouw,"
+    },
+    {
+      "id": "e22",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "sourceSha256": "0ed5f10145c0caf4056628b128c103a950623d3cf99c07bce8f8d66bbffe7cef",
+      "passageId": "p-38203f32f22fc10aa9d90864",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "o de warmtepomp standaard niet actief kan koelen"
+    },
+    {
+      "id": "e23",
+      "sourceId": "mvp-contractor-certificate-heat-pump-residential",
+      "sourceSha256": "0ed5f10145c0caf4056628b128c103a950623d3cf99c07bce8f8d66bbffe7cef",
+      "passageId": "p-38203f32f22fc10aa9d90864",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "o of dat er een optie werd aangekocht en geïnstalleerd waardoor het toestel permanent niet meer"
+    },
+    {
+      "id": "e24",
+      "sourceId": "mvp-guidance-heat-pump",
+      "sourceSha256": "840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26",
+      "passageId": "p-b03c2375566a5d3c82f5fb81",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De lucht-waterwarmtepomp is de enige centrale verwarming (open definitie) voor het gebouw (open definitie) ."
+    },
+    {
+      "id": "e25",
+      "sourceId": "mvp-guidance-heat-pump",
+      "sourceSha256": "840fbfe8fcc41bf6598ee81beb3733b38d4657c00146e65073452fb38ede7f26",
+      "passageId": "p-b03c2375566a5d3c82f5fb81",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zijn deze voorwaarden niet voldaan? Dan moet de actieve koelfunctie onomkeerbaar uitgeschakeld zijn."
     }
   ],
   "actor": {
@@ -200,11 +270,15 @@
   },
   "conditions": [
     {
-      "text": "Active cooling by an air-air heat pump is allowed only if it is the sole central heating of the whole building and the building is entirely fossil-free.",
-      "evidenceIds": ["e2", "e3", "e4"]
+      "text": "Active cooling by an air-air heat pump is allowed only if it is the sole central heating of the whole building and the building is entirely fossil-free. If the air-air heat pump is not the sole central heating for the whole building, the contractor declares that the unit cannot actively cool by default or that an option was bought and installed that permanently prevents active cooling; the category page states that where these conditions are not met the active cooling function must be irreversibly disabled.",
+      "evidenceIds": ["e2", "e3", "e4", "e21", "e22", "e23", "e25"]
     },
     {
-      "text": "The minimum energy-efficiency requirement is COP divided by 2.5, measured at 6°C wet-bulb outdoor and 20°C indoor temperature; a hybrid air-water heat pump has a package label with at least 110% for gas boiler, heat pump and control combined.",
+      "text": "The form asks whether the heat pump is the only central heating for the whole dwelling and notes that this always applies to an air-water heat pump (for an air-air heat pump only where it is used for active cooling); the category page states that the air-water heat pump is the only central heating for the building. How this applies to the hybrid air-water heat pump combined with a gas boiler (the 110% package-label case) is not stated in the passages read.",
+      "evidenceIds": ["e19", "e20", "e24"]
+    },
+    {
+      "text": "The contractor declares that the minimum energy-efficiency requirement of the heat pump is calculated as the COP divided by 2.5, the COP being measured at 6°C wet-bulb outdoor and 20°C indoor temperature under EN 14511; the minimum values themselves are not on the form (see the category-page conditions below and limitation 4). A hybrid air-water heat pump has a package label with at least 110% for gas boiler, heat pump and control combined.",
       "evidenceIds": ["e9", "e10", "e11"]
     },
     {
@@ -230,7 +304,9 @@
     "RESCERT certification of installers is not archived and was not read; whether the contractor's own or the validating installer's certificate number must be valid on the installation date is not stated in the passages. EN 14511 is not archived (paid standard). Regulation (EU) No 811/2013 is now archived as published (eu-space-heater-energy-labelling-regulation-811-2013; amendments and any replacement not checked): its scope (art. 1(1)) is quoted above; the label classes and the package-label method in its annexes were not read for this proposition, and Regulation (EU) No 626/2011 is not archived.",
     "The form states the COP/2.5 rule as a declaration; the category page applies it, with minimum seasonal efficiencies per type and output, to non-residential buildings and to air-air heat pumps without a product label, and relies on the product or package label otherwise. The page also says the air-air active-cooling condition applies to applications from 1 March 2026 and that earlier applications only needed the heat pump to be the sole central heating.",
     "The refrigerant question offers R32, R134a, R407C, R404A, R410A, R290, R600a, R717, R744 or other; whether a refrigerant affects eligibility, and any F-gas duty (REG-156e4988), is not established here.",
-    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "Not split although the record bundles installer certification, the heating-configuration and cooling conditions and the efficiency declarations: all are declarations and questions of one administrative form (not law) whose versions change together; a future form version should be re-read as a whole.",
+    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, site, work or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-11: the sole-central-heating condition for air-water heat pumps and the alternative for air-air heat pumps that are not the sole central heating (cooling unavailable by default or permanently disabled) added with their form and category-page quotes; the COP/2.5 condition reworded as the form's calculation method rather than a minimum value."
   ],
   "secondOpinions": [
     {
