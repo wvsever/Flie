@@ -1,0 +1,432 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b4a91434e9946313b833152d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n49-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7d36af06c77c9efa6ca87fe920980d7fd4bb2949",
+  "startedAt": "2026-12-11T04:51:48Z",
+  "completedAt": "2026-12-11T05:06:14Z",
+  "assigned": [
+    "lk-350a901b-b074-4ac6-b67f-f6455c9fae30",
+    "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+    "lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490",
+    "lk-a82a0bfb-4ea3-432e-b293-e200488e98bd",
+    "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+    "lk-aeab4141-11d3-4367-9a17-29192da1327c",
+    "lk-c6ec76a3-1089-4218-ad4f-398493c09b68",
+    "lk-e66b3a26-880c-4af4-9c13-94756f696d63",
+    "lk-eae89cc0-71cd-4a11-a804-8c60dd0de86e",
+    "lk-ee114bef-2619-46df-b06d-c72364bead7c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-350a901b-b074-4ac6-b67f-f6455c9fae30",
+      "inputSha256": "c656be3df88e5cbbb87793c982ff1cdc416fe298657bde619ec189b2de29baf3",
+      "outputSha256": "964be63ee7d18edf2817f6059c48a30bc7474530e084b10a6612f22daa37c6a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The first limitation still says the agreement 'has very likely been amended or replaced ... not verified', which the later notes contradict: the archive confirms that chapters 2 and 5 to 8 (arts. 4 and 14-19) were replaced from 1 July 2014 by art. 11 of the wage-scales agreement of 12 June 2014 (bound by the archived royal decree of 10 April 2015), whose arts. 6 and 8 repeat the rule and are not amended by the archived amending decrees up to 15 September 2026. The historical end date (30 June 2014) is only in the limitations, not in a structured timing entry.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the stale first limitation with the confirmed replacement and add a timing entry: the 2011 wording applied until 30 June 2014; from 1 July 2014 the wage-scales agreement of 12 June 2014 (123027/CO/124, art. 11; royal decree of 10 April 2015) applies.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stale first limitation replaced by the confirmed replacement (art. 11 of 123027/CO/124 from 1 July 2014); timing entry and legalValidity (applicationUntil 2014-07-01, exclusive) added with quotations of the binding decree and art. 32 of the 1968 Act; lifecycle HISTORICAL pointing to the current records; formal review cleared.",
+          "resolutionEvidence": [
+            "p-069a7d65cf9989efc6ed0de6",
+            "p-d5eba4aea34d80da9eaa7685",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ],
+          "id": "f1"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "History record dated; current text is art. 6 of 123027/CO/124 in separate records.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+      "inputSha256": "9d6c79f266789f6d4c75e30e4b6c7b324210b26b3e207ca9d9bfbbf2a1c71be8",
+      "outputSha256": "78e27dc2c54e0aebd00271b2f25f964ced80221607748e28996baa0eba7dd4ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The proposition rests only on chapter X (arts. 22-24) of the 2011 agreement and presents it without an end date. The archive shows that the 12 June 2014 agreements replaced chapters 2-9, 11 and 14-17 of that agreement but not chapter 10; the FPS Employment posting sheet for PC 124 (guidance, 13/10/2026) attributes the special-work supplements, with the same lists and the 50% cumulation cap, to a separate agreement of 12 June 2014 (123049/CO/124, royal decree of 10 April 2015, Gazette 6 May 2015, in force 1 July 2014), which is not archived. Whether the 2011 text is the version in force is therefore unknown, and the record does not say so. The second-reader note 'No replacement of chapter 10 was found in the archive' reads as if the 2011 text were current; it is true only of the archive and is contradicted by the guidance.",
+          "evidenceIds": ["e1", "e5", "e9"],
+          "proposedCorrection": "Add a limitation (and, once read, a timing entry) stating that the posting sheet (guidance, not law) places these supplements under agreement 123049/CO/124 of 12 June 2014 made generally binding by the royal decree of 10 April 2015 (Gazette 6 May 2015), which is not archived; that whether it replaced chapter X from 1 July 2014 and with what wording is unknown; and that the 2011 wording must not be shown as the current rule until 123049 and its decree are archived, read and the proposition re-anchored (or marked as history until 30 June 2014). Link the sibling records lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09, lk-a781b8a8-0acb-4a8c-8d11-03890337b73b and lk-0ffcc0dc-3590-432a-ba7c-a409b4974031, which already carry this limitation.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreement 123049/CO/124 and its binding royal decree of 10 April 2015 (Gazette of 6 May 2015, second edition) are now archived and were read. Art. 8 puts the agreement in force on 1 July 2014 for an indefinite period and replaces chapters X, XII and XIII of the 2011 agreement; its art. 3 B repeats the 2011 wording (compared line by line; only article numbers and OCR differ). Corrected in place, not split: the 2011 and 2014 texts carry the same rule, so a historical/current split would duplicate every claim. Added a timing entry (2011 wording until 30 June 2014; same rule from 1 July 2014 under art. 32 of the 1968 Act, publication 6 May 2015), 2014 quotations for every row, the shifts and the boots duty, legalValidity (entry into force 2011-01-01, open-ended), lifecycle ACTIVE, and replaced the stale limitation. The second-reader note that no replacement of chapter 10 was found is marked superseded; cross-references to the sibling list B and list A records and to the cumulation record added.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-7a5ef7877bc1f9e45de50333",
+            "p-6606ba3411b9e510e733ee83"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[improver self-identified] Reviewer B passed the record on the ground that no archived text replaced chapter X; with agreement 123049/CO/124 now archived that premise is wrong (art. 8 replaces chapters X, XII and XIII from 1 July 2014). Recorded as a self-identified finding because reviewer B's PASS rested on it.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Second-reader note marked superseded; currency now rests on art. 8 and art. 3 B of 123049 (see the resolution of the first finding).",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ],
+          "rootCause": "STALE_VERSION",
+          "id": "f2"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Corrected in place; formal review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490",
+      "inputSha256": "ab34aa77de9efef05d54a0b5dedcb2f42b5aa44c57136e5c4ee1ed23fea6119c",
+      "outputSha256": "8c3f741a8f7468dbfd8a043e0dac0ef6031db28939e70159043f468ed36249c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The proposition rests only on chapter X (arts. 22-24) of the 2011 agreement and presents it without an end date. The archive shows that the 12 June 2014 agreements replaced chapters 2-9, 11 and 14-17 of that agreement but not chapter 10; the FPS Employment posting sheet for PC 124 (guidance, 13/10/2026) attributes the special-work supplements, with the same lists and the 50% cumulation cap, to a separate agreement of 12 June 2014 (123049/CO/124, royal decree of 10 April 2015, Gazette 6 May 2015, in force 1 July 2014), which is not archived. Whether the 2011 text is the version in force is therefore unknown, and the record does not say so. The record keeps the generic 'very likely amended ... not verified' limitation instead of the specific currency question.",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Add a limitation (and, once read, a timing entry) stating that the posting sheet (guidance, not law) places these supplements under agreement 123049/CO/124 of 12 June 2014 made generally binding by the royal decree of 10 April 2015 (Gazette 6 May 2015), which is not archived; that whether it replaced chapter X from 1 July 2014 and with what wording is unknown; and that the 2011 wording must not be shown as the current rule until 123049 and its decree are archived, read and the proposition re-anchored (or marked as history until 30 June 2014). Link the sibling records lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09, lk-a781b8a8-0acb-4a8c-8d11-03890337b73b and lk-0ffcc0dc-3590-432a-ba7c-a409b4974031, which already carry this limitation.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreement 123049/CO/124 and its binding royal decree of 10 April 2015 (Gazette of 6 May 2015, second edition) are now archived and were read. Art. 8 puts the agreement in force on 1 July 2014 for an indefinite period and replaces chapters X, XII and XIII of the 2011 agreement; its art. 2 repeats the 2011 wording (compared line by line; only article numbers and OCR differ). Corrected in place, not split: the 2011 and 2014 texts carry the same rule, so a historical/current split would duplicate every claim. Added a timing entry (2011 wording until 30 June 2014; same rule from 1 July 2014 under art. 32 of the 1968 Act, publication 6 May 2015), 2014 quotations for every recorded row, legalValidity (entry into force 2011-01-01, open-ended), lifecycle ACTIVE, and replaced the stale limitation.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-b43fada2203d1ffa2198c653",
+            "p-f28ab27064dec2a14d508d13",
+            "p-b5a540f7fc67f963490559fc",
+            "p-6c08e612312e2041214b4815",
+            "p-167b1a9f743ac0ebbba20037"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The limitation says the agreement 'has very likely been amended or replaced' and the current version was not verified. The archive shows the 2014 PC 124 agreements replaced chapters 2-9, 11 and 14-17 of the agreement of 13 October 2011 but not chapter X (arts. 22-24), so the Art. 22 table appears to remain the binding text. The stale wording understates the proposition's currency.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace with: 'Chapter X (arts. 22-24) of the agreement of 13 October 2011 was not replaced by the PC 124 agreements of 12 June 2014 (wage scales art. 11, worker categories art. 15, various working conditions art. 8, travel costs art. 11), which replace chapters 2-9, 11 and 14-17; no later replacement was found in the archive.'",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The reviewer's premise (chapter X not replaced) is superseded by the archived agreement 123049; the stale limitation was replaced by the confirmed replacement by art. 8 of 123049 (see finding f1).",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ],
+          "id": "f2"
+        },
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "[Opus b f2] Art. 22 says the parties 'request' that the 25% refinery/nuclear supplement be regarded as a maximum ('Gevraagd wordt de bijslag van 25 pct. als een maximum te beschouwen'), with interpretation left to local employer and worker organisations and the conciliation procedure failing local agreement; only the 15% floor is stated categorically. The condition presents 25% as a firm maximum and omits the local-interpretation mechanism.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Refinery/nuclear warm-zone works: 25%, which the parties ask to be treated as a maximum, never less than 15%; differences of interpretation are settled locally by the employer and worker organisations or, failing that, by the normal conciliation procedure.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition rewritten: 25% which the parties ask to be regarded as a maximum ('Gevraagd wordt'), never less than 15%, joint local interpretation and normal conciliation failing a local agreement; 2011 and 2014 sentences quoted.",
+          "resolutionEvidence": ["p-c3ef18a6eb5e9f1dd163031b", "p-f28ab27064dec2a14d508d13"],
+          "id": "f3"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[improver self-identified] The chimney condition says the 40% goes only to specialised workers not working on the ground, but cited only the table row.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "The restricting sentence is now quoted from the 2011 and 2014 texts.",
+          "resolutionEvidence": ["p-e534c30dabedefad43d0c96b", "p-b5a540f7fc67f963490559fc"],
+          "id": "f4"
+        },
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[improver self-identified] Title called these 'hazardous-work' supplements although art. 22 (art. 2 of 123049) says they do not compensate danger.",
+          "evidenceIds": [],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now says 'special-works', the heading of the chapter.",
+          "resolutionEvidence": ["p-33a8a433b17da8ccb8efe4e3"],
+          "id": "f5"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Corrected in place; formal review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a82a0bfb-4ea3-432e-b293-e200488e98bd",
+      "inputSha256": "af0814ff1ab852b735dd0e392b9d1cbd73a40fd2d927bb1766ba3f0c9478d0e6",
+      "outputSha256": "3428afee6e448a21cdfa8958a3f4729fc39364c04bab5fecc8b87770db70b4f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The trigger of the underlying duty (worksite so far from home that the worker cannot return daily: 2011 art. 31, 2014 art. 4) and the optional character of the allowance (the employer 'kan zich ... kwijten') appear only in the actor text, not as a condition.",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a condition: applies where the worker is employed on a worksite so far from his home that he cannot return daily, and the employer chooses to discharge the board-and-lodging duty by paying the allowance (2011 art. 31-32; 2014 arts. 4-5).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition added: worksite too far from home to return daily (2011 art. 31; 2014 art. 4 of 123026) and the employer's option to discharge the board-and-lodging duty by paying the allowances (2011 art. 32; 2014 art. 5), with quotations.",
+          "resolutionEvidence": [
+            "p-cebd4326e27a88f31b4785d2",
+            "p-dc569a3834620489a02da508",
+            "p-24a1683fb97071a42659221f",
+            "p-62a424969c50b5880c737b80"
+          ],
+          "id": "f1"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Condition added; formal review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+      "inputSha256": "e436d792e3f6d78e004ace2587cbb581daccb085a6c2e635dede7850ec545dc6",
+      "outputSha256": "1c09217750e139b1732198790714393beb3be6f8dd23b7ed3230e656e4375409",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The first limitation still says the agreement 'has very likely been amended or replaced ... not verified', which the later notes contradict: the archive confirms that chapters 2 and 5 to 8 (arts. 4 and 14-19) were replaced from 1 July 2014 by art. 11 of the wage-scales agreement of 12 June 2014 (bound by the archived royal decree of 10 April 2015), whose arts. 6 and 8 repeat the rule and are not amended by the archived amending decrees up to 15 September 2026. The historical end date (30 June 2014) is only in the limitations, not in a structured timing entry.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the stale first limitation with the confirmed replacement and add a timing entry: the 2011 wording applied until 30 June 2014; from 1 July 2014 the wage-scales agreement of 12 June 2014 (123027/CO/124, art. 11; royal decree of 10 April 2015) applies.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same fix as lk-350a901b: stale limitation replaced, timing entry and legalValidity until 2014-07-01 (exclusive), lifecycle HISTORICAL.",
+          "resolutionEvidence": [
+            "p-069a7d65cf9989efc6ed0de6",
+            "p-d5eba4aea34d80da9eaa7685",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The loading/unloading exception (Art. 17, third paragraph) is stated without its suspensive condition: Art. 36 of the 2011 agreement (and art. 12 of the replacing 2014 wage-scales agreement for art. 8, third paragraph) gives it effect only after a royal decree under art. 19 of the Labour Act of 16 March 1971 is taken at the joint committee's request. The condition is only in the limitations, so a reader of /exceptions could apply the exception unconditionally.",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Append to the exception text: 'This paragraph has effect only after a royal decree under art. 19 of the Labour Act of 16 March 1971 has been taken at the joint committee's request (Art. 36); whether such a decree exists is unknown.' and cite passage p-68550cecf3f2c69f0b4e8c77.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception text now states that under Art. 36 the paragraph takes effect only after a royal decree under art. 19 of the Labour Act of 16 March 1971 at the joint committee's request, and that whether it exists is unknown; Art. 36 quoted.",
+          "resolutionEvidence": ["p-68550cecf3f2c69f0b4e8c77"],
+          "id": "f2"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Royal decree under art. 19 of the Labour Act of 16 March 1971 on which the loading exception depends: not archived; effect unknown."
+      ],
+      "notes": "History record dated; exception made conditional. Formal review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-aeab4141-11d3-4367-9a17-29192da1327c",
+      "inputSha256": "376bbc6882d94790253f2c9624ac203d234a6aa333bd0442728be3b19dedd2e2",
+      "outputSha256": "376bbc6882d94790253f2c9624ac203d234a6aa333bd0442728be3b19dedd2e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-c6ec76a3-1089-4218-ad4f-398493c09b68",
+      "inputSha256": "5482012010649ce35717d4ff7f4bde4600bbde14e7c19236beea0fb900949489",
+      "outputSha256": "ffcfd188c02e36c8844a693a3bb34b47d3ecd90147acffe109822915ed089f94",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The first limitation still says the agreement 'has very likely been amended or replaced ... not verified', which the later notes contradict: the archive confirms that chapters 2 and 5 to 8 (arts. 4 and 14-19) were replaced from 1 July 2014 by art. 11 of the wage-scales agreement of 12 June 2014 (bound by the archived royal decree of 10 April 2015), whose arts. 6 and 8 repeat the rule and are not amended by the archived amending decrees up to 15 September 2026. The historical end date (30 June 2014) is only in the limitations, not in a structured timing entry.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the stale first limitation with the confirmed replacement and add a timing entry: the 2011 wording applied until 30 June 2014; from 1 July 2014 the wage-scales agreement of 12 June 2014 (123027/CO/124, art. 11; royal decree of 10 April 2015) applies.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same fix as lk-350a901b: stale limitation replaced, timing entry and legalValidity until 2014-07-01 (exclusive), lifecycle HISTORICAL; formal review cleared.",
+          "resolutionEvidence": [
+            "p-069a7d65cf9989efc6ed0de6",
+            "p-d5eba4aea34d80da9eaa7685",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ],
+          "id": "f1"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "History record dated.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e66b3a26-880c-4af4-9c13-94756f696d63",
+      "inputSha256": "ca23908df431be62f571ff35f701de6a154a120fea6d07db8961353133814db4",
+      "outputSha256": "f8209d3de6bab39628d5aa797db6c05161e1835c9d22a2212929433bf790d384",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The first limitation still says the agreement 'has very likely been amended or replaced ... not verified', which the later notes contradict: the archive confirms that chapters 2 and 5 to 8 (arts. 4 and 14-19) were replaced from 1 July 2014 by art. 11 of the wage-scales agreement of 12 June 2014 (bound by the archived royal decree of 10 April 2015), whose arts. 6 and 8 repeat the rule and are not amended by the archived amending decrees up to 15 September 2026. The historical end date (30 June 2014) is only in the limitations, not in a structured timing entry.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the stale first limitation with the confirmed replacement and add a timing entry: the 2011 wording applied until 30 June 2014; from 1 July 2014 the wage-scales agreement of 12 June 2014 (123027/CO/124, art. 11; royal decree of 10 April 2015) applies.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same fix as lk-350a901b: stale limitation replaced, timing entry and legalValidity until 2014-07-01 (exclusive), lifecycle HISTORICAL; formal review cleared.",
+          "resolutionEvidence": [
+            "p-069a7d65cf9989efc6ed0de6",
+            "p-d5eba4aea34d80da9eaa7685",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ],
+          "id": "f1"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Current Belgian gender equal-pay legislation: not reviewed, as the record says."
+      ],
+      "notes": "History record dated.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-eae89cc0-71cd-4a11-a804-8c60dd0de86e",
+      "inputSha256": "bf630d003c65d4ee26c73da94a715f3c9da7432361974418aa7d689e1b0cd844",
+      "outputSha256": "bf630d003c65d4ee26c73da94a715f3c9da7432361974418aa7d689e1b0cd844",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-ee114bef-2619-46df-b06d-c72364bead7c",
+      "inputSha256": "e9ca9dfe4cd6feb3a549bf72d1b06686304b396705f7e398c424ed8540a56342",
+      "outputSha256": "1d26ebe0f40f5f8574fe93eb1e0d72e5577424a8c8f24cb1c7b897a2674b163e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The proposition rests only on chapter X (arts. 22-24) of the 2011 agreement and presents it without an end date. The archive shows that the 12 June 2014 agreements replaced chapters 2-9, 11 and 14-17 of that agreement but not chapter 10; the FPS Employment posting sheet for PC 124 (guidance, 13/10/2026) attributes the special-work supplements, with the same lists and the 50% cumulation cap, to a separate agreement of 12 June 2014 (123049/CO/124, royal decree of 10 April 2015, Gazette 6 May 2015, in force 1 July 2014), which is not archived. Whether the 2011 text is the version in force is therefore unknown, and the record does not say so. The record keeps the generic 'very likely amended ... not verified' limitation instead of the specific currency question.",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a limitation (and, once read, a timing entry) stating that the posting sheet (guidance, not law) places these supplements under agreement 123049/CO/124 of 12 June 2014 made generally binding by the royal decree of 10 April 2015 (Gazette 6 May 2015), which is not archived; that whether it replaced chapter X from 1 July 2014 and with what wording is unknown; and that the 2011 wording must not be shown as the current rule until 123049 and its decree are archived, read and the proposition re-anchored (or marked as history until 30 June 2014). Link the sibling records lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09, lk-a781b8a8-0acb-4a8c-8d11-03890337b73b and lk-0ffcc0dc-3590-432a-ba7c-a409b4974031, which already carry this limitation.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreement 123049/CO/124 and its binding royal decree of 10 April 2015 (Gazette of 6 May 2015, second edition) are now archived and were read. Art. 8 puts the agreement in force on 1 July 2014 for an indefinite period and replaces chapters X, XII and XIII of the 2011 agreement; its art. 2 repeats the 2011 wording (compared line by line; only article numbers and OCR differ). Corrected in place, not split: the 2011 and 2014 texts carry the same rule, so a historical/current split would duplicate every claim. Added a timing entry (2011 wording until 30 June 2014; same rule from 1 July 2014 under art. 32 of the 1968 Act, publication 6 May 2015), 2014 quotations for the safety, purpose, time-only and conventional-wage sentences, legalValidity (entry into force 2011-01-01, open-ended), lifecycle ACTIVE, and replaced the stale limitation. The 50% cumulation cap is cross-referenced to lk-0ffcc0dc, which quotes art. 4.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-33a8a433b17da8ccb8efe4e3",
+            "p-b43fada2203d1ffa2198c653",
+            "p-167b1a9f743ac0ebbba20037"
+          ],
+          "id": "f1"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] Same stale limitation as the sibling Art. 22 proposition: the archive shows chapter X (arts. 22-24) was not replaced by the 2014 PC 124 agreements (which replace chapters 2-9, 11 and 14-17), so the 'very likely amended or replaced' statement understates currency. The condition entry also records context (employer remains responsible for safety; supplements do not compensate danger) rather than a prerequisite.",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Replace limitation 0 as proposed for lk-43fd402a (chapter X not replaced by the 2014 agreements; no later replacement found in the archive), and move the safety/no-danger-compensation statement from /conditions to /limitations as context.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stale limitation replaced (chapter X replaced by 123049 from 1 July 2014, same wording). The safety/no-danger statement moved out of /conditions into the action (it must stay cited, so it was not moved to limitations); the condition now records the height rule.",
+          "resolutionEvidence": [
+            "p-d7fb04535dfe3b853a1fb17b",
+            "p-aad22f4b428cc007967513b0",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-33a8a433b17da8ccb8efe4e3"
+          ],
+          "id": "f2"
+        }
+      ],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Corrected in place; formal review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  }
+}
