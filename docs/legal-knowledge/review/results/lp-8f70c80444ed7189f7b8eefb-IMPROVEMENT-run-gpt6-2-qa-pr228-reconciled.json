@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8f70c80444ed7189f7b8eefb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "run-gpt6-2-qa-pr228-reconciled",
+    "assignedBy": "owner"
+  },
+  "baseCommit": "85b3de072fc82a6f631ab09482c96d4711c927de",
+  "startedAt": "2026-12-11T15:13:51Z",
+  "completedAt": "2026-12-11T15:30:36Z",
+  "assigned": ["lk-1a816371-209e-4a16-9ce1-baeef27d87e8"],
+  "items": [
+    {
+      "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+      "inputSha256": "e8a22a9087e67a0ff1979da21083bba00a0c44cd0d6b16f34e2addb5eefb1f41",
+      "outputSha256": "3cf9d93ba37b4363948de4c217d199abc91dae37e7066c60914146c5a304c9ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 8 §2 makes own-initiative compilation conditional on inaction of competent authority. The prior proposition omitted this condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17", "e18"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Explicit inactivity prerequisite and exact additional archived evidence e27.",
+          "resolutionEvidence": ["e27"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1/text",
+          "explanation": "Archived extraction omits squared unit in 2,500 m² criterion. Dutch and French reproductions corroborate square metres; authentic Gazette still needed.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e25"],
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Preserve original evidence; record corroboration and explicit authentication blocker.",
+          "resolutionEvidence": ["e25"]
+        }
+      ],
+      "passages": [
+        { "passageId": "p-2070678e1514a4aed5aef86c", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-dbcef822b7fc835adab00540", "outcome": "YIELDED_CLAIMS" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publication of NUMAC 2013000848; direct authenticated copy unavailable.",
+        "Electronic Communications Act of 13 June 2005 art. 2, 38°; outside scoped correction."
+      ],
+      "notes": "Owner-directed manual QA improvement from PR #228, issue #217. This is a scoped correction and records only passages examined in this work, not an independent review or package completion.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "Canonical digest v2 recomputation and SHA-256 abc self-test",
+      "result": "PASS",
+      "kind": "OTHER"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard",
+      "result": "NOT_RUN",
+      "kind": "OTHER"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "NOT_RUN",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "NOT_RUN",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "No PASS review attestation. Reconciled against unchanged main input blob and preserved historical result; full CI required."
+}
