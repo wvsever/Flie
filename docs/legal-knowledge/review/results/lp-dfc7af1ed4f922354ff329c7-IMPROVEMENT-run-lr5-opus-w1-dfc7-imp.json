@@ -1,0 +1,547 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dfc7af1ed4f922354ff329c7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-dfc7-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:15:41Z",
+  "completedAt": "2026-12-11T22:24:16Z",
+  "assigned": [
+    "lk-1e041aa8-6be6-4be1-8f17-9cb781c4da8a",
+    "lk-22157659-3804-42da-99cf-3524c002f127",
+    "lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e041aa8-6be6-4be1-8f17-9cb781c4da8a",
+      "inputSha256": "b9f49f8fe7fc4acdae3086f9ac85454367a24e2efc79d77f3c911683b9c61f2e",
+      "outputSha256": "828427bacbf1234a381c13002d74c5538c2a67e0febd41a0f10e3380a0229aec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-a, f1] Two independently amendable rules with different scope, trigger and actor are bundled: the LPG-tank repair procedure of art. 5.17.3.3.12 (LPG fixed unrefrigerated tanks only; trigger: a risky repair; actors: operator and repairer) and the commissioning rule of art. 5.17.3.3.16 (all fixed gas-tank stores of subsection 5.17.3.3; trigger: putting into service; actor: operator). Art. 5.17.3.3.17 extends 5.17.3.3.12 to existing stores but not 5.17.3.3.16, so the scopes diverge further.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e11", "e12", "e13"],
+          "proposedCorrection": "Split into (a) the LPG tank repair procedure (art. 5.17.3.3.12 §§ 1-8) and (b) the commissioning and document-keeping rule for fixed gas-tank stores (art. 5.17.3.3.16), with successor edges; record in (b) that art. 5.17.3.3.17, 4° carries a parallel document-keeping duty for existing stores.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 5.17.3.3.12 (LPG tanks only; repair trigger) and art. 5.17.3.3.16 (all fixed-tank stores; commissioning trigger; not listed in art. 5.17.3.3.17) are separate rules. Both parts outside §§ 2-6 already have atomic records (§§ 1, 7, 8: lk-d0bc6c7b-d5a0-40f1-9354-645c60d89483; art. 5.17.3.3.16: lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa), so the record was narrowed to art. 5.17.3.3.12 §§ 2-6 (degassing and entry steps) instead of split, which would have duplicated them. The existing-store position (art. 5.17.3.3.17 applies art. 5.17.3.3.12) is stated.",
+          "resolutionEvidence": [
+            "p-44417223883389ff075be2b9",
+            "p-2c189e942e2b30e3cea612e2",
+            "p-5e6c12d37dc06a8a44cb0ee7",
+            "p-5aaf83faa9b0096411424869"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-b, f1] The record bundles two independently amendable rules with different scope, trigger and actor: (a) the repair procedure of art. 5.17.3.3.12, limited to fixed unrefrigerated tanks of liquefied commercial propane/butane and applicable also to stores existing on 1 May 1999 (art. 5.17.3.3.17 lists 5.17.3.3.12); (b) the commissioning ban and document-keeping duty of art. 5.17.3.3.16, which covers all fixed gas tanks of subsection 5.17.3.3 and is NOT listed in art. 5.17.3.3.17, so it does not apply to stores existing on 1 May 1999. The single actor/action merges the repairer and the operator, and a combined record cannot carry the different existing-store scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e11", "e12"],
+          "proposedCorrection": "Split into (1) LPG tank repair procedure (art. 5.17.3.3.12 §§ 1-8) and (2) commissioning of fixed gas tank stores only with the expert's report and keeping the approval certificate and report available (art. 5.17.3.3.16), each stating the art. 5.17.3.3.1 scope (rubric 17.1.2.2, fixed tanks) and its own position under art. 5.17.3.3.1 § 2 / 5.17.3.3.17.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 5.17.3.3.12 (LPG tanks only; repair trigger) and art. 5.17.3.3.16 (all fixed-tank stores; commissioning trigger; not listed in art. 5.17.3.3.17) are separate rules. Both parts outside §§ 2-6 already have atomic records (§§ 1, 7, 8: lk-d0bc6c7b-d5a0-40f1-9354-645c60d89483; art. 5.17.3.3.16: lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa), so the record was narrowed to art. 5.17.3.3.12 §§ 2-6 (degassing and entry steps) instead of split, which would have duplicated them. The existing-store position (art. 5.17.3.3.17 applies art. 5.17.3.3.12) is stated.",
+          "resolutionEvidence": [
+            "p-44417223883389ff075be2b9",
+            "p-2c189e942e2b30e3cea612e2",
+            "p-5e6c12d37dc06a8a44cb0ee7",
+            "p-5aaf83faa9b0096411424869"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-b, f2] Art. 5.17.3.3.1 § 1 limits subsection 5.17.3.3 to stores of dangerous gases of rubric 17.1.2.2 in fixed tanks; the actor does not name the classification condition, and the limitation calls the subsection 'all fixed gas tanks'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name rubric 17.1.2.2 (fixed tanks) as the scope condition, citing art. 5.17.3.3.1 § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.17.3.3.1 § 1 quoted (rubric 17.1.2.2, fixed tanks) and § 2 with art. 5.17.3.3.17 for stores existing on 1 May 1999; actor and scope condition now name them.",
+          "resolutionEvidence": [
+            "p-aebfeaa35e2e35ad48ad398b",
+            "p-bb132bcccdcf5aa0f9698a4a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1309ce0598ea5f664496fa23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b59540112c8caac23cf12108",
+          "outcome": "DUPLICATE",
+          "note": "§ 1 stated in lk-d0bc6c7b-d5a0-40f1-9354-645c60d89483"
+        },
+        {
+          "passageId": "p-44417223883389ff075be2b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c189e942e2b30e3cea612e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed12a76bae93f7196ce1b88c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89108e92e14298fe6f2cd77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e722061f1f41c17b3f648223",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274e78d9ee7623c1b849d0f2",
+          "outcome": "DUPLICATE",
+          "note": "§ 7 stated in lk-d0bc6c7b-d5a0-40f1-9354-645c60d89483"
+        },
+        {
+          "passageId": "p-cd95106dffec1588818dde70",
+          "outcome": "DUPLICATE",
+          "note": "§ 8 stated in lk-d0bc6c7b-d5a0-40f1-9354-645c60d89483"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "DUPLICATE",
+          "note": "art. 5.17.3.3.16 stated in lk-cf907de1-0cbd-4a17-a514-f7dfec18d9fa"
+        },
+        {
+          "passageId": "p-f983229eba08444a4a6e629f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette amending decrees of VLAREM II (not archived)"
+      ],
+      "notes": "Narrowed, not split: the other parts already have atomic records. Formal review set to null."
+    },
+    {
+      "propositionId": "lk-22157659-3804-42da-99cf-3524c002f127",
+      "inputSha256": "2096b417e7768ec71c7537a682c5ded15e9a12d6a7ed2a86f305547149b1982c",
+      "outputSha256": "c62f928d1fd1c18dd771b71aea7b5dd2be145cbc53cbc2a3553dff02d4acf9b1",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": ["lk-83095565-0069-4baf-8f81-9b74e200b3d9"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-a, f1] One record bundles at least five independently amendable rules with different triggers and partly different actors: the appointment duty by column-5 letter (art. 4.1.9.2.1), the prior agreement of the prevention committee or union delegation for an employee coordinator (art. 4.1.9.2.4 § 1), the appointment file (art. 4.1.9.2.4 §§ 2-3, with the supervisor's power to demand a replacement), the transitional derogations of art. 4.1.9.2.2 §§ 2-3 and the VLAREL recognition requirement that lapses on 1 January 2027, plus the DABM decree basis. The record's own limitation lists atomic propositions for the same rules, so it is a compound duplicate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e18"
+          ],
+          "proposedCorrection": "Split into atomic records (appointment by level and N exemption; prior agreement for employee coordinators; appointment file and replacement on the supervisor's demand; transitional derogations; VLAREL recognition until 1 January 2027), or supersede this record by the existing atomic propositions lk-3a982ea7, lk-77a37ed6, lk-54e86423 and lk-35be9e40 with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: the record bundled the appointment duty by level, prior agreement, appointment file, transitional derogations, VLAREL recognition and the DABM basis, each already stated atomically in lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a, lk-77a37ed6-82da-44a7-aaaa-048b9f12c3cf, lk-54e86423-4b08-4c9b-a9a5-90af63d196be, lk-e3229298-5344-4f2b-acdf-0ff466ed524d, lk-35be9e40-1970-4c6e-a3ec-f18ab11a9fde and lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be. Those records cannot carry successor back-edges in this claim, so the original is SUPERSEDED by one narrowed successor lk-83095565-0069-4baf-8f81-9b74e200b3d9 carrying the only part no other record states (joint coordinator, DABM art. 3.2.1 §§ 4-5); the limitations list the existing records for every other part.",
+          "resolutionEvidence": [
+            "p-7f75a1dcf9d75403cb114c4e",
+            "p-41c7498fd8f9f15c46b534e6",
+            "p-19c33a7693cedd7fb89de47d",
+            "p-294bf99ec3b1f5e11c80823a",
+            "p-2b30b7ebfafc5426b5e5d3ed",
+            "p-c6704cd39ea95572aaaae14e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-a, f2] The transitional derogations listed omit the derogation from both the first and second paragraph for a person who already performed the coordinator tasks as an employee before 4 July 1996, and (for § 3) the rule that a person enrolled in the second-level supplementary course before 3 November 2026 who completes it is deemed to hold a listed diploma. The title presents the listed derogations as the complete set of persons who may remain appointed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add the 4 July 1996 employee derogation and the § 3 deemed-diploma rule, or state that the list of derogations is partial.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The omitted derogations (employee before 4 July 1996; § 3 deemed-diploma rule) are stated in the existing atomic records lk-54e86423-4b08-4c9b-a9a5-90af63d196be and lk-e3229298-5344-4f2b-acdf-0ff466ed524d; the compound list is no longer carried forward (record superseded).",
+          "resolutionEvidence": ["p-2b30b7ebfafc5426b5e5d3ed"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-a, f3] The statement that the 'recognised before 1 January 2027 / employee before 3 November 2026' derogation sets aside only the degree requirement and leaves the supplementary-course condition in place is a literal reading of 'In afwijking van het eerste lid'; it is presented as settled.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Mark this as a literal reading of the text and keep the practical effect for previously recognised coordinators as unknown.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The literal reading concerns the transitional derogation, which is not carried forward in the successor; it is now held by lk-54e86423-4b08-4c9b-a9a5-90af63d196be and lk-e3229298-5344-4f2b-acdf-0ff466ed524d, outside this claim, so the point stays for their reviewers.",
+          "resolutionEvidence": ["p-2b30b7ebfafc5426b5e5d3ed"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-b, f1] One record bundles at least five independently amendable rules from three articles and two instruments: the appointment duty by level (art. 4.1.9.2.1), the prior agreement of the prevention committee or union delegation (art. 4.1.9.2.4 § 1), the appointment file (§§ 2-3), the transitional derogations from the qualification rules (art. 4.1.9.2.2 §§ 2-3) and the VLAREL recognition requirement that lapses on 1 January 2027. They have different actors (operator, committee, supervisor), triggers and deadlines. The limitations themselves name four atomic propositions (lk-3a982ea7, lk-77a37ed6, lk-54e86423, lk-35be9e40) that already cover the same rules from the amending decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5", "e7", "e9"],
+          "proposedCorrection": "Split into atomic records (appointment by level with the N exemption; prior agreement for an employee coordinator; appointment file; transitional derogations; VLAREL recognition until 1 January 2027), or supersede this composite by the existing atomic propositions and keep the DABM basis as a separate record, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: the record bundled the appointment duty by level, prior agreement, appointment file, transitional derogations, VLAREL recognition and the DABM basis, each already stated atomically in lk-3a982ea7-113f-4006-8d6f-d93051bd2e7a, lk-77a37ed6-82da-44a7-aaaa-048b9f12c3cf, lk-54e86423-4b08-4c9b-a9a5-90af63d196be, lk-e3229298-5344-4f2b-acdf-0ff466ed524d, lk-35be9e40-1970-4c6e-a3ec-f18ab11a9fde and lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be. Those records cannot carry successor back-edges in this claim, so the original is SUPERSEDED by one narrowed successor lk-83095565-0069-4baf-8f81-9b74e200b3d9 carrying the only part no other record states (joint coordinator, DABM art. 3.2.1 §§ 4-5); the limitations list the existing records for every other part.",
+          "resolutionEvidence": [
+            "p-7f75a1dcf9d75403cb114c4e",
+            "p-41c7498fd8f9f15c46b534e6",
+            "p-19c33a7693cedd7fb89de47d",
+            "p-294bf99ec3b1f5e11c80823a",
+            "p-2b30b7ebfafc5426b5e5d3ed",
+            "p-c6704cd39ea95572aaaae14e"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-b, f2] The record lists two of the transitional derogations in art. 4.1.9.2.2 §§ 2-3 and leaves out others in the same paragraphs: the derogation from both the degree and the course requirements for an employee who already did the tasks before 4 July 1996; the § 3 rule that a person enrolled before 3 November 2026 in the second-level course who passes it is deemed to hold a listed diploma; and the § 8 rule mentioned in limitations. The title's 'may remain appointed' also does not say that the 1 January 2027 / 3 November 2026 derogation sets aside only the first paragraph (degrees).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "In the successor on transitional rules, list all derogations of §§ 2 and 3, and in the title say that the derogation concerns the degree requirement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The omitted derogations (employee before 4 July 1996; § 3 deemed-diploma rule) are stated in the existing atomic records lk-54e86423-4b08-4c9b-a9a5-90af63d196be and lk-e3229298-5344-4f2b-acdf-0ff466ed524d; the compound list is no longer carried forward (record superseded).",
+          "resolutionEvidence": ["p-2b30b7ebfafc5426b5e5d3ed"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-499ac9397219a75b8466f424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f75a1dcf9d75403cb114c4e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 4 second sentence carried forward; first sentence in lk-6fc575bc"
+        },
+        {
+          "passageId": "p-41c7498fd8f9f15c46b534e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56c7a9d9ec2c19527654f9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b8541450932728292c2c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b38ace441c1329b577b77a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "DUPLICATE",
+          "note": "lk-3a982ea7"
+        },
+        {
+          "passageId": "p-19c33a7693cedd7fb89de47d",
+          "outcome": "DUPLICATE",
+          "note": "lk-3a982ea7"
+        },
+        {
+          "passageId": "p-045e57febad1369a0b37196c",
+          "outcome": "DUPLICATE",
+          "note": "lk-3a982ea7"
+        },
+        {
+          "passageId": "p-294bf99ec3b1f5e11c80823a",
+          "outcome": "DUPLICATE",
+          "note": "lk-77a37ed6"
+        },
+        {
+          "passageId": "p-44f5a4aca38a6c4bd220fde8",
+          "outcome": "DUPLICATE",
+          "note": "lk-77a37ed6"
+        },
+        {
+          "passageId": "p-c352732c0b26d9e332ee9b05",
+          "outcome": "DUPLICATE",
+          "note": "lk-77a37ed6"
+        },
+        {
+          "passageId": "p-2b30b7ebfafc5426b5e5d3ed",
+          "outcome": "DUPLICATE",
+          "note": "lk-54e86423, lk-e3229298, lk-35be9e40"
+        },
+        {
+          "passageId": "p-c6704cd39ea95572aaaae14e",
+          "outcome": "DUPLICATE",
+          "note": "lk-35be9e40"
+        },
+        {
+          "passageId": "p-d236574b34ed7305239333dd",
+          "outcome": "DUPLICATE",
+          "note": "lk-3a982ea7"
+        },
+        {
+          "passageId": "p-ae5bdd3d71b47f7837240865",
+          "outcome": "DUPLICATE",
+          "note": "lk-35be9e40"
+        },
+        {
+          "passageId": "p-95dd417bfc112566aac2abbb",
+          "outcome": "DUPLICATE",
+          "note": "lk-35be9e40"
+        },
+        {
+          "passageId": "p-8fda55a5eaef2f3dcdda5334",
+          "outcome": "DUPLICATE",
+          "note": "lk-35be9e40"
+        },
+        {
+          "passageId": "p-b9009d272fb4fd9b48083387",
+          "outcome": "DUPLICATE",
+          "note": "lk-6fc575bc"
+        },
+        {
+          "passageId": "p-673d574fc6a45ed59149b7e0",
+          "outcome": "DUPLICATE",
+          "note": "lk-6fc575bc"
+        },
+        {
+          "passageId": "p-8396367cbb4965c960513e53",
+          "outcome": "DUPLICATE",
+          "note": "lk-6fc575bc"
+        },
+        {
+          "passageId": "p-723e563840c82edfcbc68c3e",
+          "outcome": "DUPLICATE",
+          "note": "lk-6fc575bc"
+        },
+        {
+          "passageId": "p-56aa42b25869311391ff474b",
+          "outcome": "DUPLICATE",
+          "note": "lk-6fc575bc"
+        },
+        {
+          "passageId": "p-57afb5df8b0a458e5df2343b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "DABM art. 3.2.3 § 1 framework; implemented by the qualification rules of lk-e3229298"
+        },
+        {
+          "passageId": "p-7cbcb75faf86b2fb50ec5da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b622b2ab110673c3513fff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fa11bc8dae3ce2778ed97b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the decrees of 10 July 2026 and 1 October 2026 beyond the archived copies"
+      ],
+      "notes": "Superseded by a narrowed successor; duplicates avoided. Successor lk-83095565-0069-4baf-8f81-9b74e200b3d9 has a DEPENDS_ON edge to lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be (digest c88dffe7b2b4835cd84b61c68ab6013c2d7c964f36b1a02acaeb17a62c344df1). Formal review set to null."
+    },
+    {
+      "propositionId": "lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5",
+      "inputSha256": "79ad323eb11bacbb91550872c102cc25e7b826652b6e008485c53084efdba603",
+      "outputSha256": "8cd7b2897b978afe475dc1885250bb60aa838a5b071f036b1dd11954a493654e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-a6c3600f-ca32-4086-9b1f-b9c5dce113da",
+        "lk-ee5e6cfb-574f-491f-9c15-374a6a389aaa",
+        "lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7",
+        "lk-b360cd21-ddfd-4c1a-894f-9d7b18e8e0e8",
+        "lk-eebadd1d-c24b-4c03-ab25-849e8debb100",
+        "lk-0f489d98-8c4b-4cd3-8e7f-bbe4154df7eb"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-a, f1] The record bundles independently amendable rules with distinct actors and triggers: the content of the expert examination (expert), the periodic intervals and their variants by tank type (operator/expert), the yearly cathodic-protection check by a soil-corrosion expert (different expert discipline), the ten-yearly reset of safety valves, and the two-yearly check of vacuum-insulated fixed tanks by the operator's appointee (art. 5.17.3.3.8 § 3, different actor and interval).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e7", "e8", "e11", "e12", "e16"],
+          "proposedCorrection": "Split at least into: (a) content of the expert examination (art. 5.17.3.1.8 § 1); (b) periodic intervals by tank type and their modification (§ 1 b and § 2); (c) yearly cathodic-protection check of buried tanks; (d) safety-valve checks and resets; (e) the two-yearly operator check of vacuum-insulated fixed tanks (art. 5.17.3.3.8 § 3).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 5.17.3.1.8 and art. 5.17.3.3.8: distinct actors (gas-tank expert, soil-corrosion expert, operator's appointee) and intervals. Split into lk-a6c3600f-ca32-4086-9b1f-b9c5dce113da, lk-ee5e6cfb-574f-491f-9c15-374a6a389aaa, lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7, lk-b360cd21-ddfd-4c1a-894f-9d7b18e8e0e8, lk-eebadd1d-c24b-4c03-ab25-849e8debb100, lk-0f489d98-8c4b-4cd3-8e7f-bbe4154df7eb (content; internal examination by tank type; expert's change of internal intervals; buried tanks; safety devices and valves; art. 5.17.3.3.8 § 3). The § 2 periodicity and LPG rules are already in lk-ddee66b7-4a51-492c-a506-62c2b523b05f and were not duplicated.",
+          "resolutionEvidence": [
+            "p-bb7d19af952fe53e9c986cc0",
+            "p-b57d1eac1efe1065468121a3",
+            "p-186a4a6b2618825fd93c0fc6",
+            "p-332065edf87d03b5361e8489",
+            "p-58d00983b70148a53179f1fe"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-a, f2] For vacuum-insulated gas storage tanks, point 5° replaces the maximum interval of six years for checking safety valves by three years; this interval is omitted. The default rule for 'other' gas tanks (point 5): periodic examination always includes an internal examination unless an expert's risk analysis shows no internal corrosion can occur) is also not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e17"],
+          "proposedCorrection": "Add the three-year safety-valve check for vacuum-insulated tanks and the internal-examination default for other gas tanks.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added: the three-year safety-valve check for vacuum-insulated tanks (in lk-eebadd1d-c24b-4c03-ab25-849e8debb100) and the point 5) internal-examination default for other gas tanks (in lk-ee5e6cfb-574f-491f-9c15-374a6a389aaa).",
+          "resolutionEvidence": [
+            "p-186a4a6b2618825fd93c0fc6",
+            "p-b57d1eac1efe1065468121a3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-b, f1] The record combines the content of the expert examination (art. 5.17.3.1.8 § 1), the five/six-year periodicity (§ 2), the tank-type specific internal/external rules, the expert's and permit's power to change intervals, the yearly cathodic-protection check by a soil-corrosion expert, safety-valve resetting, and the operator's two-yearly check of vacuum-insulated fixed tanks (art. 5.17.3.3.8 § 3). These have different actors (operator, gas-tank expert, soil-corrosion expert, operator's appointee), triggers and intervals, and are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e8", "e11", "e12", "e16"],
+          "proposedCorrection": "Split at least into: examination content; periodic interval and its exceptions (including LPG <= / > 13,000 l and compressed-air rule); yearly cathodic-protection check; safety-valve check/reset intervals; operator's two-yearly check of vacuum-insulated fixed tanks.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 5.17.3.1.8 and art. 5.17.3.3.8: distinct actors (gas-tank expert, soil-corrosion expert, operator's appointee) and intervals. Split into lk-a6c3600f-ca32-4086-9b1f-b9c5dce113da, lk-ee5e6cfb-574f-491f-9c15-374a6a389aaa, lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7, lk-b360cd21-ddfd-4c1a-894f-9d7b18e8e0e8, lk-eebadd1d-c24b-4c03-ab25-849e8debb100, lk-0f489d98-8c4b-4cd3-8e7f-bbe4154df7eb (content; internal examination by tank type; expert's change of internal intervals; buried tanks; safety devices and valves; art. 5.17.3.3.8 § 3). The § 2 periodicity and LPG rules are already in lk-ddee66b7-4a51-492c-a506-62c2b523b05f and were not duplicated.",
+          "resolutionEvidence": [
+            "p-bb7d19af952fe53e9c986cc0",
+            "p-b57d1eac1efe1065468121a3",
+            "p-186a4a6b2618825fd93c0fc6",
+            "p-332065edf87d03b5361e8489",
+            "p-58d00983b70148a53179f1fe"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "[Opus run-lr5-opus-w1-dfc7-b, f2] Art. 5.17.3.1.8 § 1, 5° also sets a maximum interval of three years (instead of six) for checking the safety valves of vacuum-insulated gas storage tanks; the record gives only the ten-year reset for other tanks. The 'other gas storage reservoirs' of point 5) (internal examination unless a risk analysis excludes internal corrosion) is also omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add the three-year safety-valve check for vacuum-insulated tanks and the point 5) rule for other gas reservoirs in the successor records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added: the three-year safety-valve check for vacuum-insulated tanks (in lk-eebadd1d-c24b-4c03-ab25-849e8debb100) and the point 5) internal-examination default for other gas tanks (in lk-ee5e6cfb-574f-491f-9c15-374a6a389aaa).",
+          "resolutionEvidence": [
+            "p-186a4a6b2618825fd93c0fc6",
+            "p-b57d1eac1efe1065468121a3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "DUPLICATE",
+          "note": "§ 2 periodicity stated in lk-ddee66b7"
+        },
+        {
+          "passageId": "p-2cbfd3493fc2fc2aa55f4602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41fda4fc80c77c1e860707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-332065edf87d03b5361e8489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8702a5aef11c0669a6e95ef2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d21196bf95a1111163db1fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette amending decrees of VLAREM II (not archived)"
+      ],
+      "notes": "Split into six successors; lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7 has a DEPENDS_ON edge to lk-ddee66b7-4a51-492c-a506-62c2b523b05f (digest 4c0679c51b32e0927a0d65d19d4a920299768fd4c5e114d3cfd9b61b456ac081). Formal review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base f580540eb453535fd69d898932ead0bb788b072e --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-737da11e-2b31-4aaf-8f62-630cf0dd7cb7",
+  "kind": "exception",
+  "title": "VLAREM II art. 5.17.3.1.8 § 1, 4°, b) (version from 23 February 2017), change of internal-examination intervals: the environmental expert in the discipline of tanks for gases or dangerous substances may, with reasons and based on findings or experience, change the periodicity of the internal examinations of § 2, but when lengthening it not beyond ten years between two successive internal examinations; the environmental permit may extend that ten-year limit to at most twenty years",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.1.8. (vanaf 2017-02-23)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b57d1eac1efe1065468121a3",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Bovendien kan, in het algemeen, de milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen de periodiciteit van de onderzoeken, vermeld in paragraaf 2, wat betreft de inwendige onderzoeken, in functie van de gedane vaststellingen of ervaring, mits motivatie, wijzigen,"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-b57d1eac1efe1065468121a3",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "evenwel zonder dat de termijn tussen twee opeenvolgende inwendige onderzoeken bij verhoging van de termijn meer dan tien jaar mag bedragen. In de omgevingsvergunning voor de exploitatie van de ingedeelde inrichting of activiteit kan deze termijn van tien jaar verlengd worden tot maximaal twintig jaar."
+    }
+  ],
+  "actor": {
+    "text": "The environmental expert in the discipline of tanks for gases or dangerous substances; for the extension beyond ten years, the authority granting the environmental permit.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "Change, with reasons, the interval between internal examinations; a lengthened interval stays within ten years unless the permit allows up to twenty years.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The change concerns only the internal examinations, is based on the findings made or experience, and must be reasoned.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Lengthened interval between two successive internal examinations: at most ten years; at most twenty years where the environmental permit extends it. Article version from 23 February 2017.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Ten years; twenty years with the permit.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Read from the Codex Vlaanderen plain-text copy of VLAREM II (flemish-vlarem-ii-1995, SHA-256 1acee144…). The Codex Vlaanderen consolidation on 9 December 2026 showed art. 5.17.3.1.8 (version from 23 February 2017) and art. 5.17.3.3.8 (version from 5 September 2016) as current; the Official Gazette amending decrees were not read.",
+    "Passage p-b57d1eac1efe1065468121a3. The default periodicity of § 2 (five years, six for vacuum-insulated tanks; twenty years for internal examinations of LPG tanks above 13,000 litres) is in lk-ddee66b7-4a51-492c-a506-62c2b523b05f, on which this rule depends. Whether a ten-year cap applies to LPG tanks above 13,000 litres, whose internal term is already twenty years, is not stated and was not resolved. The text does not limit a shortening.",
+    "Negative scenario: the expert cannot lengthen the external-examination interval under this sentence; without a permit condition an internal interval above ten years has no basis here. Flie must not compute or accept a lengthened interval itself; it can only store the date the expert's certificate states.",
+    "LR5 improvement 2026-12-11 (Opus, run-lr5-opus-w1-dfc7-imp): split from the compound record lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5, which two blind Opus initial reviews (run-lr5-opus-w1-dfc7-a and -b) found bundled independently amendable rules with different actors, triggers and intervals; this record states one of them. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Atomic successor of the compound original, from the same archived VLAREM II text."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-ddee66b7-4a51-492c-a506-62c2b523b05f",
+      "evidenceIds": ["e2"],
+      "note": "Changes the periodicity of the examinations 'vermeld in paragraaf 2', which lk-ddee66b7 states."
+    }
+  ],
+  "review": null
+}
