@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6b68e949-2db0-47b8-b717-900467974ffb",
   "kind": "financial",
   "title": "Worker who was blue-collar earlier in the holiday service year: new white-collar employer deducts 90% flat and the fund's double holiday pay",
@@ -105,6 +105,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(1)<KB 2023-09-28/06, art. 3, 064; Inwerkingtreding : 01-01-2023>"
+    },
+    {
+      "id": "e11",
+      "sourceId": "holiday-royal-decree-2023-09-28",
+      "sourceSha256": "512e2bae84d11c46ca448cab94d42b34c5c2f4f99ddbd8ec6d8cba3e374c6faf",
+      "passageId": "p-c63f90f97839e0e02b7b7316",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever brengt de werknemer als gevolg van de aangebrachte correcties. door middel van de loonfiche op de hoogte van het ingehouden/uitbetaalde bedrag."
+    },
+    {
+      "id": "e12",
+      "sourceId": "annual-holidays-royal-decree-1967",
+      "sourceSha256": "738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c",
+      "passageId": "p-56987bf24b6df849c53404e2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever brengt de werknemer als gevolg van de aangebrachte correcties. door middel van de loonfiche op de hoogte van het ingehouden/uitbetaalde bedrag."
     }
   ],
   "actor": {
@@ -132,8 +152,8 @@
       "evidenceIds": ["e4", "e9"]
     },
     {
-      "text": "Information duty in the decree: the employer gives the white-collar worker a detailed, understandable overview of the calculation method and settlement rules applied only on the worker's request ('op diens verzoek', art. 49 as replaced). Report to the King (explanatory commentary, not binding and not an employer duty): it says the new employer informs the worker on hiring or at the first holiday request; that statement goes beyond the decree and is recorded as guidance only.",
-      "evidenceIds": ["e8", "e5"]
+      "text": "Information duties in the decree (art. 49 as replaced): (1) unconditionally, after the December or end-of-contract correction the employer informs the worker, by means of the pay slip, of the amount withheld or paid as a result of the corrections (fourth paragraph); (2) only on the worker's request ('op diens verzoek', sixth paragraph), the employer gives a detailed, understandable overview of the calculation method and settlement rules applied. Report to the King (explanatory commentary, not binding and not an employer duty): it says the new employer informs the worker on hiring or at the first holiday request; that statement goes beyond the decree and is recorded as guidance only.",
+      "evidenceIds": ["e11", "e12", "e8", "e5"]
     }
   ],
   "quantities": [
@@ -146,10 +166,11 @@
     "Research package rq-7e804500f137ab6f83218e2e14cadece; reading of the royal decree of 28 September 2023 (Gazette 18 October 2023, numac 2023046064) as published on Justel, amending arts. 46, 48 and 49 of the royal decree of 30 March 1967; not a consolidated text.",
     "Art. 4 gives effect from 1 January 2023, first applied to holiday year 2024 (holiday service year 2023). Later amendments and the current consolidated wording were not checked; current applicability is unverified.",
     "These rules concern white-collar workers (bedienden) and their holiday pay paid by the employer; construction manual workers (PC 124) receive holiday pay through the holiday fund. Flie computes no holiday pay.",
-    "Relevant where a construction worker (PC 124, blue-collar) becomes white-collar. The deduction under art. 15 of the 1967 decree is not in this source. The information-on-hiring point is in the report only and is guidance, not a duty; the decree's binding duty is information on the worker's request.",
+    "Relevant where a construction worker (PC 124, blue-collar) becomes white-collar. The deduction under art. 15 of the 1967 decree is not in this source. The information-on-hiring point is in the report only and is guidance, not a duty; the decree's binding duties are the pay-slip notice of the amount withheld or paid after the corrections and the detailed overview on the worker's request.",
     "The archived Justel HTML contains legacy-encoded characters (for example § and °) rendered as U+FFFD by the current extractor; evidence quotes keep the extracted characters exactly. Consult the original before review.",
     "No executable rule; empty collections do not imply absence of further conditions or exceptions.",
-    "LR5 improvement 2026-12-11: added the employer's right under art. 49, fifth paragraph as replaced, to apply an actual deduction per holiday day instead of the flat 90% (quoted from the amending decree and the archived consolidated royal decree of 30 March 1967, text updated to 18 October 2023); removed the Report to the King's 'inform on hiring or at the first holiday request' as an employer step and restated the binding information duty on the worker's request, keeping the report's statement only as labelled guidance; linked the cash-advance rule of art. 23 of the Wage Protection Act. Formal review reset because it bound the previous digest."
+    "LR5 improvement 2026-12-11: added the employer's right under art. 49, fifth paragraph as replaced, to apply an actual deduction per holiday day instead of the flat 90% (quoted from the amending decree and the archived consolidated royal decree of 30 March 1967, text updated to 18 October 2023); removed the Report to the King's 'inform on hiring or at the first holiday request' as an employer step and restated the binding information duty on the worker's request, keeping the report's statement only as labelled guidance; linked the cash-advance rule of art. 23 of the Wage Protection Act. Formal review reset because it bound the previous digest.",
+    "LR5 improvement 2026-12-11: added the employer's unconditional duty under art. 49, fourth paragraph as replaced, to inform the worker through the pay slip of the amount withheld or paid as a result of the December or end-of-contract corrections (quoted from the amending decree and the archived consolidated text); restricted 'only on the worker's request' to the detailed overview of the sixth paragraph; added a DEPENDS_ON relationship to lk-8b0a87cc-42ef-4b49-a13b-c027e380c181 for the art. 23 cash-advance limit. The near-duplicate lk-b381ba07-d1af-448c-9fe0-e15c7f169a14 states the same art. 49 rule; no typed relationship expresses duplication and a merge needs that record edited, so it is left for a later package."
   ],
   "review": null,
   "secondOpinions": [
@@ -158,6 +179,14 @@
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-annual-holiday-actdecrees-2023-and-the-dimona-royal-decree-2002"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+      "evidenceIds": ["e9"],
+      "note": "Art. 49, last paragraph, treats overpaid single holiday pay as 'een voorschot in geld in de zin van artikel 23' of the Wage Protection Act; the target records the art. 23 recovery limit."
     }
   ]
 }
