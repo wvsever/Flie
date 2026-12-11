@@ -29,8 +29,10 @@ You are a REVIEWER session of the legal review factory. The orchestrator gives y
  "effort":{"toolCalls":0}}
 ```
 
-Run the two checks once and record what they actually returned; never assume PASS. Use `check --blind`: without it, `check` prints every proposition's second-opinion verdicts. A proposition you cannot assess goes into `blocked` with a reason. Check the JSON with `python3 -m json.tool`. In your final message, give one line per proposition (disposition and any CRITICAL or MAJOR finding) and the unread sources that mattered. Keep it under 250 words.
+Run the two checks once and record what they actually returned; never assume PASS. If the bundle has a section **Checks run by the orchestrator**, copy those entries into `checks` unchanged and do not run the two checks yourself (they are corpus-wide and the same for every package of the wave). Use `check --blind`: without it, `check` prints every proposition's second-opinion verdicts. A proposition you cannot assess goes into `blocked` with a reason. Check the JSON with `python3 -m json.tool`. In your final message, give one line per proposition (disposition and any CRITICAL or MAJOR finding) and the unread sources that mattered. Keep it under 250 words.
 
 **Times.** Run `date -u +%Y-%m-%dT%H:%M:%SZ` when you start and again when you finish, and record exactly those values. Never estimate or round a time; `validate` rejects times in the future, and the orchestrator checks them against its own run records.
 
 **Formatting.** Format every JSON file you write or edit with `npx --yes prettier@3.10.1 --write <file>`; CI checks it.
+
+**Lean bundle.** A bundle made with `--lean` prints each record as one line of JSON without empty fields or evidence source hashes, lists each record's passages by ID, and prints every passage once under **Passages** at the end. A missing empty field or hash is not a finding. In a lean wave the orchestrator formats the result file, so skip the prettier step.

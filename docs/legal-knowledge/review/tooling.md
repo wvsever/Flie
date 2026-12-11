@@ -25,6 +25,7 @@ Python 3 standard library only, in `scripts/legalfactory/` with the command line
 | `duplicates [--threshold 0.5] [--output F]` | Advisory duplicate candidates: records that share a source passage and whose title and action text overlap (Jaccard of word 3-shingles, or a passage overlap of 0.5 with a text score of 0.3). Records already linked by an edge are not suggested; buckets of more than 80 records on one passage are skipped and counted. Output only; nothing is merged and a different period, party or exception is not a duplicate. |
 | `coverage [--output DIR] [--as-of DATE]` | Passage coverage per source and overall, independent of proposition review (see below). Writes `coverage-report.json` and `coverage-report.md`. |
 | `runs [--dir D]` | Validate the orchestration run log. |
+| `precheck [--output F]` | Run `legal-review.py check --blind` and `graph` once for a review wave and print the two check entries (kinds EVIDENCE and GRAPH, PASS on exit status 0, with seconds and the commit) that reviewers copy into their results. Exit 1 if either failed. |
 | `navindex [--check]` | Regenerate `docs/legal-knowledge/propositions/README.md` from the proposition files (grouped by priority and first register ID; ID link, short title, formal status, lifecycle). If it would exceed 1.5 MB it becomes a summary and one page per priority under `docs/legal-knowledge/review/navigation/`. `--check` exits 1 when a committed file differs; nothing is written. Deterministic: no timestamps. |
 
 Pilot report (`scripts/legal-pilot.py`, logic in `legalfactory/reconcile.py`, tests `scripts/test-legal-pilot.py`): `reconcile --manifest docs/legal-knowledge/review/pilot/manifest.json --results docs/legal-knowledge/review/results [--output F.json] [--markdown F.md]` reads the corpus and results and writes nothing else. For each of the 100 frozen IDs, in manifest order, it reports stratum, package, frozen and current digest, lifecycle with transitive successors (readiness of each successor instead of the original's), formal status, initial, improvement and final dispositions by family, readiness at the current digest and one outcome (READY, NOT_READY_OPEN_FINDING, NOT_READY_PENDING_REVIEW, BLOCKED, REPLACED_ALL_SUCCESSORS_READY, REPLACED_SOME_SUCCESSORS_NOT_READY, UNCHANGED_REJECTED, plus HISTORICAL_NO_SUCCESSOR) with a reason. It also lists records reviewed outside the manifest and the aggregates (outcomes, agreement, findings by phase, open material findings, lifecycle and correction counts, unread sources, self-reported effort, blocked entries). The output is deterministic and has no timestamp; unavailable data is `null` or `unknown`.
@@ -61,5 +62,18 @@ Cost is measured, never estimated. The orchestrator appends one JSON line per ag
 | `sessionId` | Optional: the session ID of the result file the run produced. |
 | `startedAt`, `completedAt` | Optional RFC 3339 date-time. |
 | `inputTokens`, `outputTokens`, `cacheReadTokens`, `cacheWriteTokens`, `totalTokens`, `toolUses`, `durationMs` | Optional non-negative integers, present only when measured. |
+| `variant` | Optional: how the run was set up, 1 to 40 lowercase letters, digits, dots and hyphens (for example `lean-1` in the cost trial). Absent means the standard set-up; `standard` itself is refused. |
+| `records` | Optional positive integer: the propositions handed to the run. |
 
-A total counts only the runs that recorded the field and reports how many did. Total tokens of a run are `totalTokens`, or the sum of the four parts when all are present; otherwise unknown. Throughput (propositions and packages per wall hour), factory-ready propositions per million tokens and material defects per million tokens are computed only over the packages named in the log and only when every run has total tokens (and, for throughput, a duration); otherwise they read `unknown`, never 0. With no log the whole cost section is `unknown`.
+The summary also groups runs by variant and role, with tokens per handed-over record over the runs that recorded both `totalTokens` and `records`. A total counts only the runs that recorded the field and reports how many did. Total tokens of a run are `totalTokens`, or the sum of the four parts when all are present; otherwise unknown. Throughput (propositions and packages per wall hour), factory-ready propositions per million tokens and material defects per million tokens are computed only over the packages named in the log and only when every run has total tokens (and, for throughput, a duration); otherwise they read `unknown`, never 0. With no log the whole cost section is `unknown`.
+
+## Review bundles
+
+`scripts/legal-review-package.py` writes the blind bundle a reviewer or improver reads. The default layout is unchanged. Options for the LR5 cost trial ([trial](cost-trial-2026-12-11.md)):
+
+| Option | Effect |
+|---|---|
+| `--lean` | Each record as one line of JSON without empty strings, lists, objects, nulls and evidence `sourceSha256`; each record lists its passage IDs; every passage is printed once in a closing **Passages** section, marked cited or context and by which records. About 30% smaller on a 9-record package. |
+| `--checks F` | Prints the entries of a `legal-factory.py precheck` file under **Checks run by the orchestrator**; reviewers copy them instead of running the checks. |
+| `--with-findings RESULT...` | Keeps only propositions that have a finding of any severity, or a blocked entry, at their current digest in the given review results, and names the ones left out. For improver bundles. |
+

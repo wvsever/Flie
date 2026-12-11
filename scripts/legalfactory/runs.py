@@ -7,7 +7,9 @@ Record fields (camelCase):
   runId (required, unique), packageId (required, lp-...), role (required REVIEWER or IMPROVER), family (required),
   model (required), source (required, "orchestrator"), sessionId (optional: the session ID of the result file the run
   produced), startedAt and completedAt (optional date-time), inputTokens, outputTokens, cacheReadTokens,
-  cacheWriteTokens, totalTokens, toolUses, durationMs (optional non-negative integers; present only when measured)."""
+  cacheWriteTokens, totalTokens, toolUses, durationMs (optional non-negative integers; present only when measured),
+  variant (optional: the name of the way the run was set up, such as "lean-1" in a cost trial; absent means the
+  standard set-up), records (optional positive integer: propositions handed to the run)."""
 import json
 import pathlib
 import re
@@ -18,7 +20,9 @@ RUNS_DIR = "docs/legal-knowledge/review/runs"
 ROLES = ("REVIEWER", "IMPROVER")
 INTEGERS = ("inputTokens", "outputTokens", "cacheReadTokens", "cacheWriteTokens", "totalTokens", "toolUses", "durationMs")
 REQUIRED = ("runId", "packageId", "role", "family", "model", "source")
-OPTIONAL = ("sessionId", "startedAt", "completedAt") + INTEGERS
+OPTIONAL = ("sessionId", "startedAt", "completedAt", "variant", "records") + INTEGERS
+VARIANT = re.compile(r"[a-z0-9][a-z0-9.-]{0,39}\Z")
+STANDARD = "standard"  # summary label for runs without a variant
 RUN_ID = re.compile(r"[A-Za-z0-9_.:-]{4,128}\Z")
 
 
@@ -50,6 +54,12 @@ def validate_run(record):
         raise RunError('source must be "orchestrator": cost is recorded from measured usage, never estimated')
     if "sessionId" in record and (not isinstance(record["sessionId"], str) or not SESSION.match(record["sessionId"])):
         raise RunError("sessionId must be a non-secret identifier of 4 to 128 characters")
+    if "variant" in record and (not isinstance(record["variant"], str) or not VARIANT.match(record["variant"])
+                                or record["variant"] == STANDARD):
+        raise RunError(f"variant must be 1 to 40 lowercase letters, digits, dots and hyphens, not {STANDARD!r}")
+    if "records" in record and (isinstance(record["records"], bool) or not isinstance(record["records"], int)
+                                or record["records"] < 1):
+        raise RunError("records must be a positive integer")
     for key in ("startedAt", "completedAt"):
         if key in record and (not isinstance(record[key], str) or not DATE_TIME.match(record[key])):
             raise RunError(f"{key} must be an RFC 3339 date-time")
@@ -113,6 +123,15 @@ def _row(runs):
     return row
 
 
+def _per_record(row, runs):
+    """The row plus tokens per handed-over record, over the runs that recorded both totalTokens and records."""
+    both = [(total_tokens(r), r["records"]) for r in runs if total_tokens(r) is not None and "records" in r]
+    row = dict(row)
+    row["recordsRecorded"] = len(both)
+    row["tokensPerRecord"] = round(sum(t for t, _ in both) / sum(n for _, n in both)) if both else "unknown"
+    return row
+
+
 def summarize(runs):
     """Cost totals overall, per family (agent) and per package. runs None means no log: everything unknown.
 
@@ -123,5 +142,12 @@ def summarize(runs):
     for key, store in (("family", by_family), ("packageId", by_package), ("role", by_role)):
         for value in sorted({r[key] for r in runs}):
             store[value] = _row([r for r in runs if r[key] == value])
+    by_variant = {}
+    for value in sorted({r.get("variant", STANDARD) for r in runs}):
+        group = [r for r in runs if r.get("variant", STANDARD) == value]
+        by_variant[value] = {role: _per_record(_row([r for r in group if r["role"] == role]),
+                                               [r for r in group if r["role"] == role])
+                             for role in sorted({r["role"] for r in group})}
     return {"overall": _row(runs), "byFamily": by_family, "byRole": by_role, "byPackage": by_package,
+            "byVariant": by_variant,
             "allRunsHaveTotalTokens": bool(runs) and all(total_tokens(r) is not None for r in runs)}
