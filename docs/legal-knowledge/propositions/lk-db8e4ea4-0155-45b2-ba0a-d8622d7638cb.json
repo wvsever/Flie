@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb",
   "kind": "deadline",
   "title": "Performance of public supply contracts (royal decree of 14 January 2013, arts. 116, 118, 123, 127, 128, 130, 131 and 133): the delivery period is set in working days (excluding weekends, public holidays, paid annual holidays and regulated compensatory rest days) or in days, weeks or months (excluding the supplier's annual holiday closure unless an award criterion), starting the day after conclusion or the order day; goods are delivered at the place in the documents, and the supplier sends a delivery list (or an invoice with the same data) at the latest on the day of dispatch or delivery; delay fines are 0.1 percent per day, capped at 7.5 percent (up to ten percent where the delivery period was an award criterion and the documents say so), not charged below EUR 75 per contract; acceptance requests for goods not ready or in significantly smaller quantities are deemed not made; the authority has thirty days (sixty with a laboratory) to accept or refuse, rejected supplies are removed within fifteen days of registered notice; it checks and pays within thirty days of delivery provided it has the regular invoice; the bond may be released at once after provisional acceptance of all supplies",
@@ -268,7 +268,8 @@
     "Construction companies mostly perform works contracts; this supply regime matters only where a company also supplies goods under a public supply contract.",
     "For Flie: Flie does not manage public tenders; this rule matters only where a company performs a public contract and keeps its own records in Flie. Flie stores no contract terms as rules and never claims a contract obligation is met.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "LR5 improvement 2026-12-11: review A (CONDITIONS, MINOR): the thirty- or sixty-day acceptance period is tied to art. 131 § 1 and its conditions (acceptance wholly at the place of delivery; period from the day after arrival, provided the authority holds the delivery list or invoice; the art. 127 period included). Review B's suggestion to split the record per article is left open."
+    "LR5 improvement 2026-12-11: review A (CONDITIONS, MINOR): the thirty- or sixty-day acceptance period is tied to art. 131 § 1 and its conditions (acceptance wholly at the place of delivery; period from the day after arrival, provided the authority holds the delivery list or invoice; the art. 127 period included). Review B's suggestion to split the record per article is left open.",
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i90): split into six atomic successors by article or tight article group after LR5 reviews found eight independently amendable articles joined in one record: lk-fd178fcc-8c17-4b6b-a9f6-865b06a863e9 (art. 116, delivery period), lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92 (art. 118, place of delivery and delivery list), lk-bc14e151-affe-4693-95cf-7fc0685a75e5 (art. 123, delay fines), lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae (art. 127, check and payment period), lk-126770a0-008a-4ff0-81f2-92e86061ff29 (arts. 128, 130 and 131, provisional acceptance and rejected supplies) and lk-50b47910-4b7d-4ee9-8c03-9401cca4a703 (art. 133, release of the bond). This record keeps its text, evidence and history unchanged otherwise; read the successors for the current rule."
   ],
   "secondOpinions": [
     {
@@ -278,5 +279,17 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining eight independently amendable articles of the supply-contract rules of the royal decree of 14 January 2013 (arts. 116, 118, 123, 127, 128, 130, 131 and 133) with different actors and deadlines; LR5 reviews (ATOMICITY, MAJOR and MINOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-fd178fcc-8c17-4b6b-a9f6-865b06a863e9",
+      "lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92",
+      "lk-bc14e151-affe-4693-95cf-7fc0685a75e5",
+      "lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae",
+      "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+      "lk-50b47910-4b7d-4ee9-8c03-9401cca4a703"
+    ]
+  }
 }

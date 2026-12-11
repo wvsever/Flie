@@ -305,6 +305,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "bedoelde verklaring uiterlijk op 31 maart 2025 verzonden overeenkomstig de in die bepaling bedoelde nadere regels."
+    },
+    {
+      "id": "e31",
+      "sourceId": "vat-circular-2025-c-2",
+      "sourceSha256": "9e71e29636fd2096275a0a5888a65422078371bf30617673f6cd757b19699871",
+      "passageId": "p-06a4128360d2b22fa20d814c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "werd beslist dat § 9, van rubriek XXXVII, voormeld, als volgt moeten gelezen worden:"
+    },
+    {
+      "id": "e32",
+      "sourceId": "vat-circular-2025-c-2",
+      "sourceSha256": "9e71e29636fd2096275a0a5888a65422078371bf30617673f6cd757b19699871",
+      "passageId": "p-06a4128360d2b22fa20d814c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer die handelingen vanaf 1 juli 2025 aan het verlaagd btw-tarief van zes pct. worden onderworpen krachtens paragraaf 4 van deze rubriek in de versie van toepassing na 31 mei 2024."
+    },
+    {
+      "id": "e33",
+      "sourceId": "vat-circular-2025-c-2",
+      "sourceSha256": "9e71e29636fd2096275a0a5888a65422078371bf30617673f6cd757b19699871",
+      "passageId": "p-06a4128360d2b22fa20d814c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bedoelde verklaring uiterlijk op 30 september 2025 verzonden overeenkomstig de in die bepaling bedoelde nadere regels."
     }
   ],
   "actor": {
@@ -369,7 +399,8 @@
     "Historical: § 4 did not exist before 1 June 2024 and is described here as applicable from 1 June 2024 to 28 July 2025. The § 4 of the rubric as replaced from 29 July 2025 is recorded in lk-8defe6bf-980c-401c-b61d-2e3aa72976c5 (not compared here). Related records for the same June 2024 version: declaration and invoice formalities in lk-c495fe5e-5d15-4c6f-be20-ea779e508492, measurement of the 200 m2 habitable area in lk-bfb6c8eb-3755-4cd7-9913-2ec18bd6183b, retention and repayment in lk-ae04f58b-0f71-43f0-b767-22d9a81e4b0a and the § 9 transitional formalities in lk-44537055-77cf-4c23-a3ef-b7da245de5d9 (which also records the FisconetPlus note that circular 2025/C/2 moved some § 9 dates; guidance, not law).",
     "LR5 improvement 2026-12-11: split from lk-44442d37-2184-48c9-9b6e-b6ae805c2daa, which joined the four paragraphs of the June 2024 rubric (two independent reviews: ATOMICITY and CONDITIONS, MAJOR; CURRENCY, MAJOR). This successor states § 4 only, with its own actor and exclusions, the declaration, chargeability and invoice conditions (2° to 4°), the fifteen-year letting period of § 6, the § 9 transitional declaration and the validity window. Quotes re-read in art. 114 (p-883bf4e7b90558fe629fcce1, p-507318d8cc1f76ad25c4bf8c, p-7002e7077c3644ddf68c8ea2).",
     "For Flie: a quote or invoice feature for demolition-rebuild jobs would need the client's declaration and the invoice statement; no product rule and no automatic rate choice.",
-    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i90): review B (TIME, MINOR): both § 9 readings are now shown in legalValidity.transitional, the statutory 31 March 2025 deadline as the default and the reading of circular 2025/C/2 (1 July 2025 and 30 September 2025, quoted from vat-circular-2025-c-2, p-06a4128360d2b22fa20d814c) as guidance that does not set the default; the full conflict is recorded in lk-44537055-77cf-4c23-a3ef-b7da245de5d9. No register was changed."
   ],
   "review": null,
   "legalValidity": {
@@ -387,8 +418,12 @@
     },
     "transitional": [
       {
-        "text": "§ 9, third and fourth paragraphs: operations under the rubric as applicable on 31 May 2024 that become subject to 6% under § 4 from 1 June 2024 need the § 4 formalities, the declaration being sent by 31 March 2025 at the latest.",
+        "text": "Statutory reading (default; the legal instrument in force): § 9, third and fourth paragraphs: operations under the rubric as applicable on 31 May 2024 that become subject to 6% under § 4 from 1 June 2024 need the § 4 formalities, the declaration being sent by 31 March 2025 at the latest.",
         "evidenceIds": ["e29", "e30"]
+      },
+      {
+        "text": "Administrative reading (circular 2025/C/2 of 8 January 2025; guidance, not law, and not the default): the administration 'decided' that § 9 must be read with operations becoming subject to 6% under § 4 from 1 July 2025 and the declaration sent by 30 September 2025, because the Act of 10 December 2024 forgot to adapt these dates. Under D-047877e9 and Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d both readings are shown; the statutory dates stay the default and the company's administrator, after its own advice, decides which it applies. Both deadlines have passed.",
+        "evidenceIds": ["e31", "e32", "e33"]
       }
     ],
     "verifiedOn": "2026-12-11"
