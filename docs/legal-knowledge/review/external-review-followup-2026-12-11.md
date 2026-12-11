@@ -2,7 +2,7 @@
 
 [Protocol](review-protocol.md) · [Factory plan](implementation-plan.md)
 
-Base revision: `d3ae8d13720da101ef630f43908a656a9d87c664`. Six records were corrected on a dedicated branch. This is an external GPT-6.2 **improvement**, not an authorized reviewer PASS. Original archive evidence, historical opinions, existing IDs and formal review status were preserved. All six are migrated to schema 1.2.0; applicability is PARTIAL. The input digests matched the two existing LR5 improvement results; no full corpus or local test run was available. Re-run the regular guard and independent Opus/Sonnet review before promotion.
+Base revision: `d3ae8d13720da101ef630f43908a656a9d87c664`. Five records are corrected on a dedicated branch; the sixth, lk-370dc726, was superseded by PR #223 before merge and is preserved unchanged from current main. This is an external GPT-6.2 **improvement**, not an authorized reviewer PASS. Original archive evidence, historical opinions, existing IDs and formal review status were preserved. The five retained edits are migrated to schema 1.2.0; applicability is PARTIAL. The input digests matched the two existing LR5 improvement results; no full corpus or local test run was available. Re-run the regular guard and independent Opus/Sonnet review before promotion.
 
 ## Remaining work and acceptance
 
@@ -23,9 +23,9 @@ Boundary scenarios: distance 49.99 m, 50 m, 50.01 m; distance 9.99 m, 10 m, 10.0
 
 ### Asbestos split design
 
-Separate durable relationship, training and restrictions on placed-at-disposal workers; subcontracting by recognised versus listed regime; zone/task delineation and own site-manager requirement; hermetically sealed-zone staffing; listed-company fixed storage and method-validation deadline; recognised-company notifications; and own-company exception (no third-party work). Use the existing related training and technical propositions rather than duplicate claims. Verify all neighbouring conditions and cross-references; a recognition-status condition alone is not full eligibility.
+Re-read the later PR #223 correction first: the interaction of art. VI.4-4, 11° and art. VI.4-21, 9° does not settle whether a recognised company may give simple-handling work to a listed-only subcontractor. Do not reinstate the earlier blanket prohibition. Separate durable relationship, training and restrictions on placed-at-disposal workers; subcontracting by recognised versus listed regime; zone/task delineation and own site-manager requirement; hermetically sealed-zone staffing; listed-company fixed storage and method-validation deadline; recognised-company notifications; and own-company exception (no third-party work). Use the existing related training and technical propositions rather than duplicate claims. Verify all neighbouring conditions and cross-references; a recognition-status condition alone is not full eligibility.
 
-Boundary scenarios: recognised main contractor with recognised or listed-only subcontractor; listed main contractor with either status; unknown recognition; two versus three trained people and zero versus one trained site manager; validation before, on and after the two-year deadline; own-company-only work versus third-party work. Keep each claim in the relevant regime.
+Boundary scenarios: recognised main contractor with recognised or listed-only subcontractor (distinguish recognition conditions from simple handlings; the disputed case is unknown); listed main contractor with either status; unknown recognition; two versus three trained people and zero versus one trained site manager; validation before, on and after the two-year deadline; own-company-only work versus third-party work. Keep each claim in the relevant regime.
 
 ### Safety training boundary cases
 
