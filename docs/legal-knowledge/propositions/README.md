@@ -358,7 +358,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-3494d022-062a-4e4d-89a4-df65c02cabec](lk-3494d022-062a-4e4d-89a4-df65c02cabec.json) | Labour Act art. 15: the King may allow Sunday work twelve times a year, at most four… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3](lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3.json) | Labour Act art. 16: catch-up rest within six days after Sunday work (full day above four… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f8d9a6bc-36a0-4f2e-b843-ada67357febd](lk-f8d9a6bc-36a0-4f2e-b843-ada67357febd.json) | Labour Act art. 16: employees who work on Sunday under arts. 12 to 15 get catch-up rest… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6](lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6.json) | Labour Act art. 19: normal working-time limits of 8 hours a day or 40 hours a week… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6](lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6.json) | Labour Act art. 19 text: working time may not exceed 8 hours a day or 40 hours a week… | PROPOSED | ACTIVE |
 | [lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b](lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b.json) | Labour Act art. 20: daily limit raised to 9 hours (weekly rest day besides Sunday) or 10… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-03457308-3e95-4256-86b9-7162b3060927](lk-03457308-3e95-4256-86b9-7162b3060927.json) | Labour Act art. 20bis/1: four-day full-time week with up to 9.5 hours a day on the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb](lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb.json) | Labour Act art. 20bis/1: four-day week request and agreement kept 5 years, refusal… | RESEARCH_REVIEWED | ACTIVE |
@@ -377,7 +377,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-e8a8e493-9a64-4ef9-ba45-18260654f134](lk-e8a8e493-9a64-4ef9-ba45-18260654f134.json) | Labour Act art. 28: limits may be lowered by generally binding agreement; reductions may… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-87c586d0-25f8-400c-b930-b7d4cfa1e6e3](lk-87c586d0-25f8-400c-b930-b7d4cfa1e6e3.json) | Labour Act art. 29 § 4: a collective agreement may convert the overtime premium into… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-09806f46-470f-4bb7-a006-ce4ceb6e07c5](lk-09806f46-470f-4bb7-a006-ce4ceb6e07c5.json) | Labour Act art. 29 §§ 1-2: overtime paid at least 50% above normal pay (100% on Sundays… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-70c8b821-a27d-49c7-8788-86fe44aad10c](lk-70c8b821-a27d-49c7-8788-86fe44aad10c.json) | Labour Act art. 31: young workers may work at most 8 hours a day and 40 hours a week | RESEARCH_REVIEWED | ACTIVE |
+| [lk-70c8b821-a27d-49c7-8788-86fe44aad10c](lk-70c8b821-a27d-49c7-8788-86fe44aad10c.json) | Labour Act art. 31: young workers may work at most 8 hours a day and 40 hours a week… | PROPOSED | ACTIVE |
 | [lk-06622683-8fe8-435f-9497-52d3f0bf22d9](lk-06622683-8fe8-435f-9497-52d3f0bf22d9.json) | Labour Act art. 32: young workers get an extra rest day next to Sunday; Sunday… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9159858f-fae9-474e-9543-e38d9e618a83](lk-9159858f-fae9-474e-9543-e38d9e618a83.json) | Labour Act art. 33: young workers get catch-up rest equal to overtime, taken at once… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4d5981e9-84de-457d-9d7a-6429c45df1f6](lk-4d5981e9-84de-457d-9d7a-6429c45df1f6.json) | Labour Act art. 34: young workers may not work more than 4.5 hours without a break; half… | RESEARCH_REVIEWED | ACTIVE |
@@ -388,13 +388,13 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-ed91f1e9-eb94-4abc-b344-6aa30b390664](lk-ed91f1e9-eb94-4abc-b344-6aa30b390664.json) | Labour Act art. 38: a night-work regime is introduced by collective agreement with all… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46](lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46.json) | Labour Act art. 38bis: no work outside the working hours in the work rules (or notice… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-cc1b5fb5-fa42-4def-bc2a-f3f842cc351c](lk-cc1b5fb5-fa42-4def-bc2a-f3f842cc351c.json) | Labour Act art. 38quater: no more than six hours of work without a break; at least a… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-af825911-9d79-4342-8805-891ef5b0d19a](lk-af825911-9d79-4342-8805-891ef5b0d19a.json) | Labour Act art. 38ter: at least 11 consecutive hours of rest in every 24 hours, and a… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-af825911-9d79-4342-8805-891ef5b0d19a](lk-af825911-9d79-4342-8805-891ef5b0d19a.json) | Labour Act art. 38ter: employees within its scope have at least 11 consecutive hours of… | PROPOSED | ACTIVE |
 | [lk-b7d6c858-c482-4a4a-8b1d-fd9f24c42a8d](lk-b7d6c858-c482-4a4a-8b1d-fd9f24c42a8d.json) | Labour Act art. 39: converted maternity leave for the father or co-parent, with dismissal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-82b534c6-49a5-4a90-9712-baf863dd9de5](lk-82b534c6-49a5-4a90-9712-baf863dd9de5.json) | Labour Act art. 39: maternity leave: prenatal leave from six weeks before the expected… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4b6baf6f-b67d-4c3b-8cea-d24825e9fd97](lk-4b6baf6f-b67d-4c3b-8cea-d24825e9fd97.json) | Labour Act art. 39bis: pregnant employee may be absent with normal pay for pregnancy… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bcb9134e-2986-48e7-b0f6-4bd3bb337d6e](lk-bcb9134e-2986-48e7-b0f6-4bd3bb337d6e.json) | Labour Act art. 40: no dismissal of a pregnant employee from notice of pregnancy until… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73](lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73.json) | Labour Act art. 40bis: when the employer knows of the pregnancy or birth (§ 1) or was… | PROPOSED | ACTIVE |
-| [lk-bc90678a-e18c-43b6-a186-198a98bc976c](lk-bc90678a-e18c-43b6-a186-198a98bc976c.json) | Labour Act art. 43: pregnant employees may not be required to do night work in the eight… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-bc90678a-e18c-43b6-a186-198a98bc976c](lk-bc90678a-e18c-43b6-a186-198a98bc976c.json) | Labour Act art. 43: pregnant employees may not be required to do night work in the eight… | PROPOSED | ACTIVE |
 | [lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7](lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7.json) | Labour Act art. 45/1 (from 28 April 2024): no dismissal for two months after medical… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8](lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8.json) | Labour Act art. 48: employers must comply with the decrees under the Act of 26 January… | PROPOSED | HISTORICAL |
 | [lk-2aac1156-e69c-45af-b1bc-4f62f3c7cfce](lk-2aac1156-e69c-45af-b1bc-4f62f3c7cfce.json) | Labour Act art. 7.15 (inserted by the Act of 18 December 2025): light work by… | RESEARCH_REVIEWED | ACTIVE |
@@ -475,7 +475,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-69851fdc-ced9-456e-86f0-5c1685dc143d](lk-69851fdc-ced9-456e-86f0-5c1685dc143d.json) | PC 124 category II and asbestos workers: category II functions; asbestos workers (and… | PROPOSED | ACTIVE |
 | [lk-d8834d9f-1065-4251-bc28-88b037e5f2a0](lk-d8834d9f-1065-4251-bc28-88b037e5f2a0.json) | PC 124 category IV wage for operators of listed machines of at least 50 hp (2011 wording… | PROPOSED | ACTIVE |
 | [lk-123d339b-82fa-437d-aedb-84ce656e4e37](lk-123d339b-82fa-437d-aedb-84ce656e4e37.json) | PC 124 classification: ready-mixed concrete tasks paid at the qualification level listed… | RESEARCH_REVIEWED | SPLIT |
-| [lk-5faf7137-b5ff-426c-bac2-441e2c9f157d](lk-5faf7137-b5ff-426c-bac2-441e2c9f157d.json) | PC 124 collective adhesion agreement for flexible regimes must be signed by the employer… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-5faf7137-b5ff-426c-bac2-441e2c9f157d](lk-5faf7137-b5ff-426c-bac2-441e2c9f157d.json) | PC 124 collective adhesion agreement to the sectoral flexible-week or 10-hours-a-day… | PROPOSED | ACTIVE |
 | [lk-9132f0da-bb03-46cb-b092-680a282d0f9b](lk-9132f0da-bb03-46cb-b092-680a282d0f9b.json) | PC 124 collective holiday closure: per Securex (secondary) the regional agreement dates… | PROPOSED | ACTIVE |
 | [lk-f6b5eca5-515e-4c34-9d55-065ee539f3e6](lk-f6b5eca5-515e-4c34-9d55-065ee539f3e6.json) | PC 124 collective rest days 2026: regime A (Flanders and German-speaking municipalities)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260](lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260.json) | PC 124 commuting allowances: actual kilometres and 10 km exemption | RESEARCH_REVIEWED | ACTIVE |

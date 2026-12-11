@@ -10,6 +10,9 @@ Status: in progress, one PR per wave. The two spot-checks of already-passed reco
 |---|---:|---:|---:|---:|---|
 | 1 | 12 (holiday laws and decrees, deposit notices, 1968 and 1960 Acts, Constructiv, Dimona, Employment Contracts Act) | 113 | 5 (4.4%) | 0 | all 5 pass two blind re-reviews; 113 of 113 factory-ready |
 | 2 | 12 (Employment Contracts Act, joint-committee scope decrees, PC 124 conditions, health-insurance decree, Labour Act, wage seizure) | 113 | 9 (8.0%) | 3 (lk-4a87503f, lk-5a9b2e15, lk-970173de, lk-66bbbcdc: 4 records) | all 9 pass two blind re-reviews; 113 of 113 factory-ready |
+| 3 | 12 (Labour Act, agency-work agreements, cross-sector agreements 98 and 164, PC 124 working-time, travel, worker-category and student agreements) | 114 | 10 (8.8%) | 3 (lk-cec56ed6, lk-5faf7137, lk-2b2dca7a) | all 10 pass two blind re-reviews, one after a second correction; 114 of 114 factory-ready |
+
+Running total after three waves: 24 of 340 records (7.1%, 95% Wilson interval 4.8% to 10.3%).
 
 ## Wave 1 defects
 
@@ -38,3 +41,20 @@ Four of the five are "another provision of the same or a linked instrument"; one
 | lk-069f8763 (PC 124 scope, logistics) | SCOPE | Stated without support that a secondary "normal" activity attaches the committee | Clause removed; point left unverified |
 
 Seven of the nine miss another article of the same or a directly linked instrument; two misread the text (modality). In this wave the two reviewers agreed on four of the nine records, more than in any earlier round.
+
+## Wave 3 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-70c8b821 (young workers' overtime, Labour Act art. 31) | EXCEPTIONS | Missed art. 32 § 1 (overtime only in art. 26 cases, with notice) and art. 30 (working time with all employers) | Exceptions and conditions added |
+| lk-af825911 (daily rest, art. 38ter) | SCOPE | Applied the rule to every employee; arts. 3, 3bis to 3quater exclude groups, and art. 34ter gives young workers 12 hours | Actor narrowed, exclusions added |
+| lk-bc90678a (night work in pregnancy, art. 43) | EXCEPTIONS | Missed § 1, third paragraph: art. 39 leave from the seventh week replaces the suspension | Exception and art. 41bis condition added |
+| lk-cec56ed6 (weekly limit, art. 19) | CURRENCY | Gave 40 hours; the 38-hour week of the Act of 10 August 2001 is known only from guidance | 38 hours stated as unverified, Act recorded as an unresolved dependency |
+| lk-fc876204 (voluntary overtime, art. 25bis) | EXCEPTIONS | Missed the four-day-week and alternating-week bans and the flexi-job quota; after that fix, both re-reviewers found the art. 27 § 1 cap (11 h a day, 50 h a week) and the young-worker and pregnancy exclusions missing | Two corrections; the second passed both blind re-reviews |
+| lk-05d3cb71, lk-dcf73e89 (bicycle allowance, cross-sector agreement 164) | CURRENCY | Called the PC 124 agreement of 2026 "binding status unknown"; its deposit notice is archived, so it binds members under the 1968 Act | Binding force for members stated; general binding force left unverified |
+| lk-5faf7137 (PC 124 collective adhesion agreement) | SCOPE | Required two union signatures for every firm without a delegation; firms under 50 workers use the employer-signed adhesion act of art. 40 §§ 2 and 3 | Record limited to art. 40 § 3 firms, link to the form-choice record |
+| lk-97bd6450 (PC 124 category II A drivers, 2014) | EXCEPTIONS | Missed art. 8, last paragraph: drivers of 18 t or more, and other lorry drivers after 3 years, are category III | Exception added, matching the 2011 record |
+| lk-2b2dca7a (road-works overtime, 280 hours) | CURRENCY | Said no royal decree makes agreement 155213 binding and applied 143 hours; the decree of 6 March 2020 is archived | Binding force and 280 hours stated |
+
+Six of the ten miss another provision of the same or a linked instrument. Three are new: a note that says a binding decree or deposit notice is not archived when it is. The same stale note appeared as a MINOR on more than a dozen other PC 124 records (for example, the royal decree of 10 April 2015 that makes agreement 123050 binding is archived), where it does not change what a company must do. The voluntary-overtime fix shows that an improver can still leave a rule incomplete; only the second blind re-review caught it.
+
