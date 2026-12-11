@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-c0994462-425c-4fb4-9acf-a35178ebfde7",
   "kind": "obligation",
-  "title": "Central heating appliances decree, art. 13, §§ 1-4: the recognised technician (for solid fuel, the trained professional) maintains the appliance by good workmanship and the manufacturer's instructions and performs the annex I control tests with conforming equipment; maintenance comprises a check of general and safe state with boiler-room ventilation, a cleaning (flue for type B, flue placement and tightness for type C, the appliance itself) and a combustion check, with fuel-specific content for liquid, gas and solid fuel; the control tests lapse for some gas appliances first used before 1 June 2007 (art. 32, § 2) and the flue part may be done by a chimney sweep (art. 8, 4°; art. 13, § 5)",
+  "title": "Central heating appliances decree, art. 13, §§ 1-4: the recognised technician maintains a liquid- or gas-fired appliance of 20 kW or more by good workmanship and the manufacturer's instructions, with a check of general and safe state and boiler-room ventilation, a cleaning (flue for type B, flue placement and tightness for type C, the appliance itself) and a combustion check that includes the annex I control tests with conforming equipment; for a solid-fuel appliance the trained professional's maintenance comprises a general-state and ventilation check, sweeping and checking of the flue and cleaning of the inner parts, with no combustion check and no control tests; the control tests lapse for some gas appliances first used before 1 June 2007 (art. 32, § 2) and the flue part may be done by a chimney sweep (art. 8, 4°; art. 13, § 5)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -219,15 +219,25 @@
       "versionStart": "2016-09-05",
       "versionEnd": "",
       "quote": "Vaste brandstof | Alle | Jaarlijks | geschoolde vakman"
+    },
+    {
+      "id": "e22",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-ac4d97d15bd035a72b5d970f",
+      "versionId": "",
+      "versionStart": "2019-10-01",
+      "versionEnd": "",
+      "quote": "De controleproeven omtrent de goede staat van werking van centrale stooktoestellen, gevoed met vloeibare brandstof, en van centrale stooktoestellen, gevoed met gasvormige brandstof, worden uitgevoerd:"
     }
   ],
   "actor": {
-    "text": "The recognised technician for liquid or gaseous fuel (appliances of 20 kW or more), or for solid fuel the trained professional (geschoolde vakman) of art. 8, 4°, carrying out the periodic maintenance of art. 8, 4°; art. 13, § 1 is worded for the recognised technician.",
+    "text": "The recognised technician for liquid or gaseous fuel (appliances of 20 kW or more), or for solid fuel the trained professional (geschoolde vakman) of art. 8, 4°, carrying out the periodic maintenance of art. 8, 4°. Art. 13, § 1 (good workmanship, manufacturer's instructions, control tests) is worded for the recognised technician only; applying its good-workmanship wording to the trained professional is an inference, not text.",
     "evidenceIds": ["e1", "e10", "e21"]
   },
   "action": {
-    "text": "Carries out the maintenance according to good workmanship and the manufacturer's maintenance instructions, and performs the annex I control tests per the manufacturer's instructions with equipment meeting annex I, chapter II.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "For liquid- or gas-fired appliances of 20 kW or more, the recognised technician carries out the maintenance according to good workmanship and the manufacturer's maintenance instructions, and performs the annex I control tests per the manufacturer's instructions with equipment meeting annex I, chapter II, as part of the combustion check. Annex I, chapter I provides the control tests only for liquid- and gas-fired appliances; for solid fuel the maintenance of art. 13, § 4 has no combustion check and no control tests.",
+    "evidenceIds": ["e1", "e2", "e6", "e9", "e22", "e10"]
   },
   "conditions": [
     {
@@ -239,7 +249,7 @@
       "evidenceIds": ["e7", "e8", "e9"]
     },
     {
-      "text": "Solid fuel: check of the general state, ventilation and combustion-air supply; mechanical sweeping and checks of the flue and connector including draught; cleaning of the heat exchanger and all inner parts in contact with flue gas or fuel.",
+      "text": "Solid fuel (trained professional): check of the general state, ventilation and combustion-air supply; mechanical sweeping and checks of the flue and connector including draught; cleaning of the heat exchanger and all inner parts in contact with flue gas or fuel. No combustion check or control tests are listed.",
       "evidenceIds": ["e10", "e11", "e12"]
     }
   ],
@@ -262,6 +272,7 @@
   "quantities": [],
   "limitations": [
     "LR5 improvement 2026-12-11: added the exceptions of art. 32, § 2 (lapse of control tests for some pre-1 June 2007 gas appliances) and art. 8, 4° with art. 13, § 5 (flue part by a chimney sweep, technician starts after the cleaning certificate), with DEPENDS_ON edges to the records that own them; named the solid-fuel trained professional in the title and actor.",
+    "LR5 improvement 2026-12-11 (second): two blind final reviews (SCOPE, MAJOR) found that the earlier wording made the solid-fuel trained professional perform the annex I control tests and a combustion check. Restricted the combustion check and control tests to liquid- and gas-fired appliances of 20 kW or more (art. 13, §§ 2-3; annex I, chapter I, quoted as e22), stated that solid-fuel maintenance under art. 13, § 4 has neither, and marked the application of art. 13, § 1 to the trained professional as an inference.",
     "Source: Flemish Government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for heating buildings or producing domestic hot water (Belgian Official Gazette 27 April 2007, numac 2007035507) as archived from Codex Vlaanderen open data on 9 December 2026 (SHA-256 33a9bae6…7b8ab3), plain text without version IDs. Codex dates the cited article versions as follows: art. 13 from 1 October 2019; art. 2 from 1 July 2024 to 10 December 2026. The authentic Gazette texts of the decree and its amending acts, and any later amendment or correction, were not verified.",
     "Only the main items are summarised; a checklist in Flie should quote the full paragraphs, which are longer than the quotations here.",
     "Successor version: the saved Codex copy holds a new version of art. 2 from 11 December 2026 (passage p-d9bec3a37834d84cdc3003e3). It changes only 5° (the supervisor; see lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13); definitions 7° and 8° keep the same wording there. This proposition quotes the version from 1 July 2024 to 10 December 2026; the reading it records is unchanged from 11 December 2026 as far as the saved text shows.",

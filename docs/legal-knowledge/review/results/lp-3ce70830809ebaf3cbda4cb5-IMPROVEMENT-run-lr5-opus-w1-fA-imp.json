@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3ce70830809ebaf3cbda4cb5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-fA-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a0b53ad1b1cd56c04dd5e0d404d22db508132099",
+  "startedAt": "2026-12-11T22:33:46Z",
+  "completedAt": "2026-12-11T22:37:57Z",
+  "assigned": [
+    "lk-c0994462-425c-4fb4-9acf-a35178ebfde7",
+    "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c0994462-425c-4fb4-9acf-a35178ebfde7",
+      "inputSha256": "b38b4baf4ef16ca3161b055440f671a18f2941c35c16a2aa2810095c41978e47",
+      "outputSha256": "08f30254a1f75b61806582f9a43a1dc8ce7ae7df918286ac225cc27b3031a637",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus finA-a f1] The title and action, after naming the solid-fuel trained professional, say that the maintainer 'performs the annex I control tests' and that maintenance comprises 'a combustion check, with fuel-specific content for liquid, gas and solid fuel'. Art. 13, § 4 (solid fuel) has no combustion check (only general-state check, flue sweeping and internal cleaning), and annex I, chapter I limits the control tests to appliances fed with liquid or gaseous fuel ('van centrale stooktoestellen, gevoed met vloeibare brandstof, en ... gevoed met gasvormige brandstof'). Art. 13, § 1 is addressed to the recognised technician only. The record thus extends control tests and a combustion check to solid-fuel appliances, a new error introduced by the correction.",
+          "proposedCorrection": "State that the combustion check and the annex I control tests apply to liquid- and gas-fuelled appliances (20 kW or more) only; for solid fuel, maintenance by the trained professional comprises the general-state and ventilation check, flue sweeping and checking, and internal cleaning (art. 13, § 4), with no control tests. Keep the note that art. 13, § 1 is worded for the recognised technician and mark any application of good-workmanship wording to the trained professional as inference.",
+          "id": "f1",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e1", "e2", "e10", "e11", "e12", "e21"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed against art. 13, §§ 2-4 and annex I, chapter I: the combustion check and control tests appear only in §§ 2-3 (liquid and gas, 20 kW or more), and annex I, chapter I applies the control tests to liquid- and gas-fired appliances only. Title and action now limit the combustion check and the annex I control tests to those appliances (new evidence e22 quotes annex I, chapter I), state that solid-fuel maintenance under § 4 has no combustion check or control tests, and the actor marks applying § 1 to the trained professional as inference.",
+          "resolutionEvidence": [
+            "p-e7c3b8ad68492e012d6b0283",
+            "p-2cb106fc57e7c4aef3e32b5b",
+            "p-5a853b55b6d8538786159099",
+            "p-1768a981f56d7b4162ca6d6d",
+            "p-ac4d97d15bd035a72b5d970f"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus finA-b f1] The correction named the solid-fuel trained professional in the title and actor, so the title and action now say that this actor 'performs the annex I control tests' and that maintenance comprises 'a combustion check, with fuel-specific content for liquid, gas and solid fuel'. Art. 13, § 4 (solid fuel) has no combustion check and no control tests: it covers only the general-state check, flue sweeping and cleaning of the inner parts. Annex I, chapter I says the control tests apply to appliances fired with liquid and gaseous fuel. Art. 13, § 1 is addressed to 'de erkende technicus', so applying its good-workmanship duty to the geschoolde vakman is an inference. As worded, the record would make a checklist require combustion tests for solid-fuel appliances.",
+          "proposedCorrection": "Restrict the control-test and combustion-check parts of the title and action to liquid-fuel and gas appliances of 20 kW or more (recognised technician). State that solid-fuel maintenance (art. 13, § 4, done by the trained professional under art. 8, 4°) consists of the general-state check, flue sweeping and cleaning of the inner parts, without control tests. Mark the application of § 1 to the trained professional as an inference.",
+          "id": "f2",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e2", "e6", "e9", "e10", "e11", "e12", "e21"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed against art. 13, §§ 2-4 and annex I, chapter I: the combustion check and control tests appear only in §§ 2-3 (liquid and gas, 20 kW or more), and annex I, chapter I applies the control tests to liquid- and gas-fired appliances only. Title and action now limit the combustion check and the annex I control tests to those appliances (new evidence e22 quotes annex I, chapter I), state that solid-fuel maintenance under § 4 has no combustion check or control tests, and the actor marks applying § 1 to the trained professional as inference.",
+          "resolutionEvidence": [
+            "p-e7c3b8ad68492e012d6b0283",
+            "p-2cb106fc57e7c4aef3e32b5b",
+            "p-5a853b55b6d8538786159099",
+            "p-1768a981f56d7b4162ca6d6d",
+            "p-ac4d97d15bd035a72b5d970f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-910ae0620e37d8bb5f03dc27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c3b8ad68492e012d6b0283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb106fc57e7c4aef3e32b5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a853b55b6d8538786159099",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1768a981f56d7b4162ca6d6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4d97d15bd035a72b5d970f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216254c2b17d185f574fd3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8d1be09c7566dd253abf29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106972f6665d7c325021f19f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4b98a74258fdbd527757179",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fabc6133cefcb4c3c487864e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7b79eb9c3017a58b79a22d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-369d5282cb3bdaa8f610fddf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fecdf90e5ea11102de39a6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-613e820b61420953290a7c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3d94733eea2e54e9ea2cb23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2183b719-5e3f-4007-911a-286df4e5f530": "592151d761fbbd4184a1d7478d6c3224b8c8131c443fc3e6be57e6fa8f0d9dc1",
+        "lk-39a4cde7-67dc-461c-bccf-da8a4c2634bb": "f320204f6c04194cc045a676cc16065e9d1353a0c6220c9ac0a7b323e4359596"
+      },
+      "unreadSources": [],
+      "notes": "Title, actor, action and solid-fuel condition corrected; e22 added (annex I, chapter I scope); formal review stays null."
+    },
+    {
+      "propositionId": "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7",
+      "inputSha256": "a9f487f75cdb72dc1b4dfab8a9175bfbb2b12b5380f16789cf1ba8d1da867110",
+      "outputSha256": "a9f487f75cdb72dc1b4dfab8a9175bfbb2b12b5380f16789cf1ba8d1da867110",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "successorIds": [
+        "lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580",
+        "lk-31d35d32-4684-4c76-8581-3f4028fef066",
+        "lk-65c3e72e-dc6e-4d90-9fc8-29a47bc9c59f"
+      ],
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus finA-a f1] One record bundles four independently amendable rules with different triggers and sources: art. 66 § 1 (payment mode, official report, claim), art. 66 § 2 (part payment after a suspension of at least thirty days, filed as an 'exception' although it is a separate entitlement), art. 67 of the decree (advance cases, request, 50 % cap, offsetting; § 2 amended separately from 1 February 2024) and arts. 12/1 to 12/8 of the Public Procurement Act (advances since 1 January 2024, already owned by lk-f95eccd4). The title runs to well over a thousand characters. The content checked is accurate (including the EUR 225,000 cap and the arts. 92/162 exclusion below EUR 30,000).",
+          "proposedCorrection": "Keep art. 66 (§ 1 payment and claim; § 2 suspension part payment as its own condition or record) here and move the advance rules (art. 67 of the decree read with arts. 12/1 to 12/8 of the Act and the undetermined interaction) into a separate record or into lk-f95eccd4, with SPLIT_FROM/DEPENDS_ON edges.",
+          "id": "f1",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e12", "e17"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 66 § 1, art. 66 § 2 and art. 67 of the decree and arts. 12/1-12/8 of the Act are separately amendable rules with different triggers. Split into lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580 (art. 66 § 1 payment, official report, claim), lk-31d35d32-4684-4c76-8581-3f4028fef066 (art. 66 § 2 part payment after a suspension of at least thirty days, as an entitlement with DEPENDS_ON the payment record) and lk-65c3e72e-dc6e-4d90-9fc8-29a47bc9c59f (art. 67 advances read with the Act, DEPENDS_ON lk-f95eccd4, which owns the Act's rules). Each successor has SPLIT_FROM; the original is lifecycle SPLIT with its text kept.",
+          "resolutionEvidence": [
+            "p-22363f1786abe4bff8dd9257",
+            "p-175120853aab21dee8450506",
+            "p-f8f067c3a46d31395ce78984",
+            "p-2d8f0208baccd91d518ac357"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus finA-b f1] The limitation 'Neither the decree nor the Act applies to contracts below EUR 30,000' overstates. Arts. 92 and 162 of the Act still apply title 1 to such contracts and exclude only arts. 12 to 12/8 and 14. The record also bundles art. 66 payment, art. 66 § 2 suspension instalments and two advance regimes, and it duplicates quantities owned by lk-f95eccd4.",
+          "proposedCorrection": "Reword: 'Below EUR 30,000 the decree does not apply (art. 5, subject to art. 6) and the Act's advance rules (arts. 12 to 12/8) are excluded by arts. 92 and 162.' Consider splitting the advance claims from the art. 66 payment claims.",
+          "id": "f2",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e12"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Agreed: arts. 92 and 162 of the Act exclude only arts. 12 to 12/8 and 14 below EUR 30,000 (quoted in lk-f95eccd4 as e15-e18). Successor lk-65c3e72e-dc6e-4d90-9fc8-29a47bc9c59f states the corrected scope; the original keeps its historical wording under lifecycle SPLIT. The split also answers the bundling remark.",
+          "resolutionEvidence": [
+            "p-a87745043ee071a5a07da9ba",
+            "p-8d409594d3837d1cd5617de5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-175120853aab21dee8450506",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267db119de407830f8121925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ebcb13cda022839d37320e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60be53c0160709ea9a1751c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8f067c3a46d31395ce78984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88d021286a5b54d6932e241",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc8a5a275566441aed10937e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8f0208baccd91d518ac357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daf9e6156ac956f2230777",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3"
+      },
+      "unreadSources": [],
+      "notes": "Original unchanged except lifecycle SPLIT (lifecycle is outside the digest). No other record has a typed relationship to the original; text mentions only in limitations of lk-1fc6f79b, lk-854df95f, lk-9b9906f4 and lk-f95eccd4 (not edited). Successor digests: lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580 673b92efcc6de93ddb9fb0a597ae03745e1e52301ce29551716919eac88d46ae, lk-31d35d32-4684-4c76-8581-3f4028fef066 6d282ae7f701e99d6e89de54bf1cab663e822d113b80d72018462c1ab0c1e2e5, lk-65c3e72e-dc6e-4d90-9fc8-29a47bc9c59f 03c2c851d335f56f74028263b73444e0026833ecd6c98d4257bdf3d246534e09"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2534a951b901fef178ea24c9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-fC-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a0b53ad1b1cd56c04dd5e0d404d22db508132099",
+  "startedAt": "2026-12-11T22:33:48Z",
+  "completedAt": "2026-12-11T22:38:02Z",
+  "assigned": [
+    "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28",
+    "lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14",
+    "lk-2c1925f8-e4ec-4bd8-820a-98f982952705"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  },
+  "items": [
+    {
+      "propositionId": "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28",
+      "inputSha256": "3dd9e5c1a64be6423dc4bd91f0995cbf1d3acc71359bf60dc59aa5a56ab084b6",
+      "outputSha256": "aabe1f4f8389fc47aed3506380988da2576d9d26cc853c811ad1573943172dc2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w1-finC-b] Royal decree of 23 December 2008 art. 3/1 (inserted by RD 23 November 2010, amended by RD 4 December 2012; passage p-5bc0c6cca60b8d279063092a, not cited): an insured risk that again falls within the selected undertakings (art. 2, last paragraph) in the first or second year after a first notification is not treated as an aggravated risk, for the first repeat on condition that the undertaking paid the previous year's contribution and drew up the art. 7 action plan. The record's exceptions array is empty and its limitations do not mention art. 3/1, so a repeat selection would wrongly read as a new EUR 3,000-15,000 contribution. Financial record; omitted derogation from the same instrument.",
+          "proposedCorrection": "Add an exception citing RD art. 3/1 (p-5bc0c6cca60b8d279063092a): an undertaking selected again the year after a first notification is not treated as an aggravated risk if it paid the contribution for the previous year and drew up the action plan of art. 7; if selected again in the second year after the first notification it is again not treated as an aggravated risk (the text's conditions for that second repeat should be quoted as written). Keep the objection (art. 4/1) as a separate record.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed against RD 23 Dec 2008 art. 3/1 (p-5bc0c6cca60b8d279063092a): a risk again among the art. 2 selected undertakings the year after a first notification is not treated as aggravated if the undertaking paid the previous year's contribution and drew up the art. 7 action plan; in the second year after the first notification it is again not treated as aggravated (no condition stated in that sentence). Added as an exception with quotes e39-e42 (text and Justel footnotes: inserted 26 Nov 2010, amended 21 Dec 2012); third and later years stated as unknown; title and source limitation updated.",
+          "resolutionEvidence": [
+            "p-5bc0c6cca60b8d279063092a",
+            "e39",
+            "e40",
+            "e41",
+            "e42"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w1-finC-a] The action adds the prevention service's use of the contribution and its reporting to Fedris (art. 49bis, §§ 3 and 4), which are duties of another actor; the record is otherwise the employer's payment duty.",
+          "proposedCorrection": "Move the prevention service's use and reporting duties to a limitation or a separate record.",
+          "id": "f2",
+          "resolution": "OPEN",
+          "resolutionNote": "Not changed: removing the prevention service's report to Fedris from the action leaves evidence e14 unused, which the evidence check rejects; a separate prevention-service record is the proper fix and is left for a later package.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c87e294c8664ceff8cd2f5ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3a03a2cce2cae62d70cb4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8130f520262c9c5c9d25bf14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac96cfce11ad9dedc2d639d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cc193505e32fac60374e7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04840b2de67302517da556f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce7e1e2dbb82c4bdd25920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55ca840ab0cb059c5067370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135cae1c22c2db7cb82d0f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7b22da85c8c694a815bd608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023c0d8484e8404dd0739f07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d46555399fe0aae74212d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc0c6cca60b8d279063092a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decrees changing the yearly number of selected undertakings"
+      ],
+      "notes": "Added RD art. 3/1 repeat-selection exception; dates per Justel footnotes."
+    },
+    {
+      "propositionId": "lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14",
+      "inputSha256": "c223fc546f0a1368e631bb1996d5e8417daa3bc13998484443b007d6e8acf845",
+      "outputSha256": "bf57d8a1da10f1d6b99882fa974f9ccffd33cb14644b7803c0a7751d4705e3d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w1-finC-a] The title and action say 'the insurer may not refuse tacit renewal or terminate the contract because of a claim'. Art. 49ter, second paragraph is passive and actor-neutral ('kan ... deze overeenkomst niet het voorwerp zijn van een verzet tegen de stilzwijgende verlenging, noch opgezegd worden wegens het zich voordoen van een schadegeval'), and it derogates from rules that give both parties these rights: art. 49, third paragraph of the Act lets 'één der partijen' oppose tacit renewal, and art. 49 gives the policyholder the same right to terminate after a claim as the insurer (passage p-c87e294c8664ceff8cd2f5ce); Insurance Act arts. 85, § 1 and 86, § 1 are not archived. Limiting the bar to the insurer is a reading presented as settled, and it changes the employer's position (whether the employer may itself oppose renewal or terminate after a claim during the extension).",
+          "proposedCorrection": "State the rule as the text does: from Fedris' notification to the end of the statutory extension the contract may not be the object of an opposition to tacit renewal nor be terminated because a claim occurred. Add that whether this also binds the employer is not settled here because Insurance Act arts. 85 and 86 were not read, while art. 49 of the Act gives both parties these rights; adjust the actor to the insurer and the employer as parties to the contract.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Confirmed: art. 49ter (p-a7b22da85c8c694a815bd608) states the bar passively and derogates from Insurance Act arts. 85, § 1 and 86, § 1 (not archived); art. 49 of the Act (p-c87e294c8664ceff8cd2f5ce) lets either party oppose tacit renewal and gives the policyholder the same post-claim termination right as the insurer. Title and action now state the rule without naming a party (new quote e23 for the derogation), actor names both parties to the contract with e24/e25 from art. 49, and a limitation says whether the bar binds the employer stays unknown until the Insurance Act provisions are read.",
+          "resolutionEvidence": [
+            "p-a7b22da85c8c694a815bd608",
+            "p-c87e294c8664ceff8cd2f5ce",
+            "e11",
+            "e23",
+            "e24",
+            "e25"
+          ],
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8130f520262c9c5c9d25bf14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7b22da85c8c694a815bd608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8963b9309a9d6d5923eed8f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c87e294c8664ceff8cd2f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28": "aabe1f4f8389fc47aed3506380988da2576d9d26cc853c811ad1573943172dc2"
+      },
+      "unreadSources": ["Insurance Act of 4 April 2014 (arts. 84, 85, 86)"],
+      "notes": "Actor and bar restated as passive per art. 49ter; employer scope left unknown."
+    },
+    {
+      "propositionId": "lk-2c1925f8-e4ec-4bd8-820a-98f982952705",
+      "inputSha256": "995f486c6e095a46c69a7d110aa18d8308c413c5361ca6b51b88a7abffdee914",
+      "outputSha256": "6a59df562b1065d3170614d237b0315100238284f96924f07baeec9d4bf87304",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w1-finC-a] Introduced by the split: the first limitation says the source is the Accidents at Work Act of 10 April 1971 (accidents-at-work-act-1971), but every evidence item cites the royal decree of 23 December 2008 (aggravated-risk-royal-decree-2008-12-23). The title and the third limitation name the decree correctly.",
+          "proposedCorrection": "Replace the first limitation with the royal decree of 23 December 2008 (aggravated-risk-royal-decree-2008-12-23), Justel consolidated Dutch text as archived; the Act is the legal basis (art. 49bis, § 5, 9°) only.",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "First limitation now names the royal decree of 23 December 2008 (aggravated-risk-royal-decree-2008-12-23) as source, the Act only as legal basis.",
+          "resolutionEvidence": ["p-023c0d8484e8404dd0739f07", "e27"],
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus run-lr5-opus-w1-finC-b] The first limitation, copied from the compound parent, names the source as the Accidents at Work Act of 10 April 1971 and says no effective dates are recorded; every quote in this record is from the royal decree of 23 December 2008 art. 4/1, whose Justel footnotes give the insertion (17 December 2011) and amendment dates (third limitation). The provenance note is wrong for this record.",
+          "proposedCorrection": "Replace the first limitation with: Source: royal decree of 23 December 2008 (aggravated-risk-royal-decree-2008-12-23), Justel consolidated Dutch text as archived; currency after the archive date not verified against the Official Gazette.",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as f1; currency after the archive date stated as not verified.",
+          "resolutionEvidence": ["p-023c0d8484e8404dd0739f07", "e27"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84a68b08db3e2bd92d097e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023c0d8484e8404dd0739f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce7e1e2dbb82c4bdd25920",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28": "aabe1f4f8389fc47aed3506380988da2576d9d26cc853c811ad1573943172dc2"
+      },
+      "unreadSources": [],
+      "notes": "Source limitation corrected; dependency on lk-cce2c42b rebound."
+    }
+  ]
+}
