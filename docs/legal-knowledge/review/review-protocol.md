@@ -71,3 +71,7 @@ For every assigned passage record whether it was reviewed, yielded claims, conta
 ## Acceptance
 
 Synthetic fixtures demonstrate rejection of a wrong actor, 50% vs up to 50%, inclusive/exclusive boundaries, alternative conditions misread as cumulative, an omitted exception, stale source/date, misattributed guidance and same-session self-review. An independent reviewer can reproduce findings from the pinned sources and final digest.
+
+## LR5 external-review follow-up (11 December 2026)
+
+Use the existing finding codes rather than introducing competing codes: title consistency under SCOPE, MODALITY, ACTOR or EXCEPTIONS; numeric semantics under QUANTITY; temporal scope under TIME and CURRENCY; dependency closure under GRAPH and COVERAGE; unknown handling under LOGIC and CONDITIONS; evidence completeness under EVIDENCE. Compare the title, actor, action, conditions, exceptions, timing and quantities for contradictory or overstated claims. For distinct actors, triggers, legal consequences or independently amendable deadlines, treat ATOMICITY as a material finding when a compound record cannot be safely reused. Do not split conjunctive conditions of one legal test into unrelated permissions. Require explicit applicability limits, do not treat missing evidence as false, and keep source authority distinct from company-specific applicability. Deterministic evidence/graph prechecks and structural validation remain required; they do not prove semantic correctness. See the [external improvement and split plan](external-review-followup-2026-12-11.md).

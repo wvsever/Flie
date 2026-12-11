@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b95a754b47d1d98edb942c9b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "external-gpt62-20261211-six"
+  },
+  "baseCommit": "d3ae8d13720da101ef630f43908a656a9d87c664",
+  "startedAt": "2026-12-11T14:28:50.460Z",
+  "completedAt": "2026-12-11T14:28:53.327Z",
+  "assigned": [
+    "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
+    "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+    "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+    "lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378",
+    "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+    "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
+      "inputSha256": "bce169f9ecca36d8d4510f622fba8c9617c6ddb47f958b15f3933c43ef8d70e3",
+      "outputSha256": "c965e7451dfefad3d66b5b31ecf1197175baf8360a8a8cc3cee0befd302ae8d0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "path": "/title",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "explanation": "The title and actor could be read as covering every permanent injury.",
+          "evidenceIds": [
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Qualified the permanent-injury branch by the listed deviation or object in both title and actor.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "path": "/action",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "explanation": "The notification fields are only partly supported by the quoted e15.",
+          "evidenceIds": [
+            "e15"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Read the full archived art. I.6-3 paragraph and extend the exact quotation; verify annex references and separate reporting-channel guidance."
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Full archived Article I.6-3 notification-content paragraph and annexes I.6-1 to I.6-3"
+      ],
+      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
+    },
+    {
+      "propositionId": "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+      "inputSha256": "35478d4cf752cad7c16abe20e28e7ec514a786def2fc16add655a5ce26f1c0e0",
+      "outputSha256": "3a3ebb9595ddd3b1f802c59016e0174dc6183378aeb0e585200b12658f63b183",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "path": "/title",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "explanation": "Delivery-only driver coverage should not be read as a direct statutory statement.",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e11"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Explicitly identified this claim as Constructiv's interpretation.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e11"
+          ]
+        },
+        {
+          "id": "f2",
+          "path": "/limitations",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "explanation": "Missing training evidence must not imply a failed legal condition.",
+          "evidenceIds": [
+            "e15",
+            "e16",
+            "e17",
+            "e18"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Recorded the distinction between an unknown evidence state and a failed condition.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18"
+          ]
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Full scope and presumption provisions of the royal decree, including arts. 2, 3 and 50bis"
+      ],
+      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
+    },
+    {
+      "propositionId": "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+      "inputSha256": "e850e37d85ba6e78099f3bbe0200dcca38fbb01d4d237c9f6eb6a86cd4dfaa9d",
+      "outputSha256": "1615643b454192f57d9ce2bf50479f0bef120ba37de4e35bbeb4b05c7c6b2ba4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "path": "/conditions/0",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "explanation": "The 2026 amendment's general binding status was not established.",
+          "evidenceIds": [
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Verify official registered CCT, royal decree declaring it generally binding if published, effective dates and parties covered. Preserve the earlier/later entrant branches."
+        },
+        {
+          "id": "f2",
+          "path": "/quantities",
+          "code": "TIME",
+          "severity": "MINOR",
+          "explanation": "The general rule and the sector ten-year rule should not share an assumed interval.",
+          "evidenceIds": [
+            "e7",
+            "e9",
+            "e10",
+            "e11"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Recorded the unquantified statutory interval and separate initial-training deadline.",
+          "resolutionEvidence": [
+            "e7",
+            "e9",
+            "e10",
+            "e11"
+          ]
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Authentic signed and registered CCT of 19 March 2026 and any royal decree declaring it generally binding"
+      ],
+      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
+    },
+    {
+      "propositionId": "lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378",
+      "inputSha256": "d4fddce6e541ecf3af91725a378043c733780802da7875976019d6cc71368412",
+      "outputSha256": "63e0d83c739f50d831bcbddc6c98bb096b89e56455d16c07c7fc18bbeacc4ef1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "path": "/title",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "explanation": "A 10-metre circle is ambiguous between diameter and radius, and within can obscure a strict less-than boundary.",
+          "evidenceIds": [
+            "e8",
+            "e23",
+            "e24",
+            "e27"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Specified diameter 10 metres and derived radius 5 metres; used strict less-than wording for art. 7.",
+          "resolutionEvidence": [
+            "e8",
+            "e23",
+            "e24",
+            "e27"
+          ]
+        },
+        {
+          "id": "f2",
+          "path": "/action",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "explanation": "The alternate-technique obligation was attributed to every pesticide user rather than the public-space manager.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Separated the manager's duty from the user's prohibition.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4"
+          ]
+        },
+        {
+          "id": "f3",
+          "path": "/conditions/0",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "explanation": "The public-space definition is incomplete; the source has other categories and exclusions.",
+          "evidenceIds": [
+            "e5",
+            "e6",
+            "e7"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Read and quote complete art. 3, 14°, including exclusions, before splitting."
+        },
+        {
+          "id": "f4",
+          "path": "/",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "explanation": "Independent prohibitions, exception conditions, deadlines and record duties remain in one record.",
+          "evidenceIds": [
+            "e1",
+            "e8",
+            "e27",
+            "e33",
+            "e20",
+            "e16",
+            "e18"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Perform the split in the improvement plan, check for existing equivalents and rewire dependencies."
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Complete art. 3, 14°, annex IV and unread implementing decrees; nature-conservation derogation regime"
+      ],
+      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
+    },
+    {
+      "propositionId": "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+      "inputSha256": "175ba5a620e975d9083c96b7cc3f3406a5ecd6d5a9605aa18e858216d356332a",
+      "outputSha256": "ea5af8d9244704e4741989415f97b8e3ce9029025edf4b9a4f1a31369732f88c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "path": "/title",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "explanation": "Title and action state the normal four-hour minimum without its exception.",
+          "evidenceIds": [
+            "e2",
+            "e3"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Included the short-work exception in both title and action.",
+          "resolutionEvidence": [
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Referenced NBN ISO standards, full laboratory recognition provisions and later amendments"
+      ],
+      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
+    },
+    {
+      "propositionId": "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248",
+      "inputSha256": "cf24ccdf0d01a53e0d4461a49cd1589db3371806e6308efdf1d87b86b711faa5",
+      "outputSha256": "e793b5b6d7a97f5c1d85261db97e137f02c73a1a4662113f8a32283988a80f25",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "path": "/quantities",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "explanation": "Independently testable staffing and validation limits were only buried in conditions.",
+          "evidenceIds": [
+            "e4",
+            "e5",
+            "e11",
+            "e18"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added separate evidence-backed quantity claims.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e11",
+            "e18"
+          ]
+        },
+        {
+          "id": "f2",
+          "path": "/",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "explanation": "Subcontracting, staffing, recognition/listing, site coordination and validation are independently testable.",
+          "evidenceIds": [
+            "e4",
+            "e6",
+            "e8",
+            "e10",
+            "e11",
+            "e19"
+          ],
+          "resolution": "OPEN",
+          "proposedCorrection": "Split by actor, regime, trigger and consequence after locating existing propositions and resolving graph dependencies."
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Full remaining conditions of arts. VI.4-4 and VI.4-21; scope of workers placed at disposal"
+      ],
+      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Canonical digest comparison with existing LR5 improvement results; verify referenced evidence IDs and unchanged generated short titles",
+      "result": "PASS",
+      "detail": "All six input digests matched; exact evidence objects untouched; all six short titles unchanged."
+    },
+    {
+      "kind": "EVIDENCE",
+      "command": "python3 scripts/legal-review.py check",
+      "result": "NOT_RUN",
+      "detail": "No local repository checkout available."
+    },
+    {
+      "kind": "GRAPH",
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "NOT_RUN"
+    },
+    {
+      "kind": "SCHEMA",
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "NOT_RUN"
+    }
+  ],
+  "notes": "External GPT-6.2 targeted improvement; no qualifying review claimed. Open material findings remain. No shared claim lease obtained (ledger branch unavailable); isolated PR, never merge over concurrent edits. Token use not measured."
+}

@@ -53,3 +53,6 @@ Research infrastructure only; no application code, rule, sign-in, session or per
 4. Passage coverage is tracked independently of proposition review: a passage counts as covered when a proposition or a review result touched it, and missing sources, extraction failures and unresolved interpretations are reported next to it.
 5. Cost comes only from an orchestration run log (`docs/legal-knowledge/review/runs/*.jsonl`, source `"orchestrator"`). A metric whose inputs are missing reads `unknown`, never 0.
 
+## Amendment — external improvement provenance (11 December 2026)
+
+Status: accepted by the agent on 2026-12-11 for the owner's requested corrections to the six externally reviewed propositions. Allow the actual actor family `GPT-6.2` in improvement results so the revision guard can bind an external edit to its true author. This is a provenance-only addition; it does not add a qualifying reviewer to any policy, permit a formal review, replace Opus/Sonnet, change the readiness gate, or assert independent legal validation. Preserve writer-session exclusion and all prior digest chains. Synthetic tests check that GPT-6.2 can write an improvement result but cannot submit a qualifying review under either supported protocol version. No model invocation is added to CI.
