@@ -22,8 +22,12 @@ Follow the ordered tickets in the implementation plan. Existing research generat
 - No executable rules, production deployment, external paid services, government submissions or customer data as part of this initiative.
 - Legislation, official guidance and secondary commentary remain separately identified; current publisher wording does not prove applicability. Unresolved conflict remains unknown, using the existing open-question register for behaviour-changing conflicts.
 - Maintain fast deterministic CI; no model calls in CI. AI review runs outside CI.
-- Preserve the existing formal status vocabulary and regulatory-register linkage. Fable and Opus review authorizations remain in force, with GPT-6.2 added by policy 2.1.0; dual-model review of P0 is an additional proposed factory quality gate, not a retroactive claim about existing records.
+- Preserve the existing formal status vocabulary and regulatory-register linkage. Fable and Opus review authorizations remain in force, with GPT-6.2 added by policy 2.1.0; P0 still requires two blind Opus sessions.
 - Do not claim completion from JSON counts alone. Record exact commit, source snapshot, checks, evidence coverage, known gaps and review findings.
+
+## Follow-up findings
+
+- [Independent spot-check, 11 December 2026](follow-up-2026-12-11.md): four records requiring targeted verification and improvement under their existing factory claims; not gate attestations.
 
 ## Tooling
 

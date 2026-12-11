@@ -8,9 +8,9 @@ As of 10 December 2026, branches `dsp/r1-l02-judicial-measures` and `dsp/r3-benc
 
 | Measure | Value | Note |
 |---|---|---|
-| Source groups identified for disputes | 24 | 15 saved and 9 missing rows in the [source register](sources.md); a row may group several source IDs |
-| Sources acquired in the DSP workstream | 0 | Justel unreachable from the session; blocker recorded |
-| Missing | 9 | Book 3 and its Act, old Civil Code arts. 2011 to 2283, Judicial Code Parts I, III, VI, VII, reconciliation guidance, municipal rules (case input) |
+| Source groups identified for disputes | 21 | 19 saved and 2 missing rows in the [source register](sources.md); a row may group several source IDs (the seven missing Justel rows became four saved rows on 11 December 2026) |
+| Sources acquired in the DSP workstream | 7 | Saved 11 December 2026: Book 3 and its Act, old Civil Code arts. 2011 to 2281, Judicial Code Parts I, III, VI and VII |
+| Missing | 2 | Reconciliation guidance, municipal rules (case input). *11 December 2026:* Book 3 and its Act, old Civil Code arts. 2011 to 2281 and Judicial Code Parts I, III, VI and VII saved |
 | Saved but out of date for some articles | 4 | Books 5 and 8, Breyne Act (Act of 22 July 2026); Book 6 not consolidated |
 | Applicable-version checks done | 2 | Judicial Code Parts IV and V copies (annotations to 1 September 2026) |
 
@@ -18,7 +18,7 @@ As of 10 December 2026, branches `dsp/r1-l02-judicial-measures` and `dsp/r3-benc
 
 | Task | State | Propositions | Reviewed |
 |---|---|---|---|
-| DSP-L01 property and nuisance | Blocked: Book 3 not saved | 0 | 0 |
+| DSP-L01 property and nuisance | Not started; Book 3 saved 11 December 2026 | 0 | 0 |
 | DSP-L02 procedure and enforcement | First batch written and reviewed | 12 | 12 (RESEARCH_REVIEWED) |
 | DSP-L03 to DSP-L12 | Not started | 0 | 0 |
 
@@ -38,5 +38,5 @@ Functional tickets completed: 0. Test coverage: not applicable yet.
 
 ## Open blockers
 
-1. No access to `www.ejustice.just.fgov.be` from the agent session, and GitHub Actions artifacts cannot be downloaded from it. Needs the host allowed, or texts saved by the owner in a browser.
-2. Numacs of Judicial Code Parts I, III, VI and VII and of old Civil Code arts. 2011 to 2283 not confirmed.
+1. *Resolved for Justel 11 December 2026* (a later session reached it). No access to `www.ejustice.just.fgov.be` from the agent session, and GitHub Actions artifacts cannot be downloaded from it. Needs the host allowed, or texts saved by the owner in a browser.
+2. *Resolved 11 December 2026:* the numacs are confirmed and the texts saved (1967101052, 1967101054, 1967101057, 1967101063, 1804032155).

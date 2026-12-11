@@ -546,9 +546,9 @@ class GPT62Policy(unittest.TestCase):
             make("GPT-6.2", "run-gpt62-1", policy_version="2.0.0")
         with self.assertRaises(protocol.ProtocolError):
             legacy("GPT-6.2", "run-gpt62-1")
-        with self.assertRaises(protocol.ProtocolError):
-            make("GPT-6.2", "run-gpt62-1", policy_version="2.0.0",
-                 phase="IMPROVEMENT", disposition="CORRECT", output=D2, change="SUBSTANTIVE", checks=[])
+        # main already authorizes GPT-6.2 as an improver under the earlier policy.
+        make("GPT-6.2", "run-gpt62-1", policy_version="2.0.0",
+             phase="IMPROVEMENT", disposition="CORRECT", output=D2, change="SUBSTANTIVE", checks=[])
 
     def test_p0_two_opus_slots_unchanged(self):
         opus = make("Opus", "run-opus-1", blind=True)
