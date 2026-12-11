@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
   "kind": "obligation",
-  "title": "Public Holidays Act 1974 arts. 10-12: work on a public holiday is allowed where Sunday work is allowed and gives a right to catch-up rest (a full day if more than four hours, at least half a day otherwise) within six weeks, counted as working time",
+  "title": "Public Holidays Act 1974 arts. 10-12: work on a public holiday is allowed where Sunday work is allowed and gives a right to catch-up rest (a full day if more than four hours, at least half a day otherwise) within six weeks, charged against working time",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -105,6 +105,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De Koning kan een andere regeling voor inhaalrust dan die bepaald in het tweede lid voorschrijven."
+    },
+    {
+      "id": "e11",
+      "sourceId": "public-holidays-act-1974",
+      "sourceSha256": "cd5a68d6edf05ce2345115c172b276668b5e75e5e69e5b47c3bb937c2b16e0b8",
+      "passageId": "p-fa4504dd88c364e53a767f6e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning bepaalt de duur of de frequentie van de toegelaten tewerkstelling tijdens de feestdagen wanneer de zondagsarbeid enkel tijdens een bepaalde periode van het jaar of volgens een beperkte frequentie is toegestaan."
     }
   ],
   "actor": {
@@ -112,13 +122,13 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Grants catch-up rest: a full day if the work lasted more than four hours, at least half a day if it lasted four hours or less (then granted before or after 13:00, with no more than five hours of work that day); the rest counts as working time and may not coincide with Sunday-work catch-up rest under the Labour Act.",
+    "text": "Grants catch-up rest: a full day if the work lasted more than four hours, at least half a day if it lasted four hours or less (then granted before or after 13:00, with no more than five hours of work that day); the rest is charged against working time ('op de arbeidsduur aangerekend', that is, taken in time that would otherwise be worked, not treated as hours worked; this reader's reading) and may not coincide with Sunday-work catch-up rest under the Labour Act.",
     "evidenceIds": ["e2", "e3", "e4", "e5"]
   },
   "conditions": [
     {
-      "text": "Work on a public holiday is only allowed where Sunday work is allowed by or under the Labour Act of 16 March 1971.",
-      "evidenceIds": ["e1"]
+      "text": "Work on a public holiday is only allowed where Sunday work is allowed by or under the Labour Act of 16 March 1971. Where Sunday work is allowed only during a certain period of the year or at a limited frequency, the King sets the allowed duration or frequency of work on public holidays (art. 10, second paragraph).",
+      "evidenceIds": ["e1", "e11"]
     }
   ],
   "exceptions": [
@@ -145,18 +155,10 @@
     "The extracted text renders accented characters and the section and degree signs as a replacement character (for example in 'vóór'); quotes stop before it, so those words are paraphrased in the claims.",
     "Sector rules for construction under art. 12 or the Labour Act were not checked here.",
     "For Flie: when a worker checks in on a public holiday, Flie can show the office that catch-up rest is owed and track a six-week deadline as a warning; it must not refuse the check-in.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: the phrase 'counts as working time' (action and title) could be read as treating the catch-up rest as hours worked; art. 11, fourth paragraph, says the rest is 'op de arbeidsduur aangerekend' (charged against working time), and the wording now says so. The condition now also states art. 10, second paragraph: where Sunday work is allowed only for a period of the year or at a limited frequency, the King sets the duration or frequency of holiday work."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "fe61a40d739d2626a743b55d4164ca984bc1cf7186f63e2765f27184bf910535",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: arts. 10 to 12 of the Public Holidays Act of 4 January 1974 support work on a holiday where Sunday work is allowed, the full or half day of catch-up rest within six weeks, its count as working time and the King's powers; the actor no longer adds replacement days, which these articles do not name. It applies to a construction employer whose workers work on a public holiday."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Opus",
