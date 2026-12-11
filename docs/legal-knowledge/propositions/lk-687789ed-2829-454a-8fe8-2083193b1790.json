@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-687789ed-2829-454a-8fe8-2083193b1790",
   "kind": "threshold",
-  "title": "Guidance (circular 2026/C/65, not law): from 10 January 2026 taxable persons keeping a daily receipts book must enter separately only sales of goods priced above EUR 500 (was EUR 250) per usual commercial unit including VAT (royal decree no. 1, art. 15, § 4, second paragraph); daily totals per business seat are still required",
+  "title": "Royal decree of 17 December 2025, art. 2 (explained by circular 2026/C/65, guidance): from 10 January 2026 taxable persons keeping a daily receipts book must enter separately only sales of goods priced above EUR 500 (was EUR 250) per usual commercial unit including VAT (royal decree no. 1, art. 15, § 4, second paragraph); daily totals per business seat are still required",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -65,6 +65,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het koninklijk besluit van 17.12.2025 treedt in werking op de tiende dag na de publicatie in het Belgisch Staatsblad, d.w.z. op 10.01.2026."
+    },
+    {
+      "id": "e7",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-35f808d90113ec6067d56a1d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In artikel 15, "
+    },
+    {
+      "id": "e8",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-35f808d90113ec6067d56a1d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tweede lid, van het koninklijk besluit nr. 1 van 29 december 1992 met betrekking tot de regeling voor de voldoening van de belasting over de toegevoegde waarde, gewijzigd bij het koninklijk besluit van 20 juli 2000, worden de woorden \"250 EUR\" vervangen door de woorden \"500 euro\"."
+    },
+    {
+      "id": "e9",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-764c6c3b3c9ace797186c718",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Publicatie: 31 december 2025"
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-764c6c3b3c9ace797186c718",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 10 januari 2026"
     }
   ],
   "actor": {
@@ -73,7 +113,7 @@
   },
   "action": {
     "text": "Enters each day the total receipts per business seat and enters separately, with the nature of the goods, sales of goods whose price per usual commercial unit exceeds EUR 500 including VAT.",
-    "evidenceIds": ["e1", "e2", "e4"]
+    "evidenceIds": ["e1", "e2", "e4", "e8"]
   },
   "conditions": [],
   "exceptions": [
@@ -84,21 +124,22 @@
   ],
   "timing": [
     {
-      "text": "From 10 January 2026.",
-      "evidenceIds": ["e6"]
+      "text": "From 10 January 2026: the decree was published on 31 December 2025 and Justel records its entry into force on 10 January 2026; the circular gives the same date.",
+      "evidenceIds": ["e6", "e9", "e10"]
     }
   ],
   "quantities": [
     {
       "text": "Threshold raised from EUR 250 to EUR 500 per unit, VAT included.",
-      "evidenceIds": ["e2", "e3"]
+      "evidenceIds": ["e2", "e3", "e7", "e8"]
     }
   ],
   "limitations": [
     "Research package rq-965acff777a457c876d7632fb4f5394f.",
-    "Circular 2026/C/65 of FPS Finance (5 June 2026) is administrative guidance (INSTRUCTION), not law. It comments on the royal decree of 17 December 2025 (archived separately as vat-royal-decree-2025-12-17, not re-read here); the decree governs, the circular only binds the administration as far as its own practice goes.",
+    "Circular 2026/C/65 of FPS Finance (5 June 2026) is administrative guidance (INSTRUCTION), not law. The binding text is art. 2 of the royal decree of 17 December 2025 (vat-royal-decree-2025-12-17, p-35f808d90113ec6067d56a1d), now cited; the decree governs, the circular only binds the administration as far as its own practice goes. The decree-based record lk-3286fe95-48b3-4249-875d-1d57c923554d states the EUR 500 threshold from royal decree no. 1, art. 15.",
     "Construction companies invoicing immovable works must issue invoices also to private persons, so the receipts book is rarely their main record; who must keep one is in art. 14, § 2 of royal decree no. 1, archived in consolidated form as vat-royal-decree-1-1992 (Justel text updated to 31 December 2025) and not cited here.",
     "For Flie: no product rule.",
+    "LR5 improvement 2026-12-11: art. 2 and the Justel header (publication 31 December 2025, entry into force 10 January 2026) of the royal decree of 17 December 2025 were added as binding evidence for the threshold and date; the circular stays as explanation; companion lk-3286fe95-48b3-4249-875d-1d57c923554d named.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -109,14 +150,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "41ee23cf959b0f2223595cf381736c8827233175a3b702d27afd51d306fa5f5b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: sections 2.1 and 2.2.1 and the commencement section of circular 2026/C/65 were read; the rise from EUR 250 to EUR 500 from 10 January 2026 is as stated and marked as guidance, not law. It applies only where a company keeps a daily receipts book."
-  }
+  "review": null
 }

@@ -68,6 +68,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Een overheidsopdracht mag evenmin worden gesplitst om de opdracht aan de bekendmakingsregels te onttrekken, tenzij objectieve redenen dit rechtvaardigen."
+    },
+    {
+      "id": "e7",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "sourceSha256": "dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d",
+      "passageId": "p-64b290fc0c62084df8fa8a67",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De geraamde waarde van een opdracht wordt berekend op basis van het totaal te betalen bedrag, zonder belasting over de toegevoegde waarde, zoals geraamd door de aanbestedende overheid."
+    },
+    {
+      "id": "e8",
+      "sourceId": "public-procurement-award-royal-decree-2017-04-18",
+      "sourceSha256": "dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d",
+      "passageId": "p-3857f7caf5a101e8add3b0a8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De raming van het bedrag van de opdracht bij het opstarten van de procedure bepaalt de regels die gedurende het hele verloop ervan toepasselijk zijn"
     }
   ],
   "actor": {
@@ -96,17 +116,18 @@
   "timing": [],
   "quantities": [
     {
-      "text": "Estimated value below EUR 30,000.",
-      "evidenceIds": ["e4"]
+      "text": "Estimated value below EUR 30,000, computed without VAT (decree art. 7 § 1); the estimate at the start of the procedure fixes the rules applicable throughout (art. 6).",
+      "evidenceIds": ["e4", "e7", "e8"]
     }
   ],
   "limitations": [
     "Follow-up of P1-075 on 9 December 2026 with a newly archived source (no research package). Cited passages: p-aef330c6708b3b964505f77c, p-75eaaf94e46e3ca9e5eb684e, p-64b290fc0c62084df8fa8a67, p-a87745043ee071a5a07da9ba. The Act passage is from public-procurement-act-2016 (Justel note: text updated to 16 February 2026).",
     "Source: Justel consolidated Dutch text of the royal decree of 18 April 2017 on the award of public contracts in the classic sectors (published 9 May 2017, in force 30 June 2017; Justel note: text updated to 14 January 2026). Only the operative articles were used, not the Report to the King in the same file. The archived HTML renders legacy-encoded characters (§, °, é, ë) as U+FFFD; quotes stop before them. Force on 9 December 2026 and amendments after 14 January 2026 were not verified.",
     "The decree applies only to public contracts within title 2 of the Public Procurement Act of 17 June 2016 (classic sectors; art. 4 § 1); private works for private clients are outside it. The notice and contract documents of a specific tender must be read.",
-    "The Act art. 92 is lk-c10cd665-85bb-40c7-8577-7a3355503ccb (which articles of the Act apply); this proposition adds the decree's award rule. Art. 6 of the decree was not read. Whether the EUR 30,000 is excluding VAT follows from art. 7 § 1 (estimated value excluding VAT) read with art. 4 § 3; the Act's own computation rule was not checked. The execution rules of the royal decree of 14 January 2013 do not apply below EUR 30,000 (art. 5 of that decree, as noted in lk-b7ea09ba-8318-48e7-a754-e26b7217269c).",
+    "The Act art. 92 is lk-c10cd665-85bb-40c7-8577-7a3355503ccb (which articles of the Act apply); this proposition adds the decree's award rule. Art. 6 of the decree (p-3857f7caf5a101e8add3b0a8) says the estimate at the start of the procedure determines the applicable rules. The estimated value is computed without VAT under art. 7 § 1 of the decree, which applies to these contracts; art. 3 of the decree (amounts in the decree exclude VAT) concerns the decree's own amounts. The Act's own computation rule was not checked. The execution rules of the royal decree of 14 January 2013 do not apply below EUR 30,000 (art. 5 of that decree, as noted in lk-b7ea09ba-8318-48e7-a754-e26b7217269c).",
     "For Flie: a small public order by accepted invoice behaves like an ordinary customer job in Flie; the office could keep the consultation request and the accepted invoice as documents.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: review B (QUANTITY, MINOR): added the VAT basis of the estimated value (art. 7 § 1) and art. 6 from the same decree."
   ],
   "secondOpinions": [
     {
@@ -116,14 +137,5 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "31826f6c93138a82bdd342f69b144f0a93499ace4e3221b8c29dc5ffd6a5091f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 4 § 3, 7 and 124 of the royal decree of 18 April 2017 and art. 92 of the Public Procurement Act of 17 June 2016 were read in full and every claim has a quote that says it. It applies to a construction company that takes small public orders, as background for the office."
-  }
+  "review": null
 }
