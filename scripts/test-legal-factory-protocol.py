@@ -94,6 +94,15 @@ class Independence(unittest.TestCase):
         with self.assertRaises(protocol.ProtocolError):
             result(family="Sonnet")
 
+    def test_gpt_can_improve_but_cannot_supply_a_gate_review(self):
+        edit = result(family="GPT", session="run-gpt-editor", phase="IMPROVEMENT",
+                      disposition="CORRECT", output=D2)
+        self.assertFalse(protocol.readiness(PID, D2, "P1", [edit])[0])
+        with self.assertRaises(protocol.ProtocolError):
+            result(family="GPT", digest=D2)
+        other = result(family="Opus", session="run-independent-opus", digest=D2)
+        self.assertTrue(protocol.readiness(PID, D2, "P1", [edit, other])[0])
+
     def test_improver_role_required_for_improvement(self):
         r = copy.deepcopy(result(family="Sonnet", phase="IMPROVEMENT", disposition="CORRECT", output=D2))
         r["actor"]["role"] = "REVIEWER"

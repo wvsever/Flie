@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-de3a7d0375910fe3e56b6541",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT",
+    "sessionId": "run-gpt62-followup-2026-12-11",
+    "assignedBy": "owner-request"
+  },
+  "baseCommit": "d3ae8d13720da101ef630f43908a656a9d87c664",
+  "startedAt": "2026-12-11T14:28:50.043Z",
+  "completedAt": "2026-12-11T14:28:51.606Z",
+  "assigned": [
+    "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+    "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "lk-000ce0a7-da59-44f1-bef6-44afa214abb7",
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "lk-00229757-866c-4d48-a32f-7686e41437c6",
+    "lk-00302ab6-fac6-4326-bea6-f519b56d7678",
+    "lk-00105970-1905-4e15-979b-9894e588b6ca"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+      "inputSha256": "6768f5b36b4dcaf1789cd918b8541a081f210f1244b0106b8553bb0eff1a882f",
+      "outputSha256": "84386da71198c99b170f18c9fe7bfe7e95c28131a580accb0693c91eae34ddd2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Five-year qualification clock was expressed as a comparison between certificate and exam dates.",
+          "evidenceIds": ["e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Corrected the elapsed-time condition using archived art. 13/1.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/evidence/0",
+          "explanation": "Article 6 cited wording ended on 10 December 2026.",
+          "evidenceIds": ["e1"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified and cited the identical archived successor version starting 11 December; future versions remain bounded in the limitations.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68ecd8b3f86c39cf703d3649",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        }
+      ],
+      "unreadSources": [
+        "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
+      ],
+      "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
+    },
+    {
+      "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+      "inputSha256": "d862395b2b65bbc4e44bd07f26af8d2b805eb4ca6910ced927e945ad0b9e73d6",
+      "outputSha256": "93f7b0354da9a362ef71d01f9b94d135a6e02b70c20e539c56d7da0f61446a69",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "EU-specific condition could qualify all Belgian duties; residual national scope was overstated.",
+          "evidenceIds": ["e11", "e12", "e14", "e15", "e16"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Separated the regimes and removed the categorical inference. Current Belgian alignment and scope remain unknown.",
+          "resolutionEvidence": ["e11", "e12", "e14", "e15", "e16"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "A warning is not an exemption.",
+          "evidenceIds": ["e9"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Moved the non-exemption into conditions.",
+          "resolutionEvidence": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-518950a2ee62ab0e96a44a73",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-7669e636baf40268e7dd5617",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        }
+      ],
+      "unreadSources": [
+        "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
+      ],
+      "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
+    },
+    {
+      "propositionId": "lk-000ce0a7-da59-44f1-bef6-44afa214abb7",
+      "inputSha256": "166a9405a28b5a75e1ae1ab25a27dc6403b488d8f727fc43e13649be68980175",
+      "outputSha256": "4dd87372fc43516598489cfdc424ea502e7ccd88133071809f46ddc9e43cde08",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Existing excerpt did not support the annual reporting minimum.",
+          "evidenceIds": ["e7", "e11", "e12"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added surrounding annual frequency fragments from the archived clause.",
+          "resolutionEvidence": ["e7", "e11", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Risk-specific frequency table not read.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Preserved the explicit unread annex and clarified the highest-frequency interpretation.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0cdaf297960b780ba2c8398b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        }
+      ],
+      "unreadSources": [
+        "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
+      ],
+      "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
+    },
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "6991af85a68b53de91d6fc73bdbfee3f3132591df85cdcc9ac9e4696ad5d5f48",
+      "outputSha256": "be2ea381c1b684ec87b470f84dbae5ba81a133286e21a2186744ee857f772b97",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Alternative declaration triggers were not explicitly disjunctive.",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Clarified alternatives using existing archived quotes and current RVA guidance.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Example must not be mistaken for a general deadline or ASR deadline.",
+          "evidenceIds": ["e9"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Explicitly confined example to worker application; general legal deadline remains unknown.",
+          "resolutionEvidence": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1d35ac24e49240a85eda1f7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-a42a60bcfe9dbc152f0f14db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        }
+      ],
+      "unreadSources": [
+        "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
+      ],
+      "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
+    },
+    {
+      "propositionId": "lk-00229757-866c-4d48-a32f-7686e41437c6",
+      "inputSha256": "a5301c0117ea762ec4d65954d6239e211e1e9e813b15e5aa7ba70345cf2292a8",
+      "outputSha256": "5b39196347341a0825a685aacebaae7f44a115b066258843f30a5dadbd3b5408",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "changeKind": "STALE_LIMITATION",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Operational commencement of withholding is not established by the quoted entitlement.",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Recorded the official guidance separately; binding commencement remains unknown.",
+          "resolutionEvidence": ["e1", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        }
+      ],
+      "unreadSources": [
+        "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
+      ],
+      "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
+    },
+    {
+      "propositionId": "lk-00302ab6-fac6-4326-bea6-f519b56d7678",
+      "inputSha256": "58ad4f2a3a1e6049a179340d90095335d357eb24ee87dbc9760a1a56eac53d75",
+      "outputSha256": "fcea66da96454955858c44457ad4d35c1e5f3b10532ab02034f5c4f0f2988a21",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "No-fine consequence is not unrestricted permission to access the zone.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Clarified the legal consequence and vehicle as its object.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d707dbd13a7f05c28be02561",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-99d42a57000233a4893b95ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        }
+      ],
+      "unreadSources": [
+        "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
+      ],
+      "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
+    },
+    {
+      "propositionId": "lk-00105970-1905-4e15-979b-9894e588b6ca",
+      "inputSha256": "f6f701c6a0e4ec0529b79f1f9a81a13dd758905a4eb8f5df5f532e30c30dfdba",
+      "outputSha256": "4b4c6d1c122173a840907742f974d2f6b6cfc37edafc31154cbef6fbb002976d",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/unresolvedReferences",
+          "explanation": "Annex XII depends on Article 37(4) report applicability.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Added unresolved dependency with exact Article 37(4) evidence; no invented target.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20be1faa4da3e2d8bfb0271c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        },
+        {
+          "passageId": "p-e5eba2ac8f73340b35fe4a69",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Embedded evidence inspected; original passage context checked where available. No complete source validation claimed."
+        }
+      ],
+      "unreadSources": [
+        "Full original corpus and authentic current legislation not independently revalidated; see proposition limitations."
+      ],
+      "notes": "Owner-requested targeted improvement by GPT-6.2, not a gate review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "SHA-256 known vector and existing review digest comparisons",
+      "result": "PASS",
+      "kind": "OTHER"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "NOT_RUN",
+      "kind": "EVIDENCE",
+      "detail": "Repository clone unavailable from this execution environment; CI required."
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "NOT_RUN",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "NOT_RUN",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "No PASS item or attestation. Explicit owner request to process these seven; no change to gate qualifying families. All edits pending normal independent review."
+}
