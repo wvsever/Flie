@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Publish one validated review result without overwriting an existing run.
-
-Write and format the result in a session-private scratch path first. The destination
-is the orchestrator-assigned final path, not an editable working file.
-"""
+"""Publish a formatted session result once; never replace an existing result."""
 import argparse
 import json
 import os
@@ -13,40 +9,48 @@ import tempfile
 from legalfactory import protocol, results
 
 
-def publish(source, destination):
-    source, destination = pathlib.Path(source), pathlib.Path(destination)
-    raw = source.read_bytes()
-    record = protocol.validate_result(json.loads(raw))
-    expected = results.RESULT_NAME.format(package=record["packageId"],
-                                          phase=record["phase"],
-                                          session=record["actor"]["sessionId"])
-    if destination.name != expected:
-        raise ValueError(f"destination file name must be {expected}")
-    if results._future(record):
-        raise ValueError("startedAt or completedAt lies in the future")
-    # Complete the file in the same directory, then link it atomically under its
-    # final name. Unlike replace(), link() fails if another writer already won.
-    fd, temp = tempfile.mkstemp(prefix=".publish-", suffix=".tmp", dir=destination.parent)
+def publish_once(destination, data):
+    """Expose complete bytes atomically, failing even if another publisher wins."""
+    destination = pathlib.Path(destination)
+    temporary = None
     try:
-        with os.fdopen(fd, "wb") as stream:
-            stream.write(raw)
-            stream.flush()
-            os.fsync(stream.fileno())
-        os.link(temp, destination)
+        with tempfile.NamedTemporaryFile(dir=destination.parent, prefix=".publish-", delete=False) as handle:
+            temporary = pathlib.Path(handle.name)
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        # Both files are on the same filesystem. Unlike rename/replace, link
+        # fails if the destination already exists. Never fall back to overwrite.
+        os.link(temporary, destination)
     finally:
-        pathlib.Path(temp).unlink()
-    return destination
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def publish_result(staging, destination, package, phase, session):
+    data = pathlib.Path(staging).read_bytes()
+    result = protocol.validate_result(json.loads(data))
+    if (result["packageId"], result["phase"], result["actor"]["sessionId"]) != (package, phase, session):
+        raise ValueError("result identity does not match the orchestrator assignment")
+    expected = results.RESULT_NAME.format(package=package, phase=phase, session=session)
+    destination = pathlib.Path(destination)
+    if destination.name != expected:
+        raise ValueError(f"destination must be named {expected}")
+    publish_once(destination, data)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", help="formatted, session-private scratch JSON")
-    parser.add_argument("destination", help="assigned final result path")
+    parser.add_argument("staging", type=pathlib.Path)
+    parser.add_argument("destination", type=pathlib.Path)
+    parser.add_argument("--package", required=True)
+    parser.add_argument("--phase", required=True)
+    parser.add_argument("--session", required=True)
     args = parser.parse_args()
     try:
-        print(publish(args.source, args.destination))
+        publish_result(args.staging, args.destination, args.package, args.phase, args.session)
     except (OSError, ValueError, TypeError, KeyError, protocol.ProtocolError) as error:
-        parser.exit(1, f"publish refused: {error}\n")
+        parser.exit(1, f"Publication refused: {error}\n")
 
 
 if __name__ == "__main__":

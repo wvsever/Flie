@@ -3,7 +3,7 @@
 Compares the merge base of a ref and HEAD (or the working tree) with the new state, looking at changed files only.
 It refuses what silently destroys review history or lets a stale improver overwrite a newer revision:
 
-(a) an existing gate or trial result file is modified, renamed or deleted
+(a) an existing production or experimental trial result file is modified, renamed or deleted
     (results are append-only; added files are fine);
 (b) a proposition file is deleted (retire it with lifecycle, never by deletion);
 (c) the digest of a proposition that has any factory result item referencing it changed, and the change is not a
@@ -141,15 +141,13 @@ def run(root, base, worktree=False):
     problems = []
     old, new = Reader(root, mb), Reader(root, None if worktree else "HEAD")
 
-    # Trial outputs are append-only too, but must never contribute gate improvement edges.
     added_results = []
     for status, path in changes:
-        gate_result = path.startswith(RESULTS + "/")
-        trial_result = (path.startswith(TRIALS + "/") and "/results/" in path
-                        and path.endswith(".json"))
-        if gate_result or trial_result:
+        production = path.startswith(RESULTS + "/")
+        trial = path.startswith(TRIALS + "/") and "/results/" in path[len(TRIALS) + 1:]
+        if production or trial:
             if status == "A":
-                if gate_result:
+                if production:
                     added_results.append(path)
             else:
                 kind = {"M": "modified", "D": "deleted"}.get(status[0], "changed")

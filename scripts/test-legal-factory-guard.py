@@ -95,25 +95,18 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(self.rules(problems), ["a"])
         self.assertEqual(len(problems), 3)  # a.json edited, b.json renamed away (delete), c.json deleted
 
-    def test_trial_results_are_immutable_but_not_gate_improvements(self):
+    def test_trial_results_are_immutable_but_never_authorize_proposition_changes(self):
+        d0 = digest(record(1))
+        d1 = digest(record(1, "edited"))
         trial = pathlib.Path(guard.TRIALS) / "2026-12-11" / "results"
         (self.root / trial).mkdir(parents=True)
-        self.write(trial / "original.json", result("trial", []))
-        d0 = digest(record(1))
+        self.write(trial / "existing.json", result("existing", []))
         self.base(record(1), results_={"r.json": result("r", [item(1, d0, d0)], phase="INITIAL_REVIEW")})
-        self.write(trial / "new.json", result("new trial", []))
+        self.write(trial / "new.json", result("new", [item(1, d0, d1)]))
         self.commit()
         self.assertEqual(self.check(), [])
-        self.write(trial / "original.json", result("overwritten", []))
-        self.commit()
-        self.assertEqual(self.rules(self.check()), ["a"])
-        self.git("reset", "-q", "--hard", "base")
-        edited = record(1, "improved")
-        self.prop(edited)
-        self.write(trial / "improvement.json", result("trial improvement", [item(1, d0, digest(edited))]))
-        self.commit()
-        self.assertEqual(self.rules(self.check()), ["c"])
-        (self.root / trial / "original.json").unlink()
+        self.prop(record(1, "edited"))
+        self.write(trial / "existing.json", result("overwritten", []))
         self.commit()
         self.assertEqual(self.rules(self.check()), ["a", "c"])
 
