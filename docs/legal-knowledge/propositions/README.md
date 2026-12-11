@@ -3523,21 +3523,10 @@ Propositions: 6329. P0: 1335, P1: 1560, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-efeee4bf-ced6-49d3-9e9f-38cc3d562ee4](lk-efeee4bf-ced6-49d3-9e9f-38cc3d562ee4.json) | VLAREM II art. 6.8.3.1: installation, maintenance, repair and decommissioning of… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69](lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69.json) | Work on stationary refrigeration installations and heat pumps (VLAREM II art. 6.8.1.1… | RESEARCH_REVIEWED | ACTIVE |
 
-### REG-1cc2f949-a294-424f-92f2-1da01744e317 · Flanders soil movement (grondverzet) (176)
+### REG-13bb05c1-4dc9-4261-abea-04c747b06c05 · Flanders soil investigation and remediation duties (21)
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
-| [lk-a1d625f3-79d0-4e34-b239-901e1475357e](lk-a1d625f3-79d0-4e34-b239-901e1475357e.json) | Filling of quarries, excavations and other pits, filling materials (VLAREM II art.… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3b414e0a-2d51-428d-9ab5-77291bc8765f](lk-3b414e0a-2d51-428d-9ab5-77291bc8765f.json) | Filling of quarries, excavations and other pits, instability notice (VLAREM II art.… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0d86dee8-b1c5-4ff0-9b04-ec834539a6bf](lk-0d86dee8-b1c5-4ff0-9b04-ec834539a6bf.json) | Filling of quarries, excavations and other pits, instability survey and report (VLAREM II… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1847805e-d13d-44cb-bb83-277580d94170](lk-1847805e-d13d-44cb-bb83-277580d94170.json) | Filling of quarries, excavations and other pits, repair of affected slopes (VLAREM II… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395](lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395.json) | Filling of quarries, excavations and other pits, supervision, acceptance and register of… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8](lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8.json) | Filling quarries, pits and excavations (VLAREM II art. 5.60.2, wording from 26 November… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-68532ae2-f87b-4772-83f3-af4d88051f39](lk-68532ae2-f87b-4772-83f3-af4d88051f39.json) | Omgevingshandhavingsbesluit annex 1, art. 12 (VLAREM II, version from 3 November 2026)… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-895cf5b9-aba4-40c2-8637-0856bfe8e188](lk-895cf5b9-aba4-40c2-8637-0856bfe8e188.json) | Omgevingshandhavingsbesluit annex 1, arts. 20 and 21 (Soil Decree and VLAREBO, version… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-a2bb7b4e-175d-4858-8d07-0676d172ad9c](lk-a2bb7b4e-175d-4858-8d07-0676d172ad9c.json) | Omgevingshandhavingsbesluit art. 11 § 1 and annex 3 (annex version from 11 December… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c21bf795-521b-4596-abed-e488064c9dd8](lk-c21bf795-521b-4596-abed-e488064c9dd8.json) | Omgevingsvergunningsbesluit addendum R61.2.2° (version from 3 November 2026): an… | PROPOSED | ACTIVE |
-| [lk-93afb03b-d702-4a86-925f-1ab497e9aa96](lk-93afb03b-d702-4a86-925f-1ab497e9aa96.json) | Permit-free acts decree arts. 11.8 and 11.9 (Justel text updated to 26 November 2026): no… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16](lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16.json) | Soil Decree art. 11 future version (Codex 1429109, commencement unknown): the second… | PROPOSED | ACTIVE |
 | [lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3](lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3.json) | Soil Decree art. 11, first paragraph, 1° (current version from 1 April 2018; the future… | PROPOSED | ACTIVE |
 | [lk-da6c82f9-9a21-4419-bb85-14a427d6982b](lk-da6c82f9-9a21-4419-bb85-14a427d6982b.json) | Soil Decree art. 11, first paragraph, 2° (current version from 1 April 2018; the future… | PROPOSED | ACTIVE |
@@ -3559,6 +3548,22 @@ Propositions: 6329. P0: 1335, P1: 1560, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-942e4985-7993-482d-bbd0-b412ae9d27d1](lk-942e4985-7993-482d-bbd0-b412ae9d27d1.json) | Soil Decree art. 22, third paragraph (current version from 20 July 2024), with arts. 153… | PROPOSED | ACTIVE |
 | [lk-56844d6f-1f54-4af3-a418-7cb377ecacdf](lk-56844d6f-1f54-4af3-a418-7cb377ecacdf.json) | Soil Decree art. 23, § 1, first and second paragraphs (current version from 1 January… | PROPOSED | ACTIVE |
 | [lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d](lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d.json) | Soil Decree art. 23, § 1, third paragraph (current version from 1 January 2015; the… | PROPOSED | ACTIVE |
+
+### REG-1cc2f949-a294-424f-92f2-1da01744e317 · Flanders soil movement (grondverzet) (155)
+
+| Proposition | Title | Status | Lifecycle |
+|---|---|---|---|
+| [lk-a1d625f3-79d0-4e34-b239-901e1475357e](lk-a1d625f3-79d0-4e34-b239-901e1475357e.json) | Filling of quarries, excavations and other pits, filling materials (VLAREM II art.… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3b414e0a-2d51-428d-9ab5-77291bc8765f](lk-3b414e0a-2d51-428d-9ab5-77291bc8765f.json) | Filling of quarries, excavations and other pits, instability notice (VLAREM II art.… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-0d86dee8-b1c5-4ff0-9b04-ec834539a6bf](lk-0d86dee8-b1c5-4ff0-9b04-ec834539a6bf.json) | Filling of quarries, excavations and other pits, instability survey and report (VLAREM II… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1847805e-d13d-44cb-bb83-277580d94170](lk-1847805e-d13d-44cb-bb83-277580d94170.json) | Filling of quarries, excavations and other pits, repair of affected slopes (VLAREM II… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395](lk-0eb3ad8f-ba22-4b86-89d6-a226dabcc395.json) | Filling of quarries, excavations and other pits, supervision, acceptance and register of… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8](lk-37dc62ca-0e4e-40b6-bc7e-723232ca50c8.json) | Filling quarries, pits and excavations (VLAREM II art. 5.60.2, wording from 26 November… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-68532ae2-f87b-4772-83f3-af4d88051f39](lk-68532ae2-f87b-4772-83f3-af4d88051f39.json) | Omgevingshandhavingsbesluit annex 1, art. 12 (VLAREM II, version from 3 November 2026)… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-895cf5b9-aba4-40c2-8637-0856bfe8e188](lk-895cf5b9-aba4-40c2-8637-0856bfe8e188.json) | Omgevingshandhavingsbesluit annex 1, arts. 20 and 21 (Soil Decree and VLAREBO, version… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-a2bb7b4e-175d-4858-8d07-0676d172ad9c](lk-a2bb7b4e-175d-4858-8d07-0676d172ad9c.json) | Omgevingshandhavingsbesluit art. 11 § 1 and annex 3 (annex version from 11 December… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c21bf795-521b-4596-abed-e488064c9dd8](lk-c21bf795-521b-4596-abed-e488064c9dd8.json) | Omgevingsvergunningsbesluit addendum R61.2.2° (version from 3 November 2026): an… | PROPOSED | ACTIVE |
+| [lk-93afb03b-d702-4a86-925f-1ab497e9aa96](lk-93afb03b-d702-4a86-925f-1ab497e9aa96.json) | Permit-free acts decree arts. 11.8 and 11.9 (Justel text updated to 26 November 2026): no… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7016b71a-2f4a-42a2-af92-000000000108](lk-7016b71a-2f4a-42a2-af92-000000000108.json) | VLAREBO annex (list of risk establishments), rubric 2.4.4, for risk establishments whose… | PROPOSED | ACTIVE |
 | [lk-7016b71a-2f4a-42a2-af92-000000000109](lk-7016b71a-2f4a-42a2-af92-000000000109.json) | VLAREBO annex (list of risk establishments), rubric 2.4.5, for risk establishments whose… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-41a60194-8155-41d2-a18a-cf3f41714895](lk-41a60194-8155-41d2-a18a-cf3f41714895.json) | VLAREBO Annex I: historical rubric 1.2. category A | PROPOSED | ACTIVE |
