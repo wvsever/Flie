@@ -55,6 +55,16 @@
       "versionStart": "2015-01-01",
       "versionEnd": "2999-12-31",
       "quote": "Als de OVAM op basis van het dossier of het standpunt van oordeel is dat de eigenaar voor een deel van de bodemverontreiniging cumulatief aan de vrijstellingsvoorwaarden voldoet, wordt de eigenaar voor dat deel van de bodemverontreiniging vrijgesteld van de saneringsplicht."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-f3ecca7de2875d3d2b33a305",
+      "versionId": "1248590",
+      "versionStart": "2015-01-01",
+      "versionEnd": "2999-12-31",
+      "quote": "§ 3. In afwijking van de bepalingen van § 1 en § 2 is de persoon, vermeld in artikel 22, alsnog verplicht het beschrijvend bodemonderzoek of de bodemsanering uit te voeren, als de OVAM aantoont dat een rechtsvoorganger de bodemverontreiniging heeft veroorzaakt of dat de bodemverontreiniging tot stand gekomen is tijdens de periode dat een rechtsvoorganger de grond in exploitatie, gebruik of eigendom had."
     }
   ],
   "actor": {
@@ -82,7 +92,7 @@
   "exceptions": [
     {
       "text": "The owner is not obliged where OVAM finds that it cumulatively meets the art. 23, § 2 conditions (not caused by it; arose before it became owner; did not know and ought not to have known on becoming owner), subject to art. 23, § 3.",
-      "evidenceIds": ["e3"]
+      "evidenceIds": ["e3", "e6"]
     },
     {
       "text": "An owner that acquired contaminated land before 1 January 1993, even knowing or having to know of the contamination, is also not obliged if OVAM finds that it did not cause the contamination itself and has used the land since acquisition only for private use (particulier gebruik).",
@@ -108,7 +118,22 @@
     "LR5 improvement 2026-12-11: art. 22, first paragraph, 3° literally names two cases: no operator and no user, or both operator and user exempted under art. 23, § 1. The mixed case (no operator and an exempted user, or an exempted operator and no user) is not spelled out. Whether OVAM then summons the owner is an interpretation the archived text does not settle; it is unknown, not a negative result.",
     "LR5 improvement 2026-12-11: added the owner's partial exemption for part of the contamination (art. 23, § 2, last paragraph) to the exceptions.",
     "LR5 improvement 2026-12-11: the art. 132 note was corrected: version 1505144 is dated from 6 December 2026 and is not a future-only version; its joint duty for partly traced water-bottom contamination is now mentioned.",
+    "LR5 improvement 2026-12-11: added DEPENDS_ON edges to the operator's (lk-56844d6f-1f54-4af3-a418-7cb377ecacdf) and the user's (lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d) art. 23, § 1 exemption records, and quoted art. 23, § 3 (version from 1 January 2015, Codex 1248590, e6) for the 'subject to art. 23, § 3' reference in the owner's exemption.",
     "No executable rule, eligibility determination or government submission."
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+      "evidenceIds": ["e2"],
+      "note": "Art. 22, 3° applies 'als de exploitant en gebruiker vrijgesteld zijn van de verplichting met toepassing van artikel 23, § 1'; the operator's exemption is recorded in the target."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+      "evidenceIds": ["e2"],
+      "note": "Art. 22, 3° also requires the user's exemption under art. 23, § 1, which applies to the user through its third paragraph, recorded in the target."
+    }
   ],
   "review": null
 }

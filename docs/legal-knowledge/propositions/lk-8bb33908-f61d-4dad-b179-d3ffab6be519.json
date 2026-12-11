@@ -87,7 +87,16 @@
     "Exceptions checked in arts. 19, 22, 23, 25, 27, 110 and 132.",
     "Not covered here: the separate cost liability of whoever caused the contamination (art. 16; for historical contamination art. 25), the remediation duty's financing rules (arts. 13-15) and the separate investigation duties on the transfer of land (arts. 101 ff., with exemptions in arts. 105 and 110).",
     "LR5 improvement 2026-12-11: the art. 132 note was corrected: version 1505144 is dated from 6 December 2026 and is not a future-only version; its joint duty for partly traced water-bottom contamination is now mentioned.",
+    "LR5 improvement 2026-12-11: added a DEPENDS_ON edge to the operator's art. 23, § 1 exemption record (lk-56844d6f-1f54-4af3-a418-7cb377ecacdf). The user's own exemption record (lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d) already carries an EXCEPTION_TO edge to this record, so no reverse edge is added.",
     "No executable rule, eligibility determination or government submission."
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+      "evidenceIds": ["e2"],
+      "note": "Art. 22, 2° shifts the summons to the user 'als de exploitant vrijgesteld is van de verplichting met toepassing van artikel 23, § 1', the operator exemption recorded in the target."
+    }
   ],
   "review": null
 }

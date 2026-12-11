@@ -65,6 +65,16 @@
       "versionStart": "2015-01-01",
       "versionEnd": "2999-12-31",
       "quote": "§ 3. In afwijking van de bepalingen van § 1 en § 2 is de persoon, vermeld in artikel 22, alsnog verplicht het beschrijvend bodemonderzoek of de bodemsanering uit te voeren, als de OVAM aantoont dat een rechtsvoorganger de bodemverontreiniging heeft veroorzaakt of dat de bodemverontreiniging tot stand gekomen is tijdens de periode dat een rechtsvoorganger de grond in exploitatie, gebruik of eigendom had."
+    },
+    {
+      "id": "e7",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-e287476522d8097d5552494e",
+      "versionId": "1505113",
+      "versionStart": "2024-06-22",
+      "versionEnd": "",
+      "quote": "27° rechtsvoorganger : rechtspersoon die rechtstreeks of onrechtstreeks verbonden is met een andere rechtspersoon door wettelijke rechtsopvolging, via fusie, splitsing, met fusie of splitsing gelijkgestelde verrichtingen, inbreng of overdracht van een algemeenheid, inbreng of overdracht van een bedrijfstak, of enige gelijkaardige rechtsfiguur."
     }
   ],
   "actor": {
@@ -87,8 +97,8 @@
       "evidenceIds": ["e2", "e3", "e4", "e5"]
     },
     {
-      "text": "Limit to the exemption (art. 23, § 3): by derogation from §§ 1 and 2, the person referred to in art. 22 remains obliged to carry out the descriptive soil investigation or the remediation where OVAM shows that a legal predecessor caused the contamination or that it arose while a legal predecessor operated, used or owned the land.",
-      "evidenceIds": ["e6"]
+      "text": "Limit to the exemption (art. 23, § 3): by derogation from §§ 1 and 2, the person referred to in art. 22 remains obliged to carry out the descriptive soil investigation or the remediation where OVAM shows that a legal predecessor caused the contamination or that it arose while a legal predecessor operated, used or owned the land. A 'rechtsvoorganger' (legal predecessor, art. 2, 27°, version from 22 June 2024) is a legal person linked directly or indirectly to another legal person by legal succession through merger, split, operations treated as merger or split, contribution or transfer of a universality or of a branch of activity, or a similar legal form; on this wording a former operator, user or owner without such a link is not a legal predecessor.",
+      "evidenceIds": ["e6", "e7"]
     }
   ],
   "timing": [],
@@ -103,8 +113,23 @@
     "Art. 132 (water-bottom contamination): the archive lists version 1505144 (passage p-d9dc8fd43804ca0f0b80fb8f) among future versions, but its publisher start is 6 December 2026 with start condition 'SpecifiedDate', and the previous version 1248663 ends 5 December 2026, so by publisher metadata version 1505144 applies from 6 December 2026. Its § 1 places the remediation duty for the contamination of art. 130, § 2 on the water-bottom manager; where the water-bottom investigation establishes on which land the contamination arose, on the person referred to in art. 22 (second paragraph); and where it establishes the land of origin of only part of the contamination, jointly on the water-bottom manager and the person or persons referred to in art. 22, pre-financed according to a distribution key OVAM sets; all interested parties may appeal OVAM's decision on that key to the Flemish Government under arts. 153 to 155 (third and fourth paragraphs). Not researched further here.",
     "Exceptions checked in arts. 19, 22, 23, 25, 27, 110 and 132.",
     "LR5 improvement 2026-12-11: the art. 132 note was corrected: version 1505144 is dated from 6 December 2026 and is not a future-only version; its joint duty for partly traced water-bottom contamination is now mentioned.",
-    "LR5 improvement 2026-12-11: the art. 23 exception now names the owner's exemption (art. 23, § 2) and its application to the user (§ 1, last paragraph) besides the operator's (§ 1), and adds the art. 23, § 3 limit (legal predecessor), all in the version from 1 January 2015 (Codex 1248590). The owner's three conditions and the pre-1993 private-use rule of § 2 are not restated here; 'rechtsvoorganger' is not defined in the passages read.",
+    "LR5 improvement 2026-12-11: the art. 23 exception now names the owner's exemption (art. 23, § 2) and its application to the user (§ 1, last paragraph) besides the operator's (§ 1), and adds the art. 23, § 3 limit (legal predecessor), all in the version from 1 January 2015 (Codex 1248590). The owner's three conditions and the pre-1993 private-use rule of § 2 are not restated here.",
+    "LR5 improvement 2026-12-11: the art. 23, § 3 exception now gives the definition of 'rechtsvoorganger' in art. 2, 27° (version from 22 June 2024, Codex 1505113, quoted as e7), replacing the earlier statement that the term was not defined in the passages read; DEPENDS_ON edges were added to the operator's (lk-56844d6f-1f54-4af3-a418-7cb377ecacdf) and the user's (lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d) art. 23, § 1 exemption records. The owner's art. 23, § 2 exemption has no separate record, so no edge is given for it.",
     "No executable rule, eligibility determination or government submission."
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "The paragraph applies 'met behoud van de toepassing van de vrijstellingsregeling, vermeld in artikel 23', and OVAM's power revives when the summoned person obtains an exemption 'conform artikel 23'; the operator's exemption (art. 23, § 1) is recorded in the target."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+      "evidenceIds": ["e1", "e2", "e4"],
+      "note": "The same art. 23 exemption scheme covers the user through art. 23, § 1, third paragraph, recorded in the target."
+    }
   ],
   "review": null
 }
