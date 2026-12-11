@@ -1,0 +1,603 @@
+#!/usr/bin/env python3
+"""Full legal context for writing a proposition (ADR 0059).
+
+A research package names a few signal passages of one source. Read alone, they miss what usually changes the rule:
+the rest of the article, its neighbours, the instrument's scope and definition articles, other articles of the same
+instrument that refer to it (often to derogate from it), and other archived texts that cite the article (amending
+acts, implementing decrees, sector agreements, guidance). This script gathers those parts into one bundle.
+
+Everything is found mechanically from archived text: article labels, article references and citations of the
+instrument's date. A bundle is a reading list, not a legal conclusion. A part that is not found may still exist, so
+an empty section never proves that no exception, amendment or derogation exists.
+
+Usage:
+  python3 scripts/legal-context.py --package rq-...            bundle for a research package
+  python3 scripts/legal-context.py --source ID --passage p-... bundle for one or more passages (repeat --passage)
+  python3 scripts/legal-context.py --proposition lk-...        bundle for the passages an existing record cites
+  python3 scripts/legal-context.py --build-cache                build the cross-source citation cache only
+
+The first run extracts every archived source (about two minutes) and caches the result under .cache/legal-context/,
+keyed by the source manifest, so later bundles take seconds."""
+import argparse
+import concurrent.futures
+import dataclasses
+import gzip
+import hashlib
+import importlib.util
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("legal_index", pathlib.Path(__file__).with_name("legal-index.py"))
+legal_index = importlib.util.module_from_spec(SPEC)
+sys.modules.setdefault(SPEC.name, legal_index)
+SPEC.loader.exec_module(legal_index)
+
+CACHE = ROOT / ".cache/legal-context"
+PROPOSITIONS = ROOT / "docs/legal-knowledge/propositions"
+RESEARCH = ROOT / "docs/legal-knowledge/research"
+CACHE_VERSION = "1"
+
+MONTHS = {
+    # Dutch, French, German, English month names → month number
+    **{m: i + 1 for i, m in enumerate("januari februari maart april mei juni juli augustus september oktober "
+                                      "november december".split())},
+    **{m: i + 1 for i, m in enumerate("janvier février mars avril mai juin juillet août septembre octobre "
+                                      "novembre décembre".split())},
+    **{m: i + 1 for i, m in enumerate("januar februar märz april mai juni juli august september oktober "
+                                      "november dezember".split())},
+    **{m: i + 1 for i, m in enumerate("january february march april may june july august september october "
+                                      "november december".split())},
+    "fevrier": 2, "aout": 8, "decembre": 12, "maerz": 3,
+}
+MONTH = "|".join(sorted(MONTHS, key=len, reverse=True))
+DATE = re.compile(r"\b([0-9]{1,2})(?:er|e|st|nd|rd|th|\.)?\s+(" + MONTH + r")\s+([12][0-9]{3})\b", re.I)
+# Instrument words that may stand before a cited date ("koninklijk besluit van 28 november 1969", "loi du ...").
+INSTRUMENT = re.compile(
+    r"(wet|besluit|decreet|ordonnantie|programmawet|wetboek|overeenkomst|cao|loi|arr[êe]t[ée]|d[ée]cret|ordonnance|"
+    r"code|convention|cct|gesetz|erlass|verordnung|dekret|act|decree|order|agreement|regulation|verordening|"
+    r"règlement|reglement|richtlijn|directive)\b[^.;]{0,60}$", re.I)
+# Justel amendment markers: <W 2023-12-22/06, art. 92 ...> and older <W 20-07-1978, art. 1>.
+MARKER_ISO = re.compile(r"<\s*[A-Z][A-Za-z]{0,6}\s+([12][0-9]{3})-([01][0-9])-([0-3][0-9])\s*/")
+MARKER_OLD = re.compile(r"<\s*[A-Z][A-Za-z]{0,6}\s+([0-3]?[0-9])-([01]?[0-9])-([12][0-9]{3})\s*[,>]")
+ID_DATE = re.compile(r"(?<![0-9])([12][0-9]{3})-([01][0-9])-([0-3][0-9])(?![0-9])")
+SUFFIX = (r"(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|nonies|decies|undecies|duodecies|terdecies|"
+          r"quaterdecies|quinquiesdecies|sexiesdecies|septiesdecies|octiesdecies)?(?:/[0-9]+)?")
+NUMBER = r"(?:[IVXL]+\.)?[0-9]+(?:\.[0-9]+)*(?:-[0-9]+)?" + SUFFIX
+REFERENCE = re.compile(r"\b(?:art(?:ikel(?:en)?|icles?|\.|s\.)?)\s*(" + NUMBER + r")((?:\s*(?:,|en|et|und|and|tot|à)\s*"
+                       + NUMBER + r")*)", re.I)
+EXTERNAL = re.compile(r"^[^.;]{0,25}\b(van (de|het)|de la|du|de l'|des|of the|des Gesetzes)\b[^.;]{0,80}?[12][0-9]{3}",
+                      re.I)
+DEROGATION = re.compile(r"(afwijking|afwijkend|dérogation|déroge|abweichend|derogat|niet van toepassing|"
+                        r"ne s'applique pas|n'est pas applicable|uitgezonderd|met uitzondering|à l'exception|excepté|sauf|"
+                        r"behoudens|onverminderd|sans préjudice|unbeschadet|notwithstanding|by way of exception|"
+                        r"except|vrijgesteld|dispens|exempt)", re.I)
+SCOPE = re.compile(r"(toepassingsgebied|champ d'application|is van toepassing op|zijn van toepassing op|s'applique|"
+                   r"s'appliquent|verstaan onder|wordt verstaan|on entend par|il faut entendre|in de zin van (dit|deze)|"
+                   r"au sens du présent|au sens de la présente|begriffsbestimmung|für die anwendung|for the purposes of|"
+                   r"definities|définitions|definitions|scope)", re.I)
+GUIDANCE = {"INSTRUCTION", "SECONDARY", "FORM", "PARLIAMENTARY"}
+# Words that name an instrument of each type in Dutch, French, German and English, keyed by a word in the English
+# source title. A citation counts only when the word before its date fits the cited instrument's type.
+TYPES = [
+    (re.compile(r"\bministerial (decree|order)", re.I), r"ministerieel besluit|arr[êe]t[ée] minist[ée]riel|ministerial"),
+    (re.compile(r"\broyal decree", re.I), r"koninklijk besluit|arr[êe]t[ée] royal|k\.?b\.?|a\.?r\.?|royal decree|königlich"),
+    (re.compile(r"\bordinance", re.I), r"ordonnantie|ordonnance|ordinance"),
+    (re.compile(r"(collective (labour )?agreement|\bcao\b|\bpc ?124\b)", re.I),
+     r"overeenkomst|cao|convention|cct|agreement"),
+    (re.compile(r"\b(code|wetboek)\b", re.I), r"wetboek|code|gesetzbuch"),
+    (re.compile(r"\b(government|flemish|walloon|brussels)\b.*\bdecree|\bdecree of the", re.I),
+     r"besluit|arr[êe]t[ée]|decreet|d[ée]cret|decree|erlass"),
+    (re.compile(r"\bdecree\b", re.I), r"decreet|d[ée]cret|dekret|decree|besluit|arr[êe]t[ée]"),
+    (re.compile(r"\b(act|law)\b", re.I), r"wet|loi|gesetz|act|law"),
+]
+
+
+def type_words(source):
+    """Regex of the words that can name this instrument when another text cites it, or None if unknown."""
+    title = source.get("title", "")
+    for pattern, words in TYPES:
+        if pattern.search(title):
+            return re.compile(r"(" + words + r")\b[^.;]{0,60}$", re.I)
+    return None
+
+
+@dataclasses.dataclass
+class Unit:
+    """Contiguous passages of one article (or one unlabelled passage) in source order."""
+    source: str
+    index: int
+    article: str
+    passages: list
+    text: str
+
+
+def article_number(label):
+    """'Art. 34bis' → '34bis'; 'Art. I.2-25' → 'i.2-25'; ranges from tables of contents ('Art. 9-12') → ''."""
+    match = re.match(r"art(?:icle|ikel)?\.?\s+(.+)", label or "", re.I)
+    if not match:
+        return ""
+    value = match.group(1).strip().rstrip(".").lower()
+    if re.fullmatch(r"[0-9]+-[0-9]+", value):
+        return ""
+    return value
+
+
+def units_of(source_id, rows, texts):
+    """Group passage rows (source order) into article units; unlabelled passages stay one unit each."""
+    units = []
+    for row in rows:
+        text = texts.get(row["id"], "")
+        label = row.get("article") or ""
+        if label and units and units[-1].article == label:
+            units[-1].passages.append(row["id"])
+            units[-1].text = (units[-1].text + " " + text).strip()
+        else:
+            units.append(Unit(source_id, len(units), label, [row["id"]], text))
+    return units
+
+
+def references(text):
+    """Article numbers a text refers to, each with its match offset; a reference to another act is marked external."""
+    out = []
+    for match in REFERENCE.finditer(text):
+        tail = text[match.end():match.end() + 140]
+        external = bool(EXTERNAL.match(tail))
+        numbers = [match.group(1)] + re.findall(NUMBER, match.group(2) or "")
+        for number in numbers:
+            out.append((number.lower(), match.start(), external))
+    return out
+
+
+def external_citations(text):
+    """(article number, cited date, words before the date) for references to an article of another dated instrument,
+    as in 'artikel 30bis van de wet van 27 juni 1969'."""
+    out = []
+    for number, offset, external in references(text):
+        if not external:
+            continue
+        window = text[offset:offset + 220]
+        match = DATE.search(window)
+        if match:
+            key = date_key(match.group(3), MONTHS[match.group(2).lower()], match.group(1))
+            if key:
+                out.append((number, key, window[max(0, match.start() - 80):match.start()]))
+    return out
+
+
+def date_key(year, month, day):
+    try:
+        y, m, d = int(year), int(month), int(day)
+    except ValueError:
+        return ""
+    if not (1 <= m <= 12 and 1 <= d <= 31):
+        return ""
+    return f"{y:04d}-{m:02d}-{d:02d}"
+
+
+def cited_dates(text):
+    """Dates of instruments a text cites: '<type> van/du D Month YYYY' and Justel amendment markers."""
+    keys = set()
+    for match in DATE.finditer(text):
+        if INSTRUMENT.search(text[max(0, match.start() - 80):match.start()]):
+            key = date_key(match.group(3), MONTHS[match.group(2).lower()], match.group(1))
+            if key:
+                keys.add(key)
+    for match in MARKER_ISO.finditer(text):
+        keys.add(date_key(*match.groups()))
+    for match in MARKER_OLD.finditer(text):
+        day, month, year = match.groups()
+        keys.add(date_key(year, month, day))
+    keys.discard("")
+    return keys
+
+
+def amendment_dates(text):
+    """Dates in Justel amendment markers only: the acts that changed this text."""
+    keys = {date_key(*m.groups()) for m in MARKER_ISO.finditer(text)}
+    keys |= {date_key(m.group(3), m.group(2), m.group(1)) for m in MARKER_OLD.finditer(text)}
+    keys.discard("")
+    return keys
+
+
+def own_dates(source):
+    """The instrument's own date: the first date in its title, else a date in its ID."""
+    for match in DATE.finditer(source.get("title", "")):
+        key = date_key(match.group(3), MONTHS[match.group(2).lower()], match.group(1))
+        if key:
+            return {key}
+    keys = {date_key(*m.groups()) for m in ID_DATE.finditer(source["id"])}
+    keys.discard("")
+    return keys
+
+
+def mentions_article(text, number, dates=None, words=None):
+    """Offsets where a text refers to article `number`. With `dates`, only references followed by one of those dates
+    (another instrument citing this one) count; otherwise only references not marked external (same instrument)."""
+    hits = []
+    for ref, offset, external in references(text):
+        if ref != number:
+            continue
+        if dates is None:
+            if not external:
+                hits.append(offset)
+        else:
+            window = text[offset:offset + 220]
+            for match in DATE.finditer(window):
+                key = date_key(match.group(3), MONTHS[match.group(2).lower()], match.group(1))
+                before = window[max(0, match.start() - 80):match.start()]
+                if key in dates and (words or INSTRUMENT).search(before):
+                    hits.append(offset)
+                    break
+    return hits
+
+
+def excerpt(text, offset, size):
+    start = max(0, offset - size // 3)
+    return ("…" if start else "") + text[start:start + size] + ("…" if start + size < len(text) else "")
+
+
+def clip(text, size):
+    return text if len(text) <= size else text[:size] + " …[cut; read the original]"
+
+
+# ---------------------------------------------------------------------------- cache
+
+
+def _extract(source):
+    blocks, _, state = legal_index.load_source(ROOT, source)
+    rows = legal_index.passages(source, blocks) if blocks else []
+    texts = {r["id"]: " ".join(b.text for b in blocks[r["firstBlock"] - 1:r["lastBlock"]]) for r in rows}
+    compact = [{"id": r["id"], "article": r["article"], "kind": r["kind"]} for r in rows]
+    return source["id"], compact, texts, state
+
+
+def cache_dir(sources):
+    digest = hashlib.sha256((CACHE_VERSION + json.dumps(
+        [(s["id"], s.get("sha256")) for s in sources])).encode()).hexdigest()[:16]
+    return CACHE / digest
+
+
+def build_cache(sources, workers=None):
+    """Extract every source once; store per-source units and an index of which units cite which dates."""
+    folder = cache_dir(sources)
+    if (folder / "mentions.json").exists():
+        return folder
+    (folder / "units").mkdir(parents=True, exist_ok=True)
+    mentions = {}
+    with concurrent.futures.ProcessPoolExecutor(max_workers=workers or legal_index.WORKERS) as pool:
+        for sid, rows, texts, _ in pool.map(_extract, sources, chunksize=4):
+            units = units_of(sid, rows, texts)
+            data = [{"article": u.article, "passages": u.passages, "text": u.text} for u in units]
+            with gzip.open(folder / "units" / (sid + ".json.gz"), "wt", encoding="utf-8") as handle:
+                json.dump({"rows": rows, "units": data}, handle)
+            for unit in units:
+                for key in cited_dates(unit.text):
+                    mentions.setdefault(key, []).append([sid, unit.index])
+    (folder / "mentions.json").write_text(json.dumps(mentions, sort_keys=True))
+    return folder
+
+
+def load_units(folder, source_id):
+    path = folder / "units" / (source_id + ".json.gz")
+    if not path.exists():
+        return [], []
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        data = json.load(handle)
+    return data["rows"], [Unit(source_id, i, u["article"], u["passages"], u["text"]) for i, u in enumerate(data["units"])]
+
+
+# ---------------------------------------------------------------------------- bundle
+
+
+def records_by_passage(folder=PROPOSITIONS):
+    index = {}
+    for path in sorted(pathlib.Path(folder).glob("lk-*.json")):
+        prop = json.loads(path.read_text(encoding="utf-8"))
+        if (prop.get("lifecycle") or {}).get("state") in {"SUPERSEDED", "SPLIT", "MERGED", "REJECTED"}:
+            continue
+        for evidence in prop.get("evidence", []):
+            index.setdefault(evidence.get("passageId"), set()).add((prop["id"], prop.get("kind", ""),
+                                                                     prop.get("title", "")))
+    return index
+
+
+def gather(targets, sources, load, mentions, limits=None):
+    """Collect the context parts for target passages.
+
+    targets: {source_id: [passage_id]}; sources: {id: manifest row}; load(source_id) → (rows, units);
+    mentions: {date: [[source_id, unit_index]]}. Returns a dict of sections, each a list of entries."""
+    lim = {"neighbours": 1, "scope": 3, "inbound": 12, "outbound": 8, "external": 14, "cited": 10, "versions": 6,
+           **(limits or {})}
+    dates_by_source = {}
+    for other in sources.values():
+        for key in own_dates(other):
+            dates_by_source.setdefault(key, []).append(other["id"])
+
+    def article_units(other_sid, number):
+        _, other_units = load(other_sid)
+        return [u for u in other_units if article_number(u.article) == number]
+    out = {"target": [], "neighbours": [], "scope": [], "inbound": [], "outbound": [], "external": [], "cited": [],
+           "versions": [],
+           "amendedBy": [], "externalMore": [], "linked": [], "missing": []}
+    seen = set()
+
+    def add(section, unit, why, offset=None):
+        key = (unit.source, unit.index)
+        if key in seen:
+            return False
+        seen.add(key)
+        out[section].append({"source": unit.source, "article": unit.article, "passages": unit.passages,
+                             "authority": sources.get(unit.source, {}).get("authority", ""),
+                             "why": why, "text": unit.text, "offset": offset})
+        return True
+
+    for sid, pids in targets.items():
+        _, units = load(sid)
+        if not units:
+            out["missing"].append(f"{sid}: no extracted text in the archive (read the original or record it as unread)")
+            continue
+        by_passage = {p: u for u in units for p in u.passages}
+        wanted = [by_passage[p] for p in pids if p in by_passage]
+        out["missing"] += [f"{sid}: passage {p} not in this source version" for p in pids if p not in by_passage]
+        for unit in sorted(set(u.index for u in wanted)):
+            add("target", units[unit], "assigned passage, whole article")
+        numbers = {article_number(u.article) for u in wanted} - {""}
+        own = own_dates(sources.get(sid, {"id": sid}))
+        words = type_words(sources.get(sid, {}))
+        # Same instrument: articles that refer to the target article (derogations first), and articles it refers to.
+        inbound = []
+        for unit in units:
+            for number in numbers:
+                hits = mentions_article(unit.text, number)
+                if hits and article_number(unit.article) != number:
+                    derog = any(DEROGATION.search(unit.text[max(0, h - 120):h + 160]) for h in hits)
+                    inbound.append((0 if derog else 1, unit.index, unit, number, hits[0], derog))
+        for _, _, unit, number, offset, derog in sorted(inbound, key=lambda x: x[:2])[:lim["inbound"]]:
+            add("inbound", unit, f"{'derogates from or limits' if derog else 'refers to'} art. {number} of this instrument",
+                offset)
+        refs = []
+        for unit in wanted:
+            refs += [r for r, _, external in references(unit.text) if not external and r not in numbers]
+        labelled = {article_number(u.article): u for u in units if u.article}
+        for number in list(dict.fromkeys(refs))[:lim["outbound"]]:
+            if number in labelled:
+                add("outbound", labelled[number], f"article cited by the target (art. {number})")
+        # Articles of other instruments that the target cites ('artikel 30bis van de wet van 27 juni 1969'): the
+        # binding text behind guidance, or the act a decree implements. Binding sources first.
+        cited = []
+        for unit in wanted:
+            for number, key, before in external_citations(unit.text):
+                for other_sid in dates_by_source.get(key, []):
+                    other = sources[other_sid]
+                    words = type_words(other)
+                    if other_sid == sid or (words and not words.search(before)):
+                        continue
+                    for found_unit in article_units(other_sid, number)[-1:]:
+                        rank = 1 if other.get("authority") in GUIDANCE else 0
+                        cited.append((rank, other_sid, number, found_unit))
+        for rank, other_sid, number, found_unit in sorted(cited, key=lambda x: x[:3])[:lim["cited"]]:
+            add("cited", found_unit, f"art. {number} of another instrument, cited by the target")
+        # Other archived versions or copies of the same instrument (same date and type): the same article there.
+        words = type_words(sources.get(sid, {}))
+        for key in sorted(own):
+            for other_sid in dates_by_source.get(key, []):
+                other = sources[other_sid]
+                if other_sid == sid or type_words(other) is None or words is None or \
+                        type_words(other).pattern != words.pattern:
+                    continue
+                for number in sorted(numbers):
+                    for found_unit in article_units(other_sid, number)[-1:]:
+                        if len(out["versions"]) < lim["versions"]:
+                            add("versions", found_unit, "same article in another archived version or copy of this instrument")
+        # Neighbouring articles (or neighbouring passages when the source has no article labels).
+        for unit in wanted:
+            for step in range(1, lim["neighbours"] + 1):
+                for j in (unit.index - step, unit.index + step):
+                    if 0 <= j < len(units):
+                        add("neighbours", units[j], "neighbouring article" if units[j].article else "neighbouring passage")
+        # Scope and definition articles of the same instrument.
+        count = 0
+        for unit in units:
+            if count >= lim["scope"]:
+                break
+            if article_number(unit.article) and SCOPE.search(unit.text[:400]) and add("scope", unit, "scope or definitions of the instrument"):
+                count += 1
+        # Pointers: archived instruments the target passages cite, that this instrument cites, or that cite it.
+        def resolve(keys_with_text):
+            found = {}
+            for text in keys_with_text:
+                for match in DATE.finditer(text):
+                    key = date_key(match.group(3), MONTHS[match.group(2).lower()], match.group(1))
+                    before = text[max(0, match.start() - 80):match.start()]
+                    for other_sid in dates_by_source.get(key, []):
+                        words = type_words(sources[other_sid])
+                        if other_sid != sid and (words.search(before) if words else INSTRUMENT.search(before)):
+                            found[other_sid] = found.get(other_sid, 0) + 1
+            return found
+        in_target = resolve(u.text for u in wanted)
+        in_source = resolve(u.text for u in units)
+        citing = {}
+        for key in own:
+            for other_sid, _ in mentions.get(key, []):
+                if other_sid != sid:
+                    citing[other_sid] = citing.get(other_sid, 0) + 1
+        for other_sid in sorted(set(in_target) | set(in_source) | set(citing)):
+            out["linked"].append({"source": other_sid, "authority": sources[other_sid].get("authority", ""),
+                                  "title": sources[other_sid].get("title", ""), "citedByTarget": in_target.get(other_sid, 0),
+                                  "citedByInstrument": in_source.get(other_sid, 0), "citesInstrument": citing.get(other_sid, 0)})
+        # Acts that amended the target text (Justel markers) and are archived.
+        for unit in wanted:
+            for key in sorted(amendment_dates(unit.text)):
+                archived = [s for s in dates_by_source.get(key, []) if s != sid]
+                out["amendedBy"].append({"date": key, "article": unit.article, "archived": archived})
+        # Other archived texts citing this instrument and the target article.
+        found = []
+        for key in sorted(own):
+            for other_sid, index in mentions.get(key, []):
+                if other_sid == sid:
+                    continue
+                _, other_units = load(other_sid)
+                if index >= len(other_units):
+                    continue
+                unit = other_units[index]
+                for number in numbers:
+                    hits = mentions_article(unit.text, number, dates={key}, words=words)
+                    if hits:
+                        derog = any(DEROGATION.search(unit.text[max(0, h - 160):h + 220]) for h in hits)
+                        auth = sources.get(other_sid, {}).get("authority", "")
+                        rank = (0 if derog else 1, 1 if auth in GUIDANCE else 0)
+                        found.append((rank, other_sid, index, unit, number, hits[0], derog, auth))
+        extra = {}
+        for rank, other_sid, index, unit, number, offset, derog, auth in sorted(found, key=lambda x: x[:3]):
+            if len(out["external"]) < lim["external"]:
+                why = (f"{'derogates from, amends or limits' if derog else 'cites'} art. {number} of this instrument"
+                       + (" (guidance, not law)" if auth in GUIDANCE else ""))
+                add("external", unit, why, offset)
+            elif (other_sid, index) not in seen:
+                extra[other_sid] = extra.get(other_sid, 0) + 1
+        out["externalMore"] += [{"source": s, "units": n} for s, n in sorted(extra.items())]
+    return out
+
+
+def render(bundle, records, title, budget=60000):
+    """Markdown bundle within a character budget; target articles are never cut below 12,000 characters."""
+    lines = [f"# Legal context: {title}", "",
+             "Mechanical reading list, not a legal conclusion. Read every part before writing a proposition. A part "
+             "that is not listed may still exist: an empty section does not prove that no exception, amendment or "
+             "derogation exists. Quote only from the original versions, and record what you could not read in "
+             "limitations.", ""]
+    sizes = {"target": 12000, "neighbours": 3000, "scope": 2500, "inbound": 2000, "outbound": 2500, "external": 1600,
+             "cited": 4000, "versions": 4000}
+    headings = {"target": "Target articles (whole article)",
+                "inbound": "Same instrument: articles that refer to the target",
+                "external": "Other archived texts that cite the target article",
+                "outbound": "Same instrument: articles the target cites",
+                "cited": "Other instruments: articles the target cites",
+                "versions": "Other archived versions or copies of this instrument",
+                "scope": "Scope and definition articles",
+                "neighbours": "Neighbouring articles"}
+    used = sum(len(x) for x in lines)
+    for section in ["target", "cited", "inbound", "external", "versions", "outbound", "scope", "neighbours"]:
+        entries = bundle[section]
+        lines += [f"## {headings[section]}", ""]
+        if not entries:
+            lines += ["None found mechanically.", ""]
+        for entry in entries:
+            size = sizes[section]
+            if section != "target" and used > budget:
+                lines.append(f"- {entry['source']} {entry['article'] or ''} ({', '.join(entry['passages'][:3])}): "
+                             f"{entry['why']}. Not shown: budget reached.")
+                continue
+            text = (excerpt(entry["text"], entry["offset"], size) if entry.get("offset") is not None
+                    else clip(entry["text"], size))
+            linked = sorted({r for p in entry["passages"] for r in records.get(p, ())})
+            head = (f"### {entry['source']} · {entry['article'] or 'unlabelled passage'} · {entry['authority']}\n\n"
+                    f"Why: {entry['why']}. Passages: {', '.join(entry['passages'])}.")
+            if linked:
+                head += " Existing records: " + "; ".join(f"{i} ({k})" for i, k, _ in linked[:6]) + "."
+            block = head + "\n\n> " + text.replace("\n", " ") + "\n"
+            lines.append(block)
+            used += len(block)
+    lines += ["## Acts that amended the target text (Justel markers)", ""]
+    if not bundle["amendedBy"]:
+        lines.append("None found mechanically.")
+    for item in bundle["amendedBy"]:
+        lines.append(f"- {item['date']} ({item['article']}): "
+                     + (("archived as " + ", ".join(item["archived"])) if item["archived"] else "not archived"))
+    lines += ["", "## Linked archived instruments (check each for exceptions, derogations and later versions)", "",
+              "Cited by the target passages first, then cited by this instrument, then citing it. Counts are mechanical "
+              "date-and-type matches, not verified links.", ""]
+    linked = sorted(bundle["linked"], key=lambda x: (-x["citedByTarget"], -x["citedByInstrument"] - x["citesInstrument"],
+                                                     x["source"]))
+    for item in linked[:40]:
+        lines.append(f"- {item['source']} ({item['authority']}): {item['title'][:110]}. Cited by target "
+                     f"{item['citedByTarget']}, by this instrument {item['citedByInstrument']}; cites it "
+                     f"{item['citesInstrument']}.")
+    if len(linked) > 40:
+        lines.append(f"- … {len(linked) - 40} more")
+    if not linked:
+        lines.append("None found mechanically.")
+    lines += ["", "## Further archived texts citing the target article (not shown)", ""]
+    lines += [f"- {x['source']}: {x['units']} more passage(s)" for x in bundle["externalMore"]] or ["None."]
+    if bundle["missing"]:
+        lines += ["", "## Not available", ""] + [f"- {m}" for m in bundle["missing"]]
+    return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------------------- inputs
+
+
+def package_targets(package_id, folder=RESEARCH):
+    for path in sorted(pathlib.Path(folder).glob("legal-research-*.md")):
+        text = path.read_text(encoding="utf-8")
+        start = text.find("## " + package_id)
+        if start < 0:
+            continue
+        body = text[start:].split("\n## ")[0]
+        source = re.search(r"\(\.\./generated/sources/([a-z0-9-]+)\.md\)", body)
+        passages = re.findall(r"`(p-[0-9a-f]{24})`", body)
+        if source and passages:
+            return {source.group(1): passages}
+    raise ValueError("research package not found: " + package_id)
+
+
+def proposition_targets(prop):
+    targets = {}
+    for evidence in prop.get("evidence", []):
+        if evidence.get("sourceId") and evidence.get("passageId"):
+            targets.setdefault(evidence["sourceId"], [])
+            if evidence["passageId"] not in targets[evidence["sourceId"]]:
+                targets[evidence["sourceId"]].append(evidence["passageId"])
+    return targets
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--package")
+    mode.add_argument("--proposition")
+    mode.add_argument("--source")
+    mode.add_argument("--build-cache", action="store_true")
+    parser.add_argument("--passage", action="append", default=[])
+    parser.add_argument("--budget", type=int, default=60000, help="approximate character budget of the bundle")
+    parser.add_argument("--json", action="store_true", help="print the sections as JSON instead of Markdown")
+    args = parser.parse_args(argv)
+    manifest = legal_index.manifest(ROOT)
+    sources = {s["id"]: s for s in manifest}
+    folder = build_cache(manifest)
+    if args.build_cache:
+        print(folder)
+        return 0
+    if args.package:
+        targets, title = package_targets(args.package), args.package
+    elif args.proposition:
+        prop = json.loads((PROPOSITIONS / (args.proposition + ".json")).read_text(encoding="utf-8"))
+        targets, title = proposition_targets(prop), args.proposition
+    else:
+        if not args.passage:
+            parser.error("--source requires at least one --passage")
+        targets, title = {args.source: args.passage}, args.source
+    unknown = [s for s in targets if s not in sources]
+    if unknown:
+        raise ValueError("unknown source ID: " + ", ".join(unknown))
+    mentions = json.loads((folder / "mentions.json").read_text())
+    loaded = {}
+
+    def load(sid):
+        if sid not in loaded:
+            loaded[sid] = load_units(folder, sid)
+        return loaded[sid]
+
+    bundle = gather(targets, sources, load, mentions)
+    if args.json:
+        print(json.dumps(bundle, ensure_ascii=False, indent=1))
+    else:
+        sys.stdout.write(render(bundle, records_by_passage(), title, args.budget))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
