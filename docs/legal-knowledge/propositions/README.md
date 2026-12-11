@@ -218,7 +218,7 @@ Propositions: 6240. P0: 1335, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-7935ebef-444b-4410-8d6b-f4875e9213c6](lk-7935ebef-444b-4410-8d6b-f4875e9213c6.json) | Annual holidays laws art. 3: holiday length per holiday service year, at least 24 days… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2](lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2.json) | Annual holidays laws art. 46bis, para. 1: a manual worker's claim for payment of holiday… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1](lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1.json) | Annual holidays laws art. 46bis, paras. 2-4: recovery of unduly paid manual-worker… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7](lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7.json) | Annual holidays laws art. 47: employers must comply with the decrees implementing the Act… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7](lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7.json) | Annual holidays laws art. 47: unadapted reference to compliance with the decrees… | PROPOSED | ACTIVE |
 | [lk-94810186-055a-4d8a-a7c7-746f658d6a32](lk-94810186-055a-4d8a-a7c7-746f658d6a32.json) | Annual holidays laws art. 65, para. 2: part of the 10.27% holiday contribution may be… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3c4cda48-264d-4540-9200-07570b9f7052](lk-3c4cda48-264d-4540-9200-07570b9f7052.json) | Annual holidays laws art. 9, para. 1: holiday pay amount fixed by the King as a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c](lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c.json) | Annual holidays laws arts. 10 and 11: assimilated inactivity days and their fictitious… | RESEARCH_REVIEWED | ACTIVE |
@@ -763,7 +763,7 @@ Propositions: 6240. P0: 1335, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-c9bcbdb4-8936-4522-8434-3b2cf0e07ba1](lk-c9bcbdb4-8936-4522-8434-3b2cf0e07ba1.json) | Royal decree no. 213 arts. 3-4: PC 124 manual workers may not be employed on the rest… | PROPOSED | ACTIVE |
 | [lk-f386f890-6de1-4aec-931c-1f300c10c705](lk-f386f890-6de1-4aec-931c-1f300c10c705.json) | Royal Decree No. 5 of 1978 art. 6bis, c) (inserted by Programme Act (I) 2006 art. 182)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e97c56f9-e876-40c1-8b41-72296f86874f](lk-e97c56f9-e876-40c1-8b41-72296f86874f.json) | Royal decree No. 5 of 23 October 1978, articles 1 to 3: scope of the social documents… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-22741d4b-a464-4839-a0a4-c3f626ea8cab](lk-22741d4b-a464-4839-a0a4-c3f626ea8cab.json) | Royal decree No. 5 of 23 October 1978, articles 4 to 6bis: the list of social documents | RESEARCH_REVIEWED | ACTIVE |
+| [lk-22741d4b-a464-4839-a0a4-c3f626ea8cab](lk-22741d4b-a464-4839-a0a4-c3f626ea8cab.json) | Royal decree No. 5 of 23 October 1978, articles 4 to 6bis: the list of social documents | PROPOSED | ACTIVE |
 | [lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9](lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9.json) | Royal decree of 1 September 2024 (Gazette 7 January 2025) declares generally binding the… | PROPOSED | ACTIVE |
 | [lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1](lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1.json) | Royal decree of 10 June 2001 (uniform working-time definitions) art. 34bis: 'paternity or… | PROPOSED | ACTIVE |
 | [lk-83dfe980-c30e-483e-b95a-086a252d2f25](lk-83dfe980-c30e-483e-b95a-086a252d2f25.json) | Royal decree of 10 June 2001 art. 12: 'normal actual work' is contractual work paid at… | RESEARCH_REVIEWED | ACTIVE |
@@ -840,13 +840,13 @@ Propositions: 6240. P0: 1335, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-c8bd5893-1177-4075-94ac-944be24cb219](lk-c8bd5893-1177-4075-94ac-944be24cb219.json) | Social Penal Code art. 166/1 (new): failure to grant due eco-cheques on time punished at… | PROPOSED | ACTIVE |
 | [lk-ea5cea5f-95d7-4333-8c60-11acd4743d89](lk-ea5cea5f-95d7-4333-8c60-11acd4743d89.json) | Social Penal Code, article 138: work beyond eight hours a day or 40 hours a week (level 2) | RESEARCH_REVIEWED | ACTIVE |
 | [lk-04962908-1428-44b4-9c82-48a8430488b0](lk-04962908-1428-44b4-9c82-48a8430488b0.json) | Social Penal Code, article 143: notice of public holiday replacement days before 15… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-6d162466-df3d-4e21-9845-6769164a077a](lk-6d162466-df3d-4e21-9845-6769164a077a.json) | Social Penal Code, article 149: refusing career break or reduced working time (level 2) | RESEARCH_REVIEWED | ACTIVE |
+| [lk-6d162466-df3d-4e21-9845-6769164a077a](lk-6d162466-df3d-4e21-9845-6769164a077a.json) | Social Penal Code, article 149: refusing career break or reduced working time (level 2) | PROPOSED | ACTIVE |
 | [lk-d8af65ba-abd8-488a-a836-92173f22648a](lk-d8af65ba-abd8-488a-a836-92173f22648a.json) | Social Penal Code, article 150: incorrect or missing data to the National Employment… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7a70ee11-dfd9-484f-9035-9d54d5ab9773](lk-7a70ee11-dfd9-484f-9035-9d54d5ab9773.json) | Social Penal Code, article 171/6: mandatory training free of charge and during working… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-39fb0d38-5c12-4477-b459-56f132054553](lk-39fb0d38-5c12-4477-b459-56f132054553.json) | Social Penal Code, article 174/1: prohibiting work for other employers outside the… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-39fb0d38-5c12-4477-b459-56f132054553](lk-39fb0d38-5c12-4477-b459-56f132054553.json) | Social Penal Code, article 174/1: prohibiting work for other employers outside the… | PROPOSED | ACTIVE |
 | [lk-79fc0b3b-7e19-42d7-a796-c2e83bf202f4](lk-79fc0b3b-7e19-42d7-a796-c2e83bf202f4.json) | Social Penal Code, article 183/1: a worker knowingly performing undeclared work (level 3) | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33](lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33.json) | Social Penal Code, article 201 § 2: missing mandatory items in the work rules (level 1) | RESEARCH_REVIEWED | ACTIVE |
-| [lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4](lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4.json) | Social Penal Code, article 202: notices for alternative schedules and temporary schedule… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4](lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4.json) | Social Penal Code, article 202: notices for alternative schedules and temporary schedule… | PROPOSED | ACTIVE |
 | [lk-da21432f-bb3d-45d2-b8de-f4257d203351](lk-da21432f-bb3d-45d2-b8de-f4257d203351.json) | Social security contributions are calculated on wages as defined by the Wage Protection… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d56c9991-e973-482e-a213-5946826ecaba](lk-d56c9991-e973-482e-a213-5946826ecaba.json) | Special wage moderation contribution owed to RSZ on moderated wages during the moderation… | PROPOSED | ACTIVE |
 | [lk-1a8ff38e-abec-443a-af85-2af7d5816c8f](lk-1a8ff38e-abec-443a-af85-2af7d5816c8f.json) | Statutory notice periods by seniority (employer and employee notice), capped at 52 weeks… | RESEARCH_REVIEWED | ACTIVE |
