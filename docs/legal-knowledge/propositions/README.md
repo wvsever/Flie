@@ -1175,7 +1175,7 @@ Propositions: 6332. P0: 1338, P1: 1560, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-d1b06c8e-85b5-4cce-a905-db26938379bd](lk-d1b06c8e-85b5-4cce-a905-db26938379bd.json) | Fidelity stamps for posted workers: OPOC sends the stamp document to the foreign employer… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d34bac4b-b743-4711-85e7-5a7f6b3d92f7](lk-d34bac4b-b743-4711-85e7-5a7f6b3d92f7.json) | Financial and technical capacity criteria for contractor recognition (royal decree of 26… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c0e7023b-c66d-43d7-90de-1431aba539ee](lk-c0e7023b-c66d-43d7-90de-1431aba539ee.json) | No art. 30bis withholding on payments to a non-established employer without Belgian… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3](lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3.json) | PC 124 employers not subject to DmfA: register with OPOC before work starts and file a… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3](lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3.json) | PC 124 employers not subject to DmfA: register with OPOC before work starts and file a… | PROPOSED | ACTIVE |
 | [lk-75e58ef1-3028-45d7-bb64-027aa2724768](lk-75e58ef1-3028-45d7-bb64-027aa2724768.json) | PC 124 posting sheet (FR): foreign employer registers with OPOC through the Limosa… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1de2e5d6-d16b-4247-a0f5-96386f64244c](lk-1de2e5d6-d16b-4247-a0f5-96386f64244c.json) | PC 124 posting sheet (FR): foreign employers owe the loyalty-stamp contribution of 9.12%… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-80abac44-1556-497d-8a44-b0268160292a](lk-80abac44-1556-497d-8a44-b0268160292a.json) | PC 124 posting sheet: listed wages and conditions are minimums; a joint-committee CLA… | PROPOSED | ACTIVE |
