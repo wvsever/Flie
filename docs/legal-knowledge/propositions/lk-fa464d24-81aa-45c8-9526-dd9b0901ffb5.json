@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5",
   "kind": "obligation",
-  "title": "Public works, change orders and unit-price revision (royal decree of 14 January 2013, art. 80, with the Report to the King): every order modifying the contract is given in writing; an oral order counts as written if the contractor reports it to the managing official within forty-eight hours by registered or equivalent dated electronic sending and the authority does not refute it within three working days; minor changes may be recorded only in the site journal; either party may demand revision of unit prices for additional works over three times the item quantity, or supplements over ten percent of the contract amount (minimum EUR 2,000), or withdrawals over one fifth, by notice within thirty days; a new agreed unit price applies only beyond the initially indicated quantity, and failing agreement the authority sets new prices ex officio, reserving the contractor's rights; the contractor continues the works despite price disputes; a net reduction gives the contractor a flat ten percent of the reduction",
+  "title": "Public works, change orders and unit-price revision (royal decree of 14 January 2013, art. 80, with the Report to the King): every order modifying the contract is given in writing; an oral order counts as written if the contractor reports it to the managing official within forty-eight hours by registered or equivalent dated electronic sending and the authority does not refute it within three working days; minor changes may be recorded only in the site journal; either party may demand revision of unit prices for additional works of the same nature and description as the item over three times the item quantity, or supplements over ten percent of the contract amount (minimum EUR 2,000), or withdrawals over one fifth, by notice within thirty days; a new agreed unit price applies only beyond the initially indicated quantity, and failing agreement the authority sets new prices ex officio, reserving the contractor's rights; the contractor continues the works despite price disputes; a net reduction gives the contractor a flat ten percent of the reduction",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
@@ -188,6 +188,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "ze van ambtswege vast, met behoud van alle rechten van de aannemer."
+    },
+    {
+      "id": "e19",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-a1f190eb72d80ea79be0ab48",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een herziening van de eenheidsprijzen eisen voor bijkomende werken van dezelfde aard en beschreven in dezelfde bewoordingen als in de post van de opmetingsstaat"
     }
   ],
   "actor": {
@@ -200,8 +210,8 @@
   },
   "conditions": [
     {
-      "text": "Unit-price revision may be demanded for additional works of the same item when they exceed three times the item quantity, or when supplements exceed ten percent of the contract amount with a minimum of EUR 2,000, or when more than one fifth of an item quantity is withdrawn.",
-      "evidenceIds": ["e5", "e6", "e7"]
+      "text": "Either party may demand revision of unit prices for additional works of the same nature and described in the same terms as in the item of the bill of quantities when they exceed three times the item quantity, or when the supplements relating to the item exceed ten percent of the contract amount with a minimum of EUR 2,000; either party may also demand revision when more than one fifth of an item quantity is withdrawn.",
+      "evidenceIds": ["e19", "e5", "e6", "e7"]
     },
     {
       "text": "Where a new unit price is agreed for additional work, the old price continues to apply to the quantity initially indicated (§ 2).",
@@ -242,7 +252,8 @@
     "For Flie: work-order notes in Flie are internal; an oral instruction recorded in Flie is not a registered confirmation to the managing official. Flie's work orders could record an oral change order given on site with time and the person who gave it, so the office can confirm it within forty-eight hours; Flie must not send the registered confirmation itself without the office, and does not compute these periods as rules.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
     "LR5 improvement 2026-12-11: review B (CONDITIONS, MINOR): added the art. 80 § 5, second paragraph, claim requirement for the ten-percent compensation and moved the duty to continue the works from quantities to the action.",
-    "LR5 improvement 2026-12-11 (run-lr5-opus-i90): review A (COVERAGE, MINOR): added art. 80 § 2 (the old price stays for the initially indicated quantity when a new unit price is agreed) and § 3 (failing agreement the authority sets new unit prices ex officio, reserving the contractor's rights) as conditions, quoted from p-a1f190eb72d80ea79be0ab48 (the second quote is cut at the bracketed amendment marker before 'aanbesteder')."
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i90): review A (COVERAGE, MINOR): added art. 80 § 2 (the old price stays for the initially indicated quantity when a new unit price is agreed) and § 3 (failing agreement the authority sets new unit prices ex officio, reserving the contractor's rights) as conditions, quoted from p-a1f190eb72d80ea79be0ab48 (the second quote is cut at the bracketed amendment marker before 'aanbesteder').",
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i92): review B (CONDITIONS, MINOR): the three-times and ten-percent triggers of art. 80 § 2 are limited to additional works 'van dezelfde aard en beschreven in dezelfde bewoordingen als in de post van de opmetingsstaat', quoted from p-a1f190eb72d80ea79be0ab48; the withdrawal trigger (separate paragraph) has no such qualifier."
   ],
   "secondOpinions": [
     {

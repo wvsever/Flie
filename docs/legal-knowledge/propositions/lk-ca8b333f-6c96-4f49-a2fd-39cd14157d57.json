@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57",
   "kind": "financial",
   "title": "Performance bond (borgtocht) in public contracts (royal decree of 14 January 2013, arts. 25, 27, 29, 32, 33, 33/1 and 93): the bond is five percent of the contract value unless the authority sets a lower rate or none in the documents, may not be required for contracts awarded below EUR 50,000 and is rounded up to the next ten euro; it is lodged within thirty days after contract conclusion unless the contract documents give a longer period (suspended during the contractor's closure for paid annual holidays and regulated compensatory rest days) in cash, public funds, a joint guarantee or a bank or insurance guarantee, with proof to the authority; if it is not lodged in time, after formal notice and a final fifteen days the authority may lodge it ex officio by deductions with a penalty of two percent of the original contract amount or apply an ex officio measure; unless the documents provide otherwise it carries over automatically to extensions; for works it is released in halves after provisional and final acceptance (at once if only one acceptance), within fifteen days after acceptance, failing which the contractor is entitled to interest or guarantee costs; authorities state in the award notice form whether a bond is required and its amount",
@@ -317,7 +317,8 @@
     "For Flie: no behaviour; the company's holiday closure periods recorded in Flie could help the office see when the bond deadline is suspended, but Flie computes no bond deadline.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
     "LR5 improvement 2026-12-11: both reviews (CONDITIONS, MINOR): added the art. 32 qualifier 'behoudens andersluidende bepaling in de opdrachtdocumenten' to the carry-over of the bond.",
-    "LR5 improvement 2026-12-11 (run-lr5-opus-i90): review B (COVERAGE, MINOR): the art. 29 consequences of a late or incomplete bond (formal notice, final fifteen days, ex officio bond by deductions with a two-percent penalty or an ex officio measure, top-up by deduction) were added from p-8ca50529d8587c67a20483a8. Art. 30 (the authority deducts sums due to it from the bond ex officio, subject to the conditions of art. 44 § 2, p-8bdf5587920e0a6def7a45ba) was read but is not stated as a claim; the formal notice's wording '§ 2' is read in the original because the extraction replaces the section sign."
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i90): review B (COVERAGE, MINOR): the art. 29 consequences of a late or incomplete bond (formal notice, final fifteen days, ex officio bond by deductions with a two-percent penalty or an ex officio measure, top-up by deduction) were added from p-8ca50529d8587c67a20483a8. Art. 30 (the authority deducts sums due to it from the bond ex officio, subject to the conditions of art. 44 § 2, p-8bdf5587920e0a6def7a45ba) was read but is not stated as a claim; the formal notice's wording '§ 2' is read in the original because the extraction replaces the section sign.",
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i92): split into six atomic successors by rule after LR5 review B (ATOMICITY, MAJOR) found six bond rules with different actors, triggers and amendment histories joined in one record: lk-3792370f-a909-479b-944b-48d70475cc11 (art. 25 (amount, rounding, no-bond option and EUR 50,000 floor)); lk-aa55cdc8-351d-44e2-88aa-3670dc8c5c6a (art. 27 (lodging period, suspension, forms and proof)); lk-f990fcd3-792d-464e-ae84-a90b68652361 (art. 29 (failure to lodge and top-up)); lk-8bab39b4-b275-43b3-b043-994f9dcd47a2 (art. 32 (carry-over to extensions)); lk-a2b90934-7f67-4fc1-af51-888404f3636d (arts. 33 and 93 (release and interest after fifteen days)); lk-da3600f2-ff39-4367-9f84-ff56ec639f55 (art. 33/1 (bond fields in the award-notice form)). This record keeps its text, evidence and history unchanged otherwise; read the successors for the current rule."
   ],
   "secondOpinions": [
     {
@@ -327,5 +328,17 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining six independently amendable bond rules of the royal decree of 14 January 2013 (arts. 25, 27, 29, 32, 33 with 93, and 33/1) with different actors, triggers and amendment histories; LR5 review B (ATOMICITY, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-3792370f-a909-479b-944b-48d70475cc11",
+      "lk-aa55cdc8-351d-44e2-88aa-3670dc8c5c6a",
+      "lk-f990fcd3-792d-464e-ae84-a90b68652361",
+      "lk-8bab39b4-b275-43b3-b043-994f9dcd47a2",
+      "lk-a2b90934-7f67-4fc1-af51-888404f3636d",
+      "lk-da3600f2-ff39-4367-9f84-ff56ec639f55"
+    ]
+  }
 }
