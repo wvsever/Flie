@@ -2471,7 +2471,7 @@ Propositions: 6446. P0: 1338, P1: 1674, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-8c10d652-40d4-40f8-afaa-18ce60837312](lk-8c10d652-40d4-40f8-afaa-18ce60837312.json) | Ghent NINF regulation, art. 37.1 (qualification for category 3 repairs): the repair of… | PROPOSED | ACTIVE |
 | [lk-5f85ef75-0685-47e7-834b-5df409fad554](lk-5f85ef75-0685-47e7-834b-5df409fad554.json) | Glass walls and transparent door panels in workplaces are of safety material or protected… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1240fad8-feaa-4723-9656-4d4d684df986](lk-1240fad8-feaa-4723-9656-4d4d684df986.json) | Hermetically sealed zone: negative pressure is kept and recorded continuously; ambient… | PROPOSED | ACTIVE |
-| [lk-665d13f9-75c6-4b88-9208-f98b4789adad](lk-665d13f9-75c6-4b88-9208-f98b4789adad.json) | Historical (applications up to 28 February 2026): Mijn VerbouwPremie heat pump… | PROPOSED | ACTIVE |
+| [lk-665d13f9-75c6-4b88-9208-f98b4789adad](lk-665d13f9-75c6-4b88-9208-f98b4789adad.json) | Historical (applications from 1 July 2025 to 28 February 2026; earlier applications… | PROPOSED | ACTIVE |
 | [lk-1da9ff85-0bfd-4953-be37-23f1fd03a5b5](lk-1da9ff85-0bfd-4953-be37-23f1fd03a5b5.json) | Importers and distributors that know of an accident caused by a consumer product they… | PROPOSED | ACTIVE |
 | [lk-5be5cce9-0136-4efe-9ae3-a1db5987191c](lk-5be5cce9-0136-4efe-9ae3-a1db5987191c.json) | In group A and B employers a prevention adviser must have completed the complementary… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c0bb03ff-abac-488a-af0a-1bb9cc094fdd](lk-c0bb03ff-abac-488a-af0a-1bb9cc094fdd.json) | In stores of flammable liquids making fire, bringing in any flame or smoking is… | RESEARCH_REVIEWED | ACTIVE |
