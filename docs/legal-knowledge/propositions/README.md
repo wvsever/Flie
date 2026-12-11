@@ -804,7 +804,7 @@ Propositions: 6240. P0: 1335, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-14f76993-3116-4502-9c21-5377d7196ed4](lk-14f76993-3116-4502-9c21-5377d7196ed4.json) | RSZ instructions 2026/4 (not law): the first-recruitment reduction needs no special… | PROPOSED | ACTIVE |
 | [lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657](lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657.json) | RSZ royal decree 1969 art. 19 para. 1: the part of holiday pay matching normal pay for… | PROPOSED | ACTIVE |
 | [lk-77124784-cc81-4f00-9b92-220cc02f7285](lk-77124784-cc81-4f00-9b92-220cc02f7285.json) | RSZ royal decree 1969 art. 19 para. 2, 10deg, 12deg and 13deg: second-week guaranteed… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-efcbca33-67b6-4dd6-be8c-bef67414e55c](lk-efcbca33-67b6-4dd6-be8c-bef67414e55c.json) | RSZ royal decree 1969 art. 19 para. 2, 14deg: gifts are not wage up to EUR 40 a year per… | PROPOSED | ACTIVE |
+| [lk-efcbca33-67b6-4dd6-be8c-bef67414e55c](lk-efcbca33-67b6-4dd6-be8c-bef67414e55c.json) | RSZ royal decree 1969 art. 19 para. 2, 14deg: gifts are not wage only if they take a form… | PROPOSED | ACTIVE |
 | [lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab](lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab.json) | RSZ royal decree 1969 art. 19 para. 2, 16deg and 23deg: a kilometre allowance for… | PROPOSED | ACTIVE |
 | [lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca](lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca.json) | RSZ royal decree 1969 art. 19 para. 2, 29deg: the net pay for 240 voluntary overtime… | PROPOSED | ACTIVE |
 | [lk-8df52547-763d-48ee-aba1-08d1ddbd4c8f](lk-8df52547-763d-48ee-aba1-08d1ddbd4c8f.json) | RSZ royal decree 1969 art. 19 para. 2, 4deg: home-to-work travel reimbursements are not… | RESEARCH_REVIEWED | ACTIVE |
@@ -814,7 +814,7 @@ Propositions: 6240. P0: 1335, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c](lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c.json) | RSZ royal decree 1969 art. 19ter: sport/culture cheques are wage; they are not wage only… | PROPOSED | ACTIVE |
 | [lk-6d677893-398b-49d7-bfc4-69ba690ffaf4](lk-6d677893-398b-49d7-bfc4-69ba690ffaf4.json) | RSZ royal decree 1969 art. 1bis: an apprentice is a person bound to an employer by a… | PROPOSED | ACTIVE |
 | [lk-6700902e-a79d-45b2-b2df-d7b454b2a85b](lk-6700902e-a79d-45b2-b2df-d7b454b2a85b.json) | RSZ royal decree 1969 art. 24: working days are days of normal actual work, paid days… | PROPOSED | ACTIVE |
-| [lk-de47108d-97c3-4a51-9fb2-8ba31937c103](lk-de47108d-97c3-4a51-9fb2-8ba31937c103.json) | RSZ royal decree 1969 art. 28: for apprentices within art. 4, to whom the Act applies… | PROPOSED | ACTIVE |
+| [lk-de47108d-97c3-4a51-9fb2-8ba31937c103](lk-de47108d-97c3-4a51-9fb2-8ba31937c103.json) | RSZ royal decree 1969 art. 28: for apprentices ('leerlingen' in alternating training… | PROPOSED | ACTIVE |
 | [lk-9d5518bd-6606-4cc6-afa6-7e339410cca4](lk-9d5518bd-6606-4cc6-afa6-7e339410cca4.json) | RSZ royal decree 1969 art. 33: the employer files the quarterly declaration (DmfA) by the… | PROPOSED | ACTIVE |
 | [lk-00bdb5bb-4c66-4473-995d-4ae635f6144b](lk-00bdb5bb-4c66-4473-995d-4ae635f6144b.json) | RSZ royal decree 1969 art. 34: contributions are due on 31 March, 30 June, 30 September… | PROPOSED | ACTIVE |
 | [lk-0745d4b2-4a64-4082-a7e4-e1139f45080e](lk-0745d4b2-4a64-4082-a7e4-e1139f45080e.json) | RSZ royal decree 1969 art. 34bis: a PC 124 construction employer with no contributions in… | PROPOSED | ACTIVE |
