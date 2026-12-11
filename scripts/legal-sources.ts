@@ -11678,6 +11678,72 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
   },
   {
+    id: 'pc124-application-procedures-binding-royal-decree-2024-01-24',
+    title:
+      'Royal decree of 24 January 2024 making binding the PC 124 agreement of 26 June 2023 on organising the application procedures of the training and employment schemes for workers (181722/CO/124), with the agreement annexed; Gazette 12 February 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-02-12&numac=2024200098',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0c65c2efc828495bc7ea76f284ef1e04e369757c7ebd0c0a5ad617eda4afae23',
+  },
+  {
+    id: 'pc200-pension-binding-royal-decree-2023-06-28',
+    title:
+      'Royal decree of 28 June 2023 making binding the PC 200 agreement of 8 December 2022 introducing the construction white-collar sector supplementary pension (177842/CO/200), with the agreement annexed; Gazette 10 July 2023',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-07-10&numac=2023010220',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2c07ad47ffd7b11fb828ee00f0aa9e674c79cb8644ab83dd2dd13b8a64742aed',
+  },
+  {
+    id: 'pc200-pension-organiser-binding-royal-decree-2023-06-28',
+    title:
+      'Royal decree of 28 June 2023 making binding the PC 200 agreement of 8 December 2022 naming the construction pension fund (fbzp-fsep Constructiv) as organiser of the construction white-collar sector pension (177843/CO/200), with the agreement annexed; Gazette 7 August 2023',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-08-07&numac=2023202854',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a6d5082a66c59c0b3e0f66bfa2d84db0ed50703e707435a1959ccc79ee17c537',
+  },
+  {
+    id: 'pc200-pension-binding-royal-decree-2024-02-21',
+    title:
+      'Royal decree of 21 February 2024 making binding the PC 200 agreement of 14 September 2023 amending the construction white-collar pension agreement of 8 December 2022 (182603/CO/200), with the agreement annexed; Gazette 6 March 2024',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-03-06&numac=2024200715',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '214611592f42a6daca5b4208fbe9698bd5df1362ffd7448ba6970b4c48955521',
+  },
+  {
+    id: 'interprofessional-agreement-2023-2024-act-2023-07-31',
+    title:
+      'Act of 31 July 2023 implementing the framework agreement of the interprofessional negotiations for 2023-2024, Gazette text (5 September 2023, numac 2023044881)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2023-09-05&numac=2023044881',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'b87864a2f3cd8430ed20bb3cb758fa1b0e470d6c5e7e94e93403659c53a8aac7',
+  },
+  {
+    id: 'programme-act-2013-12-26-part-1',
+    title:
+      'Programme Act (I) of 26 December 2013, Gazette text (31 December 2013, numac 2013021136)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2013-12-31&numac=2013021136',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '9db20a8c986ccff9ac90087f81bec9ed49d8348670f9b7dec6b25bfef22b162d',
+  },
+  {
     id: 'pc124-staffing-cao-2014-06-12-binding-2015-04-10',
     title:
       'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on making staff available (ter beschikking stellen van personeel), with the agreement annexed; Gazette 6 May 2015 (numac 2015012060)',

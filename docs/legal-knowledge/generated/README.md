@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1122. Passage ranges: 148722.
+Sources: 1128. Passage ranges: 149043.
 
 ## Extraction status
 
-- EXTRACTED: 1097
+- EXTRACTED: 1103
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -729,6 +729,7 @@ Sources: 1122. Passage ranges: 148722.
 | [Act of 11 December 2025 ratifying royal decrees on income taxes, Justel](sources/income-tax-ratifying-act-2025-12-11.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 20 December 2020 amending various royal decrees on income taxes (art. 12: art. 95/2 KB/WIB 92 construction team work from 2018; art. 14: code 57 in annex IIIbis), Justel text](sources/income-tax-royal-decrees-amendment-2020-12-20.md) | VERIFIED | EXTRACTED | 51 |
 | [Act of 5 May 1865 on loans with interest (art. 2, § 3: the legal interest rate in tax matters), FisconetPlus](sources/interest-act-1865-05-05.md) | VERIFIED | EXTRACTED | 10 |
+| [Act of 31 July 2023 implementing the framework agreement of the interprofessional negotiations for 2023-2024, Gazette text (5 September 2023, numac 2023044881)](sources/interprofessional-agreement-2023-2024-act-2023-07-31.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 17 May 2025 amending annex III to the royal decree implementing the CIT 92 on student work, Justel](sources/itc-annex-iii-student-work-royal-decree-2025-05-17.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2025, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2025.md) | VERIFIED | EXTRACTED | 59 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex III (withholding-tax scales and rules, incl. rule 45.2 on overtime), version for income paid from 1 January 2026, FisconetPlus text](sources/itc-royal-decree-annex-iii-income-2026.md) | VERIFIED | EXTRACTED | 60 |
@@ -813,6 +814,7 @@ Sources: 1122. Passage ranges: 148722.
 | [Royal decree of 8 March 1990 implementing the Programme Act of 22 December 1989 on the control of deviations from the normal schedule of part-time workers, consolidated](sources/part-time-deviation-control-royal-decree-1990-03-08.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 20 September 2009 setting certain data the pay statement must contain at each final wage payment, Justel text](sources/pay-statement-data-royal-decree-2009-09-20.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 26 October 2015 making binding the PC 124 agreement of 4 December 2014 on agency work in construction](sources/pc124-agency-work-binding-2015-10-26.md) | VERIFIED | EXTRACTED | 26 |
+| [Royal decree of 24 January 2024 making binding the PC 124 agreement of 26 June 2023 on organising the application procedures of the training and employment schemes for workers (181722/CO/124), with the agreement annexed; Gazette 12 February 2024](sources/pc124-application-procedures-binding-royal-decree-2024-01-24.md) | VERIFIED | EXTRACTED | 23 |
 | [Royal decree of 17 February 2023 making binding the PC 124 CAO of 12 May 2022 on basic safety training, Official Gazette of 24 April 2023](sources/pc124-basic-safety-cao-binding-2023-02-17.md) | VERIFIED | EXTRACTED | 23 |
 | [Royal decree of 21 February 2024 making binding the PC 124 CAO of 14 September 2023 amending the basic safety training CAO, Official Gazette of 6 March 2024](sources/pc124-basic-safety-cao-binding-2024-02-21.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 18 May 2008 making binding the PC 124 agreement of 13 September 2007 on fixed-term and replacement contracts (85650/CO/124), Gazette of 3 July 2008](sources/pc124-cao-binding-2008-05-18-fixed-term-replacement-85650.md) | VERIFIED | EXTRACTED | 8 |
@@ -887,9 +889,12 @@ Sources: 1122. Passage ranges: 148722.
 | [Royal decree of 25 December 2023 making binding the PC 124 agreement of 26 June 2023 amending several agreements on working-time organisation in construction companies, with the agreement annexed; Gazette 23 January 2024 (numac 2023206413)](sources/pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 10 April 2015 making binding the PC 124 agreement of 3 July 2014 on working-time reduction (arbeidsduurvermindering), with the agreement annexed; Gazette 6 May 2015 (numac 2015201026)](sources/pc124-working-time-reduction-cao-2014-07-03-binding-2015-04-10.md) | VERIFIED | EXTRACTED | 21 |
 | [Royal decree of 31 January 2017 making binding the PC 200 agreement of 9 June 2016 on eco-cheques (134425/CO/200), with the agreement annexed; Gazette 14 February 2017](sources/pc200-eco-cheques-binding-royal-decree-2017-01-31.md) | VERIFIED | EXTRACTED | 21 |
+| [Royal decree of 28 June 2023 making binding the PC 200 agreement of 8 December 2022 introducing the construction white-collar sector supplementary pension (177842/CO/200), with the agreement annexed; Gazette 10 July 2023](sources/pc200-pension-binding-royal-decree-2023-06-28.md) | VERIFIED | EXTRACTED | 109 |
+| [Royal decree of 21 February 2024 making binding the PC 200 agreement of 14 September 2023 amending the construction white-collar pension agreement of 8 December 2022 (182603/CO/200), with the agreement annexed; Gazette 6 March 2024](sources/pc200-pension-binding-royal-decree-2024-02-21.md) | VERIFIED | EXTRACTED | 34 |
 | [Royal decree of 26 September 2024 making binding the PC 200 agreement of 20 February 2024 amending the construction white-collar supplementary pension agreement of 8 December 2022 (186314/CO/200), with the agreement annexed; Gazette 31 October 2024](sources/pc200-pension-binding-royal-decree-2024-09-26.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 29 August 2025 making binding the PC 200 agreement of 13 March 2025 on the construction white-collar supplementary pension (192922/CO/200), with the agreement annexed; Gazette 2 October 2025](sources/pc200-pension-binding-royal-decree-2025-08-29.md) | VERIFIED | EXTRACTED | 170 |
 | [Royal decree of 1 March 2026 making binding the PC 200 agreement of 11 September 2025 amending the construction white-collar pension agreement of 13 March 2025 (195635/CO/200), with the agreement annexed; Gazette 13 March 2026](sources/pc200-pension-binding-royal-decree-2026-03-01.md) | VERIFIED | EXTRACTED | 10 |
+| [Royal decree of 28 June 2023 making binding the PC 200 agreement of 8 December 2022 naming the construction pension fund (fbzp-fsep Constructiv) as organiser of the construction white-collar sector pension (177843/CO/200), with the agreement annexed; Gazette 7 August 2023](sources/pc200-pension-organiser-binding-royal-decree-2023-06-28.md) | VERIFIED | EXTRACTED | 65 |
 | [Royal decree of 4 November 1974 setting up the auxiliary joint committee for white-collar workers (PC 200), consolidated](sources/pc200-royal-decree-1974.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 18 January 1984 on informing workers of the state of their hours when working time is organised under arts. 20, § 2, 20bis and 26bis of the Labour Act (implementing art. 9quater of the Wage Protection Act), Justel text](sources/performance-statement-royal-decree-1984-01-18.md) | VERIFIED | EXTRACTED | 17 |
 | [Act of 15 July 2026 reforming personal income tax](sources/personal-income-tax-reform-act-2026-07-15.md) | VERIFIED | EXTRACTED | 158 |
@@ -918,6 +923,7 @@ Sources: 1122. Passage ranges: 148722.
 | [Errata to the Programme Act (I) of 27 December 2006, Gazette 24 January 2007 (arts. 13, 29, 30, 38 and the parliamentary note)](sources/programme-act-2006-errata-2007-01-24.md) | VERIFIED | EXTRACTED | 3 |
 | [Errata to the Programme Act (I) of 27 December 2006, Gazette 23 February 2007, p. 8822 (art. 150)](sources/programme-act-2006-errata-2007-02-23.md) | VERIFIED | EXTRACTED | 3 |
 | [Programme Act (I) of 27 December 2006, chapter VIII (Limosa), Gazette extract](sources/programme-act-2006-limosa.md) | SUPERSEDED | EXTRACTED | 54 |
+| [Programme Act (I) of 26 December 2013, Gazette text (31 December 2013, numac 2013021136)](sources/programme-act-2013-12-26-part-1.md) | VERIFIED | EXTRACTED | 68 |
 | [Programme Act of 27 December 2021, Justel consolidated text; arts. 3 and 12 concern art. 95/1 of the KB/WIB 92 (overtime, employer side)](sources/programme-act-2021-12-27.md) | VERIFIED | EXTRACTED | 250 |
 | [Programme Act (I) of 26 December 2022, Title 4 Chapter 1: presence registration for maintenance and cleaning activities](sources/programme-act-2022-12-26.md) | VERIFIED | EXTRACTED | 334 |
 | [Programme Act of 22 December 2023, Title 5 Chapter 1 inserts the RSVZ withholding (art. 15/1 RD no. 38)](sources/programme-act-2023-12-22.md) | VERIFIED | EXTRACTED | 290 |
