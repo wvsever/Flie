@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1130. Passage ranges: 149060.
+Sources: 1133. Passage ranges: 149132.
 
 ## Extraction status
 
-- EXTRACTED: 1105
+- EXTRACTED: 1108
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -361,6 +361,7 @@ Sources: 1130. Passage ranges: 149060.
 | [SIOD construction checklist, version 31 March 2026](sources/siod-checklist-2026.md) | VERIFIED | EXTRACTED | 9 |
 | [Social security portal, about the temporary unemployment application for employers (not law)](sources/socialsecurity-temporary-unemployment-application-about.md) | VERIFIED | EXTRACTED | 17 |
 | [SWCS, new renovation aid regime: who is concerned, 30 September 2026 (not law)](sources/swcs-renovation-regime-news-2026-09-30.md) | VERIFIED | EXTRACTED | 18 |
+| [FOD Financien circular 2019/C/19 on treating a work in immovable property as a service for consideration under art. 19, par. 2, of the VAT Code (guidance, not law)](sources/vat-circular-2019-c-19-work-in-immovable-property.md) | VERIFIED | EXTRACTED | 26 |
 | [VAT circular 2025/C/2 of 8 January 2025 on the reduced VAT rate for demolition and reconstruction of dwellings, extension of the transitional measures, FisconetPlus](sources/vat-circular-2025-c-2.md) | VERIFIED | EXTRACTED | 2 |
 | [VAT circular 2025/C/44 of 10 July 2025 on a tolerance for VAT on supplies under the demolition and reconstruction scheme from 1 July 2025, FisconetPlus](sources/vat-circular-2025-c-44.md) | VERIFIED | EXTRACTED | 3 |
 | [Circular 2026/C/65 on the royal decree of 17 December 2025 amending VAT royal decrees (not law)](sources/vat-circular-2026-c-65.md) | VERIFIED | EXTRACTED | 56 |
@@ -580,6 +581,7 @@ Sources: 1130. Passage ranges: 149060.
 | [Flemish government decree of 28 November 2025 amending the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2025-11-28.md) | VERIFIED | EXTRACTED | 22 |
 | [Flemish government decree of 4 September 2026 amending arts. 79/1 and 79/3 of the decree of 7 December 2018 on foreign workers (Codex Vlaanderen open data)](sources/flemish-foreign-workers-amendment-2026-09-04.md) | VERIFIED | EXTRACTED | 4 |
 | [Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreign workers (Codex Vlaanderen open data), incl. chapter 11/1 on the due-diligence duty](sources/flemish-foreign-workers-government-decree-2018.md) | VERIFIED | EXTRACTED | 127 |
+| [Flemish decree of 19 June 2026 amending the foreign workers Act of 30 April 1999, the social inspection decree of 30 April 2004 and related decrees, Gazette text (9 July 2026, numac 2026005170)](sources/flemish-foreign-workers-social-inspection-amendment-decree-2026-06-19.md) | VERIFIED | EXTRACTED | 17 |
 | [Flemish GIPOD decree of 4 April 2014 on occupying the public domain (Codex Vlaanderen open data)](sources/flemish-gipod-decree-2014.md) | VERIFIED | EXTRACTED | 57 |
 | [Flemish government decree of 9 December 2016 implementing the GIPOD decree of 4 April 2014 (Codex Vlaanderen open data)](sources/flemish-gipod-government-decree-2016.md) | VERIFIED | EXTRACTED | 29 |
 | [Flemish government decree of 30 January 2026 amending the GIPOD and KLIP implementing decrees](sources/flemish-gipod-klip-amendment-decree-2026-01-30.md) | VERIFIED | EXTRACTED | 13 |
@@ -1039,6 +1041,7 @@ Sources: 1130. Passage ranges: 149060.
 | [Act of 2 May 2019 on various tax provisions 2019-I as published in the Belgian Official Gazette of 15 May 2019 (numac 2019012436, p. 46579), Gazette text](sources/various-tax-provisions-act-2019-05-02-gazette.md) | VERIFIED | EXTRACTED | 57 |
 | [Act of 27 June 2021 on various tax provisions and amending the anti-money-laundering Act of 18 September 2017, Justel text](sources/various-tax-provisions-act-2021-06-27.md) | VERIFIED | EXTRACTED | 161 |
 | [Act of 10 February 2026 with various provisions on VAT (amends the e-invoicing act)](sources/vat-act-2026-02-10.md) | VERIFIED | EXTRACTED | 39 |
+| [VAT Code art. 19 (use for own purposes and works in immovable property treated as services), FisconetPlus](sources/vat-code-art-19.md) | VERIFIED | EXTRACTED | 29 |
 | [VAT Code, art. 48 (revision of deductions), FisconetPlus](sources/vat-code-art-48.md) | VERIFIED | EXTRACTED | 28 |
 | [VAT Code, art. 49 (royal decrees on deduction and revision), FisconetPlus](sources/vat-code-art-49.md) | VERIFIED | EXTRACTED | 9 |
 | [VAT Code art. 53 (incl. para. 2bis structured electronic invoices), FisconetPlus](sources/vat-code-art-53.md) | VERIFIED | EXTRACTED | 81 |
