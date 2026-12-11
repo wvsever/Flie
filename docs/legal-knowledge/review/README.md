@@ -27,6 +27,8 @@ Follow the ordered tickets in the implementation plan. Existing research generat
 
 ## Follow-up findings
 
+- [Seven-record independent follow-up](independent-followup-2026-12-11.md): five additional corrections and two reconciled with the more recent main versions; final review pending.
+
 - [Independent spot-check, 11 December 2026](follow-up-2026-12-11.md): four records requiring targeted verification and improvement under their existing factory claims; not gate attestations.
 
 ## Tooling
