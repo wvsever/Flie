@@ -6857,6 +6857,32 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'd41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51',
   },
   {
+    id: 'pc124-cao-2014-06-12-wage-supplements',
+    title:
+      'PC 124 collective agreement of 12 June 2014 on wage supplements (123049/CO/124): special and unhealthy works, shift work and work outside normal day hours; in force 1 July 2014, replacing chapters 10, 12 and 13 of the 2011 conditions agreement (art. 8), deposited text',
+    url: 'https://public-search.werk.belgie.be/website-download-service/joint-work-convention/124/124-2014-008250.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'b47a1759633f5867fef72524168c8c2c477a93012f07944e56ce25968e2aa550',
+  },
+  {
+    id: 'pc124-wage-supplements-cao-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on wage supplements (123049/CO/124), as published in the Belgian Official Gazette of 6 May 2015, second edition, pp. 24699 to 24703, numac 2015200998 (excerpt: PDF pages 35 to 39)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2015/05/06_2.pdf#Page35',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '9af05ca8863ffb8a9d5c87dd47455e8e3f894d3dbc41d49217a751df7939465f',
+    excerptOf: {
+      originalSha256: 'b1279001d7d1eb095b6d471e8d74be9e2a484851a80332c112f403eb9185e267',
+      pages: '35-39',
+    },
+  },
+  {
     id: 'pc124-cao-2023-06-26-working-time-organisation',
     title:
       'PC 124 collective agreement of 26 June 2023 amending agreements on working-time organisation',

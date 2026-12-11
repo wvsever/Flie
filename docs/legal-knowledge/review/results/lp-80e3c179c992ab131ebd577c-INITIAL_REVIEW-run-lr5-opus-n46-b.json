@@ -1,0 +1,756 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-80e3c179c992ab131ebd577c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n46-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "31e39fd5e30ff315721916bd8cc427156d68001f",
+  "startedAt": "2026-12-11T04:19:14Z",
+  "completedAt": "2026-12-11T04:23:30Z",
+  "assigned": [
+    "lk-7e43de17-2561-432b-b438-a77f016a5a3d",
+    "lk-88086299-df3e-4dad-bac4-7b5dd048826b",
+    "lk-980b24a1-2a8e-4202-8cee-cfe65f348610",
+    "lk-ab74e578-43fc-44f6-b51e-9255bb0d2cf7",
+    "lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53",
+    "lk-b426181c-df27-4fe4-ab00-f89406c6d538",
+    "lk-c31dec2d-91cf-478a-9747-2b3d679f0e55",
+    "lk-e15ee799-de6a-4478-8180-d32db1a8cf9e",
+    "lk-e79dfb09-4500-4353-9a5f-ac5a85a125a4",
+    "lk-f9b11850-9934-406e-999a-b3d6aba92c56"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7e43de17-2561-432b-b438-a77f016a5a3d",
+      "inputSha256": "467bb7d2cca5d1decbe74e52e87dcd89521b82fe02500741f996b06d02658af2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eef3771984463551c03ab672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e4ca40d36f39d802880912a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17881dc80a0a02a7e6d4c7a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f7b443cc2fdffdc8cd18b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fb7d284a495a802198491a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69fe3e9e0e4319bac229fec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ebe6be4272acfa6802767ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb4f4878b6e00b444138bc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53ed9a995914087194b61d69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "467bb7d2cca5d1decbe74e52e87dcd89521b82fe02500741f996b06d02658af2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Arts. 29, 30 § 2, 32 and 33 § 1 read in both languages; art. 40 § 1 (structural recognition, VDAB/Forem/etc.) checked in the PDF. Art. 33 § 2 confirms that only digital trainings meeting the chapter's conditions get the art. 38-39 interventions. The 2026 extension changes only art. 82 § 1 and adds art. 42/1; arts. 29-33 sit in Title III chapter 2, so they are fixed-term to 31 December 2026."
+    },
+    {
+      "propositionId": "lk-88086299-df3e-4dad-bac4-7b5dd048826b",
+      "inputSha256": "eb82ac5473195a8f0c561b67abd301fc914bcca2a988fc6cde576749a0b367f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the separate agreement on employment or training premiums of art. 62 § 1 was not identified and not read. A likely candidate is archived: the PC 124 agreement of 26 June 2023 on the training premium (181720/CO/124, source pc124-cao-2023-06-26-training-premium), whose chapter 2 grants Constructiv premiums to workers for basic, Saturday and evening training. It was not examined, and art. 62 § 2 (workers get no such premiums for training days under Title III chapter 2) is not mentioned although it frames the non-cumulation rule. The core rule of art. 62 § 3 is correctly stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Name 181720/CO/124 as the probable art. 62 § 1 agreement (archived, extended to 31 December 2026 by art. 6 of 198497/CO/124) or state why it is not, and mention art. 62 § 2 as context.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim says the fixed-term parts were extended to 31 December 2026 but its only evidence (e9) is the original art. 82 § 1 ending 31 December 2024; the extension is only described in a limitation. Verified against the archived extension: art. 4 § 2 of 198497/CO/124 replaces art. 82 § 1 with an end date of 31 December 2026 and art. 4 § 1 only adds art. 42/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Cite in the timing claim the extension passage (pc124-training-extension-cao-2026-02-05-binding-2026-08-27, art. 2 § 3 p-2c100c88cccbc40878edc7d1, or better art. 4 § 2 p-6e3e2857f626a447929f0a1b which replaces art. 82 § 1 with an end date of 31 December 2026) instead of relying on the limitation text.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8753e065b64a9ad6903795aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7fc84102933a3948a1111c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57322cd80af73a590db0f59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1d1d62079cd7d9b69906056",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e341f6ed237686f61fb2bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f849a4699c3a027341e84f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0cf04c5a4c5e83d7d9be0f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c35714797f77995720b5c52e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1674c477262a19cf2ed8a9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-555e421c80be5b00d277b00b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-780f33dd47da25458de9aefa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text.",
+        "Recovery Act of 22 January 1985, chapter IV section 6 (paid educational leave) and its regional successors (Flemish training leave, Walloon and Brussels CEP rules): not archived; the minimum duration referred to by arts. 38-39 was not checked."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "eb82ac5473195a8f0c561b67abd301fc914bcca2a988fc6cde576749a0b367f3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Art. 62 § 3 (Title IV chapter 1, fixed-term) entailed in both languages; EUR 25 per hour of art. 38 § 2 correct, with debtor exclusion in art. 38 § 3. Extension texts 194542, 197114 and 198497 checked: none changes arts. 38, 39 or 62."
+    },
+    {
+      "propositionId": "lk-980b24a1-2a8e-4202-8cee-cfe65f348610",
+      "inputSha256": "5912a496c39f5d650008e59cccd300d19dc0696d861798f0c9775a70aee4e7b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The record combines the mentor's duty (art. 48 § 1) with two separate employer duties (art. 48 § 2: same workplace; replace a mentor absent more than six continuous weeks and inform Constructiv). The replacement duty is a separate obligation with its own trigger, recorded as a 'condition'. Content is correct, including the erratum's Dutch correction to 'meer dan zes weken'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Either split the mentor duty and the employer duties, or move the replacement duty from conditions into the action text with the employer as actor and the >6 continuous weeks absence as its trigger.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4e8b006b9176edf44b0bbd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40f80d4047e43b653c037575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e70c505d1ebf27a9aeb4366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3550d1190688d5db423e9fb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3b4cb9c00da0c05eb9edbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56375bf9e2c1c74657e012ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "5912a496c39f5d650008e59cccd300d19dc0696d861798f0c9775a70aee4e7b7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Erratum applied correctly to the Dutch text; French already reads 'plus de 6 semaines'. Open-question row 32 concerns only the historical 2021 agreement."
+    },
+    {
+      "propositionId": "lk-ab74e578-43fc-44f6-b51e-9255bb0d2cf7",
+      "inputSha256": "6220d0d9ddeccd09e6c0aca5f0d58a86a2499d5e178f9ed86f64438dc21738e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e9409f33cbe076d65b62b5ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d87d4aada5ae01d33d9bd49d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3f45edcd44a48d541398ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d31e7c07ee34d06eeeadc61c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "6220d0d9ddeccd09e6c0aca5f0d58a86a2499d5e178f9ed86f64438dc21738e7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Art. 54 §§ 1-2 maxima 3 and 9 verified in both languages; art. 53 programme condition correct; 'may at most' modality correct."
+    },
+    {
+      "propositionId": "lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53",
+      "inputSha256": "aed474cb485767c5179dcf14a30139aebee1993498f80310fba2af956d30c8d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions are empty. Art. 40 § 1 makes every art. 38-39 intervention conditional on training organised by a centre with structural sector recognition (VDAB, Forem, Bruxelles-Formation, Arbeitsamt, Construcity.Brussels, IFAPME, SYNTRA, EFPME, IAWM, Embuild, Bouwunie, FEMA) or, under art. 40 § 3, a Constructiv-recognised centre; art. 39 § 1 makes recognition subject to ratification by the joint committee; art. 39 §§ 5-6 say that without the reimbursement-subrogation system the employer applies to the regional administration and Constructiv pays nothing, and that the employer may choose either route. These prerequisites bear on eligibility for the supplement and are not mentioned (only the debtor exclusion of art. 39 § 2 is).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add the art. 40 §§ 1 and 3 recognised-centre condition and the art. 39 §§ 5-6 alternative route as conditions or limitations, citing the corresponding passages of pc124-cao-2023-06-26-training-employment.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3ccc7cfe269fd3ef564b407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-407bcc81d3453d91aa373f0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-667fd16a1864ca87c06e47f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a359b4496003d383c565090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a5b15597b801928e62f343a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text.",
+        "Recovery Act of 22 January 1985, chapter IV section 6 (paid educational leave) and its regional successors (Flemish training leave, Walloon and Brussels CEP rules): not archived; the minimum duration referred to by arts. 38-39 was not checked."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "aed474cb485767c5179dcf14a30139aebee1993498f80310fba2af956d30c8d6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Art. 39 §§ 3-4 entailed in both languages: in-company training excluded, supplement = difference between regional intervention and EUR 15, paid at final settlement before end of the quarter after the 1 September-31 August period. The sign ambiguity is correctly flagged as a limitation."
+    },
+    {
+      "propositionId": "lk-b426181c-df27-4fe4-ab00-f89406c6d538",
+      "inputSha256": "7cde1f9591d1104af3df2ca07f8eff029646c5199489939205aae455e804626f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-25e088715bef206eaaddba10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87364401f58e911993b397b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fb7d284a495a802198491a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-177ed527e5742e84cee5e772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eef3771984463551c03ab672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "7cde1f9591d1104af3df2ca07f8eff029646c5199489939205aae455e804626f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Art. 27 definition, 20-participant cap and art. 28 two-hour minimum verified; art. 20 § 2 (4 to 140 hours) checked in the PDF, so 'derogation from the 4-hour minimum' is correct."
+    },
+    {
+      "propositionId": "lk-c31dec2d-91cf-478a-9747-2b3d679f0e55",
+      "inputSha256": "13a7a6cd47fb25f2a5f75978b40515a5028c537ba6f30a06c508804c0b291d94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fe705578bd3ff753e5f654f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5681b932c8176face94b4ec8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c7b8a0ff32d6c0975115112",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3550d1190688d5db423e9fb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "13a7a6cd47fb25f2a5f75978b40515a5028c537ba6f30a06c508804c0b291d94",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Art. 47 § 1 alternatives (8-hour Constructiv-recognised pedagogical training OR validation title OR teaching diploma) correctly read as OR; art. 47 § 2 employer exception correct."
+    },
+    {
+      "propositionId": "lk-e15ee799-de6a-4478-8180-d32db1a8cf9e",
+      "inputSha256": "7195c52dd2e0c736ced6b686f730929c3cca2f22dc310ea0ad305207661b1004",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The extension to 31 December 2026 is asserted but the timing claim cites only the original art. 82 § 1 end date (e7, 31 December 2024). Verified against the archived extension: art. 4 § 2 of 198497/CO/124 sets the end at 31 December 2026 and leaves art. 54 unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Cite in the timing claim the extension passage (pc124-training-extension-cao-2026-02-05-binding-2026-08-27, art. 2 § 3 p-2c100c88cccbc40878edc7d1, or better art. 4 § 2 p-6e3e2857f626a447929f0a1b which replaces art. 82 § 1 with an end date of 31 December 2026) instead of relying on the limitation text.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d31e7c07ee34d06eeeadc61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1f6ab38ed1a1124151de6cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c7b8a0ff32d6c0975115112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe705578bd3ff753e5f654f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5681b932c8176face94b4ec8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78a71a83cdbefd7dd0a3fb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d87d4aada5ae01d33d9bd49d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a293d3b0c9d6abdd33584d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text.",
+        "Act of 4 January 1974 / royal decree of 18 April 1974 on 'normal wage': not read, as the proposition itself states."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "7195c52dd2e0c736ced6b686f730929c3cca2f22dc310ea0ad305207661b1004",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Art. 54 § 3 normal wage at employer's charge entailed; art. 46 §§ 1-2 (12 months, minimum 80 in-company hours) correct. Art. 45: the track applies by agreement of the parties, which the actor wording covers."
+    },
+    {
+      "propositionId": "lk-e79dfb09-4500-4353-9a5f-ac5a85a125a4",
+      "inputSha256": "a49f275864407f1b514fe381a8d50d98b55a8537a57ae77b3c39345b84de2f8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation records a difference between the risk-groups agreement in force (art. 27 premium only for growth-job contracts concluded 1 January 2023-31 December 2024; extensions 194542 and 195667 replace only art. 34 first paragraph, verified) and Constructiv's guidance page (EUR 1,000 per hired worker without a date limit). The proposition correctly keeps the instrument as the default and does not treat guidance as law, but this conflict, which affects the scope of the art. 55 non-cumulation exception, is not recorded in the open-question register (no entry found under Q-e694eb3e or elsewhere), contrary to D-047877e9.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "Record the law-versus-guidance difference once in the open-question register (both readings, sources, default = art. 27 as in force) and link it from this proposition and lk-56491fea; or note why it changes no Flie behaviour and record it as documentation only.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The extension of art. 55 to 31 December 2026 is asserted but the timing claim cites only the original art. 82 § 1 end date (e9). Verified: art. 4 § 2 of 198497/CO/124 replaces art. 82 § 1 with an end date of 31 December 2026; art. 55 is unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Cite in the timing claim the extension passage (pc124-training-extension-cao-2026-02-05-binding-2026-08-27, art. 2 § 3 p-2c100c88cccbc40878edc7d1, or better art. 4 § 2 p-6e3e2857f626a447929f0a1b which replaces art. 82 § 1 with an end date of 31 December 2026) instead of relying on the limitation text.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d31e7c07ee34d06eeeadc61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a293d3b0c9d6abdd33584d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43ad716e96479a11d93bdd36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d87d4aada5ae01d33d9bd49d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c4916a697ae1524159d220e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5548ed66abf404f0b8428dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4bf6ce8ecb5e36c7e7c84d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "a49f275864407f1b514fe381a8d50d98b55a8537a57ae77b3c39345b84de2f8d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Art. 55 premium, 13th-month timing, pro rata on early departure and non-cumulation with risk-groups art. 27 verified; risk-groups art. 34 and extension 195667 art. 3 checked; art. 32 of the 1968 Act retroactivity cap checked in the archived text."
+    },
+    {
+      "propositionId": "lk-f9b11850-9934-406e-999a-b3d6aba92c56",
+      "inputSha256": "a59cf59da610869270f0d1bb4fa0ff9198b7961436b0387d2926a6d9f8e30013",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dfb4f4878b6e00b444138bc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cef2d828418dbf6257b785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ebe6be4272acfa6802767ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17881dc80a0a02a7e6d4c7a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dac5eb6c15a6c2c38837a111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44f849a4699c3a027341e84f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding: not archived, so the binding status and annexed wording (including whether the registry erratum is reflected) of the 2023 agreement itself were not checked against a Gazette text."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "a59cf59da610869270f0d1bb4fa0ff9198b7961436b0387d2926a6d9f8e30013",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of 181689/CO/124 applies it to employers and blue-collar workers of companies under Joint Committee 124 (construction); the fixed-term part (Title III chapters 2-6, Title IV) runs to 31 December 2026 by art. 4 § 2 of the generally binding agreement 198497/CO/124 (royal decree of 27 August 2026, Gazette 21 September 2026).",
+        "blind": true
+      },
+      "notes": "Art. 31 derogation from art. 36 verified; Checkin@Learning correctly kept distinct from Checkinatwork/CIAW."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; warnings only, none for this package's propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6235 records, 153 edges: 0 errors, 2 warnings (not in this package), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "notes": "Blind initial review. All ten propositions rest on 181689/CO/124 arts. 27-62 (Title III chapters 2 and 5, Title IV chapter 1: fixed-term) extended to 31 December 2026 by 198497/CO/124 (generally binding, royal decree of 27 August 2026), which only replaces art. 82 § 1 and adds art. 42/1. No successor from 1 January 2027 is archived; the propositions say so. No DEPENDS_ON/EXCEPTION_TO/DEFINES edges, so no dependency digests."
+}

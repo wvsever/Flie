@@ -1,0 +1,614 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f19d2c230634326a0c539b4d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-f19d",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7ac0ca317750ecbbbc8c9a234e0ff5b611d7f2dd",
+  "startedAt": "2026-12-10T21:49:04Z",
+  "completedAt": "2026-12-10T21:53:07Z",
+  "assigned": [
+    "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d",
+    "lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb",
+    "lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f",
+    "lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47",
+    "lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531",
+    "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+    "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
+    "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5",
+    "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8",
+    "lk-ffc013b2-8064-498f-a437-0b4dacf3c525"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d",
+      "inputSha256": "4105f82e64a0b8008784e065531742a1b9365308c67b62df432b1143efbe5d58",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[reviewer a, f1] Art. 24 section 1 is passive ('worden ... geregistreerd'); the natural person is whose presence is registered, not the sole duty-bearer. Social Penal Code art. 137/3, 1 (programme-act-2022-12-26 p-3763d4943f490eacf25d3347) punishes contractors and subcontractors for breaching art. 24, and the persons' own duty is in art. 38.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the actor as: the registration concerns each natural person of art. 23 at the workplace; responsibility for the registration rests on contractors and subcontractors (arts. 34-36, sanctioned via art. 137/3) and on the persons themselves under art. 38.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified: art. 24 section 1 is passive; Social Penal Code art. 137/3, 1° (inserted by art. 41, p-3763d4943f490eacf25d3347) punishes contractors and subcontractors and their appointees or agents for breaching art. 24; art. 38 (p-5b3e6ec1dcce75a07c447afe) holds the person's own duty. Actor rewritten accordingly with new evidence e5 and e6.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "p-3763d4943f490eacf25d3347",
+            "p-5b3e6ec1dcce75a07c447afe"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[reviewer b, f1] Art. 24 section 1 is worded passively ('worden ... geregistreerd'); it does not put the duty on the natural person. Social Penal Code art. 137/3, 1 deg. (inserted by art. 41, passage p-3763d4943f490eacf25d3347; consolidated text page 77) punishes contractors and subcontractors, their appointees or agents, for breaching art. 24; the natural person's own registration duty is art. 38, sanctioned separately at level 1 under art. 137/4. Naming 'each natural person' as the actor of this obligation misattributes the duty-bearer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: each contractor and subcontractor (and their appointees or agents) at a workplace where cleaning and/or maintenance activities are carried out, responsible under art. 24 as sanctioned by Social Penal Code art. 137/3, 1 deg.; state that the natural persons of art. 23 are the subjects whose presence and rest breaks are registered, and refer to art. 38 for their own duty.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Actor is now the contractors and subcontractors and their appointees or agents (art. 137/3, 1°, e5); the natural persons of art. 23 are stated as the subjects whose presence is registered, with their own duty under art. 38 (e6).",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e6",
+            "p-3763d4943f490eacf25d3347",
+            "p-5b3e6ec1dcce75a07c447afe"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f2] The composition of the registration system (art. 24 section 2) is a definition of the 1 deg. route, not a condition of the obligation; and for persons of art. 23, 2 deg. and 3 deg. art. 38 second paragraph (as replaced by the Act of 16 March 2026) and RD 15 May 2024 arts. 1 and 2 require arrival and departure, not start, end and breaks.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 24 section 2 composition to a limitation or definition note, and add a limitation that for art. 23, 2 deg. and 3 deg. persons the registered data are arrival and departure (art. 38 second paragraph; RD 15 May 2024 art. 2, 3 deg.).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Partly: added a limitation that art. 38 second paragraph (p-5b3e6ec1dcce75a07c447afe, as replaced by the Act of 16 March 2026) requires arrival and departure for art. 23, 2° and 3° persons. The art. 24 section 2 composition is left as a condition; moving it changes no claim.",
+          "resolutionEvidence": ["p-5b3e6ec1dcce75a07c447afe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7148898fa1096b613572df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Actor changed from the natural person to the contractor chain (art. 137/3, 1°); art. 38 arrival/departure limitation added. Formal review set to null.",
+      "outputSha256": "b53537ba1936df6cae34461ad7f723ccced7c21068118a3a6aed0b875bef3275",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb",
+      "inputSha256": "c5c579d32194d06d817ff06fbdb6b3286e5b60d6d1803180309267e62f21e10c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[reviewer a, f1] The actor lists the contractor personally performing cleaning/maintenance (e4, art. 37 fourth paragraph), but the action omits its duty: it bears responsibility for a registration means compatible with the device at the workplace.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the action: a contractor who personally performs cleaning/maintenance activities is responsible for its own registration means compatible with the device at the workplace (art. 37 fourth paragraph); cite e4.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer a, f2] The compatibility decree is archived: cleaning-attendance-royal-decree-2024 executes art. 37 fifth paragraph (title p-dbf311161c031ea68e7eb3f6), and its art. 12 (p-971fc297d1ed247a2000ce8d) requires each person of art. 23, 1 g), 2 and 3 to inform its co-contractor contractually of the usable registration means and requires the device to accept the means of RD art. 5, 1, 2, 4 and 5. The proposition does not point to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation citing cleaning-attendance-royal-decree-2024 art. 12 (passage p-971fc297d1ed247a2000ce8d) as the implementing compatibility rule, in force 1 September 2024.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] The compatibility decree exists: RD 15 May 2024 art. 12 (executing art. 37 fifth paragraph) requires every person of art. 23, 1 deg. g), 2 deg. and 3 deg. to inform its co-contractor contractually of the types of registration means of art. 5 usable at the workplace, and requires the device to accept the means of art. 5, 1 deg., 2 deg., 4 deg. and 5 deg. The proposition still says only that compatibility 'is defined by royal decree'. Also, the action omits art. 37 fourth paragraph (contractor personally performing work bears responsibility for its own compatible means) although the actor names it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Add a limitation citing cleaning-attendance-royal-decree-2024 art. 12 for what compatibility means and the contractual information duty; add art. 37 fourth paragraph to the action text.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[reviewer b, f2] Three duties with different actors (employer art. 37 first paragraph, sanctioned by SPC 137/3 2 deg.; contractor/subcontractor art. 37 second to fourth paragraphs, 137/3 1 deg.; user under art. 39) are combined. Each is accurately stated, so this is not material, but separate propositions would map cleanly onto the sanction provisions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Consider splitting into employer, contractor/self-employed and temporary-work-user propositions when next edited.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No change; only MINOR findings (if any), left OPEN.",
+      "outputSha256": "c5c579d32194d06d817ff06fbdb6b3286e5b60d6d1803180309267e62f21e10c"
+    },
+    {
+      "propositionId": "lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f",
+      "inputSha256": "8ae3297b10df7cf7ae7038b2ed3622de872e1cab7b4866477653705b731d2820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[reviewer b, f1] The controller designation of RSZ and FPS Employment is in art. 26 second paragraph (passage p-800d66ec6630d5f01c97a0a1), which is not cited; e1 (art. 27 first paragraph) states only the purposes. The consultation and correction condition is implemented by RD 15 May 2024 art. 11 (secured RSZ application; correction requests with supporting evidence), not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add evidence from p-800d66ec6630d5f01c97a0a1 ('zijn de verwerkingsverantwoordelijken') for the actor, and a limitation citing cleaning-attendance-royal-decree-2024 art. 11 for the consultation and correction arrangements.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e3d089523667a473a77568f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba36c733b0f14bc12229e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3cbc17791b078651095c489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a8443e6251bdc6c9a52069",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-800d66ec6630d5f01c97a0a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16239fa7e5b7dacb5f8046a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df98e0635a0002978e29035e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f456e99a9c83b409c09799f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Law of 30 July 2018 on data protection, arts. 36-37 (referred to by art. 32; not opened)"
+      ],
+      "notes": "No change; only MINOR findings (if any), left OPEN.",
+      "outputSha256": "8ae3297b10df7cf7ae7038b2ed3622de872e1cab7b4866477653705b731d2820"
+    },
+    {
+      "propositionId": "lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47",
+      "inputSha256": "aeee33a8440e8403901ac6b492022a10f395376b118049aaf3e729c001603404",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "[reviewer b, f1] The commencement question is already the closed open question Q-89d39355-56ff-4e16-8cec-2414df53de89 (owner decision; RD 15 May 2024 read, art. 13 sets only the decree's own entry into force on 1 September 2024 and no date for the chapter). Linking it would avoid reopening the point.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a short limitation referencing Q-89d39355-56ff-4e16-8cec-2414df53de89.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added a limitation linking closed question Q-89d39355-56ff-4e16-8cec-2414df53de89 and owner decision D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8b8a222afec5e26b0043760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27cb870173d7974c2e43d2a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5e583ca1e33c8240bfec05",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ca209c82208d6c4c58feabfc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Limitation linking Q-89d39355 and D-f3eae8fb added. Formal review set to null.",
+      "outputSha256": "2c85b433c07ee953011a25d0610768cb4cb3f8435a688e05179328a9e0333381",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531",
+      "inputSha256": "79b003ee17615271fe1fcae0924f1e196cbe876f87d04456a379cdab57ccc73a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bfc0831ceebbe3c3c790cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No change; only MINOR findings (if any), left OPEN.",
+      "outputSha256": "79b003ee17615271fe1fcae0924f1e196cbe876f87d04456a379cdab57ccc73a"
+    },
+    {
+      "propositionId": "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+      "inputSha256": "77f67eaa5bfb7968e9d546253438a8bab7a4f22ddf21ecf391258d2950bb9d5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6db135e4eb3f35149dec6fb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c15ba6bd7cd876368ff73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b16239fa7e5b7dacb5f8046a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No change; only MINOR findings (if any), left OPEN.",
+      "outputSha256": "77f67eaa5bfb7968e9d546253438a8bab7a4f22ddf21ecf391258d2950bb9d5b"
+    },
+    {
+      "propositionId": "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
+      "inputSha256": "c8225c9f6debb9fafd28da7db11379568b84bd4f42d173e6c20aba52fb5b1427",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[reviewer a, f1] The limitations are a chain of self-correcting cross-checks: the 2026-12-08 line says neither the 1952 surcharge Act nor the Act of 16 March 2026 is archived, and the round L/M/N lines and later corrections supersede this and each other. The final content (verified: subcontracting-act-2024-05-15 art. 45 amounts EUR 10-100 / 200-2,000 / 100-1,000; consolidated art. 101 EUR 80-800 / 1,600-16,000; art. 137/4 annotation in p-4bf3b5a5ab08ff3195a6f141) is accurate, but the stale statements remain readable as current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Consolidate the sanction-amount limitations into one current statement (art. 101 versions by period, surcharge factor stated only in parliamentary documents, commencement 1 September 2026 via the Acts of 29 February 2024 as amended on 30 March 2026, no payable amount to be displayed) and drop the superseded 'not archived' wording.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The eleven superseded cross-check lines on art. 101 amounts, surcharges and the art. 137/4 amendment are consolidated into two current statements built only from facts the earlier lines recorded with their passages; claims, evidence and conclusions unchanged.",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "p-d65a1f4731be8238e6669c1e",
+            "p-5ed616d21d3cf9c0e780426d",
+            "p-739c3b86722262f5c7dc1e2f",
+            "p-4bf3b5a5ab08ff3195a6f141"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[reviewer b, f1] The limitations keep superseded statements next to their corrections: the line '(corrected after the Fable review of 2026-12-08)' says neither the Act of 5 March 1952 nor the Act of 16 March 2026 is archived; the round L line says the 1 September 2026 date rests only on Justel annotations; the round M and N lines say the Act of 30 March 2026 is not archived or that its commencement is not stated. Later lines correct each, but a reader must reconcile eleven lines to learn the current position. Core claims (level 3 for arts. 24, 34, 35, 36, 37 second to fourth paragraphs and 37 first paragraph; level 1 under art. 137/4; per-person multiplication only for 137/3) match the consolidated Social Penal Code page 77, including the art. 36 amendment of 16 March 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Consolidate the amount and surcharge lines into one current statement (art. 101 amounts by period, surcharge factor stated only in parliamentary documents, which version applies unsettled, do not display a payable amount) and drop the superseded statements.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same consolidation; the stale statements (1952 Act and Act of 16 March 2026 not archived, date resting on annotations only, Act of 30 March 2026 not archived) are gone.",
+          "resolutionEvidence": [
+            "e2",
+            "e4",
+            "e5",
+            "p-439bc5a4d1330db3b847801d",
+            "p-556916083d80ee6504a7be6c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3763d4943f490eacf25d3347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d806d6b42985933bebc89ba2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Stale limitation lines consolidated into two current statements; no claim changed. Formal review set to null.",
+      "outputSha256": "c43763b9f3f87910ad79fc086cc2de748652f1d6a3eb41edfc29d509fc26eace",
+      "changeKind": "STALE_LIMITATION"
+    },
+    {
+      "propositionId": "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5",
+      "inputSha256": "71c51f3cee1671bc9e79884f610fd2d89c59b1014df8baa06e48351de6dfbcc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c15ba6bd7cd876368ff73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No change; only MINOR findings (if any), left OPEN.",
+      "outputSha256": "71c51f3cee1671bc9e79884f610fd2d89c59b1014df8baa06e48351de6dfbcc5"
+    },
+    {
+      "propositionId": "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8",
+      "inputSha256": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[reviewer b, f1] Scope depends on the activity being subject to an art. 30bis section 7 declaration, and the limitations give RSZ's EUR 30,000 / 5,000 thresholds. Art. 49 of the same Act (passage p-27cb870173d7974c2e43d2a2, as amended by the Act of 5 November 2023) adds to art. 30bis section 9 that the possible limitation of section 7 does not apply to cleaning and/or maintenance activities, and art. 52 brings art. 49 into force 'op de datum die de Koning bepaalt'. No commencement is recorded. When it takes effect the thresholds stop limiting this scope; the proposition does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: programme-act-2022-12-26 art. 49 would remove the art. 30bis section 9 limitation of section 7 for cleaning and/or maintenance activities, in force on a date set by the King (art. 52); no commencement decree archived; until then the thresholds read with royal-decree-2007-12-27 art. 31 apply.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7d96bbf0b5867d464604d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 19 section 2 (not archived)",
+        "VAT Code art. 19 section 2, 2 deg., third paragraph (not archived; part of the art. 22, 2 deg. definition)"
+      ],
+      "notes": "No change; only MINOR findings (if any), left OPEN.",
+      "outputSha256": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3"
+    },
+    {
+      "propositionId": "lk-ffc013b2-8064-498f-a437-0b4dacf3c525",
+      "inputSha256": "9392c65e0add35c5371d3b407c5f60598b4149d3d618bf60e0f5eb7368f046f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer a, f1] Art. 45 (new art. 164 second paragraph of the 1989 Act) lets a presence registration system replace the art. 160 document only 'Onder de hierboven bedoelde voorwaarden', i.e. the art. 164 first paragraph conditions (programme-act-1989-12-22 p-fb0d4c05eddcce966b496d2d): the system holds identity, daily start/end and rest breaks recorded at the moment they occur and the period; it keeps the data for the period and is consultable by the part-time worker and inspectors under art. 166; data kept under arts. 167-168; union delegation can exercise its powers (CAO no. 5). The proposition states the replacement as conditional only on storage in the RSZ database.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition for the art. 164 replacement: the art. 164 first paragraph conditions a) to d) also apply (content recorded in real time, consultation by the worker and inspectors under art. 166, retention under arts. 167-168, union delegation powers), citing programme-act-1989-12-22 passage p-fb0d4c05eddcce966b496d2d, besides storage in the RSZ database of art. 24 section 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 45 (p-6d311cecdd0f71971e2263d6) inserts art. 164 second paragraph 'Onder de hierboven bedoelde voorwaarden ...', and programme-act-1989-12-22 art. 164 (p-fb0d4c05eddcce966b496d2d) sets the cumulative conditions a) to d). The condition is split per article; the art. 164 condition now requires storage in the RSZ database and conditions a) to d), with new evidence e7 to e12 quoting art. 45 and art. 164 a) to d).",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-6d311cecdd0f71971e2263d6",
+            "p-fb0d4c05eddcce966b496d2d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] Art. 164 second paragraph of the Programme Act of 22 December 1989 (inserted by art. 45, passage p-6d311cecdd0f71971e2263d6) lets the presence registration system replace the art. 160 document only 'Onder de hierboven bedoelde voorwaarden', i.e. the cumulative conditions of art. 164 first paragraph a) to d): the system holds per worker identity, daily start and end of work and rest breaks recorded as they occur, and the period; the data are kept for the period and can be consulted by the part-time worker and the inspectors under art. 166; they are kept under arts. 167 and 168; and the union delegation can exercise its powers under CAO no. 5 (programme-act-1989-12-22 art. 164, read in the archive). The proposition's condition requires only that the data are stored in the RSZ database, which overstates the exemption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Split the condition per article: art. 157 (data of the first paragraph in the RSZ database and the contract copy or extract presentable electronically without delay); art. 159 third paragraph (data of the second paragraph in the RSZ database); art. 164 (data of the first paragraph in the RSZ database AND the conditions a) to d) of art. 164 first paragraph). Cite programme-act-1989-12-22 art. 164 for a) to d).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction, done as proposed: three conditions, one per article (art. 157 with e1 and e5; art. 159 with e2 and new e6 from p-70d7191bfc0011badab1e12c; art. 164 with storage plus conditions a) to d), e3 and e7 to e12).",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-70d7191bfc0011badab1e12c",
+            "p-fb0d4c05eddcce966b496d2d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[reviewer b, f2] Art. 169 section 1 assimilates the database to the art. 160 document 'voor de toepassing van deze afdeling' only; the action should keep that limit so it is not read as a general equivalence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add 'for the application of that section (part-time work control) of the 1989 Act' to the assimilation clause.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The action now limits the assimilation to the application of the section of the 1989 Act to which the articles belong ('voor de toepassing van deze afdeling', e4).",
+          "resolutionEvidence": ["e4", "p-63bfc0831ceebbe3c3c790cf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d806d6b42985933bebc89ba2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d7191bfc0011badab1e12c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d311cecdd0f71971e2263d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bfc0831ceebbe3c3c790cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex model of the royal decree of 8 March 1990 (Gazette copy not extracted)",
+        "Collective labour agreement no. 5 of 24 May 1971 (referred to by 1989 Act art. 164 d); not opened)"
+      ],
+      "notes": "Condition split per article; art. 164 replacement now carries art. 164 first-paragraph conditions a) to d); assimilation limited to that section. Formal review set to null.",
+      "outputSha256": "1d8c53c7f678cef0e3e3ca76ce6407b5452b709957a63ec28ed5cfe02cf74375",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; 6183 propositions; the four touched records validate"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "0 errors, 0 warnings, 0 dependency cycles, 0 unresolved dependencies"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

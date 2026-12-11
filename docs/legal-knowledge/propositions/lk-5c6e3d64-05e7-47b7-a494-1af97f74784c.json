@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-5c6e3d64-05e7-47b7-a494-1af97f74784c",
   "kind": "financial",
-  "title": "PC 124 driver allowance: a worker driving colleagues outside working hours in an employer vehicle gets EUR 0.1579/km from the first km for the whole journey; two drivers if a trip exceeds 2 hours; other drivers get the passenger rate",
+  "title": "PC 124 driver allowance: a worker driving colleagues outside working hours in an employer vehicle gets EUR 0.1579/km from the first km for the whole journey, in effect since 1 May 2020; drivers who do not drive staff get the passenger rate",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -25,16 +25,6 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "allowance as lump-sum compensation. That allowance is equal to EUR 0,1579 per kilometre actually"
-    },
-    {
-      "id": "e3",
-      "sourceId": "fps-employment-posting-sheet-pc124-en",
-      "sourceSha256": "3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072",
-      "passageId": "p-7ebbe87a3f17046b8c70091a",
-      "versionId": "",
-      "versionStart": "",
-      "versionEnd": "",
-      "quote": "If the travel time per trip exceeds 2 hours, there must be two drivers."
     },
     {
       "id": "e4",
@@ -67,14 +57,54 @@
       "quote": "réellement parcouru dès le premier kilomètre. Les défraiements de frais existants, au moins"
     },
     {
-      "id": "e7",
-      "sourceId": "fps-employment-posting-sheet-pc124-fr",
-      "sourceSha256": "34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1",
-      "passageId": "p-cfd84dab69d816a1898a07fc",
+      "id": "e8",
+      "sourceId": "pc124-cao-2019-09-30-travel",
+      "sourceSha256": "8a2a95b41f3dedf42a963ae9ab1075d7c4e1ce3fdac0b5c8c6cdf91b38ef4d7f",
+      "passageId": "p-ad7d129ea825d1542ad3d7ff",
       "versionId": "",
       "versionStart": "",
       "versionEnd": "",
-      "quote": "Si, par déplacement, le temps de parcours dépasse 2 heures, il doit y avoir deux chauffeurs."
+      "quote": "à € 0,1579 par kilomètre réellement parcouru dès"
+    },
+    {
+      "id": "e9",
+      "sourceId": "pc124-cao-2019-09-30-travel",
+      "sourceSha256": "8a2a95b41f3dedf42a963ae9ab1075d7c4e1ce3fdac0b5c8c6cdf91b38ef4d7f",
+      "passageId": "p-3c723f2d0ab71b83977b92d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l'article 5, § 5, ne prend effet qu'à l'entrée en"
+    },
+    {
+      "id": "e10",
+      "sourceId": "pc124-cao-2019-09-30-travel",
+      "sourceSha256": "8a2a95b41f3dedf42a963ae9ab1075d7c4e1ce3fdac0b5c8c6cdf91b38ef4d7f",
+      "passageId": "p-3c723f2d0ab71b83977b92d4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "portée au minimum à 0,1579 euro."
+    },
+    {
+      "id": "e11",
+      "sourceId": "mobility-allowance-ceiling-royal-decree-2020-03-26",
+      "sourceSha256": "3c43f3dc6ab5558d6f944d1838638552a1643b1863e69dfa3bd4f267298ef2b3",
+      "passageId": "p-36155f2ea8f1a982378f3444",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden de woorden \"0,1316 euro\" vervangen door de woorden \"0,1579 euro\"."
+    },
+    {
+      "id": "e12",
+      "sourceId": "mobility-allowance-ceiling-royal-decree-2020-03-26",
+      "sourceSha256": "3c43f3dc6ab5558d6f944d1838638552a1643b1863e69dfa3bd4f267298ef2b3",
+      "passageId": "p-16f7f6eeb8ab2ca0a992744a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Inwerkingtreding : 1 mei 2020"
     }
   ],
   "actor": {
@@ -83,25 +113,25 @@
   },
   "action": {
     "text": "Must pay the driver a lump-sum mobility allowance of EUR 0.1579 per kilometre actually driven from the first kilometre, for the entire journey including legs driven alone; existing at least equivalent compensation continues.",
-    "evidenceIds": ["e1", "e2", "e4", "e6"]
+    "evidenceIds": ["e1", "e2", "e4", "e6", "e8"]
   },
-  "conditions": [
-    {
-      "text": "If travel time per trip exceeds 2 hours there must be two drivers.",
-      "evidenceIds": ["e3", "e7"]
-    }
-  ],
+  "conditions": [],
   "exceptions": [
     {
       "text": "Drivers who do not drive staff and do not meet the § 4 conditions receive the passenger allowance of § 3.",
       "evidenceIds": ["e5"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "EUR 0.1579 applies from 1 May 2020: art. 12 § 4 of CLA 156421 gives art. 5 § 5 effect only when the royal decree raising the mobility-allowance ceiling of the royal decree of 28 November 1969 to at least EUR 0.1579 enters into force; the royal decree of 26 March 2020 replaced EUR 0.1316 by EUR 0.1579 in that ceiling and entered into force on 1 May 2020. Until then the driver allowance was EUR 0.1316 per km.",
+      "evidenceIds": ["e9", "e10", "e11", "e12"]
+    }
+  ],
   "quantities": [
     {
       "text": "EUR 0.1579 per km.",
-      "evidenceIds": ["e2"]
+      "evidenceIds": ["e2", "e8"]
     }
   ],
   "limitations": [
@@ -109,18 +139,10 @@
     "Source: FPS Employment (FOD WASO) posting information sheet for joint committee 124, English version (latest modification 13/10/2026) and FPS Employment (SPF ETCS) posting information sheet for joint committee 124, French version (dernière adaptation 13/10/2026). Official guidance (INSTRUCTION), not law: it summarises collective labour agreements (CLAs) and royal decrees of joint committee 124. Check the underlying CLA text, the royal decree declaring it generally binding, its Gazette publication and later amendments before relying on this reading.",
     "Travel CLA of 30 September 2019 (156421), amended by CLA of 26 June 2023 (181686) and by CLA of 5 February 2026 (198496, binding force requested), as summarised on the sheet. The register entry REG-f8914123 records readings of the underlying travel agreements; compare this summary with them.",
     "EN p-ae0ba3728bb8fcf49808664c (§6) is context outside the packages. A \"two drivers\" rule is an organisational requirement; how travel time is measured is not specified here.",
-    "Current applicability and effective period are unverified unless stated otherwise above. No executable rule; empty collections do not imply absence of conditions or exceptions."
+    "Current applicability and effective period are unverified unless stated otherwise above. No executable rule; empty collections do not imply absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-11: the two-driver rule was removed from the conditions. In art. 5 § 5 of CLA 156421 it is a separate organisational sentence, and the allowance does not depend on it (two independent reviews, package lp-f81bf31a3c3471a1617eaa29); it is recorded in lk-4da50b71-aa03-4c62-a61d-d3dfbc2ae778. Its evidence is kept here verbatim: former e3, fps-employment-posting-sheet-pc124-en p-7ebbe87a3f17046b8c70091a: \"If the travel time per trip exceeds 2 hours, there must be two drivers.\"; former e7, fps-employment-posting-sheet-pc124-fr p-cfd84dab69d816a1898a07fc: \"Si, par déplacement, le temps de parcours dépasse 2 heures, il doit y avoir deux chauffeurs.\". The deposited CLA 156421 (pc124-cao-2019-09-30-travel, art. 5 § 5, p-ad7d129ea825d1542ad3d7ff) is now cited for the amount, and the start date is added from art. 12 § 4 (p-3c723f2d0ab71b83977b92d4) and the archived royal decree of 26 March 2020 (mobility-allowance-ceiling-royal-decree-2020-03-26, art. 1 and the recorded entry into force of 1 May 2020). The earlier EUR 0.1316 rule is recorded in lk-4c0758e1-a6d5-407f-b86e-24cff272902b. The later raising of the ceiling by the royal decree of 18 May 2024 does not change the CLA amount; amendments of art. 5 § 5 by CLAs 181686 (2023) and 198496 (2026) were not found by the reviewers' searches but are not certified absent."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "0729c7eda01101f73e61de1b2c54071fe4dbda317413f8fd083068758870c796",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read art. 5 §§ 5 and 6 of the travel summary in the EN and FR sheets; the EUR 0.1579/km driver allowance, the two-driver rule and the whole-journey rule are quoted and concern PC 124 mobility pay."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

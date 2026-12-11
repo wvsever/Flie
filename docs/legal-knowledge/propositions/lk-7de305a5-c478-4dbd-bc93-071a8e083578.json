@@ -2,31 +2,39 @@
   "schemaVersion": "1.1.0",
   "id": "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
   "kind": "threshold",
-  "title": "RSVZ withholding: social debts counted and the indexed threshold (€2,647.00 for 2026) below which no withholding obligation arises",
+  "title": "RSVZ withholding: social debts counted and excluded (royal decree no. 38 art. 15/1, § 1, 5°) and the indexed threshold (EUR 558.55 base; €2,647.00 for 2026 per RSVZ): debts whose sum does not exceed it are not counted",
   "actor": {
     "text": "Contractor or subcontractor (sole trader or company) with self-employed social debts.",
     "evidenceIds": ["e1", "e7"]
   },
   "action": {
-    "text": "Counted as social debts: payable self-employed contributions and accessories, administrative fines for failing to register active partners and helpers in the KBO or for failing to withhold, amounts owed as jointly liable (e.g. a company for its partners or directors), and the company's annual flat-rate contribution.",
-    "evidenceIds": ["e1", "e2", "e7"]
+    "text": "Law (art. 15/1, § 1, 5°): counted as social debts are the payable social contributions in principal and accessories and the administrative fines under royal decree no. 38 or its implementing decree; the amounts owed as jointly liable under art. 15, § 1, third paragraph (e.g. a company for its partners or directors); and the annual flat-rate contribution of art. 91 of the Act of 30 December 1992, the increases of art. 93 of that Act and the accessories owed by the company. RSVZ guidance (not law): RSVZ currently counts only the fines for failing to register active partners and helpers in the KBO and for failing to withhold, and will include the fines for late and fictitious affiliation and any costs only in a later phase.",
+    "evidenceIds": ["e8", "e9", "e10", "e1", "e2", "e7", "e17"]
   },
   "conditions": [],
   "exceptions": [
     {
-      "text": "Not counted: amounts whose total does not exceed the indexed threshold, amounts not yet due, and amounts under a duly respected payment plan.",
-      "evidenceIds": ["e3", "e5"]
+      "text": "Not counted (law): amounts whose sum does not exceed the indexed threshold (EUR 558.55 base, see quantities); amounts whose payment term had not yet expired when RSVZ checks under § 2 whether there are social debts; and amounts under a correctly kept payment plan with the social insurance fund or with the bailiff. RSVZ guidance states the same three exclusions.",
+      "evidenceIds": ["e11", "e12", "e13", "e3", "e5"]
+    },
+    {
+      "text": "Not counted (law): amounts for which the debtor already has a debt referred to in art. 30bis or 30ter of the Act of 27 June 1969 (RSZ withholding debts) and referred to in art. 55 of the Code of amicable and forced recovery of tax and non-tax claims (tax withholding debts). RSVZ guidance reads this as: an enterprise already designated as a debtor of social debts with the RSZ and of tax debts with the FPS Finance is not designated as an RSVZ debtor.",
+      "evidenceIds": ["e14", "e16"]
     }
   ],
   "timing": [
     {
-      "text": "Introduction in stages, starting with the highest aggregated debts.",
+      "text": "RSVZ guidance (not law): introduction in stages, starting with the highest aggregated debts; no archived legal text provides this phasing.",
       "evidenceIds": ["e4"]
     }
   ],
   "quantities": [
     {
-      "text": "Threshold €2,647.00 for reference year 2026, indexed annually.",
+      "text": "Law: EUR 558.55, linked to the index of art. 14, § 1 and adjusted on 1 January each year; the King may raise it to at most EUR 5,000 by decree deliberated in the Council of Ministers.",
+      "evidenceIds": ["e11", "e15"]
+    },
+    {
+      "text": "RSVZ guidance: threshold EUR 2,647.00 for reference year 2026 (the indexed amount as published by RSVZ; see the index computation in the limitations).",
       "evidenceIds": ["e3", "e6"]
     }
   ],
@@ -49,7 +57,8 @@
     "Cross-check 2026-12-08: news-rsvz-withholding-2026-09-28 (news.belgium.be publication of RSVZ's press release of 28 September 2026, the same text as rsvz-withholding-press-release-2026-09-28; guidance, not law) (p-ea0c04345606c89efc2546b3) says a social debt mainly comprises unpaid self-employed contributions, certain administrative fines ('bepaalde administratieve geldboetes') and the annual company contribution; debts under a payment plan that is kept or under dispute before the courts do not count, and debts below 'de wettelijke drempel (2.647 euro voor 2026)' do not lead to withholding. The EUR 2,647 matches the index computation recorded above and the 'certain' fines fit the phased inclusion reported by OECCBB (oeccbb-inasti-withholding-2026-10-26 p-7cb872e1f76bcf256982e338). Current force not certified.",
     "Contradiction: RSVZ's own press release (news-rsvz-withholding-2026-09-28 p-ea0c04345606c89efc2546b3; same text in rsvz-withholding-press-release-2026-09-28 p-9821f76d7f3ab432c9559aba) excludes debts under dispute before the courts, which is the INASTI communication to enterprises that OECCBB reports (oeccbb-inasti-withholding-2026-10-26 p-7cb872e1f76bcf256982e338), whereas royal-decree-38-1967 art. 15/1, § 1, 5° (p-598ed73ca5f65638c93131da) has no exception for contested debts. The press release is guidance and does not add an exception to the law text; no archived legal text for the exclusion was found.",
     "Note (Fable review 2026-12-08): whether any instrument sets 30 October 2026 is itself unconfirmed; the start instrument is unconfirmed rather than shown to be missing. On the archived texts art. 15/1 has been in force since 1 July 2024 (royal-decree-38-1967 p-d1fd1bc5f33efbce48d7361d); the § 6 duty arises only for a payee that the public database lists as a debtor at the time of payment (p-b318df032fa7a5a808cf9e5c); listing follows a notice and fifteen calendar days without settlement or payment plan (p-128cadafd96d426933a3f9ca); and RSVZ updates the database monthly 'chaque vendredi qui suit le dernier jeudi du mois' (inasti-withholding-fr p-69dc0b3e271b7290618c9d68; Dutch rsvz-withholding p-ce1e3209ab973ec87bfae7b9). 30 October 2026 is the Friday after the last Thursday (29 October) of October 2026, so with notices from 1 October 2026 it may simply be the first monthly publication of listed debtors, an operational date needing no deferring instrument; Liantis derives the date from those steps (liantis-rsvz-withholding p-42e1640fab4bce60885bc4d4) and OECCBB could not identify a decree (oeccbb-inasti-withholding-2026-10-26 p-9225c39e4c3c859b1bd8a4c6). The weekday match is an inference, not a text, and Liantis's 'uitgesteld' leaves open whether some decision postponed the start.",
-    "Cross-check 2026-12-09 (RSZ notice, undated, not law; rsz-withholding-contractors-clients-notice p-3b47ea8befe15ace3cfdb5c0, footnote 6): RSZ also says the fines for late and false affiliation and any costs 'zullen in een latere fase worden behandeld'. Two administrations' guidance (RSVZ via OECCBB, and RSZ) now say 'later phase', against the DLPA commentary alone. This narrows the contradiction between guidance sources but does not settle it: art. 15/1, § 1, 5° counts administrative fines under the decree without phasing, and no text gives the date of the later phase."
+    "Cross-check 2026-12-09 (RSZ notice, undated, not law; rsz-withholding-contractors-clients-notice p-3b47ea8befe15ace3cfdb5c0, footnote 6): RSZ also says the fines for late and false affiliation and any costs 'zullen in een latere fase worden behandeld'. Two administrations' guidance (RSVZ via OECCBB, and RSZ) now say 'later phase', against the DLPA commentary alone. This narrows the contradiction between guidance sources but does not settle it: art. 15/1, § 1, 5° counts administrative fines under the decree without phasing, and no text gives the date of the later phase.",
+    "LR5 improvement 2026-12-10: the counted debts, the four exclusions and the EUR 558.55 base amount are now cited from royal decree no. 38 art. 15/1, § 1, 5° (p-2568cc1f49a6be9966f4b97e, p-598ed73ca5f65638c93131da; e8 to e15). Added the fourth statutory exclusion (debtor already has a debt under arts. 30bis or 30ter of the Act of 27 June 1969 and art. 55 of the recovery code; INASTI's reading at e16) and 'or with the bailiff' to the payment-plan exclusion. The fines list now follows the law; RSVZ's phased practice (KBO and withholding fines first, late and fictitious affiliation fines later, e1 and e17) and the staged introduction are labelled guidance. The royal decree of 17 July 2024 and any instrument setting the 30 October 2026 start were not archived and remain unread."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": [
@@ -126,6 +135,106 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Een vennootschap kan dus inhoudingsplichtig worden door de schulden van haar zaakvoerder."
+    },
+    {
+      "id": "e8",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de opeisbare sociale bijdragen in hoofdsom en de aanhorigheden en administratieve geldboeten zoals bedoeld\nin dit besluit of in zijn uitvoeringsbesluit;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de bedragen verschuldigd in de hoedanigheid van hoofdelijke aansprakelijke zoals bedoeld in artikel 15, § 1,\nderde lid;"
+    },
+    {
+      "id": "e10",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de jaarlijkse forfaitaire bijdrage bedoeld in artikel 91 van de wet van 30 december 1992 houdende sociale en\ndiverse bepalingen, de verhogingen bedoeld in artikel 93 van dezelfde wet, alsook de door de vennootschap\nverschuldigde aanhorigheden."
+    },
+    {
+      "id": "e11",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover de som van deze bedragen niet meer bedraagt dan 558,55\neuro. Dit bedrag is gekoppeld aan het indexcijfer bedoeld in artikel 14, § 1, en wordt op 1 januari van ieder jaar\naangepast;"
+    },
+    {
+      "id": "e12",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover de betalingstermijn ervan nog niet vervallen is op het\nmoment waarop het Rijksinstituut voor de sociale verzekeringen der zelfstandigen, overeenkomstig paragraaf 2\nnagaat of er sociale schulden zijn;"
+    },
+    {
+      "id": "e13",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover zij het voorwerp uitmaken van een correct nageleefd\nafbetalingsplan bij het sociaal verzekeringsfonds of bij de gerechtsdeurwaarder;"
+    },
+    {
+      "id": "e14",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover er in hoofde van de schuldenaar reeds een schuld bestaat\nzoals bedoeld in de artikelen 30bis of 30ter van de wet van 27 juni 1969 tot herziening van de besluitwet van 28\ndecember 1944 betreffende de maatschappelijke zekerheid der arbeiders en zoals bedoeld in artikel 55 van het\nWetboek van de minnelijke en gedwongen invordering van fiscale en niet-fiscale schuldvorderingen."
+    },
+    {
+      "id": "e15",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan, bij een besluit vastgesteld na overleg in de Ministerraad, het bedrag bedoeld in 5°, verhogen tot\nmaximaal 5.000 euro."
+    },
+    {
+      "id": "e16",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-69dc0b3e271b7290618c9d68",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Une entreprise ne sera pas désignée comme débitrice de dettes sociales dans le statut social des travailleurs indépendants si elle est déjà désignée comme débitrice de dettes sociales auprès de l'ONSS et de dettes fiscales auprès du SPF Finances."
+    },
+    {
+      "id": "e17",
+      "sourceId": "inasti-withholding-fr",
+      "sourceSha256": "643833d3e5d38634b073541adb0468d5cf6d775eec3c4a252ce46386e493b317",
+      "passageId": "p-4e23bfd63f92386f806b21ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les amendes administratives pour affiliation tardive et fictive et les frais éventuellement exposés seront repris dans une phase ultérieure."
     }
   ],
   "secondOpinions": [
@@ -142,14 +251,5 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "8be1c77959f560c779c7971328b4f6ba60b1c9f2c58e5130a69221eb790778fb",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read the institute guidance and art. 15/1 par. 1 of Royal Decree 38 of 1967; the threshold and categories match the statute and apply to a company paying contractors for construction work."
-  }
+  "review": null
 }

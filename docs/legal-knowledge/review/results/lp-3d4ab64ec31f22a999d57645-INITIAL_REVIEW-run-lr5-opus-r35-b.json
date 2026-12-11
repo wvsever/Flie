@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3d4ab64ec31f22a999d57645",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r35-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b5769c50d8268994d8dccc072cc2fe3a8614afac",
+  "startedAt": "2026-12-11T00:57:28Z",
+  "completedAt": "2026-12-11T00:59:37Z",
+  "assigned": [
+    "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+    "lk-de295ba2-36d2-4202-ab97-a43c50bc7f52"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+      "inputSha256": "a4e6a8349977199fde0bb9998879c3fa9711360d8f863834bae31d422e2ff795",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 49, fourth paragraph, says what the December (or end-of-contract) corrections cover (the difference between the 10% simple holiday pay paid by the employer during the holiday year, the days earned with the holiday fund and the simple pay actually owed, net of what the fund paid, after the art. 15 withholding) and adds that the employer informs the worker of the amount withheld or paid through the pay slip. The timing claim gives only the moment, so the pay-slip duty is not stated although the note says all seven paragraphs were read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Extend the timing claim (or add a condition) with what is corrected and the duty to inform the worker of the amount withheld/paid through the pay slip ('door middel van de loonfiche op de hoogte van het ingehouden/uitbetaalde bedrag'), quoting that sentence."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The third paragraph caps 'Deze aftrek' at the holiday pay ('het vakantiegeld') the current employer would have owed had the worker worked in its service as a white-collar worker. The condition says 'what the employer would have owed' without naming holiday pay, and presents the cap as general although, by its position after the double-pay paragraph, 'Deze aftrek' may refer only to that deduction; the text does not settle this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword: 'The deduction may not exceed the holiday pay the employer employing the worker at the time of the holiday would have owed had the work been done in its service as a white-collar worker (third paragraph; whether this cap applies only to the double-pay deduction or also to the flat simple-pay deduction is not stated).'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095f7ad0064a182bc2470f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication of the royal decree of 28 September 2023 (only the archived Justel/amending-decree text read)",
+        "Royal decree of 30 March 1967 art. 15 (1% withholding amount; outside the cited passage)"
+      ],
+      "attestation": {
+        "propositionSha256": "a4e6a8349977199fde0bb9998879c3fa9711360d8f863834bae31d422e2ff795",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer that moves a manual worker to a white-collar contract (foreman, site manager) within the holiday service year pays that worker's holiday pay under art. 49 as replaced from 1 January 2023.",
+        "blind": true
+      },
+      "notes": "All seven paragraphs of art. 49 (as replaced by art. 3 of the royal decree of 28 September 2023, Justel in force 1 January 2023; the archived amending decree says 'wordt vervangen') checked against the claims; 90% flat simple-pay deduction, double pay net of the fund's gross double pay, both after the art. 15 withholding, actual per-day deduction option, explanation on request and overpayment as advance are all entailed. Two minor wording/coverage edits only."
+    },
+    {
+      "propositionId": "lk-de295ba2-36d2-4202-ab97-a43c50bc7f52",
+      "inputSha256": "e246fba87c3598aa39321c8247cfc8c50c7e0b559f79e13813a86cd13a7986f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the rule is relevant to Flie 'only by analogy or for companies that also perform removals'. The actor is any principal (opdrachtgever) that engages a removals contractor; only a natural person acting exclusively for private purposes is excluded (§ 7). A construction company that hires a removals firm for removals activities (art. 4/2 of the royal decree of 22 January 2010) is itself a principal within § 1, so it can be directly bound, not only by analogy.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add: 'A construction company is directly covered when it acts as principal of removals activities (for example an office or depot move by a removals firm); it is not covered for its own construction work.'"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "Independently confirmed: art. 152 lies in section 5 of chapter 11 (arts. 149-161), not in sections 2-4 covered by the royal decree of 7 January 2025, so art. 179, first paragraph, applies; and the archived consolidated Act of 27 June 1969 shows art. 30quinquies as 'TOEKOMSTIG RECHT' with footnote 'W 2024-05-15/19, art. 201 ... Inwerkingtreding : 01-01-2027', consistent with the claim that only the 65% rate can apply before then. Citing that footnote would strengthen the claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Optionally cite the Justel footnote of art. 30quinquies in source social-security-act-1969 as additional evidence for the 1 January 2027 date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1": "40383de53ad75748b55ee25933a2a1e872aee9b589ca50facc3f0b144321ef31"
+      },
+      "unreadSources": [
+        "Royal decrees under Wage Protection Act art. 35/6/8 on transfer, imputation and refund of withheld sums (not archived; procedure only, rates unaffected)",
+        "Any royal decree setting an earlier start of chapter 12 of the Act of 15 May 2024 (none listed in the archived Justel list; Justel 1969 consolidation gives 1 January 2027)",
+        "Royal decree of 22 January 2010 art. 4/2 (definition of removals activities)"
+      ],
+      "attestation": {
+        "propositionSha256": "e246fba87c3598aa39321c8247cfc8c50c7e0b559f79e13813a86cd13a7986f2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is bound as principal when it engages a listed removals contractor for removals activities; it is not bound for its own construction subcontracting.",
+        "blind": true
+      },
+      "notes": "Actor, joint liability (§§ 1-2), 65%/50% invoice withholding with the express art. 30quinquies reference, FSO transfer, § 7 exception, entry into force 1 July 2025 (art. 179 first para.; art. 152 is in section 5, not covered by the 7 January 2025 decree; Justel footnote) and 30quinquies latest 1 January 2027 (art. 204; Justel 1969 footnote) all checked against the text. Minor relevance edit only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

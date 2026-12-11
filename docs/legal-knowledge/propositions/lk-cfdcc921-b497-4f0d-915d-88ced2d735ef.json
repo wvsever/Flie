@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cfdcc921-b497-4f0d-915d-88ced2d735ef",
   "kind": "definition",
   "title": "Royal decree of 10 June 2001 art. 34bis: paternity or birth leave is the period of ten days to be absent on the birth of a child, raised to 15 days for births from 1 January 2021 and to 20 days for births from 1 January 2023",
@@ -222,7 +222,8 @@
     "9 December 2026, archived texts: art. 223bis of the royal decree of 3 July 1996 implementing the Health Insurance Act (health-insurance-royal-decree-1996-07-03, Justel, text updated to 23 November 2026) was read: it is the provision that sets the birth-leave benefit, and its seventeen days with the employer's three days of wage make the twenty days of art. 30, § 2. The consolidated text shows only the current wording; the wording that applied to births from 1 January 2023 until the 2026 amendment, the earlier ceilings, the conditions shared with the maternity benefit (§ 2) and the calculation of the 'gederfd loon' (average daily wage decree of 10 June 2001 and the regulation of art. 80, § 1, 5° of the coordinated Act) were not read.",
     "9 December 2026, archived texts: according to docs/texts-to-download.md, Justel's page of the royal decree of 10 June 2001 was retrieved again on 9 December 2026 and is still updated only to 9 March 2022, so the archived copy is Justel's latest consolidated version; an amendment that Justel has not yet consolidated cannot be excluded.",
     "For Flie (E2 absence requests): a birth-leave absence type could show the 20-day length for births from 2023 as information, with the payroll provider deciding pay.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: split into two atomic successors after an independent review found that this definition record joined three instruments and actors: the art. 34bis definition (lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1, stated as a definition, not as a duty to declare) and the art. 223bis health-insurance benefit (lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f). The art. 30, §§ 2 and 3/1 content of the Employment Contracts Act (fifteen raised to twenty days, choice within four months, prior notice, three days of wage from the employer, rest paid under the health insurance) is already stated in lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a, so no duplicate was created. This record keeps its text, evidence and history and is no longer the place to read these rules."
   ],
   "secondOpinions": [
     {
@@ -238,14 +239,13 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "f4d7e3eecc0c3b1862dd053e4f6d9de79d6ec8770a17f83c417e3a9fb9ce7712",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: royal decree of 10 June 2001 art. 34bis, Employment Contracts Act art. 30 § 2 and Health Insurance royal decree art. 223bis; the quotes support the ten, fifteen and twenty days, the three days of wage, the seventeen days of benefit at 82 pct. and the ceiling; the base-figure difference is noted and changes nothing. Birth leave is part of the absence and payroll part of the entry."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the art. 34bis definition of the royal decree of 10 June 2001, the art. 30, § 2 entitlement and employer wage of the Employment Contracts Act and the art. 223bis health-insurance benefit of the royal decree of 3 July 1996; a review found these are separate instruments with different actors, amended independently. The art. 30, § 2 content is covered by the existing record lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a. Original text and evidence are kept unchanged.",
+    "successorIds": [
+      "lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1",
+      "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f"
+    ]
   }
 }

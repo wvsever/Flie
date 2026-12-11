@@ -4,18 +4,18 @@
   "kind": "financial",
   "title": "Circular: transfer of a business not opposable to the receiver for a month after notification, and transferee jointly liable for prepaid price",
   "actor": {
-    "text": "Transferee (overnemer) of a business (a set of assets allowing the clientele to be retained, used for a profession or an industrial, commercial or agricultural business).",
-    "evidenceIds": ["e2", "e3"]
+    "text": "Transferee (overnemer) of a business (a set of assets allowing the clientele to be retained, used for a profession or an industrial, commercial or agricultural business); the measure also covers the establishment of a usufruct on the same assets.",
+    "evidenceIds": ["e2", "e3", "e8"]
   },
   "action": {
-    "text": "Is jointly liable for the transferor's fiscal and non-fiscal debts up to the price already paid if it pays before the one-month period expires; the transfer is not opposable to the receiver until then. The circular says this existing income-tax and VAT measure now covers all fiscal and non-fiscal claims.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Is jointly liable for the transferor's fiscal and non-fiscal debts up to the price already paid if it pays before the one-month period expires; the transfer is not opposable to the receiver until then. The circular says this existing income-tax and VAT measure now covers all fiscal and non-fiscal claims. Until the period expires, the receiver may take any security or enforcement measures on the transferred assets despite the transfer.",
+    "evidenceIds": ["e1", "e2", "e3", "e6"]
   },
   "conditions": [],
   "exceptions": [
     {
-      "text": "Not applicable if the transferor attaches a receiver's certificate drawn up within the 30 days before notification.",
-      "evidenceIds": ["e4"]
+      "text": "Not applicable if the transferor attaches a receiver's certificate drawn up within the 30 days before notification; the certificate is refused where, on the day of the request, the transferor still owes fiscal or non-fiscal claims, or the request is made after the announcement of or during a tax investigation or after a request for information about its tax position.",
+      "evidenceIds": ["e4", "e7"]
     },
     {
       "text": "Not applicable to transfers in bankruptcy, judicial reorganisation by transfer under court authority, etc.",
@@ -39,7 +39,8 @@
     "Source is FOD Financiën circular 2024/C/88 of 23.12.2024 (replacing circular 2024/C/11): administrative guidance of the General Administration for Collection and Recovery, not law. It paraphrases the Code on amicable and forced recovery of fiscal and non-fiscal claims (WMGI, law of 13 April 2019) and its royal decree; the WMGI articles and implementing royal decree themselves (researched separately) and their current consolidated versions must be checked before any reliance.",
     "Recorded effective period of the archived circular is unknown; current force, later amendments and replacement by a newer circular are unverified.",
     "Circular cites art. 50 WMGI. Relevance to Flie is limited to context for companies acquiring a construction business; Flie does not model business transfers.",
-    "Cross-check 2026-12-08: WMGI art. 50 is not archived (only arts. 53 to 59 of the recovery code are archived, as recovery-code-art-53 to recovery-code-art-59)."
+    "Cross-check 2026-12-08: WMGI art. 50 is not archived (only arts. 53 to 59 of the recovery code are archived, as recovery-code-art-53 to recovery-code-art-59).",
+    "LR5 improvement 2026-12-10: after reviews run-lr5-opus-bd58-a and -b, added from the cited circular passage (p-c6941ea32d7abbe0d6bbf18b) that the measure also covers a usufruct on the same assets, that the receiver may take security or enforcement measures on the transferred assets until the period expires, and when the certificate is refused. WMGI art. 50 is still not archived."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
@@ -93,6 +94,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze maatregel is daarentegen niet van toepassing op overdrachten die worden uitgevoerd in bepaalde omstandigheden (faillissement, gerechtelijke reorganisatie dooroverdracht van een onderneming onder gerechtelijk gezag, enz.)."
+    },
+    {
+      "id": "e6",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-c6941ea32d7abbe0d6bbf18b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zolang deze termijn niet verstreken is, kan de ontvanger, ondanks de overdracht, alle waarborg- of uitvoerende maatregelen nemen op de overgedragen goederen."
+    },
+    {
+      "id": "e7",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-c6941ea32d7abbe0d6bbf18b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De uitreiking van het certificaat wordt geweigerd indien, op de dag van zijn aanvraag, de overdrager bedragen verschuldigd blijft uit hoofde van fiscale en niet-fiscale schuldvorderingen, of indien de aanvraag is ingediend na de aankondiging van of tijdens een belastingonderzoek dan wel na het verzenden van een vraag om inlichtingen met betrekking tot zijn fiscale toestand."
+    },
+    {
+      "id": "e8",
+      "sourceId": "circular-2024-c-88",
+      "sourceSha256": "c87d4e8a413bc49bd0286f8ca77b4ece34fc9646a6dfd6444714bd5661c141d1",
+      "passageId": "p-c6941ea32d7abbe0d6bbf18b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(evenals de vestiging van een vruchtgebruik op dezelfde goederen)"
     }
   ],
   "secondOpinions": [

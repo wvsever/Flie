@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95",
   "kind": "obligation",
-  "title": "Employer provides a rest room where the risk analysis or a Code rule makes rest breaks necessary, notably for heat, noise or vibration, work over 410 W, high psychosocial load, on-call duty or split shifts; it has chairs with backrests for all who need them at the same time (Code arts. III.1-60, III.1-61)",
+  "title": "In its buildings and on its grounds, not on temporary or mobile construction sites, the employer provides a rest room where the risk analysis or a Code rule makes rest breaks necessary, notably for heat, noise or vibration, work over 410 W, high psychosocial load, on-call duty or split shifts; it has chairs with backrests for all who need them at the same time (Code arts. III.1-1, III.1-60, III.1-61)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
@@ -108,11 +108,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De rustlokalen zijn uitgerust met voldoende tafels en stoelen met rugleuning, rekening houdend met het aantal werknemers."
+    },
+    {
+      "id": "e11",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op elke plaats die bestemd is als locatie voor werkplekken in gebouwen van de onderneming of inrichting, met inbegrip van elke andere plaats op het terrein van de onderneming of inrichting waartoe de werknemer in het kader van de uitvoering van zijn werk toegang heeft."
+    },
+    {
+      "id": "e12",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is niet van toepassing op:"
+    },
+    {
+      "id": "e13",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tijdelijke of mobiele bouwplaatsen;"
     }
   ],
   "actor": {
-    "text": "Employer, for its own premises.",
-    "evidenceIds": ["e1"]
+    "text": "Employer, for workplaces in the buildings of the undertaking and any other place on its grounds to which workers have access for their work (the scope of Title III.1, which contains arts. III.1-60 and III.1-61).",
+    "evidenceIds": ["e1", "e11"]
   },
   "action": {
     "text": "Makes a rest room available where the risk analysis or specific Code provisions show that certain functions need rest breaks.",
@@ -124,7 +154,12 @@
       "evidenceIds": ["e2", "e3", "e4", "e6", "e7", "e8", "e9"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Title III.1, and so arts. III.1-60 and III.1-61, does not apply to temporary or mobile construction sites (art. III.1-1, second paragraph, 2°), among the other exclusions stated in lk-b2553af0-3f68-4794-866f-93dfe1c73d4d. Rest rooms on construction sites are stated in lk-1a51d9e2-a924-4674-b52f-c5aa91d724a1 (royal decree of 25 January 2001, annex III part A item 15), not here.",
+      "evidenceIds": ["e12", "e13"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
@@ -133,9 +168,10 @@
     }
   ],
   "limitations": [
-    "Research package rq-40cf16d4c938472d9d468224811e685b (wellbeing-at-work-code-2017). Passages: p-fa1f56790a630683192bb86e (Art. III.1-60), p-baca40cafc8fd46cd00d1c54 (Art. III.1-61).",
+    "Research package rq-40cf16d4c938472d9d468224811e685b (wellbeing-at-work-code-2017). Passages: p-fa1f56790a630683192bb86e (Art. III.1-60), p-baca40cafc8fd46cd00d1c54 (Art. III.1-61), p-aa0e03bae59da47b0a11d80b (Art. III.1-1, scope).",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
     "Relevance to Flie: none for sites directly; split working days are relevant to Flie's time model only as context.",
+    "LR5 improvement 2026-12-10: added the scope of Title III.1 from art. III.1-1 (workplaces in the undertaking's buildings and on its grounds; not temporary or mobile construction sites) to the title, actor and exceptions, with a DEPENDS_ON link to the scope record lk-b2553af0-3f68-4794-866f-93dfe1c73d4d and a pointer to the construction-site rest-room record lk-1a51d9e2-a924-4674-b52f-c5aa91d724a1, after two independent reviews found the site exclusion missing.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -146,14 +182,13 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "6440e997e76bdd6c63bfcdde420fcafbfdeeee7cd6fc0f154ac03fe9f3773534",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. III.1-60 and III.1-61 were read in full with art. III.1-1 and match, including all seven listed cases. They apply to a company's own premises, not to temporary or mobile sites. Not legal advice."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d",
+      "evidenceIds": ["e11", "e12", "e13"],
+      "note": "Arts. III.1-60 and III.1-61 apply only within the scope of Title III.1 set by art. III.1-1, which excludes temporary or mobile construction sites."
+    }
+  ]
 }

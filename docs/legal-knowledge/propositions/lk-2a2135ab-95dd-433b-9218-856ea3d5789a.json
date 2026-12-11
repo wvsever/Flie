@@ -125,15 +125,35 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Ze treedt in werking op 1 januari 2009 en houdt op van kracht te zijn op 31 december 2010."
+    },
+    {
+      "id": "e13",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-b",
+      "sourceSha256": "28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407",
+      "passageId": "p-12d5efe218a700c3a7f6f7d9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever is echter vrijgesteld van de betaling van de tussenkomsten indien de werkelijke totale afstand die die per dag wordt afgelegd minder dan 10 km bedraagt."
+    },
+    {
+      "id": "e14",
+      "sourceId": "pc124-conditions-cao-2011-binding-2012-09-20-b",
+      "sourceSha256": "28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407",
+      "passageId": "p-ebbbbf60f47739c35d6b29ac",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "genieten de arbeiders van een terugbetaling van de reiskosten zoals hierna bepaald voor de eventuele verplaatsing tussen hun woonplaats en de opstapplaats en van de mobiliteitsvergoeding over het ganse traject."
     }
   ],
   "actor": {
-    "text": "PC 124 employer of blue-collar workers who reach the minimum distance of 10 km real total distance per day.",
-    "evidenceIds": ["e1"]
+    "text": "PC 124 employer of blue-collar workers who reach the minimum distance of § 3 (the employer owes no contributions where the real total distance per day is less than 10 km).",
+    "evidenceIds": ["e1", "e13"]
   },
   "action": {
-    "text": "Pays a mobility allowance for all kilometres actually travelled: train travellers a daily amount per kilometre on the train ticket; own-means travellers a base amount per kilometre set by the real total daily distance band, multiplied by the total kilometres.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+    "text": "Pays a mobility allowance for all kilometres actually travelled: train travellers a daily amount per kilometre on the train ticket; own-means travellers a base amount per kilometre set by the real total daily distance band, multiplied by the total kilometres. Workers who travel in a vehicle provided by the employer receive the mobility allowance over the whole journey (§ 2); scale B has separate passenger and driver columns.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e14", "e10"]
   },
   "conditions": [
     {
@@ -143,8 +163,8 @@
   ],
   "exceptions": [
     {
-      "text": "Existing expense allowances that are at least equivalent remain in force.",
-      "evidenceIds": ["e9"]
+      "text": "Existing expense allowances that are at least equivalent remain in force. The sentence directly follows the drivers' corrected mobility allowance in the same paragraph; whether it preserves only existing equivalent allowances for those drivers or existing allowances in place of the mobility allowance generally is not settled by the text.",
+      "evidenceIds": ["e9", "e6"]
     }
   ],
   "timing": [
@@ -166,16 +186,8 @@
     "Intermediate distance bands (60-77, 78-103, 104-129, 130-155, 156-207, 208-259 km) were read but not all quoted. The 2011 equivalents are lk-fe18a541 and lk-aeab4141.",
     "HTML Gazette text extracted per block; characters such as é and § are partly replaced by '�' in the extraction and quotes stop before them; OCR errors (for example 'ais' for 'als', 'nninimumlonen') are kept exactly.",
     "For Flie: historical value only (wage, allowance or rule as applied in 2009-2010, for example when correcting old records); current rules come from later PC 124 agreements.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: the 10 km minimum is now quoted from § 3 (p-12d5efe218a700c3a7f6f7d9, e13), to which § 5 refers ('de minimumafstand bepaald in § 3, laatste lid'); in the archived text the 10 km sentence is the penultimate paragraph of § 3 and the last one is the train exception, so 'laatste lid' is read as referring to the 10 km threshold. Workers carried in an employer-provided vehicle (mobility allowance over the whole journey, § 2, e14) were added to the action. The reach of the saving clause for existing equivalent allowances is now stated as not settled by the text."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "8863fdc2189926c8874864eac793dd14ae2c214c8b4951351984a82d3adeead3",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the claim matches the quoted 2009-2010 PC 124 agreement, which has expired. It is recorded as history only."
-  }
+  "review": null
 }

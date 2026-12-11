@@ -1,0 +1,847 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-270ffde8bd928f8264084bbd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-270f-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f8e4211c502d74af5dde3ef4ef5e8e43c79f43aa",
+  "startedAt": "2026-12-10T23:12:13Z",
+  "completedAt": "2026-12-10T23:16:57Z",
+  "assigned": [
+    "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+    "lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd",
+    "lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe",
+    "lk-655e75b9-e1e0-4dd0-9c69-c6c048be0be8",
+    "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+    "lk-835d1f07-f193-4602-9eb1-69c9fd09d9e4",
+    "lk-98279092-9e92-4b6f-aee1-e7c93205052c",
+    "lk-a9bf747c-b5a0-440c-a329-e59e35c98e8c",
+    "lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a",
+    "lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+      "inputSha256": "8efbb8ac92d2b0dacf9ca1d617efedb26607f08636efa647f0a46d58bb7eb45f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "explanation": "The foreign-employer clause quoted in e15-e18 (pc124-cao-2019-02-14-stamps p-7e97273d9b6875796b1c1dc1) belongs to art. 2 of the agreement of 14 February 2019, which replaces art. 1, § 2 of the agreement of 12 September 2013 ('Artikel 2. Artikel 1, § 2 van de voormelde cao van 12 september 2013 wordt vervangen', p-09f29ea23ef097b3738792f7). The claim's '(art. 2 as amended by the agreement of 14 February 2019)' reads as art. 2 of the 2013 agreement, which is the 9.12% loyalty-stamp contribution (p-1fb56fdf832ee502b54b5b18).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16", "e17", "e18"],
+          "proposedCorrection": "Cite it as 'art. 1, § 2 of the agreement of 12 September 2013 as replaced by art. 2 of the agreement of 14 February 2019'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "Art. 1bis of the royal decree of 16 December 1981 (p-1c438d3f4110a625f0872ad3, read as context) gives the worker who could start his normal task but cannot continue because of bad weather the right to the full day wage; art. 2 then only lets the employer pay half when the Subsistence Fund pays the complement. The claim describes art. 2 correctly but does not say the worker's entitlement is the full wage split between employer and Fund, which is the reading the 2019 foreign-employer clause relies on.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add art. 1bis (worker's right to the full day wage for the interrupted day) as context to the second condition, with p-1c438d3f4110a625f0872ad3 as evidence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a65b2d00d68638a4ec1e2ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd427fcd0d3fead26eb1c77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58507b0d92d4972d5cb7cae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-515e720f7f4f9fc6d97859a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d34726c0c99748eabbf6b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c3f8bee1a54d24470a2503d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Constructiv/FBZ rules on the value and payment of bad-weather stamps: not archived; the link between the stamp and the art. 2 complement remains an inference, as the limitations say."
+      ],
+      "attestation": {
+        "propositionSha256": "8efbb8ac92d2b0dacf9ca1d617efedb26607f08636efa647f0a46d58bb7eb45f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 23, 3° of the 2001 decree and the 1981 decree apply to PC 124 construction employers declaring bad-weather days in the DmfA.",
+        "blind": true
+      },
+      "notes": "Definition matches art. 23, 1°-3° verbatim; Report to the King and RSZ instruction are correctly labelled as non-normative. Two minor citation/completeness points only."
+    },
+    {
+      "propositionId": "lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd",
+      "inputSha256": "3f9a3a1514090ac12275692eda058d6d751dd601d9d1eecfc7f4cee1a5f95eb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-86fb809d0f1a774d4ebb634e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc4c6a532405d6598604e796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aed112199a6f254074afecd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9465484800cce4112ffbed9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a048a20d4381df95883dd1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-38-1967 art. 17ter as enacted: twelve-month notice rule and addressee wording match the bill"
+        },
+        {
+          "passageId": "p-1021c54531de4522bf34e157",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-38-1967: fine imposed by RSVZ official"
+        },
+        {
+          "passageId": "p-c86bfa37bb258569bb146e84",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-38-1967: competent funds"
+        },
+        {
+          "passageId": "p-e2fba2723173ccba9091b246",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-38-1967 art. 17bis § 1ter (working partners, art. 23bis/1 KBO registration)"
+        },
+        {
+          "passageId": "p-4c6c87b18309417acc0e3a2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab88a441f6e72d3673616af4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 23bis/1: registration of working partners in the KBO"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3f9a3a1514090ac12275692eda058d6d751dd601d9d1eecfc7f4cee1a5f95eb2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fines for KBO registration (art. 17bis §§ 1ter-1quater) and missed withholding (§ 1quinquies) can reach construction companies and their principals.",
+        "blind": true
+      },
+      "notes": "Bill text (preparatory work) is labelled as such in title and limitations; I compared it with the enacted consolidated art. 17ter of royal decree no. 38 and the wording of paragraphs 3 and 4 matches. Actor and addressee corrections already applied are correct."
+    },
+    {
+      "propositionId": "lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe",
+      "inputSha256": "2d31fc54ffd9eda59f90780a62cbe92b2d4e93fe265557a76238e5af1ad3032a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The proposition is an 'obligation' to check before every payment, resting only on INASTI guidance ('vous devez vérifier', e1) and Embuild commentary (e7-e9). The law frames the check as a possibility: royal-decree-38-1967 art. 15/1, § 5 'kan de opdrachtgever of aannemer ... op elk moment nagaan' (p-a8382f1f93e77579d87b517e), so that he can meet the § 6 duty, which is to withhold 15% (excluding VAT) when, at the moment of payment, the public database lists the payee as a debtor (p-b318df032fa7a5a808cf9e5c). The limitations mention §§ 5-6 but the kind, title and action still present the check as a legal duty; the legal obligation (withhold and transfer) is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7", "e8"],
+          "missingSource": "royal-decree-38-1967 art. 15/1, §§ 5-6 (p-a8382f1f93e77579d87b517e, p-b318df032fa7a5a808cf9e5c) not cited as evidence",
+          "proposedCorrection": "State the legal rule with law evidence: under art. 15/1, § 6 a principal or contractor paying for works must withhold 15% excl. VAT and transfer it to RSVZ if, at the moment of payment, the public database shows the payee has social debts; § 5 lets him check at any time. Present 'check before each payment, including partial invoices' as RSVZ guidance and commentary (the practical means of meeting § 6), not as a separate statutory obligation; keep the status-validity rules as administrative practice.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ecd8888463131791df2e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76fa335e298d15b4d7d190f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80441ba2c5f1825b1d9f9567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d029fc6cad0cc67570d7b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decree of 17 July 2024 (rules for the withholding transfer) not read in this review; the start instrument for 30 October 2026 (rsvz-withholding-start-2026-10-30) has no copy."
+      ],
+      "notes": "Quotes are accurate and the status-validity rules match INASTI guidance; the defect is the modality and the missing law evidence."
+    },
+    {
+      "propositionId": "lk-655e75b9-e1e0-4dd0-9c69-c6c048be0be8",
+      "inputSha256": "140e95259557979808c66e66729358b2537667a202aba856c7eaa1224ce71b8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e6ec923666cf5e909b3a7840",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f480da733cdbc1945baea741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44bc9a532521fa46c0273ac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3370e2b03b034837c2aa3739",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6f0fe2586aaee893ca68cbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a24bc3f3dbfa35647c24438f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65527ee480f5a3420b856fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ec4c463cdd05a2ba28d821d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e267c82eba7f15ff45852ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39af250876e80decda994766",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "140e95259557979808c66e66729358b2537667a202aba856c7eaa1224ce71b8e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement applying to construction employers and workers (annex 1 art. 1), historical for 2021-2022 winter training.",
+        "blind": true
+      },
+      "notes": "Art. 33 §§ 1-3 match the deposited text and the Gazette annex (10,00 EUR, 160 hours). The amending agreement 174205/CO/124 replaces only art. 37, as stated. Historical scope correctly marked."
+    },
+    {
+      "propositionId": "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+      "inputSha256": "8be1c77959f560c779c7971328b4f6ba60b1c9f2c58e5130a69221eb790778fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exceptions list three exclusions but omits the fourth exclusion of royal-decree-38-1967 art. 15/1, § 1, 5° (p-598ed73ca5f65638c93131da): amounts are not social debts 'voor zover er in hoofde van de schuldenaar reeds een schuld bestaat zoals bedoeld in de artikelen 30bis of 30ter van de wet van 27 juni 1969 ... en zoals bedoeld in artikel 55 van het Wetboek van de minnelijke en gedwongen invordering'. INASTI's own page says the same ('ne sera pas désignée ... si elle est déjà désignée comme débitrice de dettes sociales auprès de l'ONSS et de dettes fiscales', p-69dc0b3e271b7290618c9d68). The omission changes when a contractor is counted as an RSVZ debtor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "missingSource": "royal-decree-38-1967 p-598ed73ca5f65638c93131da not cited",
+          "proposedCorrection": "Add the exclusion (debtor already has a debt under arts. 30bis/30ter of the Act of 27 June 1969 and under art. 55 of the recovery code) with the law passage and the INASTI passage as evidence, and cite art. 15/1, § 1, 5° (p-2568cc1f49a6be9966f4b97e, p-598ed73ca5f65638c93131da) as the legal basis of the counted and excluded debts and of the EUR 558.55 base amount.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action lists only the KBO-registration and withholding fines, following INASTI's phased practice (e1); the law counts 'administratieve geldboeten zoals bedoeld in dit besluit of in zijn uitvoeringsbesluit' without restriction (p-2568cc1f49a6be9966f4b97e). The limitations record this, but the action states the guidance list as the definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that the law counts all administrative fines under royal decree no. 38 and that RSVZ, by its own statement, currently applies only the KBO and withholding fines, deferring late and fictitious affiliation fines to a later phase.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e23bfd63f92386f806b21ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5e4c61d79903ff517799f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40ecd8888463131791df2e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80441ba2c5f1825b1d9f9567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d029fc6cad0cc67570d7b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "EUR 2,647.00 for 2026 is consistent with EUR 558.55 x 676.50/142.75 as the limitations show; threshold figure itself is sound."
+    },
+    {
+      "propositionId": "lk-835d1f07-f193-4602-9eb1-69c9fd09d9e4",
+      "inputSha256": "ab8b1b739159dcd073125ad9289b727d8d859bb357eb8190ca69745feee39e12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c6f0fe2586aaee893ca68cbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f480da733cdbc1945baea741",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69788da4426985f03bda3db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48654bcfa1b6012542a13012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ec4c463cdd05a2ba28d821d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ab8b1b739159dcd073125ad9289b727d8d859bb357eb8190ca69745feee39e12",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction workers (bouwvakarbeiders), historical for 2021-2022.",
+        "blind": true
+      },
+      "notes": "Art. 34 § 1 matches the deposited text and the Gazette annex (55 EUR per day of at least 8 hours); conditions (full and successful completion, employer's request) are cumulative as stated."
+    },
+    {
+      "propositionId": "lk-98279092-9e92-4b6f-aee1-e7c93205052c",
+      "inputSha256": "50b054ee942da986626dafdb4c26781d4b86d55b4b9944348519fd654bf0591f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-40a6a37640c33dbc9e200d3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63b169359d11cbfbcdf0eac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e431a5f1bd5624a42e13c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-725f4ac054966056f5748d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbad506bf35204ea1c32cb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-110ad9d1ee03692425fae3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639eca220ece6a8bcc570024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f91db5fb3a0f703c6d3fa9bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "50b054ee942da986626dafdb4c26781d4b86d55b4b9944348519fd654bf0591f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference to preparatory works explaining why the RSVZ withholding targets construction and cleaning works, which concerns Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Committee report correctly labelled as preparatory work; the 75% figure sits in the minister's answers (after 'B. Réponses du ministre'), and the members' questions are recorded accurately."
+    },
+    {
+      "propositionId": "lk-a9bf747c-b5a0-440c-a329-e59e35c98e8c",
+      "inputSha256": "1ede6b30783a4344be619d2fd973ae53e4c00eaf44b660fc3900537d2fce9d17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-754a243ed6ab447205274a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84f2f66f75d40a683bcd6e10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6399be20768115fc56b60dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf30d417bb184a66a5246af7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e0d9e7c15c333cbc355a35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7957e4052cbcde3a8e9c21c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27b97e15f0e3639db444a94f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea12490a08480f257e205d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33b326792f1b76db80fec3a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e650aede119fcc6f98fb07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-642f10cfc4578c5f1d10b986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1ede6b30783a4344be619d2fd973ae53e4c00eaf44b660fc3900537d2fce9d17",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 46 § 2 names workers under the construction joint committee; the 1981 decree applies to listed PC 124 activities.",
+        "blind": true
+      },
+      "notes": "Art. 46 § 2 quoted exactly; the a contrario reading of art. 1bis (no wage for the worker who cannot start because of bad weather) is flagged as interpretation and is sound, since art. 1bis derogates from art. 27, § 1, first paragraph, 2°, which covers both cases."
+    },
+    {
+      "propositionId": "lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a",
+      "inputSha256": "c223bfc0570f36e8b54e7d8b11f0e2740edb53164be043eb1e69db2b7bde13bb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "One 'obligation' proposition combines a legislative suspension rule (Employment Contracts Act art. 28, 1°, e1, which imposes no duty on anyone), an RVA statement on benefit eligibility for uncovered closure days (e3), the RVA's holiday-first and voluntary-unemployment rule (e5-e7), a separate topic (closure for compensatory rest, e9-e10) and reporting duties of two different actors (employer ASR scenario 5 code 5.6, e13-e14; worker 'V' on eC3.2, e12). These have different actors, triggers, authorities (law versus INSTRUCTION) and would change independently; the kind 'obligation' fits none of the legislative part.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e9", "e12", "e13", "e14"],
+          "proposedCorrection": "Split into (a) a legislative proposition: art. 28, 1° suspends the contract on collective annual-holiday closure days and on holiday taken outside it; (b) RVA guidance: temporary unemployment for closure days not covered by holiday pay, with the holiday-first and voluntary-unemployment rule and the definition of closure; (c) RVA guidance: closure for compensatory rest (with the construction KB 213 caveat); (d) declaration duties: employer ASR scenario 5 code 5.6 and worker eC3.2 'V'.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "The RVA page limits 'sluiting wegens jaarlijkse vakantie' to closure under the annual-holiday legislation (4 weeks), possibly increased by extra holiday days set by royal decree under art. 6 of the coordinated holiday laws, 'en dus niet enkel algemeen verbindend verklaard krachtens de wet op de Collectieve arbeidsovereenkomsten' (p-276d8474ec61b96a24ae4d86). The proposition omits this, which matters for PC 124 collective holiday days fixed by CAO.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the RVA definition of the closure period (statutory four weeks plus any extra days set by royal decree under art. 6 of the coordinated laws, not days only made binding under the CAO Act) as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-276d8474ec61b96a24ae4d86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-619370280c6bb4c8d0a2540a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10f4029fe0d10da2fd3bf459",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e203b9c8b2e6df5f095c6d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69e86da8970e8d12f5a62c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c11159230ddf7429be2a07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed908655d01d6d4bd3554eff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Unemployment royal decree of 25 November 1991 provisions on benefits for collective holiday closure and on voluntary unemployment: not identified or read (stated in the limitations); the RVA statements remain guidance."
+      ],
+      "notes": "Quotes are accurate and the guidance is labelled; the issue is granularity and the kind."
+    },
+    {
+      "propositionId": "lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134",
+      "inputSha256": "77090aa59421ec8c7585f72100217715360bbef4cfbf5fb33e40afe93232fe1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3367abac23e995b395d3ab57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-110ad9d1ee03692425fae3d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c09272bc861a80994af26ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e80713ba711c67a5f01ed69b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2fba2723173ccba9091b246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6c87b18309417acc0e3a2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "77090aa59421ec8c7585f72100217715360bbef4cfbf5fb33e40afe93232fe1e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Committee report on RSVZ fines that can be imposed on construction contractors and principals; enacted amounts are cross-checked in the limitations.",
+        "blind": true
+      },
+      "notes": "Report statements are attributed correctly (Samyn, Bombled, minister); the conflicting maxima are recorded, not resolved, and the limitations check the enacted art. 17bis amounts. The ratio reconciliation is clearly marked as inference."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; 6212 propositions; only version-date warnings for propositions outside this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6212 records, 120 edges: 0 errors, 1 warning (lk-65cd6283 DEPENDENCY_ON_INACTIVE, outside this package), 0 cycles, 1 unresolved dependency (outside this package)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
