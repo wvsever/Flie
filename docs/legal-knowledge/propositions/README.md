@@ -1743,14 +1743,14 @@ Propositions: 6282. P0: 1335, P1: 1540, P2: 1810, P3: 1405, UNKNOWN: 192.
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
 | [lk-e42e3712-a434-4791-9bef-c9c32a96ee9d](lk-e42e3712-a434-4791-9bef-c9c32a96ee9d.json) | VLAREL art. 40/1, 3° to 6°, and art. 55, §§ 2/3, 3 and 3/0 (art. 40/1 wording from 26… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea](lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea.json) | VLAREL art. 54, §§ 1 to 4 and 6 (wording from 26 November 2022): the head of the… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-253a81e8-61cd-470c-af0b-98a65d0cf544](lk-253a81e8-61cd-470c-af0b-98a65d0cf544.json) | VLAREL arts. 6, 2°, e), 4, 55°, 17/1, 32, § 2, 7° and 40/1, 1° (wording from 26 November… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea](lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea.json) | VLAREL art. 54, §§ 1 to 4 and 6 (wording from 26 November 2022): the head of the… | PROPOSED | ACTIVE |
+| [lk-253a81e8-61cd-470c-af0b-98a65d0cf544](lk-253a81e8-61cd-470c-af0b-98a65d0cf544.json) | VLAREL arts. 6, 2°, e), 4, 55°, 8, 17/1, 32, §§ 2 and 3, and 40/1, 1° (wording from 26… | PROPOSED | ACTIVE |
 | [lk-6de98690-ea02-4954-a1c8-38b1cb9ae41f](lk-6de98690-ea02-4954-a1c8-38b1cb9ae41f.json) | VLAREL arts. 6, 2°, f) to h), 17/2 to 17/4, 32, § 2, 8° to 10°, 40/2 and 40/3, § 1… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e](lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e.json) | VLAREL arts. 6, 7°, c), 25/5 and 53/8 (wording from 5 September 2016): a fire-protection… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e](lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e.json) | VLAREL arts. 6, 7°, c), 25/5 and 53/8 (wording from 5 September 2016): a fire-protection… | PROPOSED | ACTIVE |
 | [lk-a245564b-46e0-4d9c-8d19-f45488971268](lk-a245564b-46e0-4d9c-8d19-f45488971268.json) | VLAREM II art. 4.4.8.1: installation, maintenance, repair, decommissioning, leak checks… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3ddd514a-7bfd-4465-88b3-f30b97998ffb](lk-3ddd514a-7bfd-4465-88b3-f30b97998ffb.json) | VLAREM II art. 4.4.8.2: installation, maintenance, repair, decommissioning of electrical… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-f64d21e3-c05c-452a-a406-279fc0d93d6c](lk-f64d21e3-c05c-452a-a406-279fc0d93d6c.json) | VLAREM II art. 5.16.3.3, § 1bis (version from 1 January 2026): installation, maintenance… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-b27e60c0-16c5-492b-b0af-67a14edcccda](lk-b27e60c0-16c5-492b-b0af-67a14edcccda.json) | VLAREM II art. 5.16.3.3, § 2 (version from 1 January 2026): the operator of a… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-f64d21e3-c05c-452a-a406-279fc0d93d6c](lk-f64d21e3-c05c-452a-a406-279fc0d93d6c.json) | VLAREM II art. 5.16.3.3, § 1bis (version from 1 January 2026): installation, maintenance… | PROPOSED | ACTIVE |
+| [lk-b27e60c0-16c5-492b-b0af-67a14edcccda](lk-b27e60c0-16c5-492b-b0af-67a14edcccda.json) | VLAREM II art. 5.16.3.3, § 2 (version from 1 January 2026): the operator of a… | PROPOSED | ACTIVE |
 
 ### REG-632154b9-1590-46b5-90ea-d48b126b1246 · Fire safety (63)
 
@@ -1824,9 +1824,9 @@ Propositions: 6282. P0: 1335, P1: 1540, P2: 1810, P3: 1405, UNKNOWN: 192.
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
-| [lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df](lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df.json) | VLAREL annex 3, 5° and 6° (packages for laboratories for waste and other materials and… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df](lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df.json) | VLAREL annex 3, 5° and 6° (packages for laboratories for waste and other materials and… | PROPOSED | ACTIVE |
 | [lk-7d67a560-96d0-4bf9-847d-2d2765587650](lk-7d67a560-96d0-4bf9-847d-2d2765587650.json) | VLAREL art. 55, §§ 1/1, 2/1, 3 and 4 (lapse by law for laboratories and environmental… | REJECTED | ACTIVE |
-| [lk-046879cd-4649-437c-b18c-0a3219cfb649](lk-046879cd-4649-437c-b18c-0a3219cfb649.json) | VLAREMA art. 2.3.2.1 § 1 (version from 29 June 2024): a material is a raw material for… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-046879cd-4649-437c-b18c-0a3219cfb649](lk-046879cd-4649-437c-b18c-0a3219cfb649.json) | VLAREMA art. 2.3.2.1 §§ 1 and 2 (version from 29 June 2024): a material is a raw material… | PROPOSED | ACTIVE |
 
 ### REG-96ac678f-1845-4ae9-9916-89baa3ad985f · KBO registration of working partners and helpers (9)
 
@@ -2567,7 +2567,7 @@ Propositions: 6282. P0: 1335, P1: 1540, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-d0278d7f-ec86-4ae7-81fa-023b721c4d63](lk-d0278d7f-ec86-4ae7-81fa-023b721c4d63.json) | VLAREM II arts. 6.5.4.1 and 6.5.4.4 (private heating-oil storage, versions from 1 January… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ae17c398-4419-4c09-a0b3-60d657af0ef7](lk-ae17c398-4419-4c09-a0b3-60d657af0ef7.json) | Walloon gas connection regulation ≥250 m³(n)/h (CWaPE-approved 26 March 2015), IV.k… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ade359ed-65c9-4da8-87b9-eb2e347b81bc](lk-ade359ed-65c9-4da8-87b9-eb2e347b81bc.json) | Welfare facilities must meet annex III.1-1 unless sector-specific rules provide otherwise… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-5ed8cda8-5d99-47b7-b533-594df109662d](lk-5ed8cda8-5d99-47b7-b533-594df109662d.json) | When accident frequency and severity exceed the legal limit during the observation… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-5ed8cda8-5d99-47b7-b533-594df109662d](lk-5ed8cda8-5d99-47b7-b533-594df109662d.json) | When accident frequency and severity exceed the limit set by royal decree during the… | PROPOSED | ACTIVE |
 | [lk-c6e74e41-1743-4e19-9fd1-32a3abd85059](lk-c6e74e41-1743-4e19-9fd1-32a3abd85059.json) | When contractors' works in a host employer's establishment add a fire-risk factor, the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-17c8c7b6-4eaa-4b58-ba9d-22a681fbafee](lk-17c8c7b6-4eaa-4b58-ba9d-22a681fbafee.json) | When the employer changes external service, the old service tells it which documents it… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3aed2585-4d3c-4f77-bf4b-1d5fdc684b18](lk-3aed2585-4d3c-4f77-bf4b-1d5fdc684b18.json) | Where a hermetically sealed zone is technically not feasible for a special construction… | RESEARCH_REVIEWED | ACTIVE |
@@ -2766,7 +2766,7 @@ Propositions: 6282. P0: 1335, P1: 1540, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-69437b11-c9a4-4873-8291-5d6a6b940e2f](lk-69437b11-c9a4-4873-8291-5d6a6b940e2f.json) | Royal decree no. 1 art. 14 § 2, 3°: the receipts journal may be paper or electronic and… | PROPOSED | ACTIVE |
 | [lk-c4a31f43-af74-4637-996c-a7a5572ca6df](lk-c4a31f43-af74-4637-996c-a7a5572ca6df.json) | Royal decree no. 1 art. 14 §§ 1-2 (text from 10 January 2026): taxable persons keep… | PROPOSED | ACTIVE |
 | [lk-a3c9531a-f6f1-4f5f-9f23-dcccc3b9f362](lk-a3c9531a-f6f1-4f5f-9f23-dcccc3b9f362.json) | Royal decree no. 1 art. 15 §§ 1, 2 and 4 (text from 10 January 2026): registers are… | PROPOSED | ACTIVE |
-| [lk-c4db21de-c974-4662-9163-303c64c1bd3b](lk-c4db21de-c974-4662-9163-303c64c1bd3b.json) | Royal decree no. 1 art. 17 (text from 10 January 2026): the monthly VAT return is due by… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c4db21de-c974-4662-9163-303c64c1bd3b](lk-c4db21de-c974-4662-9163-303c64c1bd3b.json) | Royal decree no. 1 art. 17 (text from 10 January 2026): the monthly VAT return is due by… | PROPOSED | ACTIVE |
 | [lk-8431d95c-e70c-4df0-b9ba-5aa3d3e2c53f](lk-8431d95c-e70c-4df0-b9ba-5aa3d3e2c53f.json) | Royal decree no. 1 art. 18 (from 1 January 2025): VAT returns are filed electronically… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ad13d54f-21bf-4522-8020-cecfd08d380e](lk-ad13d54f-21bf-4522-8020-cecfd08d380e.json) | Royal decree no. 1 art. 1: a taxable person must issue an invoice to private individuals… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-43e04a97-80d2-4ce0-a63f-981089368d3d](lk-43e04a97-80d2-4ce0-a63f-981089368d3d.json) | Royal decree no. 1 art. 20 §§ 1, 3 and 4: for immovable works and assimilated operations… | PROPOSED | ACTIVE |
@@ -2798,8 +2798,8 @@ Propositions: 6282. P0: 1335, P1: 1540, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-a2f61162-7535-4d5e-ac15-74ecb3a7e5a8](lk-a2f61162-7535-4d5e-ac15-74ecb3a7e5a8.json) | Royal decree no. 10, arts. 1-3 and 7bis (unofficial FisconetPlus coordination): before… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b0359b09-0c1d-498d-8475-8036f02a1a57](lk-b0359b09-0c1d-498d-8475-8036f02a1a57.json) | Royal decree no. 14, arts. 1, 4 and 5 (unofficial FisconetPlus coordination): a person… | PROPOSED | ACTIVE |
 | [lk-aeb0a3bf-66fb-41ce-b6bd-a47a396df681](lk-aeb0a3bf-66fb-41ce-b6bd-a47a396df681.json) | Royal decree no. 15, arts. 14-20 (unofficial FisconetPlus coordination): when the VAT… | PROPOSED | ACTIVE |
-| [lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1](lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1.json) | Royal decree no. 15, arts. 2, 3, 8, 12 and 13 (unofficial FisconetPlus coordination): an… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-d585f6e6-3fb0-4973-a90c-8367aad92561](lk-d585f6e6-3fb0-4973-a90c-8367aad92561.json) | Royal decree no. 18 on export exemptions, arts. 1-3 and 5-7 (unofficial FisconetPlus… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1](lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1.json) | Royal decree no. 15, arts. 2, 3, 8, 12 and 13 (unofficial FisconetPlus coordination): an… | PROPOSED | ACTIVE |
+| [lk-d585f6e6-3fb0-4973-a90c-8367aad92561](lk-d585f6e6-3fb0-4973-a90c-8367aad92561.json) | Royal decree no. 18 on export exemptions, arts. 1-3 and 5-7 (unofficial FisconetPlus… | PROPOSED | ACTIVE |
 | [lk-578ec010-1571-452a-9805-6a8fc1669490](lk-578ec010-1571-452a-9805-6a8fc1669490.json) | Royal decree no. 3 art. 11 §§ 1-3 (current text from 1 January 2024): revision of… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e6d58853-39ea-448a-8ed0-7d37ff3eda99](lk-e6d58853-39ea-448a-8ed0-7d37ff3eda99.json) | Royal decree no. 3 art. 11 §§ 1-3 version history: the yearly revision fraction for… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2546ea74-f07b-4fe1-9372-66e6d8712618](lk-2546ea74-f07b-4fe1-9372-66e6d8712618.json) | Royal decree no. 3 art. 11 §§ 4-5 (current text from 1 January 2024): a taxable person… | RESEARCH_REVIEWED | ACTIVE |
