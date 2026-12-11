@@ -11678,6 +11678,266 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
   },
   {
+    id: 'pc124-staffing-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on making staff available (ter beschikking stellen van personeel), with the agreement annexed; Gazette 6 May 2015 (numac 2015012060)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015012060',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4a237394b2d4595e73396a96c2b45c2df018540560716d9ef07f1a1c4e18a8df',
+  },
+  {
+    id: 'pc124-fbz-accident-illness-benefits-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on the benefits of the Constructiv subsistence fund (fbz-fse) for serious or fatal work accidents, occupational disease, ordinary illness or accident, with the agreement annexed; Gazette 6 May 2015 (numac 2015200988)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015200988',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3d7c787790898a0cf0ba6373796eeb78f5c0e19b91420310d5da3cb416858002',
+  },
+  {
+    id: 'pc124-employment-training-amendment-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 amending certain agreements on employment and training, with the agreement annexed; Gazette 6 May 2015 (numac 2015200876)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015200876',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ca22a77b746e8f0b70803df785e2712db3555ab3cc29bd33e0ce0cbe0ecb5c2f',
+  },
+  {
+    id: 'pc124-wage-supplements-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on wage supplements (loontoeslagen), with the agreement annexed; Gazette 6 May 2015 (numac 2015200998)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015200998',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a8c4c84239e52e77fe8d21454e99c02898925dc0a368aeab7ad738889ac5c4a3',
+  },
+  {
+    id: 'pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 modernising labour law and amending agreements on working-time organisation, with the agreement annexed; Gazette 6 May 2015 (numac 2015012066)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015012066',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bb2c0c0b02b2bd189f0f2f6caf5b76ebdb610a45d303ffbc1af329c37c6e848c',
+  },
+  {
+    id: 'pc124-travel-costs-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on the contribution to travel costs, with the agreement annexed; Gazette 6 May 2015 (numac 2015012046)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015012046',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2918cf2f0203f71db673680f723c64a365b1b77ab513ac78285c4c16dc7ae978',
+  },
+  {
+    id: 'pc124-working-time-reduction-cao-2014-07-03-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 3 July 2014 on working-time reduction (arbeidsduurvermindering), with the agreement annexed; Gazette 6 May 2015 (numac 2015201026)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015201026',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '77e6716b15e6a604137d6e8bad7c47131f7209d4db68cccf43003a6f45cf3d47',
+  },
+  {
+    id: 'pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06',
+    title:
+      'Royal decree of 6 March 2020 making binding the PC 124 agreement of 30 September 2019 executing art. 26bis of the Labour Act of 16 March 1971 for certain construction companies, with the agreement annexed; Gazette 1 April 2020 (numac 2020200819)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2020-04-01&numac=2020200819',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '86beed4da9415cbdc6b10a6252256125979009a996d9d5cfcf5df3cc29120b7c',
+  },
+  {
+    id: 'pc124-saturday-student-work-cao-2014-09-11-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 11 September 2014 on student work on Saturday in construction companies, with the agreement annexed; Gazette 8 May 2015 (numac 2015201148)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-08&numac=2015201148',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4a341cdb76cd36d088976a8093772d186f33cae177a5ce75e606268a84b5e803',
+  },
+  {
+    id: 'pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25',
+    title:
+      'Royal decree of 25 December 2023 making binding the PC 124 agreement of 26 June 2023 amending several agreements on working-time organisation in construction companies, with the agreement annexed; Gazette 23 January 2024 (numac 2023206413)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-01-23&numac=2023206413',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80',
+  },
+  {
+    id: 'flemish-bbw-2025-part-0-contract-and-site',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 0, contract and site (Aanneming werf), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773912483/repositories-prd/BBW_2025_Deel_0_Aanneming_werf_emvqwf.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: 'a19a9ba1251f0f214023756bd48c3e6847d9a07fe7b346f0f614dd87ce7352c3',
+    excerptOf: {
+      originalSha256: '1fe8f7143908f47a96982493f2f3a61554c3a0f506729450491edc41dfc99ed2',
+      pages: 'all',
+    },
+  },
+  {
+    id: 'flemish-bbw-2025-part-1-substructure',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 1, substructure (Onderbouw), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773911942/repositories-prd/BBW_2025_Deel_1_Onderbouw_x7cwha.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: '39ab1fcf718211360a304ea7184df40e7bad384b287f2ba8dcdf087def57cb91',
+    excerptOf: {
+      originalSha256: '88da2da5aeb75273e91388a2b5110d91c693d8699d4cfbb7f1025984984dbaef',
+      pages: 'all',
+    },
+  },
+  {
+    id: 'flemish-bbw-2025-part-2-superstructure',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 2, superstructure (Bovenbouw), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773912004/repositories-prd/BBW_2025_Deel_2_Bovenbouw_xxwtfu.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: 'dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c',
+    excerptOf: {
+      originalSha256: 'a1d6242fbd32b49aeefa279310eb275cab1a4b7607d3e1f8b073c22886152108',
+      pages: 'all',
+    },
+  },
+  {
+    id: 'flemish-bbw-2025-part-3-roofing',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 3, roofing (Dakwerken), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773912065/repositories-prd/BBW_2025_Deel_3_Dakwerken_xlezfn.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: 'e014d0bf05bcfe72c6ba209cbb5ce351f64a20ec90fcef94a55a2ffc7915c5c5',
+    excerptOf: {
+      originalSha256: '4ac0d6257b64e3235a9e6a1d2e7bbb08dbdb6ec666784a6b50f8be0ea59dfaad',
+      pages: 'all',
+    },
+  },
+  {
+    id: 'flemish-bbw-2025-part-4-facade-closure',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 4, facade closure (Gevelsluiting), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773912066/repositories-prd/BBW_2025_Deel_4_Gevelsluiting_wvigue.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: 'e52beca0a9ea152e144fb13d4d003367e684b7b49678b6eeccc4aecabf646ca6',
+    excerptOf: {
+      originalSha256: 'e3e51e5f7757aa54005850b953b36c72d0e6c579b132124cf7e47daf1c912315',
+      pages: 'all',
+    },
+  },
+  {
+    id: 'flemish-bbw-2025-part-5-interior-finishing',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 5, interior finishing (Binnenafwerking), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773912126/repositories-prd/BBW_2025_Deel_5_Binnenafwerking_atmbnj.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: '2f8b71403aecd6cd619bc3d9cb51f627a117083e60c7c148da783cefd21a5337',
+    excerptOf: {
+      originalSha256: 'a3620ba2b75d283ae0c66d43f12674be6d84453e71f974c6b9200e60ce4e354a',
+      pages: 'all',
+    },
+  },
+  {
+    id: 'flemish-bbw-2025-part-6-building-services-fluids',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 6, building services, fluids (Technieken fluida), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773912129/repositories-prd/BBW_2025_Deel_6_Technieken_fluida_svg0dp.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: '47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4',
+    excerptOf: {
+      originalSha256: '151e6234ec957617d44a652032a96dd6c0d085890821a520824b61626ae1b065',
+      pages: 'all',
+    },
+  },
+  {
+    id: 'flemish-bbw-2025-part-7-building-services-electrical',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 7, building services, electrical (Technieken elektriciteit), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773912190/repositories-prd/BBW_2025_Deel_7_Technieken_elektriciteit_fimshd.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: '93d07d730ebb2835951315283a48907a126238a2502a40d404dc6c0f481e6d38',
+    excerptOf: {
+      originalSha256: '441c64392cab67face4376ba52cf9ccc85e8266598e8a38edfc8f261f9927d15',
+      pages: 'all',
+    },
+  },
+  {
+    id: 'flemish-bbw-2025-part-8-painting',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 8, painting (Schilderwerken), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773912192/repositories-prd/BBW_2025_Deel_8_Schilderwerken_ug4fsw.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: '419420565f8984f7686cd5c1a1631a039b37f06ae3bc2d4add25a48d92050a22',
+    excerptOf: {
+      originalSha256: 'be0a4cc87c66b3e092a61379413069c6600bb6d2476b80fdb75f43623b42ddaf',
+      pages: 'all',
+    },
+  },
+  {
+    id: 'flemish-bbw-2025-part-9-external-works',
+    title:
+      'Flemish Bouwtechnisch Bestek Woningbouw 2025 (BBW 2025.0), part 9, external works (Omgevingswerken), model technical specification for social housing set by the ministerial decree of 12 February 2026',
+    url: 'https://assets.vlaanderen.be/raw/upload/v1773912242/repositories-prd/BBW_2025_Deel-9_Omgevingswerken_phweyk.docx',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'docx',
+    sha256: '71d05abd09de560a548f814bc47c537d08d37285a27bc1b454b7f2c2e49add83',
+    excerptOf: {
+      originalSha256: '2f5c0c05460c46c50124294d6709cb62dfb8e5797e12aac4b11d23e0979ec46d',
+      pages: 'all',
+    },
+  },
+  {
     id: 'flemish-environment-technical-update-decree-2011-12-23',
     title:
       'Flemish government decree of 23 December 2011 amending VLAREM I and VLAREM II to bring them up to date with the evolution of technology (Gazette 21 March 2012, numac 2012035294), Codex text; art. 197 repeals VLAREM II section 6.2.1 (arts. 6.2.1.1 to 6.2.1.4)',
