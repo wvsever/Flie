@@ -2656,7 +2656,7 @@ Propositions: 6273. P0: 1335, P1: 1531, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-c44d3879-4c08-4cbc-b938-ed6a4091997e](lk-c44d3879-4c08-4cbc-b938-ed6a4091997e.json) | Former urban-area rubric XXXVII (2007-2023, historical): 6% for demolition and rebuilding… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6de3eb08-94ab-4eb7-9db9-66ad7fe25380](lk-6de3eb08-94ab-4eb7-9db9-66ad7fe25380.json) | FPS Economy page on price revision indices in construction, as on 9 December 2026… | PROPOSED | ACTIVE |
 | [lk-3fd59444-cc9b-49f8-ba0c-1f02e4408cb5](lk-3fd59444-cc9b-49f8-ba0c-1f02e4408cb5.json) | FPS Economy summary of circular no. 544.901 (guidance, not law): for works contracts… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1047a272-376a-499f-8d51-6bd4d2dc9235](lk-1047a272-376a-499f-8d51-6bd4d2dc9235.json) | French wording of the mandatory 6% VAT rate statement on invoices for renovation of… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1047a272-376a-499f-8d51-6bd4d2dc9235](lk-1047a272-376a-499f-8d51-6bd4d2dc9235.json) | French wording of the mandatory 6% VAT rate statement on invoices for renovation of… | PROPOSED | ACTIVE |
 | [lk-15218c55-c49b-4153-8f07-45df833ba8ed](lk-15218c55-c49b-4153-8f07-45df833ba8ed.json) | From 1 January 2026 a taxable person established in Belgium (not a taxable person to… | PROPOSED | ACTIVE |
 | [lk-40a87494-ab3b-4944-a54e-fce900c88cbc](lk-40a87494-ab3b-4944-a54e-fce900c88cbc.json) | From 1 January 2026 to 31 December 2030 the 6% VAT rate applies to supplying and… | PROPOSED | ACTIVE |
 | [lk-7e4cb249-958d-4de6-be58-09be5efd730f](lk-7e4cb249-958d-4de6-be58-09be5efd730f.json) | Guidance (circular 2026/C/65, not law): since 1 January 2026 the customer needs, in… | PROPOSED | ACTIVE |
@@ -2687,7 +2687,7 @@ Propositions: 6273. P0: 1335, P1: 1531, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-6cdf2ad2-a1eb-4587-8bd7-ea9f9c9930dd](lk-6cdf2ad2-a1eb-4587-8bd7-ea9f9c9930dd.json) | New VAT chain: a proposal for a replacement VAT return is notified by ordinary letter… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1](lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1.json) | No duty to issue a structured electronic invoice when the recipient cannot receive one… | PROPOSED | ACTIVE |
 | [lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf](lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf.json) | Non-derogable provisions and payment-term protection in public contracts (royal decree of… | PROPOSED | ACTIVE |
-| [lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e](lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e.json) | Non-proportional VAT fines for invoices (royal decree no. 44 of 9 July 2012, annex… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e](lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e.json) | Non-proportional VAT fines for invoices (royal decree no. 44 of 9 July 2012, annex… | PROPOSED | ACTIVE |
 | [lk-a55fcf40-d233-499e-b897-16f38378f7e1](lk-a55fcf40-d233-499e-b897-16f38378f7e1.json) | Non-proportional VAT fines for the annual customer listing (royal decree no. 44 of 9 July… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7ed9c705-2355-4b32-a46b-0b09e499fa13](lk-7ed9c705-2355-4b32-a46b-0b09e499fa13.json) | On a consumer's request, the creditor must without delay provide on a durable medium all… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7](lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7.json) | Payment of the price, instalment on suspension and advances in public contracts (royal… | PROPOSED | ACTIVE |
@@ -2731,7 +2731,7 @@ Propositions: 6273. P0: 1335, P1: 1531, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-77ac6592-0c37-4daa-b121-88714e32f0c7](lk-77ac6592-0c37-4daa-b121-88714e32f0c7.json) | Programme Act of 22 December 2023, art. 58 (rubric XXXVII, §§ 1 and 2, in force 1 January… | PROPOSED | HISTORICAL |
 | [lk-44d305de-5acf-4768-b842-05593363f33b](lk-44d305de-5acf-4768-b842-05593363f33b.json) | Programme Act of 22 December 2023, art. 58 (rubric XXXVII, §§ 7 and 8, in force 1 January… | PROPOSED | HISTORICAL |
 | [lk-90f17f68-1b26-456a-b442-776063df5808](lk-90f17f68-1b26-456a-b442-776063df5808.json) | Programme Act of 22 December 2023, art. 61 (RD no. 20, art. 1quater/1, in force 1 January… | PROPOSED | HISTORICAL |
-| [lk-45ca6d64-1443-413f-ac06-ab595710e50f](lk-45ca6d64-1443-413f-ac06-ab595710e50f.json) | Proportional VAT fines, reduction scale (royal decree no. 41 of 30 January 1987, art. 1… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-45ca6d64-1443-413f-ac06-ab595710e50f](lk-45ca6d64-1443-413f-ac06-ab595710e50f.json) | Proportional VAT fines, reduction scale (royal decree no. 41 of 30 January 1987, art. 1… | PROPOSED | ACTIVE |
 | [lk-126770a0-008a-4ff0-81f2-92e86061ff29](lk-126770a0-008a-4ff0-81f2-92e86061ff29.json) | Provisional acceptance in public supply contracts (royal decree of 14 January 2013, arts.… | PROPOSED | ACTIVE |
 | [lk-c10cd665-85bb-40c7-8577-7a3355503ccb](lk-c10cd665-85bb-40c7-8577-7a3355503ccb.json) | Public contracts of limited value (Public Procurement Act of 17 June 2016, art. 92)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4e97f39d-c6f8-451e-9290-257f9a2a9e6c](lk-4e97f39d-c6f8-451e-9290-257f9a2a9e6c.json) | Public contracts of limited value (royal decree of 18 April 2017 on award in the classic… | PROPOSED | ACTIVE |
@@ -2763,13 +2763,13 @@ Propositions: 6273. P0: 1335, P1: 1531, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-c4db21de-c974-4662-9163-303c64c1bd3b](lk-c4db21de-c974-4662-9163-303c64c1bd3b.json) | Royal decree no. 1 art. 17 (text from 10 January 2026): the monthly VAT return is due by… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8431d95c-e70c-4df0-b9ba-5aa3d3e2c53f](lk-8431d95c-e70c-4df0-b9ba-5aa3d3e2c53f.json) | Royal decree no. 1 art. 18 (from 1 January 2025): VAT returns are filed electronically… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ad13d54f-21bf-4522-8020-cecfd08d380e](lk-ad13d54f-21bf-4522-8020-cecfd08d380e.json) | Royal decree no. 1 art. 1: a taxable person must issue an invoice to private individuals… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-43e04a97-80d2-4ce0-a63f-981089368d3d](lk-43e04a97-80d2-4ce0-a63f-981089368d3d.json) | Royal decree no. 1 art. 20 §§ 1, 3 and 4: for immovable works and assimilated operations… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-43e04a97-80d2-4ce0-a63f-981089368d3d](lk-43e04a97-80d2-4ce0-a63f-981089368d3d.json) | Royal decree no. 1 art. 20 §§ 1, 3 and 4: for immovable works and assimilated operations… | PROPOSED | ACTIVE |
 | [lk-78eac199-9704-47d1-b092-3ffc201ce312](lk-78eac199-9704-47d1-b092-3ffc201ce312.json) | Royal decree no. 1 art. 30 (from 1 January 2010): where the VAT number must be… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-66318f97-845b-478e-9716-8f81ca702d6b](lk-66318f97-845b-478e-9716-8f81ca702d6b.json) | Royal decree no. 1 art. 5 § 1: an invoice must contain date and sequential number… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-66318f97-845b-478e-9716-8f81ca702d6b](lk-66318f97-845b-478e-9716-8f81ca702d6b.json) | Royal decree no. 1 art. 5 § 1 (partial list): an invoice must contain, among other… | PROPOSED | ACTIVE |
 | [lk-63fda475-75b2-4213-9558-5ac0507b0dc0](lk-63fda475-75b2-4213-9558-5ac0507b0dc0.json) | Royal decree no. 1 art. 8 (from 1 January 2013): where keeping documents other than… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b3f692bb-47d6-4585-8a61-9e3d38dbeac5](lk-b3f692bb-47d6-4585-8a61-9e3d38dbeac5.json) | Royal decree no. 1 art. 9 §§ 1-2: a taxable person (or non-taxable legal person) that… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-47dad787-c51a-4af2-9cf1-7c4c282710cf](lk-47dad787-c51a-4af2-9cf1-7c4c282710cf.json) | Royal decree no. 1 arts. 13ter-13quater (from 1 January 2026): a taxable person required… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-467375d1-175f-4cc0-9fea-47d63305fafe](lk-467375d1-175f-4cc0-9fea-47d63305fafe.json) | Royal decree no. 1 arts. 23, 25 and 29: taxable persons keep a register of goods sent to… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-467375d1-175f-4cc0-9fea-47d63305fafe](lk-467375d1-175f-4cc0-9fea-47d63305fafe.json) | Royal decree no. 1 arts. 23 to 27 and 29, art. 27 as replaced by art. 3 of the royal… | PROPOSED | ACTIVE |
 | [lk-d77e4a19-48b0-4b57-9d02-7cb14afe8cef](lk-d77e4a19-48b0-4b57-9d02-7cb14afe8cef.json) | Royal decree no. 1 arts. 3-4 § 1: invoices and the self-supply document of art. 3 must be… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7eb9ae45-e540-4716-8705-ad7411eaf88f](lk-7eb9ae45-e540-4716-8705-ad7411eaf88f.json) | Royal decree no. 1 on VAT art. 12 (with art. 8 of the royal decree of 17 December 2025… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f290fec1-fd88-4011-9384-27a354280b22](lk-f290fec1-fd88-4011-9384-27a354280b22.json) | Royal decree no. 1 on VAT art. 13: a simplified invoice is allowed when the amount is at… | RESEARCH_REVIEWED | ACTIVE |
@@ -2805,7 +2805,7 @@ Propositions: 6273. P0: 1335, P1: 1531, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-f29bf17a-351c-480d-be8d-daf55b620ea2](lk-f29bf17a-351c-480d-be8d-daf55b620ea2.json) | Royal decree no. 3 art. 21quater (from 27 May 2019): when a taxable person letting a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a625e791-c6c6-407b-9579-a9d77fd49399](lk-a625e791-c6c6-407b-9579-a9d77fd49399.json) | Royal decree no. 3 art. 21ter (historical, only for tax that became chargeable before 1… | REJECTED | ACTIVE |
 | [lk-609ea85b-6a24-4ffd-893c-e2f857a6e1af](lk-609ea85b-6a24-4ffd-893c-e2f857a6e1af.json) | Royal decree no. 3 art. 5 (from 1 January 2011): a taxable person revises the initial… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-5970deb0-8c50-45eb-970c-e31fb844a358](lk-5970deb0-8c50-45eb-970c-e31fb844a358.json) | Royal decree no. 3 arts. 1-2 (French collection): a taxable person deducts the input VAT… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-5970deb0-8c50-45eb-970c-e31fb844a358](lk-5970deb0-8c50-45eb-970c-e31fb844a358.json) | Royal decree no. 3 arts. 1-2 (French collection): subject to VAT Code art. 45, §§ 1bis, 2… | PROPOSED | ACTIVE |
 | [lk-c2469084-dcf0-4553-b949-e02e568f41a6](lk-c2469084-dcf0-4553-b949-e02e568f41a6.json) | Royal decree no. 3 arts. 19-21: a taxable person deducting by actual use must revise the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-05d437e1-cc45-4f66-b178-1580205c754c](lk-05d437e1-cc45-4f66-b178-1580205c754c.json) | Royal decree no. 3 arts. 3-4 (art. 3 text from 1 January 2026): to deduct, the taxable… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1a03bbd5-2088-4173-8b97-1de00f8663f1](lk-1a03bbd5-2088-4173-8b97-1de00f8663f1.json) | Royal decree no. 3 arts. 6-8 (art. 6 text from 20 February 2026): capital goods are… | RESEARCH_REVIEWED | ACTIVE |
@@ -2823,7 +2823,7 @@ Propositions: 6273. P0: 1335, P1: 1531, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-bf145eca-9b34-403e-9e5f-a8b836a99397](lk-bf145eca-9b34-403e-9e5f-a8b836a99397.json) | Royal decree no. 3 on VAT deductions arts. 6-7 (art. 6 text from 20 February 2026)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ec7e2a54-22ad-477b-b32c-25b671c25430](lk-ec7e2a54-22ad-477b-b32c-25b671c25430.json) | Royal decree no. 3 on VAT deductions arts. 8-9: deduction on capital goods is revised… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6efe058e-ee2b-4a8a-980c-2b784465b959](lk-6efe058e-ee2b-4a8a-980c-2b784465b959.json) | Royal decree no. 3 on VAT deductions, arts. 12-17 (unofficial FisconetPlus coordination)… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-021841b3-b280-41bf-a585-b52795f6cd1c](lk-021841b3-b280-41bf-a585-b52795f6cd1c.json) | Royal decree no. 4 on VAT restitutions, art. 8/1, § 2 and royal decree no. 10, art. 2… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-021841b3-b280-41bf-a585-b52795f6cd1c](lk-021841b3-b280-41bf-a585-b52795f6cd1c.json) | Royal decree no. 4 on VAT restitutions, art. 8/1, § 2 and royal decree no. 10, art. 2… | PROPOSED | ACTIVE |
 | [lk-fcfaffc0-65ac-4044-bf27-5381cf811a6f](lk-fcfaffc0-65ac-4044-bf27-5381cf811a6f.json) | Royal decree no. 4 on VAT restitutions, arts. 1, 4 and 7 (unofficial FisconetPlus… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1af2efda-2c47-43b9-ad74-e0cc497d7367](lk-1af2efda-2c47-43b9-ad74-e0cc497d7367.json) | Royal decree no. 4 on VAT restitutions, arts. 6, 9, 13 and 14 (unofficial FisconetPlus… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b2b28f6c-66dd-4ec8-a73c-0edced40ec29](lk-b2b28f6c-66dd-4ec8-a73c-0edced40ec29.json) | Royal decree no. 7 on imports, art. 19 (unofficial FisconetPlus coordination): investment… | RESEARCH_REVIEWED | ACTIVE |

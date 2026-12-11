@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e",
   "kind": "financial",
-  "title": "Non-proportional VAT fines for invoices (royal decree no. 44 of 9 July 2012, annex section 2, I, as in the FisconetPlus collection): an invoice or replacing document not drawn up or not issued within the prescribed period costs, per invoice, EUR 50 (maximum EUR 500) for a first offence, EUR 125 (maximum EUR 1,250) for a second and EUR 250 (maximum EUR 5,000) for later offences; another invoicing breach costs EUR 25 per invoice for a first offence that is purely accidental or harms no Treasury interest (its minimum, maximum and the later steps continue outside the assigned passage)",
+  "title": "Non-proportional VAT fines for invoices (royal decree no. 44 of 9 July 2012, annex section 2, I, as in the FisconetPlus collection): an invoice or replacing document not drawn up or not issued within the prescribed period costs, per invoice, EUR 50 (maximum EUR 500) for a first offence, EUR 125 (maximum EUR 1,250) for a second and EUR 250 (maximum EUR 5,000) for later offences; another invoicing breach (B) costs, per invoice, EUR 25 (minimum EUR 50, maximum EUR 250) for a first offence that is purely accidental or harms no Treasury interest, EUR 50 (maximum EUR 500) for another first offence, EUR 125 (maximum EUR 1,250) for a second and EUR 250 (maximum EUR 5,000) for later offences",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -135,6 +135,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(Le texte de l’AR n° 44, Annexe, Section 2, I, C., est inséré (Art. 5, AR 08.07.2025, M.B.14.07.2025, p."
+    },
+    {
+      "id": "e14",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-865fdc76b862ff1e0005fc5a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "avec un minimum de"
+    },
+    {
+      "id": "e15",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-d76ec42f90ae4afa0fa803dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "50 EUR et un\nmaximum de 250 EUR"
+    },
+    {
+      "id": "e16",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-d76ec42f90ae4afa0fa803dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "* Autre : 50 EUR avec un\nmaximum de 500 EUR"
+    },
+    {
+      "id": "e17",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-d76ec42f90ae4afa0fa803dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- 2ème infraction : 125 EUR\navec un maximum de 1.250\nEUR"
+    },
+    {
+      "id": "e18",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-d76ec42f90ae4afa0fa803dc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- infractions suivantes : 250\nEUR avec un maximum de\n5.000 EUR"
     }
   ],
   "actor": {
@@ -151,8 +201,8 @@
       "evidenceIds": ["e1"]
     },
     {
-      "text": "Point B: any other obligation set by or under the regulations not met, except offences covered by other sections; a first offence that is purely accidental or harms no Treasury interest is fined at the lowest rate.",
-      "evidenceIds": ["e8", "e9", "e10", "e11"]
+      "text": "Point B: any other obligation set by or under the regulations not met, except offences covered by other sections; a first offence that is purely accidental or harms no Treasury interest is fined at the lowest rate, other first offences at the next rate.",
+      "evidenceIds": ["e8", "e9", "e10", "e11", "e16"]
     }
   ],
   "exceptions": [],
@@ -168,16 +218,17 @@
       "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"]
     },
     {
-      "text": "Point B, first purely accidental or harmless offence: EUR 25 per invoice (the minimum and maximum and the other amounts continue in the next passage).",
-      "evidenceIds": ["e9", "e10", "e11"]
+      "text": "Point B, per invoice: first offence purely accidental or harming no Treasury interest EUR 25 (minimum EUR 50, maximum EUR 250); other first offence EUR 50 (max EUR 500); second EUR 125 (max EUR 1,250); later offences EUR 250 (max EUR 5,000).",
+      "evidenceIds": ["e9", "e10", "e11", "e14", "e15", "e16", "e17", "e18"]
     }
   ],
   "limitations": [
     "Research package rq-d2274a9d594fac146491c3e36cc6d630 (vat-royal-decrees-fisconet-collection-2026-02). Assigned passages p-865fdc76b862ff1e0005fc5a. The note on point C starts in the previous passage p-abdb2b10be22d9bb27f515b4 (context, cited for its first line only).",
     "Source: FPS Finance FisconetPlus collection of VAT royal decrees (French, unofficial coordination, secondary source; cover states texts updated to the royal decree of 14 February 2026 and a collection as of 31 March 2026). It is not the Official Gazette text; force on 8 December 2026 and later amendments were not verified.",
-    "The amounts of point B after 'avec un minimum de' and point C (EUR 1,500 / 3,000 / 5,000) are in context passage p-d76ec42f90ae4afa0fa803dc, outside this batch, and are not claimed here; point C is also covered by lk-61500d54-6e57-4df6-aa6c-2dab83479fec (Dutch text of the royal decree of 8 July 2025). The rule that a second offence counts only if found at least three months after the previous fine follows point C (p-af90157d5ae36b4dadd0b468); whether it also applies to points A and B is not clear from the layout.",
+    "The amounts of point B after 'avec un minimum de' are in context passage p-d76ec42f90ae4afa0fa803dc and are cited from it (e15 to e18); point C (EUR 1,500 / 3,000 / 5,000), in the same passage, is not claimed here; point C is also covered by lk-61500d54-6e57-4df6-aa6c-2dab83479fec (Dutch text of the royal decree of 8 July 2025). The rule that a second offence counts only if found at least three months after the previous fine follows point C (p-af90157d5ae36b4dadd0b468); whether it also applies to points A and B is not clear from the layout.",
     "Table cells are split over several extracted lines; amounts and maxima were matched by their order in the PDF and must be checked against the original. The VAT Code provision that these fines enforce (art. 70 § 4) and the deadline to issue invoices (royal decree no. 1) were not read in this batch.",
     "For Flie: if Flie issues invoices, a late or missing invoice is the company's risk; Flie can warn the office about finished work orders that have not been invoiced but must not claim compliance.",
+    "LR5 improvement 2026-12-11: point B completed from context passage p-d76ec42f90ae4afa0fa803dc (minimum EUR 50 and maximum EUR 250 for the accidental first offence; EUR 50/500, EUR 125/1,250 and EUR 250/5,000 for the other steps) in the title and quantities.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -188,14 +239,5 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "4ea831a47284afcf297883593f0a821ad94f137e4ca57fb82133acf8879ba5b8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the annex to royal decree no. 44, section 2, I, points A and B and the collection's note on point C; the amounts and maxima per invoice are quoted as printed and what lies outside the passage is not claimed; it applies to any company that issues invoices. Not legal advice."
-  }
+  "review": null
 }

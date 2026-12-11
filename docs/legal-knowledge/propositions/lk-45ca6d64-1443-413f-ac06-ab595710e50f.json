@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-45ca6d64-1443-413f-ac06-ab595710e50f",
   "kind": "financial",
-  "title": "Proportional VAT fines, reduction scale (royal decree no. 41 of 30 January 1987, art. 1 and table G of the annex): for offences committed after 31 October 1993 the scale is table G for VAT Code art. 70 § 1, table H for § 1bis, table C for § 2, table I for § 3, table E for § 5 and table J for art. 71; the scale does not apply when the offence was committed with intent to evade tax; in table G 'purely accidental irregularities' are those due to ignorance, error or negligence where good faith cannot be doubted, any part of a month counts as a full month, and the EUR 1,250 bracket is prorated to the audited period",
+  "title": "Proportional VAT fines, reduction scale (royal decree no. 41 of 30 January 1987, art. 1 and table G of the annex): for offences committed after 31 October 1993 the scale is table G for VAT Code art. 70 § 1, table H for § 1bis, table C for § 2, table I for § 3, table E for § 5 and table J for art. 71; the scale does not apply when the offence was committed with intent to evade tax; table G's footnotes attach to particular rows: the footnotes on 'purely accidental irregularities' (for example (7) and (10)) define them as irregularities due to ignorance, error or negligence where good faith cannot be doubted; footnote (8), any part of a month counts as a full month, belongs to the per-month-of-delay fine for weekly-credit infringements on imports (section 2, VIII.4); footnote (9) prorates the EUR 1,250 bracket to the audited period for the import payment-deferral row (VIII.5)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -215,6 +215,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "visées à l'article 71 du même Code."
+    },
+    {
+      "id": "e22",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-1f0f5f7e29f31473e797138b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4. Infractions en matière de crédit hebdomadaire par mois de retard (8), un"
+    },
+    {
+      "id": "e23",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-1f0f5f7e29f31473e797138b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5. Infractions relatives à l'application ou à l'utilisation à tort"
+    },
+    {
+      "id": "e24",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-1f0f5f7e29f31473e797138b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "d'un an (9), est :"
+    },
+    {
+      "id": "e25",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-1f0f5f7e29f31473e797138b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(7) Il y a lieu d'entendre par \"irrégularités purement accidentelles\", les irrégularités dues à l'ignorance, l'erreur ou la"
     }
   ],
   "actor": {
@@ -227,8 +267,8 @@
   },
   "conditions": [
     {
-      "text": "'Purely accidental irregularities' means irregularities due to ignorance, error or negligence where the offender's good faith cannot be doubted.",
-      "evidenceIds": ["e7", "e8"]
+      "text": "'Purely accidental irregularities' means irregularities due to ignorance, error or negligence where the offender's good faith cannot be doubted (footnote (10), attached to section 2, XI.2 A; footnote (7) on another row has the same wording).",
+      "evidenceIds": ["e7", "e8", "e25"]
     }
   ],
   "exceptions": [
@@ -244,8 +284,8 @@
       "evidenceIds": ["e11", "e12", "e13", "e14"]
     },
     {
-      "text": "Any part of a month counts as a whole month; the EUR 1,250 bracket is reduced or increased in proportion when the audited period is shorter or longer than one year.",
-      "evidenceIds": ["e9", "e10"]
+      "text": "Footnote (8): any part of a month counts as a whole month, for the fine per month of delay on weekly-credit infringements (section 2, VIII.4). Footnote (9): the EUR 1,250 bracket is reduced or increased in proportion when the audited period is shorter or longer than one year, for the import payment-deferral row (section 2, VIII.5).",
+      "evidenceIds": ["e9", "e10", "e22", "e23", "e24"]
     }
   ],
   "limitations": [
@@ -254,6 +294,8 @@
     "The row heading for the 10%/20% bracket (late payment by a person not required to file returns) starts in the previous passage of table G, outside this batch; the other rows of table G (including the row on wrongly applying VAT Code art. 51 § 2 and art. 20 of royal decree no. 1, the construction reverse charge, in p-bfbc923c71b6c584a0ee47b0) were seen only as context and are not claimed here.",
     "The collection marks the decree as last amended from 10 January 2026; whether the scale still matches the current wording of VAT Code art. 70 was not verified.",
     "For Flie: wrong VAT rates or wrong reverse-charge mentions are the company's risk; Flie must not decide the VAT treatment of an invoice.",
+    "Footnote numbering in table G restarts per page of the collection and each footnote belongs to the row that carries its number; other bracket rows (for example section 1, rows IV and V, footnotes (6) and (7) on PDF pages 270-271) carry their own proration footnote with the same wording, seen in the PDF but not cited here.",
+    "LR5 improvement 2026-12-11: footnotes (8) and (9) of table G are now tied to their rows (section 2, VIII.4 and VIII.5; context passage p-1f0f5f7e29f31473e797138b) instead of being stated as general rules of table G.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -264,14 +306,5 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "6cd2ac6db9cf78e99035d3f56d5e9ae9070ae9a4035bb90e3f2bd9b10752522d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read royal decree no. 41 art. 1 and the cited rows and notes of table G; the table for each offence, the exclusion for intent to evade tax and notes 8 to 10 are quoted as written, and they are background on the VAT fines a company risks. Not legal advice."
-  }
+  "review": null
 }
