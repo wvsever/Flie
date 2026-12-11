@@ -245,6 +245,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Van zodra de aannemer of onderaannemer geen sociale schulden meer heeft, wordt deze niet langer als\nschuldenaar van sociale schulden aangeduid in de voor het publiek toegankelijke gegevensbank"
+    },
+    {
+      "id": "e25",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "aannemer van wie, op het ogenblik van de betaling, werd vastgesteld, op basis van de [2 voor het publiek\ntoegankelijke gegevensbank bedoeld in paragraaf 4]2, dat hij sociale schulden heeft, is verplicht bij die betaling 15\npct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden"
     }
   ],
   "actor": {
@@ -276,8 +286,8 @@
       "evidenceIds": ["e3"]
     },
     {
-      "text": "Law (default): art. 15/1 was inserted in royal decree no. 38 by art. 65 of the Programme Act of 22 December 2023, whose chapter enters into force on a date set by the King and at the latest on 1 July 2024 (art. 77); Justel records entry into force on 1 July 2024. Under Q-e694eb3e conflict 4 this is the default company value: the withholding applies from 1 July 2024 at the latest, at each payment to a payee the public database lists as debtor at that moment.",
-      "evidenceIds": ["e21", "e22", "e23"]
+      "text": "Law (default): art. 15/1 was inserted in royal decree no. 38 by art. 65 of the Programme Act of 22 December 2023, whose chapter enters into force on a date set by the King and at the latest on 1 July 2024 (art. 77); Justel records entry into force on 1 July 2024. Under Q-e694eb3e conflict 4 this is the default company value: the withholding applies from 1 July 2024 at the latest, at each payment to a payee the public database lists as debtor at that moment (art. 15/1 § 6: 15% of the amount owed excl. VAT, withheld at that payment).",
+      "evidenceIds": ["e21", "e22", "e23", "e25"]
     },
     {
       "text": "Law: listing no earlier than fifteen calendar days after the notice (art. 15/1 § 4 as replaced by art. 142 of the Programme Act of 30 May 2026, in force 11 June 2026 per Justel).",
@@ -318,6 +328,7 @@
     "Liantis and OECCBB (SECONDARY) confirm the RSVZ dates (warnings from 1 October 2026, withholdings from 30 October 2026) but add no legal start text; OECCBB says expressly that the decree fixing 30 October 2026 could not be identified, so the start text (registry rsvz-withholding-start-2026-10-30) stays EXISTENCE_UNCONFIRMED. Liantis describes the sequence as debt established, undertaking warned, period to settle, then withholding, but neither source says whether the warning letter is the art. 15/1 § 4 notice by registered mail or equivalent that starts the fifteen calendar days, nor whether eBox meets that requirement. Flie must still not infer a listing date from a letter.",
     "Checked 2026-12-08: news-rsvz-withholding-2026-09-28 (the news.belgium.be web page of RSVZ's release of 28 September 2026; INSTRUCTION, not law) has the same body text as rsvz-withholding-press-release-2026-09-28 (only the contact block is missing), so it adds no new fact and is not cited. Both name the Programme Act of 22 December 2023 as the act that introduced the withholding. That act (programme-act-2023-12-22, LEGISLATION) puts the withholding in Title 5 chapter 1 ('HOOFDSTUK 1. - Register en werkende vennoten en helpers en inhoudingsplicht voor zelfstandigen') and art. 77 lets that chapter enter into force on a date set by the King after deliberation in the Council of Ministers, 'uiterlijk op 1 juli 2024' (e21, e22); this matches the Justel note dating art. 15/1 from 1 July 2024. The Act the release names therefore gives no legal basis for a start at the end of October 2026: it sets 1 July 2024 as the latest entry into force, not a later application date. Nothing archived defers application to 30 October 2026, so the start text (rsvz-withholding-start-2026-10-30) stays EXISTENCE_UNCONFIRMED and the October dates rest on RSVZ guidance only.",
     "LR5 improvement 2026-12-11: the RSVZ press-release dates (warning letters from 1 October 2026, withholding from the end of October 2026) are now labelled OFFICIAL GUIDANCE in the title, actor, action and timing, and a law timing claim gives the default: art. 15/1 in force from 1 July 2024 at the latest (Programme Act of 22 December 2023, arts. 65 and 77; Justel footnote (1) of art. 15/1). This follows open question Q-e694eb3e conflict 4 and decision D-047877e9: the legal instrument in force sets the default and guidance neither sets it nor creates an obligation by itself; a company that applies the October 2026 dates does so as its own unvalidated value, recorded in the audit trail. The delisting rule of § 4, third paragraph was added as a condition.",
+    "LR5 improvement 2026-12-11 (review of package lp-2a177f1639de13600f6ed5fb): the per-payment withholding in the law default timing claim now cites art. 15/1 § 6 of royal decree no. 38 (e25), which obliges the principal paying a contractor listed as having social debts at the moment of payment to withhold 15% of the amount owed excl. VAT at that payment.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
   ],
   "secondOpinions": [

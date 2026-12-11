@@ -105,6 +105,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De Koning kan het bedrag van 7 143 euro, bedoeld in het voorgaande lid, aanpassen."
+    },
+    {
+      "id": "e11",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15\npct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden\nen te storten aan het Rijksinstituut voor de sociale verzekeringen der zelfstandigen, volgens de door de Koning\nbepaalde regels."
     }
   ],
   "actor": {
@@ -123,8 +133,8 @@
   ],
   "exceptions": [
     {
-      "text": "No limitation exists for withholding for self-employed social debts (RSVZ part).",
-      "evidenceIds": ["e5"]
+      "text": "No limitation certificate exists for the withholding for self-employed social debts (RSVZ part): art. 15/1 § 6 of royal decree no. 38 requires the payer to withhold 15% of the amount owed excl. VAT at each payment to a payee listed as having social debts, and the archived art. 15/1 (§§ 1 to 8) has no certificate limiting it, unlike art. 30bis § 4 (law); the RSZ FAQ says the same (guidance).",
+      "evidenceIds": ["e11", "e5"]
     }
   ],
   "timing": [
@@ -145,9 +155,10 @@
   ],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
-    "The register notes the law says 'hoger dan of gelijk aan 7.143 euro' without stating VAT treatment, while this FAQ says strictly above and excl. VAT; resolve before any rule.",
+    "The law says 'hoger dan of gelijk aan 7 143,00 euro' without stating VAT treatment, while this FAQ says strictly above and excl. VAT; register Q-e694eb3e conflict 25 records both readings, with the law as the default and the company's value if built (see the LR5 note below).",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
-    "LR5 improvement 2026-12-11: the condition and quantity no longer state the RSZ FAQ boundary ('hoger dan 7143 euro (excl. btw)') as the rule. The law in force, art. 30bis § 4 of the Act of 27 June 1969 (e7), reads 'hoger dan of gelijk aan 7 143,00 euro' and states no VAT basis; it is the default under D-047877e9 and both readings are shown (Q-e694eb3e conflict 25). Added the law's flow: the payer, having established from RSZ's database that it must withhold, invites the co-contractor to present the certificate, and withholds 35% of the invoice if higher debts are confirmed or no certificate comes within the month (e6, e8, e10). The earlier note asking to resolve the difference is answered by conflict 25: the company sets the value if built."
+    "LR5 improvement 2026-12-11: the condition and quantity no longer state the RSZ FAQ boundary ('hoger dan 7143 euro (excl. btw)') as the rule. The law in force, art. 30bis § 4 of the Act of 27 June 1969 (e7), reads 'hoger dan of gelijk aan 7 143,00 euro' and states no VAT basis; it is the default under D-047877e9 and both readings are shown (Q-e694eb3e conflict 25). Added the law's flow: the payer, having established from RSZ's database that it must withhold, invites the co-contractor to present the certificate, and withholds 35% of the invoice if higher debts are confirmed or no certificate comes within the month (e6, e8, e10). The earlier note asking to resolve the difference is answered by conflict 25: the company sets the value if built.",
+    "LR5 improvement 2026-12-11 (review of package lp-c8c004d0689797e7702721b1): the stale 'resolve before any rule' note now points to Q-e694eb3e conflict 25, which answers it. The RSVZ exception now cites the law, art. 15/1 § 6 of royal decree no. 38 (e11), instead of the RSZ FAQ alone; the archived art. 15/1 (§§ 1 to 8) contains no limitation certificate. Register row 25 cites only Recovery Code art. 55 for the law side; adding art. 30bis § 4 there is for the register owner."
   ],
   "secondOpinions": [
     {
