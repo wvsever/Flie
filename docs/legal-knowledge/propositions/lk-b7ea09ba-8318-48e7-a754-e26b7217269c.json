@@ -209,6 +209,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "225.000 euro voor opdrachten waarvan het initi"
+    },
+    {
+      "id": "e21",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-bd729339620ee02ea1b4d0d9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de prestaties worden geschorst op grond van een in deze paragraaf bedoelde herzieningsclausule,"
+    },
+    {
+      "id": "e22",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-bd729339620ee02ea1b4d0d9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De aanbesteder kan voorzien in een herzieningsclausule, zoals bepaald in artikel 38, waarin zij zich het recht voorbehoudt de uitvoering van de opdracht gedurende een bepaalde periode te schorsen"
     }
   ],
   "actor": {
@@ -216,8 +236,8 @@
     "evidenceIds": ["e3", "e11"]
   },
   "action": {
-    "text": "Apply the revision clauses for tax changes, unforeseeable circumstances and ordered suspensions as set out in the contract documents or, failing that, by law.",
-    "evidenceIds": ["e1", "e3", "e5", "e9", "e11", "e17"]
+    "text": "Apply the revision clauses for tax changes, unforeseeable circumstances and ordered suspensions as set out in the contract documents or, failing that, by law. Where the authority suspends performance under a clause reserving its right to suspend (art. 38/12 § 2), the contractor must take, at its own cost, the precautions needed to protect completed work and materials against weather damage, theft and malicious acts.",
+    "evidenceIds": ["e1", "e3", "e5", "e9", "e11", "e17", "e22", "e21", "e15"]
   },
   "conditions": [
     {
@@ -233,12 +253,7 @@
       "evidenceIds": ["e1", "e16", "e2"]
     }
   ],
-  "exceptions": [
-    {
-      "text": "During an ordered suspension the contractor takes, at its own cost, the precautions to protect completed work and materials against weather, theft and malicious acts.",
-      "evidenceIds": ["e15"]
-    }
-  ],
+  "exceptions": [],
   "timing": [],
   "quantities": [
     {
@@ -253,7 +268,8 @@
     "Quotes ending 'initi' are cut at a damaged character (initiële). The weather exclusion in art. 38/12 was extended in 2018 to other circumstances foreign to the authority.",
     "For Flie: bad-weather days or interruptions recorded in Flie (for example under temporary unemployment for weather) are internal records; they could support a company's own notice, but Flie does not decide whether a revision or damages claim exists.",
     "The fixed amounts of EUR 175,000 to 300,000 apply only to contracts with an initial amount above EUR 7,500,000; annex 1 (the services treated like works) was not read. Where levies fall there is no revision if the contractor proves it paid them at the old rate (art. 38/8, fourth paragraph). Art. 9 § 4 lets the contract documents derogate from arts. 38/9 §§ 1 to 3 and 38/10 §§ 1 to 3 in duly justified cases; art. 9 § 1, 3° forbids derogation from arts. 38/8, 38/9 § 4, 38/10 § 4 and 38/12.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: both reviews (EXCEPTIONS/ATOMICITY, MINOR): the precaution duty is an obligation tied to a suspension under an art. 38/12 § 2 clause, not an exception to the other revision clauses; moved from exceptions to the action with that condition. The suggested split per article (38/8; 38/9 and 38/10; 38/12) is left open."
   ],
   "secondOpinions": [
     {
@@ -263,14 +279,5 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "a2987bc3593d0b7da073854f7db05bceeb12aad3f7d967b2c90f1b09686fc820",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 38/8, 38/9, 38/10 and 38/12 of the royal decree of 14 January 2013 were read in full with arts. 5, 6 and 9; the tax-change conditions, the scope of the fixed threshold amounts and the 2018 extension of the weather exclusion were completed with quotes. It applies to a company that performs public contracts within the decree's scope; the limitations state the scope, the consolidation date and that the contract documents decide what applies to a given contract."
-  }
+  "review": null
 }

@@ -55,6 +55,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "1 januari 2025 (Art.19) (Art.2) (Art.20) (Art.3-Art.17)"
+    },
+    {
+      "id": "e6",
+      "sourceId": "income-tax-ratifying-act-2025-12-11",
+      "sourceSha256": "f5fc4322c6d60aa936b56f5e9d403f9fd98ca7fa5f13da0a65ab8b21c4ea55e4",
+      "passageId": "p-0668fdb8f0f54bfd25dffa8e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Worden bekrachtigd met ingang van hun respectieve datum van inwerkingtreding:"
+    },
+    {
+      "id": "e7",
+      "sourceId": "income-tax-ratifying-act-2025-12-11",
+      "sourceSha256": "f5fc4322c6d60aa936b56f5e9d403f9fd98ca7fa5f13da0a65ab8b21c4ea55e4",
+      "passageId": "p-0668fdb8f0f54bfd25dffa8e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het koninklijk besluit van 20 december 2024 ter invoering van de investeringslijsten en de klimaat- en milieu-uitsluitingslijst bedoeld in de artikelen 69/1 en 75, tweede lid, van het Wetboek van de inkomstenbelastingen 1992"
+    },
+    {
+      "id": "e8",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-bf68cab2f662f9119f7ff798",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij gebreke van deze bekrachtiging binnen de 12 maanden na de datum van hun bekendmaking in het Belgisch Staatsblad worden de lijsten en besluiten geacht nooit uitwerking te hebben gehad."
     }
   ],
   "actor": {
@@ -65,7 +95,12 @@
     "text": "Cannot claim the basic deduction for fixed assets based on or using substances harmful to the environment and climate that appear on the King's exclusion list.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The exclusion list ('klimaat- en milieu-uitsluitingslijst') was set by the royal decree of 20 December 2024 and ratified, with effect from its entry into force, by art. 2, 2° of the Act of 11 December 2025; art. 77 as amended by the Act of 12 May 2024 makes such a list deemed never to have had effect unless ratified by law within twelve months of its publication.",
+      "evidenceIds": ["e6", "e7", "e8"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Assets for which no economically comparable carbon-free alternative exists stay eligible.",
@@ -83,8 +118,9 @@
     "Research package rq-d496edc4bf8cd9af906c0fe50a9dba69.",
     "Source: Act of 12 May 2024 on various fiscal provisions (various-fiscal-provisions-act-2024-05-12), Justel consolidated Dutch text with updates to 27 February 2026. The passages have no version ID; force on the research date (8 December 2026) and later amendments of the Income Tax Code were not verified against the Belgian Official Gazette. The Income Tax Code 1992 itself is not archived in consolidated form, so the amended articles were read only as quoted by this act.",
     "The extracted Justel text replaces accented letters, the degree sign and the section sign with a replacement character; quotes are cut to avoid them, so some stop mid-phrase. Read the original before relying on wording or numbers.",
-    "The 'klimaat- en milieu-uitsluitingslijst' (royal decree) is not archived; which construction machines or vehicles (for example fossil-fuel equipment) it covers is unknown.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "The 'klimaat- en milieu-uitsluitingslijst' itself (royal decree of 20 December 2024, ratified by the Act of 11 December 2025, art. 2, 2°) is not archived; which construction machines or vehicles (for example fossil-fuel equipment) it covers is unknown.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: both reviews (MINOR) noted that the archived Act of 11 December 2025 (income-tax-ratifying-act-2025-12-11, p-0668fdb8f0f54bfd25dffa8e) ratifies the royal decree of 20 December 2024 that sets the exclusion list, and that art. 77 (p-bf68cab2f662f9119f7ff798) makes ratification within twelve months a condition of the list's effect. Added as a condition; the list's content stays unknown."
   ],
   "secondOpinions": [
     {
@@ -94,14 +130,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "48485f732a6d50576ad1c3f8918a79a86f35c5680c0d8bff6e6fb7dcf4945956",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 11 of the Act of 12 May 2024 (new art. 75, 7° of the Income Tax Code) and its commencement in art. 21 were read; the exclusion, its exception and the King's list are as stated, and it concerns a company's own investments in machines and vehicles."
-  }
+  "review": null
 }

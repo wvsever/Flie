@@ -145,6 +145,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In afwijking van het eerste lid kan de aanbesteder een hoger percentage bepalen, zonder dat dit evenwel hoger mag zijn dan twintig procent"
+    },
+    {
+      "id": "e15",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De overheidsopdrachten waarvan de geraamde waarde lager is dan 30.000 euro zijn uitsluitend onderworpen aan :"
+    },
+    {
+      "id": "e16",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de bepalingen van titel 1, met uitzondering van de artikelen 12 [2 tot 12/8]2 en 14;"
+    },
+    {
+      "id": "e17",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bedoelde overheidsopdrachten waarvan de geraamde waarde lager is dan 30.000 euro zijn uitsluitend onderworpen aan :"
+    },
+    {
+      "id": "e18",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-8d409594d3837d1cd5617de5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de bepalingen van titel 1, met uitzondering van de artikelen 12 [2 tot 12/8]2 en 14;"
     }
   ],
   "actor": {
@@ -156,6 +196,10 @@
     "evidenceIds": ["e1", "e2", "e6", "e7", "e8", "e9"]
   },
   "conditions": [
+    {
+      "text": "Scope: arts. 12/1 to 12/8 do not apply to public contracts with an estimated value below EUR 30,000 (art. 92, first paragraph, 1°, classic sectors; art. 162, first paragraph, 1°, for the special-sector contracts of art. 94, first paragraph, 1°), so below that value there is no mandatory advance under these articles.",
+      "evidenceIds": ["e15", "e16", "e17", "e18"]
+    },
     {
       "text": "The duty also binds contracting authorities whose activities are mainly financed by the State, the Regions, the Communities or local authorities and whose management is under their supervision.",
       "evidenceIds": ["e13"]
@@ -196,7 +240,8 @@
     "The Act governs the award (and some execution aspects) of public contracts by contracting authorities; private construction contracts are outside it.",
     "The reference value (art. 12/5), the SME definition of art. 163 § 3 and the payment conditions set by the King (art. 12/7, second paragraph: the King sets the other conditions for paying the advance) were not read. Art. 12/4 § 1 also lets the King provide for advances in exceptional economic circumstances, up to thirty percent of the reference value; this is not summarised here. Art. 12/7 also requires authorities to fill in the advance fields of the federal electronic award-notice form.",
     "For Flie: Flie does not handle advances; the office's accounting does. A public-works project could note whether an advance was received, for the office's overview only.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: two independent reviews (SCOPE, MAJOR and MINOR) found the EUR 30,000 boundary missing; added from art. 92 and art. 162 of the same Act (p-a87745043ee071a5a07da9ba, p-8d409594d3837d1cd5617de5), which exclude arts. 12 to 12/8 below that value (see lk-c10cd665-85bb-40c7-8577-7a3355503ccb and lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2). The relationship with art. 67 of the royal decree of 14 January 2013, which still lists advance cases with a 50% cap, is recorded on lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7 (DEPENDS_ON this record)."
   ],
   "secondOpinions": [
     {
@@ -206,14 +251,5 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "253d7acb7269d85c7c0a5a243c037436d3af9cd1dc6736f8a97dec190eb28164",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 12/1 to 12/4 and 12/7 were read in full with their footnotes (inserted from 1 January 2024) and art. 2, 1°; the rule of no advance, the mandatory cases, the percentages and size classes, the exclusions and the EUR 225,000 cap are each quoted. It applies to a construction company that is an SME and contracts with the State, a Region, a Community or a local authority."
-  }
+  "review": null
 }

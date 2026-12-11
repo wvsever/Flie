@@ -148,6 +148,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "In paragraaf 3 wordt de indieningstermijn van de aanvraag om herziening verhoogd van vijftien naar dertig dagen omdat de huidige termijn te kort werd geacht."
+    },
+    {
+      "id": "e15",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-a1f190eb72d80ea79be0ab48",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De betaling van deze vergoeding is onderworpen aan het indienen door de aannemer van een schuldvordering of een geschreven aanvraag die hiervoor in de plaats komt."
     }
   ],
   "actor": {
@@ -155,8 +165,8 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Change orders are given in writing; the contractor confirms an oral order within forty-eight hours by registered or equivalent electronic sending; modified, added or withdrawn works are priced at the tender unit prices or agreed unit prices; the written order, settlement or amendment states either an extension of time or that no extension is granted.",
-    "evidenceIds": ["e1", "e2", "e4", "e10", "e11"]
+    "text": "Change orders are given in writing; the contractor confirms an oral order within forty-eight hours by registered or equivalent electronic sending; modified, added or withdrawn works are priced at the tender unit prices or agreed unit prices; the written order, settlement or amendment states either an extension of time or that no extension is granted. The contractor must continue the works without interruption despite disputes on new prices.",
+    "evidenceIds": ["e1", "e2", "e4", "e10", "e11", "e9"]
   },
   "conditions": [
     {
@@ -182,12 +192,8 @@
   ],
   "quantities": [
     {
-      "text": "Flat compensation of ten percent of a net reduction of the original contract amount caused by the authority's changes.",
-      "evidenceIds": ["e12"]
-    },
-    {
-      "text": "The contractor must continue the works without interruption despite disputes on new prices.",
-      "evidenceIds": ["e9"]
+      "text": "Flat compensation of ten percent of a net reduction of the original contract amount caused by the authority's changes; its payment requires the contractor to submit a claim (schuldvordering) or an equivalent written request.",
+      "evidenceIds": ["e12", "e15"]
     }
   ],
   "limitations": [
@@ -196,7 +202,8 @@
     "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
     "Whether a modification is allowed at all is governed by the rules on modifications to public contracts (arts. 37 and following of the decree), not read in this batch.",
     "For Flie: work-order notes in Flie are internal; an oral instruction recorded in Flie is not a registered confirmation to the managing official. Flie's work orders could record an oral change order given on site with time and the person who gave it, so the office can confirm it within forty-eight hours; Flie must not send the registered confirmation itself without the office, and does not compute these periods as rules.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: review B (CONDITIONS, MINOR): added the art. 80 § 5, second paragraph, claim requirement for the ten-percent compensation and moved the duty to continue the works from quantities to the action."
   ],
   "secondOpinions": [
     {
@@ -206,14 +213,5 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "2408075e1d396d741f8d7aa020c48019c1db212673eb441726390f8e4d05e359",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 80 of the royal decree of 14 January 2013 and the Report to the King on that article were read in full and every claim has a quote that says it; the earlier periods come from the Report and are marked as such. It applies to a company running Flie when it performs a public contract within the decree's scope."
-  }
+  "review": null
 }
