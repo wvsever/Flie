@@ -58,6 +58,19 @@ Readiness needs an explicit pass of the evidence check and the graph check on th
 | RELEVANCE | Product | Classify construction impact independently of legal severity |
 | COVERAGE | Completeness | Record inspected passages, unreviewed exceptions, missing annexes and uncovered claims |
 
+### Additional acceptance probes (LR5 independent review, 11 December 2026)
+
+Apply as explicit subchecks under existing finding codes; no new result-schema codes are introduced.
+
+| Probe | Existing code | Required acceptance evidence |
+|---|---|---|
+| SELF_CONTAINED | SCOPE / ACTOR | Title and actor alone must not suggest broader scope than operative conditions. |
+| ATOMICITY | ATOMICITY | Distinct actor, trigger or independently amendable consequence gets its own record. Retain composite as SPLIT with successor edges. Explain justified non-splits. |
+| DEPENDENCY_COMPLETENESS | GRAPH / COVERAGE | Search existing propositions first; link the actual prerequisite and bind its digest. Unresolved target is explicit. |
+| AUTHORITY_CONFLICT | AUTHORITY / MODALITY | Distinguish statutory requirement, FAQ, form and inference; preserve unresolved conflict. |
+| LEGAL_FORCE | CURRENCY / TIME | Read binding instrument, entry/application dates and transitional provisions; distinguish deposited CAO from generally binding CAO; retain UNKNOWN when not verified. |
+| NEGATIVE_SCENARIO | LOGIC / SCOPE | Document at least one concrete non-triggering or excluded scenario per actionable proposition; unknown facts are not negative results. |
+
 Use severities CRITICAL (could materially change a P0 obligation, financial amount, legal status or eligibility), MAJOR (material scope/interpretation/evidence defect), MINOR (non-material correction), INFO (observation). No unresolved CRITICAL or MAJOR finding may pass the readiness gate. Unknown applicability may be retained as research with explicit scope, but never represented as a validated current obligation; do not set applicabilityChecked true merely to pass CI.
 
 ## Dispositions
