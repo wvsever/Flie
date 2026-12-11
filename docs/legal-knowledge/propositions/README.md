@@ -2677,13 +2677,13 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-2f144c70-517c-4253-a53a-fb56b7bfbe31](lk-2f144c70-517c-4253-a53a-fb56b7bfbe31.json) | Mijn VerbouwPremie eligibility of the applicant's invoices: under the Besluit Vlaamse… | PROPOSED | ACTIVE |
 | [lk-6cdf2ad2-a1eb-4587-8bd7-ea9f9c9930dd](lk-6cdf2ad2-a1eb-4587-8bd7-ea9f9c9930dd.json) | New VAT chain: a proposal for a replacement VAT return is notified by ordinary letter… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1](lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1.json) | No duty to issue a structured electronic invoice when the recipient cannot receive one… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf](lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf.json) | Non-derogable provisions and payment-term protection in public contracts (royal decree of… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf](lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf.json) | Non-derogable provisions and payment-term protection in public contracts (royal decree of… | PROPOSED | ACTIVE |
 | [lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e](lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e.json) | Non-proportional VAT fines for invoices (royal decree no. 44 of 9 July 2012, annex… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a55fcf40-d233-499e-b897-16f38378f7e1](lk-a55fcf40-d233-499e-b897-16f38378f7e1.json) | Non-proportional VAT fines for the annual customer listing (royal decree no. 44 of 9 July… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7ed9c705-2355-4b32-a46b-0b09e499fa13](lk-7ed9c705-2355-4b32-a46b-0b09e499fa13.json) | On a consumer's request, the creditor must without delay provide on a durable medium all… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7](lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7.json) | Payment of the price, instalment on suspension and advances in public contracts (royal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9e6511b9-1c8d-4972-b1f9-d05389f0ffa8](lk-9e6511b9-1c8d-4972-b1f9-d05389f0ffa8.json) | Peppol BIS Billing 3.0 (not law): a Belgian enterprise number used as endpoint, party or… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09](lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09.json) | Peppol BIS Billing 3.0 (not law): a correction may be a credit note (type 381) or a… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09](lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09.json) | Peppol BIS Billing 3.0 (not law): a correction may be a credit note (type 381) or a… | PROPOSED | ACTIVE |
 | [lk-cb216ecc-4dff-46e4-bca5-c3688f62ecd4](lk-cb216ecc-4dff-46e4-bca5-c3688f62ecd4.json) | Peppol BIS Billing 3.0 (not law): allowances and charges exist at document, line and… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4d9c0391-97ac-45d9-a0ed-932d2a000c44](lk-4d9c0391-97ac-45d9-a0ed-932d2a000c44.json) | Peppol BIS Billing 3.0 (not law): an invoice must carry a buyer reference ('Your ref') or… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4e2010b3-abf8-4f01-8f10-a96a73a7a818](lk-4e2010b3-abf8-4f01-8f10-a96a73a7a818.json) | Peppol BIS Billing 3.0 (not law): an invoice must have a specification identifier… | RESEARCH_REVIEWED | ACTIVE |
@@ -2702,7 +2702,7 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-4c5494cb-c56a-4c2b-8abc-60ed1d4fb325](lk-4c5494cb-c56a-4c2b-8abc-60ed1d4fb325.json) | Peppol BIS Billing 3.0 (not law): reverse-charge lines (category AE) need rate 0, exactly… | PROPOSED | ACTIVE |
 | [lk-15866e64-2c30-4afc-839d-72366e2b3635](lk-15866e64-2c30-4afc-839d-72366e2b3635.json) | Peppol BIS Billing 3.0 (not law): seller and buyer are mandatory with name, postal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-514e6521-ce73-44f3-95b5-4b53bd3e37fd](lk-514e6521-ce73-44f3-95b5-4b53bd3e37fd.json) | Peppol BIS Billing 3.0 (not law): standard-rated items (category S) need a rate above… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c4d65080-1cb5-4df2-9cd7-578c431953ae](lk-c4d65080-1cb5-4df2-9cd7-578c431953ae.json) | Peppol BIS Billing 3.0 (not law): the EN 16931 UBL syntax rules forbid some UBL elements… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c4d65080-1cb5-4df2-9cd7-578c431953ae](lk-c4d65080-1cb5-4df2-9cd7-578c431953ae.json) | Peppol BIS Billing 3.0 (not law): the EN 16931 UBL syntax rules forbid some UBL elements… | PROPOSED | ACTIVE |
 | [lk-9e3f7b8e-8b98-49ab-b2c1-b67b6e88c693](lk-9e3f7b8e-8b98-49ab-b2c1-b67b6e88c693.json) | Peppol BIS Billing 3.0 (not law): the invoice must let buyer and auditors determine the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e011c25e-ae64-4a6a-afc9-29ec23700d83](lk-e011c25e-ae64-4a6a-afc9-29ec23700d83.json) | Peppol BIS Billing 3.0 (not law): VAT categories are a subset of UNCL 5305 (S standard, Z… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4591d1c3-2e8f-4be5-a60a-a3570b76754e](lk-4591d1c3-2e8f-4be5-a60a-a3570b76754e.json) | Peppol BIS Billing 3.0 (technical specification, not law): version 3.0.22 is a Core… | RESEARCH_REVIEWED | ACTIVE |
@@ -2710,7 +2710,7 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-dfcd2e65-39d0-43e5-beca-74837cbddccc](lk-dfcd2e65-39d0-43e5-beca-74837cbddccc.json) | Peppol BIS Billing 3.0 syntax rules (technical specification, not law): each invoice line… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2da18e74-bd06-42ed-a5e4-bf31e473d197](lk-2da18e74-bd06-42ed-a5e4-bf31e473d197.json) | Peppol BIS Billing 3.0 syntax rules (technical specification, not law): header data such… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a46b69d1-b0b5-4787-957f-04eb49e1fcaa](lk-a46b69d1-b0b5-4787-957f-04eb49e1fcaa.json) | Peppol BIS Billing 3.0 syntax rules (technical specification, not law): payment terms… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9](lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9.json) | Peppol BIS Billing 3.0 syntax rules (technical specification, not law)… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9](lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9.json) | Peppol BIS Billing 3.0 syntax rules (technical specification, not law)… | PROPOSED | ACTIVE |
 | [lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57](lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57.json) | Performance bond (borgtocht) in public contracts (royal decree of 14 January 2013, arts.… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb](lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb.json) | Performance of public supply contracts (royal decree of 14 January 2013, arts. 116, 118… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e38da99e-ae36-4816-93ad-72bcd8533cb2](lk-e38da99e-ae36-4816-93ad-72bcd8533cb2.json) | Place, time and imputation of payment (Civil Code arts. 5.203 and 5.208): payment is made… | RESEARCH_REVIEWED | ACTIVE |
@@ -2734,7 +2734,7 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-ab851672-8b75-44b9-89f1-367735f80a65](lk-ab851672-8b75-44b9-89f1-367735f80a65.json) | Public procurement e-invoicing: the economic operators' duty to send electronic invoices… | PROPOSED | ACTIVE |
 | [lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2](lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2.json) | Public procurement in the special sectors, low-value contracts (Public Procurement Act of… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414](lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414.json) | Public works and other public contracts, late payment interest (royal decree of 14… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0](lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0.json) | Public works contracts, mandatory price revision clause (royal decree of 14 January 2013… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0](lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0.json) | Public works contracts, mandatory price revision clause (royal decree of 14 January 2013… | PROPOSED | ACTIVE |
 | [lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5](lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5.json) | Public works, change orders and unit-price revision (royal decree of 14 January 2013… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2ddd2c2f-dcdc-4d58-a9aa-1845ecce896c](lk-2ddd2c2f-dcdc-4d58-a9aa-1845ecce896c.json) | Public works, delay penalties (royal decree of 14 January 2013, art. 86, with the Report… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7fe2e361-380a-41c6-acb6-0602f6459294](lk-7fe2e361-380a-41c6-acb6-0602f6459294.json) | Refund of VAT paid in another EU member state to a taxable person established in Belgium… | RESEARCH_REVIEWED | ACTIVE |
@@ -2883,7 +2883,7 @@ Propositions: 6256. P0: 1335, P1: 1514, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4](lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4.json) | VAT deduction revision (VAT Code art. 48, text from 20 February 2026): a provisional… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-02e5c0de-3190-48c0-a1ce-fd436148e27a](lk-02e5c0de-3190-48c0-a1ce-fd436148e27a.json) | When a consumer pays in euro in the enterprise's physical presence, the enterprise also… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-75b130a9-87f5-4c55-92a7-255e0d6788cd](lk-75b130a9-87f5-4c55-92a7-255e0d6788cd.json) | When a consumer pays in euro in the enterprise's physical presence, the enterprise… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0](lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0.json) | When delivery of goods or a service is deferred and the consumer pays a deposit, the… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0](lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0.json) | When delivery of goods or a service is deferred and the consumer pays a deposit, the… | PROPOSED | ACTIVE |
 
 ### REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd · Temporary unemployment and weather (139)
 
