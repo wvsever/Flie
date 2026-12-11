@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-5db856aa81af6dd5e76f55ac",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r36-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1c2b557f7835174e5fa55bbf2e09d7598e849620",
+  "startedAt": "2026-12-11T01:20:34Z",
+  "completedAt": "2026-12-11T01:22:30Z",
+  "assigned": [
+    "lk-738f8d47-b135-4a65-ba46-42fbef72f6c0",
+    "lk-7db51bae-ff03-4731-b900-6f2ce2975612",
+    "lk-e54ebac6-a6f8-4ad6-8e2c-db85c0f01962"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-738f8d47-b135-4a65-ba46-42fbef72f6c0",
+      "inputSha256": "76cd978c2b6ec3030195921cbadc9a6b60992637575fe0db4d631706c682d0db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8ec18c7969b3c96608f8d7e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340cfeac7f1cf70fba35bcbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429078831b051d27fa3e9ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69dabf6c1f15420fa59e66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a521767c701965a47644925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65c89598b89d2464a4f3e90a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2fc8cd3ec8425c0d83c9a21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c09ed3cc4216dc70ef6d7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e01f2c84a0eebddc60b63564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b38543342d8c65924e6eb849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8ec6fa2ded1b9f9630fcd8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8d738afd672004d74faf9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-388e6db5c1e7c363f5c8f432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8631a1a65a67b0d5fd88dff9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Third implementing decree of the Act of 6 April 1960 listed by Justel (not identified or archived); Justel list of implementing decrees (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "76cd978c2b6ec3030195921cbadc9a6b60992637575fe0db4d631706c682d0db",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 11, par. 1, 2nd exemption of the royal decree of 8 August 1980 exempts employers whose workers do works listed in art. 1 of the Act of 6 April 1960, which is the core activity of a PC 124 construction company.",
+        "blind": true
+      },
+      "notes": "Actor (art. 3 par. 1 and par. 2 employers, two sentences), action (register content, paper or electronic, inspection at place of work), the three alternative exemptions and the 25-item art. 1 list checked against the archived Justel texts. The exemption refers to works listed in art. 1, not to the Act's art. 3 non-application cases, so those do not narrow it. Two copies of the 17 January 2002 decree and the 30 May 1960 decree (art. 1bis repealed by W 2026-05-18) confirmed not to change the list; the third implementing decree is correctly bounded as unknown."
+    },
+    {
+      "propositionId": "lk-7db51bae-ff03-4731-b900-6f2ce2975612",
+      "inputSha256": "e61484b65e26631d2ad63a1ca6caa3d56b84ca2ba2650d88d99238790f6fa432",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The action states an unqualified prohibition from the bill text while the exceptions array is empty. In the version in force since 1 July 2026 (flexi-job-act-2015-11-16 art. 4, par. 1, p-d088062295acde267cf1a236, inserted by the Act of 28 June 2026 art. 6) exclusion (a) does not apply to agency workers not placed with the same user as both agency and flexi-job worker, and exclusion (b) does not apply where the worker already has a regular full-time job with the affiliated or other undertakings. Flexi-jobs only reach construction (PC 124) from 1 July 2026, so for Flie's audience only the amended version ever applied. The limitations record this as a contradiction, so the record is not misleading, but a reader of the action and exceptions alone would miss it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add the two 2026 exceptions to the exceptions array, marked as from 1 July 2026 with flexi-job-act-2015-11-16 / flexi-job-amendment-act-2026-06-28 evidence, or state in the action that it reproduces the bill text as in force 1 January 2024 to 30 June 2026.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd4844c9e4edad93d06c6c83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f5ea724aa03a6d17323d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059090954e39b48ec5ed646a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a0846ef8020a4e561844be32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Constitutional Court judgments 8/2025 and 66/2025 (only the Justel notes under Programme Act art. 194 were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "e61484b65e26631d2ad63a1ca6caa3d56b84ca2ba2650d88d99238790f6fa432",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flexi-job exclusions bind any Belgian employer, including PC 124 employers since 1 July 2026, subject to the PC 124 agreement of 15 October 2026 noted in the record.",
+        "blind": true
+      },
+      "notes": "Bill art. 183 wording matches the consolidated art. 4, par. 1 a), e) and last sub-paragraph; the three exclusions are correctly alternative (OR); T quarters and 4/5 threshold correct. Justel notes under art. 194 confirm both annulments (8/2025 for 183, 2deg and 184; 66/2025 for 183, 3deg) limited to contracts concluded before publication. Atomicity concern from the earlier package is acceptable as bounded."
+    },
+    {
+      "propositionId": "lk-e54ebac6-a6f8-4ad6-8e2c-db85c0f01962",
+      "inputSha256": "93ef63d5e75f44a716907c48897b7dee1cf951e6745f98628cc26cf9206d155c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d91a0aaa46810d50b33aed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fea8fbb79ea1ef2422f98c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70b51cb0a05059211c7bbc4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee222d321a21945b8e8a4988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11bd264b6be8df23a357693f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be836d663a4f0f15d405a434",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05128d434c4b56545bff9048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7f68764a6cb12630203d8d9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9d2485f5ca3b0b705ec05ed7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-314ac3c57ec1927ffae9b5a3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93ef63d5e75f44a716907c48897b7dee1cf951e6745f98628cc26cf9206d155c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 38, par. 3septdecies applies to every employer under the Act of 5 December 1968, which includes PC 124 construction employers, though it concerns dispensed workers rather than site attendance.",
+        "blind": true
+      },
+      "notes": "Actor, one-third trigger, 50/45/40 pct. of gross quarterly wage with EUR 300 / 225.60 minimums, suspension and notice exclusions, pre-28 September 2017 exclusions, 40 pct. reduction (not exemption) for the 60-hour outplacement, 20 pct. training exemption, proof duty and 25 pct. surcharge all match the consolidated Justel text; Programme Act art. 93 confirms 1 January 2024 with no transitional rule. Age-boundary ambiguity is correctly left unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6217 propositions, warnings only on unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6217 records, 128 edges: 0 errors, 1 warning (unrelated DEPENDENCY_ON_INACTIVE), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

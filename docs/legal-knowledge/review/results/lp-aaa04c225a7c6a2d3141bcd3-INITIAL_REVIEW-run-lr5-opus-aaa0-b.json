@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-aaa04c225a7c6a2d3141bcd3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-aaa0-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "15eb60468869013068460e63689c686c05ede52b",
+  "startedAt": "2026-12-10T20:53:05Z",
+  "completedAt": "2026-12-10T20:57:07Z",
+  "assigned": [
+    "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+    "lk-012f3666-1a8b-4ede-b652-bfac6ad3360c",
+    "lk-01d082d6-267c-4c42-9c57-a0dc5d7b3d49",
+    "lk-034c640c-bef9-4e25-9bad-abce8ba6ad13",
+    "lk-0580c936-4ac0-4f5c-b8c7-36d7e9934e96",
+    "lk-20cffc52-5887-45ff-84c7-ec9fce35f550",
+    "lk-96b3ada5-e8b0-479f-86ae-3bf444e4c5e1",
+    "lk-a85f8103-e75d-4a7c-beca-cfdf1c3719eb",
+    "lk-abe9260f-9ebf-4edb-a146-28a8d02c5460",
+    "lk-ad39a87c-0b17-4b3e-ac57-3137e00f823a",
+    "lk-dfb19eb9-ba4a-42c9-9c81-237b8a10471d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+      "inputSha256": "c6ef1b7b495753ed856f1738c9c366a8e59f39bd471cfb65351a3bd19b126284",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 7 § 3's third trigger ('wanneer een van de door artikel 6 ... voorziene gelijkstellingen niet kan worden ingeroepen' / 'qu'une des dispenses prévues par l'article 6 ... ne peut être invoquée') does not itself mention training followed in another EU country, while the first two triggers do. The actor field limits the record to workers trained in another EU member state, and the reading-A consequence describes a worker generally. The text does not say whether the third trigger is limited to foreign-trained workers; the record neither states this nor flags it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e13"],
+          "proposedCorrection": "Add a limitation that the wording of the third trigger does not say whether it applies only to workers who followed basic safety training in another EU country or to any PC 124 worker; record it as unresolved without choosing, consistent with the existing treatment of readings A and B.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e9b07bb94761a21a63fa0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ac3abfd0ba41c0e74324dbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23ba29215566651968521fb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b14f8248f188cd10de314836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-069cab15d631b3b09edfecee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e93b822744bb31839a0ecbea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3964d893c86fb56cd8f344a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01bdb63b39dc6afd25f4a582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce8c08416647bd6887a55cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b788659ecdcd1bef4cfc351",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 25 January 2001 on temporary or mobile construction sites, arts. 50bis to 50septies (statutory basic safety training), not read here",
+        "PC 124 CAO of 4 December 2014 on agency work (125614/CO/124) art. 3, referred to in art. 6, not read here"
+      ],
+      "attestation": {
+        "propositionSha256": "c6ef1b7b495753ed856f1738c9c366a8e59f39bd471cfb65351a3bd19b126284",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the CAO of 12 May 2022, made generally binding by the royal decree of 17 February 2023, applies to employers under PC 124 and the workers (arbeiders) they employ.",
+        "blind": true
+      },
+      "notes": "Both readings of art. 7 § 3 (A: any one art. 6 equivalence cannot be invoked; B: none can be invoked) are faithful to the Dutch and French texts, which are equally open on the point; the record states both side by side with their consequences and states no preference or Flie behaviour. Verified in the archived 2024 decree that the CAO of 14 September 2023 is in force 15 April 2023 and changes arts. 4, 6, 8 and 14 but not art. 7; the 2026 decree (CAO of 19 March 2026, in force 1 April 2026) only adds arts. 11/1 to 11/3. 14 topics in § 2 counted."
+    },
+    {
+      "propositionId": "lk-012f3666-1a8b-4ede-b652-bfac6ad3360c",
+      "inputSha256": "1805bd28a34a71c766bbfe446255351e96549c180d5c6bf52254a1babe20c548",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-71df9f8316b0b7b1d33e37b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-876db8aa10d23150e6182680",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59c8faa4c09cdbb4685653e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83c51610148bbdf1f32407a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex X.3-1 of the Code on well-being at work (agents, processes and places), not read"
+      ],
+      "attestation": {
+        "propositionSha256": "1805bd28a34a71c766bbfe446255351e96549c180d5c6bf52254a1babe20c548",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book X title 3 of the Code applies to every employer of young workers, including construction employers taking on apprentices, trainees and holiday students.",
+        "blind": true
+      },
+      "notes": "Actor (art. X.3-2 categories a to e), the analysis content (§ 2 a to e and annex X.3-1) and the timing (before start, at least yearly, at each important change of the post) match art. X.3-3. The 'without prejudice to art. I.2-6' link to the general risk analysis is not stated but changes nothing."
+    },
+    {
+      "propositionId": "lk-01d082d6-267c-4c42-9c57-a0dc5d7b3d49",
+      "inputSha256": "1e19cc1b81f1f6feccf5b2ca6d402e03e892240dfe6c548db7528adc87222710",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record bundles three articles with different actors and triggers: the employer's choice of an art. 42 § 1 measure (X.5-7), health surveillance of a worker to whom arts. 42 to 43bis are applied and the physician's examination on a night-work request (X.5-9, actor the occupational physician), and the assessment form as justification for suspension or exemption (X.5-10). Each is correctly stated, but they are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e7"],
+          "proposedCorrection": "When next edited, split X.5-9 (physician examination on a night-work request) and X.5-10 (assessment form as justification) from the employer's measure duty of X.5-7, or keep the bundle and say in a limitation that the actors differ.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94235bf4282dcf0d15e378cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93863a4c6610e11b24b0bfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e53b2216b60bd7b29b66a89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd4276514c0e53ab906bef52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9280169f87544978bea6bd0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93b29b1ac408c019e32cf90d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Labour Act of 16 March 1971 arts. 41 to 43bis, not read",
+        "Annex X.5-2 of the Code on well-being at work, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "1e19cc1b81f1f6feccf5b2ca6d402e03e892240dfe6c548db7528adc87222710",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book X title 5 of the Code and arts. 41 to 43bis of the Labour Act apply to any employer of a pregnant or breastfeeding worker, construction included.",
+        "blind": true
+      },
+      "notes": "Immediate-measure triggers (annex X.5-2 section A for pregnancy, section B for breastfeeding, risk shown by the risk analysis) and the surveillance, night-work examination and assessment-form claims are faithful; limitations record the unread Labour Act and annex."
+    },
+    {
+      "propositionId": "lk-034c640c-bef9-4e25-9bad-abce8ba6ad13",
+      "inputSha256": "3c948908af217fa9c718008e3ad7f327c3bbfc6e6a72a162a291dc6d8a782ad0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'De kosten van de hygiënische maatregelen mogen niet ten laste komen van de werknemers' is a separate prohibition, not a prerequisite of the clothing measures, but it is filed under conditions. The title states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the cost rule out of conditions, for example into the action text ('and bear the cost of the hygiene measures') or a separate claim; also keep 'or, where necessary, destroyed' ('of zo nodig vernietigd') in the action.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf47b6219c6204e3073b8923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5847f44b5dd9af406d03742f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24cb3e6af08192803e42b43b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3c948908af217fa9c718008e3ad7f327c3bbfc6e6a72a162a291dc6d8a782ad0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction employer whose risk analysis shows intended work with, or (through art. VII.1-18, which extends arts. VII.1-33 to VII.1-81) unintended exposure to, biological agents.",
+        "blind": true
+      },
+      "notes": "Art. VII.1-35 read with VII.1-34 and VII.1-18 (checked in the archived Code: VII.1-18 applies VII.1-33 to VII.1-81 to unintended exposure unless the risk assessment shows it unnecessary)."
+    },
+    {
+      "propositionId": "lk-0580c936-4ac0-4f5c-b8c7-36d7e9934e96",
+      "inputSha256": "815a3d6622e0d63cac756d1b2a0f7c2ba96bc97e2447cc8ad0a576459dce8637",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d2a0708a07465d43696a1539",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-164ac1f41e2e040aee5046e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e54b71b444a53fd32f553f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "815a3d6622e0d63cac756d1b2a0f7c2ba96bc97e2447cc8ad0a576459dce8637",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IX title 3 of the Code applies to every employer that must provide work clothing, construction employers included.",
+        "blind": true
+      },
+      "notes": "Art. IX.3-4 §§ 1 to 3 (KB 11 June 2023, in force 1 August 2023) faithfully stated: cleaning at the employer's cost, ban on leaving it to the worker even against an allowance, the cumulative three-condition CAO derogation and the pre-1 August 2023 binding-CAO carry-over. Whether a PC 124 CAO uses the derogation is correctly left open."
+    },
+    {
+      "propositionId": "lk-20cffc52-5887-45ff-84c7-ec9fce35f550",
+      "inputSha256": "a32dbfe0f81e6a0b01cb44da846fd294d64d9dd96ef6a1505a3029355ab111f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9980687cec1f2040c117d7ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ebbb5d030129a22cc5405a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9b5ab0a6dfc922d600c3bd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38800c82a51751affcca50c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d69d4f9dff0449e2d535919f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b30a3430e48f925edb56d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caf16be21a8675f3b111cbbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2ae8ef631628a7b1a0b7977",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a347347c8f07235fd9b73c56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34dec4539801f05026207b0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 4 December 2007 on social elections, not read",
+        "Royal decree fixing the reference period for the average under art. 51bis, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "a32dbfe0f81e6a0b01cb44da846fd294d64d9dd96ef6a1505a3029355ab111f5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter VIII of the Welfare Act applies to private-sector employers, including construction companies reaching the 50-worker average as a technical business unit or legal entity.",
+        "blind": true
+      },
+      "notes": "Thresholds (50, 20 in mines and quarries), the technical business unit and legal-entity tests, the union-delegation substitution and its exclusion of chapter VIII section 4 subsection 2 (verified heading 'Bijzondere bevoegdheden', arts. 65bis ff.) and the four-year election rule match arts. 49, 50, 52 and 58."
+    },
+    {
+      "propositionId": "lk-96b3ada5-e8b0-479f-86ae-3bf444e4c5e1",
+      "inputSha256": "61e9281700803fcb83225356939fcb0a0fd23d4a7becb92388f1e144efc7d88d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7539432177eda8ac7b5ef42b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b449466999ad29f987c99da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-365f8754641cfcfdd8c6a963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31dc5e51323b004ac8ffea5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbd901170bab64007c05aeb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acca2cf99fb93fa57f759c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e7e42fc674cb5de7ebdb21e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "61e9281700803fcb83225356939fcb0a0fd23d4a7becb92388f1e144efc7d88d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 32sexies applies to every employer under the Welfare Act; the 20 and 50 worker thresholds are relevant to small and mid-size construction firms.",
+        "blind": true
+      },
+      "notes": "External psychosocial adviser below 50 workers or after failed agreement, the confidential-person duty and its below-50 exception, the internal-staff requirement (a: 50+, b: 20+ with external adviser), the managing-staff bar and Code art. I.3-62 fallback are faithful; in-force dates from the Justel annotations (1 December 2023; 20 June 2024)."
+    },
+    {
+      "propositionId": "lk-a85f8103-e75d-4a7c-beca-cfdf1c3719eb",
+      "inputSha256": "6a12f51bda23b111cd0dc245868171fd836c316e17bc8249cb600f19c3918c49",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 40 grants two independent powers: 1° ordering that documents required to be posted are actually posted, and 2° instructing social security institutions about personal social data. The record makes 1° the action and files 2° as a condition. As a condition it attaches to 1° a prerequisite the text does not set ('indien ze zulks nodig achten in het belang van de rechthebbenden van de sociale zekerheid' governs only 2°), and it treats a separate power with a different addressee as part of the posting order. The explanatory sentence inside the condition does not cure the structure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Leave conditions empty for the posting order of 1° (power of social inspectors, 'mogen'; the employer's duty to post arises from the supervised legislation and the order sets a term or 'zonder uitstel'). Move 2° to a separate proposition (actor social inspectors, addressee social security institutions, condition 'where they consider it necessary in the interest of persons entitled to or claiming social security') or, given its stated irrelevance to Flie, to a limitation only. Retitle accordingly.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 40 is a discretionary power of social inspectors ('mogen'), not an obligation; kind 'obligation' with actor 'social inspectors' may be read as a duty to order. The schema has no 'power' kind.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "State in the action or a limitation that this is a power of inspectors and that the employer's obligation is to comply with an order once given; keep kind as the closest available or use 'reference' if that is the project's convention for powers.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cb644169763ff6b3575d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cac397b365a49aade154be8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "6a12f51bda23b111cd0dc245868171fd836c316e17bc8249cb600f19c3918c49",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Social inspectors supervising social and labour law can order a Belgian construction employer to post the documents that legislation requires it to display.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 40; the substantive content is correct, but the second power is filed as a condition of the first."
+    },
+    {
+      "propositionId": "lk-abe9260f-9ebf-4edb-a146-28a8d02c5460",
+      "inputSha256": "efd3d65d65ed777566e17634bdccf35e330081518f699d473ced450e076a5202",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d36f570791911ad6de31d364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e717e14219e1bcf5d6c37db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb4e7f7beed70527d71dfcf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d51a0a5d995708aa67049f5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-290dd9dc39ebb8138a69925a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46964683efc83e029d17e7af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "efd3d65d65ed777566e17634bdccf35e330081518f699d473ced450e076a5202",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 32/2 of the Welfare Act and Code art. I.3-9 apply to every employer, construction companies included.",
+        "blind": true
+      },
+      "notes": "Identification and assessment, prevention measures limited to where the employer has an impact, directly accessible informal and formal procedures, Committee agreement and the official's advice with the 30-day information step are faithful. Not stated: other prevention measures need the Committee's advice and procedures must conform to generally binding CAOs; no edit needed for the claims made."
+    },
+    {
+      "propositionId": "lk-ad39a87c-0b17-4b3e-ac57-3137e00f823a",
+      "inputSha256": "b71ce801cf403f9deb42dd5810c7175237381c4d236fc774947b890f67cdbc3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-47d32bb0be6942b3ad2b5560",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a75689f3439282e2db48e93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7539432177eda8ac7b5ef42b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b71ce801cf403f9deb42dd5810c7175237381c4d236fc774947b890f67cdbc3c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 32quater applies to every employer under the Welfare Act; construction workers in contact with clients and the public are within the third-party point.",
+        "blind": true
+      },
+      "notes": "The six minimum measures, risk-analysis basis, Committee advice versus agreement for procedures, the official's advice and the two-thirds route match art. 32quater § 1; the limitation's reading of the 'Onverminderd' clause is a reasonable reading of the text."
+    },
+    {
+      "propositionId": "lk-dfb19eb9-ba4a-42c9-9c81-237b8a10471d",
+      "inputSha256": "38f39b8419d1e217a4f2a3a46cdd5f6e69563c81b456d3b489482a6b79d06632",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Who is protected is set by § 1/1: a formal request at company level under the procedures; a complaint to the inspection official or to police, public prosecutor or investigating judge only for the listed reasons (a to d, or a to e); a legal action to enforce section 2; a witness in a signed and dated document or in court. The record says 'protected worker' and 'a complaint' without these limits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a short claim or limitation summarising the § 1/1 categories, in particular that complaints are protected only when made to the named bodies for the listed reasons.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57dd32c82ed377bc09aa8948",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36c57e24d53232c2e5a06e3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4488061399b91062782ce324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf0c3515befbaf1c2ba7af1f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Anti-discrimination legislation (Acts of 10 May 2007) to which § 8 refers, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "38f39b8419d1e217a4f2a3a46cdd5f6e69563c81b456d3b489482a6b79d06632",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 32terdecies applies to every employer under the Welfare Act, construction companies included.",
+        "blind": true
+      },
+      "notes": "Prohibition (§ 1), reversed burden of proof (12 months; until 3 months after a final judgment), reinstatement request and answer within 30 days, indemnity of six months' gross pay or proven damage after a court finding, cumulation with art. 32decies § 1/1, abuse and discrimination-ground exclusions (§§ 6 to 8, in force 1 June 2023) are faithful."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 37
+  }
+}

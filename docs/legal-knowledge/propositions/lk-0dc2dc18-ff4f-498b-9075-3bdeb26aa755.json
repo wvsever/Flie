@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1.0",
   "id": "lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755",
-  "kind": "obligation",
-  "title": "RSVZ-related withholding paid to the RSZ 'Retenue Sociale Inhoudingen' account, not directly to RSVZ (RSZ FAQ)",
+  "kind": "reference",
+  "title": "RSZ guidance (not law): pay the RSVZ part of the social withholding to RSZ's 'Retenue Sociale Inhoudingen' account, not directly to RSVZ; conflicts with art. 53bis/2",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -88,28 +88,24 @@
     }
   ],
   "actor": {
-    "text": "Payer whose co-contractor is subject to withholding because of self-employed social debts.",
-    "evidenceIds": ["e1"]
+    "text": "RSZ, in its FAQ, its notice to contractors and principals and its BillRetainment page (INSTRUCTION, not law), addressed to payers whose co-contractor is subject to withholding because of self-employed social debts.",
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Pays the social-part withholding, for all institutions concerned (RSZ, funds and RSVZ), to the 'Retenue Sociale Inhoudingen' account rather than directly to RSVZ. RSZ's notice to contractors and principals and its BillRetainment page (both INSTRUCTION) say the same: social debts towards RSZ, PDOK/FBZB or RSVZ lead to payment to 'Retenue Sociale Inhoudingen' (the notice also calls it 'Inhoudingen'), BE76 6790 0001 9295.",
-    "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7", "e8"]
+    "text": "Tells payers to pay the social-part withholding, for all institutions concerned (RSZ, funds and RSVZ), to the 'Retenue Sociale Inhoudingen' account (the notice also calls it 'Inhoudingen'), BE76 6790 0001 9295, and not directly to RSVZ. This instruction departs from the law text in force: art. 53bis/2 of the general regulation, restored by the royal decree of 17 July 2024, requires the amount withheld under art. 15/1, § 6 of royal decree no. 38 to be paid exclusively by transfer to the bank account of the Rijksinstituut (RSVZ).",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
   },
-  "conditions": [
-    {
-      "text": "Law (conflicts with this guidance): art. 53bis/2 of the general regulation, restored by the royal decree of 17 July 2024, says the amount withheld under art. 15/1 § 6 is paid at the same time as the payment to the (sub)contractor and exclusively by transfer to the bank account of the Rijksinstituut (RSVZ).",
-      "evidenceIds": ["e4"]
-    }
-  ],
+  "conditions": [],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
-    "Conflicts with the RSVZ press release ('aan het RSVZ worden gestort') and, per the register, with RSVZ's own page and the royal decree of 17 July 2024; the authoritative payee must be confirmed before any payment instruction is shown.",
+    "RSVZ's press release ('aan het RSVZ worden gestort') and, per the register, RSVZ's own page are guidance too; they agree with the law text (art. 53bis/2), so the conflict is law against RSZ guidance. Under D-047877e9 and register Q-e694eb3e conflict 24 the default is the law text (payment to RSVZ's account); the account a company uses is its own value if Flie ever shows payment instructions.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
     "Second-reader check 2026-12-08: the conflict was recorded only by reference to the register; the law text is archived and is now cited (e4, royal-decree-2024-07-17, art. 53bis/2: 'uitsluitend door overschrijving op de bankrekening van het Rijksinstituut'). The texts read do not say whose account 'Retenue Sociale Inhoudingen' is, so whether RSZ's instruction can be squared with the decree stays open; the law governs and no payee may be shown as settled.",
-    "Follow-up 2026-12-10: RSZ's notice to contractors and principals (`rsz-withholding-contractors-clients-notice`) and the BillRetainment page (`rsz-withholding-billretainment-webservice-page`), both INSTRUCTION, were added as second and third guidance sources (action evidence). They repeat the RSZ account and give no account of RSVZ, so they do not resolve the conflict with art. 53bis/2 already recorded as register conflict 24; the law governs. They still do not say whose account BE76 6790 0001 9295 is."
+    "Follow-up 2026-12-10: RSZ's notice to contractors and principals (`rsz-withholding-contractors-clients-notice`) and the BillRetainment page (`rsz-withholding-billretainment-webservice-page`), both INSTRUCTION, were added as second and third guidance sources (action evidence). They repeat the RSZ account and give no account of RSVZ, so they do not resolve the conflict with art. 53bis/2 already recorded as register conflict 24; the law governs. They still do not say whose account BE76 6790 0001 9295 is.",
+    "LR5 improvement 2026-12-11: the record stated RSZ guidance as the payer's legal obligation and placed the law text that contradicts it among the conditions. Kind changed from obligation to reference, the title, actor and action now say what RSZ instructs and that it departs from art. 53bis/2 (e4), the condition is removed, and the press release is labelled guidance agreeing with the law. The conflict edge is stored on lk-0a6a177c. No archived text says whose account BE76 6790 0001 9295 is; that stays unknown."
   ],
   "secondOpinions": [
     {

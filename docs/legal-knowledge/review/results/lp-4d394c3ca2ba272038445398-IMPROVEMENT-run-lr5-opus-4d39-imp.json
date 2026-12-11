@@ -1,0 +1,582 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-4d394c3ca2ba272038445398",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-4d39-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cf13e01933bdd0aefc40bba11eaa3ff634a85868",
+  "startedAt": "2026-12-10T22:39:38Z",
+  "completedAt": "2026-12-10T22:43:46Z",
+  "assigned": [
+    "lk-1546a5c3-a206-439a-8fb8-4fda384a9db8",
+    "lk-1837e2dd-49a1-4c13-b28a-555ac25d9555",
+    "lk-1fc2cee0-c114-444d-9aed-bf836178dd1c",
+    "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+    "lk-26180a6f-3f31-484e-b4f5-a7f9f05fb71b",
+    "lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3",
+    "lk-3692d547-32e8-417e-a116-60ece3355997",
+    "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+    "lk-77bda091-5e7d-4363-8746-dedbe7612fcc",
+    "lk-af0174e9-e412-49cc-bb8d-41705be70fb7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1546a5c3-a206-439a-8fb8-4fda384a9db8",
+      "inputSha256": "573fd6fe34c6134615a1bacfb39c9d286065db068503e070989a20004723ac8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "[reviewer b, f1] Combines the art. I.4-9 first-paragraph information duty with the two art. I.4-10 duties (request stating the function; fix and communicate the date and type). All three are employer duties in one examination-scheduling procedure, so keeping them together is acceptable; the timing entry correctly applies the 2024 replacement only to the first paragraph of art. I.4-10.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "resolutionNote": "No change: the reviewer finds the combination acceptable.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a201ff99408246dee5b063e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c59a69275ce0872c76d984c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "573fd6fe34c6134615a1bacfb39c9d286065db068503e070989a20004723ac8b",
+      "notes": "No change."
+    },
+    {
+      "propositionId": "lk-1837e2dd-49a1-4c13-b28a-555ac25d9555",
+      "inputSha256": "cecd402e3198d26932d95e2037d062b0709535be66c508a77bf15afaca666451",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[reviewer b, f1] Art. I.4-11, par. 2 lets the Minister derogate from the prohibition concerning working hours in par. 1, second paragraph (the nullity of summonses outside working hours), not from the working-hours rule in general. The proposition says 'derogate from the working-hours rule'. Also the nullity statement is filed under conditions although it is a consequence.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Say the Minister may derogate, for categories of employers, from the prohibition on summonses outside working hours in par. 1, second paragraph; move the nullity statement from conditions to the action or a consequence note.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Exception corrected: the Minister may derogate only from the prohibition in § 1, second paragraph, as § 2 says (e5). The nullity statement was left in conditions: it is a rule of the article stated with its own evidence (e4), not read as a gate on the employer's duty.",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "[reviewer b, f2] Par. 1 lists periodic, return-to-work, continued, extended and maternity-protection examinations; the prior health assessment of a candidate is not in that list. The actor text states this correctly, the title is broader ('Health-surveillance examinations').",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "No change: the actor lists the examinations in § 1 correctly; the title is a summary.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75f6dabfc8467678c2641bb4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "fe453a6ebc25a573978f3a3668b93093debe1e1c2be4bfc3f94f2cdda682e8c8",
+      "notes": "Ministerial derogation limited to the par. 1, second paragraph prohibition. Formal review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-1fc2cee0-c114-444d-9aed-bf836178dd1c",
+      "inputSha256": "724e07db12d6f2696f760be4cd65b2826e9467f8743389c9a7e4af5a30ba2adb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[reviewer b, f1] Combines an employer obligation (annual reminder, art. I.4-9 second paragraph), a worker entitlement (art. I.4-37 par. 1) and a physician duty (inform employer unless the worker objects; assess within ten working days, par. 2) under one mixed actor. Wording of each part is accurate, including the alternative grounds 1 and 2 and 'ten working days'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Either keep the employer's annual reminder as the main obligation and describe the worker's right and the physician's ten-working-day duty as context, or split into an employer obligation and a worker entitlement.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c59a69275ce0872c76d984c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca548439e40a0db9f3f08cff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "724e07db12d6f2696f760be4cd65b2826e9467f8743389c9a7e4af5a30ba2adb",
+      "notes": "No change; the ATOMICITY MINOR finding is left open (optional split)."
+    },
+    {
+      "propositionId": "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+      "inputSha256": "93311be82b1a965b3cbc977774abf82ae4e85e6ff1ec86358de0304d1e32e7d0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[reviewer a, f1] The limitation says the consolidated art. 30bis, § 7, fifth paragraph was not read and the entry-into-force date not verified. The archived consolidation (social-security-act-1969, HTML line 192) contains § 7, fifth paragraph, b) with both insertions, footnoted '<W 2024-05-15/19, art. 205, 092; Inwerkingtreding : 01-04-2022>', and shows that the fifth paragraph defines who is assimilated to the contractor for the declaration of works ('Voor de toepassing van deze paragraaf, wordt met de aannemer gelijkgesteld'). The action's phrase 'own-account contractors exclude the State...' would read more precisely as: those public bodies, and the listed cleaning/maintenance activities, are not assimilated to the contractor under b).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Reword the action to say the bodies and activities are excluded from the assimilation to 'aannemer' in art. 30bis, § 7, fifth paragraph, b), and replace the 'not read/not verified' limitation with a reference to the archived consolidation confirming the wording and the 1 April 2022 effect.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified in social-security-act-1969: the consolidated art. 30bis, § 7, fifth paragraph, b) (p-d256381376ae461ceb970f84) carries both insertions, annotated 'W 2024-05-15/19, art. 205, 092; Inwerkingtreding : 01-04-2022' (p-424476065e5497d5fae724d0). Action reworded as exclusion from the assimilation to 'aannemer' for the declaration of works (e6); stale 'not read / not verified' limitations replaced.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-d256381376ae461ceb970f84",
+            "p-424476065e5497d5fae724d0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[reviewer b, f1] The limitation says the consolidated art. 30bis par. 7, fifth paragraph should still be read, but it is archived (social-security-act-1969). The consolidated text shows both insertions in b) of the fifth paragraph ('Voor de toepassing van deze paragraaf, wordt met de aannemer gelijkgesteld'), annotated 'W 2024-05-15/19, art. 205, 092; Inwerkingtreding : 01-04-2022'. So the resulting rule is: public bodies without economic activity, and own-account cleaning and/or maintenance that is also work on immovable property, are not assimilated to a contractor for the declaration of works. That confirms the proposition's reading and the 1 April 2022 date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Replace the first limitation by a note that the consolidated art. 30bis, par. 7, fifth paragraph, b) (social-security-act-1969) carries both insertions with entry into force 1 April 2022, and state the effect: such bodies and activities are not assimilated to a contractor for the declaration of works.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1: limitation now cites the archived consolidation and the 1 April 2022 effect; the action states the non-assimilation effect.",
+          "resolutionEvidence": ["e6", "p-d256381376ae461ceb970f84", "p-424476065e5497d5fae724d0"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "explanation": "[reviewer b, f2] Evidence e2 ('die de in ') is a fragment that does not by itself support the actor description; the actor is better supported by the whole insertion instruction in point 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Support the actor with a longer quote from point 1 of art. 205 (stopping before the replaced section sign) or with the consolidated art. 30bis passage.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Actor evidence supplemented with the consolidated wording 'bedoelde werken voor eigen rekening uitvoert' (e7) and the assimilation sentence (e6); e2 kept.",
+          "resolutionEvidence": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec08be3b2bb02b0975b313d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "6c329ecd0fd506a266d5af24cdd0476773b1c9b5b5097ab710b9653191d2190c",
+      "notes": "Action restated as exclusion from the assimilation to aannemer; stale limitations replaced by the archived consolidated art. 30bis (1 April 2022). Formal review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-26180a6f-3f31-484e-b4f5-a7f9f05fb71b",
+      "inputSha256": "7fd4bee1617e5c245474d05b6089d5872e3c62bd088468e246b174ee38c70f13",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] 'The physician judges independently whether a health assessment or adapted working conditions are needed' is the physician's follow-up under par. 2, second paragraph, not a prerequisite of the employer's duty to notify. Filing it as a condition could be read as gating the obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move this sentence from conditions to a limitation or consequence note; leave conditions empty or state the two alternative triggers of par. 2 (1 OR 2) explicitly.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The physician's independent assessment moved from conditions to the end of the action (consequence); conditions now state the two alternative grounds of § 2 (1 OR 2).",
+          "resolutionEvidence": ["e2", "e3", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ede12bc7b82b80db8e001f2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "322ecfc9f01ac74538658e6b47f996e727c6d24f4a06808e34ba48e6d0d5fe22",
+      "notes": "Physician assessment moved to the action; conditions state the two alternative grounds. Formal review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3",
+      "inputSha256": "2ebbe6670ec7b1601cd7a84179a3867037dd917bbe02c0e489e881d5cb5d4d33",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[reviewer a, f1] The limitation says the date from which the generally binding effect runs was not verified from the Act. The archived Act of 5 December 1968 (collective-agreements-act-1968) art. 31 makes a generally binding agreement binding on all employers and workers in the committee's scope, and art. 32 gives the royal decree effect from the agreement's entry into force, never more than one year before publication. Agreement in force 1 April 2026, decree published 7 October 2026: within one year, so the binding effect runs from 1 April 2026, supporting the Flie note. That note should also say 'manual workers (arbeiders)' rather than every worker, per annex art. 1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e4", "e10"],
+          "proposedCorrection": "Replace the 'not verified' sentence with a reference to arts. 31 and 32 of the Act of 5 December 1968 (archived) and state that the generally binding effect runs from 1 April 2026; limit the Flie note to manual workers of PC 124 employers.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified arts. 31 (p-577d811dd337a771f8867700) and 32 (p-0bdd4ed71d11f396d4bbc92d) of the archived Act of 5 December 1968; added evidence e11, e12 and a timing entry: binding effect from 1 April 2026 (entry into force), within one year before publication on 7 October 2026. Stale limitation replaced; Flie note limited to manual workers (arbeiders).",
+          "resolutionEvidence": ["e11", "e12", "e8", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[reviewer b, f1] The limitation says the date from which the binding effect runs was not verified, but the Act of 5 December 1968 is archived (collective-agreements-act-1968). Art. 32 reads: 'Het koninklijk besluit tot algemeen verbindend verklaring heeft uitwerking met ingang van de datum waarop de overeenkomst in werking treedt. Het kan evenwel nooit meer dan [een] jaar v[oor] de bekendmaking ervan terugwerken.' (accents replaced in the extraction). With entry into force 1 April 2026 and publication 7 October 2026, the generally binding effect runs from 1 April 2026. Art. 31 states the binding scope. The limitation also has a double comma.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Cite arts. 31 and 32 of the Act of 5 December 1968 and state that the generally binding effect runs from 1 April 2026 (within one year before publication on 7 October 2026); fix ',,'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1; the double comma disappeared with the rewritten limitation.",
+          "resolutionEvidence": ["e11", "e12", "p-0bdd4ed71d11f396d4bbc92d"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[reviewer b, f2] 'for every PC 124 employer' omits that annex art. 1 limits the agreement to PC 124 employers and the manual workers (arbeiders under art. 2 of the Act of 3 July 1978) they employ; white-collar employees are covered by the Code rule, not by this agreement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Say 'for manual workers (arbeiders) of every PC 124 employer from 1 April 2026'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Flie note now says manual workers (arbeiders) of every PC 124 employer, per annex art. 1 (e10); the action also names manual workers.",
+          "resolutionEvidence": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39be859d5fa10df36c3d8d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-129446ddbf8be24ffa04c06a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ccec3880456e06204156cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02d65746d8bb6bf349f2f645",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119270b42376ae94f319fa92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e973d331f6ba81f33f3f0096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "cb59908d86742c735de5349d3b24af71bfa4852ed56556853b80737fe9449f2c",
+      "notes": "Binding effect from 1 April 2026 under arts. 31-32 of the Act of 5 December 1968 (timing added); manual workers scope. Reviewer a recorded the inputSha256 of 29ce1a3e and 26180a6f swapped; the digests here are recomputed. Formal review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3692d547-32e8-417e-a116-60ece3355997",
+      "inputSha256": "3ba72c68dc535c0af3ebc394b0b6e3c31dc4c5dd3299f6c15495cd6f1eaadc69",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[reviewer b, f1] The implementing rules are not unread: Code Book X Title 5 is in the archived wellbeing-at-work-code-2017. Art. X.5-4 has the employer carry out the art. 41 risk analysis in cooperation with the competent prevention adviser, with a non-limitative list of risks in annex X.5-1; art. X.5-5 requires the results and general measures in a written document submitted to the Committee; art. X.5-6 requires informing all women workers covered by X.5-1 of the results and measures.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Replace 'the royal decree list (maternity protection) was not read' by a reference to Code arts. X.5-4 to X.5-6 and annex X.5-1, or add them as context; keep the 'competent prevention adviser' wording for the services involved.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation now references Code arts. X.5-4 (p-7143d38e047dae2d71314139), X.5-5 (p-671ec1c4e9770b0f82893a53) and X.5-6 (p-94235bf4282dcf0d15e378cb); annex X.5-1 itself was not read.",
+          "resolutionEvidence": [
+            "p-7143d38e047dae2d71314139",
+            "p-671ec1c4e9770b0f82893a53",
+            "p-94235bf4282dcf0d15e378cb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7143d38e047dae2d71314139",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671ec1c4e9770b0f82893a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94235bf4282dcf0d15e378cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "f1fb010d48f7036ae10510232fee09076fef28979144d60c6d524e7dc3a37a1c",
+      "notes": "Stale limitation replaced by Code arts. X.5-4 to X.5-6. Formal review set to null.",
+      "changeKind": "STALE_LIMITATION"
+    },
+    {
+      "propositionId": "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+      "inputSha256": "14038a0ff705c1d263c3a56f9fe4d2592c5e86b3955f81d013896b97a0b0b541",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[reviewer a, f1] Art. 43bis puts the duty to undergo the examination on the employee ('De werkneemsters ... moeten ... een geneeskundig onderzoek ondergaan'); the parenthetical '(and their employer)' has no support in the cited text, which leaves the employer's role to the implementing royal decree (not read).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop '(and their employer)' from the actor, or move a note that any employer role comes from the implementing royal decree (not read) into limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "'(and their employer)' removed from the actor; art. 43bis puts the duty to undergo the examination on the employee (e1).",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[reviewer b, f1] 'Conditions are set by royal decree (not read)': the implementing Code rules are archived. Art. X.5-9 subjects a worker to whom arts. 42 to 43bis are applied to health surveillance under Book I Title 4, and art. I.4-10 lists the 'onderzoek in het kader van de moederschapsbescherming' the employer must request. Art. 41bis, second paragraph, makes art. 43bis applicable to workers during lactation once they have informed the employer. The actor wording 'Employees ... (and their employer)' leaves the employer's role vague.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reference arts. 41bis, X.5-9 and I.4-10 in the limitations; say the employer requests the examination from the occupational physician (I.4-10) and the worker must undergo it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation now references art. X.5-9 (p-bd4276514c0e53ab906bef52) and art. I.4-10 (maternity-protection examination requested by the employer); employer wording removed from the actor.",
+          "resolutionEvidence": ["e1", "p-bd4276514c0e53ab906bef52"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd4276514c0e53ab906bef52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "0cc3adece72fa4ff52144abbd00d17ab49161017fdfc5bebee4aeddcb687cfb5",
+      "notes": "Actor no longer names the employer; Code arts. X.5-9 and I.4-10 referenced. Formal review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-77bda091-5e7d-4363-8746-dedbe7612fcc",
+      "inputSha256": "f5dc75f175de3cc5d413f8c01c08c7cded21b8415965c04fb0a7cad5b0fb48b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[reviewer a, f1] Art. 1 of the agreement (p-88cb8519) limits it to PC 124 employers and the 'arbeiders' they employ, i.e. manual workers under a 'arbeidsovereenkomst voor werklieden'; the actor says 'workers subject to health surveillance', which reads wider for clerical staff. Art. 8/1 itself speaks of 'de arbeiders'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Actor: 'PC 124 employer, for the manual workers (arbeiders) it employs' and cite the art. 1 scope passage.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor limited to the manual workers (arbeiders) of PC 124 employers, with new evidence e12 from art. 1 of the agreement (p-88cb85192d6c6d462b3ebea6).",
+          "resolutionEvidence": ["e12", "p-88cb85192d6c6d462b3ebea6"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] 'Stated as applying art. I.4-11' is a reference, not a condition. Actor wording could say manual workers (arbeiders), as annex art. 1 limits scope. The OCR fragments match the extracted text; the Gazette version (pc124-wage-scales-cao-binding-2026-09-15) confirms the wording.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3", "e4"],
+          "resolutionNote": "Actor now says manual workers (arbeiders); the 'stated as applying art. I.4-11' condition was left as is (it records the agreement's own reference and is not read as a gate).",
+          "resolutionEvidence": ["e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-079976db765c7d8375289568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88a903671b318cb5bebb6b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88cb85192d6c6d462b3ebea6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "aacc0358eff9b587eb225375d89d0e07957d1ce8a18247e19d9210695041fb99",
+      "notes": "Actor limited to manual workers (arbeiders) with art. 1 evidence. Formal review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+      "inputSha256": "331e93b571bbe8ee32280880a1d9ecb86e5626b69d562c86ae6fc3b036b09d59",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[reviewer a, f1] Art. 41bis (context passage p-556855eb) makes art. 42 apply to pregnant employees, and to breastfeeding employees, only 'van zodra zij hun werkgever op de hoogte hebben gebracht van hun toestand'. This trigger is missing from actor and conditions, so the proposition reads as a duty owed regardless of notification. In addition, art. 42, § 1, third paragraph gives an alternative trigger (the employee invokes a danger or ailment and the occupational physician she consults finds a risk); it is only mentioned as 'not quoted' in limitations, although it is in the cited passage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition, with an evidence quote from art. 41bis, that the measures apply once the pregnant or breastfeeding employee has informed the employer of her condition; add as an alternative trigger (OR with the art. 41 finding) the third paragraph of art. 42, § 1, quoted exactly ('wanneer de werkneemster een gevaar of aandoening aanvoert ... op voorwaarde dat de arbeidsgeneesheer tot wie zij zich richt een risico bedoeld in dit artikel vaststelt'); remove the 'not quoted' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Labour Act: art. 41bis (p-556855eba5bccfe33a59db75) applies arts. 42, 43 and 44 to pregnant workers, and arts. 42, 43, 43bis and 44 to workers during lactation, 'van zodra zij hun werkgever op de hoogte hebben gebracht van hun toestand'; art. 42, § 1, third paragraph (p-18982cf9c145b3edc33bfa04) adds the worker-invoked danger confirmed by the occupational physician. Added e9-e12 (verbatim), a prerequisite condition (art. 41bis) and an explicit either/or trigger condition (art. 41 risk OR worker-invoked danger with the physician finding a risk); actor and title now carry the notification prerequisite; the 'not quoted' limitation was removed. Formal review set to null.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-556855eba5bccfe33a59db75",
+            "p-18982cf9c145b3edc33bfa04"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[reviewer a, f2] § 3 leaves conditions and the procedure for contesting the physician's declaration of unfitness to the King; the implementing rules (maternity protection royal decree / Code) were not read and this is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation that the implementing royal decree under art. 42, § 3 (conditions, contesting unfitness) was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a limitation that art. 42, § 3 leaves the conditions and the procedure for contesting the physician's unfitness declaration to the King and that those implementing rules (Code Book X, Title 5) were not read for this record.",
+          "resolutionEvidence": ["p-18982cf9c145b3edc33bfa04"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[reviewer b, f1] Art. 41bis (in the bundle as context) makes arts. 42, 43 and 44 apply to pregnant workers, and arts. 42, 43, 43bis and 44 to workers during lactation, 'van zodra zij hun werkgever op de hoogte hebben gebracht van hun toestand'. The employer's art. 42 duty is therefore triggered only once the worker has informed the employer; the proposition's actor and conditions omit this prerequisite (Code art. X.5-2 adds that the worker informs the employer, preferably in writing, and X.5-8 that the employer then informs the occupational physician without delay).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 41bis (p-556855eba5bccfe33a59db75): the measures apply to a pregnant or breastfeeding worker once she has informed the employer of her condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as reviewer a f1: art. 41bis notification prerequisite added as a condition with verbatim quotes e9 and e10 from p-556855eba5bccfe33a59db75 for both pregnancy and lactation, and reflected in actor and title. The Code arts. X.5-2 and X.5-8 mentioned by the reviewer were not added as claims.",
+          "resolutionEvidence": ["e9", "e10", "p-556855eba5bccfe33a59db75"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[reviewer b, f2] Art. 42 par. 1, third paragraph provides an alternative trigger (the worker invokes a danger or ailment linked to her condition and the occupational physician confirms a risk). It is mentioned only in the limitations as 'not quoted'. The immediate-application rule for prohibited exposures and the physician/cost rule of par. 2 are merged into one condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Quote the third paragraph and state the two triggers as alternatives (art. 41 risk OR worker-invoked danger confirmed by the occupational physician); keep the immediate-application rule and par. 2 (physician proposes measures; costs borne by employer) as separate entries; optionally reference Code art. X.5-7 and annex X.5-2.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Third paragraph of art. 42, § 1 quoted (e12) and the two triggers stated as alternatives (e11 OR e12); the immediate-application rule (e5) and the § 2 physician/cost rule (e8) are now separate conditions.",
+          "resolutionEvidence": ["e11", "e12", "e5", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "93ebc78f4967bc6ce88ad66de0e32e2fe780cbce6914af9651e5e562d172bf6c",
+      "notes": "Added the art. 41bis notification prerequisite and the either/or trigger of art. 42, par. 1 (art. 41 risk OR worker-invoked danger confirmed by the occupational physician); split the immediate-application and physician/cost rules; par. 3 limitation. Formal review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; warnings only for other propositions version status"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6208 records, 113 edges: 0 errors, 1 warning (lk-65cd6283 depends on split lk-bb6f566c, outside this package)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

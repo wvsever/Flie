@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1100. Passage ranges: 144586.
+Sources: 1102. Passage ranges: 144630.
 
 ## Extraction status
 
-- EXTRACTED: 1075
+- EXTRACTED: 1077
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -97,6 +97,7 @@ Sources: 1100. Passage ranges: 144586.
 | [PC 124 collective agreement of 12 June 2014 on various working conditions incl. board and lodging (123026/CO/124)](sources/pc124-cao-2014-06-12-board-lodging.md) | VERIFIED | EXTRACTED | 13 |
 | [PC 124 collective agreement of 12 June 2014 on the contribution to travel costs (123377/CO/124), replaced from 1 December 2019 by the agreement of 30 September 2019 (history only)](sources/pc124-cao-2014-06-12-travel-costs.md) | SUPERSEDED | EXTRACTED | 36 |
 | [PC 124 collective agreement of 12 June 2014 on sector wage scales (123027/CO/124)](sources/pc124-cao-2014-06-12-wage-scales.md) | VERIFIED | EXTRACTED | 20 |
+| [PC 124 collective agreement of 12 June 2014 on wage supplements (123049/CO/124): special and unhealthy works, shift work and work outside normal day hours; in force 1 July 2014, replacing chapters 10, 12 and 13 of the 2011 conditions agreement (art. 8), deposited text](sources/pc124-cao-2014-06-12-wage-supplements.md) | VERIFIED | EXTRACTED | 19 |
 | [PC 124 collective agreement of 12 June 2014 on worker categories](sources/pc124-cao-2014-06-12-worker-categories.md) | VERIFIED | EXTRACTED | 30 |
 | [PC 124 collective agreement of 12 June 2014 modernising labour law and amending agreements on working-time organisation](sources/pc124-cao-2014-06-12-working-time-organisation.md) | VERIFIED | EXTRACTED | 55 |
 | [PC 124 agreement of 11 September 2014 on Saturday work by students (123592/CO/124)](sources/pc124-cao-2014-09-11-student-saturday-work.md) | VERIFIED | EXTRACTED | 9 |
@@ -867,6 +868,7 @@ Sources: 1100. Passage ranges: 144586.
 | [Royal decree of 26 June 2022 making binding the PC 124 agreement of 1 December 2021 amending the wage-scale agreement of 12 June 2014](sources/pc124-wage-scales-cao-binding-2022-06-26.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 8 January 2024 making binding the PC 124 agreement of 26 June 2023 amending the wage-scale agreement of 12 June 2014](sources/pc124-wage-scales-cao-binding-2024-01-08.md) | VERIFIED | EXTRACTED | 9 |
 | [Royal decree of 15 September 2026 making binding the PC 124 CAO of 19 March 2026 amending the wage scales CAO of 12 June 2014, Official Gazette of 7 October 2026](sources/pc124-wage-scales-cao-binding-2026-09-15.md) | VERIFIED | EXTRACTED | 10 |
+| [Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on wage supplements (123049/CO/124), as published in the Belgian Official Gazette of 6 May 2015, second edition, pp. 24699 to 24703, numac 2015200998 (excerpt: PDF pages 35 to 39)](sources/pc124-wage-supplements-cao-binding-2015-04-10.md) | VERIFIED | EXTRACTED | 25 |
 | [Royal decree of 22 June 2020 making binding the PC 124 agreement of 9 January 2020 amending agreement 123570 on worker categories (157427/CO/124), as published in the Belgian Official Gazette of 3 August 2020 (excerpt: PDF pages 58 and 59)](sources/pc124-worker-categories-amendment-cao-binding-2020-06-22.md) | VERIFIED | EXTRACTED | 14 |
 | [Royal decree of 14 October 2022 making binding the PC 124 agreement of 20 January 2022 amending agreement 123570 on worker categories (172483/CO/124), as published in the Belgian Official Gazette of 22 December 2022 (excerpt: PDF pages 116 and 117)](sources/pc124-worker-categories-amendment-cao-binding-2022-10-14.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on worker categories (123570/CO/124), as published in the Belgian Official Gazette of 29 April 2015 (excerpt: PDF pages 28 to 33)](sources/pc124-worker-categories-cao-binding-2015-04-10.md) | VERIFIED | EXTRACTED | 31 |

@@ -24,12 +24,12 @@ You are a REVIEWER session of the legal review factory. The orchestrator gives y
    "attestation":{"propositionSha256":"<= inputSha256>","policyVersion":"2.0.0","evidenceRead":true,"contextRead":true,"applicability":"CONFIRMED|NOT_APPLICABLE|NOT_CHECKED","applicabilityBasis":"one sentence","blind":true},
    "notes":"short"}],
  "blocked":[],
- "checks":[{"command":"python3 scripts/legal-review.py check","result":"PASS|FAIL","kind":"EVIDENCE","seconds":0},
+ "checks":[{"command":"python3 scripts/legal-review.py check --blind","result":"PASS|FAIL","kind":"EVIDENCE","seconds":0},
            {"command":"python3 scripts/legal-factory.py graph","result":"PASS|FAIL","kind":"GRAPH"}],
  "effort":{"toolCalls":0}}
 ```
 
-Run the two checks once and record what they actually returned; never assume PASS. A proposition you cannot assess goes into `blocked` with a reason. Check the JSON with `python3 -m json.tool`. In your final message, give one line per proposition (disposition and any CRITICAL or MAJOR finding) and the unread sources that mattered. Keep it under 250 words.
+Run the two checks once and record what they actually returned; never assume PASS. Use `check --blind`: without it, `check` prints every proposition's second-opinion verdicts. A proposition you cannot assess goes into `blocked` with a reason. Check the JSON with `python3 -m json.tool`. In your final message, give one line per proposition (disposition and any CRITICAL or MAJOR finding) and the unread sources that mattered. Keep it under 250 words.
 
 **Times.** Run `date -u +%Y-%m-%dT%H:%M:%SZ` when you start and again when you finish, and record exactly those values. Never estimate or round a time; `validate` rejects times in the future, and the orchestrator checks them against its own run records.
 

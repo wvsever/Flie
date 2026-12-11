@@ -1,0 +1,741 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3219740bfe248b6f6b21e9f4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r21-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c142e445879b38d3146fd8ad3135af68907c59d6",
+  "startedAt": "2026-12-10T23:29:10Z",
+  "completedAt": "2026-12-10T23:32:08Z",
+  "assigned": [
+    "lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe",
+    "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+    "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+    "lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd",
+    "lk-6a377af1-d058-43f9-8374-2a4ef986cce7",
+    "lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad",
+    "lk-68d5aa35-5731-4370-89f9-3b42b02fc886",
+    "lk-1699270a-7498-40c3-bcd9-64fe2b2e174f",
+    "lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe",
+      "inputSha256": "0e98e8ef4af51db8d6b9500083e06a5609976d758e5fee5e2ddbb53ecc8247a4",
+      "outputSha256": "d791ef441c5dd4a374e9ce71aa8cfc0629160e378c9dca548c0e3274cd7806ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Exceptions is empty although royal decree no. 38 art. 15/1, § 7 (p-d12402609870d65fa559f543, in the bundle) excludes a natural-person principal having the works done exclusively for private purposes. Not material for a construction company paying its subcontractors, but the obligation's scope is incomplete without it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing art. 15/1, § 7: the article does not apply to the natural-person principal who has the works done exclusively for private purposes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added exception citing art. 15/1, § 7 (e15).",
+          "resolutionEvidence": ["p-d12402609870d65fa559f543"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 15/1, § 7 (context passage p-d12402609870d65fa559f543) excludes a principal who is a natural person having the works done exclusively for private purposes; the exceptions array is empty and the actor does not carry this exclusion. Not material for a construction company as payer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add as exception: art. 15/1 does not apply to a principal-natural person who has the works carried out exclusively for private purposes (royal decree no. 38 art. 15/1, § 7).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added exception citing art. 15/1, § 7 (e15).",
+          "resolutionEvidence": ["p-d12402609870d65fa559f543"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] The status-validity rule (red valid only at consultation; green/grey until the next monthly update) comes only from INASTI/RSZ guidance and has no archived legal basis, as the limitations say; the timing claim itself is not labelled as guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Prefix the timing claim with 'RSVZ guidance (not law):'.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Timing claim now starts 'RSVZ guidance (not law):'.",
+          "resolutionEvidence": ["p-69dc0b3e271b7290618c9d68"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ecd8888463131791df2e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76fa335e298d15b4d7d190f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80441ba2c5f1825b1d9f9567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d029fc6cad0cc67570d7b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 July 2024 implementing royal decree no. 38 art. 15/1 (not archived)",
+        "rsvz-withholding-start-2026-10-30 (NO_COPY, existence unconfirmed)",
+        "royal decree of 17 July 2024 implementing art. 15/1 of royal decree no. 38 (not archived)",
+        "rsvz-withholding-start-2026-10-30 (no copy; existence unconfirmed)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: art. 15/1, § 7 private-person exclusion added (e15); status-validity timing labelled RSVZ guidance.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+      "inputSha256": "79fab740d7d7c9185413e4b0baf857925fb8452d22a1a0254557b26fd919efba",
+      "outputSha256": "bffed048e16cd28a91288e8f01cbc5a3d3fbffedff4971ebd0a5c87c8035c4fd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Title says 'threshold ... below which no withholding obligation arises', but art. 15/1, § 1, 5° excludes debts whose sum 'niet meer bedraagt dan 558,55 euro' (does not exceed), so a sum exactly equal to the threshold is also excluded. The exceptions text states the boundary correctly; only the title is loose.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Reword the title to 'at or below which' / 'not exceeding which' no social debt is counted.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title reworded to 'debts whose sum does not exceed it are not counted', matching 'niet meer bedraagt dan'.",
+          "resolutionEvidence": ["p-598ed73ca5f65638c93131da"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title says 'below which no withholding obligation arises'; the law excludes sums that do not exceed ('niet meer bedraagt dan') EUR 558.55 (indexed), so a sum equal to the threshold is also excluded. The exceptions text states the boundary correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Title: '... the indexed threshold (EUR 558.55 base; EUR 2,647.00 for 2026 per RSVZ) up to which debts are not counted'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title reworded to 'debts whose sum does not exceed it are not counted', matching 'niet meer bedraagt dan'.",
+          "resolutionEvidence": ["p-598ed73ca5f65638c93131da"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5e4c61d79903ff517799f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e23bfd63f92386f806b21ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ecd8888463131791df2e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80441ba2c5f1825b1d9f9567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d029fc6cad0cc67570d7b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76fa335e298d15b4d7d190f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 July 2024 implementing royal decree no. 38 art. 15/1 (not archived)",
+        "rsvz-withholding-start-2026-10-30 (NO_COPY, existence unconfirmed)",
+        "royal decree of 17 July 2024 implementing art. 15/1 of royal decree no. 38 (not archived)",
+        "rsvz-withholding-start-2026-10-30 (no copy; existence unconfirmed)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: title now says debts whose sum does not exceed the threshold are not counted.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+      "inputSha256": "6eafd3aa1a4fab25bb210c2f4f282da50d97f2daeda8fe3d430f357df6ec0c8d",
+      "outputSha256": "6eafd3aa1a4fab25bb210c2f4f282da50d97f2daeda8fe3d430f357df6ec0c8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-58507b0d92d4972d5cb7cae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a65b2d00d68638a4ec1e2ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-515e720f7f4f9fc6d97859a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d34726c0c99748eabbf6b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd427fcd0d3fead26eb1c77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c3f8bee1a54d24470a2503d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9dcd3047ed98ece95fd9a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f2e3f52dbab2158457bad7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd",
+      "inputSha256": "7fff3d5c860c492d2f9bf616855cff1d23512bf3bc3b2453a52ce0a3b9932a63",
+      "outputSha256": "5ac81d7e16864f9269968b014d54a2356f6766f66c977ddcde4bca36f2dfbec5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] All evidence quotes are from the bill DOC 55 3697/016 (preparatory work). I checked the archived consolidated royal decree no. 38 art. 17ter (royal-decree-38-1967, PDF page 19, footnote 5: W 2023-12-22/06 art. 67, in force 1 July 2024): the enacted fourth paragraph and the third-paragraph insertion are identical to the bill, so the claims are correct, but the in-force text is cited only in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add evidence quotes from royal-decree-38-1967 art. 17ter (p-18a048a20d4381df95883dd1): 'De kennisgeving van de mogelijkheid tot het opleggen van de administratieve geldboete dient te gebeuren uiterlijk binnen een termijn van twaalf maanden na:' and '- de vaststelling van de inbreuk, voor wat betreft de gevallen bedoeld in artikel 17bis, §§ 1ter, 1quater of 1quinquies.'; then drop 'Bill text' from the title.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Enacted art. 17ter text cited as e8-e10 and footnote 5 (art. 67, in force 1 July 2024) as e11; title retitled.",
+          "resolutionEvidence": ["p-18a048a20d4381df95883dd1", "p-c9843e905de211d1e55aaaf6"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] All evidence quotes the bill (DOC 55 3697/016). I checked the enacted consolidated art. 17ter of royal decree no. 38 (royal-decree-38-1967 p-18a048a20d4381df95883dd1, PDF p. 19): the fourth paragraph ('uiterlijk binnen een termijn van twaalf maanden na ... de vaststelling van de inbreuk, voor wat betreft de gevallen bedoeld in artikel 17bis, §§ 1ter, 1quater of 1quinquies') and the third-paragraph addressee wording are identical, footnote 5 gives art. 67 in force 1 July 2024. The limitations say so, but the binding text is not cited as evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add evidence quotes from royal-decree-38-1967 p-18a048a20d4381df95883dd1 for the twelve-month rule and the addressee wording, and retitle from 'Bill text' to royal decree no. 38 art. 17ter, fourth paragraph.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Enacted art. 17ter text cited as e8-e10 and footnote 5 (art. 67, in force 1 July 2024) as e11; title retitled.",
+          "resolutionEvidence": ["p-18a048a20d4381df95883dd1", "p-c9843e905de211d1e55aaaf6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5aed112199a6f254074afecd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86fb809d0f1a774d4ebb634e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc4c6a532405d6598604e796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9465484800cce4112ffbed9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a048a20d4381df95883dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9843e905de211d1e55aaaf6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: enacted art. 17ter (royal decree no. 38) cited as e8-e10 with Justel in-force note e11 (1 July 2024); title no longer says Bill text.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6a377af1-d058-43f9-8374-2a4ef986cce7",
+      "inputSha256": "534572c4e6c3389639c1ff32b285872e9101c0b026b10276f316171b9c8f6d72",
+      "outputSha256": "534572c4e6c3389639c1ff32b285872e9101c0b026b10276f316171b9c8f6d72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf30d417bb184a66a5246af7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad",
+      "inputSha256": "a54e8d58051d04ab54af0537a4d8d050486f5a60e44941205577401ae54479c4",
+      "outputSha256": "be9b8ee13c0f76624dc0db15e38c589a27aff4ca64641d9846ac52bc0558fcf5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The guidance limits which workers can be put on temporary unemployment for collective closure (p-ed908655d01d6d4bd3554eff, cited as e8): blue- and white-collar workers, temporary agency workers only with continuous successive weekly contracts continuing at the same user after the closure, and certain apprentices; full-time students cannot. The actor says simply 'their workers'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a guidance condition listing the eligible worker categories (workers and employees; agency workers only with continuous successive weekly contracts continuing at the same user; alternating-training apprentices) and that full-time students cannot be put on temporary unemployment.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Guidance condition lists eligible workers, agency-worker and student limits (e12-e15).",
+          "resolutionEvidence": ["p-ed908655d01d6d4bd3554eff"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The RVA page (p-ed908655d01d6d4bd3554eff, cited as e8) limits the eligible workers: blue- and white-collar workers, temporary agency workers only with continuous successive weekly contracts and continued work at the same user after the closure, certain apprentices; full-time students cannot be put on temporary unemployment. These are not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a guidance condition listing the worker categories of p-ed908655d01d6d4bd3554eff, including the temporary-agency and student limits.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Guidance condition lists eligible workers, agency-worker and student limits (e12-e15).",
+          "resolutionEvidence": ["p-ed908655d01d6d4bd3554eff"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed908655d01d6d4bd3554eff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-276d8474ec61b96a24ae4d86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-619370280c6bb4c8d0a2540a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410303c5200cf3330bac4bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 on unemployment (provisions not identified)",
+        "royal decree of 25 November 1991 on unemployment (provisions behind the RVA page not identified or read)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: guidance condition on eligible workers (agency workers, apprentices, students) added (e12-e15).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-68d5aa35-5731-4370-89f9-3b42b02fc886",
+      "inputSha256": "ee7540f0b41cfd28be33c47a15fbd6a8c5006e52abcf742989b2753bcf9e49b7",
+      "outputSha256": "ee7540f0b41cfd28be33c47a15fbd6a8c5006e52abcf742989b2753bcf9e49b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-410303c5200cf3330bac4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10f4029fe0d10da2fd3bf459",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f749ec8d3009f420a5eaefd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 on unemployment (provisions not identified)",
+        "royal decree of 25 November 1991 on unemployment (provisions behind the RVA page not identified or read)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-1699270a-7498-40c3-bcd9-64fe2b2e174f",
+      "inputSha256": "099562f27ce3bf0d3ef8b17e8bf8fb3e793f0a49fec972a44564e1d79a137a2f",
+      "outputSha256": "aa40742841d71dcc56061b645b43ba747cdf627d66f392c0c982f7fd8514a883",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] ASR scenario 5 is the 'Maandelijkse aangifte uren tijdelijke werkloosheid' (p-a056a3625dab386ba561878f), filed per worker put on temporary unemployment; read alone, the action can suggest an ASR 5 for every worker of a closed company. The guidance also says that for agency workers the agency, not the user employer, files scenarios 2 and 5 (p-e203b9c8b2e6df5f095c6d59).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the ASR 5 is filed for each worker put on temporary unemployment for the closure (in principle one per month per worker), and add the guidance exception that for agency workers the temporary-work agency files scenarios 2 and 5.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Action now per worker placed on temporary unemployment, one ASR per month per worker (e8); agency-worker exception added (e9, e10).",
+          "resolutionEvidence": [
+            "p-a056a3625dab386ba561878f",
+            "p-69e86da8970e8d12f5a62c31",
+            "p-e203b9c8b2e6df5f095c6d59"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] ASR scenario 5 is the 'Maandelijkse aangifte uren tijdelijke werkloosheid' (p-a056a3625dab386ba561878f): the employer reports 'het aantal uren ... tijdens dewelke de werknemer tijdelijk werkloos was' (p-a7c11159230ddf7429be2a07), and the whole infoblad concerns the temporary-unemployment regime for workers who lack holiday days to cover the closure (p-fbdb363ed063f879cc3272ed, p-619370280c6bb4c8d0a2540a). The proposition states the filing for every employer that closes for annual holiday and for every closure day, without limiting it to workers placed on temporary unemployment; read as written it would require an ASR 5 for workers whose holiday fully covers the closure. Code 5.6 'even if covered by holiday pay' applies to all closure days of a worker who is on temporary unemployment for part of the closure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Actor: 'Employer that closes the company for annual holiday, for each worker it places on temporary unemployment because the worker lacks enough holiday days to cover the closure.' Action: 'for each such worker, at the end of each month, file one ASR scenario 5 on its own initiative, with code 5.6 for every closure day that is a working day in the normal schedule, even if holiday pay covers it.' Add guidance that for temporary agency workers the agency files ASR 2 and 5 (p-e203b9c8b2e6df5f095c6d59) and cite p-a056a3625dab386ba561878f.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor limited to workers placed on temporary unemployment because they lack holiday days (e6); ASR 5 cited as the monthly declaration of temporary-unemployment hours (e5, e7); action per worker; agency exception (e9, e10) added. The page does not expressly exclude other workers; that is recorded as inference in a limitation.",
+          "resolutionEvidence": [
+            "p-a056a3625dab386ba561878f",
+            "p-a7c11159230ddf7429be2a07",
+            "p-619370280c6bb4c8d0a2540a",
+            "p-e203b9c8b2e6df5f095c6d59"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81d347bdc916ae01b68e03d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e203b9c8b2e6df5f095c6d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df07fb666ec144eed12e56c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a056a3625dab386ba561878f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69e86da8970e8d12f5a62c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c11159230ddf7429be2a07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81593f5a6862b1bc152d0d73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-619370280c6bb4c8d0a2540a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 on unemployment (provisions not identified)",
+        "royal decree of 25 November 1991 on unemployment (provisions behind the RVA page not identified or read)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: actor and action limited to workers placed on temporary unemployment; one ASR 5 per month per worker; agency files ASR 2 and 5 for agency workers.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe",
+      "inputSha256": "3f1700d7070e4a10c211b542d6f5d276798368eaa0c7486c4a3a2fa094a1ba65",
+      "outputSha256": "165b54f8b2b22cc0125bbf2342b795af68bc4cf27e087aa4f8a606537986a5f8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The eC3.2 is the temporary-unemployment control card; the duty to mark 'V' falls on workers who use it because they are put on temporary unemployment during the closure, not on every worker of a closed company. The actor 'Worker of a company closed for annual holiday' overstates the scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: worker put on temporary unemployment during a collective annual-holiday closure (who therefore keeps the eC3.2).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor limited to workers placed on temporary unemployment for the closure who use the eC3.2 (e3-e5).",
+          "resolutionEvidence": [
+            "p-df07fb666ec144eed12e56c5",
+            "p-19e5256b50b51aca19071ddd",
+            "p-619370280c6bb4c8d0a2540a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The quoted sentence sits under 'Controlekaart tijdelijke werkloosheid' (p-df07fb666ec144eed12e56c5, p-19e5256b50b51aca19071ddd): the eC3.2 is the temporary-unemployment control card, used by workers who claim RVA benefits; the paper-card rule on the same passage limits cards to workers 'die onvoldoende vakantiedagen of, ten gevolge van een recente indiensttreding, onvoldoende inhaalrustdagen verworven hebben', and the worker sends the card monthly to the payment institution (p-19e5256b50b51aca19071ddd, p-c5f5c50c7989ee1a63e2d231). The actor 'Worker of a company closed for annual holiday' extends the duty to every worker, including those whose holiday fully covers the closure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'Worker of a company closed for annual holiday who is placed on temporary unemployment for closure days not covered by holiday pay (and so uses the temporary-unemployment control card eC3.2).' Keep the action; add that the card is sent to the payment institution at the end of the month, and the PC 327 paper-card exception if relevant.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor limited to workers placed on temporary unemployment for uncovered closure days who use the eC3.2 (e3-e5); PC 327 paper-card exception added (e6). Monthly sending to the payment institution left out as a separate step, noted in a limitation.",
+          "resolutionEvidence": [
+            "p-df07fb666ec144eed12e56c5",
+            "p-19e5256b50b51aca19071ddd",
+            "p-619370280c6bb4c8d0a2540a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df07fb666ec144eed12e56c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17888de10873ab030c9676ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-619370280c6bb4c8d0a2540a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 on unemployment (provisions not identified)",
+        "royal decree of 25 November 1991 on unemployment (provisions behind the RVA page not identified or read)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: actor limited to workers placed on temporary unemployment who use the eC3.2; PC 327 paper-card exception added.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 28
+  }
+}

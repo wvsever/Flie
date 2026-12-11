@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8486916e33f30f0ec4b1ff61",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-8486",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "695323e949197306892facd99573884b0eedc07b",
+  "startedAt": "2026-12-10T22:08:08Z",
+  "completedAt": "2026-12-10T22:10:14Z",
+  "assigned": ["lk-80abac44-1556-497d-8a44-b0268160292a"],
+  "items": [
+    {
+      "propositionId": "lk-80abac44-1556-497d-8a44-b0268160292a",
+      "inputSha256": "ec754e66cec8857291ba23fcca3edfe84052d535c7a69d69cc74f0e1f352ae6a",
+      "outputSha256": "3602c1ecf699b738094fc7eaa7f8bad7ee535cc9527ccee45f4aa666a3828a80",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a] The timing (and title) state as a rule that a generally binding CLA's provisions 'take effect 10 days after the royal decree's publication ... with retroactive effect of at most one year', taken only from the FOD WASO posting sheet. The binding instrument, art. 32 of the Act of 5 December 1968 (archived collective-agreements-act-1968), reads: 'Het koninklijk besluit tot algemeen verbindend verklaring heeft uitwerking met ingang van de datum waarop de overeenkomst in werking treedt. Het kan evenwel nooit meer dan één jaar vóór de bekendmaking ervan terugwerken.' The decree thus takes effect from the agreement's own entry-into-force date, capped at one year before publication; there is no 10-day rule in the Act. The guidance wording is internally contradictory and, stated as the rule, gives a wrong effective date for posted-worker wages.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Attribute the 10-day/retroactivity sentence to the FOD WASO sheet only, and state the legal rule from art. 32 of the Act of 5 December 1968 (cite collective-agreements-act-1968 p-0bdd4ed71d11f396d4bbc92d): the royal decree declaring a CLA generally binding takes effect from the date the CLA enters into force, but never more than one year before the decree's publication. Adjust the title accordingly.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified against the archived Act: art. 32 (p-0bdd4ed71d11f396d4bbc92d) makes the royal decree take effect from the CLA's own entry-into-force date and never more than one year before publication; it has no 10-day rule. Timing now states art. 32 with verbatim quotes e8/e9; the sheet's '10 days after publication' sentence is kept as a second timing item explicitly labelled guidance, not used as the effective date, with its legal basis marked unchecked. Title restated from art. 32.",
+          "resolutionEvidence": ["e8", "e9", "e3", "e5", "p-0bdd4ed71d11f396d4bbc92d"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b] The timing claim reproduces the FPS posting sheet (guidance) as a rule: 'provisions take effect 10 days after the royal decree's publication ... with retroactive effect of at most one year'. The binding rule is art. 32 of the Act of 5 December 1968 on collective agreements (archived collective-agreements-act-1968, passage p-0bdd4ed71d11f396d4bbc92d): the royal decree declaring an agreement generally binding takes effect from the date the agreement enters into force, but can never reach back more than one year before its publication. The '10 days after publication' element is not the date from which binding effect runs, and the title repeats the guidance wording as if it were law. For a payroll or posting check this changes the date from which a PC 124 wage condition binds a posted worker's employer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Restate timing from art. 32 of the Collective Agreements Act 1968 (cite p-0bdd4ed71d11f396d4bbc92d): binding effect from the agreement's entry into force, at most one year before publication of the royal decree. Keep the sheet's '10 days after publication' sentence only as attributed guidance wording, and drop it from the title.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified against the archived Act: art. 32 (p-0bdd4ed71d11f396d4bbc92d) makes the royal decree take effect from the CLA's own entry-into-force date and never more than one year before publication; it has no 10-day rule. Timing now states art. 32 with verbatim quotes e8/e9; the sheet's '10 days after publication' sentence is kept as a second timing item explicitly labelled guidance, not used as the effective date, with its legal basis marked unchecked. Title restated from art. 32.",
+          "resolutionEvidence": ["e8", "e9", "e3", "e5", "p-0bdd4ed71d11f396d4bbc92d"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a] The FOD WASO disclaimer of responsibility for imperfections is not an exception to the employer's obligation; it is a statement about the source's reliability.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the disclaimer to limitations and leave exceptions empty.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Disclaimer (e7) is about the sheet's reliability, not an exception; moved into the condition on consulting the sheet (evidence must stay used), exceptions emptied.",
+          "resolutionEvidence": ["e7", "p-c1449039ae2819a1b117a7c8"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b] The action says employers in PC 124 'must pay at least the wages ... fixed by the committee's CLAs' without distinguishing non-declared CLAs (binding on members of signatory organisations, art. 19 of the 1968 Act) from generally binding ones (art. 31, all employers in the committee). This is the sheet's simplification.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Attribute the general minimum-pay statement to the sheet and note that for all employers, including posting employers, the binding basis is a declaration of general binding force (art. 31 of the 1968 Act; Posting Act art. 5 § 1).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Action now attributes the minimum-pay statement to the sheet and adds the statutory basis: art. 19 (signatory organisations and member employers, e11) and art. 31 (generally binding CLA binds all employers and workers in the joint committee's remit, e10). Posting Act art. 5 § 1 not re-read; noted in limitations.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-577d811dd337a771f8867700",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5dea6e057fdb7de714848e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd61114ab1988eb647552089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1449039ae2819a1b117a7c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Posting Act art. 5 § 1 (not re-read)",
+        "legal basis of the sheet's 10-day entry-into-force wording (not archived/checked)"
+      ],
+      "notes": "Formal review set to null (digest changed); needs re-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

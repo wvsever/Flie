@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d5b84f841be4a705ae6dde5b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-r9",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "695323e949197306892facd99573884b0eedc07b",
+  "startedAt": "2026-12-10T22:00:10Z",
+  "completedAt": "2026-12-10T22:06:11Z",
+  "assigned": ["lk-6f1e8371-5963-4952-b2ac-4af78d8e8180"],
+  "items": [
+    {
+      "propositionId": "lk-6f1e8371-5963-4952-b2ac-4af78d8e8180",
+      "inputSha256": "922dc278eda3f56d1d9bc198cf38d6173f0559800e504ce5e4794795efb6c37e",
+      "outputSha256": "8e863bacb6497697bc099d8b3f1c2f650db161a1f41f503bf8749be85f3a21ea",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426",
+        "lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a] The action, conditions and timing merge two regimes with different actor rules: the current Checkinatwork guidance (daily registration before work, parties 'agree between them who registers', employers/contractors register their staff and subcontractors) and the Check in and out at work guidance for the IN/OUT regime (each person registers personally, immediately and on site), plus a 2025 cleaning FAQ, NAR advice and the bill's memorandum. As one 'obligation' record it can be applied across the 2027 change: the timing keeps 'daily, before work' with only the guidance date of 1 April 2027, whereas the law in force changes on 1 January 2027 (Welfare Act art. 31sexies § 1 'en dagelijks' repealed and art. 31quinquies third paragraph, Programme Act arts. 126-127; royal decree of 16 September 2026 art. 8; owner decision D-e2e3ebc9). The legal actors (Welfare Act art. 31quinquies: each contractor and subcontractor ensures registration; art. 31sexies § 1: each person present registers) are not cited, so the 'obligation' rests on guidance alone. Note: the archived consolidation of art. 31sexies § 1 shows the deletion of 'en dagelijks' but not the words 'bij elke aankomst en vertrek' added by Programme Act art. 127, 2°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e6", "e11", "e17"],
+          "proposedCorrection": "Split into (a) a guidance reference for the Checkinatwork regime until 31 December 2026 (daily, before work, agreed registrant) and (b) a guidance reference for the IN/OUT regime from 1 January 2027 in law (RSZ service from 1 April 2027 per D-e2e3ebc9), each with kind 'reference' and links to the legal propositions on Welfare Act arts. 31quinquies and 31sexies; keep NAR advice and the memorandum as limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by period. lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426: Checkinatwork regime until 31 December 2026, grounded in Welfare Act arts. 31quinquies, third paragraph, and 31sexies, § 1, as inserted by the Act of 8 December 2013 (quoted from that Act, because the archived consolidation already carries the 2027 wording), with RSZ's 'agree who registers' and 'daily, before work' labelled as guidance; legalValidity 1 April 2014 to 1 January 2027 exclusive. lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3: readings, not law, of who bears responsibility under the 2027 rules (memorandum, NAR advice 2.465, RSZ, Liantis), with the enacted duties of Programme Act arts. 126 and 127 as actor; legalValidity from 1 January 2027. Both apply D-047877e9 / Q-e694eb3e conflict 1 / D-e2e3ebc9 as lk-aa1ec90e does: 1 January 2027 is the legal default, 1 April 2027 is RSZ guidance, the administrator sets the applied date. The 2027 IN/OUT guidance and statute are linked (lk-967f1df8, lk-8d0d007c, lk-47f4364c, lk-3af77882, lk-57eb9e5f, lk-d952d541, lk-a67d8e9b), not duplicated; DEPENDS_ON edges to lk-6ecc6830, lk-6c92090c and lk-47f4364c. The original is SPLIT with successorIds; its stale review is set to null.",
+          "resolutionEvidence": [
+            "p-4f62e14a21f716067c3ed15c",
+            "p-91d278f8b0e1fb6715456796",
+            "p-dad4c71f48f81b06a2585811",
+            "p-641cebde95f9dd3aa4ddd8f1",
+            "p-28c919c227d4b4a905e3c395",
+            "p-234af3c95525b1b18e73b4d0",
+            "p-47597634d45b168bbc6e784a",
+            "p-acdc708404197f2bf4df9764",
+            "p-7d35d2d317a24334578231c6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b] The action combines the current Checkinatwork regime (parties agree who registers; daily registration before work) with the announced IN/OUT regime (each person registers personally, immediately and on site) and secondary commentary. These describe different allocations of the registration task in different periods, which a reader may merge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e17", "e19"],
+          "proposedCorrection": "Split the action into two dated statements (current Checkinatwork; Check in and out at work under the 2027 rules, with the 1 January vs 1 April 2027 conflict noted) or move the IN/OUT statements to a separate guidance proposition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as f1: the Checkinatwork statements are in lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426 and the 2027 responsibility readings in lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3, each with an explicit period.",
+          "resolutionEvidence": [
+            "p-7d35d2d317a24334578231c6",
+            "p-4f62e14a21f716067c3ed15c",
+            "p-28c919c227d4b4a905e3c395"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b] The limitation says the legal threshold in Welfare Act art. 31bis was not re-read, but it is archived: art. 31bis, § 2 (welfare-act-1996 passage p-d03fc06e3dd6188a0260f476) sets works of a total amount excluding VAT equal to or above 500,000 euro, which agrees with RSZ's notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "State the statutory threshold from art. 31bis, § 2 (500,000 euro excluding VAT) with its passage and drop 'not re-read'.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426 states the statutory threshold from Welfare Act art. 31bis, § 2 (500,000 euro excluding VAT, amount set by royal decree of 15 February 2016, in force 1 March 2016) with its passage; the original keeps its old note as history and its LR5 line records that the article has now been read.",
+          "resolutionEvidence": ["p-d03fc06e3dd6188a0260f476"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d5c05af5c549bde1596fa06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d35d2d317a24334578231c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bd240c1f461ae91e1475dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230046f85589b2e80adcbae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1525ce967fc7662bf0065994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04e791e223909a40d165830a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ef7f2c3988df4afdd6dae3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c7b10b1ca25d1f0689c960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c14bf57f398e5839c4c493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14bea87936127c0c5b783a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4204a25ab33f47b40264dd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52ae50679d4e47da7d307aef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6d348d25f25dec12645d00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29d41f2b2f3dd64539e86322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f023fc84b0818ad77c1bd57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01b3160d1def5dbaedfc178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58e4d2110def396fa7989b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a3770dc547214198422e5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8fc2c1e72eb88af9e1a09f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee04b3b8141936e8c30f75e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4285dc389eb540e669b39235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d037e9c12335499c2a8986ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df8753d33f184739255ac32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cb396e4c9a16a44854e23f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbd557c43ffbcc5ca9bafe79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46534e39e9fd84e2639f95b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22208fd269158bae3587fb95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eec6baacefd0a3f7f8bf0aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cc57040869f2d6e6edf55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd595d3102647f417149f456",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Quotes in the original were faithful; the defect was compounding of periods and guidance standing in for law. Successor digests: lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426 5010bfd8f46ea8f9da237560a9c0b298af42a12109ac18269002afc3d963089e; lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3 ef9722515aa9d96d04e8c54ee2eec5f0e34ae46a1e3233abd4e1118764ecf7b9. The FAQ of 2025 went to lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426; Liantis, NAR advice and memorandum to lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3; RSZ's CIaO 'each person registers' and 'employer ensures' statements are already in lk-967f1df8 and lk-d8cfcc55 and are linked, not copied."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
   "kind": "prohibition",
-  "title": "Young workers may not do work beyond their strength, threatening their health or morality",
+  "title": "Labour Act art. 9: young workers may not do work beyond their strength, threatening their health or endangering their morality",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -55,12 +55,7 @@
     "text": "Must not have the young worker do work that exceeds their strength, threatens their health or endangers their morality; the King may list such work.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [
-    {
-      "text": "No underground work in mines, quarries and pits (art. 8); the King may prohibit or condition dangerous or unhealthy work (art. 10).",
-      "evidenceIds": ["e3", "e4"]
-    }
-  ],
+  "conditions": [],
   "exceptions": [],
   "timing": [],
   "quantities": [],
@@ -69,24 +64,32 @@
     "The consolidation is dated 1 June 2026; amendments after that date (for example any further changes by the Act of 18 May 2026 or later acts) were not checked. The effective date of each quoted wording is only as shown in the inline Justel amendment notes; current applicability is unverified.",
     "The royal decrees listing prohibited work for young workers (including welfare-at-work rules on young people at work) are not in this source; construction tasks permitted to students and apprentices must be checked there. The King may extend young-worker rules to workers aged 18 to 21 (art. 2).",
     "The archived Justel HTML contains legacy-encoded characters (for example § and °) rendered as U+FFFD by the current extractor; evidence quotes keep the extracted characters exactly. Consult the original before review.",
-    "No executable rule; empty collections do not imply absence of further conditions or exceptions."
+    "No executable rule; empty collections do not imply absence of further conditions or exceptions.",
+    "LR5 improvement 2026-12-11: art. 8 (underground work in mines, quarries and pits) and art. 10 (King's power over dangerous or unhealthy work) were recorded as a condition, but neither is a prerequisite of the art. 9 ban, which applies to every young worker. Conditions emptied; art. 8 is kept as a scope limit under applicability and art. 10 as an unresolved dependency, with their quotes kept; schema 1.2.0; article number added to the title."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "185573ed2cc7057b5551343ae3488bf1f46d92edc79c04be334430f42df07978",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Labour Act arts. 2, 8, 9 and 10; the ban on work beyond a young worker's strength, the definition of young worker and the King's powers match. It applies to construction employers of young workers and apprentices."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
       "reviewedOn": "2026-12-09",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-labour-act-1971"
+    }
+  ],
+  "applicability": {
+    "status": "PARTIAL",
+    "jurisdiction": "BE",
+    "actors": ["Employer of a young worker (Labour Act art. 2)"],
+    "evidenceIds": ["e2", "e3"],
+    "limits": "Covers only the general ban of art. 9 for every young worker as defined in art. 2. Underground work in mines, quarries and pits is banned separately and without further condition by art. 8, which this record does not state as its own rule. The royal decrees listing prohibited work were not read."
+  },
+  "unresolvedReferences": [
+    {
+      "type": "DEPENDS_ON",
+      "citation": "Labour Act art. 10 and the royal decrees made under arts. 9 and 10 that list work prohibited for young workers or make it subject to protective measures",
+      "sourceId": "labour-act-1971",
+      "evidenceIds": ["e1", "e4"],
+      "note": "Not a condition of the art. 9 ban. Which work counts in any case as prohibited (art. 9, second sentence) and which dangerous or unhealthy work is prohibited or conditioned (art. 10) depends on royal decrees that are not archived; no proposition records art. 10 yet."
     }
   ]
 }

@@ -1,0 +1,630 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-fd518b298a34c51062ec0c99",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fd51-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9cf404b37a24a4aa6e44d74c49ca9421afe3b824",
+  "startedAt": "2026-12-10T22:54:37Z",
+  "completedAt": "2026-12-10T22:58:49Z",
+  "assigned": [
+    "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
+    "lk-24c097ce-f8f5-459b-89f9-4ef67ae4ddd2",
+    "lk-25bda454-18c2-4455-a18d-485647e79381",
+    "lk-75efdd4b-0fdb-4355-930b-32f15deacb75",
+    "lk-91adaa61-07cf-4029-bf50-627f393d7fb1",
+    "lk-c81f3777-2fd5-4ad2-abf4-b8a314c5380a",
+    "lk-e6fb65d1-cea3-4e25-b85b-c5ceb66195aa",
+    "lk-e7ed4772-a29d-407a-ae39-c8f847ed3db5",
+    "lk-eef1b6a2-aa2a-42b0-817a-8fcd1d2f4895",
+    "lk-f329de0c-158e-4dcb-a9f9-54d317772965"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
+      "inputSha256": "616743ee20cae38657484bc68cf5a4947c9315c7d41bdf1f7966f9253227f22c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says that whether agreement 199118 is generally binding and its content are unverified, but both are archived: pc124-cao-2026-02-05-special-frost-allowance (the agreement) and pc124-frost-allowance-cao-binding-2026-10-22 (royal decree of 22 October 2026, Gazette of 12 November 2026, numac 2026202561, declaring it generally binding with the text annexed). The annex confirms the notice: art. 7 in force 1 October 2025 to 30 September 2027 and repeal of 181716/CO/124 from 1 October 2025; art. 2 grants the allowance for days of temporary unemployment for bad weather (weerverlet) with frost allowances received in 1 October 2024 to 30 April 2025 and 1 October 2025 to 30 April 2026; art. 3 sets EUR 6.00 gross a day (6-day week); art. 4 payment in June 2026 and June 2027, only when at least EUR 15. The art. 26 note also simplifies the 1968 Act: art. 26 binds the individual-relationship clauses on non-signatory employers and workers within the committee's remit unless a contrary written clause is in the individual contract, from 15 days after the art. 25 notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "pc124-frost-allowance-cao-binding-2026-10-22 (archived, not cited)",
+          "proposedCorrection": "Replace the 'unverified' limitation by a pointer to the archived agreement and its royal decree of 22 October 2026 (Gazette 12 November 2026); keep this record as the deposit-notice reference and leave amounts to a proposition citing the agreement. State art. 26 with its contrary-individual-clause reservation or drop it now that the RD makes the agreement erga omnes.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-664e6f1c5e1c55e1c0fab0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9320b1da518dc0c7b8915b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a231cf63d9211762fbeb98bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "616743ee20cae38657484bc68cf5a4947c9315c7d41bdf1f7966f9253227f22c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Notice entry quoted exactly; subject, dates, repeal and registration number match the archived notice (numac 2026201144) and the later binding RD annex."
+    },
+    {
+      "propositionId": "lk-24c097ce-f8f5-459b-89f9-4ef67ae4ddd2",
+      "inputSha256": "41fe8aab50e51b766aa2f6e16f43be25ee7889b066209233471c9184993adfe4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 30quinquies, second paragraph, does not itself forbid outsourcing: it states that the lack of work must be independent of the employer's will and that this is not the case when the employer outsources to third parties the work the suspended workers would normally have done; the third paragraph then makes the employer pay the normal wage to the worker for the days on which work normally done by that worker was outsourced. 'May not outsource' slightly overstates the modality; the consequence (normal wage per worker for those days) is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Reword the action: 'Lack of work is not independent of the employer's will where the employer outsources to third parties the work the suspended workers would normally have done; in that case the employer owes each worker his normal wage for the days on which his normal work was outsourced.'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0106a7dc2c31f62a0b3d9246",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "41fe8aab50e51b766aa2f6e16f43be25ee7889b066209233471c9184993adfe4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Art. 30quinquies (inserted by Act of 15 January 2018, in force 15 February 2018) read in full; no other outsourcing rule found in the archived Act."
+    },
+    {
+      "propositionId": "lk-25bda454-18c2-4455-a18d-485647e79381",
+      "inputSha256": "b209f4616223418d69a9985eea380d944025c18f3f3e51033222a9637bed8844",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record combines two independently amendable instruments: the Constructiv statutes art. 4, § 1 mission list (CAO 30 June 2016, indefinite) and a complete entitlement from agreement 199121/CO/124 (invalid workers' holiday pay: own trigger, five cumulative conditions, EUR 575 amount, non-cumulation rule, fixed term 1 January 2025 to 31 December 2026, generally binding by RD of 15 September 2026). The entitlement's conditions sit inside the quantities text while conditions[] is empty, and art. 3, § 2 is omitted: workers fully unemployed for less than 6 months after dismissal by a construction employer when the incapacity preceding invalidity began are assimilated to workers whose last employer was a construction employer, which widens condition 2°. The pro rata cumulation rule (art. 5, §§ 2-3: 1/12 per month not covered; periods starting before the 16th count as a full month, after the 15th are neutralised) is only noted as not summarised. The agreement ends on 31 December 2026, so the combined record will go stale independently of the statutes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Split: keep this record for statutes art. 4, § 1 (mission list only). Create a successor for agreement 199121/CO/124 with actor Constructiv, the art. 3, § 1 conditions as cumulative conditions[], art. 3, § 2 assimilation (p-708f9934a4edeb086fc78dea), EUR 575 (art. 4), non-cumulation and pro rata (art. 5, §§ 1-3), payment in the holiday year by Constructiv or the signatory unions (arts. 6, 9), and term 1 January 2025 to 31 December 2026 (art. 12).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation calls the agreement of 19 March 2026 (constructiv-statutes-cao-2026) unverified, but it is archived and short: 199672/CO/124 adds to art. 4, § 1 a point 16° 'een aanvullende vergoeding ten voordele van de arbeiders in een landingsbaan', in force 1 January 2026. The action list ('among them') ends at 15° and omits it.",
+          "resolution": "OPEN",
+          "missingSource": "constructiv-statutes-cao-2026 (archived, not cited)",
+          "proposedCorrection": "Add 16° (supplementary allowance for workers in a landing job, from 1 January 2026, CAO 19 March 2026, 199672/CO/124) with evidence from constructiv-statutes-cao-2026, and update the limitation; general binding force of that CAO remains unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43b434b72fb90858804ee1b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20b82b7effd9930b440e4b17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40dffca648e5aec42a633ed7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0476b09bcd8887ddf5b60c39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51d60088d98d9d0342e5ea7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bfe6097ad1695dd5a987014",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31551748cd5ace0d612bc6b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd080b2eed45f1f54902d447",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-014e424a152be7e1714dbce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5842af7e91bad561e7ad69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f07f4008c97c320c4d33046",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3a25d81ac922d3254b88499",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-708f9934a4edeb086fc78dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6875ce6d5b0546ae9b91f339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eebbf8771a50c39db7902eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6477131cab1e194be7592552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49c90a58d45f93fba4441370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50307ab60366fc6d3866802e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4862bddeb1a6fb5f70dbcc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc53e4b0f6106c1533d1fda7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5, § 3 pro rata month rule (finding f1)."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b209f4616223418d69a9985eea380d944025c18f3f3e51033222a9637bed8844",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Statutes art. 4, § 1, 1°-15° correctly paraphrased (6° and 7° merged as 'supplements for older workers'); invalid-workers' holiday pay figures match the RD annex."
+    },
+    {
+      "propositionId": "lk-75efdd4b-0fdb-4355-930b-32f15deacb75",
+      "inputSha256": "1cb92fe2d4d9885358ccb87bdd44717be5d137b4ee6aa6feb5d78300cf285473",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fbf832bc071a218a617506dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee590dbec949f5451d6fd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-291e9791249c92294d6d7a17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0e6e0096930af045ef0dd1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0235f0f23670132d46003379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-911527d279f57b8f0526d099",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85792fabfe9e0b05cd28b9e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e4c9a2b1142a11778d82be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c88970572d1529d423dabb79",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1cb92fe2d4d9885358ccb87bdd44717be5d137b4ee6aa6feb5d78300cf285473",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Art. 18, § 3 and the amending Act of 11 February 2026 arts. 2-3 match; base covers arts. 49, 50 and 51 while the financed assimilated days are those of art. 51, as stated."
+    },
+    {
+      "propositionId": "lk-91adaa61-07cf-4029-bf50-627f393d7fb1",
+      "inputSha256": "e3d66c8661e67691e094dd37ff82a34bc9070f200b5baeff2eec4db60c14b91d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb1097c0c76ef58b59118a57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b26ccb2af59379de39b8cf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ddbba8c9dcac8203a633a84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d59cb5de6df8a6254eb1877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a798e20fd2ec14b4e5764a0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f66355efddd9498a0c17cc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-rest-days-cao-binding-2023-01-08 (binding RD of the 2022 agreement) not re-read; the claims rest on the deposited agreement text."
+      ],
+      "attestation": {
+        "propositionSha256": "e3d66c8661e67691e094dd37ff82a34bc9070f200b5baeff2eec4db60c14b91d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Art. 5, § 3 read in Dutch and French. Checked the 28 October 2025 amendment (196413/CO/124): it replaces the 2026 rest-day dates (regimes A/B, year-end days 28-31 December 2026) and adds art. 5, § 5, but leaves § 3 and its 21 December 2026 start unchanged; RD of 19 December 2025 sets KB 213 rest days on 21-24 December 2026, consistent with that start."
+    },
+    {
+      "propositionId": "lk-c81f3777-2fd5-4ad2-abf4-b8a314c5380a",
+      "inputSha256": "60c4656720603b1fac638e289abc777dbac4560335f63b9291ec037217bb3673",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7352adf1053ac28ec40082b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd14893b35b332ad0ec5171a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95f9a3e85e8c48c48961aa44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a5bf56632b515dd3724b09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41493304e4db8f4a007089c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37bd8482f9f6cadc18362b35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-rest-days-cao-binding-2023-01-08 (binding RD of the 2022 agreement) not re-read; the claims rest on the deposited agreement text."
+      ],
+      "attestation": {
+        "propositionSha256": "60c4656720603b1fac638e289abc777dbac4560335f63b9291ec037217bb3673",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Arts. 9-11 read; formula, 229 divisor, code 59 floor and reference period match. Not amended by the 2025 agreement. Art. 12 (EUR 60 recovery at 50 days) is a separate employer-side rule, correctly not claimed here."
+    },
+    {
+      "propositionId": "lk-e6fb65d1-cea3-4e25-b85b-c5ceb66195aa",
+      "inputSha256": "3c5df87612cfd133a3069a54c4dba4b321b27067723d600c6b90283dc3292df8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. I.4-28 (p-d695d723f611a7a35a610896) lets the occupational physician exempt the candidates and workers of art. I.4-25 from all or part of the prior health assessment if they recently underwent it, provided the physician is informed of the results and the time elapsed is not longer than the periodic-assessment interval for similar posts. This matters for agency and newly hired construction workers with a recent assessment and is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: the physician may exempt from all or part of the prior assessment acts a worker who recently underwent them (art. I.4-28, conditions 1° and 2°); the decision is the physician's, so Flie should record the outcome, not infer an exemption.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e12552061c601bb9ce167ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d60d2d9bd035017904681f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326a95144945babc1fb4d3fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c107c1f71e1ccd68ad25317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d695d723f611a7a35a610896",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. I.4-28, exemption by the physician (finding f1)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications after the Justel consolidation of the Code (text updates to 3 June 2026) not checked; no claim depends on a later change known to the reviewer."
+      ],
+      "attestation": {
+        "propositionSha256": "3c5df87612cfd133a3069a54c4dba4b321b27067723d600c6b90283dc3292df8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Arts. I.4-25 and I.4-26 read with I.4-24, I.4-27 and I.4-28; actor, both triggers, chapter VI exception, timing and 12-month periodic rule are correct."
+    },
+    {
+      "propositionId": "lk-e7ed4772-a29d-407a-ae39-c8f847ed3db5",
+      "inputSha256": "c2d0fdb5a5bf9d49b7ed80132696efaca9c11d41f1833a2b309291532dde2e98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-579f54dc2c108198c38953e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8997898c0febc1627f19c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04fca2c22aca0347d32e240c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications after the Justel consolidation of the Code (text updates to 3 June 2026) not checked; no claim depends on a later change known to the reviewer."
+      ],
+      "attestation": {
+        "propositionSha256": "c2d0fdb5a5bf9d49b7ed80132696efaca9c11d41f1833a2b309291532dde2e98",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Art. X.2-9 quoted exactly; art. 42 of the Labour Act (labour-act-1971) read and the 1°/3°/§ 2 reference fits."
+    },
+    {
+      "propositionId": "lk-eef1b6a2-aa2a-42b0-817a-8fcd1d2f4895",
+      "inputSha256": "68aa5464bd19ab54d2b8b7448c5406b08718b2abd4c92210fce7a7191c5a3339",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32946baade452e2bca4537df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c198baaab7a8d2f41c387fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a198063b42da57dc35ba171e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications after the Justel consolidation of the Code (text updates to 3 June 2026) not checked; no claim depends on a later change known to the reviewer."
+      ],
+      "attestation": {
+        "propositionSha256": "68aa5464bd19ab54d2b8b7448c5406b08718b2abd4c92210fce7a7191c5a3339",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Arts. I.4-34 and I.4-35 read; four consecutive weeks, shorter absence on request or physician's judgement, day of return to tenth working day after all correct. The text is passive ('worden ... verplicht ... onderworpen'); naming the employer as actor is a reasonable reading of the employer's health-surveillance role, not a quoted duty."
+    },
+    {
+      "propositionId": "lk-f329de0c-158e-4dcb-a9f9-54d317772965",
+      "inputSha256": "4edfbe32af95deb261b64df64bba7ddb1367401bc7760b7170577e92776f30ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents a closed set of form outcomes for the chapter (cites art. I.4-45, whose scope covers all preventive examinations) but its list omits the prior-assessment outcome 'unfit, definitively or for a period' of art. I.4-47 (only in conditions[3]) and the outcomes for young workers and trainees of art. I.4-51 (p-524c59adb6dade4e373aa1a5: fit, or fit for a job whose conditions the physician sets). A product that takes its outcome categories from this record would miss them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add I.4-47 'unfit' and I.4-51 to the title or state in the title that the list covers arts. I.4-48 to I.4-50 only; add an I.4-51 condition or a limitation saying it is not covered.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5256ed95a5ec06153b572a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-404d345fd16acbe23eedcf45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611c88be207cac9a57b46af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20166f412ccd609056b9f018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c2dba80223dc266dc93fe2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72261d06cdbbe09cb7d225ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebe801779c198d9c04c60df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-524c59adb6dade4e373aa1a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18efc33d23202cd45e56069e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47f89d724756c785e371c575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98ad44cceb625a6f97c53e9e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications after the Justel consolidation of the Code (text updates to 3 June 2026) not checked; no claim depends on a later change known to the reviewer."
+      ],
+      "attestation": {
+        "propositionSha256": "4edfbe32af95deb261b64df64bba7ddb1367401bc7760b7170577e92776f30ed",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company: the provision applies to employers and workers under PC 124 or to all Belgian employers including construction ones.",
+        "blind": true
+      },
+      "notes": "Arts. I.4-45 to I.4-51, I.4-53 to I.4-55 read; the I.4-48/I.4-49 split (bans for safety, vigilance and ionising-radiation posts vs recommendations elsewhere) and the RD of 12 May 2024 dates are correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; 6210 propositions; only version-status warnings for records outside this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6210 records, 118 edges: 0 errors, 1 warning (lk-65cd6283 DEPENDENCY_ON_INACTIVE, outside this package), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "this file valid; exit 1 only because of lp-a43b699de2e50c0fc5399fe0-IMPROVEMENT-run-lr5-opus-a43b-imp.json (another package): 177 valid, 1 invalid"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

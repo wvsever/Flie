@@ -1,0 +1,599 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-68e5e1565a5a508b073be9c1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r41-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3b9c37c4a1655b559228240b0b00ab48c7059679",
+  "startedAt": "2026-12-11T02:46:08Z",
+  "completedAt": "2026-12-11T02:49:20Z",
+  "assigned": [
+    "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+    "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+    "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+    "lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1",
+    "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f",
+    "lk-ec2e9579-63cc-4886-8a11-073f70136469",
+    "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+    "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+      "inputSha256": "09e8e97a7b1511f22d16fa8b96ec27b9823d46e96c37252febc086e2aaf8eeb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d46ac4c70ccc09d24e8b2dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee5baef45aabfe2937b550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8326da865d05c730c1d7cff0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f738530bc066ed30459a3480",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c51e3a6f54f56908317daf9c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 March 2021 amending the 1973 decree (dates rest on Justel footnotes (1) and (2))"
+      ],
+      "attestation": {
+        "propositionSha256": "09e8e97a7b1511f22d16fa8b96ec27b9823d46e96c37252febc086e2aaf8eeb2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian joint-committee scope text whose art. 1, 3 delimits woodworking manufacturers from the construction committee and is used only to record the committee given by the social secretariat.",
+        "blind": true
+      },
+      "notes": "Art. 1 branches, 3 (main-activity condition, construction conditions for fitters), 15 retail proviso, 21 packaging, the 2007 logistics exclusion with its proviso and the 2021 white-collar exclusion and general competence all match the archived consolidation and footnotes. Branch list is summarised with 'among them'; acceptable."
+    },
+    {
+      "propositionId": "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+      "inputSha256": "1902a1173d44750c3d48f089bca8ec1272ebac5608b68e6274e14b2a82abf9f9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Art. 49, fourth paragraph, as replaced (p-c63f90f97839e0e02b7b7316; consolidated p-56987bf24b6df849c53404e2) states an unconditional employer duty: 'De werkgever brengt de werknemer als gevolg van de aangebrachte correcties ... door middel van de loonfiche op de hoogte van het ingehouden/uitbetaalde bedrag.' The proposition omits it and its timing entry says the decree's information duty applies 'only on the worker's request', which is true of the detailed overview but misstates the decree's information duties as a whole: the payslip notice of the amount withheld or paid after the December or end-of-contract correction is not conditional on a request. The parallel art. 48 duty is stated in lk-89086708-f962-42dd-ad41-f5640f4891e1 but no record states it for art. 49.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Quote the payslip sentence of art. 49, fourth paragraph, and add to the timing: after the December or end-of-contract correction the employer informs the worker of the amount withheld or paid through the payslip (unconditional). Restrict 'only on the worker's request' to the detailed overview of the calculation method and settlement rules.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14 states the same art. 49 rule (flat 90%, double holiday pay less the fund's gross double pay, cap, actual per-day deduction, overview on request, cash advance) from the consolidated text; the two records overlap almost entirely with no relationship or cross-reference, and the art. 23 recovery limit is linked by ID only in prose.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Record the overlap with lk-b381ba07 (merge, or keep one and mark the other as its duplicate/successor) and add a DEPENDS_ON or cross-reference relationship to lk-8b0a87cc-42ef-4b49-a13b-c027e380c181 for the cash-advance recovery limit.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095f7ad0064a182bc2470f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Art. 15 of the royal decree of 30 March 1967 (withholding referred to), not in the cited passages",
+        "Arts. 38 and 39 of the royal decree of 30 March 1967 (double holiday pay computation)"
+      ],
+      "notes": "Flat 90%, double-pay deduction, cap, art. 15 withholding, actual per-day deduction, cash-advance rule and labelling of the report as guidance are correct; the binding payslip notice is omitted and the information duty is misdescribed as request-only."
+    },
+    {
+      "propositionId": "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+      "inputSha256": "2f850a33c46c0472b2d15045120a1c1584dbbb974b2cb775d62a4aa6e46530e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action records the Report to the King's two-month spreading and express-consent exception as a second reading against art. 23 and invokes D-047877e9 with a company-set value, but no row in the open-question register (Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d or elsewhere) records this law-versus-report difference, while the limitations call it documentation only. AGENTS.md asks for the conflict to be recorded once in the register, even when it changes no behaviour.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7", "e8"],
+          "proposedCorrection": "Add a documentation-only row to Q-e694eb3e (art. 23 as archived: one-fifth cap, yielding only for fraud or voluntary termination before settlement of the 3 compensation; Report to the King: spreading over two months unless the worker expressly agrees to one deduction) and cite it from the proposition; drop or qualify the sentence about a company-set value, since Flie computes no holiday pay.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095f7ad0064a182bc2470f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2f850a33c46c0472b2d15045120a1c1584dbbb974b2cb775d62a4aa6e46530e4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Wage Protection Act art. 23 and the 1967 holiday decree apply to any Belgian employer, including a construction company with white-collar staff; Flie computes no holiday pay.",
+        "blind": true
+      },
+      "notes": "Cash-advance rule, one-fifth cap on the total of art. 23 deductions on the net cash pay, both cases of the last paragraph and the non-binding status of the report's spreading/consent exception all match the archived texts."
+    },
+    {
+      "propositionId": "lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1",
+      "inputSha256": "eb349b2f37b870833e6502df63cd7d8f10c3344f0d2571d0cacf2b6303e63c0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7895a4da956eb0d46bb37ebf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c12923820620baecb1c81966",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-37808dfc4873cf9a69efb9ac",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a": "ac37bf3790e0ce8fda1d50b17bd490a5327afd237681a2a35258c95c1d4f1f0f"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eb349b2f37b870833e6502df63cd7d8f10c3344f0d2571d0cacf2b6303e63c0d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Definition in the Belgian uniform working-time data decree used for employee social-security declarations, relevant to birth-leave absence types of any Belgian employer.",
+        "blind": true
+      },
+      "notes": "Definition, ten-day base, raises to 15 and 20 days, 2016 and 2022 amendment dates match art. 34bis. SPLIT_FROM lk-cfdcc921 is correct; with lk-d1d917fc (art. 30, choice within four months, notice, three days' wage) and lk-66bbbcdc (art. 223bis benefit) the original's content is covered. Q-e694eb3e records the 10/15-day difference as documentation only, consistent with the limitation."
+    },
+    {
+      "propositionId": "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f",
+      "inputSha256": "74cfa8aa2872172dc64f1891e43e4ee0f7817b6e7bf86c91a7351f14544f65a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aee04f01c77c03989f35e77e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4f89c4cb0d06da5a79c5d96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8cfa1b92d58275522806e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Maternity-benefit conditions applied by art. 223bis, § 2 and the average daily wage decree of 10 June 2001 (stated as unread in the limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "74cfa8aa2872172dc64f1891e43e4ee0f7817b6e7bf86c91a7351f14544f65a2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian health-insurance benefit for any employee on birth leave, including construction workers; paid by the insurer, not the employer.",
+        "blind": true
+      },
+      "notes": "Seventeen days (consistent with art. 30, 2: twelve days plus the additional days), 82%, ceiling EUR 104.1568 from 1 September 2026, the termination-indemnity exclusion and the 2026 amendment dates match art. 223bis. Not stated: 4 (benefit days assimilated to working days) and the 2 activity sentence; not material for Flie. SPLIT_FROM lk-cfdcc921 correct."
+    },
+    {
+      "propositionId": "lk-ec2e9579-63cc-4886-8a11-073f70136469",
+      "inputSha256": "9a668ee8a3ed2b3324ba365b4fba863ce4bc60882c58771215989870fee40417",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cb175964a2c8a4ba378d5e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd47dc5842fea1640a2a858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0bf13452eb16c89cd3e5949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbcdc2276a50940e23cfc77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e30c0204028d7a496562ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea9a12fc8486400494fa0966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa00ea582478f59b5bb5fa7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8862c65affe5fb580432f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f7d8f191112eff5ba181e25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fca7f5044707bba726897207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1ab71150f28394ffd07f08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9408cb62-ece6-4817-b360-74149f2fa0da": "e2f982f45e1bb556dfda67ebfb5921c615253e19991d128f323e2083ece7945d"
+      },
+      "unreadSources": [
+        "Royal decree of 24 September 2006 declaring the agreement generally binding (stated as unread in the limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "9a668ee8a3ed2b3324ba365b4fba863ce4bc60882c58771215989870fee40417",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 working-time agreement applies to full-time manual workers of Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 53 permission, three cases, agreement with the union delegation or the worker, art. 8 base, art. 5 full-time scope and art. 58 dates match the deposited bilingual agreement; the EN posting-sheet 'should' is correctly flagged as a translation error. SUPERSEDES lk-e11cb0c4 is correct: its art. 54 content (worker consent, authorisation and procedure, compensatory rest, Saturday delivery, category II wage) is covered by lk-beeeaf8e and lk-8d11ab0d. EXCEPTION_TO lk-9408cb62 (art. 8) is correct."
+    },
+    {
+      "propositionId": "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+      "inputSha256": "20e9e280506f819c8df2ff6f69069b5225e9fb96db72f1d0cd566f757026ff47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ff9f68555b0c56ba9b7fc67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "20e9e280506f819c8df2ff6f69069b5225e9fb96db72f1d0cd566f757026ff47",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian joint-committee scope text; relevant to a construction company only as delimitation (lifting-work clause excludes undertakings whose manual workers fall under the construction committee).",
+        "blind": true
+      },
+      "notes": "Each listed difference checked against art. 1, 1 and 2 (inspection-bodies exclusion, missing logistics extension and exclusion paragraph, lifting-work wording, medicines and retail exclusions versus pharmacy/wholesaler exclusions) and art. 2 membership counts; correct. Membership counts remain bundled, as the limitation says; not material."
+    },
+    {
+      "propositionId": "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+      "inputSha256": "fef08fea4cb89d1f84fc04cee640397853e9d52988435beb6fee56fb58a69c3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says only construction-adjacent example items are summarised, but the most construction-relevant parts of art. 1, 1 (metal joinery made and fitted with the more-than-half and 35% site-hours exclusion, electrical installation and lighting fitting when the undertaking makes the material, and the lifting-work clause excluding construction-committee undertakings) are not mentioned. They are stated in lk-957d083e-260c-4089-bbe2-5cffb2587554, lk-ac60b371-5051-41d9-8176-9572107a1d0a and lk-972c3047-b518-4d5f-8afe-192a94863fa6, which this record does not name.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Name those three records in a limitation (or as related records) so a reader of the committee scope finds the construction delimitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-099029947e73c2df4240957d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fce7332db1b891ec9638fa3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-330d24306aef1e574e5d64db",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees of 10 January 2003 and 7 May 2007 (which words each inserted; stated in the timing)"
+      ],
+      "attestation": {
+        "propositionSha256": "fef08fea4cb89d1f84fc04cee640397853e9d52988435beb6fee56fb58a69c3f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian joint-committee scope text delimiting metal undertakings from the construction committee; used only to record the committee given by the social secretariat.",
+        "blind": true
+      },
+      "notes": "Definition, logistics extension with the inseparable-part condition, exclusion paragraph and amendment markers match p-c4853f5050fa1c3503282af3; the examples quoted are accurate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

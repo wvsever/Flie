@@ -1,0 +1,814 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-788601829000ddb756548a6a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-7886",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d36d762f83085487797b5519de0a848d50b5f1b6",
+  "startedAt": "2026-12-10T22:12:43Z",
+  "completedAt": "2026-12-10T22:19:50Z",
+  "assigned": [
+    "lk-04523751-5894-47a2-b9ed-f4882673993e",
+    "lk-0f3b885e-c3f3-425e-85b4-ee98087bbd00",
+    "lk-17dafe54-91e7-4bfd-a923-c98085dd6e06",
+    "lk-43d6e13a-6804-4c36-8dba-924f704aadf3",
+    "lk-6bb085be-f14a-4607-8377-04acd857dc07",
+    "lk-d0b4781e-5650-49ee-a932-2f7a21fc76e2",
+    "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04523751-5894-47a2-b9ed-f4882673993e",
+      "inputSha256": "3a48b750dac11f44f31d6397590b39e9ae51db068ddce3cb33c8c869116c2478",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer a, f1] The duty to notify the competent institution (art. 21(2), second sentence) attaches only to the optional arrangement by which the employee pays contributions on the employer's behalf. Listed under conditions, it reads as a prerequisite of the main art. 21(1) obligation, which is unconditional.",
+          "evidenceIds": ["e5", "e3"],
+          "proposedCorrection": "Move the notification sentence into the exception (or a second obligation) on the art. 21(2) arrangement: 'where such an arrangement is made, the employer notifies it to the competent institution'; leave conditions empty for art. 21(1).",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against art. 21(2) (passage p-2f23605b328c347b9a884294): the notification concerns 'een dergelijke regeling'. Conditions emptied; the notification is now part of the employee-pays exception, and the title says so.",
+          "resolutionEvidence": ["e3", "e5", "p-2f23605b328c347b9a884294"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] Art. 21(2), second sentence, requires notification of 'een dergelijke regeling', i.e. only of an arrangement under which the employee pays the contributions on the employer's behalf. The proposition lists the notification as a condition of the art. 21(1) main obligation (fulfil all obligations as if established in the competent State), which has no such prerequisite; read as structured, the duty to pay would depend on a notification that only exists for the optional arrangement.",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Empty conditions; move the notification duty into the exception entry (or a separate obligation): 'Where an employer without a place of business in the competent State agrees with the employee that the employee pays the contributions on its behalf (art. 21(2)), the employer's underlying obligations remain and the employer must notify that arrangement to the competent institution of that State.'",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against art. 21(2), second sentence ('De werkgever brengt een dergelijke regeling ter kennis'): the duty attaches only to the optional arrangement. It was moved from the conditions of the art. 21(1) obligation into the exception describing that arrangement; the title was rewritten accordingly.",
+          "resolutionEvidence": ["e3", "e4", "e5", "p-2f23605b328c347b9a884294"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88d6852cc617fc31e09fdd1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f23605b328c347b9a884294",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76d2dec0c43b7eb6fbbd5c66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd48f146e30ee87d600803c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03efcfb653f1483a0a809f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Notification duty moved to the employee-pays arrangement; no other change.",
+      "outputSha256": "895ef960a995346d9ddba1b4c28da96a90a42ab46d34bbcc4b00608ccdfdc886",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0f3b885e-c3f3-425e-85b4-ee98087bbd00",
+      "inputSha256": "91cb14553043355eb6eae4d798e85568b436eb96e41e3db1f440de68d6c9d9a6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer a, f1] Art. 6(1) opens with 'Tenzij in de toepassingsverordening anders is bepaald'. The implementing regulation does provide otherwise for persons working in two or more States: art. 16(2)-(3) (consolidation 2018-01-01) has the institution of the State of residence make a provisional determination that becomes definitive after two months unless contested, and only art. 16(4) sends a remaining disagreement to art. 6. The proposition leaves exceptions empty and presents the art. 6 order as the general provisional rule, including for multi-State workers (point c), which is the case most relevant to construction crews.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing the art. 6(1) reservation and art. 16(2)-(4) of Regulation 987/2009 (consolidated 2018-01-01): for persons pursuing activities in two or more Member States the provisional determination is first made by the designated institution of the State of residence under art. 16; art. 6 applies where the institutions still disagree (art. 16(4)).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the 2018 consolidation: art. 6(1) opens with 'Tenzij in de toepassingsverordening anders is bepaald' and art. 16(2)-(4) sets the provisional determination by the institution of the State of residence, definitive after two months unless contested, with art. 6 applying only to a remaining disagreement. The reservation was added to title and action (e17) and art. 16 as an exception (e18 to e21). Other cases of 'otherwise provided' were not searched (limitation).",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "p-ce93b4a0d284cbe75a4ed617",
+            "p-8fb49c2744268ccbae96b5ff"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer a, f2] Referral to the Administrative Commission (art. 6(3)) is a separate optional procedure for competent authorities, not a condition of provisional application.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the referral (at the earliest one month after the disagreement arose; Commission seeks a solution within six months) to timing or a separate note; leave conditions to the existence of a disagreement on the applicable legislation.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Administrative Commission referral moved from conditions to timing and described as a separate procedure.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer b, f1] Art. 6(1) opens with 'Tenzij in de toepassingsverordening anders is bepaald' (unless otherwise provided in the implementing regulation). The proposition omits this carve-out and presents the order of priority as the general rule. For persons working in two or more Member States, art. 16 of Regulation 987/2009 sets its own procedure: the designated institution of the place of residence makes a provisional determination that becomes definitive after two months unless contested, and art. 16(4) only then refers back to art. 6. Multi-State posting and work is the situation most relevant to a construction company, so the omission changes the effective rule.",
+          "evidenceIds": ["e1", "e13"],
+          "proposedCorrection": "Add an exception: 'Unless the implementing regulation provides otherwise (art. 6(1) opening words), for example the provisional determination by the institution of the place of residence under art. 16 for persons working in two or more Member States.' Cite the art. 16 passage of the 2018 consolidation, and note that art. 16 is amended by Regulation 2026/2359 (marked M7 in the 2026 consolidation) with its own application date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same point as reviewer a f1; verified in passages p-ce93b4a0d284cbe75a4ed617 (art. 6(1)) and p-8fb49c2744268ccbae96b5ff (art. 16(1) to (4)) of the 2018 consolidation, which the record treats as current wording. Reservation and art. 16 procedure added with quotes e17 to e21.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "e21", "p-8fb49c2744268ccbae96b5ff"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f2] Referral to the Administrative Commission (art. 6(3)) is a procedural step after disagreement persists, not a condition of the provisional application in art. 6(1).",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the art. 6(3) referral to timing or limitations.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Referral moved to timing as a separate procedure.",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-600a581b14f26c68031ffba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-715bb64ee0b37e69eef44b58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7114633553b51a97f22a24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd48f146e30ee87d600803c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03efcfb653f1483a0a809f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36c34636f9d88308efa9443d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce93b4a0d284cbe75a4ed617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beb98dd5eabd6d0c668f0245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fb49c2744268ccbae96b5ff",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "read outside the bundle for the improvement"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. 6(1) reservation and the art. 16(2)-(4) multi-State procedure added from the 2018 consolidation; referral moved to timing.",
+      "outputSha256": "f8ae6ee5b8a4525e1c23c9bf879cd23f58d5b75c19fb73ad50d5e8bbdfb2184f",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-17dafe54-91e7-4bfd-a923-c98085dd6e06",
+      "inputSha256": "b3d7afe063c6ca7f85aecfac1c8ea6ec1b7e08618d19369cafed747620b88a09",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer a, f1] Art. 32 of the same decree (gazette p-630755c4783a8d3868fec2d9, readable in the archived PDF page 66288-66289) derogates from art. 3 § 1 and § 2, second paragraph: applications had to be filed directly with the competent registration commission or the central registration commission until the last day of the quarter in which the central automated platform became operational. The action states filing through an enterprise counter as the rule without this derogation; the limitation only says art. 32 was not reviewed, although the text is archived. Art. 33 (two-month period runs from receipt of an art. 32 application) depends on it.",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Add an exception citing art. 32 (passage p-630755c4783a8d3868fec2d9): by derogation from art. 3 § 1 and § 2, second paragraph, applications are filed directly with the competent or central registration commission until the last day of the quarter in which the central automated platform becomes operational; state in timing that the decree otherwise entered into force on 1 January 2008 (art. 43). Remove the limitation that art. 32 was not reviewed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Settled for reviewer a against reviewer b (who passed it as historical): art. 32 is in the archived gazette text (passage p-630755c4783a8d3868fec2d9) and derogates from the art. 3 filing route the action states, so the record as first published was incomplete regardless of the later repeal. Art. 32 added as an exception with French-column quotes e9 to e14; the general 1 January 2008 entry into force (art. 43) added to timing (e15); the 'not reviewed' limitation replaced. Art. 33 is not stated (limitation).",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-630755c4783a8d3868fec2d9",
+            "p-b74ad4a3ac742c2d167ca9b0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e042a3fb934e2d5665145cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c9f2d89aa0822ffe7376690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1970196a4b92568123f0d381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b412cdf72881d38420fedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba125c8a346a8813a4c243da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "read outside the bundle for the improvement"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 3 August 2012 repealing the registration articles (relied on through the consolidated copy cited in the limitations)"
+      ],
+      "notes": "Reviewers disagreed (a MAJOR, b PASS as historical); settled from the archived art. 32 text in favour of adding the transitional derogation.",
+      "outputSha256": "1dc9d9dd70030ab2a9ce4c1dce56e03bd04a5d9e3c95623ca6f715916ab1a8b8",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-43d6e13a-6804-4c36-8dba-924f704aadf3",
+      "inputSha256": "703e53d5634b749decb5cd6ac15f2e74fc49b9cc6ecd932c6aaa048c7d8be91e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[reviewer a, f1] Art. 332 requalifies in two alternative cases: (i) the performance shows enough elements incompatible with the chosen qualification, or (ii) the chosen qualification does not match the nature presumed under chapter V/1 (or V/2) and the presumption is not rebutted. The action gives only (i). Chapter V/1 (art. 337/2) covers construction works of art. 20 § 2 RD No. 1, so the omitted alternative is the one most relevant to Belgian construction subcontracting.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State both alternative triggers of art. 332: requalification where the performance shows sufficient elements incompatible with the parties' qualification, OR where that qualification does not match the nature presumed under chapter V/1 (arts. 337/1-337/2, e.g. construction) or V/2 (platforms) and the presumption is not rebutted; cross-reference lk-6bb085be-f14a-4607-8377-04acd857dc07. Add art. 332, second paragraph (elements assessed on art. 333 general criteria and, where applicable, specific criteria under chapter V).",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against art. 332 (passage p-2542891bfe8e68a5d419cf3b): 'Hetzij ... hetzij' gives two alternative grounds. The second ground (qualification not matching the nature presumed under chapter V/1 or V/2, presumption not rebutted) was added to title and action with quotes e13 to e15; the limitation points to lk-6bb085be-f14a-4607-8377-04acd857dc07 for chapter V/1.",
+          "resolutionEvidence": ["e13", "e14", "e15", "p-2542891bfe8e68a5d419cf3b"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[reviewer a, f2] Art. 332 was amended again by the Act of 3 October 2022 (insertion of 'of in hoofdstuk V/2', in force 1 January 2023, footnote (2) in the passage); 'current wording since 21 September 2012' is stale.",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Timing: art. 332 as replaced by the Act of 25 August 2012 (in force 21 September 2012) and amended by the Act of 3 October 2022 (in force 1 January 2023).",
+          "rootCause": "STALE_VERSION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing now states the 2012 replacement and the Act of 3 October 2022 amendment in force 1 January 2023 (footnote (2), e16).",
+          "resolutionEvidence": ["e12", "e16"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[reviewer b, f1] Art. 332 gives two alternative triggers for requalification ('hetzij ... hetzij'): (1) the performance shows enough elements incompatible with the parties' qualification, or (2) the parties' qualification does not match the nature presumed under chapter V/1 (sector presumptions, including construction works of art. 20 § 2 RD No. 1) or chapter V/2 (digital platforms), and the presumption is not rebutted. The action states only the first limb ('where the facts exclude the chosen qualification'). For a construction company the second limb, the rebuttable presumption of art. 337/2, is the one that most often applies.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Rewrite the action's requalification clause as: 'the relationship is requalified, and the matching social security scheme applied, either where its performance shows enough elements incompatible with the chosen qualification, or where the chosen qualification does not match the nature presumed under chapter V/1 (see lk-6bb085be-f14a-4607-8377-04acd857dc07) or chapter V/2 and the presumption is not rebutted.' Add a quote from the art. 332 presumption limb as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same point as reviewer a f1: second requalification limb added from art. 332 with quotes e14 and e15; chapter V/2 heading (digital platforms) checked in passage p-f5ea0ab9f4a550c0ddaf3a60 and noted in the limitation only.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "p-2542891bfe8e68a5d419cf3b",
+            "p-f5ea0ab9f4a550c0ddaf3a60"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[reviewer b, f2] Art. 331 limits the parties' free choice: it must not infringe public order, morality or mandatory law ('Zonder de openbare orde, de goede zeden en de dwingende wetten te kunnen overtreden').",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add 'within the limits of public order, morality and mandatory law' to the free-choice clause.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 331 limit (public order, morality, mandatory law) added to title and action with quote e17.",
+          "resolutionEvidence": ["e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fbb7a9dd7aab92f4d7790515",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa88c85d531298a25132d7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62ea9e1cfd2b743e1ff9543a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b107e101ff5aad96986d1305",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35080e5fd3af6b1dd9983fbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2542891bfe8e68a5d419cf3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-736657f412beaebc455f0103",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9152357ed0b70cc4e34ec4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Second art. 332 requalification ground, art. 331 limit and the 2022 amendment added.",
+      "outputSha256": "7da2b49334460e697868913e841d273f6d6126a6027c633238caf602de2b4c2e",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6bb085be-f14a-4607-8377-04acd857dc07",
+      "inputSha256": "6ffe212658af6e2ab5f7be26bec357763ecc9ee6aeab7cebeebc9c7008eda18f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[reviewer a, f1] Criterion g) is met by either 'not being an employer of personally and freely recruited staff' OR 'lacking the possibility to recruit staff or be replaced' ('of het ontbreken van'). The action's 'no own staff and no possibility to hire staff or be replaced' reads as cumulative and narrows the criterion.",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Write: 'not being the employer of personally and freely recruited staff, or lacking the possibility to recruit staff or be replaced for the agreed work'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Criterion g) now reads as the alternative the text gives ('of het ontbreken van'), quote e7.",
+          "resolutionEvidence": ["e7"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[reviewer b, f1] Art. 1 § 2, 4° of the royal decree of 7 June 2013 names only 'artikel 1, 1)' of the royal decree of 13 March 1985, i.e. one specific joint subcommittee, not all the PC 149 subcommittees. The proposition, and the matching limitation, say 'the PC 149 subcommittees', which widens the set of relationships for which the construction-specific criteria replace the statutory nine. Which subcommittee art. 1, 1) designates is not archived, so the numeric label should not be asserted.",
+          "evidenceIds": ["e22"],
+          "proposedCorrection": "Replace 'the PC 149 subcommittees' with 'the joint subcommittee referred to in art. 1, 1) of the royal decree of 13 March 1985 (sectors related to metal, machine and electrical construction)' in the condition and the limitation. Also name the 18 May 1973 and 4 March 1975 decrees, with the PC 126/PC 124 labels marked as inference. Record the 1985 decree as unread.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Verified in the Gazette copy of the royal decree of 7 June 2013, art. 1 § 2, 4° (passage p-fda8de635dd50658c7f425a3) and the commission reproduction: it names only 'artikel 1, 1)' of the royal decree of 13 March 1985. Condition and limitation now cite the four provisions as the decree words them (e28 to e34) and say that art. 1, 1) is one provision of the 1985 decree, not all its subcommittees. The 1973, 1975, 1978 and 1985 decrees are not archived, so the joint committee numbers were removed (also 'PC 124' and 'PC 126') and which committee each provision sets up is stated as unverified.",
+          "resolutionEvidence": [
+            "e22",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "p-fda8de635dd50658c7f425a3",
+            "p-37d321e1b3a0b0cca9f045b3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[reviewer b, f2] Only the specific criteria of art. 337/2 § 3 follow the art. 335 procedure. Extending the list of sectors (art. 337/1 § 2) uses its own advice procedure: SIOD steering committee, joint committees or NAR, Hoge Raad voor de Zelfstandigen en de KMO, four months, and a Council of Ministers decree if the advice is not unanimous.",
+          "evidenceIds": ["e16", "e18"],
+          "proposedCorrection": "Split the condition: sector extension under art. 337/1 § 2 (its own advice procedure); specific criteria under art. 337/2 § 3 (art. 335 procedure).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Condition split into the art. 335 procedure for specific criteria (e27) and the separate art. 337/1 § 2 advice procedure for extending the sector list (e24 to e26).",
+          "resolutionEvidence": ["e18", "e24", "e25", "e26", "e27"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7108203ffceec1c9d0494415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36b798a508a2a69aa05bf051",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ea0ab9f4a550c0ddaf3a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99ed02cb476a0226e91e353f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71c9f12b0696dcd733a5e372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9eb04eef86ec9d283eeb5a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0f8836e7f8069299c1bf02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f41d707a3b87d586a891fcb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d321e1b3a0b0cca9f045b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06af2bb9e340670d7f591f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71e905d61bbc49066f9a951c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7703eab45d89716f788bdc62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda8de635dd50658c7f425a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46bc135223c6fec54420a15c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc00b2de2b37863536feddda",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "any royal decree under art. 343 second paragraph fixing an earlier commencement, not checked",
+        "royal decree of 13 March 1985 (PC 149 joint subcommittees), not archived",
+        "royal decrees of 18 May 1973, 4 March 1975 and 5 July 1978 setting PC competences, not archived"
+      ],
+      "notes": "Scope of the 2013 decree bounded to its own wording; unarchived joint-committee numbers removed; criterion g) and the two advice procedures corrected.",
+      "outputSha256": "8b4b93021903ba830fb971b8cfd160b5f948d499da1c85c192285c5339459b6b",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d0b4781e-5650-49ee-a932-2f7a21fc76e2",
+      "inputSha256": "8f94ee25fd194fab4aab1a1cdafa8681477d5dce9f9719392d16ab68fa7f8502",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[reviewer a, f1] The proposition combines three articles with different actors and consequences: art. 12/2 (authority's exclusion check and replacement request, 15-day procedure), art. 12/3 (ban on subcontracting the whole share/keeping only coordination; chain limits in fraud-sensitive contracts), and art. 13 (contractor's ban on entrusting work to excluded firms). The single action blends them and cannot carry each article's conditions and sanctions.",
+          "evidenceIds": ["e1", "e5", "e10"],
+          "proposedCorrection": "Split into three propositions: (1) art. 12/2 check and replacement with the 15-day period, mandatory replacement for arts. 67-68 grounds and optional for art. 69, one-time regularisation, corrective measures and the § 4 penalty; (2) art. 12/3 subcontracting bans and chain limits with the extra-level exceptions, the 'not considered subcontractors' list and the § 3 penalty; (3) art. 13 ban with its ex officio measure.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into three successors, one per article: lk-94ad8a63-4a81-46ca-8477-2859624c323b (art. 12/2, authority and contractor), lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a (art. 12/3, subcontractor and chain limits), lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f (art. 13, contractor). Each carries SPLIT_FROM with evidence; the original has lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-041a695ad852bd4638844e55",
+            "p-94cd42a1a71ea52b01e0aabf",
+            "p-2321aedffdbf42a43692c929"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[reviewer a, f2] Arts. 12/2 § 4 and 12/3 § 3 attach a daily penalty of 0.2% of the initial contract amount from the fifteenth day after the registered sending, capped at EUR 5,000 per day (contract below EUR 10,000,000) or EUR 10,000 per day (EUR 10,000,000 or more). These amounts are only mentioned in a limitation as 'not quoted', while the quantities array holds a non-quantity (ex officio measures). Art. 12/3 § 2 also excludes from 'subcontractor' members of a combination without legal personality, pure suppliers, control/certification bodies and temporary-work agencies, which changes how chain levels are counted; this is likewise left out of the claims.",
+          "evidenceIds": ["e5", "e6", "e13"],
+          "proposedCorrection": "Add the 0.2% daily penalty with start point and the EUR 5,000 / 10,000 caps (threshold EUR 10,000,000) to quantities for arts. 12/2 and 12/3, citing p-041a695ad852bd4638844e55 and p-94cd42a1a71ea52b01e0aabf; add the four 'not considered subcontractor' categories and the 'without prejudice to art. 2 § 3bis of the private security act and art. 78/1' reservations as exceptions to the chain limits; move 'ex officio measures' to the art. 13 consequence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in arts. 12/2 § 4 and 12/3 § 3: 0.2 percent per day of the initial contract amount from the fifteenth day after the registered or equivalent electronic sending, capped at EUR 5,000 per day (initial amount below EUR 10,000,000) or EUR 10,000 per day (EUR 10,000,000 or more). Stated as quantities in both art. 12/2 and art. 12/3 successors; art. 12/3 § 2's list of parties not counted as subcontractors stated as a condition in the art. 12/3 successor. The non-quantity ex officio sentence is now a condition of the art. 13 successor.",
+          "resolutionEvidence": ["p-041a695ad852bd4638844e55", "p-94cd42a1a71ea52b01e0aabf"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[reviewer b, f1] The record joins three independently amendable provisions with different actors, triggers and consequences: art. 12/2 (the authority's exclusion check and the contractor's replacement duty within fifteen days), art. 12/3 (the subcontractor's ban on subcontracting its whole share and the chain-length limits in fraud-sensitive contracts) and art. 13 (the contractor's ban on entrusting work to excluded firms). The single action ('replace ...; respect the chain limits; not entrust ...') cannot be bound to one actor or trigger.",
+          "evidenceIds": ["e1", "e5", "e10"],
+          "proposedCorrection": "Split into three propositions: (a) art. 12/2; (b) art. 12/3; (c) art. 13. Each states its own actor, conditions, exceptions and sanction.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same as reviewer a f1: split by article and actor into three successors.",
+          "resolutionEvidence": [
+            "p-041a695ad852bd4638844e55",
+            "p-94cd42a1a71ea52b01e0aabf",
+            "p-2321aedffdbf42a43692c929"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[reviewer b, f2] The title says the contractor may not entrust work to 'firms in exclusion situations'. Art. 13, 3° and 4° cover only the mandatory exclusion cases of art. 67 of the Act (not arts. 68-69), and both contain an exception: the firm shows, under art. 70, that it has taken sufficient measures to demonstrate its reliability. 4° also applies only where the contracting entity is also a contracting authority. The art. 70 self-cleaning exception is missing from the exceptions.",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "In the art. 13 proposition, state 1° (art. 62 cases, instrument unresolved), 2° (excluded under the recognition legislation), 3°/4° (art. 67 of the Act, unless reliability is shown under art. 70; 4° only for title 3 contracts where the contracting entity is also a contracting authority) and 5° (defence and security), and add the art. 70 exception.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 13 (passage p-2321aedffdbf42a43692c929): 3° and 4° refer only to art. 67 of the Act, 4° only where the contracting entity is also a contracting authority, and both carry the art. 70 reliability exception. The art. 13 successor states the five cases, the art. 67-only limit and the art. 70 exception. Arts. 67 and 70 of the Act are not archived in the bundle; their content is not stated (limitation).",
+          "resolutionEvidence": ["p-2321aedffdbf42a43692c929"]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[reviewer b, f3] The quantities field holds a non-quantity ('can lead to ex officio measures'). It omits the sanction amounts set in the passages: a daily penalty of 0.2% of the initial contract amount, from the fifteenth day after the registered or electronic notice, capped at EUR 5,000 per day (contract below EUR 10,000,000) or EUR 10,000 per day (EUR 10,000,000 or more). This applies to breach of the replacement duty (art. 12/2 § 4) and to any non-compliance with art. 12/3 (§ 3). The limitations mention it only for art. 12/2.",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "In the art. 12/2 and art. 12/3 propositions, add the 0.2% daily penalty, its start (fifteenth day after the art. 44 § 2 notice) and its caps (EUR 5,000 or 10,000 per day, threshold EUR 10,000,000 initial amount) as quantities with quoted evidence. Move 'ex officio measures' to the art. 13 consequence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Penalty and caps stated as quantities for both art. 12/2 (breach of the replacement duty) and art. 12/3 (any non-compliance) successors, with start and end of the running period in timing.",
+          "resolutionEvidence": ["p-041a695ad852bd4638844e55", "p-94cd42a1a71ea52b01e0aabf"]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[reviewer b, f4] The extra subcontracting level is 'Onverminderd artikel 78/1'. Art. 12/3 also lists who does not count as a subcontractor (members of a combination without legal personality, suppliers without placing or installation work, inspection or certification bodies, temporary-work agencies), which matters for counting levels.",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "In the art. 12/3 proposition, add the list of non-subcontractors as a condition and note the art. 78/1 reservation as unread.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 12/3 successor states the 'Onverminderd artikel 78/1' reservation and the four categories not counted as subcontractors; art. 78/1 itself is not in the bundle (limitation).",
+          "resolutionEvidence": ["p-94cd42a1a71ea52b01e0aabf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-041a695ad852bd4638844e55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94cd42a1a71ea52b01e0aabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7395662c4aeb2fd583ec1204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0c73a3fc3b838cfec5c04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2321aedffdbf42a43692c929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-303342de4410c2021ee7d6a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Public Procurement Act 2016 arts. 67-70 (exclusion grounds, self-cleaning), not read in this review",
+        "art. 78/1 of the royal decree of 14 January 2013, not in the bundle"
+      ],
+      "notes": "Split into three per-article successors; penalties, non-subcontractor list, art. 67 limit and art. 70 exception added from the archived text.",
+      "outputSha256": "7754c1f86ed0362d6b3e9011e03a8e63efd6f11e0ce6d0cd7e0a6b329599ead4",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+        "lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a",
+        "lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f"
+      ]
+    },
+    {
+      "propositionId": "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5",
+      "inputSha256": "59c17c42363699872f8f1992b39e382a1ba4019da3dc8482ed7cb58b1e2f05f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer a, f1] Art. 12 § 2, 1° obliges the contractor to use predetermined subcontractors only where it relied on their capacity for qualitative selection on the criteria of educational and professional qualifications or relevant professional experience (art. 73 § 1 RD classic sectors and equivalents). Title and condition say 'whose capacity it relied on for selection', which would also cover reliance on financial standing or other technical capacity and widens the obligation.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Restate: 'where, for qualitative selection on educational and professional qualifications or relevant professional experience, the contractor relied on the capacity of predetermined subcontractors (art. 73 § 1 RD classic sectors, art. 72 RD special sectors or art. 79 RD defence and security)', in the title and condition.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against art. 12 § 2, 1° (passage p-0f7eb757a5509d7280571874): the duty arises only where the contractor relied on predetermined subcontractors for its qualitative selection on the criteria of educational and professional qualifications or relevant professional experience. Title and condition narrowed with the exact quote e9.",
+          "resolutionEvidence": ["e9", "e2", "p-0f7eb757a5509d7280571874"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[reviewer a, f2] The art. 12 § 4 reference to the subcontractor's direct action under Civil Code art. 1798 is a separate duty of the contracting authority in works contracts, not an exception to the contractor's obligations.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move it to a separate obligation of the contracting authority (or to action, naming the authority as actor for that part).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 1798 reference moved from exceptions to the action and actor as a separate duty of the contracting authority.",
+          "resolutionEvidence": ["e6"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] Art. 12 § 2, 1° obliges the contractor to use predetermined subcontractors only where it relied on them for its qualitative selection on the criteria of educational and professional qualifications or relevant professional experience (art. 73 § 1 RD classic sectors, art. 72 RD special sectors, art. 79 RD defence and security). The proposition and title generalise this to any subcontractor 'whose capacity it relied on for selection', which would include reliance on economic and financial standing or other technical capacity, where no such obligation arises.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Condition: 'where the contractor relied, for its qualitative selection on criteria of educational and professional qualifications or relevant professional experience, on the capacity of predetermined subcontractors (art. 73 § 1 RD classic sectors, art. 72 RD special sectors or art. 79 RD defence and security), or where the contracting entity imposes certain subcontractors.' Adjust the title to match and quote the 1° wording.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same point as reviewer a f1; narrowed with quote e9; the cited royal decrees on classic sectors, special sectors and defence and security are not archived (limitation).",
+          "resolutionEvidence": ["e9", "e2"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[reviewer b, f2] The art. 1798 Civil Code reference (art. 12 § 4) is a separate duty of the contracting entity for works contracts, not an exception to the contractor's obligations.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move it to a separate claim or a limitation naming the contracting entity as actor.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 1798 reference moved out of the exceptions.",
+          "resolutionEvidence": ["e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02f587b72371cba856ebadbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f7eb757a5509d7280571874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Law of 22 July 2026 replacing Civil Code art. 1798 (disclosed in limitations)",
+        "royal decree of 18 April 2017 (classic sectors) arts. 73-74, not archived in the bundle"
+      ],
+      "notes": "Predetermined-subcontractor trigger narrowed to the text; art. 1798 reference moved out of exceptions.",
+      "outputSha256": "55bcae84d989d97bbc80af9ffcc4820667e3e42d36b9315eb056855a46da7f3c",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

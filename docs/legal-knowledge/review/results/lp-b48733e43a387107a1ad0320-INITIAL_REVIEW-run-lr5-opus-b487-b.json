@@ -1,0 +1,681 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b48733e43a387107a1ad0320",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-b487-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3f9ab1439889bed5d56a2adb0a295a55bcbf5136",
+  "startedAt": "2026-12-10T21:54:34Z",
+  "completedAt": "2026-12-10T21:58:16Z",
+  "assigned": [
+    "lk-0b368dc0-484d-4dcb-b7a1-ec681cc72079",
+    "lk-267a5c24-9493-4a8f-b361-279d042ca199",
+    "lk-35dba91e-200a-4627-ae4d-00bff61477f4",
+    "lk-65c5f8f4-794e-4220-9107-dac8a2359c7a",
+    "lk-7df82868-71fb-4d0c-abdf-8fe20f5c0d50",
+    "lk-a39648c0-465e-4c5e-971e-76cae9a08cbf",
+    "lk-b34262d6-dd5d-434e-b92f-52bb2a26f8e6",
+    "lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7",
+    "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728",
+    "lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b368dc0-484d-4dcb-b7a1-ec681cc72079",
+      "inputSha256": "cefa253498d52f47c7c60621a317bf0bc11751ebe094ee68ea98271cb3a2c1eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-295d87f5bf81b3eddd7fe2c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90dccc01256e3144e6baeeb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04efc5babdea7d68ffd3c57b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cefa253498d52f47c7c60621a317bf0bc11751ebe094ee68ea98271cb3a2c1eb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree changed the presence-registration threshold that governs Belgian construction sites, so its legal basis and motive bear on construction companies.",
+        "blind": true
+      },
+      "notes": "Preamble quotes exact; actor (King under art. 31bis, para. 2, third subpara.), advice and urgency motive correctly read; limitation correctly says the planned 1 January 2016 date is not the entry into force (1 March 2016 per the Welfare Act footnote)."
+    },
+    {
+      "propositionId": "lk-267a5c24-9493-4a8f-b361-279d042ca199",
+      "inputSha256": "561a3d8b73fe9eefb0ae93552c8f0ac0da028ef896bc737120deb26c622bd709",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The circular's sentence that the retention right does not apply to books not yet closed, and that a copy of the retention report is handed over within five working days (e9), limits the officials' power to keep books; it is not an exception to, nor a deadline for, the person's duty to produce books and information. Placing it under exceptions and timing of the producing person's obligation misattributes the actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Move e9 out of exceptions and timing, or reword both as limits on the officials' retention right (actor: recovery officials), e.g. 'Officials may retain books, except books not yet closed; retention is recorded in a report whose copy is handed to the person within five working days.'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c0a5238784aabfc78270dd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa34b94ccfafc0c240c03e57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3aba154d448a4430aceaaca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6921c8b3409ae377f25d8eeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-160f8a526e2b2ca4d679f94c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "WMGI (Code of amicable and forced recovery, law of 13 April 2019) arts. 74, 75 and 79: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "561a3d8b73fe9eefb0ae93552c8f0ac0da028ef896bc737120deb26c622bd709",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be a debtor or a third party (for example as employer) asked by recovery officials for books and information.",
+        "blind": true
+      },
+      "notes": "Guidance labelled as circular, not law, in title and limitations; quotes match. Claims limited because the WMGI articles the circular paraphrases are not archived."
+    },
+    {
+      "propositionId": "lk-35dba91e-200a-4627-ae4d-00bff61477f4",
+      "inputSha256": "84a7afa7f0221867da8a9f93602195d8a88db6191a808759364c4cf5bd02e5f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation says it was not checked whether the Programme Act of 30 May 2026 changes the scope or threshold. The archived Justel text (programme-act-2026-05-30-justel) title 6, chapter 1, arts. 124 to 129 amends arts. 31ter, 31quater, 31sexies and 31septies of the Welfare Act and does not amend art. 31bis; art. 129 puts the section in force on a date set by the King and at the latest on 1 January 2027, and art. 8 of the royal decree of 16 September 2026 (checkinatwork-amendment-royal-decree-2026-09-16) sets 1 January 2027. This supports the proposition's reading that the EUR 500,000 threshold and the site definition are unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Optionally replace the 'not checked' sentence with: 'The Programme Act of 30 May 2026, arts. 124 to 129 (in force 1 January 2027 by art. 8 of the royal decree of 16 September 2026), amends arts. 31ter to 31septies but not art. 31bis.'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39fcd8bccb18fe1c8f5a7e0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ec4dea753830ad44beb6ad",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f78f250008fe7a10c8500c44",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84a7afa7f0221867da8a9f93602195d8a88db6191a808759364c4cf5bd02e5f9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 31bis defines which construction sites and which contractors, workers and self-employed persons fall under presence registration.",
+        "blind": true
+      },
+      "notes": "Actor list, inclusive EUR 500,000 excl. VAT threshold, site definition and amendment history match the consolidated text; the King's power to change the amount is kept."
+    },
+    {
+      "propositionId": "lk-65c5f8f4-794e-4220-9107-dac8a2359c7a",
+      "inputSha256": "61654b2be507b308047e464c86ba074bd7f3b8da32fbe8dfc971c29bc2e7efa3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "All evidence is from the bill (DOC 55 3697/016, preparatory works). The archived consolidated Act of 27 June 1969 (social-security-act-1969, art. 21/1, inserted by the Programme Act of 22 December 2023, art. 189, in force 1 January 2024) has the same wording, which the limitation records but the claims do not cite. For a deadline the binding instrument should carry the evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e6"],
+          "proposedCorrection": "Add evidence quoting art. 21/1 from social-security-act-1969 (or programme-act-2023-12-22 art. 189) for the actor, action and 5th-day deadline, and retitle from 'Bill text requires' to 'Act of 27 June 1969 art. 21/1 requires'; keep the bill as context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af5fdb0a955d94ef30d35da1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16253c699255eddc68a4c181",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d640f55054b301b5e76874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5419ff4cef55daf78b2792d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree setting the art. 21/1 period and RSZ technical instructions: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "61654b2be507b308047e464c86ba074bd7f3b8da32fbe8dfc971c29bc2e7efa3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction employer only where it employs flexi-job workers, which the PC 124 agreement of 15 October 2026 largely excludes on sites; the proposition says so.",
+        "blind": true
+      },
+      "notes": "Wording of the bill matches the consolidated art. 21/1 in force since 1 January 2024 (checked). 'Stated purpose' is listed as a condition though it is a purpose; harmless. Limitations are long and partly off-topic but accurate."
+    },
+    {
+      "propositionId": "lk-7df82868-71fb-4d0c-abdf-8fe20f5c0d50",
+      "inputSha256": "3b5a0e2c859aedfc7cabb923de90b5f750065fdd8d94ddfdcea9a528a3e4d574",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b300ee527a0f6db5ae8b17b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17fb2c74c2ca80954a66d410",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65a60e0973410a639326d24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-137b6716a2c4b691c50b33d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eee5042d11f48e0212ca219",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7706679fe0ae2b58f54583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c39116abf9ef958b5eb5f68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Welfare at Work Code art. VI.3-27 (asbestos notification): not re-read for this proposition",
+        "Flemish single-desk decree of 4 February 2022 and ministerial decrees of 26 June 2025 and 25 February 2026: not read"
+      ],
+      "attestation": {
+        "propositionSha256": "3b5a0e2c859aedfc7cabb923de90b5f750065fdd8d94ddfdcea9a528a3e4d574",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish contractors removing roof asbestos for a Mijn VerbouwPremie applicant complete this certificate.",
+        "blind": true
+      },
+      "notes": "Form treated as an official form, not law; 30bis threshold summary correctly matched to RD 27 December 2007 art. 31 and the art. 30bis, para. 9 limit; the open interpretation is covered by owner decisions and not reopened. Notification-date timing correctly attributed to the guidance page."
+    },
+    {
+      "propositionId": "lk-a39648c0-465e-4c5e-971e-76cae9a08cbf",
+      "inputSha256": "bd766b85df08c116caa5d876f7be0ecc0a67da1a4c59d0942fccd309f1711a23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c407a738755e4dbc740ff39a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-975c0b2138cc93054c7abfa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1638bad81989ff286078179e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91787890fab12d9eebe4b698",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree no. 5 of 23 October 1978 art. 4 (individual account): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "bd766b85df08c116caa5d876f7be0ecc0a67da1a4c59d0942fccd309f1711a23",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an enterprise debtor under Book XX and, as employer, must attach payroll records to a bankruptcy filing.",
+        "blind": true
+      },
+      "notes": "One-month deadline, cascade of employee bodies, suspension during reorganisation, 18-month staff condition, two calendar years of individual accounts and the social-secretariat fallback match arts. XX.102 and XX.103. The exclusion list also names European political parties and their foundations; irrelevant to construction."
+    },
+    {
+      "propositionId": "lk-b34262d6-dd5d-434e-b92f-52bb2a26f8e6",
+      "inputSha256": "b1169dee529d76d477bcdcc30961fd519d6ed64ab773608db6273154444477a6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Timing is empty although the proposition combines two regimes that cannot both apply on the same date. The action (agree with co-contractors who registers; self-register or check the principal's registration) is the current Checkinatwork rule, while the first condition (self-employed register their own presence immediately and on site) and the bill memorandum describe the IN/OUT regime of the Programme Act of 30 May 2026, title 6, chapter 1 (arts. 124 to 129: in force on a date set by the King, at the latest 1 January 2027), put in force on 1 January 2027 by art. 8 of the royal decree of 16 September 2026, while RSZ guidance announces 1 April 2027. Read as structured claims, the conditions contradict the action (LOGIC), and the action stops being correct within weeks of the research date. The limitation mentions the change, but no claim carries an end or start date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Add timing: the 'agree who registers' rule (e1 to e3) applies under the current Checkinatwork regime until the IN/OUT regime starts, 1 January 2027 by the royal decree of 16 September 2026 art. 8 and Programme Act 2026 art. 129 (RSZ guidance: 1 April 2027; record the difference per D-047877e9 with the instrument date as default). Move the CIaO guidance (e4 to e7) out of conditions into a dated statement for the regime from that date, or split it into a separate proposition linked to lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "e4 ('self-employed persons who use subcontractors are bound by the same rules as employers') concerns self-employed main contractors, not self-employed subcontractors, the actor of this proposition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State e4 as applying to a self-employed person who itself uses subcontractors, or move it to the employer/contractor proposition (lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38872d2e908bcb3b8ed23e19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9c319f46a54253e2f99066f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57fe24a02968b59a674e9171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a2801dc268be09cbf4422a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b1169dee529d76d477bcdcc30961fd519d6ed64ab773608db6273154444477a6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Self-employed contractors and subcontractors on construction sites at or above the art. 31bis threshold are within the Welfare Act presence-registration section (art. 31bis, para. 1, 3°).",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled; defect is the undated mix of the current Checkinatwork rule and the 2027 IN/OUT regime. Checked programme-act-2026-05-30-justel arts. 124-129 and checkinatwork-amendment-royal-decree-2026-09-16 art. 8."
+    },
+    {
+      "propositionId": "lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7",
+      "inputSha256": "1e1f120ae319dbdbe02eaada46ab78db45f23c4b92021df57c50e019f2d5bd7d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Timing is empty while the action (the employer 'registers itself' or agrees that the worker registers) is the current Checkinatwork rule and the second and fourth conditions state the IN/OUT regime ('an employer cannot register in advance; workers register themselves'; bill memorandum), which contradicts the action. That regime comes from the Programme Act of 30 May 2026, arts. 124 to 129 (art. 126 replaces art. 31quater, para. 2, third subpara.: each contractor and subcontractor takes the measures so that each person entering the site on its behalf can register; art. 129: in force on a date set by the King, at the latest 1 January 2027), in force on 1 January 2027 by art. 8 of the royal decree of 16 September 2026; RSZ guidance says 1 April 2027. Without dates the structured claims give contradictory instructions, and the action ends within weeks of the research date; only the limitations explain this.",
+          "resolution": "OPEN",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e13",
+            "e14",
+            "e15",
+            "e16"
+          ],
+          "proposedCorrection": "Add timing that limits the 'register yourself or agree' action (e1 to e3) to the current regime ending when the IN/OUT regime starts (1 January 2027 by RD 16 September 2026 art. 8 and Programme Act 2026 art. 129; RSZ guidance 1 April 2027, recorded as a conflict per D-047877e9 with the instrument date as default). Move the CIaO duties (e4 to e9, e13 to e16) into a dated statement for that regime or split them into a separate proposition citing Programme Act 2026 art. 126 and the amended art. 31quater as binding evidence.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cdf2b07963c5b506ef38db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4204a25ab33f47b40264dd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97a1cba0740e7e32089681ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e9cba2ca1270dc53463effc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce8f03f46273a548ff430e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cc57040869f2d6e6edf55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bd240c1f461ae91e1475dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14bea87936127c0c5b783a42",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc6baffc68bf812b21c946c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e07971dba20d4822bfd7ac02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a8ae36cbd7843f7ebfd437e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-476d8af9648181a65eddddf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9be1eb694a99ac4497683a7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e1fd0ac09dc92f6b98f96248",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0eec6baacefd0a3f7f8bf0aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd595d3102647f417149f456",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e1f120ae319dbdbe02eaada46ab78db45f23c4b92021df57c50e019f2d5bd7d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer or contractor on a site at or above the art. 31bis threshold must ensure registration of its workers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Quotes and guidance labels correct; the 30-day correction window is guidance only, as stated. Defect is the undated mix of current and 2027 regimes."
+    },
+    {
+      "propositionId": "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728",
+      "inputSha256": "bb1713574ac27c9a1b62f4ff2d1f447d2a7d006cbd549e99504565619bfd8ac7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c38cbd5dfab7430dd23601f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e97480c933a72d5f696f1967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72a9447833bca47e7aa0279",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70a7ce9f545d6f1cfdfd9b95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb1713574ac27c9a1b62f4ff2d1f447d2a7d006cbd549e99504565619bfd8ac7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers of manual workers fall under the holiday-fund regime of the royal decree of 30 March 1967 and keep these supporting documents.",
+        "blind": true
+      },
+      "notes": "Six listed causes of para. 2 complete (1° to 6°); retention to 31 December of the fourth year after the holiday year and supply on request match; para. 1 exception list checked against art. 16, 5° (militia duties) and 13° (temporary unemployment due to strike)."
+    },
+    {
+      "propositionId": "lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87",
+      "inputSha256": "302b0a70f1987e64a633f0c28ce668546c4d490827fd69533e4f73942fa6ed09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim gives only the RSZ guidance start date (1 September 2024). The binding text read (programme-act-2022-12-26 art. 48) puts chapter 1 in force on a date set by the King and at the latest on 1 January 2024; the limitation records the difference but the claim does not. Both dates are past, so no current behaviour changes; per D-047877e9 the instrument value should be the default and the conflict documented.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword timing as: 'Programme Act of 26 December 2022 art. 48: in force on a date set by the King, at the latest 1 January 2024 (no implementing decree read); RSZ guidance gives 1 September 2024.' and record it as documentation-only in the open-question register if not already there."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eaf117bae389eaad25c77925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6022d6527defab1c947d7bf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2d5860fa9e4739d2bb0668",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6154398cd81386848247801c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f6de65862102a389aaa66c25",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4d616d226fa12353566d1ab2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dfa727febf574a53032dc63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe9d97a5a9be092557970fc6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree (if any) setting the start date of Programme Act 2022 title 4, chapter 1: not archived or not read"
+      ],
+      "attestation": {
+        "propositionSha256": "302b0a70f1987e64a633f0c28ce668546c4d490827fd69533e4f73942fa6ed09",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cleaning before or after renovation works by a construction company is listed in scope by the RSZ table, under a declaration of works.",
+        "blind": true
+      },
+      "notes": "Actor, IN/OUT/break registration, thresholds via RD 27 December 2007 art. 31 and exclusion from CAW match the guidance and the archived Programme Act 2022 arts. 22, 38, 47 as recorded; art. 49 future-law status noted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}
