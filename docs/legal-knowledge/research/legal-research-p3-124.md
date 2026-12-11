@@ -2,7 +2,7 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-474dd825f23d3087480b9baf`
+Batch identity: `rb-ca7ce3d3f49bfb9ffd71b941`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
@@ -129,12 +129,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-9f40e3e2b4ade57852f80df2`
 - `p-f1d33dfff863f7900489a0da`
 
-## rq-08be6d37c7bb3ba5fb811a3405f4b113
+## rq-df896fc989144653b448ddd68737b6a3
 
 - Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
 - Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 8
+- Passages: 7; candidate signals: 10
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
@@ -144,6 +144,7 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-a2a85f9b40be00d6022e1278`
 - `p-7536f7889ffdf8295c619688`
 - `p-58643eb2c4860abad8a5657c`
+- `p-6d333ff0fb01c53658f39aed`
 
 ## rq-d3b6c27a4a81e2a5cc8f433043a117bc
 
