@@ -28,6 +28,7 @@ REG = {
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362": "P2",
     "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c": "P2",
     "REG-1cc2f949-a294-424f-92f2-1da01744e317": "P2",
+    "REG-13bb05c1-4dc9-4261-abea-04c747b06c05": "P2",  # Flanders soil investigation and remediation duties
     "REG-a72cab9c-7b96-411c-93f5-a0770ae45bca": "P2",
     "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a": "P2",
     "REG-156e4988-c82a-4661-955d-4c6d0841d0a4": "P2",
