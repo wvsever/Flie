@@ -104,8 +104,9 @@
     "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
     "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
     "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
-    "Belgian law requires the words 'Btw verlegd' and, for construction reverse charge under art. 20 of royal decree no. 1, the 'Verlegging van heffing' statement (REG-019a5498). Whether the exemption reason text should carry those Belgian words, or the VATEX code suffices, was not established; both readings are open.",
+    "Belgian law requires the words 'Btw verlegd' in place of the rates (art. 5, § 1, 9°bis of royal decree no. 1, p-52d28894f1f667fa2759a386) and, for construction reverse charge, art. 20, § 3 of royal decree no. 1 (p-f8b1565de284a285ec7c2821) requires the invoice to mention the elements that justify reverse charge and to carry the 'Verlegging van heffing' statement only where the customer has not given the information of art. 20, § 1, second paragraph (REG-019a5498). Whether the exemption reason text should carry those Belgian words, or the VATEX code suffices, was not established; both readings are open.",
     "For Flie: a construction company invoicing a registered contractor under reverse charge would code the lines AE; the company decides whether reverse charge applies.",
+    "LR5 improvement 2026-12-11: the note on Belgian invoice wording was corrected; the 'Verlegging van heffing' statement of art. 20, § 3 is conditional on the customer not having given the art. 20, § 1, second paragraph information.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -116,14 +117,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "6b7a6a6ef5b968ae0d14553680ef7f8c27a76b995e231909459a624115c88a21",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: rules BR-AE-01 to BR-AE-10 of Peppol BIS Billing 3.0.22 support the reverse-charge coding; how the Belgian statutory wording maps to the exemption reason stays open, as the proposition says. Reverse charge is common in construction invoicing. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
-  }
+  "review": null
 }
