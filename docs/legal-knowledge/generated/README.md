@@ -52,6 +52,7 @@ Sources: 1102. Passage ranges: 144630.
 - [Machinery: Directive 2006/42/EC and Regulation (EU) 2023/1230 (P2)](topics/reg-8e5fec06-2c21-4866-a437-72607cea98c9.md) (2 explicitly linked sources)
 - [EU AI Act: Regulation (EU) 2024/1689 (P2)](topics/reg-e969177c-6815-4727-8dd5-6e1d6b6f2274.md) (1 explicitly linked sources)
 - [EU Cyber Resilience Act: Regulation (EU) 2024/2847 (P2)](topics/reg-08eb28ef-900f-4ffa-bde0-51784be06bad.md) (1 explicitly linked sources)
+- [Construction disputes: interim measures, penalty payments, judicial expertise and enforcement (P1)](topics/reg-f6500fe8-bb36-48a8-97e1-977438cf6ab9.md) (0 explicitly linked sources)
 
 ## CAO
 

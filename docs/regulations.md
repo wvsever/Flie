@@ -41,3 +41,4 @@ Research and proposed scope, 30 November 2026; research candidates added 5 Decem
 | [REG-8e5fec06-2c21-4866-a437-72607cea98c9](regulations-details.md#reg-8e5fec06-2c21-4866-a437-72607cea98c9) | Machinery (Directive 2006/42/EC, Regulation (EU) 2023/1230) |
 | [REG-e969177c-6815-4727-8dd5-6e1d6b6f2274](regulations-details.md#reg-e969177c-6815-4727-8dd5-6e1d6b6f2274) | EU AI Act governance |
 | [REG-08eb28ef-900f-4ffa-bde0-51784be06bad](regulations-details.md#reg-08eb28ef-900f-4ffa-bde0-51784be06bad) | EU Cyber Resilience Act applicability |
+| [REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9](regulations-details.md#reg-f6500fe8-bb36-48a8-97e1-977438cf6ab9) | Construction disputes: interim measures, penalty payments, expertise and enforcement |
