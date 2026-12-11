@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ad694e91167fe799d097b828",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p00-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:48:58Z",
+  "completedAt": "2026-12-11T22:53:04Z",
+  "assigned": [
+    "lk-17304a14-eb60-4553-a00a-3ab63deb3822",
+    "lk-3c4cda48-264d-4540-9200-07570b9f7052"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17304a14-eb60-4553-a00a-3ab63deb3822",
+      "inputSha256": "9228e605d84b482f6a814c90e51857f209be88a2e35defe35113e35b3bfd3bbf",
+      "outputSha256": "c2c5ae3bf60eae6d013241a4a10e23ea6926f35bf9102c9c042d5686bc4503ec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 2ter of the same laws (p-f1fa640e9528b2542b5f049e, in force 1 December 2015) deems a flexi-job worker within art. 3, 3°, of the Act of 16 November 2015 a hoofdarbeider for these laws, so the art. 18 § 1 exception also covers manual flexi-job workers, whose flexi-holiday pay follows art. 9 § 2 and art. 5 § 3 of the 2015 Act. Since 1 July 2026 flexi-jobs are open to all sectors unless excluded, and PC 124's CAO excludes only site work (with a pensioner derogation). The actor and the product inference would be wrong for a construction company's flexi-job manual workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 2ter as evidence and as an exception for flexi-job workers; narrow the actor to employers of manual workers other than flexi-job workers; limit the Flie inference; note PC 124 flexi-jobs outside site work since the 2026 reform and that general binding was not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archive: art. 2ter deems flexi-job workers hoofdarbeiders; art. 5 § 3 of the Act of 16 November 2015 sets flexi-holiday pay at 7.67% paid with the flexi-wage; the Act of 28 June 2026 art. 5 (in force 1 July 2026) opens flexi-jobs unless excluded by royal decree; the archived royal decrees of 30 August 2026 and 29 November 2026 do not list PC 124; the PC 124 CAO of 15 October 2026 (replacing 16 July 2026, valid 1 July 2026 to 30 June 2027) excludes manual flexi-job work on temporary or mobile sites only, with a pensioner derogation. Added e4-e6 and a flexi-job exception, narrowed the actor, limited the art. 12 product inference, added a PC 124 limitation with a negative scenario; general binding of the CAO left unverified.",
+          "resolutionEvidence": [
+            "p-f1fa640e9528b2542b5f049e",
+            "p-f8eae5c28d960c8654cbb1c3",
+            "p-c6f5a0242ba0c52a62d3e73c",
+            "p-af26a76dfe4ba7ebdb6e688a",
+            "p-00a79072881f01be5483358c",
+            "p-1bd715d5b2304011c02794fe",
+            "p-6f96d149865dec9f0607a729",
+            "p-8b0f6ed37977fcfbed76c1f2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The actor does not mention that art. 2ter treats flexi-job workers as hoofdarbeiders, so manual flexi-job workers fall in the art. 18 § 1 exclusion and art. 21; art. 23 also lets the King grant some industries derogations from art. 18 on a joint committee's proposal.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add flexi-job workers (art. 2ter) to exceptions; add a limitation that art. 23 allows royal-decree derogations from art. 18 for some industries, not checked for construction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Flexi-job exception added with art. 2ter evidence (e4-e5); limitation added on art. 23 (p-6b3303aa3cb9a6bc43d6b855) stating that no construction derogation was checked.",
+          "resolutionEvidence": ["p-f1fa640e9528b2542b5f049e", "p-6b3303aa3cb9a6bc43d6b855"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d156190044495989f6b7546f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1fa640e9528b2542b5f049e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8eae5c28d960c8654cbb1c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b3303aa3cb9a6bc43d6b855",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree declaring the PC 124 flexi-job CAO of 15 October 2026 generally binding (not archived; existence not verified)"
+      ],
+      "notes": "Flexi-job workers added as an exception (art. 2ter); actor narrowed; art. 12 product inference limited; PC 124 flexi-job and art. 23 limitations added; review set to null."
+    },
+    {
+      "propositionId": "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+      "inputSha256": "42980f46c2c97217940418d83de8149f1a0d690cba6538e63a02423b2082370c",
+      "outputSha256": "d01fa859311ff65969efdae0ab8aabc0942e6b65bd1a267288d5d5ea27abbf14",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The record leaves out art. 9 § 2 as 'not relevant to construction'. § 2 (inserted by W 2015-11-16/05, in force 1 December 2015) derogates from § 1: flexi-holiday pay is set under art. 5 § 3 of the Act of 16 November 2015. Art. 2ter makes flexi-job workers hoofdarbeiders. Since 1 July 2026 flexi-jobs apply to all sectors unless excluded, and PC 124's CAO allows manual flexi-jobs outside site work, so relying on the 15.38% figure would give the wrong basis for flexi-job workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception citing art. 9 § 2 for flexi-holiday pay under art. 5 § 3 of the 2015 Act (cite art. 2ter); note art. 41bis RD 28 November 1969 for hotel occasional workers; remove 'not relevant to construction' and note PC 124 flexi-jobs outside site work since the 2026 reform.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified art. 9 § 2 in the archived passage (footnote W 2015-11-16/05, in force 1 December 2015) and art. 5 § 3 of the Act of 16 November 2015 (7.67% of the flexi-wage). Added e4-e8 and two § 2 exceptions (flexi-holiday pay with art. 2ter; hotel occasional workers under art. 41bis), rewrote the limitation that dismissed § 2, added a PC 124 flexi-job limitation with a negative scenario (archived royal decrees do not exclude PC 124; CAO of 15 October 2026 excludes only site work; general binding unverified), and the title now mentions § 2.",
+          "resolutionEvidence": [
+            "p-567b0b5bb6ff7c0d176ee65a",
+            "p-f1fa640e9528b2542b5f049e",
+            "p-f8eae5c28d960c8654cbb1c3",
+            "p-c6f5a0242ba0c52a62d3e73c",
+            "p-00a79072881f01be5483358c",
+            "p-1bd715d5b2304011c02794fe",
+            "p-6f96d149865dec9f0607a729"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1fa640e9528b2542b5f049e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8eae5c28d960c8654cbb1c3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree declaring the PC 124 flexi-job CAO of 15 October 2026 generally binding (not archived; existence not verified)"
+      ],
+      "notes": "Art. 9 § 2 recorded as exceptions (flexi-holiday pay, hotel occasional workers); limitation dismissing § 2 corrected; PC 124 flexi-job limitation added; formal review set to null as it bound the old digest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
