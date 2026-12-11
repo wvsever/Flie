@@ -1,0 +1,524 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-9e9f630a15fb6329a18a1384",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n67-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d0935370b9a0bef2b82b85037f1702fe59510ccd",
+  "startedAt": "2026-12-11T06:42:11Z",
+  "completedAt": "2026-12-11T06:44:59Z",
+  "assigned": [
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-b1ae1a11-ff4a-4c4d-8955-33a9bba2dea8",
+    "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+    "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+    "lk-c262bc5d-131c-4f9a-beb4-cc456398b539",
+    "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+    "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+    "lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc",
+    "lk-f7cb73bd-ec84-418a-a547-8644c449450b",
+    "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "6281982e5d9790f8c67d5114ff631b72eadafcd0a948684bc78e2e867b46ef50",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The amount is presented as a fixed EUR 1,800 that only the King may change. Art. 140 of the Act of 15 May 2024 (passage p-1deed6bd109dfc19ea25614a, in the bundle as context) inserted the budget of art. 39ter, § 1, into art. 131, second paragraph, of the Employment Contracts Act, and the consolidated art. 131 (employment-contracts-act-1978, text updated to 15 June 2026) confirms it: every year the budget is adapted to the index of conventional wages of white-collar workers of the third quarter (new amount = base amount x new index / starting index, rounded to the euro). EUR 1,800 is therefore the base amount, not necessarily the amount applying to a dismissal in 2026. The same omission affects the title and the action ('one-off flat budget').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "State that EUR 1,800 is the base amount, annually indexed under art. 131, second paragraph, of the Employment Contracts Act (as amended by art. 140 of the Act of 15 May 2024), add evidence from p-1deed6bd109dfc19ea25614a and the consolidated art. 131, and record the current indexed amount as unknown unless an archived official source gives it. Adjust the title to 'EUR 1,800 (indexed) employability budget'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ae8874e7bd71226e0701f79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1deed6bd109dfc19ea25614a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8edb3763b03a3aeaf9a89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8625fb7fc8534d711469c8a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feaec25a417a101fad006eb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b11c385528a7dd98e713336d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated besluitwet of 28 December 1944, art. 7, § 1, third paragraph, zh) and § 1nonies (reimbursement by the National Employment Office), only read as inserted by art. 141 of the Act of 15 May 2024",
+        "Royal decrees implementing art. 39ter (application modalities, any change or indexed amount of the budget)"
+      ],
+      "attestation": {
+        "propositionSha256": "6281982e5d9790f8c67d5114ff631b72eadafcd0a948684bc78e2e867b46ef50",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer dismissing an employee with a theoretical notice of at least 30 weeks falls under art. 39ter of the Employment Contracts Act, which has no sector exclusion.",
+        "blind": true
+      },
+      "notes": "Art. 39ter wording, exceptions (§ 3 third paragraph, § 4) and the 2026 amendment (labour-act-2026-05-18 art. 10, deletes \"op het loon\" in § 2 second paragraph and dates the § 5 evaluation) match the consolidated text; notice-periods-act-2026-06-03 does not touch art. 39ter. Only the indexation of the amount is missing. No lifecycle, legalValidity or relationship fields (schema 1.1.0); no open-question entry cited."
+    },
+    {
+      "propositionId": "lk-b1ae1a11-ff4a-4c4d-8955-33a9bba2dea8",
+      "inputSha256": "8e75e4b340d1e5e93b1e57f233b5f2f596d515c404ca00010de479baa663c841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0a435abcce8474a14871713b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae015b05e67ae1587cd732cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25bc857620e632a8490f3651",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-685753d800d434167cdc1872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9fdfc4e1925d1945ef5e028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a2d0363ae77470bf744394d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bf438201134e4bdd5e648fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef22a1323e68ee2b45c96faf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a856e865636f15bfbaa0f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d48fdc9b893a024b32ece90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d4334e48577c8559e3f01d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fb0cad2dc58da9692e1136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae364cf33bc4d22f12bb500e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 30 March 1967, arts. 46, 48 and 49 (calculation and deduction of departure holiday pay), current consolidation",
+        "Act of 27 June 1969, art. 21 conditions referenced in § 3 (read only for the declaration duty itself)"
+      ],
+      "attestation": {
+        "propositionSha256": "8e75e4b340d1e5e93b1e57f233b5f2f596d515c404ca00010de479baa663c841",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to white-collar office staff of a Belgian construction company leaving or joining it; the listed exceptions concern agency workers and public-sector staff.",
+        "blind": true
+      },
+      "notes": "All claims match art. 23bis in the 1981 consolidation (updated to 1 June 2026) and the 2006 insertion; the 2015 exception list and its retroactive 1 January 2014 date are correct. Schema 1.1.0, no lifecycle or edges; no open-question entry cited."
+    },
+    {
+      "propositionId": "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+      "inputSha256": "9a148d0382d760bf7ecced33f3b44199a6bd8420a548160b970977c57c578bb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-671e9215b59ab1a41035326c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-130787ec50606974ba1ea198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f8b548ac55bd3d30918ff5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree of 28 November 1969 (term for the art. 21bis notification)"],
+      "attestation": {
+        "propositionSha256": "9a148d0382d760bf7ecced33f3b44199a6bd8420a548160b970977c57c578bb2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 21bis of the Act of 27 June 1969 applies to every Belgian employer bound to employees by an employment contract, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 21bis unchanged since 1999 in the consolidation updated to 2 July 2026; no future-law version. The royal decree setting the term is not archived (stated in limitations)."
+    },
+    {
+      "propositionId": "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+      "inputSha256": "6ebc9334bd37518e62e758d8901fe78cff1967c4ac0a4f7939148b8563e72c66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The appeal condition refers to a decision on waiver or reduction, but the proposition does not record art. 29, second paragraph: the King sets the conditions under which the collecting body may waive or reduce the fee, provided the employer (or receiver) is not in a situation of art. 38, § 3octies, first paragraph, of the Act of 29 June 1981.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition for the waiver or reduction power and its art. 38, § 3octies exclusion, quoting the second paragraph of art. 29.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce48f8bf9c2ce0e0b4b8a437",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f772e8f248f90b23f82edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b237185ca00571803517f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424d09a327f43f5b968f6e03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 (amount and conditions of the art. 29 fee)",
+        "Act of 29 June 1981, art. 38, § 3octies"
+      ],
+      "attestation": {
+        "propositionSha256": "6ebc9334bd37518e62e758d8901fe78cff1967c4ac0a4f7939148b8563e72c66",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 29 of the Act of 27 June 1969 applies to every Belgian employer bound to employees by an employment contract, including construction companies.",
+        "blind": true
+      },
+      "notes": "Current and future (1 January 2028) wording of art. 29 checked; fee amounts are in an unarchived royal decree, as stated. One minor coverage gap."
+    },
+    {
+      "propositionId": "lk-c262bc5d-131c-4f9a-beb4-cc456398b539",
+      "inputSha256": "a4b0b672b4c880e8f4926cff34e231015481b801b24a052da777f1060aad6cf0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 23, § 2, makes the quarterly transfer expressly 'onder voorbehoud van het bepaalde bij § 3'. § 3 (still in the consolidated text updated to 2 July 2026) provides that part (8.75 pct.) of the annual-holiday contribution of art. 17, § 2, f), 1° (the employer contribution for manual workers, 14.75 pct.) is paid only yearly on the date set by the King, unless the King prescribes quarterly payment for all employers (after NAR advice) or for certain sectors (on a joint committee's proposal). The proposition's timing claim ('contributions are transferred to RSZ every three months') and its empty exceptions omit this derogation, which concerns exactly the blue-collar workers of a construction company. The 1977 percentages may have been changed by later rules not archived here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception quoting art. 23, § 3: part of the annual-holiday contribution for manual workers (art. 17, § 2, f), 1°) is paid yearly on the date set by the King, unless the King prescribes quarterly payment for all employers or certain sectors; note that the current percentages and payment date come from implementing rules not verified here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0d297c1dd06f51a184825ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8b14b157371f09d0516f504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc097c730202681e7bde402c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 (payment terms and advances)",
+        "Current annual-holiday contribution rates (art. 17 of the 1969 Act read only in its archived, partly historical wording; later global-contribution rules of the Act of 29 June 1981 not checked for this point)"
+      ],
+      "attestation": {
+        "propositionSha256": "a4b0b672b4c880e8f4926cff34e231015481b801b24a052da777f1060aad6cf0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 23 of the Act of 27 June 1969 applies to every Belgian employer bound to employees by an employment contract, including construction companies.",
+        "blind": true
+      },
+      "notes": "Withholding and quarterly transfer correct, but the express § 3 reservation (yearly payment of part of the manual workers annual-holiday contribution) is omitted."
+    },
+    {
+      "propositionId": "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+      "inputSha256": "67290935f45014c432849c40e6213bae9d27600d757b9b919e570dc7681dc39a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e6cfced2d1f894c91208feea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe024510a0909936d99ca467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e18fd24956c6c51363b5c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feac0d03323e0caa0d8c9ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 (definition of apprentices and extensions under art. 2)",
+        "Act of 24 December 2020 on association work, art. 42"
+      ],
+      "attestation": {
+        "propositionSha256": "67290935f45014c432849c40e6213bae9d27600d757b9b919e570dc7681dc39a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the Act of 27 June 1969 applies to every Belgian employer bound to employees by an employment contract, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 1, § 1 and § 4 quoted correctly; exclusions in §§ 2-3 and royal-decree extensions are bounded in the text and limitations."
+    },
+    {
+      "propositionId": "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+      "inputSha256": "87e8f00be75c32adff5541daf1b897b68093d1bd87b9667eeeca531ae146ac7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 12 April 1965 on wage protection, art. 2",
+        "Royal decree of 28 November 1969, art. 19 (widening and narrowing of the wage concept)"
+      ],
+      "attestation": {
+        "propositionSha256": "87e8f00be75c32adff5541daf1b897b68093d1bd87b9667eeeca531ae146ac7f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 14 of the Act of 27 June 1969 applies to every Belgian employer bound to employees by an employment contract, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 14, §§ 1-2 and 3ter-3quater quoted correctly; §§ 3 and 3bis are flagged as not analysed. Whether the 2018 mobility allowance scheme is still used in practice was not checked against an archived text (unverified, not a finding)."
+    },
+    {
+      "propositionId": "lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc",
+      "inputSha256": "6b0ca03d9f8814e7e585fd73745ef1650d501b67ebc44ac2575d6951f704a4a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6b0ca03d9f8814e7e585fd73745ef1650d501b67ebc44ac2575d6951f704a4a7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 14, § 4, of the Act of 27 June 1969 applies to every Belgian employer bound to employees by an employment contract, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 14, § 4 (in force 1 January 2010) quoted correctly; no later amendment annotated."
+    },
+    {
+      "propositionId": "lk-f7cb73bd-ec84-418a-a547-8644c449450b",
+      "inputSha256": "2455f999c22ea5b223dd6651ded88964eaa55684d7d958c0977589d3fada0329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-35f4577aaa34a59e285a205a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1d9374d5a02c4b78b0c6158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9552b0ce95cba5d65e815e13",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2455f999c22ea5b223dd6651ded88964eaa55684d7d958c0977589d3fada0329",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 26 of the Act of 27 June 1969 applies to every Belgian employer bound to employees by an employment contract, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 26 quoted correctly and unamended in the consolidation updated to 2 July 2026."
+    },
+    {
+      "propositionId": "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b",
+      "inputSha256": "e460f5061e3a356eea04fbc4ef1d3da6131d7b4821afbab0676439dd62a7660f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The same consolidation contains art. 21/2 (future law, inserted by the Act of 30 May 2026, art. 115): from 1 January 2027 every employer may, without prejudice to the quarterly declaration of art. 21, transfer wage and working-time data at least monthly, by the 14th calendar day after the month concerned, and from 1 January 2028 this transfer is compulsory for all employers. The art. 21 claim stays correct, but a limitation pointing to this separate, imminent obligation would prevent the quarterly declaration being read as the only reporting duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation noting art. 21/2 (from 1 January 2027 optional, from 1 January 2028 compulsory monthly data transfer) as a separate obligation to be researched in its own proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31a0e28fbd07833821a9bfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e5ec0f9518e38143ae735d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cef6b972d7891dd06e51c068",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree of 28 November 1969 (term for the declaration)"],
+      "attestation": {
+        "propositionSha256": "e460f5061e3a356eea04fbc4ef1d3da6131d7b4821afbab0676439dd62a7660f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 21 of the Act of 27 June 1969 applies to every Belgian employer bound to employees by an employment contract, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 21 (2003 wording) quoted correctly; art. 21/2 from 2027/2028 should be signposted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 31
+  }
+}

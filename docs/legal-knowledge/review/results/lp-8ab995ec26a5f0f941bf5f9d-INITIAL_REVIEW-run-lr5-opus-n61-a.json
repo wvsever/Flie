@@ -1,0 +1,819 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8ab995ec26a5f0f941bf5f9d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n61-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "95cc0cb3b903d9ed57dd36061292aa94da42e999",
+  "startedAt": "2026-12-11T06:08:04Z",
+  "completedAt": "2026-12-11T06:12:42Z",
+  "assigned": [
+    "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+    "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
+    "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+    "lk-14f76993-3116-4502-9c21-5377d7196ed4",
+    "lk-1d1ce5e9-7f4d-4128-810d-30c019a9da7e",
+    "lk-4e4343ec-da0a-43b9-8482-2ca93f9730ba",
+    "lk-ab73aeef-314d-4919-ba48-1c6ebc06a9f1",
+    "lk-c7e77053-8c61-4952-bbf3-1abb50ff3f39",
+    "lk-d62da0e5-763b-435a-9863-50f8a1043969",
+    "lk-d993ccb1-e6a9-4b31-9bed-ed0703845710"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+      "inputSha256": "55bb784ac212a0e3f3ab8ee0ce8be287c91ba4ba03f1d25f505d698e91b732a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 34 allows the employer to reduce the advance to the percentage of the expected contributions of the current quarter only 'onverminderd de toepassing van de bij artikel 54bis bepaalde vaste vergoeding wanneer het aldus betaalde voorschot ontoereikend is'; the proposition states the reduction without this proviso. The timing item also dates the current threshold wording to 1 January 2014, while the amount '4.000,00' was last set by KB 2016-02-22 (in force 1 April 2016).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add to exception 2: 'without prejudice to the art. 54bis fixed indemnity if the reduced advance proves insufficient'; date the threshold wording to 1 January 2014 (structure) and 1 April 2016 (amount and RSZ calculation).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969: amendments published after the archived consolidation of 17 July 2026 (none indicated)"
+      ],
+      "attestation": {
+        "propositionSha256": "55bb784ac212a0e3f3ab8ee0ce8be287c91ba4ba03f1d25f505d698e91b732a8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 34 applies to every employer liable for RSZ contributions, including PC 124 construction employers, with a specific carve-out for PC 124 workers.",
+        "blind": true
+      },
+      "notes": "Art. 34 checked in the archived Justel text (amendments to KB 2022-01-26); quotes, percentages, EUR 4,000 and EUR 450 and the PC 124 carve-out match. Local-authority deferred balance and secretariat terms omitted but irrelevant to a construction company."
+    },
+    {
+      "propositionId": "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
+      "inputSha256": "ec3b72020ac6deb0d2b08ee8eafb418f3323f720709b313582abcefa08279379",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Para. 1 of art. 34bis says 'een voorschot van 700,00 euro te storten, vanaf de derde arbeider die hij tewerkstelt op het einde van de voorlaatste maand en voor dewelke de som van 450 euro ... niet verschuldigd is'; only para. 2 says 'per bijkomende arbeider'. The action applies 'per manual worker from the third' to both paragraphs, and omits that para. 1 counts the workers at the end of the second-to-last month for whom the art. 34 EUR 450 is not due. Whether the para. 1 advance is per worker is not stated by the archived text and was not verified against RSZ instructions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Action: 'Para. 1: a monthly advance of EUR 700 by the 5th, from the third manual worker employed at the end of the second-to-last month for whom the art. 34 EUR 450 is not due (the text does not say per worker); para. 2: EUR 700 a month per additional manual worker from the third.' Move 'RSZ calculates; payments first go to percentage advances' from exceptions to conditions.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a4cf5427c1de6606bdf70f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "RSZ administrative instructions on flat-rate construction advances (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ec3b72020ac6deb0d2b08ee8eafb418f3323f720709b313582abcefa08279379",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 34bis applies only to employers under the Joint Committee for Construction (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 34bis amendments end with KB 2016-02-22; no later change in the archived consolidation to 17 July 2026."
+    },
+    {
+      "propositionId": "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+      "inputSha256": "720096268f00088d855e0f73c75511a619426948bdce72e8ce6fbfcf937ba7d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 54ter § 2, last paragraph, applies the same EUR 495.79 + EUR 247.89 amounts when RSZ finds that the employer or its agent habitually files incomplete or incorrect declarations, after a registered-letter warning, for the following quarters in which the same fault recurs. The proposition omits this second trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a condition: 'The § 2 amounts also apply, after a registered-letter warning, for later quarters when RSZ finds that the employer or its agent habitually files incomplete or incorrect declarations.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a93b8289a9fdd8bd129daeba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18c1c947fd3f764a3caf647",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "720096268f00088d855e0f73c75511a619426948bdce72e8ce6fbfcf937ba7d1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 54ter applies to every employer filing the quarterly RSZ declaration, including construction employers.",
+        "blind": true
+      },
+      "notes": "Amounts, 5% definitions and art. 33/35bis term match art. 54ter as consolidated (last change KB 2018-03-18). Art. 55 waivers noted in limitations."
+    },
+    {
+      "propositionId": "lk-14f76993-3116-4502-9c21-5377d7196ed4",
+      "inputSha256": "3e49cc7928320cb6672d0105cac2ba88ba8f567e76708fdc01a523e4850b314e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The sentence naming block 90109 'vermindering tewerkstelling' sits under the heading 'Voor 2026/3' (the pre-July-2026 table, with 'Vanaf 2024 G20'); the 'Vanaf 2026/3' table gives codes and forfaits but names no block. The proposition presents block 90109 as the current block without noting this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "State that block 90109 is named in the RSZ table for declarations before 2026/3 and that the 2026/3 table keeps the same codes without restating the block; block numbers not checked against the DmfA glossary.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc9a65f625a39ac31de4d5a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0554004cb249ebe2ca916014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc86ecf9ac0ce8338ea73792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08a05630b6aa10605fe3f154",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49aed2f0fe685be000c06c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc021509c7fef497ddff53a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02c4f78611e4566afe337b19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c8233c2371651663c90b01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c6d9c1ef4f168a90d1c2d2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498e993ec88d8c0ed4af380d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336 to 343 as amended (first-recruitment reduction; not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 and any implementing royal decree fixing the G1/12-quarter scheme (not archived)",
+        "DmfA glossary (block and code definitions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3e49cc7928320cb6672d0105cac2ba88ba8f567e76708fdc01a523e4850b314e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The reduction is open to private-sector employers of workers under the Act of 27 June 1969, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Codes 3315, 3324-3326, 3333/3334, 3342/3343, 3352/3353, 3360/3361 and 'Geen bijzondere formaliteiten' checked in both RSZ snapshots. Guidance only and labelled so; kind 'obligation' describes how the reduction is claimed, not a legal duty."
+    },
+    {
+      "propositionId": "lk-1d1ce5e9-7f4d-4128-810d-30c019a9da7e",
+      "inputSha256": "1a726cb4d455fa43e877cd737f45732d29afc79a548154d228bfc6e03cc3a78c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c296d8562e725d52906fce08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f853a046224e55715f4d22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42094ae3fe9bbe765188d735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a850e48d5dcf47b7a707de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7db3218b2ecef5924e28cb03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336 to 343 as amended (first-recruitment reduction; not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 and any implementing royal decree fixing the G1/12-quarter scheme (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1a726cb4d455fa43e877cd737f45732d29afc79a548154d228bfc6e03cc3a78c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The reduction is open to private-sector employers of workers under the Act of 27 June 1969, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Worker choice per quarter, non-overlapping lines, 1st-worker lapse after 12 months, nth-worker 20-quarter period and entity link match p-f3f853a0, p-c296d856 and p-42094ae3. Guidance only; underlying statute not archived."
+    },
+    {
+      "propositionId": "lk-4e4343ec-da0a-43b9-8482-2ca93f9730ba",
+      "inputSha256": "191e27501b8ea519c6b036e218539557a8bf5de0d8a1c40238415732aebab984",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The transitional rule keeps rights opened by a hire before 1 January 2022 'behalve in het geval meerdere 1ste of nde verminderingen bij 1 werkgever toegepast werden', in which case the employer must choose for whom it applies a given reduction. The proposition states the retention without this exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add: 'except where several reductions of the same rank were applied at one employer; the employer then chooses for whom each applies.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a850e48d5dcf47b7a707de7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c296d8562e725d52906fce08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f853a046224e55715f4d22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42094ae3fe9bbe765188d735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7db3218b2ecef5924e28cb03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8d478b836f940b5f2a1141",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75fcdde9e0566e50485630a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c17a150c55c9bf7536ce6b24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336 to 343 as amended (first-recruitment reduction; not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 and any implementing royal decree fixing the G1/12-quarter scheme (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "191e27501b8ea519c6b036e218539557a8bf5de0d8a1c40238415732aebab984",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that hire and may form a technical business unit with related entities fall within the RSZ first-recruitment rules.",
+        "blind": true
+      },
+      "notes": "A/B head count, 5 tolerance days, one-month maintenance and simultaneous/historical TBE rank levels match the RSZ text."
+    },
+    {
+      "propositionId": "lk-ab73aeef-314d-4919-ba48-1c6ebc06a9f1",
+      "inputSha256": "7b553f8b132254c47d23c6293686a0c5d67d7146900da55226677c47702c77a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fd695a8eae795d1f432dd1c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43dfaf5965ebda9f0d42810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdb2fb244373b2d498e2086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953515024bae198dda712600",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf5e51f8197cad7508731cfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004fa27709c85edffa295ae3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bec057797486e0c5c4d87d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8254ca668eb2ae2fdf0c7b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7713c094591d0f1aace4ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-627a347b349d2ffca769b81d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae3ee8ae9f93118457099083",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ce85d3b6735a0c5001c4d2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-453fb25f6e1352098676098d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da04d50a4d342a35f339442b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3947e53321173d3d4dc5a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dea5fa6fff1957683c97cf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcc293263721ab70ed8da14f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afc91d7276e6cfc3a617924d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07887b5cc3591f2533e84a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2161587aef55eb3f40638313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75b8351e8a59cd332aa751e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25a33495559ec3f574892572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf4d18eb7e13ac06d74edd46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9078123cf091b07423159527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf155da8b0086aeb7d82a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7668ae8917c1e83b797a9110",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04495b5fb58aa3b3fdea716c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Legal basis of the DmfA codes (Act of 27 June 1969 art. 21 and royal decree of 28 November 1969 provisions on the declaration; not read here)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b553f8b132254c47d23c6293686a0c5d67d7146900da55226677c47702c77a9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Covers DmfA service codes for PC 124 manual workers, including construction rest days and bad-weather codes.",
+        "blind": true
+      },
+      "notes": "Codes 1, 2, 3, 4, 10, 12, 14, 16, 17, 50, 71, 72, day/half-day rules and timing of catch-up rest match the RSZ pages. The fund-paid reading of code 12 for construction rest days is also supported by royal decree no. 213 art. 6 (rest-day wage financed through the subsistence fund) and art. 5 of the 2020 PC 124 agreement (Constructiv); 2026 RD 213 dates checked in pc124-rest-days-royal-decree-2025-12-19. Guidance labelled as such."
+    },
+    {
+      "propositionId": "lk-c7e77053-8c61-4952-bbf3-1abb50ff3f39",
+      "inputSha256": "6be681a07cff9251151316e00f4a52de1b197201cc72a38dd94d6ce97ecc9a2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'The number of ranks returned to five from 1 July 2026 (Programme Act 2026)' cites only art. 108 (entry into force). The provision that changes the number is art. 104 (in art. 342, first paragraph, 'drie' replaced by 'vijf'; passage p-3d55dcc8a4346241fd3c2485).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add Programme Act 2026 art. 104 (p-3d55dcc8a4346241fd3c2485) as evidence for the timing item.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The RSZ list of hires that cannot get the 1st-worker reduction also names a hire by an employer in a historical TBE where the head count at the other employer(s) falls (additional employment smaller than the number hired); only the simultaneous-TBE case is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the historical-TBE exclusion from p-48c21a68a699fcd695096989 to the exceptions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c21a68a699fcd695096989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a850e48d5dcf47b7a707de7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c296d8562e725d52906fce08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f853a046224e55715f4d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821dbb1eaacf0e73a035722e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78993d62a1de8d4d364c39c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9d09387da200dce30b8a0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336 to 343 as amended (first-recruitment reduction; not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 and any implementing royal decree fixing the G1/12-quarter scheme (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6be681a07cff9251151316e00f4a52de1b197201cc72a38dd94d6ce97ecc9a2b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The reduction is open to private-sector employers of workers under the Act of 27 June 1969, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "New-employer tests and the list of ignored categories match p-48c21a68 and p-c8581a6b."
+    },
+    {
+      "propositionId": "lk-d62da0e5-763b-435a-9863-50f8a1043969",
+      "inputSha256": "1d682c9541cae90a4ee73fd417b1bb87d91c2fe76247153db8d7832ace0821c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The archived Justel consolidation of royal decree no. 213 runs to 10 January 2022 (last change W 2021-12-12, in force 20 January 2022). No archived source shows a later change to art. 7 § 2 (2024-2026 tax circulars and the FPS Employment page still refer to art. 7), but later amendments could not be checked against a current consolidation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Recheck art. 7 § 2 against a current Justel consolidation when one is archived.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree no. 213 of 26 September 1983: Justel consolidation after 10 January 2022"
+      ],
+      "attestation": {
+        "propositionSha256": "1d682c9541cae90a4ee73fd417b1bb87d91c2fe76247153db8d7832ace0821c7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 213 applies to employers under the Joint Committee for Construction (PC 124).",
+        "blind": true
+      },
+      "notes": "Protocol signatories, 14-day term, conciliation and one-year tacit renewal match art. 7 § 2, fourth to sixth paragraphs; the § 1 link (50 hours above 130) is correct."
+    },
+    {
+      "propositionId": "lk-d993ccb1-e6a9-4b31-9bed-ed0703845710",
+      "inputSha256": "d3fbcdc1e0292e7e1b0be84d36a2ae7bb2f3ae0e253e4f644c606d3a7cea9240",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Before that date it was G20 (EUR 3,100) for rights from 2024' misreads the tables: the RSZ text says the 1st-worker reduction was capped at G20 from 1 January 2024, and the 2026/3 table shows G20 as the last applicable forfait for all rights with start date from 1 January 2016 before 1 July 2026; 'Vanaf 2024' is the period, not the right's start date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "'From 1 January 2024 to 30 June 2026 the 1st-worker reduction was capped at G20 (EUR 3,100) for rights with start date from 1 January 2016.'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived Programme Act 2026 chapter (arts. 103 to 108) only sets G21 at EUR 2,000, raises the rank count from three to five in art. 342 and delegates transitional rules; it does not set G1 or the 12-of-20-quarter scheme for the 2nd to 5th worker. That scheme rests here on RSZ guidance alone; its legal instrument is not archived. The limitations do not say this explicitly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e15"],
+          "proposedCorrection": "Add a limitation: 'The G1 amount and the 12-of-20-quarter duration for 2nd to 5th-worker rights from 1 July 2026 are taken from RSZ guidance; the instrument fixing them (not in Programme Act 2026 arts. 103 to 108) is not archived.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48c21a68a699fcd695096989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8d478b836f940b5f2a1141",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75fcdde9e0566e50485630a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9a65f625a39ac31de4d5a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc86ecf9ac0ce8338ea73792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a05630b6aa10605fe3f154",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49aed2f0fe685be000c06c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0554004cb249ebe2ca916014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-827740c8739e22977acf1fae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e4f8b45a5558ad840c3b83c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d55dcc8a4346241fd3c2485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821dbb1eaacf0e73a035722e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78993d62a1de8d4d364c39c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9d09387da200dce30b8a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4988cb4e2c1ba3be62a65321",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a351f5cecdbdf5ca2ce22461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6172c50c733d31659d1f3712",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb44317884cc484316403820",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d1a54234f232e4ce32116f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd4198166e307c838fa719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf83bba60092d4496a432a02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d90a055ab17c48ffafb6043",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336 to 343 as amended (first-recruitment reduction; not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 and any implementing royal decree fixing the G1/12-quarter scheme (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d3fbcdc1e0292e7e1b0be84d36a2ae7bb2f3ae0e253e4f644c606d3a7cea9240",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The reduction amounts apply to private-sector employers of workers under the Act of 27 June 1969, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Amounts and tables match both RSZ snapshots; G21 = EUR 2,000 and 1 July 2026 entry into force confirmed in Programme Act 2026 arts. 103 and 108."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19,
+      "detail": "exit 0; 87 warnings, none for the assigned propositions; no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings (none for the assigned propositions), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

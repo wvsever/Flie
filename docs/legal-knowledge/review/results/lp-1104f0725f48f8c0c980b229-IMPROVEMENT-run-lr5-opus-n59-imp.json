@@ -1,0 +1,666 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-1104f0725f48f8c0c980b229",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n59-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41375ac88a524e51e4d6aa9691a441eba5c64493",
+  "startedAt": "2026-12-11T05:50:59Z",
+  "completedAt": "2026-12-11T05:59:13Z",
+  "assigned": [
+    "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+    "lk-68f21792-e93a-4de1-aff5-e97061e467a2",
+    "lk-6d29dfc6-24e2-4197-86c7-a5c7ef82bc86",
+    "lk-711fc805-b672-4921-a249-07837543b912",
+    "lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af",
+    "lk-9c245777-4bd8-40a0-b16b-6098eb3df50e",
+    "lk-a1e63b42-1fe5-4517-8237-4d6dcf4c88ab",
+    "lk-d56c9991-e973-482e-a213-5946826ecaba",
+    "lk-d7a38811-f2d3-4fae-a257-7ef92f4dc959",
+    "lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f",
+    "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0",
+    "lk-e6c17041-c675-454d-a202-c4d5122f36b8",
+    "lk-cf1274b7-36a8-4c90-8ac5-a40d20ba5d4a",
+    "lk-ef249b10-115b-424c-9502-a48d47669865",
+    "lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6235 propositions; warnings only (version-status warnings on unrelated records), none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6235 records, 153 edges: 0 errors, 4 warnings (one is the intended unresolved reference of lk-d1a0d09a to agreement 198967), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 72
+  },
+  "notes": "Improvement from archived sources for the two Opus initial reviews (n59-a, n59-b). Reviewer resolution codes are kept; findings renumbered per item with the source reviewer prefixed. Only package members were edited; lk-97bd6450 (mirror of the d8834d9f scope point) and lk-138d7efb (conversion record) are outside the package and unchanged. Agreement 198967 of 11 March 2026 is not archived; its content stays unknown.",
+  "items": [
+    {
+      "propositionId": "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+      "inputSha256": "fe61a40d739d2626a743b55d4164ca984bc1cf7186f63e2765f27184bf910535",
+      "outputSha256": "223799f37b6f020f1e8eb8c2f3298caad30f1b5b02e535e9b4c2728412553d3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 10, second paragraph, lets the King set the duration or frequency of holiday work where Sunday work is only allowed during part of the year or at a limited frequency; the condition omits this limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the condition: where Sunday work is allowed only for a period of the year or at a limited frequency, the King sets the allowed duration or frequency of holiday work (art. 10, second paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 10, second paragraph, to the condition (the King sets the duration or frequency of holiday work where Sunday work is allowed only for part of the year or at a limited frequency), quoted as e11.",
+          "resolutionEvidence": ["e11", "p-fa4504dd88c364e53a767f6e"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 11, fourth paragraph: 'De inhaalrust dient op de arbeidsduur aangerekend te worden' means the catch-up rest is charged against (imputed on) normal working time, i.e. taken on a day or hours that would otherwise be worked. The paraphrase 'the rest counts as working time' (and 'counted as working time' in the title) can be read as treating the rest as hours worked, which is a different meaning for a time-recording product.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Replace 'counts as working time' by 'is charged against normal working time (taken during hours that would otherwise be worked)' in the action and title.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified art. 11, fourth paragraph ('De inhaalrust dient op de arbeidsduur aangerekend te worden'). Title now says 'charged against working time'; the action says the rest is charged against working time, taken in time that would otherwise be worked, not treated as hours worked (marked as this reader's reading).",
+          "resolutionEvidence": ["e5", "p-ea43371c55879a264aada94d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa4504dd88c364e53a767f6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea43371c55879a264aada94d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "'Charged against working time' wording and art. 10, second paragraph, added; formal review set to null."
+    },
+    {
+      "propositionId": "lk-68f21792-e93a-4de1-aff5-e97061e467a2",
+      "inputSha256": "6ac1ca13be32860723b027feaa057c61f446cd31e94408ec4a6d5d08fa97658c",
+      "outputSha256": "bf86c3212c1413dbb9a2e2f5bb1404020ae616f4015a1e25ae9b78e7e231a9b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The prohibition's main statutory derogation, art. 10 (work on a public holiday is allowed where Sunday work is allowed under the Labour Act), appears only in the Flie limitation, not in the exceptions array; art. 5 (no recovery of lost hours except where the King allows) is also absent.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception citing art. 10 (p-fa4504dd88c364e53a767f6e), or a cross-reference to lk-62f2468a-2207-45d5-8e7b-074b3bae9759, so the prohibition is not read as absolute.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception citing art. 10, first paragraph (work on a public holiday allowed where Sunday work is allowed under the Labour Act), quoted as e12, with a cross-reference to lk-62f2468a. Art. 5 (no recovery of lost hours except as the King allows) is noted in a limitation as a separate rule, not claimed.",
+          "resolutionEvidence": ["e12", "p-fa4504dd88c364e53a767f6e", "p-2131697b27055a5de7f16b8a"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The main statutory derogation from the art. 4 prohibition, art. 10 (work on a public holiday is allowed where Sunday work is allowed by or under the Labour Act of 16 March 1971), appears only in the Flie limitation, not in the exceptions array. Art. 5 (lost hours may not be recovered on other days except as the King determines) is also adjacent and unclaimed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception: 'Employment on a public holiday is allowed where Sunday work is allowed by or under the Labour Act (art. 10; see lk-62f2468a-2207-45d5-8e7b-074b3bae9759)', citing p-fa4504dd88c364e53a767f6e.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: art. 10 exception added (e12) with cross-reference to lk-62f2468a; art. 5 noted in a limitation.",
+          "resolutionEvidence": ["e12", "p-fa4504dd88c364e53a767f6e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa4504dd88c364e53a767f6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2131697b27055a5de7f16b8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 10 exception added with cross-reference to lk-62f2468a; formal review set to null."
+    },
+    {
+      "propositionId": "lk-6d29dfc6-24e2-4197-86c7-a5c7ef82bc86",
+      "inputSha256": "989d81aedc92facbeb27d284f9a3a0ed8b15dec84a3106b57a0d4db45a36930e",
+      "outputSha256": "989d81aedc92facbeb27d284f9a3a0ed8b15dec84a3106b57a0d4db45a36930e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "notes": "No finding; unchanged."
+    },
+    {
+      "propositionId": "lk-711fc805-b672-4921-a249-07837543b912",
+      "inputSha256": "774a35186a6fe3489bf508c0b95c5b6cb650ebf0630f016c6aec8333e509943e",
+      "outputSha256": "96720e92007af23b5eca94696a1173c2fe9c39a58830b82a301ad699baae007c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The condition states the King's power to adapt the percentages yearly (decree deliberated in the Council of Ministers, by 31 December of the preceding year and at the latest 31 December 2028, by reference to calendar year 2026), but cites only e2, which quotes the proof-of-application sentence. The adaptation sentence of new art. 275^0/2, second paragraph (p-f77dbd677a25736631d407d1) is not quoted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a quote of 'De Koning kan jaarlijks bij een besluit vastgesteld na overleg in de Ministerraad ... de in het eerste lid bedoelde percentages aanpassen in functie van de evolutie van de niet doorgestorte bedragen in de Schatkist ten opzichte van het kalenderjaar 2026' and cite it for the condition.",
+          "resolutionNote": "Quoted the adaptation sentence of new art. 275^0/2, second paragraph, as e17 and cited it first for the condition. Claims unchanged.",
+          "resolutionEvidence": ["e17", "p-f77dbd677a25736631d407d1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f77dbd677a25736631d407d1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Adaptation sentence quoted (e17); formal review set to null."
+    },
+    {
+      "propositionId": "lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af",
+      "inputSha256": "c894661f07f7f8e226f21cd98f98ca7747f90b89719bed22e7a1a91e529d8952",
+      "outputSha256": "c894661f07f7f8e226f21cd98f98ca7747f90b89719bed22e7a1a91e529d8952",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "notes": "No finding; unchanged."
+    },
+    {
+      "propositionId": "lk-9c245777-4bd8-40a0-b16b-6098eb3df50e",
+      "inputSha256": "b3892c83a45a853c43b63ffa7b720028b1c7c403d9a9667058a67d6e0daec951",
+      "outputSha256": "4849eba954d4fef82ef32dbbce6950dec9e2e66156cf445ab57478aebefa3eef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 59 § 1 says indexation provisions 'slechts uitwerking [hebben] ten belope van 2 procent van het referteloon begrensd tot een bedrag van 4000 euro' (have effect only up to the amount of 2 percent of the reference wage capped at EUR 4,000). The title's 'has effect only on 2% of a reference wage' can be read as indexation applying to 2% of the wage. The action wording ('only up to 2 percent of the reference wage capped at EUR 4,000') is closer to the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Title: 'indexation of base wages for reference wages above EUR 4,000 has effect only up to 2 percent of the reference wage capped at EUR 4,000 until the moderation effect is reached'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Title now reads 'indexation of base wages for reference wages above EUR 4,000 has effect only up to 2 percent of the reference wage capped at EUR 4,000 until the moderation effect is reached', following art. 59, § 1 (e3) and the action.",
+          "resolutionEvidence": ["e3", "p-4706fdcae1579d7590d21e03"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4706fdcae1579d7590d21e03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Title wording aligned with art. 59, § 1; formal review set to null."
+    },
+    {
+      "propositionId": "lk-a1e63b42-1fe5-4517-8237-4d6dcf4c88ab",
+      "inputSha256": "0760e6fd00a701ded5b808dbfd615ec1cd7b30ac55de0e169198087be934b046",
+      "outputSha256": "b704b664cce4c4619b1184d206ee93a1c3e7e7369b1575e20a3b3afe6cb68d5a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "STALE_LIMITATION",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus a f1] The limitation says the Programme Act (I) of 24 December 2002 (arts. 336 and 342) is not archived. It is archived as programme-act-i-2002-12-24 (Justel, text updated to 12 October 2026): art. 336 § 1 reads 'G21 is gelijk aan 2000 euro' and art. 342 reads 'maximaal vijf werknemers', both annotated W 2026-05-30/01, arts. 103 and 104, in force 1 July 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the stale 'not archived' statement with the consolidated confirmation from programme-act-i-2002-12-24 (arts. 336 and 342); keep the royal decree under art. 107 as not archived.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified programme-act-i-2002-12-24 (Justel, 'tekstbijwerking tot 12-10-2026'): art. 336, § 1 '[3 G21 is gelijk aan 2000 euro.]3' and art. 342 'maximaal [3 vijf]3 werknemers', footnotes W 2026-05-30/01 arts. 103 and 104, in force 1 July 2026. Added a timing entry (e5 to e9); the stale lines 4 and 7 are marked corrected; the art. 107 transitional decree stays unarchived.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "p-1bad26eb9ac218f81124bb3d",
+            "p-dadb3e8409468677178e2c0b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1bad26eb9ac218f81124bb3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dadb3e8409468677178e2c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb9bc1137f65adfc612aeee3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Programme Act (I) consolidated text now quoted (timing entry); stale 'not archived' lines corrected; formal review set to null."
+    },
+    {
+      "propositionId": "lk-d56c9991-e973-482e-a213-5946826ecaba",
+      "inputSha256": "4f430703e7635095811093d0f71d18316cecbe04888bcd3aadf51b59eccfa2b1",
+      "outputSha256": "b211c83c06aa62f813693beba6bd4227e5bac2f3050abadd0ca02e6b30b25dc9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus a f1] The limitation says the Act of 29 June 1981 is not archived. It is archived as social-security-principles-act-1981 (Justel, updated to 1 June 2026) and contains art. 38 § 3vicies ter as inserted by Programme Act art. 73.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the stale statement with a reference to social-security-principles-act-1981, art. 38 § 3vicies ter.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified social-security-principles-act-1981 (Justel, text updated to 1 June 2026): art. 38, § 3vicies ter with footnote (62) W 2026-05-30/01, art. 73, in force 1 June 2026. Added a timing entry quoting it (e11 to e13) and marked the stale limitation corrected.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "p-fac2b299e90d5da30c5f3746",
+            "p-42d67396e8f055f754387a38"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f2] The actor omits the scope of art. 65: private-sector employers and employees subject to all branches of social security (art. 21 § 1 of the Act of 29 June 1981), seafarers' schemes, the autonomous public companies of art. 57 § 2, 3°, and paying third parties; the King may extend or limit it.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 65 scope (p-7c4e56fc5084585270ae07bf) to the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The actor now states the art. 65 scope (private sector subject to all branches per art. 21, § 1, of the Act of 29 June 1981; seafarers' schemes; appointed, trainee, contractual and auxiliary staff of the public-sector employers of art. 57, § 2, 3°; paying third parties; the King may extend or limit it), quoted as e6 to e10.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10", "p-7c4e56fc5084585270ae07bf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c4e56fc5084585270ae07bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fac2b299e90d5da30c5f3746",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d67396e8f055f754387a38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef22a1323e68ee2b45c96faf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Art. 65 scope in actor; art. 38, § 3vicies ter of the Act of 29 June 1981 quoted; formal review set to null."
+    },
+    {
+      "propositionId": "lk-d7a38811-f2d3-4fae-a257-7ef92f4dc959",
+      "inputSha256": "59fbb8fa591995322122ae71d072ba390efead300fbdf9e587f181970dca8766",
+      "outputSha256": "1d5a5ab8bdf3b02ef33b7e43b1ef8d7f78d4daf96ed52dc8b19d498186e418bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "STALE_LIMITATION",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus a f1] The limitation says the repealed arts. 348 to 353 of the Programme Act (I) are not archived. The consolidated Programme Act (I) is archived (programme-act-i-2002-12-24, updated to 12 October 2026) and shows arts. 348 to 353 'Opgeheven bij W 2026-05-30/01, art. 111', in force 1 July 2026; only their former wording (amounts) is absent from the archive.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say that the consolidated Programme Act (I) confirms the repeal from 1 July 2026 but does not show the wording as at 30 June 2026; keep the royal decree of 16 May 2003 as not archived.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified programme-act-i-2002-12-24: arts. 348 to 353 each read '<Opgeheven bij W 2026-05-30/01, art. 111, 123; Inwerkingtreding : 01-07-2026>'. Added a timing entry quoting the six articles and the update header (e4 to e10); the stale limitation is marked corrected; former wording and the royal decree of 16 May 2003 remain unarchived.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e10",
+            "p-5c67387459059d7bfe026397",
+            "p-aa8d05d96894d844cad3c912"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c67387459059d7bfe026397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d784f3feb55efc945e55ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e5a830710ee6fc49cf4f786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c68291aed9e517ba6d5d3b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed8a947b86c4c6918147bc3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa8d05d96894d844cad3c912",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb9bc1137f65adfc612aeee3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Repeal of arts. 348 to 353 quoted from the consolidated Programme Act (I); formal review set to null."
+    },
+    {
+      "propositionId": "lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f",
+      "inputSha256": "53b7588c0713ffc743fd4583b0b81fe0e313a381b95b06992012907480301af2",
+      "outputSha256": "53b7588c0713ffc743fd4583b0b81fe0e313a381b95b06992012907480301af2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "notes": "No finding; unchanged."
+    },
+    {
+      "propositionId": "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0",
+      "inputSha256": "4fe6957bbee5d8bc8076665fda87d6e546911f30d0875163dcd09fe9cd8e34f0",
+      "outputSha256": "5d2b92254d70730d1b01acaceae71afe89fc74b7ff9e99c9905626e424e1484a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f1] In both the 2011 art. 10 and the 2014 art. 9 the machine-operator sentence sits inside point a) on structural-work companies (ruwbouwondernemingen / gros oeuvre), between that point and the list 'Worden eveneens beschouwd als arbeiders van de categorie IV' and before point b). The text does not settle whether the 50 hp rule is limited to structural-work companies; the actor states it for all PC 124 operators without noting this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e10"],
+          "proposedCorrection": "Add a limitation that the rule is placed under point a) (structural-work companies) and that whether it also applies in other PC 124 undertakings is not settled by the text; mirror it in the current record lk-97bd6450-8ae7-420f-bd35-e9bff2754e74.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: in the 2011 art. 10 (p-54b25dbd55c9d19a80c164ce, p-b510aee7af0fca0ca9be736f) and 2014 art. 9 (p-ae9af0b546140dc8994fe9d5) the 50 hp sentence follows point a) 'in de ruwbouwondernemingen' and precedes point b). The actor now states this placement and that the text does not settle whether the rule is limited to structural-work companies (e18 to e20). The current record lk-97bd6450 is outside this package and was not edited (left for its own package).",
+          "resolutionEvidence": ["e18", "e19", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54b25dbd55c9d19a80c164ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b510aee7af0fca0ca9be736f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae9af0b546140dc8994fe9d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Actor scoped to the point a) placement (structural-work companies), open whether wider; lk-97bd6450 (outside the package) not mirrored."
+    },
+    {
+      "propositionId": "lk-e6c17041-c675-454d-a202-c4d5122f36b8",
+      "inputSha256": "a5269022fd814acc04c5c7454c2042ed76fb29dfc352db625d0e4f52624c7888",
+      "outputSha256": "2b8b49e1fca7f5ce4167432cf27d7bd2c0698b1cb739c88bae322e4155bb7d54",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] Route (c) is stated without its counter-rule. The next article (2011 art. 9, last paragraph; 2014 art. 8) assimilates drivers of 'de andere vrachtwagens' (lorries under 18 tonnes payload) to category III once they have at least three years' experience. So a lorry driver under 18 tonnes stays in category II A only until three years' experience; the record presents II A as the drivers' category without this, which changes the wage category of experienced drivers. The overlap between 'bedrijfsvoertuigen' (art. 8) and 'vrachtwagens' (art. 9) is not settled by the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e9"],
+          "proposedCorrection": "Add an exception: drivers of lorries other than those of 18 tonnes or more are assimilated to category III when they have at least three years' experience (2011 art. 9, last paragraph, p-176325024dd1390703c07732; 2014 art. 8, p-e66567acab60cdc8a8565a3b), cross-referencing lk-ef249b10-115b-424c-9502-a48d47669865; state that whether every 'bedrijfsvoertuig' under 18 tonnes is a 'vrachtwagen' is not settled.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified 2011 art. 9, last paragraph ('De bestuurders van de andere vrachtvvagens worden eveneens gelijkgesteld met arbeiders van de categorie III als zij tenminste 3 jaren ervaring hebben.') and art. 8 of the binding 2014 text. Added an exception to route (c) quoting both (e17 to e20), cross-referencing lk-ef249b10 and lk-849c8580, and stating that whether every 'bedrijfsvoertuig' under 18 tonnes is a 'vrachtwagen' is not settled.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-176325024dd1390703c07732",
+            "p-e66567acab60cdc8a8565a3b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Limitations 4 and 5 still state that the binding decree is 'not verified' and that 'no royal decree ... is archived'; later lines supersede them but the contradictory text remains.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Consolidate the superseded lines into one binding-status line, as was done for lk-d8834d9f.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The 2026-12-08 and 2026-12-09 limitation lines that call the binding decree unverified or unarchived are marked superseded in place (history kept)."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Route (c) states without qualification that drivers of commercial vehicles under 18 tonnes are category II A. The next article qualifies this: 2011 art. 9, last paragraph (p-176325024dd1390703c07732, context passage of this record) and 2014 binding art. 8 (p-e66567acab60cdc8a8565a3b) assimilate drivers of 'andere vrachtwagens' (other lorries, i.e. under 18 tonnes) to category III when they have at least 3 years' experience. A lorry driver under 18 tonnes with 3 years' experience is therefore category III, not II A. The omitted cross-referenced exception changes the wage category of a common construction role; the companion record lk-ef249b10-115b-424c-9502-a48d47669865 states the category III rule, but this record neither lists it nor links it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e9"],
+          "proposedCorrection": "Add an exception to route (c): 'Drivers of lorries (vrachtwagens) under 18 tonnes with at least 3 years' experience are assimilated to category III (2011 art. 9, last paragraph; 2014 art. 8)', quoting p-176325024dd1390703c07732, and reference lk-ef249b10-115b-424c-9502-a48d47669865; keep the noted open question whether 'bedrijfsvoertuig' is wider than 'vrachtwagen' (vans remain II A).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: exception added (e17 to e20) with cross-references to lk-ef249b10 and lk-849c8580; the vans question stays open.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-176325024dd1390703c07732",
+            "p-e66567acab60cdc8a8565a3b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-176325024dd1390703c07732",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66567acab60cdc8a8565a3b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Category III counter-rule for lorry drivers with 3 years' experience added as exception; superseded limitation lines marked."
+    },
+    {
+      "propositionId": "lk-cf1274b7-36a8-4c90-8ac5-a40d20ba5d4a",
+      "inputSha256": "55ed3f34d46451380ce7c462bc8f5df6a18b47e1fb74efac4df51841449d0434",
+      "outputSha256": "1ef036d52c7159bc442bde66f88f3ad2f766d2da247ea1a8f7ae36045924b82a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record treats the replacement of 174155 by 183588 as an inference because 183588 is not archived. The archived Gazette deposit notice of 15 December 2023 (cao-deposit-notice-2023-12-15) lists the PSC 149.01 agreement of 16 October 2023 on transport costs, 'vervanging van overeenkomst nummer 174155 van 30/03/2022', valid from 1 January 2023 for an indefinite period, registration 183588/CO/1490100.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite cao-deposit-notice-2023-12-15 and state that 174155 was replaced by 183588 from 1 January 2023 (per the deposit notice; agreement text not archived), so the record is historical; drop 'probably'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified cao-deposit-notice-2023-12-15: PSC 149.01 agreement of 16 October 2023 on 'Vervoerskosten', '- vervanging van overeenkomst nummer 174155 van 30/03/2022', valid from 01/01/2023 indefinitely, registration 183588/CO/1490100. Title and third timing entry now state that 174155 was replaced from 1 January 2023 (per the notice; 183588 text not archived); 'probably' dropped; stale lines marked corrected.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "p-122d9885c548002599a6d196",
+            "p-75072585d51f96525ed93e55"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The deposit notice entry for 174155 also records 'uitvoering van overeenkomst nummer 151392 van 23/04/2019' and 'uitvoering van overeenkomst nummer 171523 van 02/12/2021'; the record keeps only the replacement of 142852.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the action that the agreement executes agreements 151392 (23 April 2019) and 171523 (2 December 2021), quoting the notice.",
+          "resolutionNote": "Action now records that 174155 executes agreements 151392 of 23 April 2019 and 171523 of 2 December 2021, quoted from the 2022 notice (e11).",
+          "resolutionEvidence": ["e11", "p-d10f75546f2641921ece1ff6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d10f75546f2641921ece1ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-122d9885c548002599a6d196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75072585d51f96525ed93e55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Replacement of 174155 by 183588 from 1 January 2023 stated from the 2023 deposit notice; executed agreements 151392 and 171523 added."
+    },
+    {
+      "propositionId": "lk-ef249b10-115b-424c-9502-a48d47669865",
+      "inputSha256": "96279d9e15631839e55c5f73cafcfe478fadfae4edf0c87a7976298d6eb5d105",
+      "outputSha256": "96279d9e15631839e55c5f73cafcfe478fadfae4edf0c87a7976298d6eb5d105",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "notes": "No finding; unchanged."
+    },
+    {
+      "propositionId": "lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628",
+      "inputSha256": "4285bce552b0092ee6a7fe1a74d14bf7bf3a51687e6e519ec6160db9ecf679c6",
+      "outputSha256": "05041d5a8e282eef3ac3f8a3cc693ff73824eeb4426e18d0cf90453b9fc0b4f8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The record says no later agreement amending 134425 is archived. The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23) lists an agreement of 11 March 2026, 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden) - wijziging van overeenkomst nummer 134425 van 09/06/2016', in force from 1 June 2026 for an indefinite period, registration 198967/CO/1260000. It is printed under the heading of PC 126 and carries a PC 126 suffix although 134425 is the PC 200 agreement, so the notice is internally inconsistent. Its content is not archived; it may change the June payment or the June-May reference period from 1 June 2026.",
+          "resolution": "BOUNDED",
+          "missingSource": "Agreement 198967 of 11 March 2026 amending 134425 (and any binding royal decree)",
+          "proposedCorrection": "Record the deposit-notice entry and its PC 126/PC 200 inconsistency in timing and limitations; archive and read agreement 198967; until then state that the payment timing and reference period are confirmed only up to 31 May 2026.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified cao-deposit-notice-2026-04-23 (p-0f3684be46b33186f3665cc8): agreement of 11/03/2026 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)', 'wijziging van overeenkomst nummer 134425 van 09/06/2016', from 01/06/2026 indefinitely, registration 198967/CO/1260000, printed under the PC 126 heading (STOFFERING EN HOUTBEWERKING) although 134425 is the PC 200 agreement (e1). Recorded as a timing entry and an unresolved DEPENDS_ON reference (schema 1.2.0) with the inconsistency; the record now says the regime from 1 June 2026 is unknown and is confirmed only up to 31 May 2026; title and the stale 'no later agreement' line corrected. Agreement 198967 is not archived, so its content was not inferred; archiving it remains open.",
+          "resolutionEvidence": ["e37", "e38", "e39", "e1", "p-0f3684be46b33186f3665cc8"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 5 lets companies convert the eco-cheques into an equivalent advantage (by written agreement with the union delegation or, without one, after prior information to the employees), at the latest by 31 October of the payment year for the following year, or by 31 May for new companies; the sector scheme applies only where no conversion was made. The exceptions array is empty, so the June payment duty reads as unconditional.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception from art. 5 §§ 1 and 3 (p-0507730ed4c77ccfa2a5e094, p-845a8fb1a69341c036f22bff): the June payment does not apply where the company has converted the eco-cheques into an equivalent advantage in time.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception from art. 5, §§ 1 and 3, quoted from the annex of the binding royal decree of 31 January 2017 (p-75c6aa91a65011fea1d540a9, p-f791bce7fb324729afd8a34a) and the deposited text (p-0507730ed4c77ccfa2a5e094): conversion into an equivalent benefit by 31 October (new companies 31 May), by written agreement with the union delegation or prior information; otherwise the suppletive sector regime applies; cross-reference to lk-138d7efb, which records the conversion. Title updated.",
+          "resolutionEvidence": ["e31", "e32", "e33", "e34", "e35", "e36"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 5 § 1 of the agreement (p-0507730ed4c77ccfa2a5e094, also in the annex of the binding decree) lets companies convert the eco-cheques into an equivalent benefit from the following year, by written agreement with the union delegation or, without one, after prior information to the employees, at the latest by 31 October of the payment year (new companies by 31 May of the year of their first payment); only if nothing is arranged by that date does the sector regime apply ('Bij gebrek hieraan ... is de suppletieve sectorale regeling van toepassing'). The record states the June payment duty with an empty exceptions array, so it reads as unconditional although the sector regime is suppletive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Add an exception quoting art. 5 § 1: the June payment duty applies only where the company has not converted the eco-cheques into an equivalent benefit by 31 October of a payment year (31 May for new companies), by written agreement with the union delegation or prior information to the employees; art. 5 § 3 limits company consultation to that conversion.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f2: art. 5, §§ 1 and 3 exception added (e31 to e36) with a cross-reference to lk-138d7efb.",
+          "resolutionEvidence": ["e31", "e32", "e33", "e34", "e35", "e36"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus b f2] The art. 6 information duty has its own trigger (first hand-over; each change of the CAO 98 list) and consequence; it is now labelled as separate, but kept in a 'deadline' record about the June payment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e23", "e24"],
+          "proposedCorrection": "Optionally move the art. 6 duty to its own record (or link lk-d334ae8a-d663-4e38-bfa7-8ee9ce335e61) when the record is next edited.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Noted, not split: the art. 6 duty is already marked in the record as a separate duty with its own trigger; a clean split would need its own full quotations of art. 6 (the current evidence e23 and e24 are column fragments) and should be weighed against lk-d334ae8a (national CAO 98 information duty). Left for a later edit."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75c6aa91a65011fea1d540a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f791bce7fb324729afd8a34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0507730ed4c77ccfa2a5e094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3684be46b33186f3665cc8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Art. 5 conversion exception added; agreement 198967 (from 1 June 2026, PC 126/PC 200 labelling inconsistent, not archived) recorded as timing entry and unresolved reference (schema 1.2.0); the art. 6 atomicity point stays open."
+    }
+  ]
+}
