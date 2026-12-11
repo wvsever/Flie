@@ -897,7 +897,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-41d3e82c-e754-44c3-b43d-2d1fee09b066](lk-41d3e82c-e754-44c3-b43d-2d1fee09b066.json) | Wage Protection Act arts. 1, 1bis and 2: scope (workers, apprentices and persons paid… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19](lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19.json) | Wage Protection Act arts. 13 and 14: wages are paid so the worker need not travel on a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-30491791-cb74-4e13-a1c7-a16fa35a6506](lk-30491791-cb74-4e13-a1c7-a16fa35a6506.json) | Wage Protection Act arts. 16 and 17: no one may hand over a worker's wage to, or have it… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1d464a31-d961-4a1a-bb96-94b8707180e4](lk-1d464a31-d961-4a1a-bb96-94b8707180e4.json) | Wage Protection Act arts. 19, 20 and 22: work measured by length, area or volume for pay… | PROPOSED | ACTIVE |
+| [lk-1d464a31-d961-4a1a-bb96-94b8707180e4](lk-1d464a31-d961-4a1a-bb96-94b8707180e4.json) | Wage Protection Act arts. 19 and 20: work measured by length, area or volume for pay must… | PROPOSED | ACTIVE |
 | [lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3](lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3.json) | Wage Protection Act arts. 27 to 30: wage assignment needs a separate deed; the employer… | PROPOSED | ACTIVE |
 | [lk-142913a9-0634-4aa3-a4e1-80164f887643](lk-142913a9-0634-4aa3-a4e1-80164f887643.json) | Wage Protection Act arts. 31bis and 34bis: the assigning worker's declaration of… | PROPOSED | ACTIVE |
 | [lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4](lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4.json) | Wages can be assigned or seized only in slices: the net monthly amount up to a protected… | RESEARCH_REVIEWED | ACTIVE |
