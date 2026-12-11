@@ -4,7 +4,7 @@
 
 You are the IMPROVER session of one package and hold its exclusive claim. You edit only the propositions assigned to you and write one IMPROVEMENT result file. You do not commit.
 
-**Input.** The orchestrator gives the open findings of the reviews (or the follow-ups to investigate), the bundle, the input digests and the result path. Verify each finding against the archived text before acting. Reviewers can be wrong; a finding you reject stays OPEN, or is DISMISSED with a reason and evidence.
+**Input.** The orchestrator first routes the pinned package with the [findings-only improvement planner](../tooling.md#findings-only-improvement-routing). You receive only the IMPROVE subset, with an exclusive claim on those IDs. A NO_EDIT record needs no improvement session; RECHECK and EXCLUDED are not silently completed. Do not change any unassigned record. The orchestrator gives the open findings of the reviews (or the follow-ups to investigate), the bundle, the input digests and the result path. Verify each finding against the archived text before acting. Reviewers can be wrong; a finding you reject stays OPEN, or is DISMISSED with a reason and evidence.
 
 **Editing rules.**
 - Correct what is wrong and leave correct text alone.
