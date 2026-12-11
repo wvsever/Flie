@@ -11678,6 +11678,39 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
   },
   {
+    id: 'vat-code-art-19',
+    title:
+      'VAT Code art. 19 (use for own purposes and works in immovable property treated as services), FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/d7c5424a-2a45-4db1-9491-fd7086f913c3',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: '8cc09e4f8d943827b4f829d9cb932bbb3e069a390f7d29235057a3c117de7001',
+  },
+  {
+    id: 'vat-circular-2019-c-19-work-in-immovable-property',
+    title:
+      'FOD Financien circular 2019/C/19 on treating a work in immovable property as a service for consideration under art. 19, par. 2, of the VAT Code (guidance, not law)',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/864c1d00-7d05-4a5b-a18c-604363d36787',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'd9580991e26e8246cf793cb8bbfc628786a8fcee5a289c7166d019ca81addda1',
+  },
+  {
+    id: 'flemish-foreign-workers-social-inspection-amendment-decree-2026-06-19',
+    title:
+      'Flemish decree of 19 June 2026 amending the foreign workers Act of 30 April 1999, the social inspection decree of 30 April 2004 and related decrees, Gazette text (9 July 2026, numac 2026005170)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2026-07-09&numac=2026005170',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'fa699ea81703c804049122b65ae68c5de19f344e2cc8801f45509f8531fb3286',
+  },
+  {
     id: 'deposit-consignment-office-interest-royal-decree-2026-01-23',
     title:
       'Royal decree of 23 January 2026 amending the royal decree of 4 May 2020 on the Deposit and Consignment Office, zero interest on dormant assets and assets of untraceable holders, Gazette text (30 January 2026, numac 2026000527)',
