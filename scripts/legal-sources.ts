@@ -11586,6 +11586,116 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
   },
   {
+    id: 'pc124-staffing-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on making staff available (ter beschikking stellen van personeel), with the agreement annexed; Gazette 6 May 2015 (numac 2015012060)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015012060',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4a237394b2d4595e73396a96c2b45c2df018540560716d9ef07f1a1c4e18a8df',
+  },
+  {
+    id: 'pc124-fbz-accident-illness-benefits-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on the benefits of the Constructiv subsistence fund (fbz-fse) for serious or fatal work accidents, occupational disease, ordinary illness or accident, with the agreement annexed; Gazette 6 May 2015 (numac 2015200988)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015200988',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3d7c787790898a0cf0ba6373796eeb78f5c0e19b91420310d5da3cb416858002',
+  },
+  {
+    id: 'pc124-employment-training-amendment-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 amending certain agreements on employment and training, with the agreement annexed; Gazette 6 May 2015 (numac 2015200876)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015200876',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ca22a77b746e8f0b70803df785e2712db3555ab3cc29bd33e0ce0cbe0ecb5c2f',
+  },
+  {
+    id: 'pc124-wage-supplements-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on wage supplements (loontoeslagen), with the agreement annexed; Gazette 6 May 2015 (numac 2015200998)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015200998',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'a8c4c84239e52e77fe8d21454e99c02898925dc0a368aeab7ad738889ac5c4a3',
+  },
+  {
+    id: 'pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 modernising labour law and amending agreements on working-time organisation, with the agreement annexed; Gazette 6 May 2015 (numac 2015012066)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015012066',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'bb2c0c0b02b2bd189f0f2f6caf5b76ebdb610a45d303ffbc1af329c37c6e848c',
+  },
+  {
+    id: 'pc124-travel-costs-cao-2014-06-12-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 12 June 2014 on the contribution to travel costs, with the agreement annexed; Gazette 6 May 2015 (numac 2015012046)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015012046',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '2918cf2f0203f71db673680f723c64a365b1b77ab513ac78285c4c16dc7ae978',
+  },
+  {
+    id: 'pc124-working-time-reduction-cao-2014-07-03-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 3 July 2014 on working-time reduction (arbeidsduurvermindering), with the agreement annexed; Gazette 6 May 2015 (numac 2015201026)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-06&numac=2015201026',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '77e6716b15e6a604137d6e8bad7c47131f7209d4db68cccf43003a6f45cf3d47',
+  },
+  {
+    id: 'pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06',
+    title:
+      'Royal decree of 6 March 2020 making binding the PC 124 agreement of 30 September 2019 executing art. 26bis of the Labour Act of 16 March 1971 for certain construction companies, with the agreement annexed; Gazette 1 April 2020 (numac 2020200819)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2020-04-01&numac=2020200819',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '86beed4da9415cbdc6b10a6252256125979009a996d9d5cfcf5df3cc29120b7c',
+  },
+  {
+    id: 'pc124-saturday-student-work-cao-2014-09-11-binding-2015-04-10',
+    title:
+      'Royal decree of 10 April 2015 making binding the PC 124 agreement of 11 September 2014 on student work on Saturday in construction companies, with the agreement annexed; Gazette 8 May 2015 (numac 2015201148)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2015-05-08&numac=2015201148',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4a341cdb76cd36d088976a8093772d186f33cae177a5ce75e606268a84b5e803',
+  },
+  {
+    id: 'pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25',
+    title:
+      'Royal decree of 25 December 2023 making binding the PC 124 agreement of 26 June 2023 amending several agreements on working-time organisation in construction companies, with the agreement annexed; Gazette 23 January 2024 (numac 2023206413)',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2024-01-23&numac=2023206413',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80',
+  },
+  {
     id: 'flemish-bbw-ministerial-decree-2026-02-12',
     title:
       'Flemish ministerial decree of 12 February 2026 setting the Bouwtechnisch Bestek Woningbouw for building operations under art. 4.2, sixth paragraph, of the Flemish Housing Code Decree of 2021, Gazette text (25 February 2026, numac 2026001306)',
