@@ -953,7 +953,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-0dae53ba-b891-4acc-917a-91bb5adc9269](lk-0dae53ba-b891-4acc-917a-91bb5adc9269.json) | Art. 30quinquies § 6: surcharge equal to the unpaid withholding, reduction and appeal… | PROPOSED | ACTIVE |
 | [lk-97ef1089-7ae4-4f10-90ef-001d107603b8](lk-97ef1089-7ae4-4f10-90ef-001d107603b8.json) | Art. 30quinquies § 8: declaration of removals activities to RSZ before start | RESEARCH_REVIEWED | ACTIVE |
 | [lk-219f41cb-f037-4619-a0e1-71faa4b464fc](lk-219f41cb-f037-4619-a0e1-71faa4b464fc.json) | Art. 30quinquies §§ 9-11: 5% sum for undeclared removals works, private-client exclusion… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c4ab9a63-bd18-429e-872e-edd801514b85](lk-c4ab9a63-bd18-429e-872e-edd801514b85.json) | Art. 30ter: 35% withholding, EUR 7,143 debt certificate and surcharge for designated… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c4ab9a63-bd18-429e-872e-edd801514b85](lk-c4ab9a63-bd18-429e-872e-edd801514b85.json) | Art. 30ter: 35% withholding, EUR 7,143 debt certificate and surcharge for designated… | PROPOSED | ACTIVE |
 | [lk-309c8e54-e915-4a12-980f-9b952e00bf34](lk-309c8e54-e915-4a12-980f-9b952e00bf34.json) | Art. 30ter: joint liability for social debts in activities designated by the King, capped… | PROPOSED | ACTIVE |
 | [lk-6269f266-f26d-419c-bed4-074fe42cdc1a](lk-6269f266-f26d-419c-bed4-074fe42cdc1a.json) | Bill text: 15% withholding for RSVZ on payments to contractors listed with self-employed… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-af28442c-efe7-45ce-b7b3-15ea6f595905](lk-af28442c-efe7-45ce-b7b3-15ea6f595905.json) | Calculation base for the construction team-work withholding exemption | PROPOSED | ACTIVE |
@@ -1220,7 +1220,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-85daf5d7-908f-4fa6-9771-a6f0d9d0e76d](lk-85daf5d7-908f-4fa6-9771-a6f0d9d0e76d.json) | NLC collective agreement no. 81, arts. 12 § 2, 15 and 16: individualisation is direct… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8164fa99-86e9-4bcc-ad15-621143253fd6](lk-8164fa99-86e9-4bcc-ad15-621143253fd6.json) | NLC collective agreement no. 81, arts. 4-6: control of online communication data is… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3e26750c-3862-4998-a4df-0f468e39f90d](lk-3e26750c-3862-4998-a4df-0f468e39f90d.json) | NLC collective agreement no. 81, arts. 7-10: an employer installing control of online… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-55446441-3bc1-49aa-aea7-039f6601394a](lk-55446441-3bc1-49aa-aea7-039f6601394a.json) | Psychosocial files stay confidential: prevention adviser and confidential person are… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-55446441-3bc1-49aa-aea7-039f6601394a](lk-55446441-3bc1-49aa-aea7-039f6601394a.json) | Psychosocial files stay confidential: prevention adviser and confidential person are… | PROPOSED | ACTIVE |
 | [lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728](lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728.json) | Royal decree 30 March 1967 art. 21, para. 2: employer keeps supporting documents for… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4859c3bd-3733-499e-996c-dfd98eca403a](lk-4859c3bd-3733-499e-996c-dfd98eca403a.json) | Royal decree of 8 August 1980, articles 22 to 25: keeping social documents for five years… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7](lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7.json) | RSVZ withholding database: data kept at most five years (royal decree no. 38 art. 15/1, §… | RESEARCH_REVIEWED | ACTIVE |
