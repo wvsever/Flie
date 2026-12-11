@@ -27,7 +27,7 @@ ROOT_CAUSES = ("MISREAD_TEXT", "MISSING_CONTEXT", "STALE_VERSION", "COMPOUND", "
                "EXTRACTION", "GUIDANCE_AS_LAW", "STALE_NOTE", "OTHER")
 PHASES = ("INITIAL_REVIEW", "IMPROVEMENT", "FINAL_REVIEW")
 REVIEWER_FAMILIES = ("Fable", "Opus")  # protocol 1.0.0 reviewers (D-17105b00, D-9583b168); 1.1.0 follows the policy
-FAMILIES = REVIEWER_FAMILIES + ("Sonnet", "Haiku")
+FAMILIES = REVIEWER_FAMILIES + ("Sonnet", "Haiku", "GPT-6.2")
 OUTCOMES = ("YIELDED_CLAIMS", "NO_RELEVANT_CLAIM", "DUPLICATE", "BLOCKED", "CONTEXT_ONLY")
 PRIORITIES = ("P0", "P1", "P2", "P3", "UNKNOWN")
 
@@ -249,6 +249,8 @@ def _validate_result(result):
     _keys(actor, ["role", "family", "sessionId"], ["assignedBy"], "actor")
     if actor["family"] not in FAMILIES or not SESSION.fullmatch(str(actor["sessionId"])):
         raise ProtocolError("unknown model family or bad session identifier")
+    if actor["family"] == "GPT-6.2" and "GPT-6.2" not in qualifying:
+        raise ProtocolError("GPT-6.2 requires an explicitly authorizing review policy")
     if "assignedBy" in actor and not (isinstance(actor["assignedBy"], str) and SESSION.fullmatch(actor["assignedBy"])):
         raise ProtocolError("bad assignedBy identifier")
     if result["phase"] == "IMPROVEMENT":

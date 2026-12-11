@@ -1,0 +1,111 @@
+{
+  "policyVersion": "2.1.0",
+  "acceptedOn": "2026-12-11",
+  "basis": [
+    "ADR 0058 amendment of 11 December 2026",
+    "D-71f11da7-5866-4d58-82a5-06cf4aeb631d"
+  ],
+  "honours": [
+    "2.0.0"
+  ],
+  "scheduledFamilies": [
+    "Opus",
+    "Sonnet"
+  ],
+  "qualifyingFamilies": [
+    "Fable",
+    "Opus",
+    "Sonnet",
+    "GPT-6.2"
+  ],
+  "tiers": {
+    "P0": {
+      "requirements": [
+        {
+          "families": [
+            "Opus"
+          ],
+          "sessions": 2,
+          "blind": true
+        }
+      ],
+      "audit": null
+    },
+    "P1": {
+      "requirements": [
+        {
+          "families": [
+            "Sonnet",
+            "Opus",
+            "GPT-6.2"
+          ],
+          "sessions": 1
+        },
+        {
+          "families": [
+            "Opus"
+          ],
+          "sessions": 1
+        }
+      ],
+      "audit": null
+    },
+    "P2": {
+      "requirements": [
+        {
+          "families": [
+            "Sonnet",
+            "Opus",
+            "GPT-6.2"
+          ],
+          "sessions": 1
+        }
+      ],
+      "audit": {
+        "families": [
+          "Opus"
+        ],
+        "rate": 0.1,
+        "seed": "lr5-audit-2.0.0"
+      }
+    },
+    "P3": {
+      "requirements": [
+        {
+          "families": [
+            "Sonnet",
+            "Opus",
+            "GPT-6.2"
+          ],
+          "sessions": 1
+        }
+      ],
+      "audit": {
+        "families": [
+          "Opus"
+        ],
+        "rate": 0.05,
+        "seed": "lr5-audit-2.0.0"
+      }
+    },
+    "UNKNOWN": {
+      "requirements": [
+        {
+          "families": [
+            "Sonnet",
+            "Opus",
+            "GPT-6.2"
+          ],
+          "sessions": 1
+        },
+        {
+          "families": [
+            "Opus"
+          ],
+          "sessions": 1
+        }
+      ],
+      "audit": null
+    }
+  }
+}
