@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf",
   "kind": "obligation",
   "title": "Structured e-invoices follow the semantic, syntax and transmission standards set by the King, but the parties may agree to deviate if they respect the European standard (EN 16931-1 and CEN/TS 16931-2 under the Act of 6 February 2024 from 1 January 2026; from 20 February 2026 \"the European e-invoicing standard and its list of syntaxes under Directive 2014/55/EU\" under the Act of 10 February 2026 art. 4, 2°); any document amending and specifically referring to the original structured invoice (such as a credit note) is itself a structured e-invoice in the same format; self-billing by the customer needs prior agreement and an acceptance procedure for each invoice; and a recipient identified for VAT under art. 50, § 1, first paragraph, 1° (1° or 3° until 19 February 2026) must be able to receive the invoice in the format issued and cannot rely on art. 53 § 2 fourth paragraph (electronic invoices only with the customer's acceptance) (VAT Code art. 53 § 2bis, second to fifth paragraphs, inserted by Act of 6 February 2024 art. 3 and amended by Act of 10 February 2026 art. 4)",
@@ -189,7 +189,8 @@
     "Text read in the archived Justel copy of the Act of 6 February 2024 introducing structured e-invoicing (e-invoicing-act-2024-02-06, Dutch), with text updates to 20 February 2026 per its title note; it is an amending act, so the consolidated VAT Code and Income Tax Code articles it changes were not read in their current wording here. The force of the 2026 changes to § 2bis is recorded under timing (LR5 improvement line). The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters.",
     "The Act of 6 February 2024 is an amending act and its text is not updated by later changes to the VAT Code. The consolidated art. 53 (archived as vat-code-art-53, FisconetPlus) was compared in the second-opinion review: § 2, fourth paragraph (p-052e48d15b0e5f08c85e3cfc) and the amended deviation sentence of § 2bis (p-72f5aef3b5b710f5b8d1cbdc) are quoted from it. The amended sentence is the subject of lk-99e8ade9-067c-49b8-9429-8d0eca0867d0. The difference on recipients identified under art. 50, § 1, first paragraph, 3° (the Act of 6 February 2024 says \"1° of 3°\") is the amendment by the Act of 10 February 2026, art. 4, 3°, in force 20 February 2026, not a discrepancy between copies. The consolidated § 2bis also has a technical-reasons paragraph (lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1). The VAT-unit rule of § 3 in the same passage (special documents between members) was read and not turned into a proposition; see lk-59fd0bbe-4f0e-4af3-b69a-ae72711092ad.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
-    "LR5 improvement 2026-12-11: the Act of 10 February 2026 (vat-act-2026-02-10, art. 4, 2° and 3°, p-d9d5b6332b4e8f674b6b1eaa; art. 22, p-8bd2777ad890a4792ee54968; published 20 February 2026, p-4b897e01956cfb4b2be81cb2) replaced the EN 16931-1 / CEN/TS 16931-2 wording and deleted 'of 3°' from the fifth paragraph, both in force on 20 February 2026; title, action, exception and timing now date both wordings, and the recipient duty covers only recipients identified under art. 50, § 1, first paragraph, 1° from that date. Atomicity noted: this record joins four rules of § 2bis (standards and deviation, corrective documents, self-billing, recipient duty) that share one passage and one amendment date; it was not split in this pass, and the deviation sentence alone is also covered by lk-99e8ade9-067c-49b8-9429-8d0eca0867d0."
+    "LR5 improvement 2026-12-11: the Act of 10 February 2026 (vat-act-2026-02-10, art. 4, 2° and 3°, p-d9d5b6332b4e8f674b6b1eaa; art. 22, p-8bd2777ad890a4792ee54968; published 20 February 2026, p-4b897e01956cfb4b2be81cb2) replaced the EN 16931-1 / CEN/TS 16931-2 wording and deleted 'of 3°' from the fifth paragraph, both in force on 20 February 2026; title, action, exception and timing now date both wordings, and the recipient duty covers only recipients identified under art. 50, § 1, first paragraph, 1° from that date. Atomicity noted: this record joins four rules of § 2bis (standards and deviation, corrective documents, self-billing, recipient duty) that share one passage and one amendment date; it was not split in this pass, and the deviation sentence alone is also covered by lk-99e8ade9-067c-49b8-9429-8d0eca0867d0.",
+    "LR5 improvement 2026-12-11 (second round): split into four atomic successors, each with a SPLIT_FROM edge and the original's regulatory link: lk-feb589d8-cd40-4738-8177-6a2c93025ecb (standards set by the King and the dated permission to deviate, second paragraph), lk-e18d3e9f-f198-4176-8811-c3ea4fa81de0 (corrective documents in the same format, third paragraph), lk-8e64b19f-ff35-41e3-bbc1-625769f03e21 (self-billing by the customer: prior agreement and acceptance per invoice, fourth paragraph) and lk-158ed73a-4cc8-47e1-bca3-c2b81139c3e3 (recipient identified under art. 50, § 1, first paragraph, 1°, until 19 February 2026 also 3°: able to receive, no reliance on § 2, fourth paragraph; fifth paragraph). This record keeps its text, evidence and history unchanged otherwise; read the successors for the current rules."
   ],
   "secondOpinions": [
     {
@@ -199,5 +200,15 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four rules of VAT Code art. 53 § 2bis, second to fifth paragraphs (standards and deviation, corrective documents, self-billing, recipient duty) with different actors, two of them amended separately by the Act of 10 February 2026; LR5 review (ATOMICITY, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-feb589d8-cd40-4738-8177-6a2c93025ecb",
+      "lk-e18d3e9f-f198-4176-8811-c3ea4fa81de0",
+      "lk-8e64b19f-ff35-41e3-bbc1-625769f03e21",
+      "lk-158ed73a-4cc8-47e1-bca3-c2b81139c3e3"
+    ]
+  }
 }
