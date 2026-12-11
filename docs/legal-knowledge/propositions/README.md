@@ -2593,7 +2593,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 |---|---|---|---|
 | [lk-44442d37-2184-48c9-9b6e-b6ae805c2daa](lk-44442d37-2184-48c9-9b6e-b6ae805c2daa.json) | 6% VAT on demolition and rebuilding of a dwelling on the same cadastral parcel (rubric… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-0c7c8c6f-773b-4d1b-b073-f89c86892b2c](lk-0c7c8c6f-773b-4d1b-b073-f89c86892b2c.json) | A damages clause against a late-paying consumer applies only after a free first reminder… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-23d140ca-9973-4251-bca8-1bb196c7a7e4](lk-23d140ca-9973-4251-bca8-1bb196c7a7e4.json) | A debt collector may not demand any fee, remuneration or costs from the consumer for its… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-23d140ca-9973-4251-bca8-1bb196c7a7e4](lk-23d140ca-9973-4251-bca8-1bb196c7a7e4.json) | A debt collector may not demand any fee, remuneration or costs from the consumer for its… | PROPOSED | ACTIVE |
 | [lk-66e737ce-dd61-432f-b032-524683e3a5c8](lk-66e737ce-dd61-432f-b032-524683e3a5c8.json) | A direct debit requires a mandate expressly agreed and signed by the payer, referring to… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-286add53-0e76-4e5e-abb2-c91dffa6b62f](lk-286add53-0e76-4e5e-abb2-c91dffa6b62f.json) | A non-consumer that makes recurring transfers to a consumer's account (for example an… | PROPOSED | ACTIVE |
 | [lk-e6afc984-3f46-48ac-b91a-aa98793280b5](lk-e6afc984-3f46-48ac-b91a-aa98793280b5.json) | A price indicated to consumers is the total price payable, including VAT, all other taxes… | RESEARCH_REVIEWED | ACTIVE |
@@ -2602,9 +2602,8 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-7771eb8a-6098-425a-94b6-ecee823ee502](lk-7771eb8a-6098-425a-94b6-ecee823ee502.json) | After withdrawal from an off-premises contract the enterprise refunds all payments within… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c3344835-16b1-417e-99c4-cffb595d03d0](lk-c3344835-16b1-417e-99c4-cffb595d03d0.json) | Agreed European-standard alternative to Peppol | RESEARCH_REVIEWED | ACTIVE |
 | [lk-45e34c8b-b8c5-4724-9d99-3c41b88f3a6e](lk-45e34c8b-b8c5-4724-9d99-3c41b88f3a6e.json) | Amicable collection of a debt by an undertaking from a person who is not the debtor is… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-24334a23-aab9-4c0b-94d9-ae1450afe227](lk-24334a23-aab9-4c0b-94d9-ae1450afe227.json) | Amicable debt collection for another's account, or of debts bought for payment, requires… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-24334a23-aab9-4c0b-94d9-ae1450afe227](lk-24334a23-aab9-4c0b-94d9-ae1450afe227.json) | Amicable collection of consumer debts for another's account, or of bought claims on… | PROPOSED | ACTIVE |
 | [lk-ac5ac52b-73bb-427e-9ce2-a408a4289e64](lk-ac5ac52b-73bb-427e-9ce2-a408a4289e64.json) | An enterprise may not charge consumers more for a payment method than the cost it bears… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-165ff16d-bc12-4516-9835-7966322a51f2](lk-165ff16d-bc12-4516-9835-7966322a51f2.json) | An enterprise may not provide a service to another person who did not first ask for it… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-73cbd1d3-1ce1-4410-849a-882886e87268](lk-73cbd1d3-1ce1-4410-849a-882886e87268.json) | An enterprise providing services to a consumer gives a free proof document on request… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e50cc514-7fc7-469a-96d2-f49651165cec](lk-e50cc514-7fc7-469a-96d2-f49651165cec.json) | An order form states, among others, the seller’s identity and register number, the form’s… | PROPOSED | ACTIVE |
 | [lk-f70ea5de-6e9c-4c03-a3bd-3b85dec405b0](lk-f70ea5de-6e9c-4c03-a3bd-3b85dec405b0.json) | An SME creditor whose damages clause provides for late-payment interest may, once the… | RESEARCH_REVIEWED | ACTIVE |
@@ -2616,6 +2615,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-293817a7-2025-43ff-afe7-94b0b78ba7a2](lk-293817a7-2025-43ff-afe7-94b0b78ba7a2.json) | Before an on-premises consumer contract, the enterprise gives clear information on the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9c1fbc4d-e946-425b-a240-44689505fa36](lk-9c1fbc4d-e946-425b-a240-44689505fa36.json) | Before drawing up a quotation for non-homogeneous services of a mainly non-intellectual… | PROPOSED | ACTIVE |
 | [lk-c9a2fb41-58d6-4533-a16e-029ac03d549a](lk-c9a2fb41-58d6-4533-a16e-029ac03d549a.json) | Besluit Vlaamse Codex Wonen art. 5.191 § 1 (version from 1 January 2026): the renovation… | PROPOSED | ACTIVE |
+| [lk-165ff16d-bc12-4516-9835-7966322a51f2](lk-165ff16d-bc12-4516-9835-7966322a51f2.json) | Between enterprises: an enterprise may not send goods or provide a service to another… | PROPOSED | ACTIVE |
 | [lk-07f5495b-721d-4cfd-8f84-aa61708acfed](lk-07f5495b-721d-4cfd-8f84-aa61708acfed.json) | Breaching the consumer payment-reminder, information and damages-cap rules of arts.… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1c9ff0b0-2eeb-4e27-8c57-baa7e99140bb](lk-1c9ff0b0-2eeb-4e27-8c57-baa7e99140bb.json) | Breyne Act of 9 July 1971, art. 10: the seller or contractor may not demand or accept any… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b08dea4d-2f9d-42c2-88f8-72cf40c5209b](lk-b08dea4d-2f9d-42c2-88f8-72cf40c5209b.json) | Brussels RENOLUTION premium decree of 31 March 2022, art. 1, 9°, and art. 13, 1°, c): the… | RESEARCH_REVIEWED | ACTIVE |
@@ -2628,13 +2628,13 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-5133103e-37c6-42b1-a2eb-832f04219a5a](lk-5133103e-37c6-42b1-a2eb-832f04219a5a.json) | Civil sanctions in consumer debt recovery: a consumer is freed by law from the damages… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-61ecc235-7088-42b1-831c-436f5138a34f](lk-61ecc235-7088-42b1-831c-436f5138a34f.json) | Code of Economic Law art. I.1, 1°-2°: “enterprise” covers every self-employed natural… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-cad78813-3bb0-4f30-8a43-4154193728be](lk-cad78813-3bb0-4f30-8a43-4154193728be.json) | Code of Economic Law art. III.25, first and second paragraphs: deeds, invoices, letters… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-11c5a720-00db-43e6-809b-2615f23efd51](lk-11c5a720-00db-43e6-809b-2615f23efd51.json) | Code of Economic Law art. III.82: self-employed natural persons, Belgian legal persons… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-11c5a720-00db-43e6-809b-2615f23efd51](lk-11c5a720-00db-43e6-809b-2615f23efd51.json) | Code of Economic Law art. III.82: self-employed natural persons, Belgian legal persons… | PROPOSED | ACTIVE |
 | [lk-856c1db1-49d8-4904-b3f6-65d72e75ee7a](lk-856c1db1-49d8-4904-b3f6-65d72e75ee7a.json) | Code of Economic Law art. III.86: every accounting entry refers to a dated supporting… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b7e59632-6ddd-4052-be37-10e27be73be2](lk-b7e59632-6ddd-4052-be37-10e27be73be2.json) | Code of Economic Law art. III.88: accounting books are kept for seven years from 1… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4865ff1f-c0b9-40fe-85dd-d312d311e2e6](lk-4865ff1f-c0b9-40fe-85dd-d312d311e2e6.json) | Code of Economic Law arts. III.84 and III.88: entries are recorded without delay… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e6892a74-cf9c-4af4-9c51-c437de297369](lk-e6892a74-cf9c-4af4-9c51-c437de297369.json) | Consumer credit for specific works or services: the lender may pay the contractor only… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-eb8c6773-e076-444c-ab7a-d7c5725f5732](lk-eb8c6773-e076-444c-ab7a-d7c5725f5732.json) | Control of works and products and ex officio measures against a defaulting works… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59](lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59.json) | Default Peppol structured invoice format and network | RESEARCH_REVIEWED | ACTIVE |
+| [lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59](lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59.json) | Default Peppol structured invoice format and network | PROPOSED | ACTIVE |
 | [lk-4cbd91e4-31fa-40e3-9b2e-6c0c2fdb2df3](lk-4cbd91e4-31fa-40e3-9b2e-6c0c2fdb2df3.json) | Demanding payment from a consumer for products supplied without being asked for is an… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bfb6c8eb-3755-4cd7-9913-2ec18bd6183b](lk-bfb6c8eb-3755-4cd7-9913-2ec18bd6183b.json) | Demolition-rebuild 6% VAT (rubric XXXVII as replaced on 1 June 2024; historical): how the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c495fe5e-5d15-4c6f-be20-ea779e508492](lk-c495fe5e-5d15-4c6f-be20-ea779e508492.json) | Demolition-rebuild 6% VAT (rubric XXXVII as replaced on 1 June 2024; historical): the… | RESEARCH_REVIEWED | ACTIVE |
@@ -2712,7 +2712,6 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb](lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb.json) | Performance of public supply contracts (royal decree of 14 January 2013, arts. 116, 118… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e38da99e-ae36-4816-93ad-72bcd8533cb2](lk-e38da99e-ae36-4816-93ad-72bcd8533cb2.json) | Place, time and imputation of payment (Civil Code arts. 5.203 and 5.208): payment is made… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e1ddf324-97b5-4d1e-979d-af8118910ac0](lk-e1ddf324-97b5-4d1e-979d-af8118910ac0.json) | Price revision guidance (FPS Economy note, not law): new contracts may use index I-2021… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-8a3cc658-5185-4cf5-8127-a0fc990bc731](lk-8a3cc658-5185-4cf5-8127-a0fc990bc731.json) | Private-customer invoicing scope and tax chargeability under amended Royal Decree no. 1 | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2034f2c9-017d-4615-91ae-efea66aac9a8](lk-2034f2c9-017d-4615-91ae-efea66aac9a8.json) | Programme Act (I) 2006 art. 52: replaces art. 1 of royal decree No. 20 on VAT rates… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-98fe4203-4ba9-42c9-a202-6077e6342cbd](lk-98fe4203-4ba9-42c9-a202-6077e6342cbd.json) | Programme Act of 22 December 2023, art. 58 (rubric XXXVII, § 1, in force 1 January 2024)… | PROPOSED | ACTIVE |
 | [lk-2deaf700-c695-455a-8fe5-a8763652114b](lk-2deaf700-c695-455a-8fe5-a8763652114b.json) | Programme Act of 22 December 2023, art. 58 (rubric XXXVII, § 3, in force 1 January 2024… | PROPOSED | HISTORICAL |
@@ -2727,9 +2726,9 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-cfe13ecb-4795-44fc-a120-93a797746c54](lk-cfe13ecb-4795-44fc-a120-93a797746c54.json) | Public contracts, lump-sum basis and price revision (Public Procurement Act of 17 June… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-67b924fc-b950-4022-bf2f-be538683fdc5](lk-67b924fc-b950-4022-bf2f-be538683fdc5.json) | Public contracts, no seizure or assignment of the contractor's claims before acceptance… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-854df95f-61da-4218-9f13-0d588d100e15](lk-854df95f-61da-4218-9f13-0d588d100e15.json) | Public contracts, slowing down or suspending execution for late payment (royal decree of… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-14062e7f-e05c-424e-ae14-b3b95c7adb14](lk-14062e7f-e05c-424e-ae14-b3b95c7adb14.json) | Public procurement e-invoicing, Report to the King (not law): contracting authorities may… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-27879d01-4a2c-4451-9df3-196f584928a2](lk-27879d01-4a2c-4451-9df3-196f584928a2.json) | Public procurement e-invoicing: no duty to send electronic invoices for public contracts… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-ab851672-8b75-44b9-89f1-367735f80a65](lk-ab851672-8b75-44b9-89f1-367735f80a65.json) | Public procurement e-invoicing: the economic operators' duty to send electronic invoices… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-14062e7f-e05c-424e-ae14-b3b95c7adb14](lk-14062e7f-e05c-424e-ae14-b3b95c7adb14.json) | Public procurement e-invoicing: contracting authorities mention the economic operators'… | PROPOSED | ACTIVE |
+| [lk-27879d01-4a2c-4451-9df3-196f584928a2](lk-27879d01-4a2c-4451-9df3-196f584928a2.json) | Public procurement e-invoicing: no duty to send electronic invoices for public contracts… | PROPOSED | ACTIVE |
+| [lk-ab851672-8b75-44b9-89f1-367735f80a65](lk-ab851672-8b75-44b9-89f1-367735f80a65.json) | Public procurement e-invoicing: the economic operators' duty to send electronic invoices… | PROPOSED | ACTIVE |
 | [lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2](lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2.json) | Public procurement in the special sectors, low-value contracts (Public Procurement Act of… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414](lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414.json) | Public works and other public contracts, late payment interest (royal decree of 14… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0](lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0.json) | Public works contracts, mandatory price revision clause (royal decree of 14 January 2013… | RESEARCH_REVIEWED | ACTIVE |
@@ -2772,6 +2771,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-3b65a570-e4b7-42ef-a791-c051701cfc6c](lk-3b65a570-e4b7-42ef-a791-c051701cfc6c.json) | Royal decree no. 1 on VAT arts. 17ter and 18: the periodic VAT return must be filed… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9e60ca81-e92b-4a3b-83ae-b0180006a77d](lk-9e60ca81-e92b-4a3b-83ae-b0180006a77d.json) | Royal decree no. 1 on VAT arts. 23, 25 and 29 (with art. 3 of the royal decree of 17… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-86c317c7-628e-4764-a189-12531828f4a4](lk-86c317c7-628e-4764-a189-12531828f4a4.json) | Royal decree no. 1 on VAT arts. 3 and 5, § 2: a taxable person carrying out an operation… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-8a3cc658-5185-4cf5-8127-a0fc990bc731](lk-8a3cc658-5185-4cf5-8127-a0fc990bc731.json) | Royal decree no. 1, art. 1: a taxable person issues an invoice to a private individual… | PROPOSED | ACTIVE |
 | [lk-a2f61162-7535-4d5e-ac15-74ecb3a7e5a8](lk-a2f61162-7535-4d5e-ac15-74ecb3a7e5a8.json) | Royal decree no. 10, arts. 1-3 and 7bis (unofficial FisconetPlus coordination): before… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b0359b09-0c1d-498d-8475-8036f02a1a57](lk-b0359b09-0c1d-498d-8475-8036f02a1a57.json) | Royal decree no. 14, arts. 1, 4 and 5 (unofficial FisconetPlus coordination): a person… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-aeb0a3bf-66fb-41ce-b6bd-a47a396df681](lk-aeb0a3bf-66fb-41ce-b6bd-a47a396df681.json) | Royal decree no. 15, arts. 14-20 (unofficial FisconetPlus coordination): when the VAT… | RESEARCH_REVIEWED | ACTIVE |
@@ -2843,12 +2843,12 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-6807eb91-0481-43fd-b0e1-6a09fc8923b6](lk-6807eb91-0481-43fd-b0e1-6a09fc8923b6.json) | Small-enterprise VAT exemption scheme, revision of deductions on a change of regime… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6d1eb976-47c2-4487-90ed-9c6029844387](lk-6d1eb976-47c2-4487-90ed-9c6029844387.json) | Small-enterprise VAT exemption scheme, start of activity (royal decree no. 19 of 15… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-0602dc92-17be-460f-8854-f7408f3052c4](lk-0602dc92-17be-460f-8854-f7408f3052c4.json) | Start-up loans through a crowdfunding platform, yearly document of the borrowing company… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-61500d54-6e57-4df6-aa6c-2dab83479fec](lk-61500d54-6e57-4df6-aa6c-2dab83479fec.json) | Structured e-invoice technical capability administrative fine schedule | RESEARCH_REVIEWED | ACTIVE |
-| [lk-ad49bad6-2270-4b3b-b268-50cc670ed884](lk-ad49bad6-2270-4b3b-b268-50cc670ed884.json) | Structured e-invoice VAT rounding: original explanatory report and repeal marker | RESEARCH_REVIEWED | ACTIVE |
+| [lk-61500d54-6e57-4df6-aa6c-2dab83479fec](lk-61500d54-6e57-4df6-aa6c-2dab83479fec.json) | Structured e-invoice technical capability administrative fine schedule | PROPOSED | ACTIVE |
+| [lk-ad49bad6-2270-4b3b-b268-50cc670ed884](lk-ad49bad6-2270-4b3b-b268-50cc670ed884.json) | Structured e-invoice VAT rounding: original explanatory report and repeal marker | PROPOSED | ACTIVE |
 | [lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf](lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf.json) | Structured e-invoices follow the semantic, syntax and transmission standards set by the… | PROPOSED | ACTIVE |
-| [lk-d7e5b888-c01e-4d13-b322-099301f2c4b0](lk-d7e5b888-c01e-4d13-b322-099301f2c4b0.json) | Structured e-invoicing decree commencement | RESEARCH_REVIEWED | ACTIVE |
+| [lk-d7e5b888-c01e-4d13-b322-099301f2c4b0](lk-d7e5b888-c01e-4d13-b322-099301f2c4b0.json) | Structured e-invoicing decree commencement | PROPOSED | ACTIVE |
 | [lk-483ce8a9-c6d3-4f83-893b-5fae7fc8550f](lk-483ce8a9-c6d3-4f83-893b-5fae7fc8550f.json) | Structured invoice infringements and existing invoice penalties: explanatory report | RESEARCH_REVIEWED | ACTIVE |
-| [lk-59fd0bbe-4f0e-4af3-b69a-ae72711092ad](lk-59fd0bbe-4f0e-4af3-b69a-ae72711092ad.json) | Structured invoicing for intra-VAT-unit transactions: explanatory report | RESEARCH_REVIEWED | ACTIVE |
+| [lk-59fd0bbe-4f0e-4af3-b69a-ae72711092ad](lk-59fd0bbe-4f0e-4af3-b69a-ae72711092ad.json) | Structured invoicing for intra-VAT-unit transactions: explanatory report | PROPOSED | ACTIVE |
 | [lk-4580f520-5ed1-4c88-9fd0-cf3092ea241e](lk-4580f520-5ed1-4c88-9fd0-cf3092ea241e.json) | Suspension of performance (exceptio non adimpleti contractus, Civil Code art. 5.239): in… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-14a97316-9355-43da-8d01-170daf9fd85a](lk-14a97316-9355-43da-8d01-170daf9fd85a.json) | Table B rubric XI § 2: 12% VAT applies to immovable work (not cleaning) and rubric XXXI §… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c893d134-e9e2-4442-bb29-c7a6b01bc90e](lk-c893d134-e9e2-4442-bb29-c7a6b01bc90e.json) | Table B rubric XI § 6: for the 12% social-housing rate the agreed letting period must end… | RESEARCH_REVIEWED | ACTIVE |
