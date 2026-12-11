@@ -1700,3 +1700,13 @@ This generalises how the Check in and out at work start date is already handled 
 **Affected tickets** — Legal research propositions (P1, P2 and P3 batches).
 
 **Owning detail** — [legal knowledge rules](legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions)
+
+## D-71f11da7-5866-4d58-82a5-06cf4aeb631d
+
+**GPT-6.2 is an authorized legal research reviewer**
+
+**Status** — Decided by the project owner on 11 December 2026 ("You can add as GPT-6.2 as recognized reviewer").
+
+**Decision and reason** — Add GPT-6.2 to recognized review and formal research-review families in policy 2.1.0. It can provide independent review and material findings at any priority. It can occupy the ordinary review slot in P1, UNKNOWN, P2 and P3; P1 and UNKNOWN retain a separate Opus pass, and the existing deterministic Opus audit sample and rates are unchanged. P0 retains two blind independent Opus sessions pending a separate owner decision on replacement. GPT-6.2 may additionally review P0; open material objections still block. It may also act as an improver, but never approve a revision it wrote or authored. Automatic scheduling remains unchanged: an external GPT-6.2 review is assigned manually with a real, non-secret session identifier and pinned evidence. Policies 1.0.0 and 2.0.0 remain immutable and honoured.
+
+**Conditions** — Formal recording requires the same readiness, evidence, applicability, context and independence checks as before. No invented reviewer identity, blind attestation or test outcome. No retrospective approval of previous spot checks. This extends [D-837fb9d3-b08d-4746-a4c2-f556658b28f7](#d-837fb9d3-b08d-4746-a4c2-f556658b28f7) and the formal review authorization in [D-9583b168-c77c-49d4-9987-ef999f187fab](#d-9583b168-c77c-49d4-9987-ef999f187fab), only for the legal knowledge factory; no legal certification, compliance rule, runtime block or live integration.
