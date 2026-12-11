@@ -1,0 +1,737 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fd925c09ecf1bd191b1bf16a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-soilreg-imp2",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b1f3a16590624e9f1c856d77e7374827c2d03e0c",
+  "startedAt": "2026-12-11T18:28:32Z",
+  "completedAt": "2026-12-11T18:33:50Z",
+  "assigned": [
+    "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+    "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+    "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+    "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+    "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+    "lk-da941e86-a9af-44d6-a9c1-d05515fed7a7",
+    "lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+      "inputSha256": "cc50c4279beaedc71b05dc47366e7be9b7426444d5647b83633f936570cc7201",
+      "outputSha256": "677ad5d54358dd42dc608876a9c5e208cd61d40ef464006cf03ee0549e3939d0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-a] The limitation says 'rechtsvoorganger' is not defined in the passages read. Art. 2, 27° (version from 22 June 2024, passage p-e287476522d8097d5552494e) defines it as a legal person linked to another by legal succession, merger, split, contribution or transfer of a universality or branch of activity, or a similar legal form. That narrows the art. 23, § 3 limit in the exceptions (an unrelated former owner or seller is not a legal predecessor), and the sibling records lk-77a36117 and lk-56844d6f already use the definition.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the sentence with a pointer to art. 2, 27° (legal-person succession links only) and, optionally, quote it as evidence for the art. 23, § 3 exception.",
+          "resolutionNote": "Confirmed: art. 2, 27° (version 1505113 from 22 June 2024) defines 'rechtsvoorganger' as a legal person linked by legal succession, merger, split, contribution or transfer of a universality or branch, or a similar legal form. Quoted as e7 and added to the art. 23, § 3 exception; the wrong 'not defined' statement was removed from the limitation.",
+          "resolutionEvidence": ["p-e287476522d8097d5552494e", "p-f3ecca7de2875d3d2b33a305"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-a] The exception rests on the art. 23 exemption scheme, recorded for the operator in lk-56844d6f and for the user in lk-bf4f2fb3, but the record has no relationship edge to either; the new-contamination siblings bind their exemption records with DEPENDS_ON.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add DEPENDS_ON (or EXCEPTION_TO from those records) edges to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf and lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d, and bind their digests.",
+          "resolutionNote": "Text supports it: the paragraph applies 'met behoud van de toepassing van de vrijstellingsregeling, vermeld in artikel 23' and OVAM's power revives on an exemption 'conform artikel 23'. Added DEPENDS_ON to lk-56844d6f (operator) and lk-bf4f2fb3 (user) with bound digests; neither carries an edge to this record, so no reciprocal pair. No record exists for the owner's art. 23, § 2 exemption, so no edge is given for it.",
+          "resolutionEvidence": ["p-b456f89019a75ff3a172411b", "p-f39aeb08677712aacede904c"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-b] The limitation says 'rechtsvoorganger' is not defined in the passages read; art. 2, 27° (version from 22 June 2024, quoted in lk-77a36117) defines it as a legal person linked by legal succession, merger, split or transfer of a universality or branch, which narrows the art. 23, § 3 limit stated in the exceptions.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the art. 2, 27° definition (or refer to lk-77a36117) in the art. 23, § 3 exception.",
+          "resolutionNote": "Same point: the art. 2, 27° definition is now quoted (e7) in the art. 23, § 3 exception and the 'not defined' sentence was removed.",
+          "resolutionEvidence": ["p-e287476522d8097d5552494e"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin2-a] The limitation says 'rechtsvoorganger' is not defined in the passages read, but art. 2, 27° (version 1505113, passage p-e287476522d8097d5552494e) defines it as a legal person linked by legal succession, merger, split, contribution or transfer of a universality or branch of activity, or a similar legal form. That narrows the art. 23, § 3 limit stated in the second exception (an unrelated previous owner is not a 'rechtsvoorganger'); other records in the package (lk-77a36117, lk-56844d6f) already use the definition.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace 'rechtsvoorganger is not defined in the passages read' with a reference to the art. 2, 27° definition (legal-person succession links), quoting it or pointing to lk-77a36117.",
+          "resolutionNote": "Confirmed: art. 2, 27° (version 1505113 from 22 June 2024) defines 'rechtsvoorganger' as a legal person linked by legal succession, merger, split, contribution or transfer of a universality or branch, or a similar legal form. Quoted as e7 and added to the art. 23, § 3 exception; the wrong 'not defined' statement was removed from the limitation.",
+          "resolutionEvidence": ["p-e287476522d8097d5552494e", "p-f3ecca7de2875d3d2b33a305"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin2-b] The limitation says 'rechtsvoorganger' is not defined in the passages read, but art. 2, 27° (archived, version from 22 June 2024, passage p-e287476522d8097d5552494e, quoted in lk-77a36117) defines it narrowly as a legal person linked by legal succession, merger, split, contribution or transfer of a universality or branch of activity. Without it a reader may take the art. 23, § 3 limit to cover any previous owner.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the note with a reference to the art. 2, 27° definition (legal-person succession links only), as lk-56844d6f does.",
+          "resolutionNote": "Same point: the art. 2, 27° definition is now quoted (e7) in the art. 23, § 3 exception and the 'not defined' sentence was removed.",
+          "resolutionEvidence": ["p-e287476522d8097d5552494e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf": "2a6ddce90190252ca51d48ce4257681211ca88787e399f1d8a2e224425e55b4c",
+        "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d": "5f5b15a52514850b4cae3f985d91aea7891cd542656b3f7c9e0d6e79cb3d544c"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: art. 2, 27° definition of 'rechtsvoorganger' quoted (e7) in the art. 23, § 3 exception; DEPENDS_ON edges to lk-56844d6f and lk-bf4f2fb3.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+      "inputSha256": "989388e6efcb3877c4ca04697ff0e8cd676fe05b7dbabe340f176995572e2391",
+      "outputSha256": "75da6a08be280153b4f99cc567bd8fc6f77d52cf5228e50487a98060ec844732",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-a] Art. 22, 3° turns on the exemption of the operator and the user under art. 23, § 1 (records lk-56844d6f and lk-bf4f2fb3), but the record has no edges; its new-contamination counterpart lk-638cdfd5 carries DEPENDS_ON edges to the corresponding art. 12, § 1 records. The exceptions also mention 'subject to art. 23, § 3' without citing the § 3 passage as evidence.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add DEPENDS_ON edges to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf and lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d with bound digests, and cite p-f3ecca7de2875d3d2b33a305 for the § 3 reference.",
+          "resolutionNote": "Art. 22, 3° applies 'als de exploitant en gebruiker vrijgesteld zijn van de verplichting met toepassing van artikel 23, § 1'. Added DEPENDS_ON edges to lk-56844d6f and lk-bf4f2fb3 (evidence e2), digests bound; no existing edge between them and this record. Art. 23, § 3 quoted as e6 for the 'subject to art. 23, § 3' reference.",
+          "resolutionEvidence": ["p-b456f89019a75ff3a172411b", "p-f3ecca7de2875d3d2b33a305"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-b] Art. 22, 3° turns on the operator and user being exempted under art. 23, § 1, recorded in lk-56844d6f and lk-bf4f2fb3, but the record has no DEPENDS_ON edges to them, unlike its new-contamination counterpart lk-638cdfd5.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add DEPENDS_ON edges to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf and lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d with evidence e2.",
+          "resolutionNote": "Art. 22, 3° applies 'als de exploitant en gebruiker vrijgesteld zijn van de verplichting met toepassing van artikel 23, § 1'. Added DEPENDS_ON edges to lk-56844d6f and lk-bf4f2fb3 (evidence e2), digests bound; no existing edge between them and this record. Art. 23, § 3 quoted as e6 for the 'subject to art. 23, § 3' reference.",
+          "resolutionEvidence": ["p-b456f89019a75ff3a172411b", "p-f3ecca7de2875d3d2b33a305"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin2-b] Art. 22, 3° turns on the operator's and user's exemption under art. 23, § 1 (records lk-56844d6f and lk-bf4f2fb3), but the record has no DEPENDS_ON edges, unlike the parallel new-contamination record lk-638cdfd5, so a change to those records would not mark this one stale.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add DEPENDS_ON edges to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf and lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d with evidence e2 and bind their digests.",
+          "resolutionNote": "Art. 22, 3° applies 'als de exploitant en gebruiker vrijgesteld zijn van de verplichting met toepassing van artikel 23, § 1'. Added DEPENDS_ON edges to lk-56844d6f and lk-bf4f2fb3 (evidence e2), digests bound; no existing edge between them and this record. Art. 23, § 3 quoted as e6 for the 'subject to art. 23, § 3' reference.",
+          "resolutionEvidence": ["p-b456f89019a75ff3a172411b", "p-f3ecca7de2875d3d2b33a305"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf": "2a6ddce90190252ca51d48ce4257681211ca88787e399f1d8a2e224425e55b4c",
+        "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d": "5f5b15a52514850b4cae3f985d91aea7891cd542656b3f7c9e0d6e79cb3d544c"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: DEPENDS_ON edges to lk-56844d6f and lk-bf4f2fb3; art. 23, § 3 quoted (e6).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+      "inputSha256": "6a61245172816af1ca8c04c4f2c5acdbdf16f7a9b17f035d63e94c372a063f70",
+      "outputSha256": "2a6ddce90190252ca51d48ce4257681211ca88787e399f1d8a2e224425e55b4c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-a] The limitation says art. 23, § 3 'is quoted from the current (1248590) and future (1429112) versions'; only the current version is quoted (e3), and the future § 3 passage is not in this record's passages.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say that § 3 is quoted from the current version only and that the future version was compared (or not).",
+          "resolutionNote": "Confirmed: only the current § 3 (1248590, e3) is quoted. The limitation now says so and that the future § 3 (1429112, passage p-37b3ea738e479c4f5335d0b1) was compared and is word for word identical.",
+          "resolutionEvidence": ["p-f3ecca7de2875d3d2b33a305", "p-37b3ea738e479c4f5335d0b1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b3ea738e479c4f5335d0b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23": "df311191894e12d927fe9ae1b434ff5dd5eebfa1247e4e733e98d26fa0652873"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: limitation corrected: § 3 quoted from the current version only; future version compared, identical.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+      "inputSha256": "bd83ede6c829f8e1bd51f872eda2ddfd2e2aaa6730f3788dea9bdb48757f92de",
+      "outputSha256": "275546fd1dd18cfd025ae89315f1bd5c78ae823c7a4fa208618a4208a0088178",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-a] Art. 22, 2° turns on the operator's exemption under art. 23, § 1 (lk-56844d6f), but the record has no DEPENDS_ON edge; its new-contamination counterpart lk-da6c82f9 binds lk-c5c8577e the same way.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf and bind its digest.",
+          "resolutionNote": "Art. 22, 2° applies 'als de exploitant vrijgesteld is van de verplichting met toepassing van artikel 23, § 1'. Added DEPENDS_ON to lk-56844d6f (evidence e2), digest bound. No edge to lk-bf4f2fb3: that record already has EXCEPTION_TO to this record, so a reverse edge would duplicate it.",
+          "resolutionEvidence": ["p-b456f89019a75ff3a172411b"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-b] Art. 22, 2° turns on the operator being exempted under art. 23, § 1 (lk-56844d6f), but the record has no DEPENDS_ON edge to it, unlike its new-contamination counterpart lk-da6c82f9.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf with evidence e2.",
+          "resolutionNote": "Art. 22, 2° applies 'als de exploitant vrijgesteld is van de verplichting met toepassing van artikel 23, § 1'. Added DEPENDS_ON to lk-56844d6f (evidence e2), digest bound. No edge to lk-bf4f2fb3: that record already has EXCEPTION_TO to this record, so a reverse edge would duplicate it.",
+          "resolutionEvidence": ["p-b456f89019a75ff3a172411b"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin2-b] Art. 22, 2° shifts the summons to the user when the operator is exempted under art. 23, § 1 (record lk-56844d6f), but the record has no DEPENDS_ON edge, unlike the parallel new-contamination record lk-da6c82f9.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf with evidence e2 and bind its digest.",
+          "resolutionNote": "Art. 22, 2° applies 'als de exploitant vrijgesteld is van de verplichting met toepassing van artikel 23, § 1'. Added DEPENDS_ON to lk-56844d6f (evidence e2), digest bound. No edge to lk-bf4f2fb3: that record already has EXCEPTION_TO to this record, so a reverse edge would duplicate it.",
+          "resolutionEvidence": ["p-b456f89019a75ff3a172411b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf": "2a6ddce90190252ca51d48ce4257681211ca88787e399f1d8a2e224425e55b4c"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: DEPENDS_ON edge to lk-56844d6f.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+      "inputSha256": "e8d73da893e00e4c04c12873d0c7f4c32e8161e7c4683605456c4490244a63d3",
+      "outputSha256": "99200e2185ee9baaf6a7a386904b27839bd48f81eee4bcb29cb9a9b4c4b8612d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-a] Unlike the parallel appeal records lk-1a606400 and lk-4d4ab8b5, this record does not state as a condition the possible digital route under art. 4, § 2 (passage p-a237270a7b9f6297d0ff84d7, listed here as context), although its timing mentions digital notification. A reader could take the registered-letter form as the only admissible route without the caveat.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 4, § 2 condition (digital notifications and procedures under rules the Flemish Government sets; whether they cover this appeal unknown), quoting p-a237270a7b9f6297d0ff84d7, as in lk-1a606400.",
+          "resolutionNote": "Added the art. 4, § 2 condition (digital notifications and procedures under rules the Flemish Government sets; whether they cover this appeal unknown), quoted as e13 from version 1329939, worded as in lk-1a606400.",
+          "resolutionEvidence": ["p-a237270a7b9f6297d0ff84d7"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-a] The limitation says the art. 23, § 4 appeal is not among the passages of this batch; its current passage p-14c2349752953b82f8752a96 is in this package as context. No record covers the appeal against art. 23 exemption decisions or the owner's art. 23, § 2 exemption; this is a coverage gap, not an error in this record.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Consider a separate record for art. 23, § 4 (current) and its future removal.",
+          "resolutionNote": "The limitation now cites art. 23, § 4 (current 1248590, passage p-14c2349752953b82f8752a96) and states that no record covers that appeal. A new record is outside this improver's assignment and is left to the orchestrator.",
+          "resolutionEvidence": ["p-14c2349752953b82f8752a96"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin2-b] Unlike its sibling appeal records lk-1a606400 and lk-4d4ab8b5, this record does not state that art. 4, § 2 may allow a digital route for notifications and procedures under rules the Flemish Government sets (passage p-a237270a7b9f6297d0ff84d7 is listed as context only), so the registered-letter condition reads as exhaustive.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 4, § 2 condition with its implementing rules unread, worded as in lk-1a606400.",
+          "resolutionNote": "Same as the CONDITIONS finding: the art. 4, § 2 digital route is now a condition with its implementing rules unread.",
+          "resolutionEvidence": ["p-a237270a7b9f6297d0ff84d7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: art. 4, § 2 digital-route condition added (e13); art. 23, § 4 note cites its passage.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-da941e86-a9af-44d6-a9c1-d05515fed7a7",
+      "inputSha256": "20df4f53c9504057216c4265fc30e8df5c96564574e62b4b79f2228c69dcabef",
+      "outputSha256": "d7d67236c414f40d7da3c14c1a950900784e5fcd3044e06a06609d88ab0ed627",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-a] The sibling amendment record lk-7dec08d7 notes that arts. 154 and 155 received current versions from 20 August 2026 and art. 132 a version from 6 December 2026 that still uses the appeal under arts. 153-155, so whether the pending '...' future versions (lower Codex IDs) will still commence or have been overtaken is unknown. This record states the removal without that caution.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the same limitation as lk-7dec08d7 on later current versions that still use arts. 153-155 and the uncertainty whether the pending removal will commence.",
+          "resolutionNote": "Verified in the archive: arts. 154 and 155 current versions from 20 August 2026 (1548629, 1548630) and art. 132 version 1505144 from 6 December 2026 with an appeal 'conform artikel 153 tot en met 155'. Added the lk-7dec08d7 caution with this record's Codex IDs (1429110, 1429133-1429135); fate of the pending removal unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-d9dc8fd43804ca0f0b80fb8f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-b] Unlike the parallel amendment record lk-7dec08d7, this record does not note that the archive holds later current versions still using the appeal of arts. 153-155 (arts. 154 and 155 from 20 August 2026; art. 132 from 6 December 2026), which makes it uncertain whether the pending removal will be brought into force as archived.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the lk-7dec08d7 LR5 note on later current versions (arts. 154, 155 from 20 August 2026; art. 132 from 6 December 2026) and that Codex ID order does not prove order of enactment.",
+          "resolutionNote": "Verified in the archive: arts. 154 and 155 current versions from 20 August 2026 (1548629, 1548630) and art. 132 version 1505144 from 6 December 2026 with an appeal 'conform artikel 153 tot en met 155'. Added the lk-7dec08d7 caution with this record's Codex IDs (1429110, 1429133-1429135); fate of the pending removal unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-d9dc8fd43804ca0f0b80fb8f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin2-a] Unlike the parallel art. 22 amendment record (lk-7dec08d7), this record does not note that the archive holds current versions made later that still use the arts. 153-155 appeal: arts. 154 and 155 from 20 August 2026 (Codex 1548629, 1548630) and art. 132 from 6 December 2026 (Codex 1505144, which refers to 'artikel 153 tot en met 155'). Whether the pending future versions (lower Codex IDs 1429110, 1429133-1429135) will still commence as archived is therefore uncertain. The record's statements remain conditional on commencement and are not wrong.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the limitation used in lk-7dec08d7: later current versions of arts. 154, 155 (20 August 2026) and art. 132 (6 December 2026) still use the arts. 153-155 appeal; Codex ID order is not proof of enactment order; whether the pending removal will still be brought into force, in full or in part, is unknown.",
+          "resolutionNote": "Verified in the archive: arts. 154 and 155 current versions from 20 August 2026 (1548629, 1548630) and art. 132 version 1505144 from 6 December 2026 with an appeal 'conform artikel 153 tot en met 155'. Added the lk-7dec08d7 caution with this record's Codex IDs (1429110, 1429133-1429135); fate of the pending removal unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-d9dc8fd43804ca0f0b80fb8f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin2-b] The sibling amendment record lk-7dec08d7 notes that arts. 154 and 155 received later current versions from 20 August 2026 (Codex 1548629, 1548630, publisher end 2999-12-31) and that art. 132 from 6 December 2026 still refers to arts. 153-155, so whether the pending removal (future Codex 1429133-1429135, lower IDs) will still commence in full is unknown. This record omits that caution.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the same limitation as lk-7dec08d7 on later current versions and the uncertain fate of the pending removal.",
+          "resolutionNote": "Verified in the archive: arts. 154 and 155 current versions from 20 August 2026 (1548629, 1548630) and art. 132 version 1505144 from 6 December 2026 with an appeal 'conform artikel 153 tot en met 155'. Added the lk-7dec08d7 caution with this record's Codex IDs (1429110, 1429133-1429135); fate of the pending removal unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-d9dc8fd43804ca0f0b80fb8f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcc5634e87353ca68ec8ae67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2934b95aff06195bb0e011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8216975785347a3ad5c7212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-266d10bbe0f0f19cfcd7d3b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93c40f6af05e1eb8a4f2ccb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9dc8fd43804ca0f0b80fb8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: caution on later current versions still using arts. 153-155 added.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16",
+      "inputSha256": "da8a42e9dc79fad351502cfc0b3661cf1e783bc9bccf1c716b4d534eb86bbee7",
+      "outputSha256": "226e40fb8d6904cf3b69da6bd42ceab1b549ad6de6a9de6cc300144ae30cf219",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-a] As in lk-da941e86: the caution in lk-7dec08d7 that arts. 154-155 (versions from 20 August 2026) and art. 132 (from 6 December 2026) still use the arts. 153-155 appeal, so the pending removal may have been overtaken, is missing here.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the lk-7dec08d7 limitation on later current versions and the uncertainty whether the pending removal will commence.",
+          "resolutionNote": "Verified as for lk-da941e86; added the same caution with this record's Codex IDs (1429109, 1429133-1429135); fate of the pending removal unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-d9dc8fd43804ca0f0b80fb8f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin-b] Unlike the parallel amendment record lk-7dec08d7, this record does not note that later current versions (arts. 154 and 155 from 20 August 2026; art. 132 from 6 December 2026) still use the appeal of arts. 153-155, so whether the pending removal will commence as archived is uncertain.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the lk-7dec08d7 LR5 note on later current versions and that Codex ID order does not prove order of enactment.",
+          "resolutionNote": "Verified as for lk-da941e86; added the same caution with this record's Codex IDs (1429109, 1429133-1429135); fate of the pending removal unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-d9dc8fd43804ca0f0b80fb8f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin2-a] Unlike the parallel art. 22 amendment record (lk-7dec08d7), this record does not note that later current versions in the archive (arts. 154 and 155 from 20 August 2026, art. 132 from 6 December 2026) still use the arts. 153-155 appeal, so whether the pending future versions (Codex 1429109, 1429133-1429135) will still commence as archived is uncertain. The record stays conditional on commencement and is not wrong.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the same limitation as lk-7dec08d7 on later current versions still using arts. 153-155 and the unknown fate of the pending removal.",
+          "resolutionNote": "Verified as for lk-da941e86; added the same caution with this record's Codex IDs (1429109, 1429133-1429135); fate of the pending removal unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-d9dc8fd43804ca0f0b80fb8f"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-soilreg-fin2-b] The sibling amendment record lk-7dec08d7 notes that arts. 154 and 155 received later current versions from 20 August 2026 (Codex 1548629, 1548630, publisher end 2999-12-31) and that art. 132 from 6 December 2026 still refers to arts. 153-155, so whether the pending removal (future Codex 1429133-1429135, lower IDs) will still commence in full is unknown. This record omits that caution.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the same limitation as lk-7dec08d7 on later current versions and the uncertain fate of the pending removal.",
+          "resolutionNote": "Verified as for lk-da941e86; added the same caution with this record's Codex IDs (1429109, 1429133-1429135); fate of the pending removal unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-d9dc8fd43804ca0f0b80fb8f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a385de98be01e3602c599bc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b922d947a552bccd23824377",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1af77cb8f3329521a605975",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9dc8fd43804ca0f0b80fb8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: caution on later current versions still using arts. 153-155 added.",
+      "changeKind": "NON_MATERIAL"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 40
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
