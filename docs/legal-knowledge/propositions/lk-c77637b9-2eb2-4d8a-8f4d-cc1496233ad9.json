@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9",
   "kind": "threshold",
-  "title": "Social-part limitation certificate for invoices above EUR 7,143 excl. VAT; none for RSVZ part",
+  "title": "Social-part limitation certificate from an invoice of EUR 7,143.00 (law: equal to or higher, VAT basis not stated; RSZ FAQ: above, excl. VAT); none for RSVZ part",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -55,20 +55,70 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De wetgeving inzake de verplichting tot inhouding op factuur voor sociale schulden van zelfstandigen voorziet geen beperking."
+    },
+    {
+      "id": "e6",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de opdrachtgever of de aannemer vaststelt, met behulp van de voor het publiek toegankelijke gegevensbank die is opgericht door de Rijksdienst voor sociale zekerheid en die bewijskracht heeft voor de uitvoering van de"
+    },
+    {
+      "id": "e10",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dat hij inhoudingen moet verrichten op de door zijn medecontractant voorgelegde facturen"
+    },
+    {
+      "id": "e7",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer het bedrag van de factuur die hem is voorgelegd hoger is dan of gelijk aan 7 143,00 euro, nodigt hij zijn medecontractant uit om hem een attest over te leggen dat het bedrag van de schuld weergeeft als bijdrage, verhoging van bijdrage, burgerlijke sanctie, nalatigheidsinteresten en gerechtelijke kosten."
+    },
+    {
+      "id": "e8",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien zijn medecontractant bevestigt dat de schulden hoger zijn dan de te verrichten inhoudingen of wanneer hij het bedoelde attest niet binnen de maand na de aanvraag overlegt, houdt de opdrachtgever of de aannemer 35 pct. van het factuurbedrag in en stort het aan de voormelde Rijksdienst."
+    },
+    {
+      "id": "e9",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan het bedrag van 7 143 euro, bedoeld in het voorgaande lid, aanpassen."
     }
   ],
   "actor": {
-    "text": "The undertaking subject to withholding (requests the certificate) and the principal (pays).",
-    "evidenceIds": ["e2", "e4"]
+    "text": "The principal or contractor that must withhold (law: invites its co-contractor to present the certificate; pays) and the undertaking subject to withholding (requests and presents the certificate).",
+    "evidenceIds": ["e2", "e4", "e6", "e7"]
   },
   "action": {
-    "text": "The withheld undertaking may request online a certificate limiting the social withholding and give it to the principal; the principal prepares the withholding as usual and at payment pays the amount stated on the certificate with the structured communication.",
-    "evidenceIds": ["e2", "e3", "e4"]
+    "text": "Law (art. 30bis § 4): where the payer establishes from RSZ's public database that it must withhold on its co-contractor's invoices and the invoice amount reaches the threshold, it invites the co-contractor to present a certificate stating the amount of the debt; if the co-contractor confirms that the debts exceed the withholdings to be made, or does not present the certificate within the month after the request, the payer withholds 35% of the invoice amount and pays it to RSZ. RSZ guidance: the withheld undertaking may request the certificate online and give it to the principal, who at payment pays the amount stated on the certificate with the structured communication.",
+    "evidenceIds": ["e2", "e3", "e4", "e6", "e7", "e8", "e10"]
   },
   "conditions": [
     {
-      "text": "Invoice amount above EUR 7,143 excluding VAT.",
-      "evidenceIds": ["e1"]
+      "text": "Law in force (default): invoice amount 'hoger dan of gelijk aan 7 143,00 euro', i.e. EUR 7,143.00 or more; the law states no VAT basis. RSZ FAQ reading: invoice amount above EUR 7,143 excluding VAT. Both readings are recorded in register Q-e694eb3e conflict 25 (company value if built; the law's value is the default, the guidance does not set it).",
+      "evidenceIds": ["e1", "e7"]
     }
   ],
   "exceptions": [
@@ -77,17 +127,27 @@
       "evidenceIds": ["e5"]
     }
   ],
-  "timing": [],
+  "timing": [
+    {
+      "text": "If the co-contractor does not present the certificate within the month after the request, 35% of the invoice amount is withheld (law).",
+      "evidenceIds": ["e8"]
+    }
+  ],
   "quantities": [
     {
-      "text": "EUR 7,143 excl. VAT.",
-      "evidenceIds": ["e1"]
+      "text": "Law: EUR 7,143.00 or more, VAT basis not stated; the King may adjust the amount. RSZ FAQ: more than EUR 7,143 excl. VAT (conflict 25).",
+      "evidenceIds": ["e1", "e7", "e9"]
+    },
+    {
+      "text": "35% of the invoice amount where the co-contractor confirms higher debts or presents no certificate within the month (law).",
+      "evidenceIds": ["e8"]
     }
   ],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
     "The register notes the law says 'hoger dan of gelijk aan 7.143 euro' without stating VAT treatment, while this FAQ says strictly above and excl. VAT; resolve before any rule.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "LR5 improvement 2026-12-11: the condition and quantity no longer state the RSZ FAQ boundary ('hoger dan 7143 euro (excl. btw)') as the rule. The law in force, art. 30bis § 4 of the Act of 27 June 1969 (e7), reads 'hoger dan of gelijk aan 7 143,00 euro' and states no VAT basis; it is the default under D-047877e9 and both readings are shown (Q-e694eb3e conflict 25). Added the law's flow: the payer, having established from RSZ's database that it must withhold, invites the co-contractor to present the certificate, and withholds 35% of the invoice if higher debts are confirmed or no certificate comes within the month (e6, e8, e10). The earlier note asking to resolve the difference is answered by conflict 25: the company sets the value if built."
   ],
   "secondOpinions": [
     {

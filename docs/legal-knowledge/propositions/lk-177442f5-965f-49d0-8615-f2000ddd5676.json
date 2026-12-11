@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-177442f5-965f-49d0-8615-f2000ddd5676",
   "kind": "obligation",
-  "title": "Invoice withholding for social and tax debts: check co-contractors and withhold if debts exist",
+  "title": "Invoice withholding for social and tax debts: at each payment, withhold and pay over where the co-contractor has debts at the moment of payment",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -45,34 +45,169 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Opmerking: opdrachtgevers die als natuurlijke persoon uitsluitend voor privédoeleinden werken laat uitvoeren, vallen niet onder deze verplichting."
+    },
+    {
+      "id": "e5",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vermelde werken een deel of het geheel van de prijs betaalt aan een aannemer die op het ogenblik van de betaling sociale schulden heeft, is verplicht bij die betaling 35 pct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden en te storten aan voormelde Rijksdienst"
+    },
+    {
+      "id": "e6",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in deze paragraaf bedoelde inhoudingen en stortingen worden in voorkomend geval beperkt tot het bedrag van de schulden van de aannemer of onderaannemer op het ogenblik van de betaling."
+    },
+    {
+      "id": "e7",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-0092b24d6492a5a0f04cfbbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De opdrachtgever die voor de in artikel 53, eerste lid, 1°, vermelde werken, een deel of het geheel van de prijs betaalt aan een aannemer die op het ogenblik van de betaling fiscale en niet-fiscale schulden heeft, is verplicht bij die betaling 15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde, in te houden en te storten aan de door de Koning aangewezen ambtenaar volgens de door Hem bepaalde modaliteiten."
+    },
+    {
+      "id": "e8",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-ca666b97bb201a4a20e8cb9b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in dit artikel bedoelde inhoudingen en stortingen worden in voorkomend geval beperkt tot het bedrag van de schulden van de aannemer of onderaannemer op het ogenblik van de betaling."
+    },
+    {
+      "id": "e9",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "aannemer van wie, op het ogenblik van de betaling, werd vastgesteld, op basis van de [2 voor het publiek\ntoegankelijke gegevensbank bedoeld in paragraaf 4]2, dat hij sociale schulden heeft, is verplicht bij die betaling 15\npct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden\nen te storten aan het Rijksinstituut voor de sociale verzekeringen der zelfstandigen, volgens de door de Koning\nbepaalde regels."
+    },
+    {
+      "id": "e10",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-a8382f1f93e77579d87b517e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan de opdrachtgever of aannemer aan de hand van [2 de gegevens bedoeld in\nparagraaf 4]2, op elk moment nagaan of de aannemer of onderaannemer sociale schulden heeft in de zin van dit\nartikel."
+    },
+    {
+      "id": "e11",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met behulp van de voor het publiek toegankelijke gegevensbank die is opgericht door de Rijksdienst voor sociale zekerheid en die bewijskracht heeft voor de uitvoering van de"
+    },
+    {
+      "id": "e12",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "stelt de Federale Overheidsdienst Financiën een gegevensbank ter beschikking van het publiek die bewijskracht heeft voor de toepassing van de artikelen 54 en 55."
+    },
+    {
+      "id": "e13",
+      "sourceId": "recovery-code-art-58",
+      "sourceSha256": "3e8a5765676ae5604429454adf35f422a7ae1832b315b017fac57d89522972c7",
+      "passageId": "p-54dfe4105857b24085801843",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 54 en 55 zijn niet van toepassing op de opdrachtgever-natuurlijke persoon in de mate dat hij voor louter privédoeleinden de in artikel 53, eerste lid, 1°, vermelde werken laat uitvoeren."
+    },
+    {
+      "id": "e14",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-424476065e5497d5fae724d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon"
+    },
+    {
+      "id": "e15",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d12402609870d65fa559f543",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken\nuitsluitend voor privédoeleinden laat uitvoeren."
+    },
+    {
+      "id": "e16",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "waarvan alle werknemers in het bezit zijn van een geldig detacheringsbewijs, zijn de inhoudingen, bedoeld in deze paragraaf, niet van toepassing op de aan hem verschuldigde betaling."
     }
   ],
   "actor": {
-    "text": "Principals, contractors and subcontractors who carry out or have carried out the covered activities.",
-    "evidenceIds": ["e1"]
+    "text": "A principal paying a contractor, or a contractor paying a subcontractor, part or all of the price for the covered works (RSZ guidance: principals, contractors and subcontractors carrying out or having carried out the covered activities).",
+    "evidenceIds": ["e1", "e5", "e7", "e9"]
   },
   "action": {
-    "text": "Check whether their (sub)contractors have tax debts (FOD Financiën) or social debts (RSZ, PDOK/FBZB and/or RSVZ) and, if so, withhold a percentage of the invoices and pay it to the FOD Financiën account (tax) or the 'Retenue Sociale Inhoudingen' account (social).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Law: at each payment of part or all of the price, withhold and pay over a percentage of the amount owed, excluding VAT, where the co-contractor has debts at the moment of that payment: 35% for social debts, paid to RSZ (art. 30bis § 4 of the Act of 27 June 1969); 15% for tax and non-tax debts, paid to the official designated by the King (Recovery Code art. 55 §§ 1-2); 15% for self-employed social debts established at the moment of payment from RSVZ's public database, paid to RSVZ (art. 15/1 § 6 of royal decree no. 38). The public databases of RSZ and FOD Financiën have probative force (art. 30bis § 4; Recovery Code art. 55 § 5); the RSVZ text says the payer 'kan ... op elk moment nagaan'. No separate statutory duty to check was found in the archived law texts: the RSZ guidance's 'moeten nagaan' (must check) is guidance wording. RSZ guidance names the accounts: FOD Financiën's account (tax) and 'Retenue Sociale Inhoudingen' (social; see conflict 24 for the RSVZ part).",
+    "evidenceIds": ["e1", "e2", "e5", "e7", "e9", "e10", "e11", "e12"]
   },
   "conditions": [
     {
-      "text": "The (sub)contractor has social or tax debts as published.",
-      "evidenceIds": ["e2"]
+      "text": "The co-contractor has social debts (RSZ or Fund), tax and non-tax debts, or self-employed social debts at the moment of the payment; for the RSVZ part, established at that moment from RSVZ's public database.",
+      "evidenceIds": ["e2", "e5", "e7", "e9"]
     }
   ],
   "exceptions": [
     {
-      "text": "Not applicable to natural persons who have works carried out exclusively for private purposes.",
-      "evidenceIds": ["e3", "e4"]
+      "text": "Not applicable to a principal who is a natural person having the works carried out exclusively (tax part: 'louter') for private purposes (art. 30bis § 10; Recovery Code art. 58; art. 15/1 § 7 of royal decree no. 38; the RSZ guidance says the same).",
+      "evidenceIds": ["e3", "e4", "e13", "e14", "e15"]
+    },
+    {
+      "text": "Social withholding (35%) only: not applicable to the payment owed to a contractor that is an employer not established in Belgium, has no social debts in Belgium and all of whose workers hold a valid posting certificate (art. 30bis § 4).",
+      "evidenceIds": ["e16"]
     }
   ],
-  "timing": [],
-  "quantities": [],
+  "timing": [
+    {
+      "text": "The withholding and payment are made at ('bij') each payment of part or all of the price; the debt test is the moment of that payment.",
+      "evidenceIds": ["e5", "e7", "e9"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "35% (social, RSZ), 15% (tax and non-tax) and 15% (self-employed social, RSVZ) of the amount owed excluding VAT; the RSZ and tax withholdings are limited to the co-contractor's debts at the moment of payment.",
+      "evidenceIds": ["e5", "e6", "e7", "e8", "e9"]
+    }
+  ],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
-    "Second-reader check 2026-12-08: the RSZ guidance quoted here sends the whole social part, including the RSVZ 15%, to RSZ's 'Retenue Sociale Inhoudingen' account; art. 53bis/2 of the royal decree of 17 July 2024 (royal-decree-2024-07-17) says the RSVZ amount is paid only by transfer to RSVZ's bank account. Law and guidance conflict; recorded in Q-e694eb3e (conflict 24). The company settles which account it uses; Flie makes no payment."
+    "Second-reader check 2026-12-08: the RSZ guidance quoted here sends the whole social part, including the RSVZ 15%, to RSZ's 'Retenue Sociale Inhoudingen' account; art. 53bis/2 of the royal decree of 17 July 2024 (royal-decree-2024-07-17) says the RSVZ amount is paid only by transfer to RSVZ's bank account. Law and guidance conflict; recorded in Q-e694eb3e (conflict 24). The company settles which account it uses; Flie makes no payment.",
+    "LR5 improvement 2026-12-11: the obligation rested only on RSZ guidance. Added the archived law: art. 30bis § 4 of the Act of 27 June 1969 (current version), arts. 55 and 58 of the Recovery Code (in force 1 January 2020) and art. 15/1 §§ 5-7 of royal decree no. 38 (consolidated text, royal-decree-38-1967; inserted by the Programme Act of 22 December 2023, in force 1 July 2024, §§ 5-6 as amended by the Act of 30 May 2026, in force 11 June 2026). The action now states the law's trigger (debts at the moment of each payment, register Q-f4b4d169) and marks 'must check' as guidance wording, not a statutory duty. Added the posted-workers exclusion of art. 30bis § 4. The scope of 'covered works' (art. 30bis § 1; Recovery Code art. 53, 1°) is not restated here. Flie computes no withholding and makes no payment."
   ],
   "secondOpinions": [
     {
