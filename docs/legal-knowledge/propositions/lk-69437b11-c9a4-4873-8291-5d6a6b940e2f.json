@@ -78,6 +78,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "centralisateur dans lequel ils inscrivent, par taux, à la fin de chaque période de déclaration, le montant total"
+    },
+    {
+      "id": "e8",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-565de93bd89afcff39512b01",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 3. Par dérogation au paragraphe 2, 3°, les assujettis qui bénéficient du régime forfaitaire établi par"
+    },
+    {
+      "id": "e9",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-565de93bd89afcff39512b01",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l'article 56, du Code, sont dispensés de la tenue du journal."
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-e8afb582c96ff75211830508",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ou des reçus visés à l'article 22 ou la caisse enregistreuse visée au paragraphe 2, 3°, alinéa 3, doivent se"
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-d543198a6886aaa1056a9c27",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l'utilisation d'une caisse enregistreuse électronique, celle-ci devra être accessible électroniquement au siège"
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-63ff3c1f9d60238358300545",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Pour ces opérations, le ticket de caisse doit obligatoirement être délivré sous forme papier."
     }
   ],
   "actor": {
@@ -92,13 +142,26 @@
     {
       "text": "An electronic cash register with daily financial reports and tickets to customers counts as a digital receipts journal; tickets and reports carry unbroken sequence numbers.",
       "evidenceIds": ["e3", "e4", "e5"]
+    },
+    {
+      "text": "The cash ticket may be electronic or paper, except that it must be on paper for operations for which a ticket from a registered cash system (VAT Code art. 21bis § 1, first paragraph) or a note or receipt under art. 22 must be issued.",
+      "evidenceIds": ["e12"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Taxable persons under the flat-rate scheme of VAT Code art. 56 are dispensed from keeping the receipts journal (art. 14 § 3).",
+      "evidenceIds": ["e8", "e9"]
+    }
+  ],
   "timing": [
     {
       "text": "Journal and supporting documents stay at the establishment until the end of the third month after the month of closure.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Where an electronic cash register is used, it must also be at the establishment and remain electronically accessible there for the same period.",
+      "evidenceIds": ["e10", "e11"]
     }
   ],
   "quantities": [],
@@ -106,6 +169,7 @@
     "Research package rq-ea89e402a67b40f64b5d1ec7da6cc531.",
     "Source: unofficial FisconetPlus coordination of the VAT royal decrees in French (updated to the royal decree of 14 February 2026), copy hosted by a chamber of commerce; registered as a SECONDARY source extracted with gaps, not the authentic text. Version notes are the publisher's; force on 9 December 2026 was not verified against the Belgian Official Gazette.",
     "Mostly relevant to retail sales without invoice; construction services to private persons require an invoice under art. 1.",
+    "LR5 improvement 2026-12-11: added the art. 14 § 3 flat-rate dispensation, the on-site accessibility of an electronic cash register and the paper-ticket rule (review lp-d182aebca78816e92df516d1).",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -116,14 +180,5 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "975eb70d8f77d8a57cd400df3dbad8eb56e2d29891af0a73f80ce1346dcba00a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 14, § 2, 3°, of royal decree no. 1 (text from 10 January 2026) was read in full in the unofficial French FisconetPlus collection (a secondary source) and matches. It applies to a company running Flie only for sales for which it need not issue an invoice."
-  }
+  "review": null
 }
