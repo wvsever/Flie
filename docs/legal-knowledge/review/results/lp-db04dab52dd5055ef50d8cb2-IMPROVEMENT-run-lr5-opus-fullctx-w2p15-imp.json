@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db04dab52dd5055ef50d8cb2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p15-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:07:56Z",
+  "completedAt": "2026-12-11T23:10:53Z",
+  "assigned": [
+    "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+    "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+      "inputSha256": "3e5ba207be7c9f9363f7efcc38e8db40d7d93dabaaf601463910ed6170a32589",
+      "outputSha256": "6797cc61179f805111ac7526a875e2eb39b7074fd8180d21807296378fb2dce8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 30quater § 2, second paragraph, reads 'Vanaf 1 januari 2008 verhoogt de Koning ... het aantal dagen ... tot maximum 10 per kalenderjaar en per gezin': the King must raise the number of days from 1 January 2008 (to at most 10 per calendar year and family). The title presents 'up to five days a year' as the operative cap and the increase as optional ('King may raise'). Under the Act itself the 5-day figure is not the value in force after 2008; the operative number is whatever the implementing royal decree set (not archived; commonly reported as more than five). A company reading the title would refuse foster-parent absence days the worker is entitled to.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retitle, e.g. 'Foster parents: right to absence for placement-related duties; Act's 5 days a year must be raised by royal decree from 2008 (max 10 per calendar year and family); current number unknown'. State in quantities that 5 days is the Act's base figure, superseded by the implementing royal decree (unread, value UNKNOWN), and do not present 5 as the current maximum.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: art. 30quater § 2, second paragraph, reads 'Vanaf 1 januari 2008 verhoogt de Koning ... tot maximum 10 per kalenderjaar en per gezin' (must raise), while the first paragraph's 'kan ... verhogen' is the general power. Title and quantity now say the Act's 5 days is the base figure that the King must raise from 2008 to at most 10 per calendar year and family, that the current number is UNKNOWN (implementing royal decree not archived), and that 5 is not the current maximum. Added quote e5.",
+          "resolutionEvidence": ["p-feb3ba863fa5dda3151d40d2", "e2", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The record says nothing about pay during the absence, the notice to the employer (left to the King) or the separate long-term foster-parent leave of art. 30sexies; a reader may assume the absence is paid by the employer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that pay, notice and the definition of foster parent are set by the unread royal decree, and that art. 30sexies foster-parent leave is a different right.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition (e6) that notification, definitions and covered situations are left to the unread royal decree, and a limitation that pay is not stated in art. 30quater (UNKNOWN) and that art. 30sexies foster-parent leave (lk-ec9b74cb-750b-47e4-bab8-a5a86df4da33) is a separate right 'onverminderd artikel 30quater'.",
+          "resolutionEvidence": ["p-feb3ba863fa5dda3151d40d2", "e6", "p-0106a7dc2c31f62a0b3d9246"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0106a7dc2c31f62a0b3d9246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1c7894082b53cdb63c9edbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decree on foster-care absence under art. 30quater § 2 (not archived): current number of days, notice, definitions and pay remain UNKNOWN."
+      ],
+      "notes": "Modality of the 2008 increase corrected (King must raise, max 10 per calendar year and family; current number unknown); sharing quote, delegation condition, art. 30sexies and pay limitations, negative scenario added; review set to null."
+    },
+    {
+      "propositionId": "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+      "inputSha256": "33b23832c349e05ee997cbcbb0e54b6a47cda5e65f1a8220361a630ac132631c",
+      "outputSha256": "6bf3ad72fe878114ed1ad5a0b7d7562c45fdd5948426303f73cabd18f85503ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record presents the 3/1 and 7/3-day notice periods with no exceptions, and its limitations mention only that arts. 37-37/4 were not read. Other articles of the same Title VII change the rule. (1) Art. 126, second paragraph: if the student contract is not in writing as art. 123 requires, or the writing lacks the start and end dates or the work schedule (or a reference to it in the work rules), the employer is bound by the same conditions as for an open-ended contract. The short student notice periods then do not protect the employer, unless the employer proves that the missing schedule caused the student no harm. (2) Art. 126, first paragraph: without the writing or the social-security declaration, the student may end the contract at any time without notice or indemnity. Its footnote says this paragraph's in-force date is 'onbepaald', so its status needs checking. (3) Art. 127 (in force 1 Jan 2014): the first three working days are a trial period in which either party may end the contract without notice or indemnity. (4) Art. 129: after seven days of incapacity the employer may end the contract against an indemnity. A company applying the record as written to a defective student contract would give too short a notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add exceptions: art. 127 (first three working days a trial period; termination without notice or indemnity), art. 126 second paragraph (open-ended contract conditions apply to the employer when the writing or its dates/schedule are missing, unless no harm is proven) and art. 126 first paragraph (student may leave without notice where no writing/declaration; check its in-force status). Reference records lk-e53ded3a-6476-4e41-b038-181dc63802c4 and lk-de593022-dac8-4286-97ca-44c8d7b64efb. Also correct the condition: art. 37/4, first and second paragraphs, define seniority for notice; form and start of notice are in arts. 37 and 37/1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived text: art. 127 (first three working days trial period, no notice or compensation; successive trial periods prohibited), art. 126 second and third paragraphs (missing writing or dates/schedule: open-ended conditions for the employer unless no harm from the missing schedule is proven), art. 126 first paragraph (student may end without notice or compensation; footnote in force 'onbepaald', kept UNKNOWN) and art. 129 (employer may end after more than seven days of incapacity against notice-wage compensation). All four added as exceptions with quotes e4-e10, referencing lk-e53ded3a-6476-4e41-b038-181dc63802c4 and lk-de593022-dac8-4286-97ca-44c8d7b64efb in text. Condition corrected: art. 37 form/notification, art. 37/1 start on the following Monday, art. 37/4 seniority. Stale 'arts. 37-37/4 not read' limitation replaced.",
+          "resolutionEvidence": [
+            "p-c275dc6a28bdc368696469ea",
+            "p-de9dc74577365114457ab1a0",
+            "p-f219dc6de6b8fd8e22efb4ef",
+            "p-585a254d135010a63e42cefa",
+            "p-b8f90bb5e16cc97e4971b681",
+            "p-48db36317e5d7756c02bcdec"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 127 of the same Act makes the first three working days of a student contract a trial period in which either party may end the contract without notice or compensation (successive trial periods in the same function forbidden), and art. 129 lets the employer end it after more than seven days of incapacity against payment of the notice wage. Neither is mentioned. Also the condition describes art. 37/4 as 'form and start of notice'; art. 37/4 defines seniority, while art. 37/1 starts the notice on the Monday after the week of notification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add art. 127 (trial period, no notice in the first three working days) and art. 129 as exceptions, and correct the condition: art. 37 (written notice, form, nullity), art. 37/1 (notice starts on the following Monday), art. 37/4 first and second paragraphs (seniority).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as f1: arts. 127 and 129 added as exceptions and the condition on arts. 37, 37/1 and 37/4 corrected.",
+          "resolutionEvidence": [
+            "p-c275dc6a28bdc368696469ea",
+            "p-f219dc6de6b8fd8e22efb4ef",
+            "p-48db36317e5d7756c02bcdec"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17175eab05756527b42e3ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c275dc6a28bdc368696469ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9dc74577365114457ab1a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f219dc6de6b8fd8e22efb4ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585a254d135010a63e42cefa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f90bb5e16cc97e4971b681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48db36317e5d7756c02bcdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aac0d29a697e9e01706c77e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic publication of the Act of 21 February 2002 amending art. 126, first paragraph (entry into force 'onbepaald'); applicable collective agreements."
+      ],
+      "notes": "Exceptions from arts. 126, 127 and 129 added; condition on arts. 37/37/1/37/4 corrected; art. 35 noted as inference via art. 121; negative scenario added; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}
