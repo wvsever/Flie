@@ -2,7 +2,7 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-3db3431bd5b09132cc1b6cc2`
+Batch identity: `rb-51373afcfa08b48487b1122d`
 Packages: 10. Research priority: Actionable signals.
 
 Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
@@ -295,12 +295,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-4d2b8480199f8060be72c62f`
 - `p-9c0a48dea3c8b4e60ca5f684`
 
-## rq-db28d96c1393173c9e463e27164bf988
+## rq-63e5c7caf0b973640110508eb575bc3b
 
 - Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
 - Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 118
+- Passages: 20; candidate signals: 136
 
 Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
 
@@ -325,3 +325,4 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-09aa98f04c9dd97d8aa7831d`
 - `p-67426db2aef2b4c8e205bb1f`
 - `p-3f51cda80debefbb7ace5494`
+- `p-15b0af575a7949d5c2d6b786`
