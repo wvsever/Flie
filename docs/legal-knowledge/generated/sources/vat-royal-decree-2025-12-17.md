@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/vat-royal-decree-2025-12-17.html)
 
+Explicit source-ID mentions in regulatory register: [REG-019a5498-2f02-43db-8529-6529811af2ee](../topics/reg-019a5498-2f02-43db-8529-6529811af2ee.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |

@@ -1282,6 +1282,49 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2',
   },
   {
+    id: 'judicial-code-part-1-general-principles-1967',
+    title:
+      'Judicial Code, Part I: general principles (arts. 1 to 57, incl. service of documents and time limits, arts. 32 to 57), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101052/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'cf352a4102d2b9a7d2eaf430dc5685a79d6e0f9e403100a502ddc42bae4d0166',
+  },
+  {
+    id: 'judicial-code-part-3-competence-1967',
+    title:
+      'Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101054/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1',
+  },
+  {
+    id: 'judicial-code-part-6-arbitration-1967',
+    title: 'Judicial Code, Part VI: arbitration (arts. 1676 to 1723), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101057/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'ccb9ed65dd3c4a95429e935f58af9bae5997be552a351aa7cb9b79635cfb9d71',
+  },
+  {
+    id: 'judicial-code-part-7-mediation-1967',
+    title:
+      'Judicial Code, Part VII: mediation (arts. 1723/1 to 1737, inserted by the Act of 21 February 2005), Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1967/10/10/1967101063/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '1b271345241943e356aa8ab2df33ae1e10ea2b9cceab2ed0def71b7f5368c395',
+  },
+  {
     id: 'epidemic-emergency-police-measures-act-2021-08-14',
     title:
       'Act of 14 August 2021 on administrative police measures during an epidemic emergency (Pandemic Act), Justel consolidated text',
@@ -2138,6 +2181,39 @@ const SOURCES: readonly LegalSource[] = [
     authority: 'LEGISLATION',
     status: 'VERIFIED',
     sha256: '010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d',
+  },
+  {
+    id: 'civil-code-1804-limitation-part',
+    title:
+      'Old Civil Code, Book III titles XIV to XX (arts. 2011 to 2281), incl. limitation and its interruption (arts. 2219 et seq., 2244, 2262bis), art. 2270 ten-year discharge of architects and contractors and art. 2277ter, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1804/03/21/1804032155/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '175f1dc833a95b357dfdc85e45be0dcaed3394805d8aba06a3075b88a799dc02',
+  },
+  {
+    id: 'civil-code-book-3-property-2020',
+    title:
+      'Civil Code Book 3 (property), Act of 4 February 2020, consolidated, incl. neighbour nuisance (art. 3.101), servitudes and views',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2020/02/04/2020A20347/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732',
+  },
+  {
+    id: 'civil-code-book-3-act-2020-02-04',
+    title:
+      'Act of 4 February 2020 introducing Book 3 property of the Civil Code (Gazette 17 March 2020), Justel text of the Act',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2020/02/04/2020020347/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '0d762161c97dc94d9e257c14bd710961ff1103f07c0f1053a0832d15e78a5eb7',
   },
   {
     id: 'vat-rates-royal-decree-20-1970',
@@ -11072,8 +11148,9 @@ const SOURCES: readonly LegalSource[] = [
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553446',
     how: 'fetch',
     authority: 'LEGISLATION',
-    status: 'FUTURE_EFFECTIVE',
+    status: 'VERIFIED',
     effectiveFrom: '2026-12-11',
+    effectiveTo: '2026-12-11',
     ext: 'json',
     sha256: 'aba42d1b1c19b1c185b6d8a49b3f4c93b778e4799cfd8c8d6742d8bf2a4abcea',
   },
@@ -11656,6 +11733,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '0e553316644fc85783afe5656a90cdcbf732c3f7d3308c2f8c71846113006ccc',
   },
   {
+    id: 'flemish-road-signs-dimensions-amendment-ministerial-decree-2021-04-09',
+    title:
+      'Flemish ministerial decree of 9 April 2021 amending various provisions of the ministerial decree of 11 October 1976 on the minimum dimensions and special placement conditions of road signs (numac 2021031392, Gazette 21 May 2021, in force 31 May 2021), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1035572/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'ecd8e011ad029ae378dd764c7de84e1003d356c1e0ce7a16f2224f1b20fae848',
+  },
+  {
     id: 'road-discs-ministerial-decree-1975-12-01',
     title:
       'Ministerial decree of 1 December 1975 setting the characteristics of certain discs, markings and plates prescribed by the road traffic regulation (parking disc), Justel text',
@@ -11676,6 +11764,28 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'pdf',
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
+  },
+  {
+    id: 'walloon-premiums-ministerial-decree-2026-09-24-2023-amendment',
+    title:
+      'Walloon ministerial decree of 24 September 2026 amending the ministerial decree of 29 June 2023 on the premiums for an audit, works follow-up reports and energy-saving and renovation investments in a dwelling',
+    url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007081',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '87f183591758d2979165c5025f5030cd2b71f0fb0301ab936f8b9ebe8eb794fe',
+  },
+  {
+    id: 'walloon-audit-work-packages-ministerial-decree-2026-09-24',
+    title:
+      'Walloon ministerial decree of 24 September 2026 amending the ministerial decree of 29 June 2023 on the ranking principles of the work packages in a dwelling audit',
+    url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007082',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c028d876d3274a3fbf4b2c874ae1e3ab93fa048009ea719d819ee9a5ca61c231',
   },
   {
     id: 'vat-code-art-19',

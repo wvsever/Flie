@@ -1,8 +1,8 @@
-# Reviewer brief (LR5, policy 2.0.0)
+# Reviewer brief (LR5, policy 2.1.0)
 
 [Back to review index](../README.md) · [Protocol](../review-protocol.md)
 
-You are a REVIEWER session of the legal review factory. The orchestrator gives you: your `sessionId`, your model family, the package ID, the base commit, the bundle file and the result file path. You write that one result file and nothing else: no proposition edits, no commits.
+You are a REVIEWER session of the legal review factory. GPT-6.2 sessions are externally assigned; use a genuine session identifier, the actual policy version and only checks that were run. Do not review a digest you authored or edited, or claim blindness if prior conclusions were seen. The orchestrator gives you: your `sessionId`, your model family, the package ID, the base commit, the bundle file and the result file path. Write only a private session-specific staging result: no proposition edits, no commits. The orchestrator owns final publication. Never open or write the published result path, even to repair formatting.
 
 **Blindness.** Do not run `legal-factory.py metrics`, `record` or `legal-pilot.py`: they print other reviewers' conclusions. Do not open `docs/legal-knowledge/review/results/`, `docs/legal-knowledge/research-results/` or `docs/legal-knowledge/review/pilot/`, and do not read the `review` or `secondOpinions` fields of the propositions under review. The bundle (made by `scripts/legal-review-package.py`) leaves them out. Set `attestation.blind` to `true` only if this held.
 
@@ -13,15 +13,15 @@ You are a REVIEWER session of the legal review factory. The orchestrator gives y
 **Result file** (protocol 1.1.0), one per package, at the path given:
 
 ```json
-{"schemaVersion":"1.1.0","protocolVersion":"1.1.0","policyVersion":"2.0.0","packageId":"lp-…","phase":"INITIAL_REVIEW|FINAL_REVIEW",
- "actor":{"role":"REVIEWER","family":"Opus|Sonnet","sessionId":"…","assignedBy":"run-lr5-orchestrator"},
+{"schemaVersion":"1.1.0","protocolVersion":"1.1.0","policyVersion":"2.1.0","packageId":"lp-…","phase":"INITIAL_REVIEW|FINAL_REVIEW",
+ "actor":{"role":"REVIEWER","family":"Opus|Sonnet|GPT-6.2","sessionId":"…","assignedBy":"run-lr5-orchestrator"},
  "baseCommit":"<40 hex>","startedAt":"<date -u +%Y-%m-%dT%H:%M:%SZ>","completedAt":"…","assigned":["lk-…"],
  "items":[{"propositionId":"lk-…","inputSha256":"<bundle>","digestVersion":"2","disposition":"PASS",
    "findings":[{"id":"f1","code":"EXCEPTIONS","severity":"MAJOR","path":"/exceptions","explanation":"…","resolution":"OPEN","evidenceIds":["e1"],"proposedCorrection":"…","rootCause":"MISSING_CONTEXT"}],
    "passages":[{"passageId":"p-…","outcome":"YIELDED_CLAIMS|CONTEXT_ONLY|NO_RELEVANT_CLAIM|DUPLICATE|BLOCKED"}],
    "dependencyDigests":{"lk-…":"<bundle, only if the bundle lists any>"},
    "unreadSources":["…"],
-   "attestation":{"propositionSha256":"<= inputSha256>","policyVersion":"2.0.0","evidenceRead":true,"contextRead":true,"applicability":"CONFIRMED|NOT_APPLICABLE|NOT_CHECKED","applicabilityBasis":"one sentence","blind":true},
+   "attestation":{"propositionSha256":"<= inputSha256>","policyVersion":"2.1.0","evidenceRead":true,"contextRead":true,"applicability":"CONFIRMED|NOT_APPLICABLE|NOT_CHECKED","applicabilityBasis":"one sentence","blind":true},
    "notes":"short"}],
  "blocked":[],
  "checks":[{"command":"python3 scripts/legal-review.py check --blind","result":"PASS|FAIL","kind":"EVIDENCE","seconds":0},
@@ -36,3 +36,5 @@ Run the two checks once and record what they actually returned; never assume PAS
 **Formatting.** Format every JSON file you write or edit with `npx --yes prettier@3.10.1 --write <file>`; CI checks it.
 
 **Lean bundle.** A bundle made with `--lean` prints each record as one line of JSON without empty fields or evidence source hashes, lists each record's passages by ID, and prints every passage once under **Passages** at the end. A missing empty field or hash is not a finding. In a lean wave the orchestrator formats the result file, so skip the prettier step.
+
+**Publication.** For both normal reviews and trials, the orchestrator assigns an isolated staging path and a unique final path containing the session ID. After formatting, validate the staged result in isolation; publish it once using `python3 scripts/legal-publish-result.py STAGING DESTINATION --package PACKAGE --phase PHASE --session SESSION`. The destination parent must exist. A collision is a failed publication, not permission to overwrite: quarantine the attempt, investigate possible loss of blindness, and assign a new session if necessary. Only the orchestrator publishes; the script does not itself enforce filesystem access isolation. Never promote trial results into the mandatory gate.

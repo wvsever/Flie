@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-32225c9f-2db2-48a1-b677-5d8d2dccafc0",
   "kind": "obligation",
   "title": "Central heating appliances decree, art. 13, § 5 and art. 15, § 6: whoever maintains a gas or liquid-fuel central heating appliance holds a recognition as gas or liquid-fuel technician, and whoever draws up and hands over an inspection report, cleaning or combustion certificate for such an appliance must hold the recognition at the moment of issue; by exception, a chimney sweep, who needs only competence and no recognition under this decree, may clean and check the flue and draw up the cleaning certificate for that part",
@@ -138,7 +138,9 @@
     "Art. 15, § 6 refers to 'een erkenning als vermeld in hoofdstuk IV', but chapter IV is headed as the obligations of the inspecting and maintaining person and the recognitions themselves are in VLAREL; the reference was not resolved.",
     "The recognition is personal to the technician; whether an employer company needs its own registration or recognition is not stated in this decree. A company tool may record a technician's recognition number and expiry as entered by the company, but must not claim the recognition is valid. Recognition of technicians (categories, levels GI and GII, conditions, training, validity and withdrawal) is governed by VLAREL (decree of 19 November 2010), which this proposition does not read; arts. 16 to 30 of this decree (the former recognition chapters V and VI) appear only as '...' in the archived text.",
     "LR5 improvement 2026-12-11: the chimney-sweep exception added from the same paragraphs (art. 13, § 5, second paragraph, e7; art. 15, § 6, second paragraph, e8; art. 8, 4°, e9; definition art. 2, 37°, e10); the title no longer reads as if a sweep's flue cleaning certificate needs the technician recognition. Raised by both reviews.",
-    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions.",
+    "Independent correction 2026-12-11 (GPT-6.2): revised research only; independent final-digest review required.",
+    "Negative scenario: where required flue cleaning was performed by another person and certificate has not been presented, recognition alone does not permit maintenance to start. Do not duplicate the linked claim or impose it where flue cleaning is not required."
   ],
   "secondOpinions": [
     {
@@ -148,5 +150,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-2183b719-5e3f-4007-911a-286df4e5f530",
+      "evidenceIds": ["e7", "e9"],
+      "note": "Where flue cleaning and checking is required and not personally performed by technician, the existing proposition owns the prerequisite of presenting the cleaning certificate before maintenance starts."
+    }
+  ]
 }

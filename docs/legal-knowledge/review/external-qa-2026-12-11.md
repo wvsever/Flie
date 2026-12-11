@@ -1,20 +1,55 @@
-# External QA corrections — 11 December 2026
+# External QA reconciliation — 11 December 2026
 
-Base: `d3ae8d13720da101ef630f43908a656a9d87c664`. Draft only, not a factory result. GPT-6.2 is not an allowed actor family in review-result schema 1.1.0; no invented Opus/Sonnet session, no review attestation, no claim of passing factory checks. Existing results remain immutable. Before applying to main, obtain an exclusive improver lease, rebase or reconstruct against latest main, record genuine authorized improvement input/output digests, run evidence/graph/guard and regenerate navigation with `python3 scripts/legal-factory.py navindex`. Independently re-review all changed digests and successor records. Do not merge this draft as-is if the guard rejects it.
+[Back to review index](README.md) · [Earlier spot-check](follow-up-2026-12-11.md) · [Seven-record follow-up](independent-followup-2026-12-11.md)
 
-## Changes
+Current inspected main: `8e33fbe0ef5e89bf6dc7f04818d4f0c55dd11a0f`. Original draft: `9eef30205e8fde330086835821906f3d692f3b33` (preserved in PR history). GPT-6.2 is now recognized under review policy 2.1.0 (PR #227). This page is a non-blind QA handoff, not a factory result, an independent final review or a readiness decision.
 
-- lk-0002198c-1858-4b39-aae4-e1b225b203d6: historical compound record retained as SPLIT; nine draft successors separate Book IX duties from GPSR scope and obligations. Source: archived economic-law-code-2013 art. IX.8 and eu-gpsr-regulation-2023-988 arts. 2, 3, 9, 12; official EUR-Lex https://eur-lex.europa.eu/eli/reg/2023/988. Check other indexed propositions for overlapping claims, sample testing in §2, exact Article 12 trigger, full Article 2 exceptions and sector-specific construction-product law before final review.
-- lk-000ce0a7-da59-44f1-bef6-44afa214abb7: original archived art. I.4-25 §2 confirms 12-month first assessment; I.4-32 §§2–5 and I.4-33 §1 confirm the missing triggers and powers. New evidence from the archive, Annex I.4-5 dependency on lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1. Review cleared, historic second opinions retained. Further atomic split should follow provision inventory; Annex table remains partial.
-- lk-00105970-1905-4e15-979b-9894e588b6ca: Article 37(4) structured unresolved reference; no existing target for the trigger was confirmed in the navigation index. Locate or author a source-backed target, including six exceptions and Art. 37(8), then resolve the edge. Prior formal review cleared for the changed revision.
-- lk-00229757-866c-4d48-a32f-7686e41437c6: administrative confirmation of 30 October 2026 noted separately from binding commencement instrument. No statutory date or runtime default changed.
+## Reconciliation
 
-## Provision coverage acceptance plan (not yet implemented)
+All four original draft records have newer versions on main. Preserve these byte-for-byte; none of their formal reviews is currently recorded. The original nine proposed split successors are withdrawn from the PR's net changes: necessity and absence of duplicate coverage have not been independently established. The prior draft's evidence IDs also overlap newer evidence IDs, especially e11/e12 for health reporting and REACH e2. Do not copy draft JSON over the current records. No new proposition, result or approval is published by this PR.
 
-Existing coverage tooling classifies a passage as WITH_PROPOSITIONS even when only one claim is extracted. Keep that metric as **passage touched**, not **provision complete**. Add a separate, revision-bound audit per source and provision/subdivision, with source hash, legal version, stable passage locator, enumerated material claims, disposition (COVERED, NO_RELEVANT_CLAIM, DUPLICATE_HISTORICAL, BLOCKED, UNKNOWN), exact proposition IDs and digests, rationale and independent reviewer identity. Distinguish partial coverage from complete; unknown/blocked must never count as complete. Use a coverage package separate from the existing proposition review; a proposition can be semantically correct even when its provision remains incomplete.
+| Current proposition | Verified change on main | Remaining work |
+|---|---|---|
+| [Book IX / GPSR](../propositions/lk-0002198c-1858-4b39-aae4-e1b225b203d6.json) | Belgian residual scope, GPSR art. 2 exclusions, exact art. 12(3) trigger and art. 9(3) retention start added | Verify foreseeable consumer use (art. 3(1)), reconcile stale limitation, distinguish non-exemption and actor-specific duties; duplicate search before any split |
+| [Health surveillance](../propositions/lk-000ce0a7-da59-44f1-bef6-44afa214abb7.json) | Annual reporting evidence fragments added; highest frequency stated | Verify first 12-month assessment, abnormal-results procedure, inspector powers, additional examinations, health-condition trigger and existing annex target |
+| [REACH Annex XII](../propositions/lk-00105970-1905-4e15-979b-9894e588b6ca.json) | Art. 37(4) trigger and six exemptions now recorded with evidence | Verify exact quantity basis and material dependency; keep report trigger distinct from Step 2 and Art. 38 |
+| [RSVZ § 5](../propositions/lk-00229757-866c-4d48-a32f-7686e41437c6.json) | Official administrative date distinguished from binding commencement; private-purpose exception and dependency retained | Existing missing-text question for binding commencement and service contract remains open; no new semantic defect established |
 
-Acceptance: a synthetic Article with five duties and one cited proposition is PARTIAL, not complete; a changed source or linked digest makes the audit stale; missing annexes and cross-referenced exceptions remain BLOCKED; duplicate dispositions require a valid target; report separately on P0/P1 priority, uncovered claims and independent coverage review, and never inflate the denominator through splitting. Roll out first to safety and withholding, compare against independent manual provision inventory, then consider making the new gate mandatory under a versioned policy. Existing policy and formal readiness are not changed by this draft.
+Git blob identifiers (not factory proposition digests), in row order: `ec3f3e36cbca8543b4334037aa5dbc6a9d48565e`, `346eb2ed0b657628ef95e34f73c7701db29bfdc4`, `886ecafa5854cf0dadb3db6466adb976e8260683`, `a72aa07a6012b413f7b66167c11e7c43ac28181d`. Recompute actual factory digests before assignments.
 
-## Checks
+## Remaining source-backed checks
 
-JSON assembled and parsed in the connector workflow only. Repository Python validator, evidence exactness, guard, generated navigation and CI not run here. Do not claim a ready status or professional legal validation.
+### Book IX and GPSR — scope and atomicity
+
+Current conditions already include Art. 2 sector-specific and harmonisation exclusions. The older limitation still describes the worker-only and consumer distinction too broadly. Read archived `eu-gpsr-regulation-2023-988` Art. 3(1), passage `p-3da133a76294cf5c57e173ae`: its product definition includes goods supplied in the course of a service and goods reasonably foreseeable to be used by consumers despite not being intended for them. Distinguish the service itself from a product supplied during it. Verify the actual Belgian residual scope in IX.1 and any later alignment legislation. The warning-not-an-exemption statement belongs with the producer duty, not an exception. Inventory existing actor-specific records before proposing any successor. Use existing claims for Art. 9 and Art. 12 when possible; do not make a nine-record split merely to increase count. Test professional-only, foreseeable consumer use, service-supplied goods, harmonised construction products and the non-exemption.
+
+### Health surveillance — priority follow-up
+
+Retain current e11/e12 annual reporting fragments (Art. I.4-32 § 6). Do not assign those IDs to the first-assessment rule. In archived `wellbeing-at-work-code-2017`, inspect the following passages with their full surrounding conditions; draft readings need exact quotation validation and the current legal version checked:
+
+- `p-3d60d2d9bd035017904681f4`, I.4-25 § 2: workers subject to prior assessment are assessed again after 12 months; subsequent frequency follows risk and Annex I.4-5. Do not make a universal annual interval.
+- `p-0cdaf297960b780ba2c8398b`, I.4-32 §§ 2–5: unusual supplementary results trigger contact with the worker; consent is needed to consult the treating physician; verify assessment of same-risk workers, temporary increase until risk controlled, signed reasons, inspector power over supplementary examination content/timing and additional examination for an occupational disorder not sufficiently diagnosable under I.4-27.
+- `p-46c0052a3dd4d3e67ad3d1b2`, I.4-33: physician proposes measures when the worker's health requires them. Preserve collective committee notification and individual-measure procedure.
+- Existing [Annex I.4-5 record](../propositions/lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1.json) covers some frequencies; it explicitly does not cover the whole table. Replace the stale implication that no annex research exists with a partial-coverage statement. Verify a material dependency on that record with exact evidence before binding the edge; no automatic due-date calculation from a partial table.
+
+Acceptance: first assessment versus subsequent interval; overlapping risks; abnormal result; worker consent; temporary increase and inspector adaptation; measures when health requires; annual global report versus worker examination; uncovered annex risk.
+
+### REACH — dependency, not duplicate growth
+
+Keep Annex XII Step 2 atomic. Art. 37(4) passages `p-e5eba2ac8f73340b35fe4a69` and `p-3ab8c8c096a20fac97f8fd66` in the archived REACH text cover trigger and exemptions; Art. 37(8) limits scope for human-health risks. The current record includes the six exemptions; an exact reviewed dependency target is not established. Check existing records before any new claim and verify Art. 38 reporting separately. Test covered/exempt/uncovered uses, total annual amount at the one-tonne boundary, sufficient versus insufficient information. Missing dependency remains unresolved rather than an invented edge.
+
+### RSVZ — bounded, no duplicate work
+
+The current proposition correctly distinguishes a § 5 entitlement from § 6 withholding, has the § 7 private-purpose exception and a material link to the public listing. The [RSVZ guidance](https://www.rsvz.be/nl/inhoudingsplicht-het-sociaal-statuut-van-de-zelfstandigen) date of 30 October 2026 is not itself a binding commencement instrument. Route that existing open question to the source acquisition owner, not to a new proposition. Test private principal, business, payment-time status and unknown or failed check.
+
+## Orchestrator acceptance and publication
+
+Assign remaining semantic findings to the current exclusive improver (or claim a pinned package using the authoritative ledger). The example shared ledger branch could not be read from this connector; absence of a readable ledger does not establish that work is unclaimed. Never write a proposition outside the current claim. Recompute digest and dependency bindings, preserve immutable results and historical opinions, and publish genuine improvement results through the current create-only publication workflow. Run format, evidence, graph, guard and generated-index checks. Obtain independent final review under policy 2.1.0; this GPT-6.2 session has seen prior findings and authored the original draft, so cannot attest a blind or independent final review of its corrections. No new IDs unless verified legal coverage gaps require them. No executable rule.
+
+## Deferred coverage metric
+
+A separate provision-level audit may eventually distinguish passage touched from every material claim covered. This is a proposed design only: do not expand the corpus or weaken readiness to satisfy a coverage metric. Test partial coverage (one of five duties), stale source/digest, blocked annexes, valid duplicate target and independent audit. Do not implement as part of this stabilization PR.
+
+## Checks and boundaries
+
+Compared all four current Git blobs against the original draft; current versions preserved. The net change is documentation only, with no proposition or immutable result rewritten. Full local evidence/graph/guard checks and independent reviews were not run in this connector environment. The earlier failed CI reported JSON formatting in 13 draft files; those files are no longer included in the net change. The new documentation CI must pass before merge.
