@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b7ea09ba-8318-48e7-a754-e26b7217269c",
   "kind": "threshold",
   "title": "Revision clauses for tax changes, unforeseeable circumstances and suspensions in public contracts (royal decree of 14 January 2013, arts. 38/8, 38/9, 38/10 and 38/12): the documents contain revision clauses (applying by law if absent) for changes in Belgian levies that take effect after the tenth day before the offer deadline and are not in the price formula; for disruption of the contractual balance to the contractor's disadvantage or advantage by unforeseeable, unavoidable circumstances foreign to the authority, revision is an extension or reduction of the term or, for a very significant disadvantage or advantage (at least 2.5 percent of the initial amount for works, reached in any case at EUR 175,000, 225,000 or 300,000 for larger price-based contracts; 15 percent for other supplies and services), another revision or termination; and the contractor is entitled to damages for suspensions ordered by the authority exceeding in total one twentieth of the performance period and at least ten working or fifteen calendar days, within the period and not due to adverse weather or other circumstances foreign to the authority",
@@ -269,7 +269,8 @@
     "For Flie: bad-weather days or interruptions recorded in Flie (for example under temporary unemployment for weather) are internal records; they could support a company's own notice, but Flie does not decide whether a revision or damages claim exists.",
     "The fixed amounts of EUR 175,000 to 300,000 apply only to contracts with an initial amount above EUR 7,500,000; annex 1 (the services treated like works) was not read. Where levies fall there is no revision if the contractor proves it paid them at the old rate (art. 38/8, fourth paragraph). Art. 9 § 4 lets the contract documents derogate from arts. 38/9 §§ 1 to 3 and 38/10 §§ 1 to 3 in duly justified cases; art. 9 § 1, 3° forbids derogation from arts. 38/8, 38/9 § 4, 38/10 § 4 and 38/12.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "LR5 improvement 2026-12-11: both reviews (EXCEPTIONS/ATOMICITY, MINOR): the precaution duty is an obligation tied to a suspension under an art. 38/12 § 2 clause, not an exception to the other revision clauses; moved from exceptions to the action with that condition. The suggested split per article (38/8; 38/9 and 38/10; 38/12) is left open."
+    "LR5 improvement 2026-12-11: both reviews (EXCEPTIONS/ATOMICITY, MINOR): the precaution duty is an obligation tied to a suspension under an art. 38/12 § 2 clause, not an exception to the other revision clauses; moved from exceptions to the action with that condition. The suggested split per article (38/8; 38/9 and 38/10; 38/12) is left open.",
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i90): split into four atomic successors, one per revision clause, after an LR5 review found the clauses have different triggers, beneficiaries and evidence and that the notice and forfeiture conditions of arts. 38/14 to 38/17 were missing: lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe (art. 38/8, levies; with art. 38/16), lk-306e94a6-e482-4039-a632-31be86721819 (art. 38/9, contractor's disadvantage; with arts. 38/14 to 38/16), lk-eea43022-0549-48d6-aec3-b0556794821f (art. 38/10, contractor's advantage; with arts. 38/14, 38/15 and 38/17) and lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8 (art. 38/12, suspensions; with arts. 38/14 and 38/16). Each successor quotes the notice and forfeiture conditions that apply to its clause and depends on lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c, which records arts. 38/14 to 38/17 in full. This record keeps its text, evidence and history unchanged otherwise; read the successors for the current rule."
   ],
   "secondOpinions": [
     {
@@ -279,5 +280,15 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining four revision clauses of the royal decree of 14 January 2013 (arts. 38/8, 38/9, 38/10 and 38/12) with different triggers, beneficiaries and evidence, and omitting the notice and forfeiture conditions of arts. 38/14 to 38/17; LR5 review (ATOMICITY and CONDITIONS, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe",
+      "lk-306e94a6-e482-4039-a632-31be86721819",
+      "lk-eea43022-0549-48d6-aec3-b0556794821f",
+      "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8"
+    ]
+  }
 }
