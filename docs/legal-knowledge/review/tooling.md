@@ -81,3 +81,15 @@ The summary also groups runs by variant and role, with tokens per handed-over re
 ### Exclusive result publication
 
 Assign a unique session ID and destination for every gate or trial run. Give each worker a session-private scratch path; format and validate the scratch JSON before publishing with `python3 scripts/legal-publish-result.py SCRATCH ASSIGNED_PATH`. The publisher checks the result schema, filename identity and timestamps, then publishes atomically without replacing an existing file. A collision is a failed publication, not permission to overwrite. Quarantine an invalid run outside the gate and use a new session/path for any retry; preserve the published history. A filesystem that does not support hard links fails closed. This addresses local same-path overwrite risk; the git guard separately detects committed-history rewrites. The orchestrator must actually use this workflow; the helper cannot prevent direct writes by a worker that bypasses it.
+
+## Findings-only improvement routing
+
+After the standard independent reviews are committed, generate a read-only routing manifest for a pinned package:
+
+```bash
+python3 scripts/legal-factory.py improvement-plan --queue QUEUE.json --package PACKAGE_ID --output plan.json
+```
+
+Use the manifest's `packages` as the input to the existing claim and bundle commands. An empty list means no improvement session is needed. The manifest accounts for every original member: IMPROVE (any current review finding or explicit follow-up), NO_EDIT (current readiness gate passed, no findings), RECHECK (missing/stale review, changed digest, blocker or failed/uncomputed structural or graph validation), EXCLUDED (historical or rejected). RECHECK remains outstanding and must be investigated or requeued; EXCLUDED remains visible in population reconciliation. Pass explicit trial or source follow-up IDs using `--follow-up ID...` on the same package and provide their evidence to the improver. No findings-only routing changes the standard review gates, marks a review passed, or writes a proposition. Review the current manifest before dispatch, hold an exclusive lease for the improvement subset, and revalidate changed digests and dependencies before merge. Do not copy previous attestations to a changed digest. If an additional affected proposition needs editing, expand the claimed scope explicitly before editing it. The original package is not complete merely because the improvement subset is empty.
+
+This optimization targets the 423 of 1,055 improver items that previously had no finding and came back unchanged ([cost trial](cost-trial-2026-12-11.md)). Actual savings remain unmeasured; keep the two standard semantic gate reviews unchanged.

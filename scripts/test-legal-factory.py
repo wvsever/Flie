@@ -864,5 +864,65 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(self.load(1)["review"]["registerId"], REG1)
 
 
+class ImprovementRoutingTests(unittest.TestCase):
+    def make(self):
+        members = [{"id": pid(n), "digest": "a" * 64} for n in range(1, 10)]
+        rec = {"digest": "a" * 64, "lifecycle": "ACTIVE", "status": "PROPOSED",
+               "structural": "PASS", "graph": "PASS", "sourceDrift": [],
+               "ready": True, "reasons": []}
+        records = {m["id"]: dict(rec) for m in members}
+        records[pid(3)]["ready"] = False
+        records[pid(4)]["digest"] = "b" * 64
+        records[pid(5)]["structural"] = "NOT_VALIDATED"
+        records[pid(6)]["status"] = "REJECTED"
+        records[pid(9)]["ready"] = False
+        review = {"phase": "INITIAL_REVIEW", "items": [
+            {"propositionId": pid(n), "inputSha256": "a" * 64,
+             "disposition": "PASS", "findings": [{"id": "f1"}] if n == 2 else []}
+            for n in (1, 2, 4, 5, 6, 8)
+        ] + [{"propositionId": pid(9), "inputSha256": "b" * 64,
+              "disposition": "CORRECT", "findings": [{"id": "f2"}]}],
+                  "blocked": [{"propositionId": pid(7), "reason": "missing source"}]}
+        return ({"records": records, "results": [("review.json", review)], "resultErrors": [],
+                 "baseCommit": "c" * 40}, {"packageId": "lp-" + "0" * 24, "members": members})
+
+    def test_routes_without_silently_discarding_records(self):
+        from legalfactory import improvement
+        snap, package = self.make()
+        result = improvement.plan(snap, package, [pid(8)])
+        self.assertEqual([i["route"] for i in result["items"]],
+                         ["NO_EDIT", "IMPROVE", "RECHECK", "RECHECK", "RECHECK",
+                          "EXCLUDED", "RECHECK", "IMPROVE", "RECHECK"])
+        self.assertEqual(result["counts"], {"IMPROVE": 2, "NO_EDIT": 1, "RECHECK": 5, "EXCLUDED": 1})
+        self.assertEqual([m["id"] for m in result["packages"][0]["members"]], [pid(2), pid(8)])
+        self.assertEqual(result, improvement.plan(snap, package, [pid(8)]))
+
+    def test_clean_pass_does_not_create_an_improvement_package(self):
+        from legalfactory import improvement
+        snap, package = self.make()
+        package["members"] = package["members"][:1]
+        result = improvement.plan(snap, package)
+        self.assertEqual(result["counts"]["NO_EDIT"], 1)
+        self.assertEqual(result["packages"], [])
+
+    def test_conflicting_nonpass_and_missing_result_never_skip(self):
+        from legalfactory import improvement
+        snap, package = self.make()
+        snap["results"][0][1]["items"].append({"propositionId": pid(1), "inputSha256": "a" * 64,
+                                              "disposition": "INCOMPLETE", "findings": []})
+        self.assertEqual(improvement.plan(snap, package)["items"][0]["route"], "RECHECK")
+        snap["results"] = []
+        self.assertEqual(improvement.plan(snap, package)["items"][0]["route"], "RECHECK")
+
+    def test_invalid_inputs_fail_closed(self):
+        from legalfactory import improvement
+        snap, package = self.make()
+        with self.assertRaises(ValueError):
+            improvement.plan(snap, package, [pid(10)])
+        snap["resultErrors"] = [{"file": "bad.json"}]
+        with self.assertRaises(ValueError):
+            improvement.plan(snap, package)
+
+
 if __name__ == "__main__":
     unittest.main()

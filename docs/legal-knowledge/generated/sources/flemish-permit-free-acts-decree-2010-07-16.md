@@ -13,6 +13,8 @@
 
 [Original archived file](../../../../legal-sources/flemish-permit-free-acts-decree-2010-07-16.html)
 
+Explicit source-ID mentions in regulatory register: [REG-21d350fa-36ce-433c-9ee8-9e67afa27362](../topics/reg-21d350fa-36ce-433c-9ee8-9e67afa27362.md)
+
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
