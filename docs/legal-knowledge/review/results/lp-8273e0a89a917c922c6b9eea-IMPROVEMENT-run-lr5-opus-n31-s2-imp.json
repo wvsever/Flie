@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8273e0a89a917c922c6b9eea",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-s2-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "52488c019e30c2dc1b2eb304e60c920b7d597d09",
+  "startedAt": "2026-12-11T16:41:30Z",
+  "completedAt": "2026-12-11T16:47:25Z",
+  "assigned": [
+    "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+    "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+    "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+    "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+    "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+    "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+      "inputSha256": "0812d9ab92e7a55171a5b3d7d5c6381955e1b85aa7d56028471df0c9e5369951",
+      "outputSha256": "7be50fad5719865d85c90c4902f5365b7a5ffc9705e26f40cc48d72e50854b59",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "[Opus b f1] The limitation describes art. 132 as having 'a version dated 6 December 2026 in the archive's future list' that was not researched. In the archive that version (Codex 1505144) has StartDatumConditie 'SpecifiedDate' and start 2026-12-06, and the preceding version 1248663 ends 2026-12-05, so by publisher metadata it is the version applicable at the review date (11 December 2026), not a future one. Its new third paragraph of § 1 places the remediation duty jointly on the water-bottom manager and the art. 22 person(s) where only part of the contamination's origin is established (with an OVAM distribution key), which the note does not mention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Reword the art. 132 note: by publisher metadata art. 132 version 1505144 applies from 6 December 2026 (SpecifiedDate; previous version ended 5 December 2026); its § 1 second paragraph places the duty on the art. 22 person where the land of origin is established, and its third paragraph makes the duty joint between the water-bottom manager and the art. 22 person(s) where only part of the origin is established; not researched further here.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Rewrote the art. 132 note: version 1505144 (p-d9dc8fd43804ca0f0b80fb8f) is dated from 6 December 2026 with start condition 'SpecifiedDate' and the previous version 1248663 ends 5 December 2026, so it applies from that date by publisher metadata; added its second, third and fourth paragraphs (art. 22 person where the land of origin is traced; joint duty with the water-bottom manager where only part is traced, distribution key appealable under arts. 153-155). Dated limitation added.",
+          "resolutionEvidence": [
+            "p-d9dc8fd43804ca0f0b80fb8f",
+            "p-b6c694d82076f69c07dc71f9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9dc8fd43804ca0f0b80fb8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6c694d82076f69c07dc71f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "LR5 improvement; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+      "inputSha256": "7062faf04e06bd9268cf09094537acc208e6e196e7cf1d083049e275246e0b00",
+      "outputSha256": "b29a390e8e12d37019bbe42d8610a332bf144e616ab2921daac144bcdff91754",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 22, first paragraph, 3° literally covers two cases: absence of both operator and user ('bij gebrek aan een exploitant en gebruiker') or exemption of both under art. 23, § 1. The mixed case (no operator, and the user exempted; or no user, and the operator exempted) is not literally named; the record restates the text without flagging this. Separately, the owner's own partial exemption (art. 23, § 2, last paragraph) is not listed among the exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a limitation that the mixed case (one of operator/user absent, the other exempted) is not literally named in 3° and its treatment is not settled by the archived text; add the owner's partial exemption for part of the contamination (art. 23, § 2, third paragraph) to the exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a dated limitation that the mixed case is not literally named in art. 22, first paragraph, 3° and is unknown; added the owner's partial exemption (art. 23, § 2, last paragraph, new evidence e5) to the exceptions.",
+          "resolutionEvidence": ["e2", "e5", "p-7dbe95c7eaeb0dff7894f8cc"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "[Opus b f1] The limitation describes art. 132 as having 'a version dated 6 December 2026 in the archive's future list' that was not researched. In the archive that version (Codex 1505144) has StartDatumConditie 'SpecifiedDate' and start 2026-12-06, and the preceding version 1248663 ends 2026-12-05, so by publisher metadata it is the version applicable at the review date (11 December 2026), not a future one. Its new third paragraph of § 1 places the remediation duty jointly on the water-bottom manager and the art. 22 person(s) where only part of the contamination's origin is established (with an OVAM distribution key), which the note does not mention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Reword the art. 132 note: by publisher metadata art. 132 version 1505144 applies from 6 December 2026 (SpecifiedDate; previous version ended 5 December 2026); its § 1 second paragraph places the duty on the art. 22 person where the land of origin is established, and its third paragraph makes the duty joint between the water-bottom manager and the art. 22 person(s) where only part of the origin is established; not researched further here.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Rewrote the art. 132 note: version 1505144 (p-d9dc8fd43804ca0f0b80fb8f) is dated from 6 December 2026 with start condition 'SpecifiedDate' and the previous version 1248663 ends 5 December 2026, so it applies from that date by publisher metadata; added its second, third and fourth paragraphs (art. 22 person where the land of origin is traced; joint duty with the water-bottom manager where only part is traced, distribution key appealable under arts. 153-155). Dated limitation added.",
+          "resolutionEvidence": [
+            "p-d9dc8fd43804ca0f0b80fb8f",
+            "p-b6c694d82076f69c07dc71f9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9dc8fd43804ca0f0b80fb8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6c694d82076f69c07dc71f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "LR5 improvement; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+      "inputSha256": "05dae1ced3dc6b56aaef2cca8e2281a59290b26a3785519f75c8d80905d90ed1",
+      "outputSha256": "79c92f5459c0c2489527a56348574fceb25a3cbed304f05063c38b90b6994be4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The pending future versions removing the appeal carry older Codex IDs (1429111, 1429133-1429135) than current versions made later: arts. 154 and 155 received new current versions from 20 August 2026 (1548629, 1548630), and art. 132's version from 6 December 2026 (1505144, already past at the review date) newly provides an appeal to the Flemish Government 'conform artikel 153 tot en met 155'. The legislator thus kept and extended the arts. 153-155 appeal after the pending repeal was made. The record does not mention this, which bears on how likely and how complete the pending removal is.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a limitation noting the 2026 current versions of arts. 154-155 and the art. 132 version from 6 December 2026 that refers to arts. 153-155, and that whether the pending repeal (DateToBeDeterminedByFlemishGovernment) will still be brought into force, or has been overtaken, is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a dated limitation: current versions of arts. 154-155 from 20 August 2026 and art. 132 from 6 December 2026 still use the arts. 153-155 appeal; Codex ID order is not proof of enactment order; whether the pending removal will still commence or has been overtaken is unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef",
+            "p-d9dc8fd43804ca0f0b80fb8f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-266d10bbe0f0f19cfcd7d3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9dc8fd43804ca0f0b80fb8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "LR5 improvement; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+      "inputSha256": "e7936a21df355ccdbb16f3c16588dbded778c5766bd6b95d0f9836bfdd78c029",
+      "outputSha256": "cf1a628eaf55b752bf7e76cee1c47a1e02cc723deaabcc7bd4f5c572a264d758",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus b f1] The limitation describes art. 132 as having 'a version dated 6 December 2026 in the archive's future list' that was not researched. In the archive that version (Codex 1505144) has StartDatumConditie 'SpecifiedDate' and start 2026-12-06, and the preceding version 1248663 ends 2026-12-05, so by publisher metadata it is the version applicable at the review date (11 December 2026), not a future one. Its new third paragraph of § 1 places the remediation duty jointly on the water-bottom manager and the art. 22 person(s) where only part of the contamination's origin is established (with an OVAM distribution key), which the note does not mention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Reword the art. 132 note: by publisher metadata art. 132 version 1505144 applies from 6 December 2026 (SpecifiedDate; previous version ended 5 December 2026); its § 1 second paragraph places the duty on the art. 22 person where the land of origin is established, and its third paragraph makes the duty joint between the water-bottom manager and the art. 22 person(s) where only part of the origin is established; not researched further here.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Rewrote the art. 132 note: version 1505144 (p-d9dc8fd43804ca0f0b80fb8f) is dated from 6 December 2026 with start condition 'SpecifiedDate' and the previous version 1248663 ends 5 December 2026, so it applies from that date by publisher metadata; added its second, third and fourth paragraphs (art. 22 person where the land of origin is traced; joint duty with the water-bottom manager where only part is traced, distribution key appealable under arts. 153-155). Dated limitation added.",
+          "resolutionEvidence": [
+            "p-d9dc8fd43804ca0f0b80fb8f",
+            "p-b6c694d82076f69c07dc71f9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9dc8fd43804ca0f0b80fb8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6c694d82076f69c07dc71f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "LR5 improvement; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+      "inputSha256": "a6b4fe849a45957431f79dc206bfe46c774346e26efb6cea44ef0ff14291a182",
+      "outputSha256": "01126fad5e874cd4cd8d97bd49652f928dcd6274e27362fd17f82f8b2f28b0bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 154, § 1, second paragraph also lets the Flemish Government prescribe other documents to be attached on pain of inadmissibility; the record lists only the copy of the decision. Art. 155, § 1 makes the appeal a full appeal for OVAM decisions on 'de aanduiding van de saneringsplichtige', which on its wording covers the art. 22 summons; the record leaves this open, which is cautious but could state the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add to the formal conditions that further documents prescribed by the Flemish Government must also be attached on pain of inadmissibility (implementing rules not read); quote art. 155, § 1 and state that a summons designating the remediation-liable person appears to fall under the full appeal, with any limitation as unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 154, § 1, second paragraph condition (further documents, implementing rules unread) and quoted art. 155, § 1 (e6, e7): a summons under the first paragraph appears to be a designation (full appeal) and a term decision a marginal review, both stated as readings with the scope unknown. Added the arts. 154-155 version limitation.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "LR5 improvement; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23",
+      "inputSha256": "4deb0ef5666655ce0ab945cd067da4590034c93d3470e99dc98ec07c6be9bd3d",
+      "outputSha256": "71890e4f08f35f3611ddfebb491c327a52b60a833113c2c4d2535596f1bec56e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The art. 132 version 1505144 starts 6 December 2026, which has passed at the review date (11 December 2026); the limitation still calls it a version 'in the archive's future list'. The 'exploitant' of DABM title V is defined in the archived DABM art. 5.1.1, 4° (person who operates a classified installation or on whose account it is operated), which the record could cite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Optionally note that the art. 132 version from 6 December 2026 now applies per publisher metadata, and cite DABM art. 5.1.1, 4° for the operator definition.",
+          "resolutionNote": "Rewrote the art. 132 note: version 1505144 (p-d9dc8fd43804ca0f0b80fb8f) is dated from 6 December 2026 with start condition 'SpecifiedDate' and the previous version 1248663 ends 5 December 2026, so it applies from that date by publisher metadata; added its second, third and fourth paragraphs (art. 22 person where the land of origin is traced; joint duty with the water-bottom manager where only part is traced, distribution key appealable under arts. 153-155). Dated limitation added. Quoted DABM art. 5.1.1, 4° and 5° (flemish-dabm-decree-1995, version from 3 November 2026, the only archived version) in the actor; replaced the 'not re-read' sentence; the construction-relevance limitation now says a contractor that itself carries out a permit- or notification-bound classified installation or activity on a client's land may be its operator; whether it is 'gevestigd' there, which site activities are classified (indelingslijst unread; 11° temporary construction-site activities noted) and earlier DABM wording remain unknown.",
+          "resolutionEvidence": [
+            "p-d9dc8fd43804ca0f0b80fb8f",
+            "p-b6c694d82076f69c07dc71f9",
+            "p-a3b8677900575155d26288ba"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus b f1] The limitation describes art. 132 as having 'a version dated 6 December 2026 in the archive's future list' that was not researched. In the archive that version (Codex 1505144) has StartDatumConditie 'SpecifiedDate' and start 2026-12-06, and the preceding version 1248663 ends 2026-12-05, so by publisher metadata it is the version applicable at the review date (11 December 2026), not a future one. Its new third paragraph of § 1 places the remediation duty jointly on the water-bottom manager and the art. 22 person(s) where only part of the contamination's origin is established (with an OVAM distribution key), which the note does not mention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Reword the art. 132 note: by publisher metadata art. 132 version 1505144 applies from 6 December 2026 (SpecifiedDate; previous version ended 5 December 2026); its § 1 second paragraph places the duty on the art. 22 person where the land of origin is established, and its third paragraph makes the duty joint between the water-bottom manager and the art. 22 person(s) where only part of the origin is established; not researched further here.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Rewrote the art. 132 note: version 1505144 (p-d9dc8fd43804ca0f0b80fb8f) is dated from 6 December 2026 with start condition 'SpecifiedDate' and the previous version 1248663 ends 5 December 2026, so it applies from that date by publisher metadata; added its second, third and fourth paragraphs (art. 22 person where the land of origin is traced; joint duty with the water-bottom manager where only part is traced, distribution key appealable under arts. 153-155). Dated limitation added.",
+          "resolutionEvidence": [
+            "p-d9dc8fd43804ca0f0b80fb8f",
+            "p-b6c694d82076f69c07dc71f9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0aa21fcb5abc9e7848961a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b6e341ccf1ce13227159a0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9dc8fd43804ca0f0b80fb8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6c694d82076f69c07dc71f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "LR5 improvement; review stays null until re-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  }
+}

@@ -125,7 +125,16 @@
     "Exceptions checked in arts. 9, 12, 13-18, 27, 105, 110 and 132 of the archived text; the transfer exemptions of arts. 105 and 110 were not recorded here.",
     "Not covered here: the separate cost liability of whoever caused the contamination (art. 16; for historical contamination art. 25), the remediation duty's financing rules (arts. 13-15) and the separate investigation duties on the transfer of land (arts. 101 ff., with exemptions in arts. 105 and 110).",
     "Register fit: REG-1cc2f949 (Flanders soil movement) names the Soil Decree as an instrument to read, but its scope is soil movement; no register entry covers soil-remediation duties as such, so this record is linked there. The register may need a separate entry for soil-remediation liability.",
+    "LR5 improvement 2026-12-11: added a DEPENDS_ON edge to the operator exemption (lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717), which 2° names as one of its two triggers. No edge to the operator duty (lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3): 2° turns on the absence of an operator, a fact, not on that record's content.",
     "No executable rule, eligibility determination or government submission."
+  ],
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+      "evidenceIds": ["e2"],
+      "note": "Art. 11, 2° shifts the duty to the user 'als de exploitant werd vrijgesteld van de verplichting op grond van artikel 12, § 1', the operator exemption recorded in the target."
+    }
   ],
   "review": null
 }

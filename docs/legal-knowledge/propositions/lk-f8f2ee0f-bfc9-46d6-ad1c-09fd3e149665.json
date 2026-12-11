@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665",
   "kind": "exception",
-  "title": "Immovable Heritage Decree art. 5.4.1, fourth paragraph (version from 1 January 2023): the applicant for an environmental permit for urban-planning acts may submit an archaeology note that was already acknowledged if the application concerns the same parcel or parcels and the soil intervention of the works matches the one described in that note; if that note imposed an archaeological excavation, it must have been carried out and an archaeology report delivered to the agency",
+  "title": "Immovable Heritage Decree art. 5.4.1, fifth paragraph (version from 1 January 2023): the applicant for an environmental permit for urban-planning acts may submit an archaeology note that was already acknowledged if the application concerns the same parcel or parcels and the soil intervention of the works matches the one described in that note; if that note imposed an archaeological excavation, it must have been carried out and an archaeology report delivered to the agency",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],
   "evidence": [
@@ -64,12 +64,21 @@
   "quantities": [],
   "limitations": [
     "Version dates are publisher metadata, not verified legal applicability: the Codex Vlaanderen version dates of each quoted passage were added by legal-review.py fill; whether the quoted version is the one in force on a given date, and any later amendment, was not verified.",
-    "Version read: art. 5.4.1 in the Codex version from 1 January 2023 (version 1455665, publisher end 2999-12-31). The future version with publisher start 3000-01-01 (p-cf818ff501e3fafd31dd7e68) has the same fourth paragraph word for word (checked line by line); its commencement is unknown.",
+    "Version read: art. 5.4.1 in the Codex version from 1 January 2023 (version 1455665, publisher end 2999-12-31). The future version with publisher start 3000-01-01 (p-cf818ff501e3fafd31dd7e68) has the same fifth paragraph word for word (checked line by line); its commencement is unknown.",
     "Negative scenario: the earlier acknowledged note covered a smaller soil intervention than the works now applied for, or other parcels; the condition of the first sentence is not met and this paragraph does not allow its reuse.",
-    "Which articles form 'onderafdeling 7 van deze afdeling' could not be confirmed from the archived text, because the archive does not show the section and subsection headings; arts. 5.4.12 to 5.4.17 (note after preliminary research without soil intervention, and the 'nota') appear to be meant, but this is not verified. The text sets no time limit on how old the acknowledged note may be.",
+    "In the archived Codex structure (legal-sources/flemish-heritage-decree-2013.json, table of contents of Hoofdstuk 5, Afdeling 4) 'onderafdeling 7 van deze afdeling' is 'Onderafdeling 7 Procedure bij de onmogelijkheid of de onwenselijkheid om voorafgaand aan het aanvragen van de vergunning een archeologisch vooronderzoek met ingreep in de bodem uit te voeren' and comprises arts. 5.4.12 to 5.4.19 (the 'nota' procedure where preliminary research with soil intervention before the application is impossible or undesirable). The text sets no time limit on how old the acknowledged note may be.",
     "Exceptions checked in arts. 5.4.1 to 5.4.4, 5.4.9 and 5.4.17 of the Decree: none found that limit this possibility. The parallel rule for subdivision permits is in art. 5.4.2 and is not covered here. The duty to draw up a note in the first place, and its exemptions, are in lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6.",
     "Relevance (inference): a contractor working for a client on a phased project may see a note reused; Flie could record the acknowledged note's reference per site as company-entered data.",
+    "LR5 improvement 2026-12-11: the paragraph locator was corrected from the fourth to the fifth paragraph of art. 5.4.1 (the paragraphs are separated by blank lines in the archived text: third = the nine exemptions, as 'In het derde lid wordt verstaan' confirms; fourth = 'De Vlaamse Regering kan de nadere regels voor deze vrijstellingen bepalen.'; fifth = this reuse rule; sixth = the definition); the composition of subsection 7 (arts. 5.4.12 to 5.4.19) was confirmed from the archived Codex structure; an EXCEPTION_TO relationship to the duty in lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6 (same article and version) was added.",
     "No executable rule, eligibility determination or government submission. Research proposition, not reviewed; not legal advice. Empty arrays do not establish the absence of further conditions or exceptions."
   ],
-  "review": null
+  "review": null,
+  "relationships": [
+    {
+      "type": "EXCEPTION_TO",
+      "target": "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6",
+      "evidenceIds": ["e1"],
+      "note": "Art. 5.4.1, fifth paragraph (same version 1455665) lets the applicant submit an archaeology note 'waarvan al akte is genomen' instead of drawing up and notifying a new note under the first paragraph, when the parcels and the soil intervention match."
+    }
+  ]
 }

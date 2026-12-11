@@ -1,0 +1,437 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c98af24be1bfd9a53abaaf06",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-s1-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "52488c019e30c2dc1b2eb304e60c920b7d597d09",
+  "startedAt": "2026-12-11T16:41:30Z",
+  "completedAt": "2026-12-11T16:47:25Z",
+  "assigned": [
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+    "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+    "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+    "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+    "lk-da6c82f9-9a21-4419-bb85-14a427d6982b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+      "inputSha256": "d74e2c924c4713d2076aff7d3186c7d790ba06f85e65833fac2acafbdd6fadb6",
+      "outputSha256": "eeaec16aa3742045c4397a091deb4a8b3ce7ed4b298fd51391d276f5c1003680",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The archived DABM (flemish-dabm-decree-1995, art. 5.1.1, version from 3 November 2026) defines 'exploitant' as the person who operates a classified installation or for whose account it is operated, and 'exploiteren' includes 'het aanvangen en uitvoeren van ingedeelde activiteiten'. The record says the DABM meaning was not re-read and treats a contractor on a client's land only as a possible 'gebruiker'. A contractor that itself carries out a notification- or permit-bound classified activity on a client's site (e.g. a classified site activity) may be the operator under 1°, subject to the open question whether a temporary activity is 'gevestigd' on that land. The operator duty is stated correctly; only the construction-applicability note is incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite DABM art. 5.1.1, 4° and 5° (flemish-dabm-decree-1995) for 'exploitant'/'exploiteren', and add to the construction-relevance limitation that a contractor carrying out a classified activity on a client's land may be the operator under 1°; keep whether a temporary site activity is 'gevestigd' on the land as unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Quoted DABM art. 5.1.1, 4° and 5° (flemish-dabm-decree-1995, version from 3 November 2026, the only archived version) in the actor; replaced the 'not re-read' sentence; the construction-relevance limitation now says a contractor that itself carries out a permit- or notification-bound classified installation or activity on a client's land may be its operator; whether it is 'gevestigd' there, which site activities are classified (indelingslijst unread; 11° temporary construction-site activities noted) and earlier DABM wording remain unknown.",
+          "resolutionEvidence": ["p-a3b8677900575155d26288ba"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/regulatoryIds",
+          "explanation": "[Opus a f2] All twelve records of this package link REG-1cc2f949 (Flanders soil movement), which the records themselves say does not cover soil-remediation liability. The limitation flags it honestly; the register gap should be closed rather than repeated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Propose a register entry for Flemish soil-remediation liability (Soil Decree arts. 9-27) and relink the records to it, keeping REG-1cc2f949 only if soil-movement duties are cited.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Register issue, left open as instructed: regulatoryIds unchanged; the existing register-fit limitation already states the gap.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The record says the meaning of 'exploitant' in DABM title V was not re-read, but the DABM is archived (legal-sources/flemish-dabm-decree-1995.txt) with art. 5.1.1, 4° defining the exploitant as the natural or legal person who operates a classified installation or for whose account it is operated (version from 3 November 2026). The actor definition is therefore readable from the archive.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Read DABM art. 5.1.1, 4° (and any title V definition covering 'activiteit') and add it to the actor text or limitations, with its version date.",
+          "resolutionNote": "Quoted DABM art. 5.1.1, 4° and 5° (flemish-dabm-decree-1995, version from 3 November 2026, the only archived version) in the actor; replaced the 'not re-read' sentence; the construction-relevance limitation now says a contractor that itself carries out a permit- or notification-bound classified installation or activity on a client's land may be its operator; whether it is 'gevestigd' there, which site activities are classified (indelingslijst unread; 11° temporary construction-site activities noted) and earlier DABM wording remain unknown.",
+          "resolutionEvidence": ["p-a3b8677900575155d26288ba"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfc966c107c479403edefab8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "LR5 improvement; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+      "inputSha256": "fa8cb68e31330797422ae439c932cd698586c1a8f03d973c5145795b6e0ba2c0",
+      "outputSha256": "e5edd103c01e8afec6b7e313ea307c786b4a7981a4a349cb6d3afa34a4d8944a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus a f1] The user's duty is triggered by the absence or art. 12, § 1 exemption of the operator. The operator duty (lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3) and the operator exemption (lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717) exist in this package, but this record carries no DEPENDS_ON edge to them and cites them only as 'separate record'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add DEPENDS_ON edges to lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717 (operator exemption that shifts the duty) and, if the graph models the cascade, to lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added DEPENDS_ON to lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717 (art. 11, 2° names the art. 12, § 1 operator exemption). No edge to lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3: 2° turns on the factual absence of an operator, not on that record; stated in a dated limitation.",
+          "resolutionEvidence": ["e2", "p-0d1572ded0d328df61e44ef8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "d4fd3f5404c192dd2f85c81ef55a3c9463799dacfdab405d80492c82de69a8ad"
+      },
+      "notes": "LR5 improvement; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+      "inputSha256": "0fc2d16a84be8202e795525c4c86e5f907de39d0ea30b6d69dc4e2aaaf477415",
+      "outputSha256": "8c389cbae5083b16f671610cdd6a81af46895d8654d6a9761a4b30b7de92b44c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus a f1] The owner's duty arises only where operator and user are absent or exempted under art. 12, § 1 (operator: lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717; user: lk-f6406e26-57ed-4de7-9fb6-701c9707a02f). The record has no DEPENDS_ON edges to these prerequisites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add DEPENDS_ON edges to lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717 and lk-f6406e26-57ed-4de7-9fb6-701c9707a02f.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added DEPENDS_ON edges to lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717 and lk-f6406e26-57ed-4de7-9fb6-701c9707a02f; art. 11, 3° names both exemptions under art. 12, § 1.",
+          "resolutionEvidence": ["e2", "p-0d1572ded0d328df61e44ef8"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 11, 3° literally names two cases: absence of both operator and user, or exemption of both. The mixed case (no operator and an exempted user, or an exempted operator and no user) is not literally covered; the record reproduces the text without flagging this gap, which a rule built on the record could treat as 'not owner'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that the mixed case is not spelled out in art. 11, 3° and its treatment is an interpretation (unknown), not a negative result.",
+          "resolutionNote": "Added a dated limitation: the mixed case (one of operator/user absent, the other exempted) is not spelled out in art. 11, 3°; whether the owner bears the duty is unknown, not a negative result.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "d4fd3f5404c192dd2f85c81ef55a3c9463799dacfdab405d80492c82de69a8ad",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "a904c48d12842fbd181b42ac2b7e366de241290b8b883bc765b6b269623291f3"
+      },
+      "notes": "LR5 improvement; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "a980d119e0340595609125fd146bf1161be4c9bc1c5e171e9265f45fb0d08011",
+      "outputSha256": "67894a741fa5e84931f68523be9e07e1d6c63f2eed13673e8c027c3e331868e2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 154, § 1, second paragraph also lets the Flemish Government require other documents on pain of inadmissibility, and art. 4, § 2 lets notifications and procedures under the decree take place digitally under rules the Government sets. The condition and the negative scenario present registered letter or delivery against receipt as the only forms without noting either point.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add to the limitations that the Government may require further documents on pain of inadmissibility (art. 154, § 1, second paragraph) and that digital procedures may be provided under art. 4, § 2 (implementing rules not read).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added conditions: further documents the Flemish Government prescribes on pain of inadmissibility (art. 154, § 1, second paragraph) and the possible digital route under art. 4, § 2, both with implementing rules unread; the negative scenario now reserves the digital route.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-a237270a7b9f6297d0ff84d7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "[Opus a f2] The record combines the right of appeal (art. 11 and 153), its non-suspensive effect (153) and the form and 30-day limit (154, § 1, amended 20 August 2026). Arts. 153-155 are shared by several OVAM decisions (the same pattern appears in lk-942e4985-7993-482d-bbd0-b412ae9d27d1 for art. 22). Not split here because the content is correct, but a shared procedure record with DEPENDS_ON edges would avoid three records changing on one amendment.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e2", "e3"],
+          "resolutionNote": "Kept as one record: the content is correct and the reviewer proposed no change; a shared procedure record is a structural option for later, not a correctness issue.",
+          "resolutionEvidence": [
+            "p-79fe547ed71c75817acf51e2",
+            "p-e354834b6aef262b42c395a0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] Art. 154, § 1 is quoted only in its version from 20 August 2026; the archive holds no earlier version, so for an OVAM decision notified before that date the applicable wording is not verified. The record does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation that earlier versions of arts. 154-155 were not archived and that the form and term for decisions notified before 20 August 2026 are unverified.",
+          "resolutionNote": "Added a dated limitation that arts. 154-155 are archived only in their versions from 20 August 2026 (Codex 1548629, 1548630), so form, term and appeal scope for decisions notified before that date are unverified.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Art. 4, § 2 (version from 1 April 2019, passage p-a237270a7b9f6297d0ff84d7) lets notifications and procedures under the decree take place digitally under rules set by the Flemish Government. The negative scenario and the form condition (registered letter or delivery against receipt) do not mention that a digital route may exist.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Note that art. 4, § 2 may allow a digital route set by the Flemish Government, not verified here.",
+          "resolutionNote": "Added conditions: further documents the Flemish Government prescribes on pain of inadmissibility (art. 154, § 1, second paragraph) and the possible digital route under art. 4, § 2, both with implementing rules unread; the negative scenario now reserves the digital route.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-a237270a7b9f6297d0ff84d7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "LR5 improvement; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+      "inputSha256": "06d845a73cd6d12a6c1c73bd93068ed5b270f7d10f29a14ac86f2fd47b4df2f0",
+      "outputSha256": "1429467612e706d253c8ea9a1268e97304e8e7f87d153d8bf3294590d460e76f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] As in lk-1a606400: art. 154, § 1, second paragraph lets the Government require further documents on pain of inadmissibility, and art. 4, § 2 allows digital procedures under Government rules; neither is noted. Also a § 3 decision (predecessor derogation) is appealable under § 4, but whether art. 155, § 1 classes it as a decision on exemption or on designation (full appeal either way) is not said.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Add the art. 154, § 1, second paragraph and art. 4, § 2 limitations, and note that a § 3 decision is likely a designation of the liable person (full appeal) as an inference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added conditions: further documents the Flemish Government prescribes on pain of inadmissibility (art. 154, § 1, second paragraph) and the possible digital route under art. 4, § 2, both with implementing rules unread; the negative scenario now reserves the digital route. Added a dated limitation that a § 3 decision is appealable under § 4 and that reading it as a designation of the liable person (full appeal) is an inference, its review scope unknown.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-a237270a7b9f6297d0ff84d7",
+            "p-4861674f5752aac13d119f17",
+            "p-ee692fe745af6021a41f48ef"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "[Opus a f2] Same composite pattern as lk-1a606400 (arts. 153, 154, § 1 and 155, § 1 combined); acceptable as one appeal right but a shared procedure record would be more maintainable.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "resolutionNote": "Kept as one record: the content is correct and the reviewer proposed no change; a shared procedure record is a structural option for later, not a correctness issue.",
+          "resolutionEvidence": [
+            "p-79fe547ed71c75817acf51e2",
+            "p-e354834b6aef262b42c395a0"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] Arts. 154, § 1 and 155, § 1 are quoted only in their versions from 20 August 2026; earlier versions are not archived, so the form, term and appeal scope for decisions notified before that date are unverified, and the record does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Add a limitation that earlier versions of arts. 154-155 were not archived and that their wording for decisions notified before 20 August 2026 is unverified.",
+          "resolutionNote": "Added a dated limitation that arts. 154-155 are archived only in their versions from 20 August 2026 (Codex 1548629, 1548630), so form, term and appeal scope for decisions notified before that date are unverified.",
+          "resolutionEvidence": [
+            "p-e354834b6aef262b42c395a0",
+            "p-ee692fe745af6021a41f48ef"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title calls future § 4 'repealed ('....')', while the companion amendment record lk-da941e86 correctly states only that it is shown as '....' (no text). Reading the Codex placeholder as a repeal is an inference; the amending act was not read. The title also states 'the appeal is a full appeal' without the art. 155, § 1 exception for parts where OVAM ruled as soil remediation expert (given in the conditions).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Say 'shown as '....' in the future version (commencement unknown; amending act not read)' and add 'except for parts in which OVAM ruled as soil remediation expert' to the title.",
+          "resolutionNote": "Title now says future § 4 is shown only as '....' (amending act not read) instead of 'repealed', and adds the art. 155, § 1 exception for parts in which OVAM ruled as soil remediation expert. Dated limitation added.",
+          "resolutionEvidence": [
+            "p-bf2934b95aff06195bb0e011",
+            "p-ee692fe745af6021a41f48ef"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2934b95aff06195bb0e011",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "LR5 improvement; review stays null until re-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  }
+}
