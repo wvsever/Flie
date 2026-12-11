@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-fe16f617c69a22c032a8a62a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "run-gpt62-issue232-20261211",
+    "assignedBy": "owner-request"
+  },
+  "baseCommit": "85b3de072fc82a6f631ab09482c96d4711c927de",
+  "startedAt": "2026-12-11T15:29:00Z",
+  "completedAt": "2026-12-11T15:34:00Z",
+  "assigned": [
+    "lk-0039a617-357b-4042-8062-0cc9b51403fe"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+      "inputSha256": "be2ea381c1b684ec87b470f84dbae5ba81a133286e21a2186744ee857f772b97",
+      "outputSha256": "2edf3d938a68b794d5d2c8c7dbcc602466ce5adcc29c35084465b1411654a578",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Worker annual reassessment application was unconditional and the statutory interruption boundary was not bound.",
+          "evidenceIds": [
+            "e3",
+            "e5",
+            "e10",
+            "e11"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Distinguished guidance from statutory benefit application and conditional annual reassessment.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "Personal worker application generalized to cases filed ex officio.",
+          "evidenceIds": [
+            "e8",
+            "e13"
+          ],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Preserved the explicit ex officio case under art. 133 b) and optional d).",
+          "resolutionEvidence": [
+            "e13"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Ordinary statutory dossier timing and exceptions were missing.",
+          "evidenceIds": [
+            "e9",
+            "e15",
+            "e16",
+            "e17"
+          ],
+          "resolution": "BOUNDED",
+          "resolutionNote": "Added ordinary and three-year rules for the construction context; incomplete dossier exceptions remain bounded; employer deadline not inferred.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e21"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 137 c) does not expressly cover d)-only case although RVA guidance describes annual reassessment ASR.",
+          "evidenceIds": [
+            "e5",
+            "e18",
+            "e19"
+          ],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived art. 133 read; current Justel compared."
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived art. 92 read; current consolidation and RVA worker guidance consulted."
+        }
+      ],
+      "unreadSources": [
+        "Complete ASR technical contract and other possible statutory basis for d)-only employer filing; current full applicability and independent review remain pending."
+      ],
+      "notes": "Owner-directed non-blind improvement; no gate pass or exclusive ledger claim established."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "SHA-256 known vector and current input digest comparison",
+      "result": "PASS",
+      "kind": "OTHER"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "NOT_RUN",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "NOT_RUN",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "NOT_RUN",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "No formal gate attestation. Issue #232; preserve history and obtain independent final review. CI pending."
+}
