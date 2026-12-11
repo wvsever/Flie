@@ -2614,7 +2614,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-5180faa2-211f-47ae-bd05-2aec53ef85fe](lk-5180faa2-211f-47ae-bd05-2aec53ef85fe.json) | Before a consumer is bound, the enterprise obtains express consent for any payment beyond… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-293817a7-2025-43ff-afe7-94b0b78ba7a2](lk-293817a7-2025-43ff-afe7-94b0b78ba7a2.json) | Before an on-premises consumer contract, the enterprise gives clear information on the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9c1fbc4d-e946-425b-a240-44689505fa36](lk-9c1fbc4d-e946-425b-a240-44689505fa36.json) | Before drawing up a quotation for non-homogeneous services of a mainly non-intellectual… | PROPOSED | ACTIVE |
-| [lk-c9a2fb41-58d6-4533-a16e-029ac03d549a](lk-c9a2fb41-58d6-4533-a16e-029ac03d549a.json) | Besluit Vlaamse Codex Wonen art. 5.191 § 1 (version from 1 January 2026): the renovation… | PROPOSED | ACTIVE |
+| [lk-c9a2fb41-58d6-4533-a16e-029ac03d549a](lk-c9a2fb41-58d6-4533-a16e-029ac03d549a.json) | Besluit Vlaamse Codex Wonen art. 5.191 § 1 (version from 1 January 2026), eligibility… | PROPOSED | ACTIVE |
 | [lk-165ff16d-bc12-4516-9835-7966322a51f2](lk-165ff16d-bc12-4516-9835-7966322a51f2.json) | Between enterprises: an enterprise may not send goods or provide a service to another… | PROPOSED | ACTIVE |
 | [lk-07f5495b-721d-4cfd-8f84-aa61708acfed](lk-07f5495b-721d-4cfd-8f84-aa61708acfed.json) | Breaching the consumer payment-reminder, information and damages-cap rules of arts.… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1c9ff0b0-2eeb-4e27-8c57-baa7e99140bb](lk-1c9ff0b0-2eeb-4e27-8c57-baa7e99140bb.json) | Breyne Act of 9 July 1971, art. 10: the seller or contractor may not demand or accept any… | RESEARCH_REVIEWED | ACTIVE |
@@ -2639,11 +2639,10 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-bfb6c8eb-3755-4cd7-9913-2ec18bd6183b](lk-bfb6c8eb-3755-4cd7-9913-2ec18bd6183b.json) | Demolition-rebuild 6% VAT (rubric XXXVII as replaced on 1 June 2024; historical): how the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c495fe5e-5d15-4c6f-be20-ea779e508492](lk-c495fe5e-5d15-4c6f-be20-ea779e508492.json) | Demolition-rebuild 6% VAT (rubric XXXVII as replaced on 1 June 2024; historical): the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ae04f58b-0f71-43f0-b767-22d9a81e4b0a](lk-ae04f58b-0f71-43f0-b767-22d9a81e4b0a.json) | Demolition-rebuild 6% VAT (rubric XXXVII as replaced on 1 June 2024; historical)… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-e816ee91-1198-4ddd-934c-cde9505d297e](lk-e816ee91-1198-4ddd-934c-cde9505d297e.json) | Economic inspectors may demand on first request any information, documents, books and… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452](lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452.json) | Exemption of interest on loans to start-up companies (royal decree of 28 April 2017… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-e816ee91-1198-4ddd-934c-cde9505d297e](lk-e816ee91-1198-4ddd-934c-cde9505d297e.json) | Economic inspectors may demand on first request any information, documents, books and… | PROPOSED | ACTIVE |
 | [lk-af703a82-1ade-4da7-ab00-adeba4bf671a](lk-af703a82-1ade-4da7-ab00-adeba4bf671a.json) | For non-homogeneous services of a mainly non-intellectual nature, a seller willing to… | PROPOSED | ACTIVE |
 | [lk-c44d3879-4c08-4cbc-b938-ed6a4091997e](lk-c44d3879-4c08-4cbc-b938-ed6a4091997e.json) | Former urban-area rubric XXXVII (2007-2023, historical): 6% for demolition and rebuilding… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-6de3eb08-94ab-4eb7-9db9-66ad7fe25380](lk-6de3eb08-94ab-4eb7-9db9-66ad7fe25380.json) | FPS Economy page on price revision indices in construction, as on 9 December 2026… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-6de3eb08-94ab-4eb7-9db9-66ad7fe25380](lk-6de3eb08-94ab-4eb7-9db9-66ad7fe25380.json) | FPS Economy page on price revision indices in construction, as on 9 December 2026… | PROPOSED | ACTIVE |
 | [lk-3fd59444-cc9b-49f8-ba0c-1f02e4408cb5](lk-3fd59444-cc9b-49f8-ba0c-1f02e4408cb5.json) | FPS Economy summary of circular no. 544.901 (guidance, not law): for works contracts… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1047a272-376a-499f-8d51-6bd4d2dc9235](lk-1047a272-376a-499f-8d51-6bd4d2dc9235.json) | French wording of the mandatory 6% VAT rate statement on invoices for renovation of… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-15218c55-c49b-4153-8f07-45df833ba8ed](lk-15218c55-c49b-4153-8f07-45df833ba8ed.json) | From 1 January 2026 a taxable person established in Belgium (not under the small-business… | PROPOSED | ACTIVE |
@@ -2653,6 +2652,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-7e4cb249-958d-4de6-be58-09be5efd730f](lk-7e4cb249-958d-4de6-be58-09be5efd730f.json) | Guidance (circular 2026/C/65, not law): since 1 January 2026 the customer needs, in… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-cdb64af2-6b6b-4f70-aa39-0c73e06f3d7c](lk-cdb64af2-6b6b-4f70-aa39-0c73e06f3d7c.json) | Guidance (circular 2026/C/65, not law): since January 2026 a taxable person records the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-49d1cd25-7710-4df0-8918-687b06868cf8](lk-49d1cd25-7710-4df0-8918-687b06868cf8.json) | Historical (2007 text): Programme Act (I) 2006 art. 56 (from 1 January 2007): new rubric… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452](lk-d6bb4248-2bd6-44f1-b0e4-9a0c3e41e452.json) | Historical (2017 wording; third paragraph replaced from 1 January 2020, current text in… | PROPOSED | ACTIVE |
 | [lk-ad6c7175-a808-43e7-b654-1a6c4ad37849](lk-ad6c7175-a808-43e7-b654-1a6c4ad37849.json) | Historical (text in force from 1 January 1990 until 31 December 1992 per FisconetPlus)… | REJECTED | ACTIVE |
 | [lk-66c4611f-8901-4d11-821f-6eb84cd86d86](lk-66c4611f-8901-4d11-821f-6eb84cd86d86.json) | Historical: Programme Act (I) 2006 arts. 53-54: the reduced-rate regimes of arts. 1bis… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-decff2f7-6cd8-4602-87f7-1741b04945af](lk-decff2f7-6cd8-4602-87f7-1741b04945af.json) | In consumer contracts, terms are unfair and void that fix a consumer penalty without an… | RESEARCH_REVIEWED | ACTIVE |
@@ -2842,7 +2842,7 @@ Propositions: 6252. P0: 1335, P1: 1510, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-3b74382c-b0e1-44fd-80ab-e0ed56b75e4d](lk-3b74382c-b0e1-44fd-80ab-e0ed56b75e4d.json) | Small-enterprise VAT exemption scheme, leaving it (royal decree no. 19 of 15 December… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6807eb91-0481-43fd-b0e1-6a09fc8923b6](lk-6807eb91-0481-43fd-b0e1-6a09fc8923b6.json) | Small-enterprise VAT exemption scheme, revision of deductions on a change of regime… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6d1eb976-47c2-4487-90ed-9c6029844387](lk-6d1eb976-47c2-4487-90ed-9c6029844387.json) | Small-enterprise VAT exemption scheme, start of activity (royal decree no. 19 of 15… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0602dc92-17be-460f-8854-f7408f3052c4](lk-0602dc92-17be-460f-8854-f7408f3052c4.json) | Start-up loans through a crowdfunding platform, yearly document of the borrowing company… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-0602dc92-17be-460f-8854-f7408f3052c4](lk-0602dc92-17be-460f-8854-f7408f3052c4.json) | Start-up loans through a crowdfunding platform, yearly document of the borrowing company… | PROPOSED | ACTIVE |
 | [lk-61500d54-6e57-4df6-aa6c-2dab83479fec](lk-61500d54-6e57-4df6-aa6c-2dab83479fec.json) | Structured e-invoice technical capability administrative fine schedule | PROPOSED | ACTIVE |
 | [lk-ad49bad6-2270-4b3b-b268-50cc670ed884](lk-ad49bad6-2270-4b3b-b268-50cc670ed884.json) | Structured e-invoice VAT rounding: original explanatory report and repeal marker | PROPOSED | ACTIVE |
 | [lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf](lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf.json) | Structured e-invoices follow the semantic, syntax and transmission standards set by the… | PROPOSED | ACTIVE |
