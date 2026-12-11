@@ -376,6 +376,7 @@ class RunLog(unittest.TestCase):
                    toolUses=4, durationMs=300000)
         self.assertIs(runs.validate_run(full), full)
         runs.validate_run(run(2))  # measurements are optional
+        runs.validate_run(run(3, family="GPT", role="IMPROVER"))  # no GPT gate review
 
     def test_invalid_records(self):
         bad = [run(1, source="estimate"), run(1, inputTokens=-1), run(1, inputTokens=1.5), run(1, inputTokens=True),
