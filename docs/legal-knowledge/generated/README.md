@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1135. Passage ranges: 149152.
+Sources: 1142. Passage ranges: 150352.
 
 ## Extraction status
 
-- EXTRACTED: 1110
+- EXTRACTED: 1117
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -440,8 +440,11 @@ Sources: 1135. Passage ranges: 149152.
 | [Royal decree of 26 December 2015 on establishing and publishing a sectoral implicit agreement or practice on paying wages in cash, Justel](sources/cash-wage-payment-royal-decree-2015-12-26.md) | VERIFIED | EXTRACTED | 15 |
 | [Royal decree of 16 September 2026 amending the royal decree of 11 February 2014 on the electronic registration of presence on temporary or mobile sites](sources/checkinatwork-amendment-royal-decree-2026-09-16.md) | FUTURE_EFFECTIVE | EXTRACTED | 18 |
 | [Old Civil Code, Book III titles VI to XIII (art. 1582-2010), incl. art. 1792 ten-year liability and art. 1798-1799 subcontractor direct claim; arts. 1787-1799 repealed from 1 September 2027 by the Act of 22 July 2026 (art. 45), still applying to contracts concluded before unless the parties chose Book 7 (art. 49), Justel consolidated text](sources/civil-code-1804-contracts-part.md) | VERIFIED | EXTRACTED | 600 |
+| [Old Civil Code, Book III titles XIV to XX (arts. 2011 to 2281), incl. limitation and its interruption (arts. 2219 et seq., 2244, 2262bis), art. 2270 ten-year discharge of architects and contractors and art. 2277ter, Justel consolidated text](sources/civil-code-1804-limitation-part.md) | VERIFIED | EXTRACTED | 185 |
 | [Act of 28 April 2022 introducing Book 1 "General provisions" into the Civil Code, Justel text of the act (art. 3 transitional provisions, art. 5 commencement)](sources/civil-code-book-1-act-2022-04-28.md) | VERIFIED | EXTRACTED | 20 |
 | [Civil Code Book 1 (general provisions), act of 28 April 2022, Justel consolidated text (art. 1.5: when a notification reaches its addressee)](sources/civil-code-book-1-general-provisions-2022.md) | VERIFIED | EXTRACTED | 20 |
+| [Act of 4 February 2020 introducing Book 3 property of the Civil Code (Gazette 17 March 2020), Justel text of the Act](sources/civil-code-book-3-act-2020-02-04.md) | VERIFIED | EXTRACTED | 265 |
+| [Civil Code Book 3 (property), Act of 4 February 2020, consolidated, incl. neighbour nuisance (art. 3.101), servitudes and views](sources/civil-code-book-3-property-2020.md) | VERIFIED | EXTRACTED | 253 |
 | [Act of 28 April 2022 introducing Book 5 "Obligations" into the Civil Code, Justel text of the act (amending provisions, art. 64 transitional provisions, art. 65 commencement)](sources/civil-code-book-5-act-2022-04-28.md) | VERIFIED | EXTRACTED | 107 |
 | [Civil Code Book 5 (obligations), act of 28 April 2022, consolidated](sources/civil-code-book-5-obligations-2022.md) | VERIFIED | EXTRACTED | 343 |
 | [Civil Code Book 6 (extracontractual liability), act of 7 February 2024](sources/civil-code-book-6-extracontractual-liability-2024.md) | VERIFIED | EXTRACTED | 137 |
@@ -752,8 +755,12 @@ Sources: 1135. Passage ranges: 149152.
 | [Royal decree of 5 July 1978 setting up certain joint committees](sources/joint-committees-royal-decree-1978-07-05.md) | VERIFIED | EXTRACTED | 22 |
 | [Royal decree of 17 August 2013 implementing arts. 35/1 and 35/3 of the Wage Protection Act for construction](sources/joint-liability-construction-royal-decree-2013-08-17.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 13 March 1985 setting up joint sub-committees for sectors related to metal, machine and electrical construction](sources/joint-subcommittees-royal-decree-1985-03-13.md) | VERIFIED | EXTRACTED | 14 |
+| [Judicial Code, Part I: general principles (arts. 1 to 57, incl. service of documents and time limits, arts. 32 to 57), Justel consolidated text](sources/judicial-code-part-1-general-principles-1967.md) | VERIFIED | EXTRACTED | 88 |
+| [Judicial Code, Part III: competence (arts. 556 to 663, incl. art. 584 on interim measures by the president), Justel consolidated text](sources/judicial-code-part-3-competence-1967.md) | VERIFIED | EXTRACTED | 303 |
 | [Judicial Code, Part IV: civil procedure (arts. 664 to 1385octiesdecies, incl. arts. 1034ter to 1034sexies), Justel consolidated text](sources/judicial-code-part-4-civil-procedure-1967.md) | VERIFIED | EXTRACTED | 1260 |
 | [Judicial Code, Part V: conservatory attachment, means of enforcement and collective debt settlement (arts. 1386 to 1675/26, incl. arts. 1409 to 1412 on the attachable part of wages), Justel consolidated text](sources/judicial-code-part-5-seizure-1967.md) | VERIFIED | EXTRACTED | 488 |
+| [Judicial Code, Part VI: arbitration (arts. 1676 to 1723), Justel consolidated text](sources/judicial-code-part-6-arbitration-1967.md) | VERIFIED | EXTRACTED | 72 |
+| [Judicial Code, Part VII: mediation (arts. 1723/1 to 1737, inserted by the Act of 21 February 2005), Justel consolidated text](sources/judicial-code-part-7-mediation-1967.md) | VERIFIED | EXTRACTED | 34 |
 | [Royal decree of 22 August 2006 amending the KB/WIB 92 on the withholding-tax return (inserts art. 95/1), Justel text](sources/kb-wib-92-amendment-royal-decree-2006-08-22.md) | VERIFIED | EXTRACTED | 31 |
 | [Royal decree of 21 December 2006 amending the KB/WIB 92 on withholding taxes and the minimum taxable profit, Justel text](sources/kb-wib-92-amendment-royal-decree-2006-12-21.md) | VERIFIED | EXTRACTED | 30 |
 | [Royal decree of 12 March 2007 amending the KB/WIB 92 on the exemption from paying over withholding tax, with various provisions, Justel text](sources/kb-wib-92-amendment-royal-decree-2007-03-12.md) | VERIFIED | EXTRACTED | 24 |
