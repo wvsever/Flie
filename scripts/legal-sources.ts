@@ -11678,6 +11678,28 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d',
   },
   {
+    id: 'walloon-premiums-ministerial-decree-2026-09-24-2023-amendment',
+    title:
+      'Walloon ministerial decree of 24 September 2026 amending the ministerial decree of 29 June 2023 on the premiums for an audit, works follow-up reports and energy-saving and renovation investments in a dwelling',
+    url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007081',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '87f183591758d2979165c5025f5030cd2b71f0fb0301ab936f8b9ebe8eb794fe',
+  },
+  {
+    id: 'walloon-audit-work-packages-ministerial-decree-2026-09-24',
+    title:
+      'Walloon ministerial decree of 24 September 2026 amending the ministerial decree of 29 June 2023 on the ranking principles of the work packages in a dwelling audit',
+    url: 'https://wallex.wallonie.be/eli/arrete/2026/09/24/2026007082',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'c028d876d3274a3fbf4b2c874ae1e3ab93fa048009ea719d819ee9a5ca61c231',
+  },
+  {
     id: 'vat-code-art-19',
     title:
       'VAT Code art. 19 (use for own purposes and works in immovable property treated as services), FisconetPlus',

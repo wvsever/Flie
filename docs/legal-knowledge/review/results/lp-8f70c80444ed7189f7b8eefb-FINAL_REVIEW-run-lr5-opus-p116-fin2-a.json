@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8f70c80444ed7189f7b8eefb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p116-fin2-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "325128bab016d3e71e27fe0b5ab720f3a81477e1",
+  "startedAt": "2026-12-11T14:15:04Z",
+  "completedAt": "2026-12-11T14:16:49Z",
+  "assigned": ["lk-370dc726-e0bf-4284-b1b0-f8cf59f32248"],
+  "items": [
+    {
+      "propositionId": "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248",
+      "inputSha256": "c885eea1f13f8141de78a2c2c6cf9be12abda2bfaf3c5795fd0631339efbf2ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The two-year validation of work methods is labelled 'for listed companies only'. Art. VI.4-21, 11 (e11) ties the term to the VI.4-23 listing notification, but art. VI.4-20, second paragraph (e19) requires in-house employers to meet all conditions of section 2, which includes 11, and the cited e18 (annex VI.4-2, point 2.1.3) belongs to the technical referential 'bedoeld in artikel VI.4-4, 3' (annex III heading of the decree), so it also reaches recognised companies whose recognition covers simple handlings. 'Only' therefore narrows the condition further than the text and contradicts the title's statement that in-house employers meet the same VI.4-21 conditions. Not material to the main claim or to any Flie behaviour.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e18", "e19"],
+          "proposedCorrection": "Replace 'for listed companies only' with: 'art. VI.4-21, 11: validation of the work methods in the notification of art. VI.4-23, with exposure measurements, within two years of that notification; how the term applies to an in-house employer (art. VI.4-20, second paragraph), who makes a different notification, is not stated; the referential of annex VI.4-2 (point 2.1.3, e18), which also applies to recognised companies, requires validation at the latest two years after the notification.'",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Chapter I recognition concerns demolition or removal work where significant quantities of asbestos may be released (art. VI.4-1, 2 of the consolidated Codex), and the simple-handlings technique may only be used for the cases of annex VI.3-2, A (art. VI.3-54 as replaced by art. 27 of the decree). The record does not restate these scopes; acceptable because it frames the rules as conditions of each regime. The amending decree contains no transitional rule for existing recognitions or for companies already doing simple handlings (arts. 59-64 read); the record's timing is consistent with that.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e20", "e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d8a3673af76c0df7875102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a86ffb3338bae3610192deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20c749dfb267c5c3d5b552c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        { "passageId": "p-b87e002cae1eb9a70fd6deaf", "outcome": "CONTEXT_ONLY" }
+      ],
+      "unreadSources": [
+        "Law of 24 July 1987 on temporary work and placing workers at users' disposal (scope of 'ter beschikking gestelde werknemers'; the record bounds this as unverified)",
+        "Annex VI.3-2 (image not reproduced in the archived consolidated Codex; defines the cases where simple handlings may be used, not a claim of this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "c885eea1f13f8141de78a2c2c6cf9be12abda2bfaf3c5795fd0631339efbf2ff",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rules in force since 22 December 2025 that bind any Belgian or EEA construction company that removes asbestos as a recognised, listed or in-house simple-handlings undertaking.",
+        "blind": true
+      },
+      "notes": "All 22 quotes match the archived decree and the consolidated Codex (arts. VI.4-2, VI.4-4, VI.4-20, VI.4-21 as amended or inserted, in force 22-12-2025). The subcontracting treatment is correct: VI.4-4, 11 and VI.4-21, 9 are stated per regime and their combination for a recognised company's simple-handling work is honestly left unknown (FPS FAQ only restates VI.4-4, 11 for sealed-zone work). Durable relationship correctly framed as a presumption; storage-place note on VI.4-4, 6 verified; no transitional rule found in arts. 59-64. One MINOR over-narrowing (f1)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.6,
+      "detail": "run once by the orchestrator at 325128bab016d3e71e27fe0b5ab720f3a81477e1 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.2,
+      "detail": "run once by the orchestrator at 325128bab016d3e71e27fe0b5ab720f3a81477e1 for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 22 }
+}
