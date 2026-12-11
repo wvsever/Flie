@@ -4,11 +4,11 @@
 
 - Source ID: flemish-vlarem-ii-art-1-1-2-2026-12-11
 - Authority: LEGISLATION
-- Registry status: FUTURE_EFFECTIVE
+- Registry status: VERIFIED
 - Extraction: EXTRACTED
 - SHA-256: aba42d1b1c19b1c185b6d8a49b3f4c93b778e4799cfd8c8d6742d8bf2a4abcea
 - Recorded effective from: 2026-12-11
-- Recorded effective to: unknown
+- Recorded effective to: 2026-12-11
 - Recheck after: not recorded
 
 [Original archived file](../../../../legal-sources/flemish-vlarem-ii-art-1-1-2-2026-12-11.json)
