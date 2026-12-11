@@ -911,8 +911,8 @@ Propositions: 6217. P0: 1312, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
-| [lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f](lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f.json) | 35% withholding on each payment to a (sub)contractor with social debts at payment time… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-9416e834-8d1c-4d22-897a-88eddb4c3862](lk-9416e834-8d1c-4d22-897a-88eddb4c3862.json) | 50% overall cap and neutralisation of the RSVZ 15% in published status | RESEARCH_REVIEWED | ACTIVE |
+| [lk-e89abbb2-1201-48ea-80f7-3e1f67de779b](lk-e89abbb2-1201-48ea-80f7-3e1f67de779b.json) | 15% withholding for self-employed social debts on payments for art. 30bis works (royal… | PROPOSED | SUPERSEDED |
+| [lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f](lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f.json) | 35% withholding on each payment to a (sub)contractor with social debts at payment time… | PROPOSED | ACTIVE |
 | [lk-395ebcfb-170c-4284-b31e-ea557031a86b](lk-395ebcfb-170c-4284-b31e-ea557031a86b.json) | A team may consist of an employee with a company manager or self-employed person… | PROPOSED | ACTIVE |
 | [lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a](lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a.json) | Act of 27 December 2007: during 2008, contractor registration and radiation decisions… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1003630e-be6b-4083-b403-bde12e3a647f](lk-1003630e-be6b-4083-b403-bde12e3a647f.json) | Act of 27 June 1969 art. 12 § 4 (Act of 15 May 2024 art. 202): restricted, logged… | RESEARCH_REVIEWED | ACTIVE |
@@ -921,7 +921,7 @@ Propositions: 6217. P0: 1312, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-0a6a177c-f1c1-483c-a511-6c40fd52a9ca](lk-0a6a177c-f1c1-483c-a511-6c40fd52a9ca.json) | Amount withheld for RSVZ social debts is paid at the same time as the contractor and only… | PROPOSED | ACTIVE |
 | [lk-1cb57e61-3553-4a69-8fea-31acb32f27f5](lk-1cb57e61-3553-4a69-8fea-31acb32f27f5.json) | Annex base text of article 30bis § 4 (2013): 35% withholding on payments to contractors… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d044b157-f963-4566-9f66-8510587dee8e](lk-d044b157-f963-4566-9f66-8510587dee8e.json) | Art. 30quinquies (future): 35% withholding, EUR 7,143 certificate and surcharge for… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-66525bae-6be6-4af1-891c-6fd250d5a6a2](lk-66525bae-6be6-4af1-891c-6fd250d5a6a2.json) | Art. 30quinquies (future): 5% of unregistered removal works; private-purpose principal… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-66525bae-6be6-4af1-891c-6fd250d5a6a2](lk-66525bae-6be6-4af1-891c-6fd250d5a6a2.json) | Art. 30quinquies (future): 5% of unregistered removal works; private-purpose principal… | PROPOSED | ACTIVE |
 | [lk-8fe7085e-fc02-442e-a434-30c69ddb54ab](lk-8fe7085e-fc02-442e-a434-30c69ddb54ab.json) | Art. 30quinquies (future): joint liability and debtor thresholds for removal (verhuis)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51](lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51.json) | Art. 30quinquies (future): register removal activities before start in RSZ's system, with… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-61327fd3-8758-4ff7-8109-343267a227fe](lk-61327fd3-8758-4ff7-8109-343267a227fe.json) | Art. 30quinquies § 3: cascading joint liability up the removals chain after 30 days | RESEARCH_REVIEWED | ACTIVE |
@@ -931,23 +931,23 @@ Propositions: 6217. P0: 1312, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-97ef1089-7ae4-4f10-90ef-001d107603b8](lk-97ef1089-7ae4-4f10-90ef-001d107603b8.json) | Art. 30quinquies § 8: declaration of removals activities to RSZ before start | RESEARCH_REVIEWED | ACTIVE |
 | [lk-219f41cb-f037-4619-a0e1-71faa4b464fc](lk-219f41cb-f037-4619-a0e1-71faa4b464fc.json) | Art. 30quinquies §§ 9-11: 5% sum for undeclared removals works, private-client exclusion… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c4ab9a63-bd18-429e-872e-edd801514b85](lk-c4ab9a63-bd18-429e-872e-edd801514b85.json) | Art. 30ter: 35% withholding, EUR 7,143 debt certificate and surcharge for designated… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-309c8e54-e915-4a12-980f-9b952e00bf34](lk-309c8e54-e915-4a12-980f-9b952e00bf34.json) | Art. 30ter: joint liability for social debts in activities designated by the King, capped… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-309c8e54-e915-4a12-980f-9b952e00bf34](lk-309c8e54-e915-4a12-980f-9b952e00bf34.json) | Art. 30ter: joint liability for social debts in activities designated by the King, capped… | PROPOSED | ACTIVE |
 | [lk-6269f266-f26d-419c-bed4-074fe42cdc1a](lk-6269f266-f26d-419c-bed4-074fe42cdc1a.json) | Bill text: 15% withholding for RSVZ on payments to contractors listed with self-employed… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-af28442c-efe7-45ce-b7b3-15ea6f595905](lk-af28442c-efe7-45ce-b7b3-15ea6f595905.json) | Calculation base for the construction team-work withholding exemption | PROPOSED | ACTIVE |
 | [lk-576853eb-7578-416a-82ce-6e3451c8f949](lk-576853eb-7578-416a-82ce-6e3451c8f949.json) | Cascade joint liability up the chain when a subcontractor does not pay sums claimed (art.… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5](lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5.json) | checkinhoudingsplicht.be statuses (green/grey/red) and their validity | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c5716e97-8b27-4189-a163-01d381b5eccd](lk-c5716e97-8b27-4189-a163-01d381b5eccd.json) | Circular: 15% withholding and payment on each payment to a contractor or subcontractor… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-58c14b78-0579-4f36-a872-db8c61c46fba](lk-58c14b78-0579-4f36-a872-db8c61c46fba.json) | Circular: administrative fines of EUR 50 to 1,250 for infringements of the recovery code… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-e98271ec-97f0-479c-a613-8a82f1a326f9](lk-e98271ec-97f0-479c-a613-8a82f1a326f9.json) | Circular: cascading subsidiary joint liability of upstream contractors and finally the… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5](lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5.json) | checkinhoudingsplicht.be statuses (green/grey/red) and their validity | PROPOSED | ACTIVE |
+| [lk-c5716e97-8b27-4189-a163-01d381b5eccd](lk-c5716e97-8b27-4189-a163-01d381b5eccd.json) | Circular: 15% withholding and payment on each payment to a contractor or subcontractor… | PROPOSED | ACTIVE |
+| [lk-58c14b78-0579-4f36-a872-db8c61c46fba](lk-58c14b78-0579-4f36-a872-db8c61c46fba.json) | Circular: administrative fines of EUR 50 to 1,250 for infringements of the recovery code… | PROPOSED | ACTIVE |
+| [lk-e98271ec-97f0-479c-a613-8a82f1a326f9](lk-e98271ec-97f0-479c-a613-8a82f1a326f9.json) | Circular: cascading subsidiary joint liability of upstream contractors and finally the… | PROPOSED | ACTIVE |
 | [lk-21ef4884-eaf7-4b89-9d66-393c4a9d0651](lk-21ef4884-eaf7-4b89-9d66-393c4a9d0651.json) | Circular: co-debtor definition and enforceability of the roll or collection register… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b0f8e333-f0d2-41ee-80bc-1c4f661c8b62](lk-b0f8e333-f0d2-41ee-80bc-1c4f661c8b62.json) | Circular: debts counted for contractor joint liability and withholding include all fiscal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f682adab-6315-450e-861c-cbc032975fc4](lk-f682adab-6315-450e-861c-cbc032975fc4.json) | Circular: directors jointly liable for unpaid payroll withholding tax… | PROPOSED | ACTIVE |
 | [lk-a720aeae-8271-4660-a27d-9f77632bcf5e](lk-a720aeae-8271-4660-a27d-9f77632bcf5e.json) | Circular: invoice threshold of EUR 7,143 excl. VAT and 20-day debt certificate for… | PROPOSED | ACTIVE |
 | [lk-d02b083e-d338-4f40-a180-af9fa5196491](lk-d02b083e-d338-4f40-a180-af9fa5196491.json) | Circular: payment of fiscal claims to designated FOD Financiën accounts with the… | PROPOSED | ACTIVE |
 | [lk-61b93e1b-7163-406b-92c0-852892a1e742](lk-61b93e1b-7163-406b-92c0-852892a1e742.json) | Circular: payment reminder starts late-payment interest at the legal tax rate, calculated… | PROPOSED | ACTIVE |
-| [lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94](lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94.json) | Circular: payment reminder to debtor or co-debtor, its effect date and one-month wait… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-77865804-b4f7-419b-9ea1-da49ddfb6b77](lk-77865804-b4f7-419b-9ea1-da49ddfb6b77.json) | Circular: principal or contractor jointly liable up to 35% of works price for tax and… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1bfd87fe-7b67-436b-8c60-d93733da988d](lk-1bfd87fe-7b67-436b-8c60-d93733da988d.json) | Circular: simplified third-party garnishment by registered letter; garnishee declaration… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94](lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94.json) | Circular: payment reminder to debtor or co-debtor, its effect date and one-month wait… | PROPOSED | ACTIVE |
+| [lk-77865804-b4f7-419b-9ea1-da49ddfb6b77](lk-77865804-b4f7-419b-9ea1-da49ddfb6b77.json) | Circular: principal or contractor jointly liable up to 35% of works price for tax and… | PROPOSED | ACTIVE |
+| [lk-1bfd87fe-7b67-436b-8c60-d93733da988d](lk-1bfd87fe-7b67-436b-8c60-d93733da988d.json) | Circular: simplified third-party garnishment by registered letter; garnishee declaration… | PROPOSED | ACTIVE |
 | [lk-00bcae2c-e7cf-4897-965a-70b77a2994c7](lk-00bcae2c-e7cf-4897-965a-70b77a2994c7.json) | Circular: transfer of a business not opposable to the receiver for a month after… | PROPOSED | ACTIVE |
 | [lk-1464e0eb-4c75-4ca8-b62c-7a565d880988](lk-1464e0eb-4c75-4ca8-b62c-7a565d880988.json) | Circular: uniform five-year limitation period from the date the roll or collection… | PROPOSED | ACTIVE |
 | [lk-79bdd972-b103-424d-9f7f-8ff6df0160b6](lk-79bdd972-b103-424d-9f7f-8ff6df0160b6.json) | Circular: withheld amount paid simultaneously with payment to the contractor, by transfer… | RESEARCH_REVIEWED | ACTIVE |
@@ -963,29 +963,28 @@ Propositions: 6217. P0: 1312, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-35e6632a-8382-4615-93ea-23d3f29f188b](lk-35e6632a-8382-4615-93ea-23d3f29f188b.json) | Data that must accompany a withholding transfer to RSVZ: enterprise number, invoice date… | PROPOSED | ACTIVE |
 | [lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94](lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94.json) | Debt certificate for invoices of EUR 7,143 or more; 35% of the invoice if not supplied… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9631fe56-5fad-4ded-a28e-4db3142ba139](lk-9631fe56-5fad-4ded-a28e-4db3142ba139.json) | Debts under a respected payment plan are disregarded when assessing social debts for the… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50](lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50.json) | Debts under a respected payment plan are not counted for the withholding (law); RSZ… | PROPOSED | ACTIVE |
 | [lk-7914444d-08c2-42bc-9745-c5131d69cde4](lk-7914444d-08c2-42bc-9745-c5131d69cde4.json) | Definition of an undertaking doing team work for works in immovable property (art. 275/5… | PROPOSED | ACTIVE |
 | [lk-f8e1751c-6f67-4cce-9523-082ce148c825](lk-f8e1751c-6f67-4cce-9523-082ce148c825.json) | Employees covered by the construction team-work exemption; frontier workers excluded | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e43c62b9-0e40-4c9a-86ab-810506fca10b](lk-e43c62b9-0e40-4c9a-86ab-810506fca10b.json) | Employer conditions for the partial exemption from paying over withholding tax for… | PROPOSED | ACTIVE |
-| [lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50](lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50.json) | Exemption from withholding for debtors with payment deferral or strictly respecting… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-f9606072-baa0-40f5-bc8b-616f45a5b745](lk-f9606072-baa0-40f5-bc8b-616f45a5b745.json) | Exemption percentage for construction team work: 3%, 6% and 18% of eligible taxable… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-08fab884-fb5a-4549-81c3-2440e1767fe0](lk-08fab884-fb5a-4549-81c3-2440e1767fe0.json) | Factors creating a PDOK (construction fund) social debt for invoice withholding | RESEARCH_REVIEWED | ACTIVE |
+| [lk-f9606072-baa0-40f5-bc8b-616f45a5b745](lk-f9606072-baa0-40f5-bc8b-616f45a5b745.json) | Exemption percentage for construction team work: 3%, 6% and 18% of eligible taxable… | PROPOSED | ACTIVE |
+| [lk-08fab884-fb5a-4549-81c3-2440e1767fe0](lk-08fab884-fb5a-4549-81c3-2440e1767fe0.json) | Factors creating a PDOK (construction fund) social debt for invoice withholding | PROPOSED | ACTIVE |
 | [lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4](lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4.json) | Factors creating an RSZ social debt for invoice withholding: art. 30bis, § 3 and § 3/1… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977](lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977.json) | FOD Financiën: construction tax withholding and joint liability in force since 1 January… | PROPOSED | ACTIVE |
+| [lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977](lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977.json) | FOD Financiën page: construction tax withholding and joint liability in force since 1… | PROPOSED | ACTIVE |
 | [lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe](lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe.json) | Gross hourly wage of at least EUR 13.75 (base amount, indexed) deemed a shift premium for… | PROPOSED | ACTIVE |
 | [lk-7a9a4c94-4a40-4753-894b-7d5c39ca0197](lk-7a9a4c94-4a40-4753-894b-7d5c39ca0197.json) | Identifying the reporting institution from the withholding percentage and regularisation… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-177442f5-965f-49d0-8615-f2000ddd5676](lk-177442f5-965f-49d0-8615-f2000ddd5676.json) | Invoice withholding for social and tax debts: check co-contractors and withhold if debts… | PROPOSED | ACTIVE |
-| [lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d](lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d.json) | Joint liability for a co-contractor's social debts when it had debts at contract… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-09e26db0-f0bc-462c-b461-385608a7dcd6](lk-09e26db0-f0bc-462c-b461-385608a7dcd6.json) | Monthly publication of withholding statuses on the Friday after the last Thursday | RESEARCH_REVIEWED | ACTIVE |
+| [lk-177442f5-965f-49d0-8615-f2000ddd5676](lk-177442f5-965f-49d0-8615-f2000ddd5676.json) | Invoice withholding for social and tax debts: at each payment, withhold and pay over… | PROPOSED | ACTIVE |
+| [lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d](lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d.json) | Joint liability for a co-contractor's social debts when it had debts at contract… | PROPOSED | ACTIVE |
+| [lk-09e26db0-f0bc-462c-b461-385608a7dcd6](lk-09e26db0-f0bc-462c-b461-385608a7dcd6.json) | Monthly publication of withholding statuses on the Friday after the last Thursday | PROPOSED | ACTIVE |
 | [lk-703937d2-a775-46f2-aa61-334dafdd7dab](lk-703937d2-a775-46f2-aa61-334dafdd7dab.json) | No cumulation of the construction team-work exemption with another art. 275/5 WIB 92… | PROPOSED | ACTIVE |
 | [lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437](lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437.json) | Not a debtor for the employer's own social debts (art. 30bis, § 3, seventh paragraph)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac](lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac.json) | One-third norm: at least one third of monthly working time in team works in immovable… | PROPOSED | ACTIVE |
-| [lk-2b09051b-99e8-4eef-9626-773bec983aac](lk-2b09051b-99e8-4eef-9626-773bec983aac.json) | Only parties that can be jointly liable may consult the RSZ withholding databases, and… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2b09051b-99e8-4eef-9626-773bec983aac](lk-2b09051b-99e8-4eef-9626-773bec983aac.json) | Only parties that can be jointly liable may consult the RSZ withholding databases, and… | PROPOSED | ACTIVE |
 | [lk-118ac8a1-9d76-4463-944f-abb3d7fa735f](lk-118ac8a1-9d76-4463-944f-abb3d7fa735f.json) | Partners in a temporary or silent partnership are jointly liable among themselves for… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-7f247b86-362f-4f86-a85e-ba9ee726a18b](lk-7f247b86-362f-4f86-a85e-ba9ee726a18b.json) | Preparing and paying the social-part withholding with a unique structured communication | PROPOSED | ACTIVE |
-| [lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99](lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99.json) | Principal or contractor paying for article 30bis works must withhold 15% (excl. VAT) and… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99](lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99.json) | Principal or contractor paying for article 30bis works must withhold 15% (excl. VAT) and… | PROPOSED | ACTIVE |
 | [lk-88603477-78d9-4482-abd9-18294a907d8b](lk-88603477-78d9-4482-abd9-18294a907d8b.json) | Processing the construction team-work exemption in the withholding tax return (two… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9e349a65-99d0-41e5-aa4e-ef642d292c5b](lk-9e349a65-99d0-41e5-aa4e-ef642d292c5b.json) | Programme Act of 30 May 2026 art. 142: replaced art. 15/1 § 4 of royal decree no. 38… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-5e5dea03-dea9-439e-bda4-7d7273b4def7](lk-5e5dea03-dea9-439e-bda4-7d7273b4def7.json) | Proof of consultation: no screenshot needed for social part; tax part requires an FOD… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-5e5dea03-dea9-439e-bda4-7d7273b4def7](lk-5e5dea03-dea9-439e-bda4-7d7273b4def7.json) | Proof of consultation: no copy or screenshot needed; the RSZ and FOD Financiën public… | PROPOSED | ACTIVE |
 | [lk-84cae946-c9b8-42c1-9ded-911c2b0151e8](lk-84cae946-c9b8-42c1-9ded-911c2b0151e8.json) | Public contracts, exclusion for unpaid taxes or social security contributions (Public… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1559ffd5-a45e-4195-b03e-a346a35ea557](lk-1559ffd5-a45e-4195-b03e-a346a35ea557.json) | Recognised temporary work agencies assimilated for the construction team-work exemption | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bf226084-6a40-4352-97fa-36af425ea03b](lk-bf226084-6a40-4352-97fa-36af425ea03b.json) | Recovery code article 53: 'fiscal and non-fiscal debts' and the payment-plan and… | RESEARCH_REVIEWED | ACTIVE |
@@ -1000,7 +999,6 @@ Propositions: 6217. P0: 1312, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-abd95904-7ee4-47cf-905d-4169aba39be0](lk-abd95904-7ee4-47cf-905d-4169aba39be0.json) | Recovery code article 58: private natural-person principals excluded from joint liability… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-738f76c4-b502-4347-bb4b-97fb92416140](lk-738f76c4-b502-4347-bb4b-97fb92416140.json) | Report and preamble: tax withholding on invoices to be temporarily suspended until SPF… | REJECTED | ACTIVE |
 | [lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce](lk-e2a08d06-704a-489c-a69a-eaa2c50a73ce.json) | Report to the King: criteria in article 26 for whether an employer counts as having… | REJECTED | ACTIVE |
-| [lk-3a1a1a63-7bd5-411f-be27-e567c85388bf](lk-3a1a1a63-7bd5-411f-be27-e567c85388bf.json) | Report to the King: principals and contractors in construction and cleaning withhold 15%… | PROPOSED | ACTIVE |
 | [lk-cead0189-3e18-4ae5-ab52-d993d91b6655](lk-cead0189-3e18-4ae5-ab52-d993d91b6655.json) | Report to the King: registration commission decides within two months of a complete… | REJECTED | ACTIVE |
 | [lk-808a60a3-1118-45db-b903-5757fb793623](lk-808a60a3-1118-45db-b903-5757fb793623.json) | Report to the King: withholding on invoices only when the co-contractor has social or tax… | REJECTED | ACTIVE |
 | [lk-b0fc10b2-0065-42e5-afa8-65c686772a74](lk-b0fc10b2-0065-42e5-afa8-65c686772a74.json) | Royal decree 20 December 2019 art. 12: prior good-faith offences disregarded after four… | RESEARCH_REVIEWED | ACTIVE |
@@ -1026,9 +1024,10 @@ Propositions: 6217. P0: 1312, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68](lk-d2c9c337-58e2-459b-ae8b-0a12ba663a68.json) | Royal decree 27 December 2007 arts. 32–33: transitional direct filing of registration… | REJECTED | ACTIVE |
 | [lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a](lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a.json) | Royal Decree No. 38 art. 15/1 § 6: client must withhold 15% when paying a contractor with… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-839a70e4-2edf-4bfe-9ec9-cdbceebc187c](lk-839a70e4-2edf-4bfe-9ec9-cdbceebc187c.json) | Royal Decree No. 38 art. 15/1 § 6: contractor must withhold 15% when paying a… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-581d76b9-3466-41bc-acbe-1a7546151bda](lk-581d76b9-3466-41bc-acbe-1a7546151bda.json) | Royal Decree No. 38 art. 15/1: amounts not counted as social debts for the RSVZ… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-581d76b9-3466-41bc-acbe-1a7546151bda](lk-581d76b9-3466-41bc-acbe-1a7546151bda.json) | Royal Decree No. 38 art. 15/1: amounts not counted as social debts for the RSVZ… | PROPOSED | ACTIVE |
 | [lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9](lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9.json) | Royal Decree No. 38 art. 15/1: indexed de minimis threshold for social debts and power to… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9c6785f7-e02f-4dd5-b9c0-fba3340524d0](lk-9c6785f7-e02f-4dd5-b9c0-fba3340524d0.json) | Royal Decree No. 38 art. 17ter: procedure and notice deadline for art. 17bis fines on… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3a1a1a63-7bd5-411f-be27-e567c85388bf](lk-3a1a1a63-7bd5-411f-be27-e567c85388bf.json) | Royal decree no. 38, art. 15/1 (summarised in the report to the King): a principal or… | PROPOSED | ACTIVE |
 | [lk-1c2af622-6ad3-4ee2-baf2-0b62adfb314c](lk-1c2af622-6ad3-4ee2-baf2-0b62adfb314c.json) | Royal decree of 25 November 2025: 2026 index fractions for self-employed contributions… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7](lk-e75bc5b6-2f5a-4a77-a347-4b9cf92911b7.json) | Royal decree of 27 December 2007 (as first published), article 2 § 1: conditions an… | REJECTED | ACTIVE |
 | [lk-01ccaee2-8800-4514-92e7-5422b6920a2f](lk-01ccaee2-8800-4514-92e7-5422b6920a2f.json) | Royal decree of 27 December 2007 replaces the royal decree of 26 December 1998 to align… | RESEARCH_REVIEWED | ACTIVE |
@@ -1043,36 +1042,38 @@ Propositions: 6217. P0: 1312, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-c0967449-04f6-423b-aa68-e04ebfc27b0a](lk-c0967449-04f6-423b-aa68-e04ebfc27b0a.json) | RSVZ allocates a withheld amount to the social insurance funds holding the debts and… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-62e29324-da47-4caf-824c-dee7f27924b9](lk-62e29324-da47-4caf-824c-dee7f27924b9.json) | RSVZ guidance: combined withholding percentages on an invoice and 50% cap | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2927c93f-04ea-4a12-93be-570ac89d159b](lk-2927c93f-04ea-4a12-93be-570ac89d159b.json) | RSVZ guidance: self-employed social-debt withholding of 15% applies from 30 October 2026 | RESEARCH_REVIEWED | ACTIVE |
-| [lk-61c5a639-3a72-4ed2-9449-4723255d8915](lk-61c5a639-3a72-4ed2-9449-4723255d8915.json) | RSVZ is the GDPR controller for data processed under the withholding, fines and… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-61c5a639-3a72-4ed2-9449-4723255d8915](lk-61c5a639-3a72-4ed2-9449-4723255d8915.json) | RSVZ is the GDPR controller for data processed under the withholding, fines and… | PROPOSED | ACTIVE |
 | [lk-fe25892b-3aae-4fc1-90a6-3e5c43fa8e8a](lk-fe25892b-3aae-4fc1-90a6-3e5c43fa8e8a.json) | RSVZ notifies a contractor within two months when a withheld amount was not fully used… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2](lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2.json) | RSVZ part: administrative fine for not applying withholding, possibly leading to own… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-e89abbb2-1201-48ea-80f7-3e1f67de779b](lk-e89abbb2-1201-48ea-80f7-3e1f67de779b.json) | RSVZ press release: 15% withholding on invoices for self-employed social debts in… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2](lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2.json) | RSVZ part: administrative fine for not applying withholding, possibly leading to own… | PROPOSED | ACTIVE |
 | [lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7](lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7.json) | RSVZ refunds a withholding surplus within two months of a regular request, but the term… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053](lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053.json) | RSVZ withholding (art. 15/1 RD no. 38): works, principal, contractor and subcontractor… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1](lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1.json) | RSVZ withholding chapter: contractor, subcontractor and social debts defined by reference… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1](lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1.json) | RSVZ withholding chapter: contractor, subcontractor and social debts defined by reference… | PROPOSED | ACTIVE |
 | [lk-1dfab1b2-2825-4be3-87a1-200acc7966b2](lk-1dfab1b2-2825-4be3-87a1-200acc7966b2.json) | RSVZ withholding does not apply where the co-contractor is already designated for both… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-e93bd9f2-6752-4fd0-bff9-e8e309675362](lk-e93bd9f2-6752-4fd0-bff9-e8e309675362.json) | RSVZ withholding phase-in: warning letters from 1 October 2026, entry into force end of… | PROPOSED | ACTIVE |
 | [lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7](lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7.json) | RSVZ withholding sanction: administrative fine of the art. 15/1, § 6 amount (15% of the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-67bbe499-47ca-4496-aae6-fbfbfd282967](lk-67bbe499-47ca-4496-aae6-fbfbfd282967.json) | RSVZ withholding: at each payment (part or all of the price) under art. 15/1, § 6 of… | PROPOSED | ACTIVE |
+| [lk-e93bd9f2-6752-4fd0-bff9-e8e309675362](lk-e93bd9f2-6752-4fd0-bff9-e8e309675362.json) | RSVZ withholding: RSVZ guidance announces warning letters from 1 October 2026 and… | PROPOSED | ACTIVE |
 | [lk-06568953-81fa-433e-a50f-d0e96f0af424](lk-06568953-81fa-433e-a50f-d0e96f0af424.json) | RSVZ withholding: which self-employed social debts count, and the indexed EUR 558.55 de… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755](lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755.json) | RSVZ-related withholding paid to the RSZ 'Retenue Sociale Inhoudingen' account, not… | PROPOSED | ACTIVE |
 | [lk-9bc00a81-9444-4d89-bdc6-5d33159fc45b](lk-9bc00a81-9444-4d89-bdc6-5d33159fc45b.json) | RSZ claims against employers and art. 30bis/30ter persons are time-barred after three… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d87ed2f0-2e5b-4efd-bb66-1956748e7a98](lk-d87ed2f0-2e5b-4efd-bb66-1956748e7a98.json) | RSZ communicates the amount of its claim against a named employer to a requester with a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784](lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784.json) | RSZ databases let principals and contractors check whether invoice withholding is… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-33654d54-2488-4afc-979e-ba0b2b867810](lk-33654d54-2488-4afc-979e-ba0b2b867810.json) | RSZ guidance (not law): consult the withholding status at contract and before every… | PROPOSED | ACTIVE |
+| [lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755](lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755.json) | RSZ guidance (not law): pay the RSVZ part of the social withholding to RSZ's 'Retenue… | PROPOSED | ACTIVE |
+| [lk-7f247b86-362f-4f86-a85e-ba9ee726a18b](lk-7f247b86-362f-4f86-a85e-ba9ee726a18b.json) | RSZ guidance (not law): preparing the social-part withholding payment and stating its… | PROPOSED | ACTIVE |
 | [lk-f45d1b85-8dcf-4814-b437-3e7268af4f73](lk-f45d1b85-8dcf-4814-b437-3e7268af4f73.json) | RSZ guidance: BillRetainment access and use restrictions; no tax-side payment preparation | RESEARCH_REVIEWED | ACTIVE |
 | [lk-0779cf71-3265-4015-9623-866e26f582de](lk-0779cf71-3265-4015-9623-866e26f582de.json) | RSZ logs each consulting undertaking's connection data for five years (art. 12, § 4… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-55ed41b9-a90e-404b-9378-1ea1d08558bc](lk-55ed41b9-a90e-404b-9378-1ea1d08558bc.json) | RSZ recovers contributions and 30bis/30ter sums by enforcement order after a final formal… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-9416e834-8d1c-4d22-897a-88eddb4c3862](lk-9416e834-8d1c-4d22-897a-88eddb4c3862.json) | RSZ's 50% overall cap and neutralisation of the RSVZ 15% in the published status… | PROPOSED | ACTIVE |
 | [lk-222ce3e8-f84f-4828-a605-1d25d3ba313a](lk-222ce3e8-f84f-4828-a605-1d25d3ba313a.json) | Scope of invoice withholding: the works of art. 30bis, § 1, 1°, a) (VAT-decree works and… | PROPOSED | ACTIVE |
-| [lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8](lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8.json) | Self-employed social debt for RSVZ withholding: content, exclusions and 2026 threshold | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c222a952-5f98-4c11-8c0d-0926ac62074e](lk-c222a952-5f98-4c11-8c0d-0926ac62074e.json) | Social joint liability of principal and contractor for co-contractor's social debts, with… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9](lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9.json) | Social-part limitation certificate for invoices above EUR 7,143 excl. VAT; none for RSVZ… | PROPOSED | ACTIVE |
-| [lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071](lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071.json) | Social-part sanction: surcharge equal to the unpaid withholding; RSZ guidance gives full… | PROPOSED | ACTIVE |
+| [lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8](lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8.json) | Self-employed social debt for RSVZ withholding: content, exclusions and 2026 threshold | PROPOSED | ACTIVE |
+| [lk-c222a952-5f98-4c11-8c0d-0926ac62074e](lk-c222a952-5f98-4c11-8c0d-0926ac62074e.json) | Social joint liability of principal and contractor for co-contractor's social debts, with… | PROPOSED | ACTIVE |
+| [lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9](lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9.json) | Social-part limitation certificate from an invoice of EUR 7,143.00 (law: equal to or… | PROPOSED | ACTIVE |
+| [lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071](lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071.json) | Social-part sanction: surcharge equal to the unpaid withholding; the law allows a… | PROPOSED | ACTIVE |
 | [lk-348de22f-1c68-4f54-96cc-fb21a2683481](lk-348de22f-1c68-4f54-96cc-fb21a2683481.json) | Students and alternating-training learners do not count toward team size but may receive… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f](lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f.json) | Surcharge equal to the amount not withheld and paid; reduction to 20% or exemption… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-2375598e-871e-4bff-9d72-627d3a613591](lk-2375598e-871e-4bff-9d72-627d3a613591.json) | Tax withholding (FOD Financiën): principals and contractors in construction (incl.… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2375598e-871e-4bff-9d72-627d3a613591](lk-2375598e-871e-4bff-9d72-627d3a613591.json) | Tax withholding (FOD Financiën): principals and contractors in construction (incl.… | PROPOSED | ACTIVE |
 | [lk-90c1b646-8b68-4bd7-acd9-5011f1ee2bef](lk-90c1b646-8b68-4bd7-acd9-5011f1ee2bef.json) | Tax withholding non-compliance: administrative fine equal to double the amount that… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3a795633-5e0a-42de-84ba-1a78e882d91f](lk-3a795633-5e0a-42de-84ba-1a78e882d91f.json) | Tax-part limitation certificate: the payer's invitation, the 15% fallback after one… | PROPOSED | ACTIVE |
-| [lk-11d64c79-134a-466e-877c-cc60acf721e9](lk-11d64c79-134a-466e-877c-cc60acf721e9.json) | Tax-part sanctions: fine of double the amount not withheld and joint liability | RESEARCH_REVIEWED | ACTIVE |
+| [lk-11d64c79-134a-466e-877c-cc60acf721e9](lk-11d64c79-134a-466e-877c-cc60acf721e9.json) | Tax-part sanctions: fine of double the amount not withheld and joint liability | PROPOSED | ACTIVE |
 | [lk-90720c23-a27b-45e2-84ec-7ec14f0e62b7](lk-90720c23-a27b-45e2-84ec-7ec14f0e62b7.json) | Undertakings to which the social-debt withholding criteria apply | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8827a7f8-3633-4d43-bf57-c4f7810137f6](lk-8827a7f8-3633-4d43-bf57-c4f7810137f6.json) | Wage Protection Act art. 35/14: wage owed and wage-debt database (removals) | RESEARCH_REVIEWED | ACTIVE |
 | [lk-43826326-b270-4e54-a22a-4af35ab12520](lk-43826326-b270-4e54-a22a-4af35ab12520.json) | Wage Protection Act art. 35/15 § 3: restricted, logged consultation of the removals… | RESEARCH_REVIEWED | ACTIVE |
@@ -1089,21 +1090,20 @@ Propositions: 6217. P0: 1312, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-e22b8b97-01bc-4805-9ee9-706540ab60cd](lk-e22b8b97-01bc-4805-9ee9-706540ab60cd.json) | Wage Protection Act art. 35/8 (Act of 15 May 2024 art. 158): separate joint liability… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-94396d73-d772-4f24-80c5-d89f938bab5a](lk-94396d73-d772-4f24-80c5-d89f938bab5a.json) | Wage Protection Act arts. 35/1 to 35/3 and 35/5: after an inspection notice of serious… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-11c370e7-2006-40c7-83fa-e2c76c81b333](lk-11c370e7-2006-40c7-83fa-e2c76c81b333.json) | Wage Protection Act arts. 35/6/1 to 35/6/4: in construction (PC 124 and related works), a… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-33654d54-2488-4afc-979e-ba0b2b867810](lk-33654d54-2488-4afc-979e-ba0b2b867810.json) | When and how to consult withholding status: at contract and before every invoice payment | RESEARCH_REVIEWED | ACTIVE |
 | [lk-02af8195-9926-48d0-acc2-2a3368cb80ba](lk-02af8195-9926-48d0-acc2-2a3368cb80ba.json) | When teams perform works in immovable property 'on location' (on site) | RESEARCH_REVIEWED | ACTIVE |
-| [lk-779d3696-bfdc-4084-9c84-e2ecd192aafc](lk-779d3696-bfdc-4084-9c84-e2ecd192aafc.json) | Who counts as a social debtor for art. 30bis; listing as debtor of a jointly liable party… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1f4813a4-8299-4f50-bc48-7816f878108e](lk-1f4813a4-8299-4f50-bc48-7816f878108e.json) | Withholding guidance: who is a principal (opdrachtgever) and a contractor (aannemer) | RESEARCH_REVIEWED | ACTIVE |
+| [lk-779d3696-bfdc-4084-9c84-e2ecd192aafc](lk-779d3696-bfdc-4084-9c84-e2ecd192aafc.json) | Who counts as a social debtor for art. 30bis; listing as debtor of a jointly liable party… | PROPOSED | ACTIVE |
+| [lk-1f4813a4-8299-4f50-bc48-7816f878108e](lk-1f4813a4-8299-4f50-bc48-7816f878108e.json) | Withholding guidance: who is a principal (opdrachtgever) and a contractor (aannemer) | PROPOSED | ACTIVE |
 | [lk-a306012f-a61e-44cb-8120-efdb5cc5503b](lk-a306012f-a61e-44cb-8120-efdb5cc5503b.json) | Withholding payment accounts and timing: immediately, together with the invoice payment | PROPOSED | ACTIVE |
-| [lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248](lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248.json) | Withholding percentages: tax 15%, social 35% (RSZ/funds) and 15% (RSVZ) | RESEARCH_REVIEWED | ACTIVE |
+| [lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248](lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248.json) | Withholding percentages: tax 15%, social 35% (RSZ/funds) and 15% (RSVZ), each of the… | PROPOSED | ACTIVE |
 | [lk-4d60d02c-ea56-4d10-9be1-272747582804](lk-4d60d02c-ea56-4d10-9be1-272747582804.json) | Works in immovable property for the construction team-work withholding exemption | PROPOSED | ACTIVE |
 
 ### REG-96ac678f-1845-4ae9-9916-89baa3ad985f · KBO registration of working partners and helpers (7)
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
-| [lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd](lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd.json) | Bill text: twelve-month limit for notifying a possible RSVZ administrative fine for KBO… | PROPOSED | ACTIVE |
 | [lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134](lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134.json) | Committee report: administrative fines for non-compliance set by RSVZ with mitigating… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-98279092-9e92-4b6f-aee1-e7c93205052c](lk-98279092-9e92-4b6f-aee1-e7c93205052c.json) | Committee report: minister presents register of active partners and RSVZ withholding as a… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd](lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd.json) | Royal decree no. 38 art. 17ter (as amended by the Programme Act of 22 December 2023, in… | PROPOSED | ACTIVE |
 | [lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe](lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe.json) | RSVZ withholding: RSVZ guidance to check the direct co-contractor in the Check… | PROPOSED | ACTIVE |
 | [lk-7de305a5-c478-4dbd-bc93-071a8e083578](lk-7de305a5-c478-4dbd-bc93-071a8e083578.json) | RSVZ withholding: social debts counted and excluded (royal decree no. 38 art. 15/1, § 1… | PROPOSED | ACTIVE |
 | [lk-85e730cb-2391-4fba-b812-63f2c58e0cab](lk-85e730cb-2391-4fba-b812-63f2c58e0cab.json) | Title 5 chapter 1 (RSVZ withholding and partner/helper register) enters into force on a… | RESEARCH_REVIEWED | ACTIVE |
@@ -1385,10 +1385,10 @@ Propositions: 6217. P0: 1312, P1: 1498, P2: 1810, P3: 1405, UNKNOWN: 192.
 | [lk-77ffb7c5-b4af-4a79-84f4-55d2707a1f32](lk-77ffb7c5-b4af-4a79-84f4-55d2707a1f32.json) | PC 124 working-time CAO 2005 arts. 31-33: 10-hour-day regime — 40-hour average kept by… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52](lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52.json) | Royal decree of 10 June 2001 art. 23: absences with guaranteed day wage (incapacity… | PROPOSED | ACTIVE |
 | [lk-ffd44207-075e-4225-85eb-2c519d82b381](lk-ffd44207-075e-4225-85eb-2c519d82b381.json) | Royal decree of 10 June 2001 art. 53: temporary unemployment for technical breakdown… | PROPOSED | ACTIVE |
+| [lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe](lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe.json) | RVA guidance: a worker placed on temporary unemployment during a collective… | PROPOSED | ACTIVE |
 | [lk-68d5aa35-5731-4370-89f9-3b42b02fc886](lk-68d5aa35-5731-4370-89f9-3b42b02fc886.json) | RVA guidance: closure for compensatory rest is not a suspension ground; workers without… | PROPOSED | ACTIVE |
-| [lk-1699270a-7498-40c3-bcd9-64fe2b2e174f](lk-1699270a-7498-40c3-bcd9-64fe2b2e174f.json) | RVA guidance: for a collective annual-holiday closure the employer files ASR scenario 5… | PROPOSED | ACTIVE |
+| [lk-1699270a-7498-40c3-bcd9-64fe2b2e174f](lk-1699270a-7498-40c3-bcd9-64fe2b2e174f.json) | RVA guidance: for each worker placed on temporary unemployment during a collective… | PROPOSED | ACTIVE |
 | [lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad](lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad.json) | RVA guidance: temporary unemployment benefit for collective annual-holiday closure days… | PROPOSED | ACTIVE |
-| [lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe](lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe.json) | RVA guidance: the worker marks every collective annual-holiday closure day with 'V' on… | PROPOSED | ACTIVE |
 | [lk-25bda454-18c2-4455-a18d-485647e79381](lk-25bda454-18c2-4455-a18d-485647e79381.json) | Sector benefits financed, granted and paid through Constructiv (statutes art. 4, § 1)… | PROPOSED | SPLIT |
 | [lk-2999ef4b-ec18-43e4-9771-f22ab0ab85e4](lk-2999ef4b-ec18-43e4-9771-f22ab0ab85e4.json) | Supplement on top of unemployment benefit for technical, weather and economic suspension… | PROPOSED | ACTIVE |
 | [lk-f7cb768c-bbd0-4c04-a624-bc6afec56219](lk-f7cb768c-bbd0-4c04-a624-bc6afec56219.json) | Suspension for technical disruption, bad weather or economic reasons only after all… | RESEARCH_REVIEWED | ACTIVE |

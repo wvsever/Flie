@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e89abbb2-1201-48ea-80f7-3e1f67de779b",
   "kind": "obligation",
-  "title": "15% withholding for self-employed social debts in works in immovable property (royal decree no. 38, art. 15/1, § 6), as described in RSVZ's press release of 28 September 2026",
+  "title": "15% withholding for self-employed social debts on payments for art. 30bis works (royal decree no. 38, art. 15/1, § 6), as also described in RSVZ's press release of 28 September 2026",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -125,6 +125,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "voor zover er in hoofde van de schuldenaar reeds een schuld bestaat\nzoals bedoeld in de artikelen 30bis of 30ter van de wet van 27 juni 1969 tot herziening van de besluitwet van 28\ndecember 1944 betreffende de maatschappelijke zekerheid der arbeiders en zoals bedoeld in artikel 55 van het\nWetboek van de minnelijke en gedwongen invordering van fiscale en niet-fiscale schuldvorderingen."
+    },
+    {
+      "id": "e13",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-2568cc1f49a6be9966f4b97e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1° werken: de werkzaamheden bedoeld in artikel 30bis, § 1, 1°, a), van de wet van 27 juni 1969 tot herziening"
+    },
+    {
+      "id": "e14",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de levering van stortklaar beton als bedoeld in artikel 1, a, vierde lid, achtentwintigste streepje, van het koninklijk besluit van 4 maart 1975"
     }
   ],
   "actor": {
@@ -141,8 +161,8 @@
       "evidenceIds": ["e4", "e5", "e6", "e1"]
     },
     {
-      "text": "The works are works in immovable property within art. 15/1, § 1 (construction and cleaning sectors per the release).",
-      "evidenceIds": ["e4", "e1"]
+      "text": "The works are works within art. 15/1, § 1, 1° of royal decree no. 38, that is the works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, which include the delivery of ready-mix concrete. The release (guidance) speaks of a co-contractor performing works in immovable property; register Q-e694eb3e conflict 62 records the narrower guidance reading against the law, with the law reading as the default and any other value a company value.",
+      "evidenceIds": ["e4", "e13", "e14", "e1"]
     }
   ],
   "exceptions": [
@@ -171,7 +191,9 @@
     "Primary evidence is now royal decree no. 38, art. 15/1 (royal-decree-38-1967, Justel consolidation to amendments published by 1 June 2026; §§ 1, 4, 6 and 7 read). The RSVZ press release of 28 September 2026 is guidance and is kept as agreeing wording where it agrees. Start: register Q-e694eb3e conflict 4 sets the default to the law text's, in force from 1 July 2024 at the latest; the release's 'end of October' and RSVZ's 30 October 2026 are guidance and only a company value.",
     "Payee: the law requires payment to RSVZ (art. 15/1, § 6; art. 53bis/2 of the general regulation, royal-decree-2024-07-17: exclusively by transfer to RSVZ's bank account), as the release says. RSZ's FAQ (rsz-withholding-faq-other) says the RSVZ part is paid to RSZ's 'Retenue Sociale Inhoudingen' account; under register conflict 24 the law text is the default and the account is a company value if built.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
-    "LR5 improvement 2026-12-11: the record stated a P0 financial obligation from an RSVZ press release alone, with a base ('the invoice amount') and trigger ('has social debts') that differ from the law. It is corrected in place: art. 15/1, §§ 1, 4, 6 and 7 of royal decree no. 38 are now the primary evidence (e4 to e12), the trigger is the database listing at the moment of payment, the base is the amount owed at that payment excluding VAT, the § 7 and § 1, 5° exceptions are added, and the release's wording is kept as guidance. The record now duplicates lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99, which states the statutory rule; it was not marked SUPERSEDED because the graph requires a SUPERSEDES back-edge on lk-851bdea3, which is outside this package. A later package holding lk-851bdea3 should add that edge and supersede this record."
+    "LR5 improvement 2026-12-11: the record stated a P0 financial obligation from an RSVZ press release alone, with a base ('the invoice amount') and trigger ('has social debts') that differ from the law. It is corrected in place: art. 15/1, §§ 1, 4, 6 and 7 of royal decree no. 38 are now the primary evidence (e4 to e12), the trigger is the database listing at the moment of payment, the base is the amount owed at that payment excluding VAT, the § 7 and § 1, 5° exceptions are added, and the release's wording is kept as guidance. The record now duplicates lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99, which states the statutory rule; it was not marked SUPERSEDED because the graph requires a SUPERSEDES back-edge on lk-851bdea3, which is outside this package. A later package holding lk-851bdea3 should add that edge and supersede this record.",
+    "LR5 improvement 2026-12-11: condition 2 called the scope of art. 15/1, § 1 'works in immovable property', which is the guidance wording (RSVZ release, RSZ FAQ); it now states the law: the works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, including ready-mix concrete deliveries (e13, e14), with the guidance wording and register Q-e694eb3e conflict 62 (law reading as default). The title no longer says 'works in immovable property'.",
+    "LR5 improvement 2026-12-11: superseded by lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99, which states the same art. 15/1, § 6 duty (database listing at the moment of payment, 15% of the amount owed excluding VAT, payment to RSVZ, § 7 exclusion). Its evidence e4 to e14 and e1 to e3, the § 4 listing rule, the § 1, 5° exclusions, the scope of § 1, 1° and the release's guidance wording were merged into lk-851bdea3, which carries a SUPERSEDES edge to this record. This record is kept unchanged otherwise as history."
   ],
   "secondOpinions": [
     {
@@ -181,5 +203,10 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-declarations-of-works-2007-2019-and-rsvz-withholding"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SUPERSEDED",
+    "reason": "Duplicate of lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99, which states the same art. 15/1, § 6 duty of royal decree no. 38 and now also carries this record's evidence (§§ 1, 4, 6, 7 consolidated and the RSVZ release as guidance).",
+    "successorIds": ["lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99"]
+  }
 }
