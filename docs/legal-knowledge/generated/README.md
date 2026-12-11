@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1144. Passage ranges: 150372.
+Sources: 1145. Passage ranges: 150401.
 
 ## Extraction status
 
-- EXTRACTED: 1119
+- EXTRACTED: 1120
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -421,6 +421,7 @@ Sources: 1144. Passage ranges: 150372.
 | [Belgian Official Gazette of 11 July 2022 with the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018, including the full text of annexes 1 and 2 as replaced (Justel shows them as images)](sources/brussels-lez-gazette-2022-07-11.md) | VERIFIED | EXTRACTED | 1108 |
 | [Brussels ordinance of 21 March 2025 allowing certain vehicles in the Brussels LEZ until 31 December 2026 (annulled by Constitutional Court ruling 174/2025)](sources/brussels-lez-ordinance-2025-03-21.md) | SUPERSEDED | EXTRACTED | 13 |
 | [Brussels ordinance of 17 October 2024 moving the next Brussels LEZ stage to 1 January 2027](sources/brussels-lez-postponement-ordinance-2024-10-17.md) | VERIFIED | EXTRACTED | 12 |
+| [Belgian Official Gazette of 13 October 2022, erratum to the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018 (act 2022/15259 of 11 July 2022): publishes the report to the government left out on 11 July 2022 (numac 2022033418), Dutch text](sources/brussels-lez-report-erratum-gazette-2022-10-13.md) | VERIFIED | EXTRACTED | 29 |
 | [Brussels government decree of 13 November 2008 setting the works exempt from an urban planning permit, from certain advice or from the cooperation of an architect, Justel consolidated text](sources/brussels-permit-architect-exemption-decree-2008-11-13.md) | VERIFIED | EXTRACTED | 291 |
 | [Brussels ordinance of 20 June 2013 on a use of pesticides compatible with the sustainable development of the Brussels-Capital Region, Justel consolidated text](sources/brussels-pesticides-ordinance-2013-06-20.md) | VERIFIED | EXTRACTED | 57 |
 | [Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training for the phytolicence, Justel consolidated text](sources/brussels-phytolicence-training-decree-2017-03-31.md) | VERIFIED | EXTRACTED | 42 |
