@@ -6,17 +6,17 @@ Status: planned. Applies to newly scheduled review work after implementation; le
 
 ## Roles and independence
 
-The research author extracts distinct claims, cites original passages and records uncertainty. An improvement agent may correct, split, merge or supersede them. A semantic reviewer independently reads the original source and surrounding provisions, before seeing another reviewer's conclusion where practical. The formal `review` record is written only from a Fable or Opus pass under existing project decisions (a Sonnet pass counts for the factory gate under the policy, never as the formal review), and that session must not be the same agent session that authored or last substantively modified the final proposition. Record model family, actual session/run identifier (non-secret), date, revision digest and scope; a model label alone does not establish independence. Do not fabricate identities or attestations. Who must pass a proposition is set by the versioned review policy (below). Two sessions of one model family are two sessions, never two families. If one modifies the record, obtain independent rechecks against that revision; never carry over approval from an earlier digest. If unavailable, keep the gate pending. Other propositions require one authorized independent formal reviewer; use a second when material interpretation is disputed. Neither review is legal certification.
+The research author extracts distinct claims, cites original passages and records uncertainty. An improvement agent may correct, split, merge or supersede them. A semantic reviewer independently reads the original source and surrounding provisions, before seeing another reviewer's conclusion where practical. The formal `review` record is written only from a Fable, Opus or GPT-6.2 pass under existing project decisions (a Sonnet pass counts for the factory gate under the policy, never as the formal review), and that session must not be the same agent session that authored or last substantively modified the final proposition. Record model family, actual session/run identifier (non-secret), date, revision digest and scope; a model label alone does not establish independence. Do not fabricate identities or attestations. Who must pass a proposition is set by the versioned review policy (below). Two sessions of one model family are two sessions, never two families. If one modifies the record, obtain independent rechecks against that revision; never carry over approval from an earlier digest. If unavailable, keep the gate pending. Other propositions require one authorized independent formal reviewer; use a second when material interpretation is disputed. Neither review is legal certification.
 
 ## Review policy and protocol 1.1.0
 
-The gate reads `docs/legal-knowledge/review/policy/review-policy-<version>.json`. The highest version is current. Policy 1.0.0 is the original rule (P0: Fable and Opus; otherwise Fable or Opus). Policy 2.0.0 is current and honours 1.0.0:
+The gate reads `docs/legal-knowledge/review/policy/review-policy-<version>.json`. The highest version is current. Policy 1.0.0 is the original rule (P0: Fable and Opus; otherwise Fable or Opus). Policy 2.1.0 is current and honours 2.0.0 and, transitively, 1.0.0. It recognizes GPT-6.2 as an independent reviewer and formal research reviewer. Automatic scheduling is unchanged; GPT-6.2 is manually assigned with a genuine session identifier. P0 may receive additional GPT-6.2 reviews but its two blind Opus requirements remain unchanged:
 
-| Priority | Requirement under 2.0.0 |
+| Priority | Requirement under 2.1.0 |
 |---|---|
 | P0 | Two separate Opus sessions, each attesting a blind assessment (made without seeing the other conclusions on that digest) |
-| P1 and UNKNOWN | A Sonnet or Opus review and a different Opus session |
-| P2, P3 | A Sonnet or Opus review. An Opus audit session is added for 10% (P2) or 5% (P3) of IDs, picked by SHA-256 of `<seed>:<id>` |
+| P1 and UNKNOWN | A Sonnet, Opus or GPT-6.2 review and a different Opus session |
+| P2, P3 | A Sonnet, Opus or GPT-6.2 review. An Opus audit session is added for 10% (P2) or 5% (P3) of IDs, picked by SHA-256 of `<seed>:<id>` |
 
 One session fills at most one requirement. A blind requirement accepts only a pass whose attestation says `blind`. Blindness is pairwise: a session cannot have seen a conclusion written after it finished, so the earliest-finished session counts as blind when every other session of the pair attests blindness and finished later (this lets a pilot Opus pass pair with a later blind Opus pass). A proposition is factory-ready when no blocking objection stands and the gate is met under the current policy or under an honoured policy (using only results made under that policy). A gate met under an honoured policy lasts only while the digest it bound is unchanged. The record reports which policy met the gate.
 
@@ -58,6 +58,19 @@ Readiness needs an explicit pass of the evidence check and the graph check on th
 | RELEVANCE | Product | Classify construction impact independently of legal severity |
 | COVERAGE | Completeness | Record inspected passages, unreviewed exceptions, missing annexes and uncovered claims |
 
+### Additional acceptance probes (LR5 independent review, 11 December 2026)
+
+Apply as explicit subchecks under existing finding codes; no new result-schema codes are introduced.
+
+| Probe | Existing code | Required acceptance evidence |
+|---|---|---|
+| SELF_CONTAINED | SCOPE / ACTOR | Title and actor alone must not suggest broader scope than operative conditions. |
+| ATOMICITY | ATOMICITY | Distinct actor, trigger or independently amendable consequence gets its own record. Retain composite as SPLIT with successor edges. Explain justified non-splits. |
+| DEPENDENCY_COMPLETENESS | GRAPH / COVERAGE | Search existing propositions first; link the actual prerequisite and bind its digest. Unresolved target is explicit. |
+| AUTHORITY_CONFLICT | AUTHORITY / MODALITY | Distinguish statutory requirement, FAQ, form and inference; preserve unresolved conflict. |
+| LEGAL_FORCE | CURRENCY / TIME | Read binding instrument, entry/application dates and transitional provisions; distinguish deposited CAO from generally binding CAO; retain UNKNOWN when not verified. |
+| NEGATIVE_SCENARIO | LOGIC / SCOPE | Document at least one concrete non-triggering or excluded scenario per actionable proposition; unknown facts are not negative results. |
+
 Use severities CRITICAL (could materially change a P0 obligation, financial amount, legal status or eligibility), MAJOR (material scope/interpretation/evidence defect), MINOR (non-material correction), INFO (observation). No unresolved CRITICAL or MAJOR finding may pass the readiness gate. Unknown applicability may be retained as research with explicit scope, but never represented as a validated current obligation; do not set applicabilityChecked true merely to pass CI.
 
 ## Dispositions
@@ -71,7 +84,3 @@ For every assigned passage record whether it was reviewed, yielded claims, conta
 ## Acceptance
 
 Synthetic fixtures demonstrate rejection of a wrong actor, 50% vs up to 50%, inclusive/exclusive boundaries, alternative conditions misread as cumulative, an omitted exception, stale source/date, misattributed guidance and same-session self-review. An independent reviewer can reproduce findings from the pinned sources and final digest.
-
-## LR5 external-review follow-up (11 December 2026)
-
-Use the existing finding codes rather than introducing competing codes: title consistency under SCOPE, MODALITY, ACTOR or EXCEPTIONS; numeric semantics under QUANTITY; temporal scope under TIME and CURRENCY; dependency closure under GRAPH and COVERAGE; unknown handling under LOGIC and CONDITIONS; evidence completeness under EVIDENCE. Compare the title, actor, action, conditions, exceptions, timing and quantities for contradictory or overstated claims. For distinct actors, triggers, legal consequences or independently amendable deadlines, treat ATOMICITY as a material finding when a compound record cannot be safely reused. Do not split conjunctive conditions of one legal test into unrelated permissions. Require explicit applicability limits, do not treat missing evidence as false, and keep source authority distinct from company-specific applicability. Deterministic evidence/graph prechecks and structural validation remain required; they do not prove semantic correctness. See the [external improvement and split plan](external-review-followup-2026-12-11.md).

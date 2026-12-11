@@ -113,3 +113,4 @@
 | [D-17105b00-3bfb-4133-9f07-1270a1caa43b](decisions-details.md#d-17105b00-3bfb-4133-9f07-1270a1caa43b) | Fable records the research review decision on legal propositions; no human reviewer is required |
 | [D-9583b168-c77c-49d4-9987-ef999f187fab](decisions-details.md#d-9583b168-c77c-49d4-9987-ef999f187fab) | Opus also records the research review decision on legal propositions while Fable is unavailable |
 | [D-837fb9d3-b08d-4746-a4c2-f556658b28f7](decisions-details.md#d-837fb9d3-b08d-4746-a4c2-f556658b28f7) | The legal review factory follows a versioned review policy: two Opus sessions for P0, Sonnet with Opus verification or audit below; Fable no longer scheduled |
+| [D-71f11da7-5866-4d58-82a5-06cf4aeb631d](decisions-details.md#d-71f11da7-5866-4d58-82a5-06cf4aeb631d) | GPT-6.2 is an authorized legal research reviewer under policy 2.1.0; existing Opus gates remain |

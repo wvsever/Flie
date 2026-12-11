@@ -22,42 +22,6 @@
   ],
   "items": [
     {
-      "propositionId": "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
-      "inputSha256": "bce169f9ecca36d8d4510f622fba8c9617c6ddb47f958b15f3933c43ef8d70e3",
-      "outputSha256": "c965e7451dfefad3d66b5b31ecf1197175baf8360a8a8cc3cee0befd302ae8d0",
-      "digestVersion": "2",
-      "disposition": "CORRECT",
-      "changeKind": "SUBSTANTIVE",
-      "findings": [
-        {
-          "id": "f1",
-          "path": "/title",
-          "code": "SCOPE",
-          "severity": "MAJOR",
-          "explanation": "The title and actor could be read as covering every permanent injury.",
-          "evidenceIds": ["e11", "e12", "e13", "e14"],
-          "resolution": "RESOLVED",
-          "resolutionNote": "Qualified the permanent-injury branch by the listed deviation or object in both title and actor.",
-          "resolutionEvidence": ["e11", "e12", "e13", "e14"]
-        },
-        {
-          "id": "f2",
-          "path": "/action",
-          "code": "EVIDENCE",
-          "severity": "MAJOR",
-          "explanation": "The notification fields are only partly supported by the quoted e15.",
-          "evidenceIds": ["e15"],
-          "resolution": "OPEN",
-          "proposedCorrection": "Read the full archived art. I.6-3 paragraph and extend the exact quotation; verify annex references and separate reporting-channel guidance."
-        }
-      ],
-      "passages": [],
-      "unreadSources": [
-        "Full archived Article I.6-3 notification-content paragraph and annexes I.6-1 to I.6-3"
-      ],
-      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
-    },
-    {
       "propositionId": "lk-62a7f441-f130-46d8-b255-b67d4586673e",
       "inputSha256": "35478d4cf752cad7c16abe20e28e7ec514a786def2fc16add655a5ce26f1c0e0",
       "outputSha256": "3a3ebb9595ddd3b1f802c59016e0174dc6183378aeb0e585200b12658f63b183",
@@ -95,99 +59,6 @@
       "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
     },
     {
-      "propositionId": "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
-      "inputSha256": "e850e37d85ba6e78099f3bbe0200dcca38fbb01d4d237c9f6eb6a86cd4dfaa9d",
-      "outputSha256": "1615643b454192f57d9ce2bf50479f0bef120ba37de4e35bbeb4b05c7c6b2ba4",
-      "digestVersion": "2",
-      "disposition": "CORRECT",
-      "changeKind": "SUBSTANTIVE",
-      "findings": [
-        {
-          "id": "f1",
-          "path": "/conditions/0",
-          "code": "AUTHORITY",
-          "severity": "MAJOR",
-          "explanation": "The 2026 amendment's general binding status was not established.",
-          "evidenceIds": ["e12", "e13", "e14", "e15"],
-          "resolution": "OPEN",
-          "proposedCorrection": "Verify official registered CCT, royal decree declaring it generally binding if published, effective dates and parties covered. Preserve the earlier/later entrant branches."
-        },
-        {
-          "id": "f2",
-          "path": "/quantities",
-          "code": "TIME",
-          "severity": "MINOR",
-          "explanation": "The general rule and the sector ten-year rule should not share an assumed interval.",
-          "evidenceIds": ["e7", "e9", "e10", "e11"],
-          "resolution": "RESOLVED",
-          "resolutionNote": "Recorded the unquantified statutory interval and separate initial-training deadline.",
-          "resolutionEvidence": ["e7", "e9", "e10", "e11"]
-        }
-      ],
-      "passages": [],
-      "unreadSources": [
-        "Authentic signed and registered CCT of 19 March 2026 and any royal decree declaring it generally binding"
-      ],
-      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
-    },
-    {
-      "propositionId": "lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378",
-      "inputSha256": "d4fddce6e541ecf3af91725a378043c733780802da7875976019d6cc71368412",
-      "outputSha256": "63e0d83c739f50d831bcbddc6c98bb096b89e56455d16c07c7fc18bbeacc4ef1",
-      "digestVersion": "2",
-      "disposition": "CORRECT",
-      "changeKind": "SUBSTANTIVE",
-      "findings": [
-        {
-          "id": "f1",
-          "path": "/title",
-          "code": "QUANTITY",
-          "severity": "MAJOR",
-          "explanation": "A 10-metre circle is ambiguous between diameter and radius, and within can obscure a strict less-than boundary.",
-          "evidenceIds": ["e8", "e23", "e24", "e27"],
-          "resolution": "RESOLVED",
-          "resolutionNote": "Specified diameter 10 metres and derived radius 5 metres; used strict less-than wording for art. 7.",
-          "resolutionEvidence": ["e8", "e23", "e24", "e27"]
-        },
-        {
-          "id": "f2",
-          "path": "/action",
-          "code": "ACTOR",
-          "severity": "MAJOR",
-          "explanation": "The alternate-technique obligation was attributed to every pesticide user rather than the public-space manager.",
-          "evidenceIds": ["e1", "e2", "e4"],
-          "resolution": "RESOLVED",
-          "resolutionNote": "Separated the manager's duty from the user's prohibition.",
-          "resolutionEvidence": ["e1", "e2", "e4"]
-        },
-        {
-          "id": "f3",
-          "path": "/conditions/0",
-          "code": "SCOPE",
-          "severity": "MAJOR",
-          "explanation": "The public-space definition is incomplete; the source has other categories and exclusions.",
-          "evidenceIds": ["e5", "e6", "e7"],
-          "resolution": "OPEN",
-          "proposedCorrection": "Read and quote complete art. 3, 14°, including exclusions, before splitting."
-        },
-        {
-          "id": "f4",
-          "path": "/",
-          "code": "ATOMICITY",
-          "severity": "MAJOR",
-          "explanation": "Independent prohibitions, exception conditions, deadlines and record duties remain in one record.",
-          "evidenceIds": ["e1", "e8", "e27", "e33", "e20", "e16", "e18"],
-          "resolution": "OPEN",
-          "proposedCorrection": "Perform the split in the improvement plan, check for existing equivalents and rewire dependencies."
-        }
-      ],
-      "passages": [],
-      "unreadSources": [
-        "Complete art. 3, 14°, annex IV and unread implementing decrees; nature-conservation derogation regime"
-      ],
-      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
-    },
-    {
       "propositionId": "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
       "inputSha256": "175ba5a620e975d9083c96b7cc3f3406a5ecd6d5a9605aa18e858216d356332a",
       "outputSha256": "ea5af8d9244704e4741989415f97b8e3ce9029025edf4b9a4f1a31369732f88c",
@@ -219,6 +90,21 @@
       "propositionId": "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248",
       "inputSha256": "cf24ccdf0d01a53e0d4461a49cd1589db3371806e6308efdf1d87b86b711faa5",
       "reason": "Concurrent PR #223 superseded the reviewed input digest; preserve the newer, independently reviewed main record. External split design is advisory only and must be reconciled with the latest sources."
+    },
+    {
+      "propositionId": "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
+      "inputSha256": "bce169f9ecca36d8d4510f622fba8c9617c6ddb47f958b15f3933c43ef8d70e3",
+      "reason": "Main acquired a newer revision in PR #222 and/or subsequent changes. Preserve that revision; do not reinstate stale external edits or reopen already resolved findings."
+    },
+    {
+      "propositionId": "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+      "inputSha256": "e850e37d85ba6e78099f3bbe0200dcca38fbb01d4d237c9f6eb6a86cd4dfaa9d",
+      "reason": "Main acquired a newer revision in PR #222 and/or subsequent changes. Preserve that revision; do not reinstate stale external edits or reopen already resolved findings."
+    },
+    {
+      "propositionId": "lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378",
+      "inputSha256": "d4fddce6e541ecf3af91725a378043c733780802da7875976019d6cc71368412",
+      "reason": "Main acquired a newer revision in PR #222 and/or subsequent changes. Preserve that revision; do not reinstate stale external edits or reopen already resolved findings."
     }
   ],
   "checks": [
@@ -226,7 +112,7 @@
       "kind": "OTHER",
       "command": "Canonical digest comparison with existing LR5 improvement results; verify referenced evidence IDs and unchanged generated short titles",
       "result": "PASS",
-      "detail": "All six original input digests matched prior results; the five retained changes preserve exact evidence, pass local evidence-ID reference checks and keep their generated short titles unchanged. Sixth record withdrawn as stale."
+      "detail": "All six original input digests matched prior results. The two retained edits preserve exact evidence, pass local evidence-ID reference checks and keep their generated short titles unchanged. Four stale edits withdrawn."
     },
     {
       "kind": "EVIDENCE",
@@ -245,5 +131,5 @@
       "result": "NOT_RUN"
     }
   ],
-  "notes": "External GPT-6.2 targeted improvement; no qualifying review claimed. Open material findings remain. No shared claim lease obtained (ledger branch unavailable); isolated PR, never merge over concurrent edits. Token use not measured. During PR reconciliation, the sixth record was withdrawn in favour of the newer PR #223 correction; only five records are changed."
+  "notes": "External GPT-6.2 targeted improvement; no qualifying review claimed. Open material findings remain. No shared claim lease obtained (ledger branch unavailable); isolated PR, never merge over concurrent edits. Token use not measured. During PR reconciliation, the sixth record was withdrawn in favour of the newer PR #223 correction; only five records are changed. Second reconciliation: main has newer corrections to three additional propositions, including the pesticide split, the accident trigger and the verified binding decree for PC 124. Preserve all newer records. Two remaining edits only; existing policy 2.1.0 now permits GPT-6.2 in eligible independent reviews, but these edits are not review passes."
 }

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-00302ab6-fac6-4326-bea6-f519b56d7678",
   "kind": "exception",
   "title": "Brussels LEZ decree of 25 January 2018 art. 5 § 6 (consolidated to 9 July 2026): when a traffic diversion imposed by the police or the road manager forces through traffic from outside the zone through the low-emission zone, no administrative fine is imposed on a vehicle that does not meet the access criteria and enters the zone because of it",
@@ -48,11 +48,11 @@
     }
   ],
   "actor": {
-    "text": "Drivers of vehicles that do not meet the LEZ access criteria.",
+    "text": "A vehicle that does not meet the LEZ access criteria and enters because of the compulsory diversion; the passage does not identify the person liable for a fine.",
     "evidenceIds": ["e3", "e4"]
   },
   "action": {
-    "text": "Receive no administrative fine for entering the zone when an imposed diversion routes them through it.",
+    "text": "No administrative fine is imposed on that vehicle for entry caused by the compulsory diversion; this is not general permission to access the LEZ.",
     "evidenceIds": ["e3", "e4"]
   },
   "conditions": [
@@ -73,7 +73,8 @@
     "Two archived Justel copies of the consolidated decree of 25 January 2018 are quoted, brussels-lez-decree-2018 (SHA-256 2305d759…) and brussels-lez-decree-2018-consolidated-2026-11 (SHA-256 dd566fbd…); both say 'tekstbijwerking tot 09-07-2026' and the quoted passages are identical. Amendments after 9 July 2026 (for example the decree of 17 September 2026 renaming Brussel Fiscaliteit, reported in docs/legal-sources.md) are not worked into these copies and were not checked here.",
     "How a driver proves that the entry was caused by the diversion, and whether camera fines are cancelled automatically or on objection, is not stated in the passage.",
     "Relevant when road works lead the road manager to divert traffic into the zone; it does not exempt vehicles going to a site inside the zone.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-11 (GPT-6.2, owner-requested): Clarified that the quoted consequence concerns the vehicle and its causally compelled entry, not an unrestricted access authorization or a determination of the person liable for a fine. Current amendments after the archived consolidation remain unchecked."
   ],
   "secondOpinions": [
     {
@@ -83,14 +84,5 @@
       "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
-    "propositionSha256": "58ad4f2a3a1e6049a179340d90095335d357eb24ee87dbc9760a1a56eac53d75",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read the consolidated Brussels LEZ decree of 25 January 2018 (both saved copies, text to 9 July 2026) in full; art. 5 § 6 says what the proposition says and concerns company vehicles diverted through the zone."
-  }
+  "review": null
 }
