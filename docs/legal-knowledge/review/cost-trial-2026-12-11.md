@@ -59,7 +59,10 @@ The Sonnet result file for `lp-4a0c0e7c` was overwritten at 10:22:52Z with the c
 
 ## Recommendation
 
-1. **Lean set-up:** use it for review A in about 5 packages of the next P1 wave and keep review B standard. Adopt it if A finds the defects both reviewers agree on as often as B. Expected saving: about 28% of reviewer tokens.
+Proposition correctness comes before token savings (owner, 11 December 2026). No change below may replace a gate review until it has shown no loss of defects found.
+
+1. **Lean set-up:** do not adopt it yet. Test it further only as an extra third review, so that both gate reviews stay standard. Adopt it only if it finds the defects both standard reviewers agree on at least as often as a standard review does. Expected saving: about 28% of reviewer tokens.
 2. **Package size:** keep 20 records per package, as the P1 wave already does. Ten-record packages cost more and did not find more of the agreed defects.
 3. **Sonnet:** do not give it a gate slot. Repeat the calibration only after a prompt change aimed at fewer ATOMICITY splits.
-4. **Improver bundles:** `--with-findings` is built but no improver ran in this trial. In the LR5 log, 423 of 1,055 improver items had no review finding and came back unchanged.
+4. **Trial findings:** the trial raised MAJOR findings that are not in `results/`, among them lk-b42ab5b7 (the art. 9 derogation conditions, raised by Opus and by Sonnet) and lk-f9a7bb47 (authority rather than scope). Pass them to the improvers of `lp-4a0c0e7c` and `lp-8f70c804` as follow-ups to verify.
+5. **Improver bundles:** `--with-findings` is built but no improver ran in this trial. In the LR5 log, 423 of 1,055 improver items had no review finding and came back unchanged.
