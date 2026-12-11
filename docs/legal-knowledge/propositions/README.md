@@ -215,7 +215,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4](lk-e5aed98e-4f96-49e4-9354-4e46b978a8b4.json) | Agreements of the metal-related sub-committees need no approval by the parent joint… | REJECTED | ACTIVE |
 | [lk-2f15a43f-0660-4662-bfea-4ee397ed377e](lk-2f15a43f-0660-4662-bfea-4ee397ed377e.json) | Annex 1 lists PC 124 training and employment agreements that referred to the training… | REJECTED | ACTIVE |
 | [lk-cf94bf78-dc99-4186-9dc2-42884293a717](lk-cf94bf78-dc99-4186-9dc2-42884293a717.json) | Annual holidays laws art. 17bis: supplementary holiday of one week per three months of… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17304a14-eb60-4553-a00a-3ab63deb3822](lk-17304a14-eb60-4553-a00a-3ab63deb3822.json) | Annual holidays laws art. 18, para. 1: holiday pay (except for white-collar workers) is… | PROPOSED | ACTIVE |
+| [lk-17304a14-eb60-4553-a00a-3ab63deb3822](lk-17304a14-eb60-4553-a00a-3ab63deb3822.json) | Annual holidays laws art. 18, para. 1: holiday pay (except for white-collar workers… | PROPOSED | ACTIVE |
 | [lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5](lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5.json) | Annual holidays laws art. 21: for white-collar workers, holiday pay for assimilated… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43](lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43.json) | Annual holidays laws art. 2: holiday right proportional to service, acquired despite… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7935ebef-444b-4410-8d6b-f4875e9213c6](lk-7935ebef-444b-4410-8d6b-f4875e9213c6.json) | Annual holidays laws art. 3: holiday length per holiday service year, at least 24 days… | RESEARCH_REVIEWED | ACTIVE |
@@ -223,7 +223,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1](lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1.json) | Annual holidays laws art. 46bis, paras. 2-4: recovery of unduly paid manual-worker… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7](lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7.json) | Annual holidays laws art. 47: unadapted reference to compliance with the decrees… | PROPOSED | ACTIVE |
 | [lk-94810186-055a-4d8a-a7c7-746f658d6a32](lk-94810186-055a-4d8a-a7c7-746f658d6a32.json) | Annual holidays laws art. 65, para. 2: part of the 10.27% holiday contribution may be… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-3c4cda48-264d-4540-9200-07570b9f7052](lk-3c4cda48-264d-4540-9200-07570b9f7052.json) | Annual holidays laws art. 9, para. 1: holiday pay amount fixed by the King as a… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-3c4cda48-264d-4540-9200-07570b9f7052](lk-3c4cda48-264d-4540-9200-07570b9f7052.json) | Annual holidays laws art. 9, para. 1: holiday pay amount fixed by the King as a… | PROPOSED | ACTIVE |
 | [lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c](lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c.json) | Annual holidays laws arts. 10 and 11: assimilated inactivity days and their fictitious… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-33499f3f-cf77-478a-965e-f6251b246055](lk-33499f3f-cf77-478a-965e-f6251b246055.json) | Arbitration clause valid only for senior employees above an indexed annual wage threshold | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b1ae1a11-ff4a-4c4d-8955-33a9bba2dea8](lk-b1ae1a11-ff4a-4c4d-8955-33a9bba2dea8.json) | Art. 23bis of the Act of 29 June 1981 (inserted by Programme Act (I) 2006 art. 176)… | RESEARCH_REVIEWED | ACTIVE |
@@ -750,7 +750,7 @@ Propositions: 6345. P0: 1338, P1: 1573, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-f5c99bb7-c589-4512-a9a2-9de865c8881c](lk-f5c99bb7-c589-4512-a9a2-9de865c8881c.json) | Royal decree 30 March 1967 art. 62ter: white-collar supplementary holiday pay is deducted… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c8c515f1-816c-4cf3-a29f-dc94af2c4540](lk-c8c515f1-816c-4cf3-a29f-dc94af2c4540.json) | Royal decree 30 March 1967 art. 63: who sets holiday dates and their split (joint… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8e96ee32-b28b-4cc0-a92c-d8ffc8ae219e](lk-8e96ee32-b28b-4cc0-a92c-d8ffc8ae219e.json) | Royal decree 30 March 1967 art. 64, 1° to 5°: holiday must be granted within twelve… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-e5a82fcf-b442-4590-aa33-4793d119ba12](lk-e5a82fcf-b442-4590-aa33-4793d119ba12.json) | Royal decree 30 March 1967 art. 64, 1°/1: holiday not taken because of illness, accident… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-e5a82fcf-b442-4590-aa33-4793d119ba12](lk-e5a82fcf-b442-4590-aa33-4793d119ba12.json) | Royal decree 30 March 1967 art. 64, 1°/1: holiday not taken because of illness, accident… | PROPOSED | ACTIVE |
 | [lk-51c5407f-502c-4548-b249-c351142e7a03](lk-51c5407f-502c-4548-b249-c351142e7a03.json) | Royal decree 30 March 1967 art. 64, 6°: holiday may not be taken in half days, except… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-392afdcd-1838-4160-a53c-d79728e68e4e](lk-392afdcd-1838-4160-a53c-d79728e68e4e.json) | Royal decree 30 March 1967 art. 68: days that may not be counted as annual holiday days… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4490edba-5311-43c4-850e-102a492b2f1f](lk-4490edba-5311-43c4-850e-102a492b2f1f.json) | Royal decree 30 March 1967 art. 71: social inspectors supervise the annual holidays… | RESEARCH_REVIEWED | ACTIVE |
