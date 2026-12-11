@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e",
   "kind": "financial",
-  "title": "Non-proportional VAT fines for invoices (royal decree no. 44 of 9 July 2012, annex section 2, I, as in the FisconetPlus collection): an invoice or replacing document not drawn up or not issued within the prescribed period costs, per invoice, EUR 50 (maximum EUR 500) for a first offence, EUR 125 (maximum EUR 1,250) for a second and EUR 250 (maximum EUR 5,000) for later offences; another invoicing breach (B) costs, per invoice, EUR 25 (minimum EUR 50, maximum EUR 250) for a first offence that is purely accidental or harms no Treasury interest, EUR 50 (maximum EUR 500) for another first offence, EUR 125 (maximum EUR 1,250) for a second and EUR 250 (maximum EUR 5,000) for later offences",
+  "title": "Non-proportional VAT fines for invoices (royal decree no. 44 of 9 July 2012, annex section 2, I, as in the FisconetPlus collection): an invoice or replacing document not drawn up or not issued within the prescribed period costs, per invoice, EUR 50 (maximum EUR 500) for a first offence, EUR 125 (maximum EUR 1,250) for a second and EUR 250 (maximum EUR 5,000) for later offences; another invoicing breach (B) costs, per invoice, EUR 25 (minimum EUR 50, maximum EUR 250) for a first offence that is purely accidental or harms no Treasury interest, EUR 50 (maximum EUR 500) for another first offence, EUR 125 (maximum EUR 1,250) for a second and EUR 250 (maximum EUR 5,000) for later offences; under arts. 2 and 3 of the same decree, the highest fine is doubled (up to EUR 5,000 per offence) when the offence was committed to evade tax, and the same offences of the four preceding years count in setting the fine",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -185,6 +185,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "- infractions suivantes : 250\nEUR avec un maximum de\n5.000 EUR"
+    },
+    {
+      "id": "e19",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-239950245ecfc6e5d2eb2460",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Lorsque l’infraction a été commise dans le but d’éluder la taxe, le montant de l’amende la plus élevée prévu\npour cette infraction est doublé sans pouvoir dépasser 5.000 euros par infraction."
+    },
+    {
+      "id": "e20",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-c781c491d2c86732a5934a00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Pour la détermination du montant de l’amende à appliquer, les mêmes infractions sont prises en\nconsidération pendant une période de quatre années précédant le moment où l’infraction est commise."
+    },
+    {
+      "id": "e21",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-c781c491d2c86732a5934a00",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Les infractions sont considérées comme des premières infractions lorsque des mêmes infractions n’ont pas\nété réprimées préalablement à la date où elles ont été commises."
     }
   ],
   "actor": {
@@ -203,9 +233,18 @@
     {
       "text": "Point B: any other obligation set by or under the regulations not met, except offences covered by other sections; a first offence that is purely accidental or harms no Treasury interest is fined at the lowest rate, other first offences at the next rate.",
       "evidenceIds": ["e8", "e9", "e10", "e11", "e16"]
+    },
+    {
+      "text": "Art. 3 of royal decree no. 44: to set the fine, the same offences committed during the four years before the offence are taken into account; offences are first offences when the same offences were not penalised before the date on which they were committed.",
+      "evidenceIds": ["e20", "e21"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Art. 2 of royal decree no. 44: where the offence was committed with the aim of evading the tax, the highest fine provided for that offence is doubled, without exceeding EUR 5,000 per offence.",
+      "evidenceIds": ["e19"]
+    }
+  ],
   "timing": [
     {
       "text": "Point C of the same section (no technical means to issue and receive a structured electronic invoice) was inserted with effect from 1 January 2026 by the royal decree of 8 July 2025, per the collection's note at the head of the section.",
@@ -229,6 +268,7 @@
     "Table cells are split over several extracted lines; amounts and maxima were matched by their order in the PDF and must be checked against the original. The VAT Code provision that these fines enforce (art. 70 § 4) and the deadline to issue invoices (royal decree no. 1) were not read in this batch.",
     "For Flie: if Flie issues invoices, a late or missing invoice is the company's risk; Flie can warn the office about finished work orders that have not been invoiced but must not claim compliance.",
     "LR5 improvement 2026-12-11: point B completed from context passage p-d76ec42f90ae4afa0fa803dc (minimum EUR 50 and maximum EUR 250 for the accidental first offence; EUR 50/500, EUR 125/1,250 and EUR 250/5,000 for the other steps) in the title and quantities.",
+    "LR5 improvement 2026-12-11: added art. 2 (doubling of the highest fine, up to EUR 5,000 per offence, where the aim was to evade tax) as an exception and art. 3 (four-year look-back; first offence where the same offences were not penalised before) as a condition, quoted from p-239950245ecfc6e5d2eb2460 and p-c781c491d2c86732a5934a00 of the same collection, and qualified the title. How art. 3 combines with the three-month rule printed after point C was not determined.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
