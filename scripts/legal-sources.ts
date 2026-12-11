@@ -9450,6 +9450,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'd82877eb788148e956689127cfe3b368b3ff4c13ab59ed1eddaf75a304b92d86',
   },
   {
+    id: 'itc-royal-decree-annex-iiiter-income-2027',
+    title:
+      'Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2027, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/9bb12a94-0009-455d-b55a-4913b02b5e2d',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'd82877eb788148e956689127cfe3b368b3ff4c13ab59ed1eddaf75a304b92d86',
+  },
+  {
     id: 'income-tax-royal-decrees-amendment-2020-12-20',
     title:
       'Royal decree of 20 December 2020 amending various royal decrees on income taxes (art. 12: art. 95/2 KB/WIB 92 construction team work from 2018; art. 14: code 57 in annex IIIbis), Justel text',

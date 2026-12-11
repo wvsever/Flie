@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1143. Passage ranges: 150362.
+Sources: 1144. Passage ranges: 150372.
 
 ## Extraction status
 
-- EXTRACTED: 1118
+- EXTRACTED: 1119
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -745,6 +745,7 @@ Sources: 1143. Passage ranges: 150362.
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiibis-income-2026.md) | VERIFIED | EXTRACTED | 3 |
 | [Annex IIIter of the KB/WIB 92, all historical versions, FisconetPlus](sources/itc-royal-decree-annex-iiiter-historical.md) | VERIFIED | EXTRACTED | 107 |
 | [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2026.md) | VERIFIED | EXTRACTED | 10 |
+| [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2027, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2027.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 63/19 (overtime: withholding-tax reduction), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-63-19-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-95-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), historical versions, FisconetPlus](sources/itc-royal-decree-art-95-2-historical.md) | VERIFIED | EXTRACTED | 317 |
