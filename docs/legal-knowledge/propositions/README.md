@@ -201,10 +201,10 @@ Propositions: 6524. P0: 1340, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-f3301f6f-5024-499a-a2ca-7d4023749638](lk-f3301f6f-5024-499a-a2ca-7d4023749638.json) | A contract between an employer and a student is presumed to be an employment contract | RESEARCH_REVIEWED | ACTIVE |
 | [lk-73b1e560-7bba-4836-b040-ffed7e2669cb](lk-73b1e560-7bba-4836-b040-ffed7e2669cb.json) | A Dimona declaration can be cancelled until the end of the calendar day it concerns | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6d26adcd-7273-442d-bf65-888b24636383](lk-6d26adcd-7273-442d-bf65-888b24636383.json) | A judicial reorganisation plan may not reduce or waive suspended claims arising from work… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107](lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107.json) | A time-tracking system, a presence registration system with data in the RSZ database, or… | PROPOSED | ACTIVE |
+| [lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107](lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107.json) | A time-tracking system, the electronic presence registration for maintenance and/or… | PROPOSED | ACTIVE |
 | [lk-da8edebf-af44-46a8-a617-c79fa71e159c](lk-da8edebf-af44-46a8-a617-c79fa71e159c.json) | Accession to a collective agreement requires consent of all parties and must be written | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ee01f5c4-25f6-466a-92ef-217dbb546a3b](lk-ee01f5c4-25f6-466a-92ef-217dbb546a3b.json) | Act of 18 May 2026 on various labour provisions (arts. 6, 12, 14, 16, 24 and 27)… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-cbb0edbb-19cd-4d64-be28-8eca53a05867](lk-cbb0edbb-19cd-4d64-be28-8eca53a05867.json) | Act of 27 June 1969 applies to employees and employers bound by an employment contract… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-cbb0edbb-19cd-4d64-be28-8eca53a05867](lk-cbb0edbb-19cd-4d64-be28-8eca53a05867.json) | Act of 27 June 1969 applies to employees and employers bound by an employment contract… | PROPOSED | ACTIVE |
 | [lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b](lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b.json) | Act of 3 July 1978 on employment contracts: publication, entry into force and… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e50ef0a4-f890-4ad1-9203-0b23a7e5f669](lk-e50ef0a4-f890-4ad1-9203-0b23a7e5f669.json) | Act of 5 December 1968 on collective labour agreements: publication, entry into force and… | REJECTED | ACTIVE |
 | [lk-cd745702-9340-4061-a658-1e3cbeecacec](lk-cd745702-9340-4061-a658-1e3cbeecacec.json) | Adapted or other work during incapacity does not suspend the contract; an annex may set… | RESEARCH_REVIEWED | ACTIVE |
@@ -302,11 +302,11 @@ Propositions: 6524. P0: 1340, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-1d9942e7-e8bf-459f-b5a8-f3039adccf37](lk-1d9942e7-e8bf-459f-b5a8-f3039adccf37.json) | Employer owes normal wage when it invokes temporary unemployment without valid ground… | PROPOSED | ACTIVE |
 | [lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde](lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde.json) | Employer posts a dated and signed notice at least seven days before replacing the normal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-267d0d16-dedc-4950-9b47-60cf7e3e4257](lk-267d0d16-dedc-4950-9b47-60cf7e3e4257.json) | Employer releasing a worker from work during notice must inform him in writing to… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68](lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68.json) | Employer that stops employing insured staff for at least a calendar quarter must notify… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68](lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68.json) | Employer that stops employing insured staff for at least a calendar quarter must notify… | PROPOSED | ACTIVE |
 | [lk-c262bc5d-131c-4f9a-beb4-cc456398b539](lk-c262bc5d-131c-4f9a-beb4-cc456398b539.json) | Employer withholds the employee contribution at each wage payment and pays it to RSZ… | PROPOSED | ACTIVE |
+| [lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5](lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5.json) | Employers (and, for part-time agency workers during the placement, the user company) must… | PROPOSED | ACTIVE |
 | [lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a](lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a.json) | Employers must keep the part-time control documents from the last mandatory entry until… | PROPOSED | ACTIVE |
-| [lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5](lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5.json) | Employers must publish part-time work schedules: keep a copy or extract of the part-time… | PROPOSED | ACTIVE |
-| [lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab](lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab.json) | Employers of part-time workers must keep a document recording every deviation from the… | PROPOSED | ACTIVE |
+| [lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab](lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab.json) | Employers of part-time workers (and, for part-time agency workers during the placement… | PROPOSED | ACTIVE |
 | [lk-36cf8ff6-4247-4299-a506-3d23fee72fc5](lk-36cf8ff6-4247-4299-a506-3d23fee72fc5.json) | Employment contract signed with eID-level electronic signature equals a handwritten paper… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1](lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1.json) | Employment Contracts Act art. 39ter (replaced): EUR 1,800 (base amount, indexed yearly)… | PROPOSED | ACTIVE |
 | [lk-b3824891-1ad6-4824-9c25-b5c417771008](lk-b3824891-1ad6-4824-9c25-b5c417771008.json) | End-of-contract and other art. 21 documents may be sent and stored electronically by… | RESEARCH_REVIEWED | ACTIVE |
@@ -606,7 +606,7 @@ Propositions: 6524. P0: 1340, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-f9b11850-9934-406e-999a-b3d6aba92c56](lk-f9b11850-9934-406e-999a-b3d6aba92c56.json) | PC 124 training CAO 2023 art. 31: attendance at digital training is attested through the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3a39f16c-9f8b-4dbc-973a-335b25682558](lk-3a39f16c-9f8b-4dbc-973a-335b25682558.json) | PC 124 training CAO 2023 art. 34: trainings that cannot be given in one day must total at… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53](lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53.json) | PC 124 training CAO 2023 art. 39 § 4: the EUR 25 per hour advance is topped up by the… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998](lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998.json) | PC 124 training CAO 2023 art. 40 §§ 1 and 3: sector training support only for training by… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998](lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998.json) | PC 124 training CAO 2023 art. 40 §§ 1 and 3: the sector training interventions of arts.… | PROPOSED | ACTIVE |
 | [lk-19cc09b7-12ff-4a99-83c2-ef6017fb68c6](lk-19cc09b7-12ff-4a99-83c2-ef6017fb68c6.json) | PC 124 training CAO 2023 art. 43: evening or Saturday training; Constructiv refunds the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-09753673-97e8-42d0-9b61-b2e2c6b43fb3](lk-09753673-97e8-42d0-9b61-b2e2c6b43fb3.json) | PC 124 training CAO 2023 art. 46: master-mentor trajectory lasts 12 months with at least… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c31dec2d-91cf-478a-9747-2b3d679f0e55](lk-c31dec2d-91cf-478a-9747-2b3d679f0e55.json) | PC 124 training CAO 2023 art. 47: master-mentor is a qualified worker with 8 hours of… | RESEARCH_REVIEWED | ACTIVE |
@@ -655,7 +655,7 @@ Propositions: 6524. P0: 1340, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-97bd6450-8ae7-420f-bd35-e9bff2754e74](lk-97bd6450-8ae7-420f-bd35-e9bff2754e74.json) | PC 124 worker-categories CAO of 12 June 2014 replaced chapters 3, 4 and 9 of the 2011… | PROPOSED | ACTIVE |
 | [lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef](lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 10; expired): operators of… | PROPOSED | ACTIVE |
 | [lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7](lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 15; expired): equal pay… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05](lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 15; expired): pay before… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05](lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 15; expired): pay before… | PROPOSED | ACTIVE |
 | [lk-f32cc4e9-5fef-489f-9931-1da7e29b12db](lk-f32cc4e9-5fef-489f-9931-1da7e29b12db.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 15; expired): wage… | PROPOSED | ACTIVE |
 | [lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e](lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 17; expired): employer… | PROPOSED | ACTIVE |
 | [lk-c0965c31-8f32-40eb-ba2a-b3f804540976](lk-c0965c31-8f32-40eb-ba2a-b3f804540976.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 29; expired): tool-wear… | PROPOSED | ACTIVE |
@@ -663,7 +663,7 @@ Propositions: 6524. P0: 1340, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-e5258927-66b3-4b7f-942d-c765c6683d7a](lk-e5258927-66b3-4b7f-942d-c765c6683d7a.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 30 §§ 1-4 and annexes… | PROPOSED | ACTIVE |
 | [lk-2903c68b-2155-4ba4-aff8-0c869f27bea8](lk-2903c68b-2155-4ba4-aff8-0c869f27bea8.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 3; expired): dredging… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-849c8580-7c9d-4845-a986-e24a5e657d3e](lk-849c8580-7c9d-4845-a986-e24a5e657d3e.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 8; expired): wage category… | PROPOSED | ACTIVE |
-| [lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830](lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, arts. 31-32; expired): board… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830](lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, arts. 31-32; expired): board… | PROPOSED | ACTIVE |
 | [lk-b2ec4db5-1649-4324-9a09-32f7a34e9f88](lk-b2ec4db5-1649-4324-9a09-32f7a34e9f88.json) | PC 124 working-conditions CAO: dredging and ready-mix concrete supplementary agreements | PROPOSED | ACTIVE |
 | [lk-7bc9df00-84f8-451b-ac49-becd3d3b838f](lk-7bc9df00-84f8-451b-ac49-becd3d3b838f.json) | PC 124 working-time CAO 2005 annex: model adhesion act to the 10-hour-day regime for… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b9f52ff1-9433-4230-af34-ef4c5945fe34](lk-b9f52ff1-9433-4230-af34-ef4c5945fe34.json) | PC 124 working-time CAO 2005 annex: model adhesion agreement and act to the 9-hour-day… | RESEARCH_REVIEWED | ACTIVE |
@@ -697,12 +697,12 @@ Propositions: 6524. P0: 1340, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a](lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a.json) | PC 124: one-year recovery period for overtime runs 1 April-31 March, or 1 July-30 June… | PROPOSED | ACTIVE |
 | [lk-88086299-df3e-4dad-bac4-7b5dd048826b](lk-88086299-df3e-4dad-bac4-7b5dd048826b.json) | PC 124: sectoral weekday-training and paid-educational-leave benefits not cumulable with… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9](lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9.json) | PC 124: works carried out by construction undertakings or assimilated to them | RESEARCH_REVIEWED | ACTIVE |
-| [lk-2e2aca63-c412-4f4c-877f-2a95b418d83a](lk-2e2aca63-c412-4f4c-877f-2a95b418d83a.json) | PC 200 (auxiliary joint committee for white-collar workers, including construction office… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2e2aca63-c412-4f4c-877f-2a95b418d83a](lk-2e2aca63-c412-4f4c-877f-2a95b418d83a.json) | PC 200 (auxiliary joint committee for white-collar workers, including construction office… | PROPOSED | ACTIVE |
 | [lk-54f4d192-62c0-4e64-9e57-b16bf1cc398d](lk-54f4d192-62c0-4e64-9e57-b16bf1cc398d.json) | PC 200 construction white-collar sector pension (historical, 2024-2025): from 1 January… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89](lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89.json) | PC 200 construction white-collar sector pension in 2026 (CAO 13 March 2025, 192922, art.… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4](lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4.json) | PC 200 construction white-collar sector pension: the CAO of 8 October 2026 (202739)… | PROPOSED | ACTIVE |
-| [lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14](lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14.json) | PC 200 eco-cheque agreement of 9 June 2016 (134425/CO/200): in force 1 July 2016 for an… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f](lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f.json) | PC 200 eco-cheques (agreement of 9 June 2016, 134425/CO/200): a company may convert them… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14](lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14.json) | PC 200 eco-cheque agreement of 9 June 2016 (134425/CO/200): in force 1 July 2016 for an… | PROPOSED | ACTIVE |
+| [lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f](lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f.json) | PC 200 eco-cheques (agreement of 9 June 2016, 134425/CO/200): a company may convert them… | PROPOSED | ACTIVE |
 | [lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628](lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628.json) | PC 200 eco-cheques (agreement of 9 June 2016, 134425/CO/200): unless the company… | PROPOSED | ACTIVE |
 | [lk-f890a0ca-8581-4808-9127-ba506aff45c4](lk-f890a0ca-8581-4808-9127-ba506aff45c4.json) | Personal scope of the collective agreements act: employees, employers, organisations… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bac26262-b3dd-434a-90a2-6e4653da3fd2](lk-bac26262-b3dd-434a-90a2-6e4653da3fd2.json) | Posting sheet PC 124: ten public holidays (royal decree of 18 April 1974) with… | RESEARCH_REVIEWED | ACTIVE |
