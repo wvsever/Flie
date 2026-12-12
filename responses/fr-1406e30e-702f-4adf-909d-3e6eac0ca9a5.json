@@ -1,0 +1,55 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-12T11:40:01Z",
+  "executorCommit": "7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+  "requestCommit": "aa1fc28cd824138afc8cac7de861a2cd3ac4b925",
+  "runAttempt": "1",
+  "runId": "48969524920",
+  "startedAt": "2026-12-12T11:39:57Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.propositions",
+ "requestId": "fr-1406e30e-702f-4adf-909d-3e6eac0ca9a5",
+ "requestSha256": "0c2fca2687cd198505f8b3f8c295a48100f57bc3540cf1189d33ffadac4e6a22",
+ "result": {
+  "allValid": false,
+  "note": "the validator checks the schema, exact quotations against archived passages, evidence links, version dates and register links; it is not a legal review",
+  "propositions": [
+   {
+    "currentDigest": "2e7c6d9e8b3099622959c63095a7f44809b57de228e8e395a3765157767a56b6",
+    "digest": "7fe1bc833f53a16c2e396b753169b601c9fce7154f4b6595fb47615eb7f5caf4",
+    "id": "lk-5686ab17-d190-4e42-a335-0be939870caf",
+    "problems": [
+     "validator: quotation absent from extracted passage"
+    ],
+    "valid": false
+   },
+   {
+    "currentDigest": "0b903f400f7f4d48de37b716973a865e5f58448b3ad3ec6b11e785680e172ba6",
+    "digest": "314a5f91878d652a44f2e88b24cf7aade6eac843c5ea9bcdc4fa28987549a9eb",
+    "id": "lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d",
+    "problems": [],
+    "valid": true
+   },
+   {
+    "currentDigest": "661440f209b053cc2d50956ea0b96f7acb0e1a6931417de4d63ba6601d7db7af",
+    "digest": "dd1d2dffb0d366cab579c416b2ed5c0d9843e96ce05b11280c32c0c85aa6fe09",
+    "id": "lk-0aa1060a-f6ac-4a46-8091-78a2a691e91c",
+    "problems": [],
+    "valid": true
+   },
+   {
+    "currentDigest": "dbf47b221386b9e3fc55f2c4131b2da877826c045584ebc4c66cbc356abadad7",
+    "digest": "fcee207df94f3138f99f1630d98772f6c1d1677f623e635d5f8db5ad3234bb4d",
+    "id": "lk-5a26ab8f-fbd2-4648-84cf-c01e8adcffcc",
+    "problems": [],
+    "valid": true
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-008-20261212-b",
+ "status": "OK"
+}
