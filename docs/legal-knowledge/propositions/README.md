@@ -3741,7 +3741,7 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2](lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2.json) | Vlaanderen guidance (not law) on the non-residential renovation obligation, with… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f5315db3-619f-4536-af95-9863d78ce906](lk-f5315db3-619f-4536-af95-9863d78ce906.json) | Vlaanderen guidance (not law) on the non-residential renovation obligation: the Flemish… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4160b06e-7988-43dd-a4b5-86e905631c13](lk-4160b06e-7988-43dd-a4b5-86e905631c13.json) | Vlaanderen guidance (not law) on which transfers trigger the non-residential renovation… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-dada9d71-3d6f-44c4-b0d1-019f076c135e](lk-dada9d71-3d6f-44c4-b0d1-019f076c135e.json) | Vlaanderen guidance (not law), with Energiedecreet art. 11.1/1.2 (version from 21 March… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-dada9d71-3d6f-44c4-b0d1-019f076c135e](lk-dada9d71-3d6f-44c4-b0d1-019f076c135e.json) | Vlaanderen guidance (not law), with Energiedecreet art. 11.1/1.2 (version from 21 March… | PROPOSED | ACTIVE |
 | [lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff](lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff.json) | Vlaanderen guidance (not law): an EPC for a non-residential unit is valid for at most… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c8fc7cc6-3b58-4232-8088-fde52a529511](lk-c8fc7cc6-3b58-4232-8088-fde52a529511.json) | Vlaanderen guidance pages (not law) on the demolition exemption from the general EPC NR… | RESEARCH_REVIEWED | ACTIVE |
 
