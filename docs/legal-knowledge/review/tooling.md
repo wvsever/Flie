@@ -2,7 +2,7 @@
 
 [Back to review index](README.md) · [Orchestration plan](orchestration.md) · [Protocol](review-protocol.md)
 
-Python 3 standard library only, in `scripts/legalfactory/` with the command line `scripts/legal-factory.py`. No model calls, no network, no secrets. `queue`, `validate` and `metrics` only read the corpus; `record` writes propositions and one report and nothing else. The evidence check keeps a local cache of passes in `docs/legal-knowledge/review/.cache/` (gitignored). CI runs the synthetic-fixture tests (`python3 scripts/test-legal-factory.py`); the corpus-wide commands are run by hand.
+Python 3 standard library only, in `scripts/legalfactory/` with the command line `scripts/legal-factory.py`. No model calls, no network, no secrets. `queue`, `validate` and `metrics` only read the corpus; `record` writes propositions and one report and nothing else. The evidence check keeps a local cache of passes in `docs/legal-knowledge/review/.cache/` (gitignored). CI runs the synthetic-fixture tests (`python3 scripts/test-legal-factory.py`); the corpus-wide commands are run by hand. Sessions without a clone run the same operations through request files and GitHub Actions ([remote execution](remote-execution.md), `scripts/legal-factory-remote.py`, tests `python3 scripts/test-legal-factory-remote.py`).
 
 ## Commands
 
