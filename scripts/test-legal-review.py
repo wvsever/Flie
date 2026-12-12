@@ -4,6 +4,7 @@ import importlib.util
 import pathlib
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("legal_review", pathlib.Path(__file__).with_name("legal-review.py"))
 review = importlib.util.module_from_spec(spec)
@@ -30,6 +31,37 @@ def fixture():
 
 
 class ReviewTests(unittest.TestCase):
+    def test_strict_json_input(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "record.json"
+            for raw in ('{"evidence": [{"id": "e1", "id": "e2"}]}', '{"x": NaN}', '{"x": Infinity}'):
+                path.write_text(raw, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    review.read(path)
+            path.write_text('{"evidence": [{"id": "e1"}, {"id": "e2"}]}', encoding="utf-8")
+            self.assertEqual(len(review.read(path)["evidence"]), 2)
+
+    def test_check_reports_all_invalid_propositions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            folder = root / "docs/legal-knowledge/propositions"
+            folder.mkdir(parents=True)
+            (root / "docs/regulations-details.md").write_text("", encoding="utf-8")
+            (folder / "bad-a.json").write_text('{"id": "bad-a", "id": "bad-a"}', encoding="utf-8")
+            (folder / "bad-b.json").write_text("[]", encoding="utf-8")
+            (folder / "bad-c.json").write_text('{"id": "wrong-name"}', encoding="utf-8")
+            out = root / "report"
+            with patch.object(review, "Archive") as archive, patch.object(review.index, "read_passages", return_value=[]):
+                archive.return_value.registry = {}
+                with self.assertRaises(ValueError) as raised:
+                    review.check(root, output=out, blind=True)
+            message = str(raised.exception)
+            self.assertIn("3 invalid proposition(s)", message)
+            self.assertIn("bad-a.json: duplicate JSON key", message)
+            self.assertIn("bad-b.json: proposition must be a JSON object", message)
+            self.assertIn("bad-c.json: duplicate or misnamed proposition", message)
+            self.assertFalse((out / "propositions.json").exists())
+
     def test_exact_quote_and_stale_review(self):
         source, p, reg, proposal = fixture()
         args = ({source["id"]: source}, {p["id"]: p}, {reg}, lambda sid, pid: "The worker must report.")

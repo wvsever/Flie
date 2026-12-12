@@ -4,6 +4,7 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -11,11 +12,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
-# Select a conservative PR scope; main always runs full CI because passing main
-# commits are eligible for demo deployment. Preserve the required check name.
+# Select a conservative scope on PRs and pushes; manual dispatch runs full CI.
+# Demo deployment separately requires a successful full CI suite. Preserve the required check name.
 jobs:
   scope:
     name: Classify changes and check documentation
@@ -27,12 +28,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '2' }}
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
       - name: Classify changes
         id: scope
         run: python3 .github/scripts/ci-scope.py
+      - name: Guard proposition revisions and append-only review history
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]
+          python3 scripts/legal-factory.py guard --base "$BASE_SHA"
       - name: Set up Node.js for reduced checks
         if: steps.scope.outputs.mode != 'full'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -267,7 +276,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }} # the guard needs the merge base
+          fetch-depth: 1 # the history guard runs in scope
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -293,6 +302,24 @@ jobs:
           path: .cache/legal-index
           key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl') }}
           restore-keys: legal-index-${{ steps.pdftotext.outputs.version }}-
+
+      - name: Validate actual propositions, graph, review results and run records
+        run: |
+          set -uo pipefail
+          failed=0
+          check() {
+            echo "::group::$*"
+            if ! "$@"; then
+              echo "::error::Failed: $*"
+              failed=1
+            fi
+            echo "::endgroup::"
+          }
+          check python3 scripts/legal-review.py check --blind
+          check python3 scripts/legal-factory.py graph
+          check python3 scripts/legal-factory.py validate
+          check python3 scripts/legal-factory.py runs
+          exit "$failed"
 
       - name: Test legal source extraction
         run: python3 scripts/test-legal-index.py
@@ -335,18 +362,11 @@ jobs:
       - name: Test legal review graph, coverage and dashboard
         run: python3 scripts/test-legal-factory-coverage.py
 
-      - name: Guard review history against rewrites and stale overwrites
-        if: github.event_name == 'pull_request'
-        run: python3 scripts/legal-factory.py guard --base ${{ github.event.pull_request.base.sha }}
-
       - name: Test legal pilot reconciliation
         run: python3 scripts/test-legal-pilot.py
 
       - name: Test legal research assignment Markdown
         run: python3 scripts/test-legal-research-markdown.py
-
-      - name: Validate authored propositions against archived evidence
-        run: python3 scripts/legal-review.py check
 
       - name: Verify the generated navigation index
         run: python3 scripts/legal-index.py --check

@@ -48,7 +48,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       # Select only a trusted passing main revision. No passing revision means no remote writes.
-      - name: Find the newest main commit that passed CI
+      - name: Find the newest main commit that passed full CI
         id: pick
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,7 +61,7 @@ jobs:
           if [ "$AUTODEPLOY" != off ]; then
             for candidate in $(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&per_page=20" --jq '.[].sha'); do
               conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$candidate/check-runs?per_page=100" \
-                --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests")][0].conclusion // "missing"')
+                --jq '[.check_runs[] | select(.name == "Lint, test, build, smoke and browser tests" and .conclusion == "success")] as $gates | [.check_runs[] | select(.name == "Static and repository checks" and .conclusion == "success") | .check_suite.id] as $full | if any($gates[]; .check_suite.id as $id | $full | index($id) != null) then "success" else "missing" end')
               echo "CI on ${candidate::12}: $conclusion"
               if [ "$conclusion" = success ]; then sha="$candidate"; break; fi
             done
