@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9546c0d3efac3f7da8de4f35",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-007-20261212-0951"
+  },
+  "baseCommit": "3cbec1b46f666d6cc25491e38005ab529f0b3e5c",
+  "startedAt": "2026-12-12T09:10:00Z",
+  "completedAt": "2026-12-12T09:20:18Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234",
+    "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+    "lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40",
+    "lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234",
+      "inputSha256": "a8ae95a99906488824022c920500a55fb2b8622341229f0612eb5c0479a541a0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The six-month deadline depends on Article 38 applying, but the structured conditions capture only receipt of registration number. The limitation references the exemption without its operative scope.",
+          "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 39(2) is not a new six-month grace period after each change in already reported information; Article 38(3) requires updates without delay.",
+          "proposedCorrection": "Clarify the initial deadline versus prompt updates.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+      ],
+      "notes": "Non-blind review of existing records; no PASS attestation. Archived exact quotations and article context from factory bundles corroborated by the 29 May 2007 Official Journal corrigendum (https://eur-lex.europa.eu/eli/reg/2006/1907/corrigendum/2007-05-29/oj/eng) and 23 October 2025 English consolidation. Current authentic amendment-chain verification remains incomplete. No executable rule.",
+      "unreadSources": [
+        "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+      ]
+    },
+    {
+      "propositionId": "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+      "inputSha256": "b958c245ab2c25d526864dbfe59374a1401196b35374a77052951ad55ea200d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 38(5) expressly exempts reporting under paragraphs 1–4 for specific uses below one tonne per year except where relying on Article 37(4)(c). This is only signposted, not structured or evidenced, and the omission may overstate reporting duties.",
+          "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+      ],
+      "notes": "Non-blind review of existing records; no PASS attestation. Archived exact quotations and article context from factory bundles corroborated by the 29 May 2007 Official Journal corrigendum (https://eur-lex.europa.eu/eli/reg/2006/1907/corrigendum/2007-05-29/oj/eng) and 23 October 2025 English consolidation. Current authentic amendment-chain verification remains incomplete. No executable rule.",
+      "unreadSources": [
+        "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+      ]
+    },
+    {
+      "propositionId": "lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40",
+      "inputSha256": "db1dca5ae43f7d20b412eb2c4593d547c360978d137b838517564c21d25115fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The Article 38(3) update obligation is also within Article 38(5). A generic limitation is insufficient to encode the exception and its exception-to-exception.",
+          "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 39(2) is not a new six-month grace period after each change in already reported information; Article 38(3) requires updates without delay.",
+          "proposedCorrection": "Clarify the initial deadline versus prompt updates.",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+      ],
+      "notes": "Non-blind review of existing records; no PASS attestation. Archived exact quotations and article context from factory bundles corroborated by the 29 May 2007 Official Journal corrigendum (https://eur-lex.europa.eu/eli/reg/2006/1907/corrigendum/2007-05-29/oj/eng) and 23 October 2025 English consolidation. Current authentic amendment-chain verification remains incomplete. No executable rule.",
+      "unreadSources": [
+        "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+      ]
+    },
+    {
+      "propositionId": "lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604",
+      "inputSha256": "08d113711a01c39f14946065d07870843002d1058585ca078e556d6c136957ca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 38(4) classification reporting is expressly subject to Article 38(5), including the exception-to-exception. The empty exceptions field omits this material applicability limit.",
+          "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687c240e00982f442c81be8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a2eef3daa1605daeeef493",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e571e655b5e613a0a76d0342",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab8c8c096a20fac97f8fd66",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": [
+        "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+      ],
+      "notes": "Non-blind review of existing records; no PASS attestation. Archived exact quotations and article context from factory bundles corroborated by the 29 May 2007 Official Journal corrigendum (https://eur-lex.europa.eu/eli/reg/2006/1907/corrigendum/2007-05-29/oj/eng) and 23 October 2025 English consolidation. Current authentic amendment-chain verification remains incomplete. No executable rule.",
+      "unreadSources": [
+        "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 3cbec1b46f666d6cc25491e38005ab529f0b3e5c",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 18.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 3cbec1b46f666d6cc25491e38005ab529f0b3e5c",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.5
+    }
+  ],
+  "notes": "Targeted review of four records. Existing review conclusions had been seen; no blind or PASS claim. Candidate corrected records are submitted separately for read-only validation only."
+}
