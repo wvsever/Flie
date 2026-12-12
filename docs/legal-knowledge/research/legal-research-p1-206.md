@@ -2,12 +2,54 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-791fc15160c970469c58059e`
+Batch identity: `rb-fecdb0d183dce37af03d7f91`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-2cbe5bb1b3d279fd134f6aba94255ee4
+
+- Source: [pc124-cao-2014-06-12-wage-supplements](../generated/sources/pc124-cao-2014-06-12-wage-supplements.md)
+- Archived SHA-256: `b47a1759633f5867fef72524168c8c2c477a93012f07944e56ce25968e2aa550`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 11; candidate signals: 35
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-83e05614098fac1e72c1214c`
+- `p-2c2b9a2f51844692be003279`
+- `p-7b5cb54fd745e41adff509c0`
+- `p-eb9543e148f534de8f138f9d`
+- `p-d573f4d2a41866a8352ad444`
+- `p-6b8b335a8f54947cffbec508`
+- `p-2078e07b339b2e7f3e793f8f`
+- `p-1cad1190c71cc59d45a60c02`
+- `p-17ff4b7782174cb2ed5c3b3f`
+- `p-eac1a0610d06023d2c6ed784`
+- `p-feb21cf5c3b1e68e054c1a74`
+
+## rq-e5c2acb6fb419bc490779f9f93dbe1b4
+
+- Source: [pc124-cao-2016-02-11-travel-baremas](../generated/sources/pc124-cao-2016-02-11-travel-baremas.md)
+- Archived SHA-256: `8fa826c0804b9a7a987be6b1ad122f252fcb1784b96e04142b19ffda81e215ae`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 11; candidate signals: 32
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-92c5224ff56643e9da7c8f5c`
+- `p-9b9e9ab7b1f1726c8ca23618`
+- `p-d75b395b1f6d6ae1e89a6564`
+- `p-be0b0d189a43f90eb4d943e2`
+- `p-b26359d1e0bee6d0f90fb47f`
+- `p-811ba7ea6c41752e80a5e650`
+- `p-b7704c86aba928f90ec8e71d`
+- `p-84614d4af723355d0982a4a5`
+- `p-2a03dae56bd7061af2337cd9`
+- `p-86d305abe093f1e32819176b`
+- `p-43590ab32dedf5f2cbe14261`
 
 ## rq-e3e64d490d44fcff255aa588c623859a
 
@@ -161,28 +203,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-647930671d85dfad7442ebfd`
 - `p-763e5856b2dbd29f80e8327f`
 - `p-0404e1d303bdc4a26e042af5`
-
-## rq-cece665635293904dd30687c37f6ed94
-
-- Source: [pc124-cao-2026-02-05-employment-training-extension](../generated/sources/pc124-cao-2026-02-05-employment-training-extension.md)
-- Archived SHA-256: `2c8a13e311fa4728a9ed2815336e407cffd4e541820815c818a05a2e26690fa7`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 3; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bb18aba478f9143a8970f57f`
-- `p-c08cb7c8072a9150eaafbed1`
-- `p-db5303d2d07c0e1513a343c0`
-
-## rq-37ff16ad0cfd6a5b275be74c3e011c75
-
-- Source: [pc124-cao-2026-02-05-social-peace](../generated/sources/pc124-cao-2026-02-05-social-peace.md)
-- Archived SHA-256: `b575085b774dc3b604e96211dc66381418766043a98dae54d0652cb4142edf20`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 2; candidate signals: 8
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-52b0028366bb252bb9a98e3b`
-- `p-3ee5d6944102477192341f1e`

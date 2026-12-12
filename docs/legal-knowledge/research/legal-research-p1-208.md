@@ -2,12 +2,36 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-6ad9180ad5957308681bcb7b`
+Batch identity: `rb-765d41d1d68af4e9f077a659`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-760ee08e1d7c1234518ad9a1191bb9a1
+
+- Source: [pc124-cao-2026-07-02-meal-vouchers](../generated/sources/pc124-cao-2026-07-02-meal-vouchers.md)
+- Archived SHA-256: `b4c0cad4ecb9c9edfbcddd88b619a674e767f6c3ae67dd7854d2bbbb33ce85a2`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 6
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-eec5075ba403689eb191ed54`
+
+## rq-9aa9ab2f90d1068c361ccc150c2e2597
+
+- Source: [pc124-cao-2026-07-16-flexi-jobs](../generated/sources/pc124-cao-2026-07-16-flexi-jobs.md)
+- Archived SHA-256: `41157be2447cd0c2bbd6090d992925ec2b764692e10d4d5b06bc3b812758885a`
+- Authority: CAO; extraction: EXTRACTED_WITH_GAPS
+- Passages: 3; candidate signals: 13
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b0bdb27035f3cbd8b696763c`
+- `p-46efad7be354ad0785ae2117`
+- `p-2a10b911b072169e85af186f`
 
 ## rq-4f530f8bdaf4d723065682b2e541365f
 
@@ -122,31 +146,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-28af610c7b3ce185411d1c60`
 - `p-80309bb56400d815c1c068ce`
 - `p-408db81e062c826b95b9367c`
-
-## rq-8adc18c09476b012c5d6931e8f705efa
-
-- Source: [pc124-invalid-workers-holiday-pay-cao-binding-2026-09-15](../generated/sources/pc124-invalid-workers-holiday-pay-cao-binding-2026-09-15.md)
-- Archived SHA-256: `6fa5cb6f875e990a7c9f0e1e0a11138bb20ec8881fd9f66168930178bd9836cd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 23
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a3a25d81ac922d3254b88499`
-- `p-708f9934a4edeb086fc78dea`
-- `p-9eebbf8771a50c39db7902eb`
-- `p-85f610a74fcf687b1c74a538`
-- `p-003b55a67e0f368f784c303c`
-- `p-49c90a58d45f93fba4441370`
-- `p-50307ab60366fc6d3866802e`
-
-## rq-3236e3b9988218c958d16269ac04dbba
-
-- Source: [pc124-notice-periods-royal-decree-2012-12-10](../generated/sources/pc124-notice-periods-royal-decree-2012-12-10.md)
-- Archived SHA-256: `c4eb9f985b1cc19fe34542c0503d92182198bac962edab65090a212b72249c6b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-29227defb532b364e6fda99e`

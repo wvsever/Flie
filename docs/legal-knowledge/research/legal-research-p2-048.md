@@ -2,12 +2,127 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1f1d28fb0e38653716702474`
+Batch identity: `rb-1c877ef891eaa6fdad543e5c`
 Packages: 10. Research priority: Structural signals.
 
-Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
+Product relevance: Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-a9f8fd5effc38448e486225de46e7d68
+
+- Source: [civil-code-book-3-act-2020-02-04](../generated/sources/civil-code-book-3-act-2020-02-04.md)
+- Archived SHA-256: `0d762161c97dc94d9e257c14bd710961ff1103f07c0f1053a0832d15e78a5eb7`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 10; candidate signals: 42
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0d109188f88f88bc554a3988`
+- `p-d14c205baa981a85abcb9bad`
+- `p-70de7d1f50db6c12c88a6a5a`
+- `p-57b7393bc1602208b2a6a43b`
+- `p-83c818bac3257ddf9474345a`
+- `p-904cd1c5b822e6e3c06b5870`
+- `p-ac76599b05209759302580fe`
+- `p-dd699138af31cec6e44bcf9e`
+- `p-37d86788645299c492d0faf6`
+- `p-5d27cec9bfe6c8d636211b16`
+
+## rq-9c66ea96770f80cfcecaec4a1d933eed
+
+- Source: [civil-code-book-3-property-2020](../generated/sources/civil-code-book-3-property-2020.md)
+- Archived SHA-256: `c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-35aae74d5c9a5be85d4808d3`
+
+## rq-15d70c84aad4ff3b4aebfe05c7f3988b
+
+- Source: [civil-code-book-5-act-2022-04-28](../generated/sources/civil-code-book-5-act-2022-04-28.md)
+- Archived SHA-256: `1a14b80956132fcabb9015948b22211a52b379bf8c248d240aa8fd299b5e0ff7`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 10
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ad67033f4e603c690b3f140d`
+- `p-4411918a984edb8c52465321`
+
+## rq-cb7bbbf342b8667ffd883ee685d365d8
+
+- Source: [contractor-joint-security-royal-decree-2002-03-14](../generated/sources/contractor-joint-security-royal-decree-2002-03-14.md)
+- Archived SHA-256: `e38eace78e2578378672ac68f57ebcf2ae23b5dd84031a1caa51a2bac50187bb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-230beb85fad1130a631a35db`
+
+## rq-4bdca2a70c53a7981c8726fc6c573e1a
+
+- Source: [deposit-consignment-office-act-2018-07-11](../generated/sources/deposit-consignment-office-act-2018-07-11.md)
+- Archived SHA-256: `d74f8af8f4b2c32ba291e0dd4755067c89a6321d861150c2d15cd23d22557737`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b6b5902ac6a23ffc8b49a1e6`
+- `p-ffca22e0c15409f9dae53e02`
+
+## rq-4f9591cdb74fb92690b5f8c06ff0fa02
+
+- Source: [deposit-consignment-office-royal-decree-2020-05-04](../generated/sources/deposit-consignment-office-royal-decree-2020-05-04.md)
+- Archived SHA-256: `ab0c22854676fe59366fdecad91615bfe946cbdb4bbec078483a5f44f122ca5c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c4166b83ce4600911a58fec2`
+
+## rq-d6b78f78242f3ef2856a96edfbd53c6e
+
+- Source: [product-liability-directive-85-374-consolidated-1999](../generated/sources/product-liability-directive-85-374-consolidated-1999.md)
+- Archived SHA-256: `4d82a1cc26cc0db43fc571c684e762df32c0b34f246ea1dac8eeb0b480ae7e7a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c8ccdd0b8c232c83c2cf2c3e`
+
+## rq-382e09d1109f280f0c7a74591b01e4e8
+
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 4; candidate signals: 25
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-68706dff3979b1514077fd0e`
+- `p-dd1abbbe8eba569f4e9c555b`
+- `p-186308f293fddf0bab11088b`
+- `p-463fec9ec9fc61905b158fdc`
+
+## rq-9c8a35d0ed7e318b56fe546a0b8ea2ce
+
+- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
+- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 14
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ee20fed0cee437b69872517e`
+- `p-97d0aaa1d046e500812e1ecd`
+- `p-5187e08b5bebd88a1263f016`
 
 ## rq-58a7ca3cd03e2bc68b489d5b0e6352dc
 
@@ -23,118 +138,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-91f67b2d9e94366d8661bad2`
 - `p-d714032cbc0ec34727f05832`
 - `p-6664929ddefdac58ac2a747a`
-
-## rq-52b4aa710ab45ae3aa7fb069d2e19d22
-
-- Source: [klip-amendment-decree-2014-01-17](../generated/sources/klip-amendment-decree-2014-01-17.md)
-- Archived SHA-256: `38b5851ed93f8e682a193bc7cdff541c418febd1143985928135653542f9605f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 7
-
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-1b96f3a95dd53294d54c5f8f`
-- `p-cc6ce89586378b3f9328ae2f`
-- `p-bce1f2d7cd90754097f5cc21`
-
-## rq-d1eaccb7892b145bbd0d216f9facb1fc
-
-- Source: [brugel-decision-380-2026-electricity-technical-regulation-amendment](../generated/sources/brugel-decision-380-2026-electricity-technical-regulation-amendment.md)
-- Archived SHA-256: `e51326a0eca7efcb1302cadbe1dc225746f14dd69e1c8acb1cae113be453d545`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-543c8c9a89eead8dfaf89d7c`
-- `p-d197ff49d3bc1aa2ae7fbd4a`
-
-## rq-0fe728a2b20b91ef35d484254b925c93
-
-- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
-- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 33
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-372163911c020c7991229f40`
-- `p-90c10b27776f6fa72081e508`
-- `p-7b84b3cd5a27622eec7ab787`
-- `p-6a370b099e886d2d8ab944de`
-- `p-337d993a05a539b3f4f42afd`
-- `p-2d07c40a0999b83cc2c50007`
-
-## rq-38b2656061dd349c1fe38ca8dc543015
-
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 2; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8bfe5c36724ad7fa8603e7e6`
-- `p-31a7fb87cb0a9bbb365874dc`
-
-## rq-eb8c41e166c74bc4e3d88e8811b3cf2c
-
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b8545803be2e2e2d93007b11`
-
-## rq-48ea7fd1421cd21afad3173793b4e1c0
-
-- Source: [brussels-pesticides-ordinance-2013-06-20](../generated/sources/brussels-pesticides-ordinance-2013-06-20.md)
-- Archived SHA-256: `1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6a6d9eca9c5cf9649730bca8`
-
-## rq-eb0fac3171dd2018f338a2f85300377b
-
-- Source: [brussels-plant-protection-low-risk-decree-2024-06-06](../generated/sources/brussels-plant-protection-low-risk-decree-2024-06-06.md)
-- Archived SHA-256: `4488f5549bb6663dacfe97afff04761325003f12d5926f7d6d77d52bbd384659`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3b9b9a2d18feb320c241ce6e`
-
-## rq-bc652e3f149872d21782fd01ae8b2db8
-
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 35
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-81633fadf7d98fca866c97fa`
-- `p-a18f964b4d344be9d04bfbd6`
-- `p-aed7527b3f8c7a6ba3bfe946`
-- `p-c01b05e8adad44d0002f7310`
-- `p-85ccc7507aadb02b1ce2501f`
-- `p-0145de7b28555e6162b4cad6`
-
-## rq-bea4d1fc85e521af38a585a9648c580b
-
-- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
-- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-23b2f8556e882445f7bc6e7c`

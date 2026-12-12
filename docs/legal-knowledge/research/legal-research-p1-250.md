@@ -2,309 +2,303 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-fd2720619c2c90d08f7b9537`
+Batch identity: `rb-fa54ce1619e6e7e2a53b57c2`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-5fe04db2a23509f2830f6e17bf477bd6
+## rq-bef7f2260e6212e72307f8cb26b94e75
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 110
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f8fa8ee496b84b7dd17f9b6f`
-- `p-66bef4c3d886aa212e7d787a`
-- `p-d207f191ac3442b949e3ab50`
-- `p-2e2775f4f57a9f85c883754d`
-- `p-7a239d9079eee25b64804295`
-- `p-73dde6c4443544e5415d514c`
-- `p-1194344981aa6ae3a85c8955`
-- `p-85b164683b36a6a883bbeb91`
-- `p-7abeb18f2a6a6141bb8a972b`
-- `p-628820002f597cc380858857`
-- `p-dd871a50c0c45e9b35819eee`
-- `p-cf95094105493dcaea26def1`
-- `p-425c02c5be2b0dc102ba7eca`
-- `p-d834725f70a4d08f07abc1a1`
-- `p-0fb05a4901e90132320f3be0`
-- `p-7dc3c6aec1f3d44a1251cc9d`
-- `p-d83a427894379886e668f6fd`
-- `p-5703b9cf639fbebc91ab09e6`
-- `p-48ffa71af99f44cecf907c39`
-- `p-03fc9e8016e0a2fdb66974da`
-
-## rq-28ddc52261185f570d50cd13f30175d9
-
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 129
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 65
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ce1947b9d855265e6b6b5b51`
-- `p-229ae9e0f4d50848810045a1`
-- `p-868783f366643bcfefc93a22`
-- `p-928dbc6714703f50b92f695c`
-- `p-eb12e1bc87544456d5670bd2`
-- `p-53302f0f418269033d091191`
-- `p-53b1f3aeea627f5fc21cd197`
-- `p-d209cea555b3a1540bb52584`
-- `p-ef1e67c72132ba7b4e6822b8`
-- `p-eef7814378c9fc0db997c918`
-- `p-6aaae025b4be199c4b59ad9b`
-- `p-0b5babf509cf8efd9e5a3607`
-- `p-bd3567ebdac872e922b7fd42`
-- `p-5fb66046a9ac4557fe84d04e`
-- `p-c58ac9b6b5d15804e6394f42`
-- `p-9c666f7df2a4914d4db1d3d0`
-- `p-07115c5d6d304392a7755922`
-- `p-9681a579ac6342ef7df999d7`
-- `p-0ef69cacf8a4c434bb66bbd2`
-- `p-0a473647c53ba37078a76e9e`
+- `p-b467573606f755a01141f386`
+- `p-9d1809dc998015cc33188666`
+- `p-20a4f79f358357c6b925b813`
+- `p-49f81db21f4b50e18058cdd0`
+- `p-e2758330aa1e788f4f217d77`
+- `p-e4e7b16289117ac43bd0a46e`
+- `p-81b8a10260ff7413fccd4d57`
+- `p-6d19ba027220d2713d013cd1`
+- `p-7894d4b0a3eefc80fbd6da2e`
+- `p-c6201c9f48ffb05e4c711fd0`
+- `p-21d796b5c7d9841c8b9ad4b7`
+- `p-f80bfd37108afe1966722a10`
+- `p-e7c9cb3184aab8524fe785be`
+- `p-f6a175282efb3559ec996f95`
+- `p-5a01e18de4069e495edbc8d5`
+- `p-ecfb09a0b203baeb3fe07b50`
+- `p-94eb56cd947f967a5f413269`
+- `p-ee150762bff7ca25e73a4b8e`
+- `p-e29442c1ef4035e1acc2a23a`
+- `p-9bbbc0d9ab8213a16ac7c3e3`
 
-## rq-a371e8f755ddffe4d158a30a7ad09c3f
+## rq-e3ad55f6c3a57de46929d93fd83c299e
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 114
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-35d24c19099e8bd02f8c6d01`
-- `p-cdaddefe8003901100080ce4`
-- `p-acf6c7f6e24790b39625bcb0`
-- `p-70e9fa47cbdaf91a095a8955`
-- `p-eee0ff9ef56cc387603f4835`
-- `p-d60d02b454ce7ef6f2349a9a`
-- `p-e3b10b64e9b61e53252ca635`
-- `p-6de225f03dd7b157eb8ebfed`
-- `p-48392452976279a19d91c0e6`
-- `p-bc3a72d65c1056a16b9b6258`
-- `p-b0d66041c23a8609f4b51d48`
-- `p-254befdef0f480663bb3627a`
-- `p-f3c423b408591bbcaa35f31a`
-- `p-f97cb0709a1d967169098e01`
-- `p-b4eede10a5ce72ea2bfe0e33`
-- `p-7c1eaffa32c6f3033cfec742`
-- `p-343b3571da20d977660b32d1`
-- `p-ba7e55446c881a95c6cfd3c4`
-- `p-df269fb67f58a11dc2a96228`
-- `p-76e34e92046922a1409761f8`
-
-## rq-8e4d9638535081b45c55cbdfe8c5b5af
-
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 86
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 53
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d96bb4f1fa0f91fb97fd8586`
-- `p-7be2cc753fd347a99c107407`
-- `p-51db14e2496ef0f7e6b94ad9`
-- `p-e9eff9921917cfddcff4b04c`
-- `p-ee7013a069d7a009b461f9b6`
-- `p-056c3ef2134d59fb55d6d680`
-- `p-cb0976b0c685ce32e3df0f54`
-- `p-30e636b5ba569b77dd0c6e86`
-- `p-64747caf40247e1af4facb34`
-- `p-0c54c9ab22787ed9a7299245`
-- `p-0801472291e7a9804c54a66b`
-- `p-66008c4023902ae592e43789`
-- `p-9e76f0bef36fe23bc34b2f5e`
-- `p-b2493bd345560f456bfb11e5`
-- `p-89520650db5992809f612b4a`
-- `p-352a9d102a52f2216e71d0cc`
-- `p-5796ac714626fc984291c80e`
-- `p-51f1cd346b794ca6b0fb9371`
-- `p-34d38bce451f113bdaab31ba`
-- `p-0a69f5347102126b74e14dab`
+- `p-978d71c6accdf46178db03db`
+- `p-de10fed5d0d31c141848ce40`
+- `p-4049859d0d701edc6d269290`
+- `p-bc37ac81d15be597d04f8f53`
+- `p-f4fa690389264123583f8747`
+- `p-4720fddaa47edc39711d8567`
+- `p-4026f4adc0ae68cd61d8c74b`
+- `p-057991b5d7afc1815197fd9a`
+- `p-b4e9bc5ba5ca330d9159502c`
+- `p-a84a4712d43335d94c97012a`
+- `p-5f091c613c8ad3a1f998b373`
+- `p-7aeb361d76885d712e9e0117`
+- `p-c54ce28dcae340c2f73aaebe`
+- `p-faba9da927e27a5dfb17aa85`
+- `p-d89260e15a4964e04517480e`
+- `p-7bcbe271389e1e61b6553d36`
+- `p-37f6d81fddf36fc55c04aa50`
+- `p-33f7441e1710491dac74d351`
+- `p-f79150500b423f8c4bce7bfa`
+- `p-2c6b44441653e45a8ad75233`
 
-## rq-d3ab6de7e882cbbbaa471d9c3bc61f78
+## rq-29b831536e4c92c0ea5f0033f1c7519c
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 111
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3a2d0d24db572eb60cd4544e`
-- `p-65c300692a0c164aa2144b55`
-- `p-8e67b5dad12c750565fa3760`
-- `p-582a9c7dc87d1115cb533e6f`
-- `p-b1b22cf05931bddd22bc8a95`
-- `p-1157726d6bc4e2f50b51ccdf`
-- `p-76cc13b1ffa6203b9c3b0074`
-- `p-0880d9c8a2eb628dec2e5330`
-- `p-5c31392729b48068c8921c23`
-- `p-52b2250aa27b9a448cd4655d`
-- `p-1a46cc4f10b7fd10bd4daeda`
-- `p-2ce99b4fd864daccb005cfef`
-- `p-2aa4e0525f787f4524f81cdd`
-- `p-a044716f865db58db58c934e`
-- `p-5917f36b7132977527a110e8`
-- `p-27a81e7c4b7762dfa6e4a8f4`
-- `p-74d29d3f321dfa08d0c775f1`
-- `p-89f0fe793c55965b9718e012`
-- `p-6a293f562356bac9c74124e1`
-- `p-6d0c75185b6f77ee10d5db4b`
-
-## rq-a28ac03bd680a44217841ebe174deddc
-
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 103
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 59
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6efd3ee8a460736dcd686979`
-- `p-993d731a1ba37e994fa0301e`
-- `p-746b505c53a3b0cbde7aa516`
-- `p-547621daff88217ae27888cb`
-- `p-e47dee4612ce0f9206c0b82d`
-- `p-6fbfe394bea10eb4ec749f37`
-- `p-dc965114320dd3f737d45ef5`
-- `p-392f1e757afc49181f6d5103`
-- `p-911600d7f38a0152ef5d396d`
-- `p-a5bbc1d98a1267080dd12cdf`
-- `p-3adad6c402c8a343a7d5a858`
-- `p-bbc4bdab7b036812e6644c2b`
-- `p-998b64f64c1bbf802036e853`
-- `p-393c2334799869e53c77afd5`
-- `p-428043c7126bfb6a168c71c2`
-- `p-ab660ced2b6fc0fc466a38f0`
-- `p-e4c19653c2d8e699bbcbe7c8`
-- `p-b0055352d95e81d3c1e993f4`
-- `p-7c61f036ee13b2c4a79aa959`
-- `p-ae15d37b5b84cf5012303dff`
+- `p-79f12f28b182c9af83ae47ca`
+- `p-ddf8f47424eb7975fe42f7c0`
+- `p-dbb8befde22e16fe0b0cd444`
+- `p-c17f808a80d8305eb4930d95`
+- `p-a65958e510fb123ea529d395`
+- `p-33709f378059ab0d2a18043c`
+- `p-ab025a63a9bd44942f944ab9`
+- `p-260ae860bffbc1abe712199d`
+- `p-f72a7327858abd412f00d2f3`
+- `p-890bf4288ed6632adc2de46f`
+- `p-36327e2e689ff2045a800e22`
+- `p-8ed775cb49e2db0d6efbd89e`
+- `p-8f54bebdd47796dbcce400d6`
+- `p-feaf801537bfe96ab211da86`
+- `p-54a3b24a58510a44eacb689e`
+- `p-594a02155db46c1c611a3222`
+- `p-44d9ddf4731c7e04afb1474f`
+- `p-d2f32d75ff905ebbe9845578`
+- `p-ca1a10ace989a7ac2bdb0592`
+- `p-c1f5d122c537bc99b4b9ffc0`
 
-## rq-724de623db276230141bd21335127d49
+## rq-7941ed55228e98464d268a1ae94ef4a2
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 80
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6454eb9fb693d49b1b4a0cae`
-- `p-88c5aa1c45fd23ad7fc79272`
-- `p-ac04b25a9e702aa2ceb14e5a`
-- `p-1430250fdd7fabd2f62ca3ba`
-- `p-ea9a85d86963d6e938e1382b`
-- `p-c4d302de65a2d73976b64662`
-- `p-0f43453cbcd21befde65174a`
-- `p-4ae689ae1964feb98b006fd9`
-- `p-04f5e265f104e3a05ec5a7cb`
-- `p-c13e0424ed22f60169b0dccf`
-- `p-86cf29aa4d7c8a80733fb0f1`
-- `p-ec55f24c9cc81e8b28a3badb`
-- `p-214c33a56065d5be582201af`
-- `p-f357df2ab6756d94e2dd12ee`
-- `p-358211f6d27ce0ce7664cf91`
-- `p-1f66ebe88052ed94ff577a6c`
-- `p-9675cd9cbcc7e19ac5bf287e`
-- `p-0020074f8cbb57b7a925fb64`
-- `p-f7174a830da78a3b3adbc080`
-- `p-2d1c5af8edf0429ca23d32f2`
-
-## rq-9790b185e1b566845d5449f90eef0c2f
-
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 91
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 68
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a512ad2136e1c55bd1bad266`
-- `p-fa1f91343c7fa9e4950e715a`
-- `p-ca82facb8aa445b1804b988a`
-- `p-fac40faea11880a01fa46048`
-- `p-5353e39c25b66c6bd9197b7e`
-- `p-8bbda685cf25c651412c963c`
-- `p-1627f00904843c4924de2fc7`
-- `p-bae0e5bb3c563791d84badac`
-- `p-0e603c613fed892ff2aa3ba5`
-- `p-0f0132ff5a9656cf87af5089`
-- `p-714b5fd1cd57bfa7c3e38c07`
-- `p-de04b26325e2d83611f8f30d`
-- `p-f0a16eded2f046c254e565cb`
-- `p-a51d45959ca31ea99d1e9dba`
-- `p-f9f2f176a63a40e101466a05`
-- `p-38ba031651ddb470e8d4e6b4`
-- `p-3c0eee36a9c4e0bb286f09b9`
-- `p-a9d08018bbf3e4b8c7b932ba`
-- `p-8a2117d19ab92da643fe118f`
-- `p-119fdfa6ee2417912dbece20`
+- `p-fbed95e8380cc7c13a12f585`
+- `p-17331bfe073a198f47f09dd6`
+- `p-bc79aa3e64c9ebace21a4340`
+- `p-ccc10f1162f3366049c44800`
+- `p-7f0323ecba82f9c1863c2a9d`
+- `p-18f01c25f0dca9b2d28b5635`
+- `p-dc60bb413b22a80c33efdd9b`
+- `p-28ec22eaee31cbb5e7eeb07a`
+- `p-e3f332e901369f34079f91c4`
+- `p-367b80f6e02458a091c67eb4`
+- `p-cb9b107632d75a78c47ffd38`
+- `p-6ee81cf43aac72abfd902c3f`
+- `p-7dc0265173650c887d2e0d54`
+- `p-8dcbd87742a7730322a0fe1b`
+- `p-7d11a5c0a81e65aad2bfcb45`
+- `p-d0872376bde7eeb915957f09`
+- `p-4ecdcfce7a706514b9db8ba1`
+- `p-ba08ca668f05b5bb3a8b7a2d`
+- `p-04719490a76aaa570fce8c83`
+- `p-c8a3447778acd185cd1b8925`
 
-## rq-6c6552ef94430183000a8b004a080247
+## rq-dc41b868abf4c53ac335f41e14dd18eb
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 92
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-82253d9a36b94d0e9ad9a917`
-- `p-64976641c178ccd61422f305`
-- `p-4699c6aa9bdb4e4948576de1`
-- `p-103a5fc0551dbd4b2aef4f81`
-- `p-afe426b98c585ab558403b70`
-- `p-12538fe27dbffc8e340ca594`
-- `p-7984c4646143f5a20b2e3da4`
-- `p-a8265b9c6f5bed2ed290740a`
-- `p-f84d546dcd98ba7ae2b22ccd`
-- `p-f2035041089590d24c16e4c6`
-- `p-9b64156f2f47fb7259d375bc`
-- `p-49cb4ef655ef9aa41ba30d98`
-- `p-f47acaa3bd57970e1f94d7f9`
-- `p-c70776abac14429e019c3f23`
-- `p-eed427ed5e2544b3dfa33cc1`
-- `p-7cb7485f37cde7f4bcd2e88d`
-- `p-af7e31c3dca6023fabab0e26`
-- `p-7c400571c0d2a3fb2f69c952`
-- `p-de0e463be0c2a7f1ff2d52e4`
-- `p-f5efb217869528d1d7de43c3`
-
-## rq-aea62d5d230a23eee139fc6433b48914
-
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 97
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 61
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-781d64f91d5324c2ef0ab901`
-- `p-5fd0163f06d8fcca733d0f4f`
-- `p-1ebb05ad97c7a4897b869b67`
-- `p-b2cbdf90848d50f61a684636`
-- `p-78b0abfa83a69af7dae8344f`
-- `p-c9509aa56fd2dcc0430918b5`
-- `p-227cc3f9b5de5bf55728bf64`
-- `p-325c4a665d0eadcc9ce338d7`
-- `p-0e006b6f83baf25fc7762376`
-- `p-8a6267b42c3562ef08594521`
-- `p-1b5e8808c0064dd1e75da817`
-- `p-3a31d3a1d178a880b23acc12`
-- `p-0f5f5e9eab0881cfc4500bd6`
-- `p-ae1a0a87b9a37c3371d26d3b`
-- `p-2673fa117df358a9d7b3eed0`
-- `p-9e91bdff58901a02b1483d0b`
-- `p-ebe24fff8105e240c3ab058d`
-- `p-85bc6cf626b7eb9db024b96d`
-- `p-9496a20307d2be6c3ffc499d`
-- `p-0cf6c5c187c96d9be2606f9c`
+- `p-0260b91171671444214d9685`
+- `p-bbdc728abad588284e5340ad`
+- `p-4178ed7dd4f97d4a57d11f0d`
+- `p-6f7289b7c58ccd08e567fa2c`
+- `p-20755f4a0e12a79ea3e0a489`
+- `p-bb8b4bd279a69601037ae0cd`
+- `p-70ce1f69d5690cc27dc6eb3e`
+- `p-24391dbef9258e2664de2027`
+- `p-0ab1fee38856cdc9599185ac`
+- `p-4dff13d5fc3b1749ce2b202c`
+- `p-83f1f5977a486c8f6a417f00`
+- `p-c9c5c0fe3c5750af90d94def`
+- `p-a30df26a5aaeb96644da4104`
+- `p-dc25ec4a768ebffa5d3e2024`
+- `p-af9751a5dfddd38a438c84af`
+- `p-3c1f982e53a936f353462f1f`
+- `p-8144945a67f0fe7149d007aa`
+- `p-d512e41bd2b35c848cfa3f61`
+- `p-9c3b48ad6f8417841701a78e`
+- `p-495000673dc4d7582e62fd62`
+
+## rq-ab992a78f62d7d101c4853f4e2241017
+
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 62
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-fc984c5a6d8c9557f1f94958`
+- `p-e9bda9d45a7dbca33f598e9f`
+- `p-b2b217cf00cc5d2b5bc0ddbd`
+- `p-ae9e55968e39a1f9fbb10b46`
+- `p-c668bdf3e66842ae0e7161e4`
+- `p-7fa88e919d54fb4b769b03ec`
+- `p-72842a53de8b0ba5888a5e19`
+- `p-584e317d009b572def09d110`
+- `p-131695badeadc3ae6d80e0de`
+- `p-4201d678bc051c12980ccb51`
+- `p-5e02713b7130452a1eb32478`
+- `p-5f9ba3b4ca62537084afa890`
+- `p-065d2abe65765f81272dfaf1`
+- `p-422c6879ccb04f6568fca32d`
+- `p-0a5484858375f34c7c156a6d`
+- `p-1effcd53238f2b3b76314ebd`
+- `p-04444a24320e33e44649c9d2`
+- `p-c38f6511c141b0a8e147e39b`
+- `p-4d94e6803ced15454fc01b0a`
+- `p-fb21103c67c878933d9c97e6`
+
+## rq-03cb1262940501dfbd08bc326259b2a0
+
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 30
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-2214af71dff8d35f93ed2ac3`
+- `p-753c36be7ced96d07d90fa9d`
+- `p-5eb98568738925f83fc7325a`
+- `p-96ea3b8ec053250d673efea7`
+- `p-32c794c8687e947b7f208c8e`
+- `p-5c40fab43cb8859a7d6a2116`
+- `p-cd8bd06e75c980e3ccdc5bcc`
+- `p-ead05d2a405c0b2fe004c7c6`
+- `p-b47c8d04b7a8a34af76c76e1`
+- `p-27c57cc71444b107dc4e2403`
+- `p-883d30ef85a3ea674702bc26`
+- `p-a105221269a097f47b4ed07f`
+- `p-e51bb8bc06565e5839f3b2a7`
+- `p-cf0545a19aa23a3afd0690d6`
+- `p-feae18772197626d26d3141f`
+- `p-5fc77a4c6cf9cedc0132fa64`
+- `p-454f5a3c5af00121d97ab580`
+- `p-fe35f8e83f6372c91696a52d`
+- `p-535c7d74cbfb7985c49b7edb`
+- `p-eeaa489c373b2dab1237b8a0`
+
+## rq-0bb37705d6d4c00078d29d02946ba06d
+
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 82
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3e668d3fc682d055593e4ca2`
+- `p-743dea79e1c8c3ac6657836b`
+- `p-3e40ac22048abbbb51c11bb7`
+- `p-3347ef9cbc816f8851eef520`
+- `p-146be8ba1f07949be899493e`
+- `p-a12933df8a3b100aa5bb9d4f`
+- `p-299b65f3ffe6294e14a7eeae`
+- `p-d6add44a6352d5090eb623e9`
+- `p-f761022edefa014509084710`
+- `p-99b5b866b6f5f3518734386f`
+- `p-1d30eef8e3de6b705f1f2409`
+- `p-dfbe2698ceab75ccce8cb39e`
+- `p-bd40035d8bf86acb49de0b3c`
+- `p-5b827e893214bf2e21d402d1`
+- `p-b84c0d9171ba2d1a4fa741fc`
+- `p-5b40954eea596577e4eaa30a`
+- `p-d9d02dbb94fd7b4f4c476003`
+- `p-d6b1ffd78b1051025e1d9bcf`
+- `p-bf160182a501929967063087`
+- `p-76f6f6c4b824fe21dbdd0f19`
+
+## rq-e424d93bd42ec3ada70d7c5f4add8d77
+
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 63
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f7051c845fad7a16532a0e3f`
+- `p-9abec4cd6623b38d3d7c0cf5`
+- `p-c528fd2d43f3950db0c734b9`
+- `p-d3fc93ec0efec0e4ec953bef`
+- `p-2c27cecedf0a45472055f90d`
+- `p-b5076e406e5d491f985f073a`
+- `p-a96f7c1c2c562699a86df294`
+- `p-2e17f69494b7857df2949e87`
+- `p-a0a5961743ed03abc3e6bb56`
+- `p-61f7695b3d702368fad95b47`
+- `p-6bc42ce05b6391307ee90d3c`
+- `p-7727da38cdaa9db2978b21f9`
+- `p-239136f51bea185cc3fb8edd`
+- `p-b642e22eb05a15efe4231187`
+- `p-db39d80a5e200ed07abf467e`
+- `p-a0a31731eee93da46e410158`
+- `p-e55771c55513784418a4262e`
+- `p-dee4a1025b0f480dd32d82ec`
+- `p-a15dd7aadc1dda7a69a4c288`
+- `p-d16b8ba141eb602a3ee55cb9`
+
+## rq-ddc444e3efe6dacce7272b2083050b12
+
+- Source: [flemish-bbw-2025-part-6-building-services-fluids](../generated/sources/flemish-bbw-2025-part-6-building-services-fluids.md)
+- Archived SHA-256: `47e48df17c041b00207876f03a8091bdd1e8beb7f0bdeaed060bd7e5b4e7a7d4`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 14; candidate signals: 24
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-95e5944868e21fc1a7ef0014`
+- `p-9d2b511d060af83f91c273e7`
+- `p-277026693867d84572cc110c`
+- `p-1281e1d4bf54bc69f3ac5397`
+- `p-4559399629d08b88db4ce49e`
+- `p-1b26065b4ba921211f431982`
+- `p-3a3de18174fa86ee0fa52550`
+- `p-09ccb8420da2bb94e90e4cf5`
+- `p-6a4ea9d498a2942d2c9a559b`
+- `p-1d74c6afdcb095a988088a66`
+- `p-5c8ebee5f727a9d47336b052`
+- `p-0eedb78a3357a3e2502dd4ab`
+- `p-908f4ce42467672df055ab1f`
+- `p-d296430c96b7130227d2dd03`

@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-a2418763a1083868772b345e`
+Batch identity: `rb-7a9f19c0a4f6784be6267dd0`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-acd3d7306cdc87efa6c7869caa5234c9
 
@@ -240,19 +240,23 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-7f5b6d79d5c681ce36db38d4`
 - `p-2789386adacfe3922bf1ecc3`
 
-## rq-00e844057e0ad88499f3687a85e909ac
+## rq-09bcc627aa0c43c235ec91886f6ca4ae
 
-- Source: [flemish-enforcement-second-implementation-decree-2026](../generated/sources/flemish-enforcement-second-implementation-decree-2026.md)
-- Archived SHA-256: `0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f`
+- Source: [flemish-foreign-workers-social-inspection-amendment-decree-2026-06-19](../generated/sources/flemish-foreign-workers-social-inspection-amendment-decree-2026-06-19.md)
+- Archived SHA-256: `fa699ea81703c804049122b65ae68c5de19f344e2cc8801f45509f8531fb3286`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 6
+- Passages: 8; candidate signals: 18
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-76d510056c3b97e6d5224613`
-- `p-ac9312fd0aea95166d25e973`
-- `p-0f083c739ce4ae17319efcc8`
-- `p-cf888580bdab81e3f848ddce`
+- `p-5f544342d50d21fece20ff34`
+- `p-9fc7e09db768841fb7e6fe44`
+- `p-5cb1625145c9b3696e5be020`
+- `p-58ee8dbfd460f62ba6a0d8cb`
+- `p-69f1bfc09d3fbaa4f6a37a96`
+- `p-e4d23f4c9fcb639fcfc00029`
+- `p-cf4666c9e2fb1e1e156cafa5`
+- `p-0597d16477e448ede507c190`
 
 ## rq-9de9befc66aab726f1fa4580391f0355
 

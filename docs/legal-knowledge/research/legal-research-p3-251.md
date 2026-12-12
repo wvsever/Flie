@@ -2,268 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-154e7750a94eaf3e68fa2779`
+Batch identity: `rb-662548b7d4d7104d2f357432`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-6bc5f16f6e020f0038c17f9e1dcf17e7
+## rq-9950cb15fda82f1530928b4c253bdd63
 
-- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
-- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 57
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5e886e9f3e742d875af82ca4`
-- `p-4cb557c242160ac8e2060880`
-- `p-a924115e270e7fba8785c6a6`
-- `p-59e8f3d84a7de184963958e7`
-- `p-6d5a58a9d4b6a8eb26d07768`
-- `p-9ef22949a02fc5b3a51daff3`
-- `p-00791aec29dfb5b4b6fb5d35`
-- `p-9056bec09aaaa57ac2a9c391`
-- `p-20c441e6cd20d573cc290c25`
-- `p-c9eca8a91695fcb9731a03f0`
-- `p-dc6cf69c673024e6d67de444`
-- `p-5fafcbb0771117397035e583`
-- `p-569e8b11bbe4d8bf73574c45`
-- `p-c04290b78fb81f144de08e91`
-- `p-153a1fd7068e0e0df3088329`
-- `p-2165e3f84940cf1899896eaf`
-- `p-c8dcd66ca12263971fa3f011`
-- `p-1e5131715fd17d67f329599f`
-- `p-2b8c3d4533ed4009ff73ad5e`
-- `p-c5466e3333422808822015fb`
-
-## rq-dec134d397c680ff9ceb3f6de164a030
-
-- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
-- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 46
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9a369b0f86fc7e84bf07be9d`
-- `p-58dc18176174ad53b99fda5e`
-- `p-20c2c736a89fda2d0acab9db`
-- `p-e26c3939a32032bfcca5f1ad`
-- `p-4c11b865fef2731afe40e523`
-- `p-22d30c56f0193123379bec7c`
-- `p-ca46fba365d844fec419035c`
-- `p-2a72b4a104fb1d404a1e10f3`
-- `p-fe68bf52a2f46cdc87d6ebc7`
-- `p-90bfb4f58576a956970be390`
-- `p-774c5d4bb63b62298facfdd0`
-- `p-9b71858aa18fc8c1334d0dc9`
-- `p-915b9d5c51587a48f3564497`
-- `p-c6a2553e42a907006c6b6187`
-- `p-a36526b5e34967b4abdc6ae6`
-- `p-d1370b840fc52961c3b23f0f`
-- `p-39559fc2653e1d3e194d786d`
-- `p-d04cd4b7df08e80ca6f37fab`
-- `p-4fca31e787c68e0b72e15a7e`
-- `p-ba9193d2ca4833f412a63c0b`
+- `p-22a9fe50b406fa50fef211e9`
+- `p-38fb91f69ea5cd2f6062add8`
+- `p-702ba657d9f20279cc929fcc`
+- `p-1f4d17f86126e51b0d7f2e66`
+- `p-357fd8e5adf7e43e93ca7415`
+- `p-cb8c69e89e3144ca2e7a7a18`
+- `p-45aa3a792657df44c684b08a`
+- `p-4c1a7030ffb20eef95c26f04`
+- `p-87209363da30a28baee5a287`
+- `p-52e3312812475654262a2dfd`
+- `p-6bd7f055612e85116f03f66d`
+- `p-8a72088f74af41de88e2d77f`
+- `p-5eab81b23e6b8eaf3dd13e34`
+- `p-69098b31f6a19958c04d9676`
+- `p-0eab971bcc4a03cb0cd86e08`
+- `p-7f220d8d4097c14a0a9e70fd`
+- `p-7f0aa957a6ebea61b7b45b36`
+- `p-804405c1949adeca39877798`
+- `p-11516691c0aaa7ef327621d3`
+- `p-531f6ef4e4b4f749ab8d5bf9`
 
-## rq-bf2d67282c27fe9b3957a09c34730427
+## rq-6488f157464ee54655f8e89853fdf880
 
-- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
-- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
+- Passages: 20; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e1eb40c9c4bb986111923f25`
-- `p-e6993d2c5e44c85774d36104`
-- `p-14569c405bd2c03c2b252788`
-- `p-9b0e0d2fdbaecab3413cb42a`
-- `p-7d2542dc6ccb18f4b913401f`
-- `p-5db21b40917f6db03f698607`
-- `p-f99c0374a71758ce5893b938`
-- `p-7cb11552ccaf1efcd270ec52`
-- `p-d95403c2a2feccdd09ef2eca`
-- `p-aaf2c3021b4983dc191dc27c`
-- `p-b70a23fdc21683b59a9e284a`
-- `p-72182c0b7a99d9eac52cf7ce`
-- `p-9f0d38df916efff1a8bdc3a2`
-- `p-fb8f040cf19d350de7ed64aa`
-- `p-61b19f7c76fce194b4c25cb8`
-- `p-fe0aa1e325fc7da2bb98bedf`
-- `p-a2f20e9978730aba4f54ba6a`
-- `p-93e7b3195dcff6be96c0c8ef`
-- `p-ed0b4769645588465721669f`
-- `p-4387f4524a3e075e5253c808`
+- `p-7d50317996fba7e7b2d9b9cc`
+- `p-44b0e6cf12b6a81a4fae5475`
+- `p-33169360d72fff3f2ededd1a`
+- `p-04851664dc8c02408f99f215`
+- `p-790f23816a7922e25e5b650e`
+- `p-6fe5f3304692d9bb1b6f7721`
+- `p-48426721f04489be8268bb75`
+- `p-d9935b23b11db27cf180d8cd`
+- `p-66f61c0f1d93760b5114105e`
+- `p-b2b254fe672f1fbe760f97ad`
+- `p-e9165f981e4ab4c38c03c3d4`
+- `p-0f9d8fb878852ee07ef30aaf`
+- `p-96cdb430dc3cd8c8c3230d11`
+- `p-10b863e64abe854a3eae9d62`
+- `p-df98225b6748a5e764c40a58`
+- `p-2dd4bbc5a51931458d87d04f`
+- `p-99b110bec8d7c1674099f2f8`
+- `p-b37a19ec5316b4816b86e4f4`
+- `p-3ccaed40013ae2c8fd5d751e`
+- `p-e96ac2ff7e611dac40160f52`
 
-## rq-6a63bcf93111faa1e1b33b96d98e187a
+## rq-2da16b2384347c57414ce40af12b15ec
 
-- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
-- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
+- Passages: 20; candidate signals: 52
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5607879a4ef8156d3f8c4073`
-- `p-d4ab8d2fa9685d42b35f7bf3`
-- `p-dec1905f0832484a8ff8d541`
-- `p-26e30b191a36ac103ed4447f`
-- `p-1945742d48335a60687007fd`
-- `p-4379d7eb095a3ccb60a74963`
-- `p-2957a32392b038ce62057504`
-- `p-2c8ee0c9301ed4ffacba287d`
-- `p-28c26c9f77c9301cd52fd855`
-- `p-2bcda7910f9ccddad5761236`
-- `p-e53d4f6a120a98975439226d`
-- `p-e7c0e68a1a63940c7b8fd697`
-- `p-80e85d2217ab80066fb812e7`
-- `p-a545c5d1d7c66c8989fdbc31`
-- `p-788c7ab0a0c2542163bee84d`
-- `p-ed93a6d839e288f0ca63d376`
-- `p-0e609c53b855d958fe5ed306`
-- `p-4037030c0938d3d86333886d`
-- `p-08a605313e10136eac422f8b`
-- `p-fb1776d9e764682e2a1043f0`
+- `p-b4a545a39c5a3af0d6eb00c9`
+- `p-7ccd6fd2d74b025d2a279cf5`
+- `p-87b427b0983abbe7ded5f3a0`
+- `p-ee6cb726f4ff1e484c5dee60`
+- `p-efbb0afe76c21b3e650ac096`
+- `p-efeec8c862c66c30c5040a49`
+- `p-115728cdaffb5c90820c5005`
+- `p-ecd0d29a533770eeb0ff86a0`
+- `p-301fe54d4ae9dadd2a017c53`
+- `p-f22e114e9d0406cf288d5889`
+- `p-88d8bb584ea1229e07310d06`
+- `p-642110724da37b91d03daa6a`
+- `p-7c8ddc8908379382c1423fb0`
+- `p-e2780def9f4c9b12a9faee91`
+- `p-5d54898bf2e8bfaddfc15bfd`
+- `p-c7b71fd448171d2f06be888b`
+- `p-51d68d6da8bb27531cc90ade`
+- `p-068eb0a675d19d80505adb24`
+- `p-53f05e9de7ef6ee19d55861d`
+- `p-87642e232cc4d8d32b1e749e`
 
-## rq-04a218dc3b3404fc1994a59019f4a944
+## rq-536748de9d90ffeac02db35ece556ac3
 
-- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
-- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1fb9212caeee8cd44539f55e`
-- `p-9797363bb030042c66e0279b`
-- `p-2ba7cab70617a730df1521e8`
-- `p-1ec9930a719b083934755e50`
-- `p-142194a619ff4a89454c9695`
-- `p-ffddbd1e89e766f2c5d84542`
-- `p-90f00ac3b0cab1ffd34a1303`
-- `p-8a3d1050a2f705f16d8a5fef`
-- `p-677abaf5f9ac3f5ac0d16324`
-- `p-d15b406b1225c9ac8d93bc61`
-- `p-aa391a13777d0a94855d57e7`
-- `p-c3327e4aa4a819a348b76459`
-- `p-4974aedf37faefcae01104d1`
-- `p-7b86767fed6b14b3cc456d79`
-- `p-40c50a4f8c6c42ca4dcb5aea`
-- `p-4425579222d20f802bb22f41`
-- `p-785177b1bc65bcdca8e1009b`
-- `p-7e2943a2a582e7d9cd2faf03`
-- `p-fea5935d671652ed5b72e678`
-- `p-860cebc0b21900cb902ac8ae`
+- `p-fc2fa77541f228e0a802035c`
+- `p-ab569689fb07adc2186e4b3b`
+- `p-ef997c9ee55e7bc97703fe47`
+- `p-b29692480c5e6cd78192d5c9`
+- `p-1b9542f0334bc759f15a46dd`
+- `p-f3394ee783e2cc38479bf286`
+- `p-84978d1655249b17323c01f5`
+- `p-ad2369c3f0a4dabdb5fa3780`
+- `p-077993a5c057b8f6ea7d10a9`
+- `p-91cecdf207e737558c13908b`
+- `p-e4ead5edf3c99c17471ce635`
+- `p-94b6434a273b23af757c5857`
+- `p-d6d41679b13981facd0198a7`
+- `p-e74a0642d645b2d06195ed53`
+- `p-6d69782f7c30d1fb995a1675`
+- `p-07bda49787ade711182ef999`
+- `p-64d3756776da494c71cceb0c`
+- `p-6c9412e0d9a99510cc1a044b`
+- `p-657dde539758a1b95a6ecb5b`
+- `p-bb61d0910bb971df86c554b0`
 
-## rq-7a04409f5ca21ba53700e552a5642609
+## rq-9f93841a1870c947866acc89d8676bd5
 
-- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
-- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
+- Passages: 20; candidate signals: 42
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-44dd5e2470e4c19f0be9ebbc`
-- `p-5b3271a7d2d55a4cf317b542`
-- `p-d9a891777b584f59e1fa9f59`
-- `p-bbcb6f99f3fc1bd032d59fe2`
-- `p-6d2f4a758bbb2c8e5609a365`
-- `p-2f9fcdff86b8a6491390bebd`
-- `p-3d160f4363137a1aa8776f03`
-- `p-0abc5670c598878bced9e36c`
-- `p-59e429c54fcfb82592903aa1`
-- `p-22e4caf06c96448b8cb0e64e`
-- `p-3d696811372ad632004d9d1a`
-- `p-7b1379b150d41a56e7598442`
-- `p-30095f835ab8696d710ded51`
-- `p-1966b402cf19ee6a11f22219`
-- `p-d20c27b25f4257801cd8c27f`
-- `p-57e58b7f8ca73e780895f8a7`
-- `p-ec70a55a731bdf2fab0dd012`
-- `p-69e7f009f342992f2feb11e7`
-- `p-aef5f2e2672779687ea8dd21`
-- `p-fc4b34b727deee855b115af6`
+- `p-1637599770e357a1239483b5`
+- `p-659dacf0b1953cf05c4902e6`
+- `p-aad1409306950abd219eddc5`
+- `p-e2d5d3652a08602ce81ea13a`
+- `p-4db00e7e01b2166c9df567f8`
+- `p-14beb9399247ad344439c415`
+- `p-24a7adbb848beeee6121e070`
+- `p-03c4dd8ba2f32c0fa615b146`
+- `p-c3fd9d2d770debd0255c621f`
+- `p-5ccc00ea5c0179e2404adf74`
+- `p-77b1c8b4e33564b4c4b73985`
+- `p-2d3497f601440d2284f7a002`
+- `p-5a5edccd5ce3c6f60f4a224f`
+- `p-08089db8bde13734b169d704`
+- `p-c3e6c61506ab6547c4745d6b`
+- `p-f2a9bc7f2764d96d2cc4b063`
+- `p-fc6f400ec8da53cde7c1280e`
+- `p-aa50a492781c6fff49dd1990`
+- `p-b81774572d1deaa88ce3e9bf`
+- `p-b08044c7a1c65704057b9330`
 
-## rq-167227e2de9fb4e8d8fb0c0f6d1f125b
+## rq-254e989f08ed2da61612d40e14d66c3d
 
-- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
-- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
+- Passages: 20; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-57092f8f857516e47e609379`
-- `p-3a2e443165066955a0140b04`
-- `p-1509bb4dc544b7e6e36b6cfb`
-- `p-73203ee59681cd6ec0d56e46`
-- `p-6618b9b2ca56a1fa57614c81`
-- `p-9c488b6c400d0a5dc8b0b4f6`
-- `p-415bb9820851a3cec11bafe7`
-- `p-df0ca3cec85db22276678924`
-- `p-ce4e3b8e8f42d6bf02694104`
-- `p-4743d31e74d45289d8f9f542`
-- `p-5bdd21488a8c1957b1aa76a4`
-- `p-690d906c5ef29d3a1a4a7509`
-- `p-644f70fd84af78e4fa6a7fec`
-- `p-7c9e0bb1d259d176f8963a9b`
-- `p-8eb2ab8c592bd953ad036c3a`
-- `p-fd0c79ac9c4e0e4d368d88f1`
-- `p-71793fb71e80c02b9c930529`
-- `p-a997f85c4d35eb0182b9680a`
-- `p-d3f37b6471805c99666a9165`
-- `p-f2551acd45d5559bde4d2b60`
+- `p-b7b08566f692be9ecc35a497`
+- `p-af7bee3c93be2160d7f6ccc9`
+- `p-f3f4a48c0b20bc11422777d5`
+- `p-981935bf0b74baff9915fd61`
+- `p-16e9d8c6c3271f01a851ab65`
+- `p-b60b579c87907612472cea84`
+- `p-22862faab737fed1a651421f`
+- `p-e6c710d0c7eaf8f565bda1ff`
+- `p-2340568818b7f20e7598c624`
+- `p-1453b96b323624a124a58cdd`
+- `p-7a0e27e6dc0725c4df4cd6a1`
+- `p-d4dccdd616297a10f7d2584e`
+- `p-d40e6bebef9f622f6f4c5078`
+- `p-58e712a99860316837e3c60f`
+- `p-abc04c4c506e502cb2872c40`
+- `p-eb1f1dcc15b3643c282c898b`
+- `p-5aba0a3460340998824f33df`
+- `p-5ca0949d5edd001c59be5251`
+- `p-fc4ffca2953bcbcf4756ea41`
+- `p-3370c866d3f4ba862a0e8068`
 
-## rq-03ccf4b80a2cd790ab46db0691bc611c
+## rq-0c2132976d8ace2d2f193f0a411453dd
 
-- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
-- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 53
+- Passages: 20; candidate signals: 39
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6a8ec9b6ee412eaa4c2b7c79`
-- `p-1dead33cf4f023985301a244`
-- `p-4adf71286448c04ed4fc86e4`
-- `p-86f84f2da1c9312307d9cdbc`
-- `p-81b075a747fa318ac220dbdc`
-- `p-23775af9acc786fc8df02daf`
-- `p-a3825fe0d53579dc9d3d4337`
-- `p-8fa882bf001beec083c34b00`
-- `p-7e0ffa25a0d4b3b6a25057c5`
-- `p-b2685121d1f300c6bfd77e21`
-- `p-d6f15a96e062d1dff5eb0420`
-- `p-5bf01855ee59eedb3a16cba4`
-- `p-3c0b0a0adf5b0388b8451f69`
-- `p-c09e425cb10ab5f97a6609fd`
-- `p-3813e788772468a76e9ef446`
-- `p-43606ef085c8279578aa9f87`
-- `p-b8bb23d0c29f22dee3d22c86`
+- `p-5891f84f15b37059bb3d97df`
+- `p-b6409e710774fa1af8744542`
+- `p-b367a152383b6be00fcdd9b2`
+- `p-48e3855cbe59e2ed9224ee03`
+- `p-26ce7a6fb5e9ece2670c88f7`
+- `p-433dc5969afa456a6a95fff3`
+- `p-0c26e83098559822348cdc4a`
+- `p-3c0809c6b65227bb4a922d0a`
+- `p-d0d32f5bb7dcf44dd5058712`
+- `p-1dc6f6ecaf733e2e96c273bc`
+- `p-941be6ec986703c5b8abca3b`
+- `p-269a681fdd1cbb2a607313c9`
+- `p-2470d253fd5e9139c13da61d`
+- `p-a79e09e914b676e1ecd52c03`
+- `p-d3bff427093a49af0b77315f`
+- `p-1b4717c1ba27460ec912cab5`
+- `p-b114091e97db991838650459`
+- `p-dac3b2519904e25dba46ea2f`
+- `p-77bb00d71ea012cef7d85bcd`
+- `p-6d5743de604d5a3e19955f6b`
 
-## rq-c6b7e8271a00c9ef8b037c351e09a07b
+## rq-fda411505839eb907b7d30e4030696f0
 
-- Source: [programme-act-2006-errata-2007-01-24](../generated/sources/programme-act-2006-errata-2007-01-24.md)
-- Archived SHA-256: `2323a53918845d4646baf7a7159b5f93d1f0724121005e82de3b63606a6b3fae`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-575126d7f544f5e1a28e9512`
+- `p-fdabd0c742f8f2d86b2a5c75`
+- `p-5e0b0092c3c8a01135b03366`
+- `p-57e2ce8f782c27fcee2190b6`
+- `p-35911c010b9b51549af66dfa`
+- `p-a50424a59e655fcb948c7932`
+- `p-ce727504b620b194bccf2e52`
+- `p-9448d9049e2dbc555d559c1c`
+- `p-beb0b8f5bd806e5a61fee896`
+- `p-8f78d82d5fdd724dd5efcb7e`
+- `p-ca40a768bf93c53b3e447649`
+- `p-c6a5a9f8f326e512f1591cca`
+- `p-f7e94c86f270fd9a16a7cb34`
+- `p-7c47a7d36624e0ca99510766`
+- `p-56a092efac1189dd3e4cd1bd`
+- `p-a6b9aba206dae21b6efd63dc`
+- `p-fef34fc458005315608cf3fe`
+- `p-c3655364b799acaa1924d783`
+- `p-4c2193e3577ef4752db42022`
+- `p-4619f511d5d8f07b9b439fdc`
+- `p-07498da0b37d5bddc6a520ae`
 
-## rq-32e88f954af9f04e80078bef96208b60
+## rq-067fbbf460d4fad0baa46267b0e70ec9
 
-- Source: [programme-act-2006-errata-2007-02-23](../generated/sources/programme-act-2006-errata-2007-02-23.md)
-- Archived SHA-256: `5b44ec82c77896b6a95c3cf2887179d3fd22f1f754f60558fefac027c53da011`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
+- Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d71b81a2ff823b8119252b89`
+- `p-d3ef8838cd0f14edc6db612e`
+- `p-4b0b6317b55cefeba7ccc0e8`
+- `p-1d4cbfeb2771e4d37c0c1aaa`
+- `p-b36f59a5d1716390184fc806`
+- `p-bc73c3475620463bf3039925`
+- `p-46cb95eb92ff293bbbc2e99d`
+- `p-c7603419f9a06dba86c8d619`
+- `p-583d9fcea95fb4e464a5ab96`
+- `p-05bfa5cd265e03b69c9135d3`
+- `p-3d759127ecfd8f579cb118b7`
+- `p-a9e7f51e4b4e55fac6e7f681`
+- `p-ce20db01ac721f3505d8e18f`
+- `p-831bd9515b5be1b11838af2f`
+- `p-361e83e6fe467ccc4aad53e4`
+- `p-6f4ff848cd7199ed50870d90`
+- `p-89abbefaf1754ad30483eb32`
+- `p-3dd90ce20c2273feac80afea`
+- `p-3267b14fe9fa689a313a9efa`
+- `p-adc2dc4d6e873214f41cfc62`
+- `p-14a158c65321ec2c54e54656`
+
+## rq-cdf5defbe8e5eaff73759dd4c933308c
+
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 37
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-405bd0da23213508a5236d0a`
+- `p-f20cdc0799db0b55e6197d3b`
+- `p-971b3e301ec73fc5fc8f43c9`
+- `p-56ac5550d1d940bc72a148db`
+- `p-498c36ce8aa303d30095cc39`
+- `p-0030459ee938cf7782df55e2`
+- `p-9c8647874b47cb52421f6e0c`
+- `p-c78dd917a07c0c6f3b64cf5d`
+- `p-b459418768a129723bad188c`
+- `p-4b7a0d09e60941fb7a09c57e`
+- `p-748353ca47e6e5502cc37d5a`
+- `p-1aa2ada525a4df6b3872c2b6`
+- `p-5cc264e5f88e040fc44822fc`
+- `p-395dda87b2d2f1cac33557ff`
+- `p-e8ae6aa753bec920c433facb`
+- `p-81df24b65c46705e93305736`
+- `p-baed526d9a03d5f581a98ae1`
+- `p-b4d3e33d3ed1e35d08419902`
+- `p-dcd796950627663ce0ea895e`
+- `p-6fe8843b51b63c94bbb75018`

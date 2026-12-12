@@ -2,284 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-fde4d48c30a577a7fcb43fe4`
+Batch identity: `rb-e780d7cf97050323617d63b8`
 Packages: 10. Research priority: Actionable signals.
 
-Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-66e486be360a3437c470e37326678134
+## rq-cf67d81b41d717a2dda35f5d6b0f3b74
 
-- Source: [eu-waste-shipment-regulation-1013-2006](../generated/sources/eu-waste-shipment-regulation-1013-2006.md)
-- Archived SHA-256: `99add782e33c9493167443640e60120851edebc0b93552f3d213ee62af89a272`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 198
+- Passages: 20; candidate signals: 71
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3cc9f072eda9dc1b4cf8d2b3`
-- `p-bd090e0b689cccb5b756e424`
-- `p-a5ea7ce8dc320748e5cad06f`
-- `p-fdbcb59fc64a55150ead0b66`
-- `p-668bc5276d8172e07158f3a2`
-- `p-d64133d55ef33b79423f842c`
-- `p-3be38bbf2d40914413bcb53d`
-- `p-8446ccf0a0913faeee829614`
-- `p-d3fd470196c1f61268fb9a1d`
-- `p-1592183131c4123052b20ccd`
-- `p-06a43fedb4ff84e04366d709`
-- `p-16726deb6af1dfb99994e1ec`
-- `p-8d023a7a1b2517b1e5bdc67d`
-- `p-30137b3f2f4f0c782615529e`
-- `p-d1f69f2e6dc8a0148021f5dd`
-- `p-1c05f55cf36e7577da9d809a`
-- `p-8c3148875dc2f1d70c58e17d`
-- `p-58ee546eaaaa36c7dfcb72a7`
-- `p-c561dd4545c39e1edbd4d23f`
-- `p-764d1292e919ee5ead9a154c`
+- `p-dee1a21a212e08f494d8b9c4`
+- `p-13522f58068ba8fece6e1bc9`
+- `p-53b18d9899ac177f6911f781`
+- `p-3ebc3b64bcde2c8095d27c22`
+- `p-d03999b1decea717a551b7d3`
+- `p-e6b210df1481c2354837f504`
+- `p-02359c0d9ed50fe128980433`
+- `p-d4a0c8686bf9099a71f541b1`
+- `p-65d827606dbe627cc476f2a7`
+- `p-1de909ab20f251f7f946566a`
+- `p-055a8951ff0234cae4d3b002`
+- `p-8c69b5355d79860eeef46c6a`
+- `p-0c5ca48b432ac29ed4ddfbf6`
+- `p-b91f167e6b43e2cc7b75862d`
+- `p-966abfc9d32c6aaeb0db3346`
+- `p-01575ee3d219822fd30f9d17`
+- `p-7cdb8e60fba65ba6cf9d6457`
+- `p-bad6ddfc002f9d19ae3ca47e`
+- `p-d32b3d6014978ff344e5b359`
+- `p-310a4d2db062dd3d4a1a360b`
 
-## rq-140cc5d5b343001e0cddfdfc2b6fb5f4
+## rq-71f2445edff8f5801c61f214310f501a
 
-- Source: [eu-waste-shipment-regulation-1013-2006](../generated/sources/eu-waste-shipment-regulation-1013-2006.md)
-- Archived SHA-256: `99add782e33c9493167443640e60120851edebc0b93552f3d213ee62af89a272`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 136
+- Passages: 20; candidate signals: 87
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bb59fd1f6d939bdce2a5395b`
-- `p-2a32be5060c19f4c44cfe058`
-- `p-9607d8a516e8e243074fb932`
-- `p-61695e2b14a12237919815d4`
-- `p-1670771064f3fe40b2ad7575`
-- `p-ebfa817cd55fbef4492b659f`
-- `p-43abc33571e8c435329b3eaf`
-- `p-9ce53a5db90e93483f6867ec`
-- `p-1d341156a0bea2ba444e71a3`
-- `p-e80e87e6f3a560ac401630dc`
-- `p-69e27061cbd5a597eda5bbe8`
-- `p-3e41fa43276599f52ec1b793`
-- `p-1ec3e311067f4f1c628e4bfb`
-- `p-3da33d9c8e8d481a098e5b57`
-- `p-05ced77ff9918921a2f87933`
-- `p-9b1440fd3b7696fb4ea15a84`
-- `p-6b5b0efca95208af39aae473`
-- `p-29aa5dd37bfeca2e052a384c`
-- `p-f8b8f2e89e26b5f7b1ae39b6`
-- `p-6fd21da8876e7a79ef057fda`
+- `p-accb33fe85c1dd8bf809e803`
+- `p-532c1506881119f5e6626376`
+- `p-13577ea0b89b41fac4184a65`
+- `p-b7ea244c6ca7a5f0cc4b06ba`
+- `p-fa1d031e1ca33f9d4c07f542`
+- `p-df97bc8064e7ce61660ff8cf`
+- `p-9d4cae52bb343cff3316dcb1`
+- `p-8e28be7d480533de6dc21ae2`
+- `p-f3b41ead1f40d694d0bb8f1c`
+- `p-768ba2aed9ab1a9dce41a858`
+- `p-b008c2084dcddb7832a6d978`
+- `p-97cfd24e2abf5ff378b6b478`
+- `p-1152b3ef8a4fc1a20a6b9e3c`
+- `p-09868bcfe6e8eab3b3607c65`
+- `p-b2d4509fe781561d4b4ceae4`
+- `p-84ab86d38b75d41260429813`
+- `p-dd1a299f7058343a643ed738`
+- `p-24c19f64eb460c9e0f8012a8`
+- `p-edb474786ab8023715de9125`
+- `p-be17cef44e7a4f79afb917f0`
 
-## rq-098349edce6c71b355de9cf29f769d4a
+## rq-adb0b189e910749b9c490ffde82b2437
 
-- Source: [eu-waste-shipment-regulation-1013-2006](../generated/sources/eu-waste-shipment-regulation-1013-2006.md)
-- Archived SHA-256: `99add782e33c9493167443640e60120851edebc0b93552f3d213ee62af89a272`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 118
+- Passages: 20; candidate signals: 71
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f068d278e78bed30594b69f8`
-- `p-d09f06b7436fb6ce641c263a`
-- `p-c375b2eb1a7b775b262a9930`
-- `p-4f8b0242cc6bfc94f1b26fdd`
-- `p-6990ae4abb5d1534ff3d32ee`
-- `p-2d328b31143662e7bc09ec9f`
-- `p-99d7275b2afdfe70d811767d`
-- `p-1f5d6b557a3285221e55da3b`
-- `p-7eb90c942ab750e8010988b5`
-- `p-dcab3ad8dbb22944306b6b7b`
-- `p-a9021491df0012787496059b`
-- `p-4cc42cba53bcbfc761f0ad80`
-- `p-114d2408143801d9b8d8683a`
-- `p-e6067b622267bbc1f60fb9ea`
-- `p-9d3c89c38938812b10f715d3`
-- `p-5a5a67ac30be9b9f3609b76c`
-- `p-9cd89f675082bc95b2b822e6`
-- `p-68bccb9de2fbf09b8c48d448`
-- `p-6373b119d1c057b1631be017`
-- `p-4268b9edb920d98f4c203f4f`
+- `p-8430f98ead102911f9207bdb`
+- `p-2e63bcb95239715123fb76cf`
+- `p-c7caef3ff0cf00f74c92f89a`
+- `p-de1677bacee8ee5cc0b9364b`
+- `p-dda9f43cc3559dd9f8f6ed55`
+- `p-920e6eee2170c1b9f576e7af`
+- `p-fd51829bad05b4dd0d97b2c8`
+- `p-029b7f3b4ee6d84fffaeb7e1`
+- `p-9eae245c29cd6e6f0bec8e3b`
+- `p-e873875ba6a7d078395e99ed`
+- `p-a9e88dd09fa97a87ec22c910`
+- `p-76b5d81ef75610eb9c5d8827`
+- `p-aba5aed69ef4e9ba1b40f0f8`
+- `p-b19ec83385a8bfb40e90076a`
+- `p-7777865a587db8e863b2eec4`
+- `p-ff233d92fd50213a77cb21dc`
+- `p-c4ee9d3976d50b1fa495f9b7`
+- `p-5610aff917bcd12f71be16a8`
+- `p-38312b834911cd97f434e98b`
+- `p-774a57d13bcc73d89a77ad88`
 
-## rq-ac374b20641525ad6982536527141897
+## rq-6d3f25121d24ea81285c1299b991f3ec
 
-- Source: [eu-waste-shipment-regulation-1013-2006](../generated/sources/eu-waste-shipment-regulation-1013-2006.md)
-- Archived SHA-256: `99add782e33c9493167443640e60120851edebc0b93552f3d213ee62af89a272`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 55
+- Passages: 20; candidate signals: 61
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-765107a19782ec1f15c889c7`
-- `p-851b14afe93d033b8422b365`
-- `p-a7c612def4616fed23bc5fd8`
-- `p-efe465ceb055c93a317c9c84`
-- `p-0608e112ced802444efa7b9a`
-- `p-7d139f1b0f06d3efbf25e572`
-- `p-f36975107e3a4c6a907863fc`
-- `p-60b06854ac4e3e0b494270e5`
-- `p-8340ef6709ba31ea60245e34`
-- `p-5b86bb544930f86e2a3598d1`
-- `p-d20dbf01924ee8746fb42cd4`
-- `p-11ca384e684a27c0133671f1`
-- `p-61a2bd724a1ac8e20f030a1f`
-- `p-e85933a8196892e7e3808bdb`
-- `p-53b0902555c34e30b38734cb`
-- `p-2869a8f61c11f91320e8b11e`
-- `p-51bc88f2f67520c39a6c70da`
-- `p-55f32744f4dfa3cdd967e196`
-- `p-7833dbe5fc1ea10fdd717657`
-- `p-a579d6084efefe49f1ba70b9`
+- `p-84fd93e61af7b5b412038dc5`
+- `p-0c96e4b73bf91c1654c98586`
+- `p-266e89b337f1eecce0131ac5`
+- `p-06b32d753290bc4e4d683abc`
+- `p-1482153bd36586995179f061`
+- `p-e14547edffb0f1eb289037a7`
+- `p-d52d5d2e849158970dd75092`
+- `p-29dc7ab4f61143d42385260d`
+- `p-06dbffaf19c4d16f4b6af03f`
+- `p-519a84d878635d3d65537c6e`
+- `p-dc49e41da113a1ecaafb3d8b`
+- `p-775d9b08f48bc1bf20cd933c`
+- `p-4cc05fc824ca71228778ed09`
+- `p-cff22840ee71a41509fc8bf2`
+- `p-42bd9414df90692b67ee1a29`
+- `p-090dda85bcad2af537a69649`
+- `p-4d35bda86b00809b02b82caa`
+- `p-9b72209b36dc389b8749a831`
+- `p-606c06406208b0473b36e900`
+- `p-8ec3fe6faa8190c10295b180`
 
-## rq-27245bc94fdece5a961512c559cb1f01
+## rq-bc739da20a480346c168ef9ad669ef3d
 
-- Source: [eu-waste-shipment-regulation-1013-2006](../generated/sources/eu-waste-shipment-regulation-1013-2006.md)
-- Archived SHA-256: `99add782e33c9493167443640e60120851edebc0b93552f3d213ee62af89a272`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 13
+- Passages: 20; candidate signals: 65
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-46465fa779a3fda36897227e`
-- `p-9bc4190ee7774de8f69dbfe4`
-- `p-b0bbbac0a651408a53fae43a`
+- `p-fe760c33f1521a7698871464`
+- `p-2c10f8252a46b2819912ee09`
+- `p-7b898018d30958562430801b`
+- `p-c0b70f83fff56fb13b12d02a`
+- `p-46b4e07ce74be497fb44482b`
+- `p-27581f8b702ab735990eff0f`
+- `p-1d3cf49bb3026c10f830b2ac`
+- `p-c9c989401ead18a783a96472`
+- `p-c192e47d87810f21fd14f88f`
+- `p-c152f9ca366fcc3835eaf622`
+- `p-42b5b2961b5b5189f7e3a17d`
+- `p-2d863b63a83ea3056f69bdcd`
+- `p-f0b8e2108d978bdf3d46635c`
+- `p-e9e2d0be4a5478bdfa825836`
+- `p-d6e4a4cedd2189d104b2cbda`
+- `p-1f11abc8edddc4c79e36ee2e`
+- `p-24ea6a7218bb70b09390f5dd`
+- `p-a58d1274a2d10cf8eaa4db5f`
+- `p-6323aa9110fc85494a24d1a3`
+- `p-38d9ece7b31ecb3af25a8878`
 
-## rq-cff8a403e5ee7fb463657540ac294fc9
+## rq-077d25d01b7e56c68ec1f5ce636b632b
 
-- Source: [eu-waste-shipment-regulation-2024-1157](../generated/sources/eu-waste-shipment-regulation-2024-1157.md)
-- Archived SHA-256: `7d8c3e6e6ee2f5667f69e5795e078474f64d09a136f8c1cd63564b34d938bc92`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 374
+- Passages: 20; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bf042119a2ad239b86d3fc8a`
-- `p-7dffa87d1d012ca3eaafb676`
-- `p-1940a00e27f57545f0d36d86`
-- `p-1ee5c5b6e0d02364ba607590`
-- `p-6e81ce832b109701a4740a52`
-- `p-dce0dacbd8d377cef754106a`
-- `p-e6e24286d513f37e806020d8`
-- `p-f4a2256bf3e918c9f5bd95a1`
-- `p-1350a7e89b6287bd18efe5f1`
-- `p-44c443510d1c2041bd07f763`
-- `p-4ecf054284faea0ad23111e8`
-- `p-b1585285f385aafbc5850aa5`
-- `p-2588d947ac618810756b2f7c`
-- `p-07b3be88969d8b6f5d08bc48`
-- `p-9d393bf230fbf4f7f60a1042`
-- `p-cdf5791344d58c6526927f7e`
-- `p-531c891dd301284cc01f38c9`
-- `p-922509200a1e54e65b57c121`
-- `p-ce2b54e9b4d27ac3295d7a0b`
-- `p-9ba20db5697031d8641d84bc`
+- `p-2e213cfe36bcd521d34ee87b`
+- `p-e762f3aa725b4ea284bc773c`
+- `p-f72e33e90b84fd81427d601e`
+- `p-9cf77f3c9a11e4711434a290`
+- `p-15cbd522f133dacad920f877`
+- `p-52780a1f2ecbb00cf1be50d6`
+- `p-0e28b76dd8f1131c2c20d4e3`
+- `p-1b97f26be306f27fe3640d5a`
+- `p-d008d64e279e95fe065684e6`
+- `p-9fb64d0e3b80e4017c9259ca`
+- `p-3907f636fbe4e604a037e139`
+- `p-4d0e378c52aac90a97ee64e6`
+- `p-ba4860c6d5aede887a2ccdba`
+- `p-58f395c91ff46c0dd8551003`
+- `p-e1e67d07c8646a5439da677c`
+- `p-89071b05bedb8fdac5f1a2de`
+- `p-6f6b05ca5404a24e3c2813d0`
+- `p-3e2e21474aa6f49879825ca7`
+- `p-20996019fd9ef553f777fed6`
+- `p-dc34292d7f68e32f7dddfba3`
 
-## rq-7c5c4e14af4d4e926500cf283bbb6470
+## rq-b3634d4bbe28abcd26b66a9704074be1
 
-- Source: [eu-waste-shipment-regulation-2024-1157](../generated/sources/eu-waste-shipment-regulation-2024-1157.md)
-- Archived SHA-256: `7d8c3e6e6ee2f5667f69e5795e078474f64d09a136f8c1cd63564b34d938bc92`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 207
+- Passages: 20; candidate signals: 52
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-81bed3e16798ad7da499971f`
-- `p-67bca6e267cd35502279a8ad`
-- `p-17f0b916bd5579693eb06cf5`
-- `p-7fc85e9ccb1fa9950ca22a3b`
-- `p-f103026ca368876f386275a2`
-- `p-bf0d2cd3c80a64fa67f2c8a5`
-- `p-82bded580e7be9ca6543e2e0`
-- `p-2825d1007d2218ea74f6e994`
-- `p-262c2381a975ef6f34a31151`
-- `p-e06245b271e94d6583dfa158`
-- `p-9f54a509c8a5cab71e50f2bc`
-- `p-b52575df257e91c84568f27b`
-- `p-01957a9760d64b86988c4fb7`
-- `p-0d55e8376bc2cabf0c8acf84`
-- `p-b7cff3559ce4a80502218c71`
-- `p-b3e2967e90e0190467a93f54`
-- `p-6d2a894ce7f6eef75fc4420f`
-- `p-fbe6603c28a8362e05c40d59`
-- `p-abb839ae4286b4eaaaa21a4f`
-- `p-f630b4285779278a357381c0`
+- `p-b9e009ad61ef8c469e642d5c`
+- `p-28594cbae2c0da3d4c03a15e`
+- `p-8d1a2f08a00eb01269997bf9`
+- `p-6f64781f820e384fa9222eee`
+- `p-03e280447121f4629a85e484`
+- `p-68681d789551439123e88c11`
+- `p-2de452f0727bbc40c0d9e3cc`
+- `p-b23a8a2af4a18c37821912da`
+- `p-5c5c8dd511e73f2c0dbedb4e`
+- `p-66993a511baf2cf57e41e943`
+- `p-af1182ed68ff5de4080f9c10`
+- `p-1927b1e698f4bbbba41fd639`
+- `p-f0aebf7429c55964ed729895`
+- `p-9a8b89fd2ec0ce2d17aed28b`
+- `p-e63ab34117eaa44829e59c8f`
+- `p-ee32988ed6494e02136fdd7d`
+- `p-cec2414b257927236f3dfa1b`
+- `p-6beb5b019555071653ed57b0`
+- `p-95240bb2973e8d23c7ce13ec`
+- `p-52b8d0d7688de966d5ccc2b7`
 
-## rq-f06be2cf832953e316c4d13abeb34149
+## rq-83421f192c340ade0a6e1f173275037d
 
-- Source: [eu-waste-shipment-regulation-2024-1157](../generated/sources/eu-waste-shipment-regulation-2024-1157.md)
-- Archived SHA-256: `7d8c3e6e6ee2f5667f69e5795e078474f64d09a136f8c1cd63564b34d938bc92`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 204
+- Passages: 20; candidate signals: 62
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8192b609e66aa6792df45257`
-- `p-5ab78b8269045b795fe88a73`
-- `p-4a7e15f9636585def3e32777`
-- `p-a871d959bb5e4ba4c9b6de6f`
-- `p-72fe36ba75d49072f41d859d`
-- `p-8de791ef40bac115c532e440`
-- `p-dcec655ea30fc3f4fac0a990`
-- `p-f87adc21f9e1ac10de1cf18e`
-- `p-2d8c4acb6998d1ddf65087a9`
-- `p-2d61ba9d8c967a5fb560a518`
-- `p-03d266285239cdfeae89b461`
-- `p-9e8c1daa85cf026c09d69898`
-- `p-5f3c42755e19310a7cef36b5`
-- `p-17d55bbe7d955de7cd6a49be`
-- `p-a5cb57ce14a282d81c0215ba`
-- `p-d08b7c07929d20f893640a9f`
-- `p-6694b1fde0607e984e1948b9`
-- `p-8d7a9a3064d143f2b1800b31`
-- `p-08203ee0bed531d141b1377c`
-- `p-c1c79253ebd61ee0f68245fe`
+- `p-a9e9e9da5eb670e899f42f24`
+- `p-68971c1ce0a03f4150ca79ff`
+- `p-32cd09134bcdfd6b2450cecf`
+- `p-275fb5fe8466a667ac60873d`
+- `p-706a432426f6d55a9bcf0e7e`
+- `p-3bd4c7263f6d4a5efb48d36c`
+- `p-8dc018cfcbcd2ff814d26825`
+- `p-40ba364aa9a3092699fe9966`
+- `p-9dc8b0276370ab15e0793bc3`
+- `p-7991921e9c0285b245befada`
+- `p-4aeca41da4282b27f8e2f230`
+- `p-0088d7faf6569301b29a9f7b`
+- `p-1a6c491a25641c739bb5066a`
+- `p-28ced6ea0dee42aaae221a64`
+- `p-131b6877a7513fcb664ce62a`
+- `p-cc6334f6d40371585325cd74`
+- `p-804d30acedd540eb4de30b83`
+- `p-803af17d1cbf91b9c67c1f13`
+- `p-eb619a6fa524ceb046f32b58`
+- `p-d09eedfb5cbd4be5e74a4fbe`
 
-## rq-b3d3d4c09e56ae57ab3b13c573fe52bd
+## rq-be124f06f19d5ecfba9524524b71a345
 
-- Source: [eu-waste-shipment-regulation-2024-1157](../generated/sources/eu-waste-shipment-regulation-2024-1157.md)
-- Archived SHA-256: `7d8c3e6e6ee2f5667f69e5795e078474f64d09a136f8c1cd63564b34d938bc92`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 160
+- Passages: 20; candidate signals: 53
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5380dc7e618a78a5a3dafcd3`
-- `p-87f018d211c157749473e40e`
-- `p-e4346ef2c64d9ebd4b0b958c`
-- `p-4ce0cf48a4ab931b08a6eeb9`
-- `p-576790ef4f2c6e328108dc85`
-- `p-cbb9d2f1d28ddb13f3df975e`
-- `p-3af47d1f570fec5e6c987861`
-- `p-c845d23a4cae084cbaa11d2e`
-- `p-c760ee785a880f6cb170380f`
-- `p-d12a518def6357102a1dda84`
-- `p-20ece2f2f6afe5634a5edb72`
-- `p-8efeb1260c789ef5bc19ba7c`
-- `p-b0359583b6644b44de92a93e`
-- `p-888e7ea9f33b2cd601a23d53`
-- `p-9b71eac0e05ac7b0ef37aba9`
-- `p-af3172f96ba05c5030332441`
-- `p-174b97cff6f331f2e9d49e1a`
-- `p-9de133c6283da3a507e6c278`
-- `p-3374f10c53b686064e4854cc`
-- `p-3ad2f2cde8d3256cae07ca0e`
+- `p-9fd0090d7617fe81f253b807`
+- `p-fbee43f1dbce110efb79127f`
+- `p-c794ad93dd24ddb282121204`
+- `p-5b852a8fec916b033bc086a6`
+- `p-808d3c8dfad130fd3874fef7`
+- `p-3c64a115995ba638aeb1ddd3`
+- `p-d58b664a4a9effd51350db52`
+- `p-c815249f7d4d79b9b5f8f080`
+- `p-1af456dadd00f7e90f507291`
+- `p-e04cc2e858996a7b3aa1d397`
+- `p-852db325c9d0a31db9870969`
+- `p-146a56c7dcfd91449583907b`
+- `p-d4e7eaaa26e69fb027ce7d76`
+- `p-7b23e862cc14da4243905927`
+- `p-dc93dfeedb065ccca6768a8b`
+- `p-41a5ff735b7eb6b2da04b333`
+- `p-78af0a7004bcbadfcc791ff8`
+- `p-02208d5207759f809725f38d`
+- `p-e73a78ccb791006d155c641e`
+- `p-9af32708993e39d1ecc13246`
 
-## rq-0eda01212acc47a600f8040f03cd9a57
+## rq-2b8d85325a244e358e4c406f0cbe19c6
 
-- Source: [eu-waste-shipment-regulation-2024-1157](../generated/sources/eu-waste-shipment-regulation-2024-1157.md)
-- Archived SHA-256: `7d8c3e6e6ee2f5667f69e5795e078474f64d09a136f8c1cd63564b34d938bc92`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 73
+- Passages: 20; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6b04d60d5dd2bc765400cc87`
-- `p-aca07e2db265d5ff16d440c1`
-- `p-c49d09913097c71864008ad5`
-- `p-0237ae70f464dbc1384dc06a`
-- `p-c11edfdb098d689b64edc72f`
-- `p-f828873fa99151129e86549c`
-- `p-41076726576c68f3c8699df5`
-- `p-2bfff649916aa7bf31b73dd5`
-- `p-bc48de4778cd920e68aebc53`
-- `p-030d8cb920bb9feddfa408b3`
-- `p-bc4bee81e59186cab63122ba`
-- `p-2bcfa7de6173eada2a87bb22`
+- `p-dc73c829a70df85e13d0e4ce`
+- `p-5d662a723789972644a826e7`
+- `p-458797e27eed2e680526b573`
+- `p-1f09d27108622525c5b4f185`
+- `p-0ae8f5e31c503c5bd55f7eea`
+- `p-4ee73ec3cfb095982911f538`
+- `p-4895d0e2f5e2ee8670b85a0c`
+- `p-74c57b24346a3c249b01e7e8`
+- `p-4977ad7a347cf5920539f9b0`
+- `p-493f30162e921d15d1d69de7`
+- `p-dc7e5e82fcd03bd96fcfad61`
+- `p-573fd65c84ff8bfa599270cf`
+- `p-f57afb72b991319aae5bb603`
+- `p-88d1a41961847e27f47b8542`
+- `p-315f053108a31887d1613908`
+- `p-9f5d9737f8bcfb21de270bad`
+- `p-8d9d4b949a478f3475bf9f2b`
+- `p-c37d5876b213e271e892b037`
+- `p-15cd2ece53154d46c22542f7`
+- `p-5a610a40844e355f0820e6b9`

@@ -2,12 +2,80 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-7a3c6f1063de80b98c95ddc8`
+Batch identity: `rb-2e6adad1f34387d40b2ed86a`
 Packages: 10. Research priority: Structural signals.
 
-Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa; Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work; Structured invoicing, VAT, payment terms and price revision.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-80fc9f999b7f9918d245f36a021bdfad
+
+- Source: [rva-temporary-unemployment-annual-holiday-closure](../generated/sources/rva-temporary-unemployment-annual-holiday-closure.md)
+- Archived SHA-256: `818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-276d8474ec61b96a24ae4d86`
+- `p-410303c5200cf3330bac4bb3`
+
+## rq-df9725610374a061cc00043975224163
+
+- Source: [social-agreement-act-2021-12-12](../generated/sources/social-agreement-act-2021-12-12.md)
+- Archived SHA-256: `80dc4145e56ea68b696a041250be9e493130b64abf2aea4aed43fba0c047d79d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-15e98588c3fcef1e9b8f0fda`
+
+## rq-2c909e51861e631130e71cc811465229
+
+- Source: [social-documents-royal-decree-1980-justel-2026-12-09](../generated/sources/social-documents-royal-decree-1980-justel-2026-12-09.md)
+- Archived SHA-256: `89e075dbda2a8a0065b68cca1114f6e74a265a60fcd011d1912d114b4c76b349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 5
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1a1ddd7fc61c339c6782fb45`
+
+## rq-902bd9f5a1e3df7f7608f733b1803d4e
+
+- Source: [social-documents-royal-decree-5-1978-justel-2026-12-09](../generated/sources/social-documents-royal-decree-5-1978-justel-2026-12-09.md)
+- Archived SHA-256: `ebc64b7c59328c07396a5207ec404f6debdcf4ad3834e2e458e458036e421496`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 8
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9309780507e0afd9069deea0`
+- `p-fb4b4c46563c6a6714f0b259`
+
+## rq-003b155429d9805a69224e9052a4866c
+
+- Source: [sunday-work-distribution-royal-decree-1987-12-03](../generated/sources/sunday-work-distribution-royal-decree-1987-12-03.md)
+- Archived SHA-256: `94d0c6ba4c8f362b52b83bbacadbb1b86035ac954ed643f4114e1600bc133b50`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6248f754dc1d1100fc7dcdc9`
+
+## rq-9446d631669d104fb5eb07f6e76c8c17
+
+- Source: [temporary-unemployment-control-card-royal-decree-2024-07-09](../generated/sources/temporary-unemployment-control-card-royal-decree-2024-07-09.md)
+- Archived SHA-256: `9c8e2476361130158afd7b8f4873def25de72e73e21b06ff5e896141a6d09f85`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ad82bdd618fcca0120e2e2fd`
 
 ## rq-02cb224454496c41f7bb4881fdd3bd27
 
@@ -83,90 +151,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-f22ba5e4f92d16b3b13f145d`
-
-## rq-01ecbfd8cd1602e8f1cc0b2ecbc087c6
-
-- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
-- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 53
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a023db53ef8eb589bc07c92f`
-- `p-7431d1dba48bef52a22b1d52`
-- `p-142bbd6ee11ec9488ef0857d`
-- `p-7fc348846ed2e005c534db96`
-- `p-e742abb1fb0a519d6d2bdeea`
-- `p-79d83759f8bd8717d567a955`
-- `p-d41077836fc9f77cbf9d264b`
-- `p-7444f5a1bb0bef2d1f6244e2`
-- `p-40484c994481d48725878ff6`
-- `p-a274c6dbfdf824b53bbdcc47`
-- `p-1862646a2882d86674a92ab3`
-- `p-aee0d32366e8ddc425508208`
-- `p-1eca4bea95886a65e1c9d747`
-- `p-e2b5c6149cd69deac3a0f1ec`
-- `p-915baacab3557f5ca56f6b24`
-
-## rq-c10e7fb4e0a8ed8e1e88664b324b6e30
-
-- Source: [withholding-scales-annex-iii-income-2026](../generated/sources/withholding-scales-annex-iii-income-2026.md)
-- Archived SHA-256: `f692c04bfaa1f0c0b467b8e8a8a6ce35318dfe8ffeb413e33bf6f36fae2f4221`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 5
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ed5d3a0822b87fef67f96408`
-
-## rq-8cf88924ab2087b38e29cc8fb20279cb
-
-- Source: [eidas-regulation-910-2014-consolidated-2024-05-20](../generated/sources/eidas-regulation-910-2014-consolidated-2024-05-20.md)
-- Archived SHA-256: `f521b39b20ced316dbd61b828435968e26b4b7e5a91fbe075494989197bcc186`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9105039a1f964e1e740af1c8`
-
-## rq-b65a44114a445539f767fd5eabb4df61
-
-- Source: [chamber-doc-54-2369-001](../generated/sources/chamber-doc-54-2369-001.md)
-- Archived SHA-256: `de4c08a82fc0f71f4e569d91c35c14695a48ba6f1e7ae5aea61aedb7b99bb39d`
-- Authority: PARLIAMENTARY; extraction: EXTRACTED
-- Passages: 5; candidate signals: 27
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-07e73957048a5d449d3aa327`
-- `p-7f6170ca63ed51ee0e636bf6`
-- `p-e92bd95309753c492fa9aa6d`
-- `p-422e742466cef8354126505f`
-- `p-cf81bdcced19050a69acbbc5`
-
-## rq-e0efb413d7da1968e7ce6e1839ab7ac9
-
-- Source: [fod-waso-codex-book-x-title-3-young-workers](../generated/sources/fod-waso-codex-book-x-title-3-young-workers.md)
-- Archived SHA-256: `4ced82c4ce93d85eec9598bb58fe19aae55d8490bb101848e1257dfeb95670af`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-414d7e8b2dbb3c74a2381fdc`
-- `p-465c23c0db2edf77be8d3ba3`
-
-## rq-b23ac5230a5ad0f8261451c385c74037
-
-- Source: [various-fiscal-provisions-act-2022-12-21](../generated/sources/various-fiscal-provisions-act-2022-12-21.md)
-- Archived SHA-256: `86b3733accffb37da4a7748a075bc7b3636e17d6725c9d5f99a9bb04485cb32a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 9
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e7fa1b3019635475c8a9ddcd`
-- `p-5fc7c680927fe4fbc0ff9f8a`
-- `p-191f1038e40fe80fd20c5a48`

@@ -2,288 +2,273 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-dae37b084f5ccbb7f0a95ea1`
+Batch identity: `rb-679e4dd295dd977d39109a4d`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Other sources not yet mapped to a relevance group.
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-a4820957146428026abe694e7c4ec2bc
+## rq-c5f2e71205e504caf14fbe0cfcab8643
 
-- Source: [dangerous-mixtures-royal-decree-1993-01-11](../generated/sources/dangerous-mixtures-royal-decree-1993-01-11.md)
-- Archived SHA-256: `c7b3780715e6bda794baf58b0c49afa162ca5f6a7f0cea8ad76240e32050b677`
+- Source: [eu-gpsr-regulation-2023-988](../generated/sources/eu-gpsr-regulation-2023-988.md)
+- Archived SHA-256: `993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 9; candidate signals: 13
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4b1d40b5cec457e51411550d`
-- `p-7bea11f9ab8fd177815d74e9`
-- `p-233ffc6d072d14271bb8d9f8`
-- `p-dc94ec4a527d89d5ebbc2484`
-- `p-a35276532025a3b2b3e7f2d0`
-- `p-6f3cc5ccfca73dfd739feb64`
-- `p-673616e94ad16bb7235caeb9`
-- `p-731f4159ed0fd98650b61fe6`
-- `p-6f449f8a0665b5bef817cdea`
-- `p-3d25c7e026293b6c856a7c29`
-- `p-ed3690c0ec2f35421ee6714b`
-- `p-45ae3470f5250a4955f6e5cd`
-- `p-919944d66f33054c57e68be1`
-- `p-47e0d6b7058a4f56ce2380c6`
-- `p-1aad9c5ee7160478910e8521`
-- `p-b81458d13cd128fab4ef5a90`
-- `p-e94b6c16d43034b1ddf55f09`
-- `p-a70272fb5bfb868f2624ca92`
-- `p-d01b79fb07709a9211932654`
-- `p-6b6abd0d557db79395a351b9`
+- `p-8482860892bde69f09fb1513`
+- `p-a3bbf7ac2ca2e01a56bc99a2`
+- `p-4304d7fcdef7790e0a68e636`
+- `p-7f75a7429665b2ea0da6538c`
+- `p-51bfbd7863f784bb530d5442`
+- `p-9616613261303c1d6cfaade8`
+- `p-4b6f8d8bdfabc6fe24649dbb`
+- `p-47a649dc3ab709d01a4b1377`
+- `p-3433cfca5f392f968dcf8f37`
 
-## rq-f98823ac9e9d4d5038d619c172ebb16a
+## rq-6784e61297221877bb1f8d3e9d5f26e6
 
-- Source: [dangerous-mixtures-royal-decree-1993-01-11](../generated/sources/dangerous-mixtures-royal-decree-1993-01-11.md)
-- Archived SHA-256: `c7b3780715e6bda794baf58b0c49afa162ca5f6a7f0cea8ad76240e32050b677`
+- Source: [eu-odr-repeal-regulation-2024-3228](../generated/sources/eu-odr-repeal-regulation-2024-3228.md)
+- Archived SHA-256: `fc80582d695082ffc6ca53b1b4767e1c024797deea1621d6102578f011f2dad8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 19
+- Passages: 6; candidate signals: 7
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7692c1df88101c5a3d8b1370`
-- `p-1f11be8b891fb2699c87c999`
-- `p-7fea674b301fcee9990e4fb8`
-- `p-8623fd65f6e55f067c4f2fca`
-- `p-c8ff66656097a547ce32220a`
-- `p-011d6ba181b1815f06b0aba2`
-- `p-5a3fbb8dde81b3eee5009ac8`
-- `p-ee27411379a5723f1c92da6c`
-- `p-3aa025ba7ac4c44df6df1afc`
+- `p-1684bc47b99e3ac4d7dfee91`
+- `p-751f1b223270e64b59ee7bdb`
+- `p-4217a5e6c544dd383cec162f`
+- `p-7c6e6bd6be906efe8845d61a`
+- `p-9fea344aa73fa38f337c2874`
+- `p-65e088045ae606eddfb9a7f5`
 
-## rq-9db37d7c19a20d15542f70a77dc0ce43
+## rq-eeb0c474e79c0d22decfabb297e8c953
 
-- Source: [data-protection-authority-act-2017](../generated/sources/data-protection-authority-act-2017.md)
-- Archived SHA-256: `6a4b7fb4bd887bc890feef899d4ca61c361281a3b7ccc6c248ad390baef6a2e2`
+- Source: [eu-space-heater-energy-labelling-regulation-811-2013](../generated/sources/eu-space-heater-energy-labelling-regulation-811-2013.md)
+- Archived SHA-256: `bdf48f3ac81f3ac1756006f8a36cbaa13f4a6ea65ed7b72f57fc0e06c9a24ede`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 9; candidate signals: 15
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4d61509b578c15f38bd92562`
-- `p-411fa769cac95cafb38612c6`
-- `p-fd87e92fc2576aac7cbe4575`
-- `p-b58aaadcf5bdbe3300118e0a`
-- `p-60751a5c3e2d5cbeae5c32b1`
-- `p-923372dee72564bf3e3e1371`
-- `p-039de8da3f10695c9a8c9148`
-- `p-f704e0253d6e10e9923698e7`
-- `p-43eb4f84d9db0770b1074211`
-- `p-80f891d83f3dbd5f7fbc05e6`
-- `p-9cf556f6f8ffb2f250c8c5a4`
-- `p-b30003caaf371528bac6927b`
-- `p-c1adcea494a0ec86dfe0a91b`
-- `p-32391bcfa0699552f8f858a9`
-- `p-ce5303e4d75fc8927a0b200c`
-- `p-7df09fa366474f7fc53d6adc`
-- `p-6dd5d737bcbb31fcd2ae257c`
-- `p-5a986953b7b6f939b93df24e`
-- `p-6ccf9271b5770f541c5121b8`
-- `p-4935804663453608be597bc2`
+- `p-6b0036df3de498e8edde146c`
+- `p-89f589b0d0a4975468e1c0bc`
+- `p-0be16aba38fc35069c5f047d`
+- `p-f251832d83189fa64d1124e4`
+- `p-bfb3b1dd5fe8ebb739d49627`
+- `p-5693d1c3b920f3e6d2d369be`
+- `p-52551de949361f3e6a230e9d`
+- `p-ce7f27f4af18879813544dcb`
+- `p-9045b893e29275010d87ea36`
 
-## rq-25f3171ea029d8ba438bd81fb96b2c88
+## rq-661b9095738a98b15bea086c0b571f16
 
-- Source: [data-protection-authority-act-2017](../generated/sources/data-protection-authority-act-2017.md)
-- Archived SHA-256: `6a4b7fb4bd887bc890feef899d4ca61c361281a3b7ccc6c248ad390baef6a2e2`
+- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
+- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
+- Passages: 20; candidate signals: 71
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5874931fc8f26a9771a80985`
-- `p-074b38d6b1733c0f191596f0`
-- `p-f9747aecb7bed649ef46096e`
-- `p-0a7ff0bb63b74741e8d01675`
-- `p-f50e1a769ac41015ad08219b`
-- `p-5cde300aeb245f19ef000423`
-- `p-61b5ee1b373dc6387259d00e`
-- `p-1e7b5797265c1e6266605b74`
-- `p-742b38b31f3e99316e741db7`
-- `p-8a591ac0e33f268ba334eaa9`
-- `p-ac16a3229b091d0aa723f8ef`
-- `p-998cb05d8cd7ff6f64883ba3`
-- `p-23c7fa6af383c3bf07b44344`
-- `p-3c357a29461a1415d2215e72`
-- `p-d2b202687aa87c41c1d5a3e9`
-- `p-cffbcba085ca5db330b57365`
-- `p-be4c751a706e3d298338714e`
-- `p-c2f1aea89ad8b0b71175184e`
-- `p-301f181ec2763114e0968d36`
-- `p-8697ff176e7b68a6b9a358c7`
+- `p-be6844f9ab20023991dfb2a0`
+- `p-390efba20276b72edfcb8d41`
+- `p-e45ea163bff68b8036398464`
+- `p-f9f732bcfbc52511841dd60d`
+- `p-97037d58a7a9866814e95990`
+- `p-24cb79a5c0bae94b085831c5`
+- `p-2423e2685d68f319dca0a023`
+- `p-658686a897f9894d7b415b54`
+- `p-a027a612b38a51e6dccaff44`
+- `p-7ebef1e49346da2960fd92bf`
+- `p-6ce7f742b0661f8c6a525eb8`
+- `p-0e52716c60d3b45e6c1b6f6b`
+- `p-413951b5078e4bc448027e05`
+- `p-575b602e4488014fd2b8f710`
+- `p-6aa310ff366aeffc293963b3`
+- `p-a7b9c64039c121d67e32b8d0`
+- `p-5bf9bd3092aab96ff61b553c`
+- `p-b63506483f286fafb0aa698d`
+- `p-ae3f23e21c8cde4fa319ae13`
+- `p-917acd489f5fbc0f833c07cc`
 
-## rq-d6290e5191f54eacb64b6a555b32fcb9
+## rq-a6719144a13206aff372e8dc12238eac
 
-- Source: [data-protection-authority-act-2017](../generated/sources/data-protection-authority-act-2017.md)
-- Archived SHA-256: `6a4b7fb4bd887bc890feef899d4ca61c361281a3b7ccc6c248ad390baef6a2e2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0d03347b5a80ab30993ad9d4`
-- `p-ff7bb4f0558905a05b7c6e18`
-- `p-9a9d5c6af1a9444cfc662d16`
-- `p-c448a83cd095b133d478c38f`
-- `p-df45a3a71bc8e1e90e01172b`
-- `p-f440b590eff394e9b5420b78`
-- `p-35876a810341ad57f78206c8`
-- `p-4ad0f15e50a395683ec95f63`
-- `p-dfc5f15329915d35237cfb1b`
-- `p-91403722f88862cb211a9e7c`
-- `p-08ec521626b327407fe8a83d`
-- `p-5940ff087c336a981f150ba1`
-- `p-ec9bf3b034a1d5ad7f4e6c70`
-- `p-898f043c151d0db213f04ed9`
-- `p-d2ec70e6b9991f083a9f013b`
-- `p-d65f07a1ac59a5f6c8105403`
-- `p-7ea27a7a15ef11f58260c474`
-- `p-0efc585998088ccf4fe99883`
-- `p-e4f5dcf437ce62c6b2a58ec3`
-- `p-6a4ffa08bdcd38ce8f2296d8`
-
-## rq-e94eebf782e46b6cc108c727d66b0e86
-
-- Source: [data-protection-authority-act-2017](../generated/sources/data-protection-authority-act-2017.md)
-- Archived SHA-256: `6a4b7fb4bd887bc890feef899d4ca61c361281a3b7ccc6c248ad390baef6a2e2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4c0edf983b00688885c45a43`
-- `p-b6a465bc8b54e1365bc4fbb9`
-- `p-c79e0a6a1e051f6d0bd28b68`
-- `p-c71919870d81320c0f961574`
-- `p-c8ea535c3da0269cd048c8a2`
-- `p-b33f168e642a0a8fdd909b90`
-- `p-d8f19cd391b4e057accc5981`
-- `p-3145d84b45a17f984b8d1286`
-- `p-84bd0cd5664bb7bb440a314d`
-- `p-b11705622c28e6438a038e69`
-- `p-5a766453c23efc4c539572de`
-- `p-6185b4f8e7fffb3087e017d0`
-- `p-9f81dfebca1c2e67a5ca86ff`
-- `p-c6040029e30c294d4f575e14`
-- `p-66f0c4e5ee4ecba2ab5f742b`
-- `p-a26140d0805aaf53b72e51ee`
-- `p-e84fa7233443fb2961311a31`
-- `p-614a728869fdc8162b7318b5`
-- `p-feb62d6ac363859fa32f986c`
-- `p-6c42bc591ce8663094375102`
-
-## rq-53224df85ab988c376fa3fdf963cd76b
-
-- Source: [data-protection-authority-act-2017](../generated/sources/data-protection-authority-act-2017.md)
-- Archived SHA-256: `6a4b7fb4bd887bc890feef899d4ca61c361281a3b7ccc6c248ad390baef6a2e2`
+- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
+- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0e1c54d234dc4aee62289b83`
-- `p-4b2e337ed041818d9038a735`
-- `p-a130bbe3e592b0ce02033763`
-- `p-c4eec0248e29c6d6f7f13675`
-- `p-1c6467e2e19bf8c26653db13`
-- `p-c31524d1d4b791f67f15dd21`
-- `p-d56783cd608fe8018fa91fb5`
-- `p-f283cb730ee6bc0600d8446e`
-- `p-11e74e611f366b09462fa0de`
-- `p-3b8bb5c706e110d9fa1d67a5`
-- `p-bd919fd2d6a49b89917f35ca`
-- `p-af83f41f2fec21a07e61c155`
-- `p-cdacadbd92cd58edc689ab6b`
-- `p-1a52fc927a575ea77c941aed`
-- `p-f3c1e3e451956e03de20a0b5`
-- `p-a7bd41e4cb88f6acce8353f4`
-- `p-1c59dd8917f1dd3ee8afcd94`
-- `p-9cb972ea24544ac86a2fbbc6`
-- `p-9c57c367706f2787aef3ec8c`
-- `p-29bdda3ef90b88c4b55663eb`
+- `p-8b54b31499d97e7c8c3a1c64`
+- `p-6c81a01cd26378f988f6f516`
+- `p-6072d0cce1ce14712e092e88`
+- `p-d246eb1222c9fed0587d9388`
+- `p-0ff495fe019abab31c4ad50a`
+- `p-18942a8c53a315c752086645`
+- `p-45f82d81bd4160ee7c2be1ab`
+- `p-e0b33b79c81f88e998e9da87`
+- `p-cce134bbdbb0f1334dc72501`
+- `p-b8518278023989cebdb11afa`
+- `p-73bd89d351bd9d2c1d15ec72`
+- `p-6ea5990b61639a3e13705879`
+- `p-8f0d6d27018823adc0308c85`
+- `p-c4e074369eb4e94c333bd981`
+- `p-752f95a0f1904d0762d9ac7c`
+- `p-c5f490b117636ec448cfd137`
+- `p-a5e70987e38fddef517e5c99`
+- `p-0d7db95c411d270853f920a5`
+- `p-dc857093d7eafaf64035b895`
+- `p-9f17ab37f408ab02b47ce400`
 
-## rq-f4fcd50b39ed4e4677c3d59fa2cdc423
+## rq-d70bb93aab033d62452636b17805a5c6
 
-- Source: [data-protection-authority-act-2017](../generated/sources/data-protection-authority-act-2017.md)
-- Archived SHA-256: `6a4b7fb4bd887bc890feef899d4ca61c361281a3b7ccc6c248ad390baef6a2e2`
+- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
+- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 22
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bbd25b3d5d935efa03a6491d`
-- `p-800f26362cfedabd8c94e699`
-- `p-48536b3afd773d555030a8b0`
-- `p-9a80904f25eefbad011efaa5`
-- `p-a5b8fdc7e6e0b1f3a5f9559d`
-- `p-309f70e9bb9e9d228ca5af22`
-- `p-603cd9003eb7a786058c1261`
-- `p-0f7722c58c2c715e46fb581b`
-- `p-a8e258dc74a87b309396cda8`
-- `p-20f90adc277030ff5519b980`
+- `p-9c9cf06693b64bb8a6e5cb85`
+- `p-2cdb0e640d91e36889f4f1ed`
+- `p-62d69b46cd61cd14038aa210`
+- `p-bc60a8c018fe92b4fc63849b`
+- `p-5ebfdf9a004f6c0a56f50eb1`
+- `p-5b525878ea17a7f2d9229606`
+- `p-ba3102418b8e82cc552ab62b`
+- `p-89b75eb102d1bbc6d613c407`
+- `p-6e8896c85223de1a5389964e`
+- `p-b8fefe396a1a2ee0c5b01a95`
+- `p-24ac3e14c7b213a9f7d7abb0`
+- `p-a0be6d24c062d37ddc80ce8f`
+- `p-4b2c73fc43d9c0d0741c77af`
+- `p-ac7828b1fab857ea734ea637`
+- `p-42844102b7870f02d5de459d`
+- `p-791595c4c7812a21b8f9a703`
+- `p-d791dc1d3f476084af56e87f`
+- `p-5fa8ddc7c56e1685c8750716`
+- `p-a8b73100e54de940c0f0807f`
+- `p-0818d2c1454f33cf3275d7a9`
 
-## rq-28506e693786c17608d03de42dd7d67d
+## rq-bbdcfaec6dbe6b569e0d4bb58ebaaae3
 
-- Source: [electronic-communications-act-2005](../generated/sources/electronic-communications-act-2005.md)
-- Archived SHA-256: `5a75d31313c884b26c0ad5f18173c1a49d5c6991807cf66c4546fa5ec42f64f8`
+- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
+- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 31
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a31d8d2a958f5e65d281c289`
-- `p-16b6fac3b8ff88e5d3666559`
-- `p-aa9c0751b243facaa6bb13a2`
-- `p-6e6777e26830f8b6740e867b`
-- `p-90e545211f19d8eb20444160`
-- `p-253a16174b5589a26ab5a40c`
-- `p-90e04c7288aa8f4efee24904`
-- `p-4d1bbe1df77db2feadf1ae7a`
-- `p-7327e2aabb743389fee4b88e`
-- `p-ccf09c64c81dfc532fd338a6`
-- `p-73e603b41597e063667af32c`
-- `p-d850efabeacd15d1c25858b7`
-- `p-5115122862fb19c7edd4ad6d`
-- `p-d83a8e6edfafc9b0213a9a5c`
-- `p-bdb71b6a726212d773dd153e`
-- `p-cbcb3e6eacd6081dd8991d19`
-- `p-af969b3df3bec906aee77419`
-- `p-e69721aec1c5d0abb3871b58`
-- `p-2cb5bbd2f41249d1d23fa536`
-- `p-fd0fc2d6b40c0d0e6ce0e85a`
+- `p-16466459928233a22ef1b2d0`
+- `p-92aa7fca18c0def45f0bfea1`
+- `p-f366488616eed49880b20975`
+- `p-7b624a1aada6ee52a0730141`
+- `p-39da1c9001e4d632d7a2526d`
+- `p-a9df4c24a0185afac06b032c`
+- `p-f9756380e937e5c1d603102d`
+- `p-689d782cfc8e4f64861a5fc2`
+- `p-1052e6cbdd8bd5820eba6c5d`
+- `p-c817ecf1159a4b25728993d9`
+- `p-c17ec2f617010f65e6da95e6`
+- `p-f41fe80694cb9ea99e467230`
+- `p-952e5f9a01f4d34d382c16a4`
+- `p-40a9acfccf31e646548d378a`
+- `p-8a4bba78411e4c377f5e3ff2`
+- `p-4a28059f327caa67e2e80207`
+- `p-cc772d3de5bb1ff93eaf974b`
+- `p-7495bb1f764d020c05df63ad`
+- `p-4f43178b04fd1ba650164cf3`
+- `p-8a5ab4ea1a2170849bb4b740`
 
-## rq-26248946c2b547885c5470f98090302f
+## rq-9c6bff1da4e696590f4081752528adb3
 
-- Source: [electronic-communications-act-2005](../generated/sources/electronic-communications-act-2005.md)
-- Archived SHA-256: `5a75d31313c884b26c0ad5f18173c1a49d5c6991807cf66c4546fa5ec42f64f8`
+- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
+- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 32
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0209806f7d0ed4cdc713abcf`
-- `p-a93aea1f63a37bf815290984`
-- `p-42230da2c05a4f63b6cc376a`
-- `p-801a4f609a2a517cffa12fd6`
-- `p-928713aaf47dae4fd01fd082`
-- `p-ee02d21550428a27535a657e`
-- `p-95cf3c1aa6255a79936e9cb9`
-- `p-f90d487f3fb2d5e00ead4a57`
-- `p-dbafd4d0ef1aff074bf47495`
-- `p-784001cd3d77ae092b3b5a13`
-- `p-64e416676129d7eb64bc6460`
-- `p-a8ca4a6590e93e00247b4dc9`
-- `p-eb18c919a7fb9d3935c347aa`
-- `p-fd4e7f2e0762d45a234535c2`
-- `p-66e868be62042d0c6461d14e`
-- `p-d37d6bdd791f4d9a5d6ba94e`
-- `p-f1e4e91787fe63de3bac1bba`
-- `p-d4965dbdffcdb4fa6c505922`
-- `p-d00f08ef506ff27245168599`
-- `p-8b4d69616e8dd726b7d37970`
+- `p-77903f3f1e4171f19a30a656`
+- `p-4405022d63fda947f3fef922`
+- `p-b2475c2e1da47ec79d015c98`
+- `p-48b6b321c9c60159175f807d`
+- `p-3e3d846674bc9ad8f17b65f3`
+- `p-e3b498a9b31f9a26696f504f`
+- `p-95f5a6e31b6965efa3cd3935`
+- `p-969e15bc571535d2c973af6d`
+- `p-577f0e3c3a7f5120064db7ae`
+- `p-2fb3538c596734d2872051b8`
+- `p-41ad0e9f075e00a133c3cacc`
+- `p-3f23d3385725a87ee59ec332`
+- `p-17fa635641a716214e2061db`
+- `p-496d0f75b6c2954e81130224`
+- `p-75bbff62c8ac7628513a4edf`
+- `p-b9a5d7304202d1dfb232df4e`
+- `p-acf82192f29627dd34c405a6`
+- `p-ba63555f222b6b0c3ac0ee3f`
+- `p-0aab42bbcebac58393099244`
+- `p-52ddfc12999fb67f8b29058b`
+
+## rq-6c7804057315f554e41c8a3f4c5c882a
+
+- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
+- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 45
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bb86083046a9794f1b406b56`
+- `p-d4e8dbac1b28d322022f2be0`
+- `p-70bc1e9a4afdb40808706850`
+- `p-912523178fec2a8f9ede49d3`
+- `p-0c000fd6263d0e5b68002130`
+- `p-52f5dabfa15e8ffbb479edab`
+- `p-43f3eafb0e5fbfcef12bf1f0`
+- `p-6edb2cb77764a6083ede1972`
+- `p-0d18b334cd8cf572697b88f7`
+- `p-00b8e6576391a308afc65b1d`
+- `p-495f62d85ecd12e056f84ff5`
+- `p-46ca84d9f98f9df04bd929f9`
+- `p-c38f8d364f924c6e0e2b8a4c`
+- `p-63bc0a46caf39ad8fe7c2f2b`
+- `p-2a333328050f8dd1777ff4f5`
+- `p-84a77a12f1a4e47650db5240`
+- `p-6d57880eba6da19904318031`
+- `p-a7affae66e68b557cbc97541`
+- `p-117413e9430d181bf31ec969`
+- `p-788a2f20a7c6834a0f37b385`
+
+## rq-77399d1b0e8a151298b7219dd43bb5e4
+
+- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
+- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 34
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-095cda732d347a88989b0eb6`
+- `p-8894eaca671d78d18494fbcb`
+- `p-101cc07fe62e20afe590b1e8`
+- `p-dbee701c5fa302d84e5fcef9`
+- `p-066eb0ff147f8f4bb5bbe4c0`
+- `p-d36a2b83c9478b0b33d2d4a5`
+- `p-076a4bf3ec95b42963b33493`
+- `p-cb163a86658dbc768632930f`
+- `p-abbf3dde85200d773d887c12`
+- `p-c7e956c96430d39e74977f1c`
+- `p-448ddc7257bd64f1b66d0e17`
+- `p-1f2fa45f1c088cfedc012c0b`
+- `p-14565ddd4cd1e523717656fd`
+- `p-bac815ca2c192f77f3ebc509`
+- `p-2fefa09e28c087db8f267a37`
+- `p-1e5d910e56d4e510ca4ecc8c`
+- `p-3dcd42cd48ac051e34ed83b0`
+- `p-c75229fa19f2ad47c6b491d7`
+- `p-983568e1487a1e35c5d81262`
+- `p-ccb7ca77c66167d6c9271ae8`

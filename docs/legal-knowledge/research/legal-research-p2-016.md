@@ -2,106 +2,28 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-a5b0f6078e3fb08333e56f10`
-Packages: 10. Research priority: Structural signals.
-
-**Historical assignment: 7 current packages; 3 retired IDs.**
-Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
+Batch identity: `rb-bd08418ecbad867b9bdeba3b`
+Packages: 8. Withdrawn: 3. Research priority: Structural signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-f3315911b4af963533b75bf1a70c738b
-
-**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
+## rq-bc652e3f149872d21782fd01ae8b2db8
 
 - Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Archived SHA-256: `1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 112
+- Passages: 6; candidate signals: 35
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8abc1a03d7d93c41b696289e`
-- `p-dec35ed80a7f6e6482a08c13`
-- `p-1d6c8ed637972054da65ca21`
-- `p-f50a7583be61f64383b9f623`
-- `p-dd248b0b04c4aed7ff29a87c`
-- `p-d8108bbbea02e184258395a0`
-- `p-14d83700d2ef2981b1ae865f`
-- `p-2575d870395e9907d262a626`
-- `p-90cf22d0057f957a8e646196`
-- `p-9de954c6676d46a5ed041572`
-- `p-7dd78fafc69900808152a560`
-- `p-cd9d1c3835cd18ded6789afb`
-- `p-02c8340080c73fe73b0ea6f6`
-- `p-3c4b9b6d459b177e8ca5c61f`
-- `p-de9573e6b5f4b012eea24711`
-- `p-e756b261cb86a4ee84d22f1c`
-- `p-9f85b46c4237312cff11b131`
-- `p-9d0b04409a6de282a3e3afbb`
-- `p-bc0d99028701429025794269`
-- `p-8333462882481bf111f76f22`
-
-## rq-09efa775da13462b61b00fcee5bf2e07
-
-**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
-
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 92
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9971999b806a79fb23309f7c`
-- `p-fccd1cd260ea9ceeb3ff983e`
-- `p-a1400f4046dce869702c84d7`
-- `p-6dbe92c0c23ebf8f16e154a6`
-- `p-3021a0db83a9d9a8722fc9bd`
-- `p-456590c34b96e39d07fe59cf`
-- `p-8d3d7ad61ebcd5706a45a33b`
-- `p-6577d1f3277e5b6f79e0d45c`
-- `p-b53669a86510c31377853b3d`
-- `p-590b25d5eca875ffbb538463`
-- `p-5b1b2ab15e60571dff292570`
-- `p-42d0f3ff2aa0476fcc34b824`
-- `p-89d86904cfdbd38a07a097eb`
-- `p-41505f79098c280e29222c97`
-- `p-96018fa97345f56ad396da48`
-- `p-6372a0f00465c1cdb7233c01`
-- `p-cbaadf0ee5efe5d3880562b4`
-- `p-d31d44efae339a6e401a906d`
-- `p-abd1d61f768cc1e293e68d61`
-- `p-f5ffb7866147ba4daa2a1715`
-
-## rq-08f5a5c5bac9720224fec24cfadcd0e5
-
-**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
-
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 59
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4cd5f2731676721dc5df01ec`
-- `p-c91d3faa5dc4c8f7382f2d25`
-- `p-af8093b3b4c8046893677982`
-- `p-19d0ab56c5c2003bba8139ed`
-- `p-2e8260f4c4338fb24c3e143a`
-- `p-b9fc9900c015a28235f09009`
-- `p-d97e1dc88c134178a6d0bff9`
-- `p-e083b8e076989986d68e6fc8`
-- `p-d65623f757971143dcde2459`
-- `p-ec45025190df47a2e5ddd761`
-- `p-37484cbf25396951383fda8d`
-- `p-f0bffb12b9b180febf3d4bd0`
-- `p-0708ab2d97c05a253967a530`
-- `p-ad4aeccc5545d957ce94ce51`
-- `p-99586b55fdd90722e6c72dd3`
+- `p-81633fadf7d98fca866c97fa`
+- `p-a18f964b4d344be9d04bfbd6`
+- `p-aed7527b3f8c7a6ba3bfe946`
+- `p-c01b05e8adad44d0002f7310`
+- `p-85ccc7507aadb02b1ce2501f`
+- `p-0145de7b28555e6162b4cad6`
 
 ## rq-e80a39c917d758e4e0a3bbb5ab955503
 
@@ -188,3 +110,11 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-2ddb2903bfaa5edeebd58c61`
+
+## Withdrawn packages
+
+Withdrawn on 11 December 2026. The source `brussels-roadworks-decree-2019-gazette-annexes` was archived again on 10 December 2026 as a narrower excerpt with a new hash, so these package IDs no longer exist in the queue. The source's P2 packages now are `rq-bc652e3f149872d21782fd01ae8b2db8`, in [P2-016](legal-research-p2-016.md). Research reports and propositions written before then keep these IDs as history.
+
+- `rq-f3315911b4af963533b75bf1a70c738b`
+- `rq-09efa775da13462b61b00fcee5bf2e07`
+- `rq-08f5a5c5bac9720224fec24cfadcd0e5`

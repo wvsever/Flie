@@ -2,12 +2,29 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-2177cb0cf7b70772637ec8a6`
+Batch identity: `rb-69027442986f911451f5fd37`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-ba0d176ab4e202af0eb7bd909286b347
+
+- Source: [overtime-relief-royal-decree-2007-06-03](../generated/sources/overtime-relief-royal-decree-2007-06-03.md)
+- Archived SHA-256: `2d7dd1b5330886a241f6e19051f9df3d031bac7a83b6e440222e3cdb156cf7b4`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 5; candidate signals: 8
+
+Topic hints: REG-f8914123-76ae-408a-ad42-755998d8c635.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3b23947bba14cfd5a81936e5`
+- `p-47e7b59d38829a021d5b31b6`
+- `p-4e0078011b25912abfd88bcb`
+- `p-bea7f67a54af61edaa9fa887`
+- `p-12d0667663bae88f93a24b65`
 
 ## rq-dd57796e40449d10469e7785072042c1
 
@@ -187,24 +204,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-2168d52cb0a9a397625144db`
 - `p-57e6f98783ea73888f44ec27`
 - `p-82471723852d01544704c6ac`
-
-## rq-6e1e143f4e1ccc31ed48fba22ce9665e
-
-- Source: [checkinatwork-amendment-royal-decree-2026-09-16](../generated/sources/checkinatwork-amendment-royal-decree-2026-09-16.md)
-- Archived SHA-256: `e80c0ef0262570f626686be1bd681734a2102d9bd47d7404c6ed3c59e127b29b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 22
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0fe97914b0906c9da9b863e0`
-- `p-2a45f9f86a6d6993106e9fc3`
-- `p-3f238f838f8bc4529a23abea`
-- `p-c603c4996ac6e7824e269587`
-- `p-8277d5f64c7644bb84f890c4`
-- `p-f546d0b63c25d6d5a5e07ee9`
-- `p-4ee23068a98e01805696b683`
-- `p-d5b36c8d95586fed9cdd8a1f`
-- `p-58a882a36626cf89fd8e3060`
-- `p-98b23182f24e79625c7b15d8`
-- `p-ab846777014b05c3869023d3`

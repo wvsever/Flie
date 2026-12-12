@@ -2,281 +2,285 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-40f765e2564d8e4ef682a9e1`
+Batch identity: `rb-968e2722afc8df8308432a53`
 Packages: 10. Research priority: Actionable signals.
 
-Product relevance: Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
+Product relevance: Contracts, liability insurance, public procurement and contractor recognition.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-75f66336b38e7f6a2f5fbd640c76dca6
+## rq-04d133fe9160e1dad5d140814778ddb3
 
-- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
-- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Source: [civil-code-book-1-general-provisions-2022](../generated/sources/civil-code-book-1-general-provisions-2022.md)
+- Archived SHA-256: `a057ad49bf076d001988137b3b1fadfe70a78423d13d4fde0601ff6080711231`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 69
+- Passages: 8; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4af69c78bee4661e3df7ce48`
-- `p-783576daa5bbc0856eb6676e`
-- `p-5560de89bc2d2047607af407`
-- `p-7387ce54f796274566c9a4df`
-- `p-7163759837fe3b5f92712652`
-- `p-0770f3aaedc690a5a332833c`
-- `p-363b40e16618ec55fa0e13ae`
-- `p-f90b81583675acf95b6e1a00`
-- `p-c633362940eac83a61fa3e6b`
-- `p-7390dd4cfc0206cfeac95122`
-- `p-4babf2cd3aa773041fcd2070`
-- `p-9f4e960574bb089b9e4d21a3`
-- `p-54104575a21887c97063b32e`
-- `p-dd406d8caf0f99b4c95d74a5`
-- `p-9a4a0491627ebeed5c7032e5`
-- `p-0862834290aa1e5a5f53e869`
-- `p-966a8d4a4b80558e7af1d3a9`
-- `p-5aadd2711c180665c80f2f58`
-- `p-01cf0e8eb383f6d0af1c6874`
-- `p-69dfc175c47ed0e19b27cfda`
+- `p-637bd8b47dd80c0a1edf8f02`
+- `p-faea8e1a01a2dd976c9de575`
+- `p-826d609eb57cb4aebcbe37b5`
+- `p-b72a649f04f01e08571075e1`
+- `p-46c066c0b56fe867ca8125bd`
+- `p-978ab306d6e3c0624f027098`
+- `p-736776ce28b8546817a5263b`
+- `p-b11446ad969ccfa1f0f65512`
 
-## rq-7fb24b39c1f20c846bcb3730a1cd8f72
+## rq-618aa85ecbbd5d7d80e4dc6338ce28a4
 
-- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
-- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Source: [civil-code-book-3-act-2020-02-04](../generated/sources/civil-code-book-3-act-2020-02-04.md)
+- Archived SHA-256: `0d762161c97dc94d9e257c14bd710961ff1103f07c0f1053a0832d15e78a5eb7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 120
+- Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d96eb23e0adcef0f4f732501`
-- `p-6ad8fb36d792d1fcdab4c5b9`
-- `p-d1a8d1b0f5cc9ef77638ece6`
-- `p-bbf5be4ac130040ff37f28fb`
-- `p-f0d9a5e37b9eb50bed391e8d`
-- `p-f13c119c2f7ad1ebeaa2d21a`
-- `p-b54ace7f65ef1fbee9c9ff16`
-- `p-099367dba4feed47a18c842c`
-- `p-948b6a9d059fa39f8297e88d`
-- `p-0dab78bfbd14b8a02c0f9f50`
-- `p-14509016b0e3634592f7b806`
-- `p-aea0397780f407a1194fa924`
-- `p-e97a651fb6db577c90027f4c`
-- `p-617f531582f4147ee91cd3f3`
-- `p-742e6c9dec2e50213772e1fa`
-- `p-42d1ad42856d6af1033a0ff8`
-- `p-d3ec7d4e3a0ed51442e31452`
-- `p-a0b646c597ddd78cd53aa9a3`
-- `p-7c0eec0e361e532fe1a980d4`
-- `p-42d708f288fef06ece455557`
+- `p-69f1e1ad8807d4f96a7796e2`
+- `p-f3e5c166192e45f1638a2b0a`
+- `p-a3abe5b613d84faf10f70f59`
+- `p-35f810e917d4916a72246aa5`
+- `p-0f9f3cbaf72bd5071e9bc24e`
+- `p-9a5ff4db913ed01bf236da71`
+- `p-e5fe4ac5f7a536b70333d514`
+- `p-05afca9422f8bbc92c66acc8`
+- `p-e81c0d87bcff168e9c8a686b`
+- `p-ebe11def503c6cd00e2eed01`
+- `p-3aae875187fa334ae329ea88`
+- `p-3a4a599eb048f6edd44f00ff`
+- `p-270a710c0743f01bb7dea52d`
+- `p-52c5fe5904c1d59cf394a37c`
+- `p-b15ea4bcefac53bab9001504`
+- `p-bc5d06fa43ed004179a6e5d9`
+- `p-5e30f95f68397026124bb61c`
+- `p-28cb225b71a73a5071f92c21`
+- `p-563169e8b4599bfda3b74b23`
+- `p-6eb816bb1940d59ae0c2c392`
 
-## rq-10fa8699cdd178769003e1e85dcb3dd3
+## rq-c503bc654365e6b56def2af473b19540
 
-- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
-- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Source: [civil-code-book-3-act-2020-02-04](../generated/sources/civil-code-book-3-act-2020-02-04.md)
+- Archived SHA-256: `0d762161c97dc94d9e257c14bd710961ff1103f07c0f1053a0832d15e78a5eb7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 99
+- Passages: 20; candidate signals: 88
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9b49a48af7190865e4273d25`
-- `p-c8cc13b3185909ca969260c1`
-- `p-2a7c85704aa7aaa47e8aab42`
-- `p-76dc15e558af5c5904754163`
-- `p-62126adc5b8e4168b3755d99`
-- `p-5352d7fd7b63a42ed3dc5958`
-- `p-9fdcf51aa9c70378a45a86b6`
-- `p-c7fae3cf10bb9d95f21f4eca`
-- `p-a3d63c963b6c8f5cfd6997d2`
-- `p-4e28afc5a9ba9c5667494445`
-- `p-60d2eb5121bd9b7cc2cfc164`
-- `p-d74bf1fc81d7ce9c6409dd98`
-- `p-4ebb87173747f7bb8031ac42`
-- `p-55707c3a20180795a9c85cd6`
-- `p-4351b02fe14c846e40d00bf8`
-- `p-157d8e29e6fd5f36dfabbd4f`
-- `p-5471ffefeac1a57d346a2a84`
-- `p-00467a86db8b204680f193f8`
-- `p-cd7a39a8c692f52871dd84e7`
-- `p-98680795c311d87ac68bc780`
+- `p-267240b8d1554c1ba31cbc97`
+- `p-691fe75514c7ad5ab7397893`
+- `p-66d96c38a0bd9e4c7c661feb`
+- `p-62a708002121ea46ae8ac9c4`
+- `p-7c0a62dae773d3511928e9d6`
+- `p-68006744ed1180706d626984`
+- `p-f78cd9ad6426f7fad284c12a`
+- `p-34f93e3ca51bcc6404310572`
+- `p-41c5a0ee1e26217a8e235cd1`
+- `p-fa403174b0e5ae19b16fbbd6`
+- `p-327dcff0881732ee8a8a2513`
+- `p-bf2c01171a51f774d01031bd`
+- `p-5f7e90abf28d6edcf0abf6a5`
+- `p-66fe86647f031a327f64f15c`
+- `p-193526db3eb6463849cad01e`
+- `p-9afa594194da444d3abb6fc6`
+- `p-56a22cfbe33da27ed5d8c8c7`
+- `p-71f28831cbb9319a132f0efa`
+- `p-4d53f9add5be1a56a21dbf23`
+- `p-63eb3b94fc6f7d5984f784b8`
 
-## rq-7b84a9d5501a3f0edfe66e286fff7114
+## rq-8d1fd77fa8a0e4db9dfa6afd8f959923
 
-- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
-- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Source: [civil-code-book-3-act-2020-02-04](../generated/sources/civil-code-book-3-act-2020-02-04.md)
+- Archived SHA-256: `0d762161c97dc94d9e257c14bd710961ff1103f07c0f1053a0832d15e78a5eb7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 91
+- Passages: 20; candidate signals: 64
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-769d1ae910ec7dffceca0fd9`
-- `p-2d7e2a81d17cfe05171a21d2`
-- `p-b4e6d6f301ab76dd56e99048`
-- `p-320054ca94981f49b0e442ac`
-- `p-0c1c717aebee5f006e408168`
-- `p-80f07ec444b80d6e62f3a4fa`
-- `p-77d48276c3bba850cd9d5614`
-- `p-74d68249fc6f5d66202a4b83`
-- `p-473c18e24c91f25fd33dbcbb`
-- `p-94d1ee4be9a07b30eed9770a`
-- `p-1c4366d4b5204ad8ae076182`
-- `p-2281434d22a4a0a06890b6e1`
-- `p-f0b0af40ad1ca095f7e9dcd9`
-- `p-2b7a38fc7ebda39107f01fa7`
-- `p-6cd989729c3a70deabceb715`
-- `p-65bddb29f2a6207d474bf212`
-- `p-2e5195ec130429478922e17b`
-- `p-ca13081557aec9840e2117c2`
-- `p-92567b2e7cb5ca6420ebcfd5`
-- `p-0694452e54c463a1697de2f0`
+- `p-a7990c2281e06496d6d53dd4`
+- `p-acf0c72530124ea389ae03d5`
+- `p-98a88dd6f371b3ddc3a22367`
+- `p-7eab00b409ba759326466569`
+- `p-1c9753bbed3e07e677a17141`
+- `p-3e2346b149f9fccbd392864f`
+- `p-834599d434b902ab1342cd99`
+- `p-99e5e8668f5f20106f0e6d4b`
+- `p-7a9fea3c4658dac22ba9b298`
+- `p-cc5f0f4092ad469f5c60d49d`
+- `p-1e8cfd285bb8d059bfb00c59`
+- `p-128083b721d4ca91af3d527a`
+- `p-a717ca491518c2bcd38d9b71`
+- `p-c5ec88a8033c24eb74517b53`
+- `p-973f8c85a98a2805131dc11e`
+- `p-8c9b794bf10129f1fb9fe9f6`
+- `p-b71ef8714d894563e255579b`
+- `p-b8c846c7221acfab86a2552b`
+- `p-54f670524e4d519a897764c0`
+- `p-400e2d3b8c8acd099085c21e`
 
-## rq-3df908aa6da76be139e0d785861efa24
+## rq-8b87fe85841a9c2022dbc2d0f0db5c61
 
-- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
-- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Source: [civil-code-book-3-act-2020-02-04](../generated/sources/civil-code-book-3-act-2020-02-04.md)
+- Archived SHA-256: `0d762161c97dc94d9e257c14bd710961ff1103f07c0f1053a0832d15e78a5eb7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 160
+- Passages: 20; candidate signals: 57
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1a35f2c5912ca1fb74c3913d`
-- `p-38b6f09e5ec32363fb3c49ed`
-- `p-601b908df7a31ac33934bff5`
-- `p-46d94ba0ab36bbd397eded2a`
-- `p-0778152cfcc9c115b53cc9e8`
-- `p-2a6f4d045876a10e2b7cb78f`
-- `p-9bc4c4f7700b2d4480c0cf45`
-- `p-21105827c818c154df343212`
-- `p-9efbc3a2bf638aa6d972c4da`
-- `p-45cf5478b949f336fdb824ab`
-- `p-3575df37a88f96aabbcfe466`
-- `p-fadd42bf9e26b51415630418`
-- `p-c741fb0243595a7cbf459b24`
-- `p-69bab2d54cee5c59a3e59829`
-- `p-f58718b419523a606784be58`
-- `p-f570603dda3bf3924f218369`
-- `p-0232a22d00038205d77e8e2c`
-- `p-b2ac5599aecfbdbc6cb49edc`
-- `p-e2d97b2604bdd3e5468f9afd`
-- `p-14addbc94e27f5fc9c61cfeb`
+- `p-7cd85c142f25d0c398d48d88`
+- `p-e1579aa2e3a1eb57af915a61`
+- `p-26f8854666cce52475843d89`
+- `p-9f43055a9219d715cab2a5a8`
+- `p-7edf0d3e2a3657d1938fe68b`
+- `p-f8220ee56e8a019f230a480b`
+- `p-85ceb1b5413d4de540a8e266`
+- `p-e5e1f64655650b2092ddfe2e`
+- `p-5383b6d7e0d2e91210b0342c`
+- `p-ae8fe7ad4ff73a84a7442c73`
+- `p-93db0ad48ed9eb22dbec5318`
+- `p-cf3e1043a5b5cd54e2096c1b`
+- `p-f1089b5c8c8ca378b11ebc32`
+- `p-17721c8470f326e6a905db72`
+- `p-cdc9389331d6b48de790dea7`
+- `p-1919dc4a8c4344cda22523a3`
+- `p-572cc9b4a0028472c743b2e9`
+- `p-b451e84f4f947d6738dab226`
+- `p-1a8001a31f08d922a0ca825b`
+- `p-495a1f4a0cc4198937abd343`
 
-## rq-ca393ef5f5cce2474531724951064c3c
+## rq-0facdf1b43ee0f98db3893fc56f694d6
 
-- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
-- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Source: [civil-code-book-3-act-2020-02-04](../generated/sources/civil-code-book-3-act-2020-02-04.md)
+- Archived SHA-256: `0d762161c97dc94d9e257c14bd710961ff1103f07c0f1053a0832d15e78a5eb7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 50
+- Passages: 8; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-92b2d0333110cdbc989a4b60`
-- `p-d20a01a210c24c72538702cf`
-- `p-c4d4f6f9fcf7b33ef8151863`
-- `p-717788faea15e87fa553ff00`
-- `p-0935615c416c647fba9d3238`
-- `p-5c8f04b452b7562b913b4d40`
-- `p-331d7b492f8f01d266e7a7a2`
-- `p-4e642de02b14c90ec9a9df25`
+- `p-1e04de734e1e77e13105c240`
+- `p-fcafeaf7b3987387fd63b2ef`
+- `p-8e2f5b0c04d1e518bf468a11`
+- `p-27b25531699eb5105c260636`
+- `p-3a49675dfc26603b954c1b5c`
+- `p-1bd58c6c8f7e26a71811bd5b`
+- `p-9f712c1417ac0398f9bd84a5`
+- `p-d07b263abac13f429990af6d`
 
-## rq-7ba56edf8e686a44d05b5bc9473ab06c
+## rq-2acf3440152b4c17f7d41518f25aa350
 
-- Source: [regulation-1182-71-time-limits](../generated/sources/regulation-1182-71-time-limits.md)
-- Archived SHA-256: `6abdb3b5ad99c3d6a63eb5f39e1912f1e8c30716590386006ddf4583cfcb4750`
+- Source: [civil-code-book-3-property-2020](../generated/sources/civil-code-book-3-property-2020.md)
+- Archived SHA-256: `c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 27
+- Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4dfcd094f702bd3c65c894b6`
-- `p-eef5fcad10fb922e2a3434fd`
-- `p-9badd6e431967999933d43fe`
-- `p-545846aacd04215405806a05`
-- `p-4a93f4114df5903ae9830256`
-- `p-86a8405bc574d60b5e2c2670`
+- `p-288276d02fee75fdad6a0494`
+- `p-78bc685decb1ee9f0eb7c949`
+- `p-538e85181df3814a14b3c676`
+- `p-03050dd423f85b68af7878fd`
+- `p-dccb41c64caa63aa24a6730f`
+- `p-c65fa058ab7f36f356c63f86`
+- `p-798bdf1b88545f3d265f4353`
+- `p-972e2ba01898916ca2137b09`
+- `p-99984245fdd15a91188772bc`
+- `p-a234639a108e99c46e096d11`
+- `p-7da5b17ae8c785cc8c4abba3`
+- `p-49d3a0121f1bc12910a70f1a`
+- `p-2d3e7ce5dfba2e8f76f3868a`
+- `p-285ae982ce26835c1fc976cf`
+- `p-beb170eb7d40135b5bcf50bb`
+- `p-a686efc309221b0d718b741a`
+- `p-01605a5a4d1518136a79da2f`
+- `p-6ff30097a978d0d56381d4e5`
+- `p-d58230b09cdc93f268d36a99`
+- `p-c92ae1f0b3ba80a8b8bda3cf`
 
-## rq-9179e1478f0228fafc78e7db6d9e1039
+## rq-ba418c7a488ca22b0384ca912f0e015a
 
-- Source: [flemish-accessibility-amendment-decree-2011-02-18](../generated/sources/flemish-accessibility-amendment-decree-2011-02-18.md)
-- Archived SHA-256: `981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0`
+- Source: [civil-code-book-3-property-2020](../generated/sources/civil-code-book-3-property-2020.md)
+- Archived SHA-256: `c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 110
-
-Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
+- Passages: 20; candidate signals: 85
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c842de92274e05ad3a6d6b1d`
-- `p-025a07be207aca5119898374`
-- `p-fff4ed9d8d426eae460b28d5`
-- `p-6613df5f6094ad8e6e3b44c9`
-- `p-2fa02857e1c67dc59951e200`
-- `p-1e123ec65e3df0d5c3aa7a6c`
-- `p-9ad09a5ada4329e323aba007`
-- `p-4cfeb4f89b4d15a620c09e6a`
-- `p-dcb101dc13d8ffd1a32f2aa7`
-- `p-895be6171eb9902b27b7f7cc`
-- `p-56a614f8e0bedbd1cd591f8d`
-- `p-9bdd125452110a1e7d48877e`
-- `p-45938b6880e000dde2527907`
-- `p-d67f15a0aea1c61bae839947`
-- `p-1f4c06dbd6b839fff5adcc24`
-- `p-99e80ad55e8e5882f8b41f70`
-- `p-9508f0af3289a1784984b243`
-- `p-932e41df9e6488cd285feb01`
-- `p-dd455e29691dbea919391283`
-- `p-5ec41f6331671e215053075f`
+- `p-033b5aaf98dde678ca0b02e9`
+- `p-7219bc1d3502ef40223ccceb`
+- `p-30ec7db15c3dea4e494d0ab8`
+- `p-12cd15691d2535efe0673a0e`
+- `p-0a79c50271258e73be1d71a3`
+- `p-cfa5cfd1986e1ba4a0f3797c`
+- `p-6da26940f271e7327fed9ae2`
+- `p-803149c32980f1b5ba42e0f5`
+- `p-c3ee3f398fb07d80142be3ac`
+- `p-6b68e59d3a42699e6911de75`
+- `p-c3b90408a980494d98fa665a`
+- `p-3339c7783ee36f4487350ab7`
+- `p-7262699f90b8a90298d2d480`
+- `p-94bb36cc2908e9dc4e41fb53`
+- `p-bfba0127e153f05eb34e14ca`
+- `p-68058599ff58f8416b112d0e`
+- `p-8c88a0063499de0557225768`
+- `p-93109edfe96d7077624a8f81`
+- `p-d4987256e73d842b06d14cf0`
+- `p-a9937f8888016e9f47f88983`
 
-## rq-948445ce4777a17d93d1b698729fffac
+## rq-d46f4cb761862e2249489aa776179019
 
-- Source: [flemish-accessibility-amendment-decree-2011-02-18](../generated/sources/flemish-accessibility-amendment-decree-2011-02-18.md)
-- Archived SHA-256: `981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0`
+- Source: [civil-code-book-3-property-2020](../generated/sources/civil-code-book-3-property-2020.md)
+- Archived SHA-256: `c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 274
-
-Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
+- Passages: 20; candidate signals: 65
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2383d7a7bdfe0b49518614a2`
-- `p-4593ee0f97a73a72e7132c5a`
-- `p-edb3debace06c4ff317ed913`
-- `p-61f19299a479d57c05e657b9`
-- `p-516a52122c99218a569d686b`
-- `p-65d92e07d2053d8205c8f19c`
-- `p-65a320bb2363c1e9799ab548`
-- `p-42a7b46ac1307b435ce22da5`
-- `p-3bd66f4bffcc67de75d633cb`
-- `p-e0c76b3c25d6654fc2586c7e`
-- `p-e946f55b3ff9fb51d4302c9e`
-- `p-04acd8096cb30c0e3a09f001`
-- `p-a37e2ec62f942aca3785dcca`
-- `p-f74116c4632128d5d9087e05`
+- `p-43bc9406c331d55f670c2edd`
+- `p-dc31fc8a3f8f64e1712c7839`
+- `p-086a71876f749147b564b29c`
+- `p-8bef48eea4752f270dd818a3`
+- `p-5becf2e0eeb420acdb3317e8`
+- `p-cbeac47470fd2e6caa4e68a0`
+- `p-acb68a46754bf92a38b400ca`
+- `p-43baf7f7eee06cfd98e28433`
+- `p-54820abbb3b8c963786221ad`
+- `p-0dc2e0fe5f0e7bd1b5504eff`
+- `p-ef80197bf39422e0761b6bc4`
+- `p-d33c8d8a739aac0e534a7c0a`
+- `p-e16e5365e8df5e48b2819c62`
+- `p-feae628b312a714e4cc08ea1`
+- `p-603827ca754900476cb62469`
+- `p-e7351fad5cd2d4e386fa106d`
+- `p-c4446c035322f862f888511a`
+- `p-3743c15dfbb2bd53fbcd044a`
+- `p-30f25301d198254cf7c6dd86`
+- `p-b106079c2b503caa04dbc782`
 
-## rq-862900f5f6bf66633fe7b08bfe9400b3
+## rq-2ca48317858be4e336f0c647e30cf600
 
-- Source: [flemish-energy-decree-2009](../generated/sources/flemish-energy-decree-2009.md)
-- Archived SHA-256: `b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c`
+- Source: [civil-code-book-3-property-2020](../generated/sources/civil-code-book-3-property-2020.md)
+- Archived SHA-256: `c813505f343a5e768caa47e5ff1be5221118047cd4aa0664d2d4d7f42c1cf732`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 94
-
-Topic hints: REG-4819b631-7f3c-4896-8dbc-69b6f477665c.
+- Passages: 20; candidate signals: 58
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3e4a379bd29868f2a8179da9`
-- `p-935ca9302a9923ae30d83e5d`
-- `p-699033682d79ca766b2a8bfd`
-- `p-575d79f470844caf20bc554d`
-- `p-711d380f250d829a75ec072f`
-- `p-6157f12d726a598a2c11fe76`
-- `p-aef282665d175a03c3b7af22`
-- `p-0c4c87aa24998cc020ed6eb0`
-- `p-4cdad644f27fe4c01b7080e2`
-- `p-6fa519f7d0e2f2ac8308c4b7`
-- `p-951c2583fa59d0809e1afa79`
-- `p-ff05f9de00c541eaf01da353`
-- `p-937640800d04b535c6073c73`
-- `p-9202b8aa19777dbe27f7b00c`
-- `p-c6b949c5a26ada915d3c84a5`
-- `p-bce30e736deaefc4684896ca`
-- `p-bc8c0b8a7173bd57f24f1f12`
-- `p-ddf546be2d6e105260a60719`
+- `p-742050e14a0dfe4c1411e6b8`
+- `p-59f29f3748c9ae78f6675199`
+- `p-ef14e0b242ef986e460a30a9`
+- `p-0a7a123c68387d824fff8af6`
+- `p-a23a38dbaa9c0ecf8305c1d1`
+- `p-1488522cf10da7cea32550b3`
+- `p-ea70f166fbd6eec1bde8d7a2`
+- `p-7d28641fcb23c5c374399f35`
+- `p-70aa336413d38904e14db0d9`
+- `p-7fb7111de775503bf407a675`
+- `p-cf7848df3a17ead74d650e9e`
+- `p-76715f99ea7ed75bd308c0f7`
+- `p-aef4c99e853db8c23a83425a`
+- `p-1d509c55fee1c5e0c9c8dd69`
+- `p-e2f07c7f4b24b40171bf9318`
+- `p-b77f92f51685ec1ddd39d3be`
+- `p-ab7b32f5d2f9de6dee5cea7b`
+- `p-bd831a1f04eafad4b306b478`
+- `p-d84390588831ae5a44b6c782`
+- `p-cd648491bf938ebab77e2ff9`

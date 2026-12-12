@@ -2,12 +2,28 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-8c3ca2f4a234c2675bc0f7c7`
+Batch identity: `rb-98ea98a8ba650e8f526a96a9`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-38bc0e30b3c5413030e4222de6f6e2c6
+
+- Source: [income-tax-royal-decrees-amendment-2020-12-20](../generated/sources/income-tax-royal-decrees-amendment-2020-12-20.md)
+- Archived SHA-256: `a96b3eb4d59f3f4afd5777a518cd2b2ac73d6d1d04e576792e4f66c7468ae63f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 6; candidate signals: 25
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a8442c2af9939bc16ff600ff`
+- `p-62342cdc98f35799457a8bbe`
+- `p-bad2f1760b1ed12bca09374e`
+- `p-189e6c4b0ba35e4c2be549d4`
+- `p-3e08ee3fa81fa1af6f04b342`
+- `p-bfea791aea7e03b3575c4850`
 
 ## rq-560b38e6b7a0aaffa8426a0d52ab093c
 
@@ -202,16 +218,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-463b9794f97994f65d8a0df2`
 - `p-abf7715496fdd007f7d30357`
-
-## rq-8ac246143b6296dd6d4882713d21ba81
-
-- Source: [itc-royal-decree-art-95-2-income-2027](../generated/sources/itc-royal-decree-art-95-2-income-2027.md)
-- Archived SHA-256: `edf7d03c2c539b59870762dc0092834122b157d4dd69ebd3085444703e3b47b1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ed9f06387940ebb2ca22f7fd`
-- `p-9fd48b4cf2b22094bd37c3f8`
-- `p-daa7b8ee22c58a4ebe92266c`

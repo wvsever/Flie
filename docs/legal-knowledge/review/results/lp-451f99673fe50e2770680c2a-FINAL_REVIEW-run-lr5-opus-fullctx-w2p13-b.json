@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-451f99673fe50e2770680c2a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p13-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:54:44Z",
+  "completedAt": "2026-12-11T22:57:08Z",
+  "assigned": [
+    "lk-69882296-4808-4c03-b807-b7f99ead3b8d",
+    "lk-6af8e1f7-8908-4678-b95e-58f87c46774c",
+    "lk-6cd24916-bd5d-41c3-8a0c-4b6d491147d4",
+    "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+    "lk-76b74dc0-e13d-41f8-ac3a-e33b464706d6",
+    "lk-86e7ed96-8772-4be4-99ed-9d2acf2f20a6",
+    "lk-8cfb7b1e-8417-404c-aa66-dfe8ed5ff656",
+    "lk-92c4c905-8d17-4cfe-9291-8d4ade858ed7",
+    "lk-970173de-ea33-4718-b95c-5d23cc163107",
+    "lk-98faea8c-8908-472f-9fd8-abb8d891c3a0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-69882296-4808-4c03-b807-b7f99ead3b8d",
+      "inputSha256": "7f0db2cd39e65baf926ad370fe853ae3742d614ea7e1f135cde964ed8f8ca085",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8dc2df2af5f63adea9f49d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856f01a076de808c8f0e307c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204db68025dc91e7fa88a320",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7f0db2cd39e65baf926ad370fe853ae3742d614ea7e1f135cde964ed8f8ca085",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Art. 37/10 read whole with arts. 37/9, 37/11, 11 and art. 34 (medical force majeure, alternative route). Actor, six-month trigger, three-month cap and deduction match the text; no derogation found in the linked context."
+    },
+    {
+      "propositionId": "lk-6af8e1f7-8908-4678-b95e-58f87c46774c",
+      "inputSha256": "54b451a152b3131179e421eb71f40582ce75e6f0efc38a046c32eb6f383fd915",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5815f2d66ed8eac7a44c2d60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9efa8135abb33a8382b5e1d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68d434329c55715117cddff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ccaa28238a67ee0cf50909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76265c08c8e65ebb78476e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-707930b12637094b0c35025e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c56d7d309b4ccd82796cb624",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54b451a152b3131179e421eb71f40582ce75e6f0efc38a046c32eb6f383fd915",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Art. 119.6 with 119.1, 119.2, 119.4 § 2, 4° read. 10% flat amount, the two cumulative absences (contract term and CAO) and the higher-cost proof match. Telework exclusion recorded."
+    },
+    {
+      "propositionId": "lk-6cd24916-bd5d-41c3-8a0c-4b6d491147d4",
+      "inputSha256": "3d6c49817f28b88620a33ffeea75419efec4c7ab0e90ba5e728a54bdddc6bb4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "For protected employees (staff representatives and candidates for the works council or the committee for prevention and protection at work) dismissal for urgent reason follows the special procedure of the Act of 19 March 1991 (prior admission by the labour court president, with its own three-working-day steps), which is not archived. Art. 35 remains the base rule, but the record does not say that a special regime may displace its procedure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a limitation: special statutory dismissal procedures for protected employees (Act of 19 March 1991, not archived) may replace or add to the art. 35 steps; not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7f0f1e0981122290032a7cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13374d765bda058856fcebb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0935fc0b74e442f23361c29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 March 1991 on a special dismissal regime for staff representatives on works councils and committees for prevention and protection at work (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3d6c49817f28b88620a33ffeea75419efec4c7ab0e90ba5e728a54bdddc6bb4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Art. 35 read whole; both three-working-day terms, the nullity sanction on the means of notification and the burden of proof match. CAO 109 art. 2 § 4 and CAO 103 art. 21 only refer to art. 35."
+    },
+    {
+      "propositionId": "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+      "inputSha256": "d0994b26aff34180a067d304f5f35c8be13f4af453d7624bac478db1ee77d9c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 31/2, third paragraph, requires a request only from the worker who wishes to use his right to the holiday days 'vanaf het einde van de periode van arbeidsongeschiktheid' (i.e. to take them as from the end of the incapacity), and it says this is 'onverminderd zijn recht op behoud van zijn vakantiedagen die samenvallen met deze arbeidsongeschiktheid, zoals bepaald in het koninklijk besluit van 30 maart 1967'. Keeping the coinciding days for later is therefore not conditional on a request: RD 1967 art. 68, 2°, a) and art. 66, b) keep them automatically (as the record's own follow-up notes). The title ('request to keep the holiday days') and action ('must ask, at the latest with the certificate, to keep the holiday days for later') turn a request about when the days are taken into a condition for keeping them; an employer applying the record could treat days as lost when no request was made.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Title: '... normal pay for those days; request needed only to take the kept days right after the incapacity'. Action: 'Must report the stay address if not at home and always submit a medical certificate; gets normal (guaranteed) pay under arts. 52, 70, 71 and 112 for the overlapping days. A worker who wants to take the holiday days as from the end of the incapacity tells the employer at the latest when submitting the certificate; the right to keep the holiday days that coincide with the incapacity (RD 30 March 1967) does not depend on that request.' Quote the 'onverminderd ...' clause as evidence.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d0994b26aff34180a067d304f5f35c8be13f4af453d7624bac478db1ee77d9c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Art. 31/2 read whole and compared with the amending Act of 17 July 2023 (holiday-illness-act-2023-07-17, art. 2) and RD 1967 arts. 66 and 68. Certificate, address and pay claims match; the request claim misreads the third paragraph."
+    },
+    {
+      "propositionId": "lk-76b74dc0-e13d-41f8-ac3a-e33b464706d6",
+      "inputSha256": "dfca50a5fceefedee29add3faadb3ff1fe10a509b960d175eb47b1d82d233bae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bcbe2daadd2fa21376f85081",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e2ba951dc31e98843e206fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce7e360ef4aec4a61452944",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b96be775c03d3b5544ce68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-747acc2dd3d0f91862af2a50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc44a14c0d29e01167b72927",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dfca50a5fceefedee29add3faadb3ff1fe10a509b960d175eb47b1d82d233bae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Arts. 93 and 99 read whole with 91, 92, 94, 98 and 100. Exclusive-territory commission and the three payment dates match the text."
+    },
+    {
+      "propositionId": "lk-86e7ed96-8772-4be4-99ed-9d2acf2f20a6",
+      "inputSha256": "b2bbbec946c6c9f7ac385840a49026e99d7e2c179a0fd08cd5ab71f70336b31a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-072283fca7ba285c0ad65af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97304b50e9d72a9b5122165e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b2bbbec946c6c9f7ac385840a49026e99d7e2c179a0fd08cd5ab71f70336b31a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Art. 2bis read whole; the exclusion from wage is limited to 'voor de toepassing van deze wet' and to distributions under the Act of 22 May 2001, as stated."
+    },
+    {
+      "propositionId": "lk-8cfb7b1e-8417-404c-aa66-dfe8ed5ff656",
+      "inputSha256": "bbcc9005093d6ebc923c0be0e6e2a05c129f5f8ab937ae2eae65d9c47c414aea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ec36e2de793e2422190c66d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e609cdc8e043ad5d6aa6deb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90673f08efb297a63765baf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f165554f812e1faf60f63d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c316a28c19962233f347d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bbcc9005093d6ebc923c0be0e6e2a05c129f5f8ab937ae2eae65d9c47c414aea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Arts. 87, 88, 89, 90 and 91 read. Permanent-representative condition, the art. 90 carve-out for occasional customer visits and the one-month default acceptance term match."
+    },
+    {
+      "propositionId": "lk-92c4c905-8d17-4cfe-9291-8d4ade858ed7",
+      "inputSha256": "b40d879ac19110dcbf9ec28d792722942586a40b90786fcb199ea61e8eb6fdc8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4d23906ceec946edee0900ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1bb079d828144efa40a1912",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b40d879ac19110dcbf9ec28d792722942586a40b90786fcb199ea61e8eb6fdc8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Art. 72 read with arts. 71, 73 and 54 § 2 (insurer pays the daily allowances to the employer for the same period). Claims match."
+    },
+    {
+      "propositionId": "lk-970173de-ea33-4718-b95c-5d23cc163107",
+      "inputSha256": "3c6dd1f3d12159ecbf27f2ee4786993440395bdcfc808edc7681c65d0856288c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The Act of 5 September 2001 (employment-rate-outplacement-act-2001-09-05), art. 11/5, § 1, 2°, provides that when the employer ends the contract with an indemnity calculated on a notice period of at least 30 weeks, the worker is entitled to an indemnity 'waarop vier weken worden aangerekend voor de waarde van de outplacementbegeleiding' (§ 4: not deducted when the worker proves medical unfitness for outplacement). The record states the art. 39 indemnity as always equal to current pay for the whole notice period and lists art. 39bis as its exception, but omits this deduction, so an employer would compute the indemnity four weeks too high for many long-service workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception with a quote from employment-rate-outplacement-act-2001-09-05 art. 11/5 (p-26d8645c61a151589361c500): where the employer dismisses with an indemnity based on a notice period of at least 30 weeks, four weeks of the indemnity are set off against the value of the outplacement package, except when the worker proves within seven days that he is medically unfit for outplacement (§ 4). Optionally also note art. 39 § 1, first paragraph, second sentence (full notice period always due when notice breaches art. 40 Labour Act) and § 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-718edcabec4814b69722f975",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db703b76cc69f2200175d284",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3c6dd1f3d12159ecbf27f2ee4786993440395bdcfc808edc7681c65d0856288c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Art. 39 read whole with 39bis and 39ter; linked Act of 5 September 2001, art. 11/5 (p-26d8645c61a151589361c500) read in the archived original."
+    },
+    {
+      "propositionId": "lk-98faea8c-8908-472f-9fd8-abb8d891c3a0",
+      "inputSha256": "b793949786f842e39d9cdf37b209199aa5a208bf37006d4050d4834c56ec3090",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ccaa28238a67ee0cf50909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76265c08c8e65ebb78476e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-707930b12637094b0c35025e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b793949786f842e39d9cdf37b209199aa5a208bf37006d4050d4834c56ec3090",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General federal employment-contracts law that applies to any private employer in Belgium, including a PC 124 construction company, whenever it employs a worker in the described situation.",
+        "blind": true
+      },
+      "notes": "Arts. 118 to 119.3 read. Scope definition, the subsidiary application of blue- or white-collar rules, the telework exclusion and the partial-homework rule match. The second paragraph of art. 119.1 § 2 (workers outside the 1968 Act under a special telework regime) is not mentioned; immaterial for a private construction employer."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

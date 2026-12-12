@@ -2,228 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-217752c8c4c1346dc8a737af`
+Batch identity: `rb-185b2abd6b9e129c482bc241`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-987d82062a0965f07838f0fcb10d958c
+## rq-948d16f80e7af11dd2f831ad6550d152
 
-- Source: [eidas-regulation-910-2014-consolidated-2024-05-20](../generated/sources/eidas-regulation-910-2014-consolidated-2024-05-20.md)
-- Archived SHA-256: `f521b39b20ced316dbd61b828435968e26b4b7e5a91fbe075494989197bcc186`
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 75
+- Passages: 20; candidate signals: 28
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-896e49743cee65d8fb8ed82f`
-- `p-62f7129d0eaf5da9bb499ed0`
-- `p-bf5c0c574b6fc2107119ca36`
-- `p-bfcbf714b305cd30f6ed95c0`
-- `p-8b537aa1944dc6bd1a3b1ba9`
-- `p-3603bc5bb2514090f863d8cc`
-- `p-e657efc76f99efc74e4a744c`
-- `p-64985c7763bd2bba5df612fd`
-- `p-fcf360e4717a26121a1d1b15`
-- `p-7f70ee29d6ff12df28985e4a`
-- `p-d70ff1972da763dfd4654fcc`
-- `p-ea23688356aff7421cb00a56`
-- `p-8838851f968e9ad50c498bc7`
-- `p-d68237c788550f1fbea9ec93`
-- `p-ff49e45223963ed270065ac9`
-- `p-f3587a94bee798ee7240fe35`
-- `p-e2658ecaf89ace8ad86f1388`
-- `p-0bd9932a288a8fdb47890e28`
-- `p-4081ef21dc2255489bfa9a67`
-- `p-48bc4cf0a702fc9708340dbc`
+- `p-fe273d642591f310a2d96953`
+- `p-3a3bace69f733a54d82edfe2`
+- `p-82ac5f1992ffcda656488f44`
+- `p-874dcc48b51ab591eb38977a`
+- `p-060d4f1973d4a9c54dfebd98`
+- `p-5fed4417e41d065524c60b48`
+- `p-d21f473264b291ca31a79118`
+- `p-3292fcdcefa4cdcd285e1d1d`
+- `p-35d7a7fee9fb210fe62a8f18`
+- `p-13900d2f4d0fd72c1bb39b51`
+- `p-1ce3a9a30ca0944bddb91797`
+- `p-4ec2011fabec3bf37c75eca5`
+- `p-a04e8f4917f6a7fc236d0a23`
+- `p-b8f7c9d6ae2e0d9074c1fd0a`
+- `p-4058c62328f3ed050216f75b`
+- `p-e2733f65d2cc874a57c8b391`
+- `p-990bc11ff3efc3ee8e528d5f`
+- `p-eb1082506488d563c2ae179b`
+- `p-d6a43df2145d5c2ff2e01ffc`
+- `p-5cf51037af1f4c8c62e56ab0`
 
-## rq-72d6a16e47f3ace5edef62f957d33a07
+## rq-a1cee190690fef1fa031b3597eac1265
 
-- Source: [eidas-regulation-910-2014-consolidated-2024-05-20](../generated/sources/eidas-regulation-910-2014-consolidated-2024-05-20.md)
-- Archived SHA-256: `f521b39b20ced316dbd61b828435968e26b4b7e5a91fbe075494989197bcc186`
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 9
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d8886b66eb259bdf0ae5eb5b`
+- `p-abc77ce7fac1609163d9638d`
+- `p-c488891c37842cab76e19b12`
+- `p-8834e70926f2b912ebbd2c93`
+- `p-c98d5ece22b55f3aa7e67517`
+- `p-0a9874a2de671a312bcc03fe`
+- `p-87396d9afbe58ff9e38bc16e`
+- `p-d2c439915ae21ade972607e5`
+- `p-8f200977ae03436487fd98dc`
+- `p-c79222b349b8c06c8013be97`
+- `p-62f17c278d07f212ccd4a9fe`
+- `p-b37a4fa1f1197b06b87d882f`
+- `p-6e7d06a227979ce7744eef86`
+- `p-4e8baeaf4fe662935509f76c`
+- `p-e5fa65c9a26ccfaa72f5161d`
+- `p-69fa0eb8f8d9cae1b932cd8e`
+- `p-3d22af2b43d7e977269ea510`
+- `p-223381b10dbfcb5e0b471035`
+- `p-8cebd6f5c16355802cc7af44`
+- `p-bbbd322599f123283d725445`
+- `p-833809d52aec42358fff10c3`
 
-## rq-835a4736b309cf0e8f34b0cb3e9cdf5e
+## rq-9a97133d322994a3bdf31a45dcf5d906
 
-- Source: [national-register-discrepancies-royal-decree-2008-03-19](../generated/sources/national-register-discrepancies-royal-decree-2008-03-19.md)
-- Archived SHA-256: `a126b3cec7b7076d9dd59d7b687cd78c0ab29d37b39f4434c94ab9487c5c2055`
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 7
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0d9a6bd19e124acabbcce64e`
-- `p-721d8051ff00ccfff394b488`
-- `p-9965afbc5bc81ae4a0191206`
-- `p-9420b08131a228d298694a30`
-- `p-59dc817dee6012c6b148b7ba`
+- `p-93af63470f1f5d9a66a8d336`
+- `p-d77923c06ea9976bf102512f`
+- `p-06a3281914e40902ac8d059b`
+- `p-7a891cc43f9acbbfa35cf2e9`
+- `p-c63a337691f85235019f60dd`
+- `p-8b3ac759cbc1c11f177e09c1`
+- `p-d69aebcc8be206a057dd7610`
+- `p-2d6540007147b8181d9a6b9f`
+- `p-28b06b0c3140f701bdc26791`
+- `p-722440a53572b615f11ce5ae`
+- `p-8cbb99549594b17d15ae6088`
+- `p-b92cedbd41db87b4c100d91c`
+- `p-81c0adf2fb1e05a7ab0ebe5a`
+- `p-738bde8634dd00738477f9f3`
+- `p-099bb910ddca7e4e953a5cb9`
+- `p-49167c12602665071181df81`
+- `p-d2594dc7c9165ecbc74a7b59`
+- `p-1021f9625bed46212b9e9405`
+- `p-08beed451dbd1110ec59a4c3`
+- `p-c8afb47e2b45ed5a724678cc`
 
-## rq-7b1f45821f8828985307ac1b33d549df
+## rq-3d3a80e786545fc66acb6cb30495a4ec
 
-- Source: [asbestos-fund-royal-decree-2007-05-11](../generated/sources/asbestos-fund-royal-decree-2007-05-11.md)
-- Archived SHA-256: `10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256`
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 26
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-554cb47648a481638e354934`
+- `p-66dcf856bed5d7fd80c8cb64`
+- `p-499d364a668292a766691e32`
+- `p-c2ad0d49aa0484880fd02196`
+- `p-227f8fd36bdf23c0e2a92c2b`
+- `p-acaec13e98f72f34176d90fb`
+- `p-38b1296ce97fd608022d393f`
+- `p-b46a0a4aa7b33e0d53abc8c7`
+- `p-47c7f2fe8fe4a5234b85cf47`
+- `p-6f4f1d8294099044671b340b`
+- `p-7f4609e820d5d9d8f915ddde`
+- `p-10764020679faf1abcca2bfe`
+- `p-55c6235cc15d0589f12aa430`
+- `p-58c2900257e2ac8bf9919e81`
+- `p-f86c8da570ca18568ee7a82d`
+- `p-e178573407de5bff64911700`
+- `p-7c1ee57eaa973646cddf1e6b`
+- `p-15f67360a8b8d7e0e2dba361`
+- `p-59c38803abc22102b3381011`
+- `p-0537d4a09b0c7dbf4cba7e66`
+
+## rq-ed129fcc30f898a526d04b6b4f1639cd
+
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 52
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1d94abf162181f67bf7ede64`
+- `p-16f2b906586eb99e90f35d75`
+- `p-f050e8798ae839a9d39e5f90`
+- `p-eb21efc8a26bc85eb1f23bab`
+- `p-5b1abe8a23ada7e7b124c374`
+- `p-292b35d2eff2830b92d384e0`
+- `p-c0514831fda94a4379ec4b68`
+- `p-e2a81da22c7b75de8191c0b2`
+- `p-8092f726c003d0466d23614f`
+- `p-c7e885e40fea9893b3a2d75d`
+- `p-090deb3a5e6b47ee845c4265`
+- `p-7149bdd830dbd1d2480974af`
+- `p-3bb17763f945fed0c7d9cf1d`
+- `p-ef82e9f88ab43b95b25c1ccd`
+- `p-0af55b050e34390bf4704832`
+- `p-fad8f08eba20dd635490e8c8`
+- `p-684e00ebc9ad8fb688c4aa22`
+- `p-5ba96b4eb45ebaf44fcd2db0`
+- `p-8d1cd7f73107ae0889d660e9`
+- `p-0794775fad7e8786796b8c45`
+
+## rq-a46921d8fdbfc44abe186cdc7caa51c9
+
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 45
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-17d5fa09854bdb009e4b012a`
+- `p-6c1068a9c83bf7bfd1cee850`
+- `p-97ec7d801e5ead4c9180ff9c`
+- `p-c685636567760154392650b2`
+- `p-1ba74c0e584a2da511abd738`
+- `p-dd5c72ef39f5c021d25c3bfe`
+- `p-8f5e60da55ca0582a326f3ad`
+- `p-efd2a8ba75b7063c6f6ef059`
+- `p-f411e632a3d6d6719f042674`
+- `p-020e0ede600a038934b7896a`
+- `p-b7210eb8e740a5a8e70c2f0f`
+- `p-1151ced85ba6ab229a3423ca`
+- `p-f8540ea18732c9ffd07839e2`
+- `p-6dd116dc42b0f1251b9c4afb`
+- `p-f04cfc74205c96571aae2314`
+- `p-7bf41080d60cb21afb583bcd`
+- `p-ad6aa62ab90e5f9ea27cb2d8`
+- `p-dabf88ff3d52f48e1457d195`
+- `p-9b9ca5d760b1ba442465bf8a`
+- `p-fd1453ba5e59f4249576a79c`
+
+## rq-efe47d92abd463401611d07474937448
+
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 43
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-388035e9eca3b65acbfeed04`
+- `p-d63376bd90fd7cb9c806b5d6`
+- `p-11a8e471fea6d4b2bd90c38a`
+- `p-6dc6a2b1182ca165a2b101a9`
+- `p-1463520f740a674fb83e676a`
+- `p-4892d78858f1a5205295b6fc`
+- `p-be7e1b57dd031aaaf25d59b6`
+- `p-cd4d99d3c4496f0a142ff231`
+- `p-935b055f0d4bfb043201871f`
+- `p-584a366cc5d9620079108f6f`
+- `p-8320600e160378269fc169f0`
+- `p-e6bc120ea9f0523f02485f3d`
+- `p-3c28c7630de62c838a21549c`
+- `p-3a27795025efe7aed2944c2b`
+- `p-289431c1571fc7d7598581de`
+- `p-d692e860eb690f39a06fd333`
+- `p-3d695c4edc38d5753a8ca30b`
+- `p-44ff56d3f68a2d557784749d`
+- `p-a0319b9952d24c09645df7e3`
+- `p-f7f34d9b56eaed594e07f865`
+
+## rq-fe36b41f5624637ac547b4d661b8c66a
+
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 47
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-130710be2967335d7419cd8c`
+- `p-d4da3d016ebf63beaacea538`
+- `p-5d5befa03a30edacb707416f`
+- `p-84b408847685d4f358d9802e`
+- `p-c9f92bee2c714c4299f80d92`
+- `p-cf143e6d8e8d411cdeeae31d`
+- `p-da3638f5d48752e80354ebf9`
+- `p-59b0a43ce758df4d8748296b`
+- `p-0a67c46e6451743b39c6136f`
+- `p-40973136584b27d2aba52f23`
+- `p-d289d699210557d84976b9bf`
+- `p-7882c30cec8b8f923807b38c`
+- `p-09fc56007ee2f5ccbb454628`
+- `p-765b3f34dd65c0071b7f91e2`
+- `p-38a384c05812cf1a1ef6bc9a`
+- `p-b55b44fb5309ffc7bac5cb59`
+- `p-fbcbbf550c537cfac71a551e`
+- `p-bc4c69e39439e7cb21e0eecf`
+- `p-e62d6929acb5eaba2f2f4274`
+- `p-5e8337eaeb6a4fe23476cac1`
+
+## rq-b4c3874861f0af72a5cd4d37e2e9cb1d
+
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 40
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-2988c1f6520ed68df7eb62b6`
+- `p-67b9bafb2ad08fcbeec66aa7`
+- `p-d5d921f0909ef9eb42768914`
+- `p-0793c3bff30342284456097e`
+- `p-5d3838e1981a23e15dab7f2b`
+- `p-47bf16075ddd8001680fa33d`
+- `p-6f48dd29f183fcea4482dc2b`
+- `p-7e1ca2641207278ed544da54`
+- `p-316b18dc0a6a6869751d5798`
+- `p-263716000571382d67352c6c`
+- `p-59629a3d71bd557749835d1c`
+- `p-938f825128fe62d07d3bd50c`
+- `p-c62a806259ad133a5accf486`
+- `p-3fc0af7a1c9eb0dc40a43230`
+- `p-46546306a385a234c1bc3b8d`
+- `p-243d251997e677d7ec98179f`
+- `p-16cefd1a5b739484c27a4282`
+- `p-804669c09e6b555c38234323`
+- `p-a48646e3dad71272bcb622a5`
+- `p-ce79548541787802c4cafe27`
+
+## rq-8da0acc117bb6a0d3f96ada2fbc21235
+
+- Source: [various-provisions-act-i-2008-12-22](../generated/sources/various-provisions-act-i-2008-12-22.md)
+- Archived SHA-256: `16b3710406ed3aa7ed5319a674701451ceac1b7d19cc750d687c275a5ba7ce6d`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 56
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d676ddeb900024dc4a306e2b`
-- `p-936ba2426b5f8ef969f9edbc`
-- `p-c84b19c70e22c4c77daa81f3`
-- `p-02fb6ac23dc30bb273430be2`
-- `p-94f8b28dfeaa6af2306d9e09`
-- `p-a6d6be82e7ad6e1b82ab6e98`
-- `p-81d28383b6e2521568db8d0d`
-- `p-af2bc776ecde7af0812ef8dc`
-- `p-91d70ec868d7d49651d03dad`
-- `p-e1809675ee32bebd6f69a6d1`
-- `p-4863e24a4c32a01bcdae25ea`
-- `p-268019894298f50be906d796`
-- `p-4f3d727ac83799fa19238233`
-- `p-0c660e7e7afb3466975fd4d1`
-- `p-3e6cf0d41614a816a4acd62e`
-- `p-2659566c8b1d5f888d5e6a1a`
-- `p-401b595ef3b88c025d36ff32`
-- `p-7b5f47f5aa1eeaadc206f250`
-- `p-0a55103f0725ac439226b10b`
-- `p-d33d5be9c1e4193480c6f80d`
-
-## rq-ae4561bd6617b7ae678105a506bd6871
-
-- Source: [asbestos-fund-royal-decree-2007-05-11](../generated/sources/asbestos-fund-royal-decree-2007-05-11.md)
-- Archived SHA-256: `10ad04dac0df22a643903b67312e081aeb7dbcbd35508199254f363e44832256`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 12
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-72e370cd319394e575dc218a`
-- `p-40c225ab3f8bc668927d3df4`
-- `p-c8f55d4f685c8e9aa09b014c`
-- `p-84dc1cf6774fc94efa56cc26`
-- `p-c89fd18dcaef7123967f7e8d`
-- `p-21c74e7ee2723dd6ca1a2051`
-- `p-5c3b3cad6838710895d2ece8`
-- `p-796dc678bbb43f2f5a5e1d94`
-- `p-83e37e1ebb4e80b667d4caf3`
-
-## rq-fcd86bc9719512697443dab8dd2fe676
-
-- Source: [astrid-act-1998](../generated/sources/astrid-act-1998.md)
-- Archived SHA-256: `d129bd3a6c5a4818db58f65804fbd5c362cc81ec294723dbae908b22682175bd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-232dc563ac251717a3b6da12`
-- `p-6a8cb95450bd469f08f11daa`
-- `p-3ebb4fbfcff4d5a79052443e`
-- `p-d0bc016fc7d8dc5b4c28ac17`
-- `p-8976a838876d639c0b8d16c0`
-- `p-a49361ffff5cf72fda99e839`
-- `p-13e851cbaf94efed373f3de6`
-- `p-05fad212c2e2c028e15873d3`
-- `p-1f777eaf2e73c72b5b748d08`
-- `p-9532a31788a3d2363f97e73e`
-- `p-6db6e7b487004edc7f16b693`
-- `p-013c960db0f55e01587ee0c7`
-- `p-177cef34c45ba341c3a814c3`
-- `p-d48ccf6488c4f5d60662f846`
-- `p-4c67dbd3fbf9e666389765b2`
-- `p-84d258048d9c6ccc4c86ce58`
-- `p-a81b07e934777908b5fbbbd2`
-- `p-e978fc1183e93c336a89a3b1`
-- `p-3500358fca9fbd291c14c3f7`
-- `p-9e1f62fc8750c3d2fabfd001`
-
-## rq-bad95e7925f4771eaf3898806820d0b7
-
-- Source: [chamber-doc-54-2369-001](../generated/sources/chamber-doc-54-2369-001.md)
-- Archived SHA-256: `de4c08a82fc0f71f4e569d91c35c14695a48ba6f1e7ae5aea61aedb7b99bb39d`
-- Authority: PARLIAMENTARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-7e9f89774275547740fd3735`
-- `p-d5dc11109d1a4bf4064af632`
-- `p-36d9eecf663a2e45c3c8b185`
-- `p-32b98ce1387ed319a0134ae1`
-- `p-b6719ece62c0224e53831376`
-- `p-202538080fa35991951c230e`
-- `p-a6887f5a18b77316ea3cf4f0`
-- `p-69182b830a1423c4d80dd44c`
-- `p-c3736ac89a385b207227483e`
-- `p-9a83b73f29d2d6ef5c9d4e90`
-- `p-622e2903e96e4b3dbdaaef60`
-- `p-4efcb4cc1972c9ebc3f36332`
-- `p-9da424c4cd03f476f030d84c`
-- `p-1500f5f50c4b2daf98f7c34a`
-- `p-0f2bcbb3d7a43e5db476af91`
-- `p-d19a72c2d0a249baf2c38888`
-- `p-816a05d7ee035d9db1957c6b`
-- `p-a8e7d9e8bd883ff50feda5f3`
-- `p-90e2fdfb4c14166034e7e90d`
-- `p-ec22286f681081ef9a6cd6b2`
-
-## rq-fd2e5669084dc49579039acc5003a28e
-
-- Source: [chamber-doc-54-2369-001](../generated/sources/chamber-doc-54-2369-001.md)
-- Archived SHA-256: `de4c08a82fc0f71f4e569d91c35c14695a48ba6f1e7ae5aea61aedb7b99bb39d`
-- Authority: PARLIAMENTARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-19e6d6861e23f20054d65833`
-- `p-ae6ad6d76b33a14644227bdb`
-- `p-fa61ff319ca1057ecae8ac9e`
-- `p-1b12ef0a5eb6c311ab5ea43c`
-- `p-d984a85c826a67dbd1ecda40`
-- `p-18c97ca56bc58535eedf5503`
-- `p-2fb38ed444f83e18bee4322a`
-- `p-6621a1b9b41ca8378168ff66`
-- `p-9599b64ffa017d8c336aafca`
-- `p-32daa69fe7c9d67bd088e841`
-- `p-9ea9cd2c5c459f946086a69b`
-- `p-021e109edf9f8e308b448f65`
-- `p-963fda46653e45921a2acb4e`
-- `p-c6c3cf922ece942454d9b493`
-- `p-899cfe799310296bca388550`
-- `p-61b4fc8bb31a5becbcd0645a`
-- `p-3742b5549c98b435b16d85ba`
-- `p-43356c56a19ca3d30a2057c3`
-- `p-baeda3be48ab3a8bc0a7cd40`
-- `p-b5253872646d35c500ee866a`
-
-## rq-9d5c8c3349570e4d9a70ceb5725086c9
-
-- Source: [chamber-doc-54-2369-001](../generated/sources/chamber-doc-54-2369-001.md)
-- Archived SHA-256: `de4c08a82fc0f71f4e569d91c35c14695a48ba6f1e7ae5aea61aedb7b99bb39d`
-- Authority: PARLIAMENTARY; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d0cdd878386b80a9238949a2`
-
-## rq-5e7c3bb491bc51666a56eef75cced07b
-
-- Source: [fedris-terminology-accidents-at-work](../generated/sources/fedris-terminology-accidents-at-work.md)
-- Archived SHA-256: `84c94f58ac4570e7cc96ff70d5dbde30064e082e5f3264f0170a6fab178d8357`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a245fe8636442d9884cf80fe`
-- `p-45fb383f7b159340bc93bd3f`
-- `p-807221ca36cbb95bd61b51ea`
+- `p-160ed46be976e362c0ce2658`
+- `p-072a0e363beca3b7be106b91`
+- `p-3fdc31e3410eae3367592225`
+- `p-5b78a9cdbc0413c59379a6d8`
+- `p-e16d1fdae756226b5a1d04be`
+- `p-c08b446ea52a3465e081a330`
+- `p-492208b2979e45a48fb7e0b3`
+- `p-24d17d02d3424ba1820179e7`
+- `p-ad68b88c4102a1bf834566b7`
+- `p-1335a499b7b6faf54253cc43`
+- `p-df562c9a9023e885bcc18e01`
+- `p-a17926e820e65b71fe36fc5c`
+- `p-491e70c24b5453517d410aca`
+- `p-d9aaf92542163d0db2c574ee`
+- `p-a9bd7053a4b63dcd25a8ea9a`
+- `p-ed99fef9b9ff4e80f5d01e6c`
+- `p-93b08bfe08e2967aaf68135d`
+- `p-2cd983778ace39e44c027585`
+- `p-74c5c1fb58192dd2bf5e4dd7`
+- `p-45d7c028543765cee9885ffe`

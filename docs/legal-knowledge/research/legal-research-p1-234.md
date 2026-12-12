@@ -2,280 +2,293 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-89cb5a989be20c23f0955c53`
+Batch identity: `rb-44c943760f974d2fc484b5fb`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-b07b1b43c962065a010dc072f3a1e242
+## rq-810866e10f1691164448779d9d29942c
 
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 128
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-93ce24c244af5e9f6414c9d7`
-- `p-9a8ed2f96ff3b8f7b7c3e7b2`
-- `p-c889e7848d8e8dcddba54c8b`
-- `p-4fde1a6d29d3040e813bc005`
-- `p-8c1fe541d3168cad2da40c76`
-- `p-ce7fcf1f81da0c2b3b71390e`
-- `p-04b46c697b514cd6e7709021`
-- `p-982a066055427a1849929f24`
-- `p-e19b7a1b458eb188ab901aa4`
-- `p-eb380777c7ae2c5dbf8d9a47`
-- `p-00497fea829106ce42467fa0`
-- `p-182f87d3fb3089cdd8c3c799`
-- `p-3c94c1f6b5a7432becedb3dd`
-- `p-d0b530bbb946ac9be04c7598`
-- `p-76e1e8a867af8e056a0cea99`
-- `p-ad10cc4ef30560e6f9891555`
-- `p-631cd485fc860a4e3c0421e4`
-- `p-c1d352657537bb4205e93940`
-- `p-ca96fa94d3e83910901612b7`
-- `p-f1e9bc1ea16431d0c27668b5`
-
-## rq-b0b0d14e345ef67153e391cc93b1a867
-
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 131
+- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
+- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
+- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-792ace415298bebb794e10b5`
-- `p-49f0c96463598561b347a1bd`
-- `p-c3d9fc288735009229ab4312`
-- `p-72d23952099e46d2ce44f945`
-- `p-f1ab2392814b4b65766fd8e6`
-- `p-7303f2cee5669f7f83ad1af7`
-- `p-bb06dd5292c261fe8ad6b5b5`
-- `p-0b9421c3ae9c8493613cb5fc`
-- `p-afe6e1606897c5b7a61dfb9a`
-- `p-dba6f01400c419c91bcf6b99`
-- `p-4d23fff324fed8ffcbf9213f`
-- `p-06a725db3d239745f4fe9108`
-- `p-88a809f640e236e573798432`
-- `p-15f0b4b1e0226ca79525a4b5`
-- `p-52864a77b4dad48d8a1c8f8d`
-- `p-70c4d3763c1e4d6f1c9d86a7`
-- `p-8cdfc22e0a2c65a7a83a83e4`
-- `p-cc4866b74581c77fb4611122`
-- `p-bbf1b094d1c99a38537bb734`
-- `p-9b211dcc32a8f5347825b6dc`
+- `p-11fea4c3c713d35be8df5617`
+- `p-06c4aef4aa73fdda574d99e4`
+- `p-a11182030f716c5d317f30bd`
+- `p-e97f3aa7b32e0fe71dd0b880`
+- `p-5df4be33d619f87cc615dda6`
+- `p-fcf88cbcb1cea0405d0a8413`
+- `p-d36ffd0783970f8f7d9544d4`
+- `p-93a1775a1012baaa6665119d`
+- `p-cd980b86e7a15a61796d61ac`
+- `p-322ea60e76074736f1726590`
+- `p-f4844447ed12f2234a7e1fe4`
+- `p-c4cef66ac1d84225ba200282`
+- `p-6657299adebedbcdbed01091`
+- `p-e8659c33986c781d597afaba`
+- `p-fa10a080e7f5a3bfb1d07360`
+- `p-4058942614063bedbd20b724`
+- `p-ea5805686608b0602f6a4f44`
+- `p-0997d7add27dd6f7b0c01019`
+- `p-d838b8f2e20f886e78ea24c2`
+- `p-f2aefb3ac585cbc5f50a3761`
 
-## rq-1d16d866fbe7e8e4d11e3c46190ec89f
+## rq-be020beb2761550d6a5fd031299a5b34
 
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 137
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b14b0192b6b1c27c4b1adcd7`
-- `p-4008a0f159f60266e04b3303`
-- `p-ca363638693368cd505bf585`
-- `p-ee7901c04cad2d9eaa340bd5`
-- `p-3c0aac148233f63e5ac88f9a`
-- `p-22f0ddfd586d105d113a144e`
-- `p-a6bc6dc740ec0c0c24e890f9`
-- `p-06527cac9b00c568e302b239`
-- `p-ec8fbdb47a454e772d17a312`
-- `p-6c3f457e87fc35a4eb32ff64`
-- `p-30403f7e341130e32c4049f0`
-- `p-5eef624aacaf71003b37abdc`
-- `p-3c0ff5181fd50b3d7602d14d`
-- `p-563180f223c4a8f4039eaaae`
-- `p-5af6a0b6d0300a5897e403a8`
-- `p-5e61d25004084b01914b9bd7`
-- `p-def8470692cb14ec5f66040a`
-- `p-c286a40b032cd676b4925895`
-- `p-dd38465a92250baaf8b72402`
-- `p-925274f3b7eccd2adf16b1f0`
-
-## rq-1dda007a027141b214f20b803244c498
-
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 114
+- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
+- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
+- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1d9d84139c68fe5ab7df28ce`
-- `p-f8d5e80a393f59ceb3d1f281`
-- `p-c280ab23bd87ac8af7e955d6`
-- `p-3c2c9b9f787cb357c36ff6b1`
-- `p-b077fd147818089c5ef6f3f8`
-- `p-a8437a19029f4ad46f2ede4b`
-- `p-2f39755dc6221ad164dad268`
-- `p-2c649f366e42f67e9c2be712`
-- `p-887cd05fc3aa0e3973393b0c`
-- `p-5f6049ac66adc343335d5996`
-- `p-61f233ff1da5284a429bb128`
-- `p-0029aca58a0554a487a19c25`
-- `p-09824b6a3809fc3cc53201aa`
-- `p-497681f32da826ef8822bd32`
-- `p-cc3bb1ecc4641107c7b98c63`
-- `p-4864f50d8beb9c4518c2f81b`
-- `p-07febad0be16b396e2692f2f`
-- `p-64441b7eb716104dceae63af`
-- `p-72f1b83a7e4a084fa12bf531`
-- `p-16b3a01d99f50cff3af53a20`
+- `p-199d2a9e90f25ec6bd29aaff`
+- `p-b144ca4f9b8d43f1e8b7ffc9`
+- `p-a2db0e177f08fd26e05b3325`
+- `p-4293ce4d7062d8c6e5cdaed1`
+- `p-76d022554d3cd5a5fe421216`
+- `p-0f421854313d1902e7dff586`
+- `p-595db06fb6e41d0f170c80cf`
+- `p-c209af9ccea64b268a848df9`
+- `p-f3ab8b5d17a856f214f6fd19`
+- `p-1dda853866c92828263928e0`
+- `p-b54e84ed2b0a2ec003c525a8`
+- `p-6cf491e86276da8848f01f43`
+- `p-90612d84a0a63788ee18ac2f`
+- `p-d0274e72dd147218c23c0ab7`
+- `p-b454908e0248cad14c05382c`
+- `p-30fa83e055a5f3ae1a948efc`
+- `p-613fba6fef09b576db162367`
+- `p-4a7ea4d1d21ac90ecb2e18e7`
+- `p-b6226809779144e827e5219c`
+- `p-ccdada31c0bf9a7fffa1a702`
 
-## rq-0be62031fd3d6ce1c5b535a7c5c1bca1
+## rq-3b1f01938a2a3dd73599916024c1f66e
 
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 108
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-70f02e7d2715d5206fc80ecf`
-- `p-c8eaa52267b7ce5db28e0f19`
-- `p-56c9f0f2d8d4b2ff7361616b`
-- `p-72fe2d2b34fc6b9c19e4f1bc`
-- `p-0a5eef74c54389a72aff778e`
-- `p-39c0ec3380700756a193701b`
-- `p-b1f5edaeff32e82e8c542f3e`
-- `p-bce08707c8dc713da55927e6`
-- `p-cfbb13d7a632878a837d1814`
-- `p-135af8c3f39abb63469db4e1`
-- `p-5413f05bcff0b01f7390ed2f`
-- `p-475d9e09a9fe50088d1266f2`
-- `p-b865bbe5074968847b7422c4`
-- `p-c1f447b630249e56bb751379`
-- `p-681897e4e488ae2c604dab78`
-- `p-a99076fc2aaaaaf9a6a1c66d`
-- `p-3df6c192e164967f82881f1d`
-- `p-7b5e56f63e72f4eff7e7ad6d`
-
-## rq-ed7e9ce7ab4ac2b5192bd03a0c18e98a
-
-- Source: [brussels-pesticides-ordinance-2013-06-20](../generated/sources/brussels-pesticides-ordinance-2013-06-20.md)
-- Archived SHA-256: `1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 68
+- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
+- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
+- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-385ff5f152cb361659184870`
-- `p-9df7df5c1615dade78606365`
-- `p-bf2dd94b6642619e7a4bf07d`
-- `p-0a1f19539edb0305a8de14f4`
-- `p-a6209e93d625d5422b09899d`
-- `p-38f9e4b2d42d8eac05223ce0`
-- `p-2a9724fa23b8b82b6541042a`
-- `p-e02b8e1a163ac751fedb2a9c`
-- `p-00b2259bb0e695f92572d6c4`
-- `p-b81bd6728fdef4afde4ea0b3`
-- `p-29747dbceda005b4fced097f`
-- `p-4299080add5173e6187c5818`
-- `p-3ced0e3f30a1d7375d8e15a5`
+- `p-fdee678c83bb31404fbc5019`
+- `p-ca24e1742525d8d6177afe3f`
+- `p-fc63cad8faa9d0c09309c0f9`
+- `p-c0c74675cdb2e449ff9af28f`
+- `p-8b4d928e9e19ec7210dd9465`
+- `p-a41d93f6d195cd27a55d2147`
+- `p-d00bc241370109c1223659e1`
+- `p-ee70ca8d5ee1d6d1e11adda8`
+- `p-5014c15e0899fec58274a40f`
+- `p-f032f0411a61b2946a6ff94f`
+- `p-c9a2b12d7c496972fda97fbe`
+- `p-3f41e39ab85125c6520e8480`
+- `p-ff10080974138d352b53f9fc`
+- `p-eaaeb6919192fe2aeba16e75`
+- `p-2161a520ea77696f31a6672f`
+- `p-f0e214cfe05a52db9226ac60`
+- `p-9d4881e2e1f129223824745f`
+- `p-6ff6e78c2ebe5024ed5c5f72`
+- `p-847918ce59a0b7d589652102`
+- `p-6799efd39a3e14512ac7f7a2`
 
-## rq-2a5ef5de8fba6d60bef6a4e839b35a8d
+## rq-d9e2043c2ec8cb87bf8bf3053e45a67d
 
-- Source: [brussels-phytolicence-training-decree-2017-03-31](../generated/sources/brussels-phytolicence-training-decree-2017-03-31.md)
-- Archived SHA-256: `7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 78
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-74f95e1a9f24d254921c6b0d`
-- `p-c69e80e0b357dccf5427faa9`
-- `p-88df21327b582f3c6df7a416`
-- `p-eed7438cc9a2dff968acef61`
-- `p-dbe7f72c56ae4fe7edc08d7b`
-- `p-8eb81eccb9cea10ef83fe3c7`
-- `p-75afc7f5ea0733a8392447ae`
-- `p-7b942d8ef2f499bf175b2c02`
-- `p-d66bb05626f50432bce7a6c6`
-- `p-aaa644c5022af85dfffae3b4`
-- `p-eeb8558ddc399f0550088229`
-- `p-bf5ed010ae66a4ce1091c606`
-- `p-b2f10ad53a278ab49cd256d8`
-- `p-0f8ef8b8f8f1efb1529573a1`
-- `p-40450270baa224038ede532b`
-
-## rq-4b6d07fed23e6b4bf7fed29dccd9e261
-
-- Source: [brussels-plant-protection-low-risk-decree-2024-06-06](../generated/sources/brussels-plant-protection-low-risk-decree-2024-06-06.md)
-- Archived SHA-256: `4488f5549bb6663dacfe97afff04761325003f12d5926f7d6d77d52bbd384659`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 31
+- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
+- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
+- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 46
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a5c55e3ec9739a6bf12c034b`
-- `p-9f0486a9efbb3b6f222c0044`
-- `p-f8472ad5ad8e3b9464339b53`
-- `p-446ff841f1256994ff843794`
-- `p-15d13d934b36a9bb3671938e`
+- `p-be31bd6f9e7d350f671e5908`
+- `p-d350d2c44c44e7bd8978a1de`
+- `p-4c387036270a832dc66ed5ca`
+- `p-1a07f05d9db303ca787e9af8`
+- `p-5c3d23072bd67166d5a3329a`
+- `p-5f6acb1fa66b5888678e961e`
+- `p-352529564637491178021788`
+- `p-a7d13457361ef7d91aafb70a`
+- `p-928e91a0b4b8bf6027666aa3`
+- `p-9e12a18c8dbcb9c8cbc9b0cf`
+- `p-86747f0b546cdd3bd179923a`
+- `p-6a23bf195f3151923d055cf4`
+- `p-8b05dcb2fd3378a4479ac682`
+- `p-5a4fb81e9a349f49e38d9771`
+- `p-e5d29548897b4a080e100497`
+- `p-6a72606f32517cfded8375bd`
+- `p-9524058b1336562367f70220`
+- `p-ac1eeb72371db3c030bff896`
+- `p-b9260e128cb685667a68d56a`
+- `p-e06c77468286c14d08243e43`
 
-## rq-6bef96297482b4fd762d472420311044
+## rq-673a34ce5442663946072fd173c8676d
 
-- Source: [brussels-roadworks-decree-2019-annexes-ocr](../generated/sources/brussels-roadworks-decree-2019-annexes-ocr.md)
-- Archived SHA-256: `7fcd0094847a48d55535b99e41d3debc497af36d1489bdd674b684aefc09f4ed`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-60a909e21d7113ac78058557`
-- `p-84377c66169514344ed20afc`
-- `p-0636f6f55c5815d4c557fada`
-- `p-de0ae385de630ecb610e634f`
-- `p-ff5593c95824a553eb77da98`
-- `p-dfa01ac8d2b7ce3038e79416`
-- `p-7e058ac9b5a76f8ab0d07db1`
-- `p-36f28d60bc0d0e3aebcf0f22`
-- `p-535b9c3a982e5408d76927d4`
-- `p-b8236bd5d6d0a04bea8edea1`
-- `p-787b071867bf6e216310d0dc`
-- `p-69d8da31ed825fb3396e272b`
-- `p-e3def866b23186767fad89c2`
-- `p-4ee5495d6ba70afa9fbe7327`
-- `p-038be4d6a2504acd0b845a65`
-- `p-2252fb167a89c512e66b4365`
-- `p-266c89c2f306be69fd9efac9`
-- `p-4edee2ea847b346cc9cd0f65`
-- `p-e6b2ba8f5b1afda369b49f1c`
-- `p-6552ddbc0dfde3de2e30210f`
-
-## rq-329ec5c26fb5085df9ed6ddaafbc7869
-
-- Source: [brussels-roadworks-decree-2019-annexes-ocr](../generated/sources/brussels-roadworks-decree-2019-annexes-ocr.md)
-- Archived SHA-256: `7fcd0094847a48d55535b99e41d3debc497af36d1489bdd674b684aefc09f4ed`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
+- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
+- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
+- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cb58b8a55b6306f4d2a2dfab`
-- `p-ebef3e973e7576c446529bde`
-- `p-28a5f438b9fe45083f80e96b`
-- `p-925b917503ea06620eff4fad`
-- `p-438c2d1e35c6f03a054a3203`
-- `p-6592621ead254ad5a842505f`
-- `p-b058095cb65afe2c3a79484e`
-- `p-73aee0196af785cbac696dd0`
-- `p-7f7bd6e67191e10e2859cb1a`
-- `p-88ad924ff7cc265a0a78c1de`
-- `p-5bbb928246cce1e03c18b47d`
-- `p-926e4a6692f88ab05eb0f684`
-- `p-9a5403901d05c32b348c4420`
-- `p-d77aefad32b8061fc7212921`
-- `p-653901c425ed55a14a3b7ed1`
-- `p-edf6e3e39da46b248a297548`
-- `p-08f33b8899e02372a72e7287`
-- `p-baa4532cf04b96895c099076`
-- `p-ad407cb272689df9b7b3a2cd`
-- `p-a43aef461a330952174b1727`
+- `p-fdb10b58b07e18b09b47ca35`
+- `p-bd5ee56c814dab48bb3f30e5`
+- `p-ebda0db193d5ef116220c002`
+- `p-f6dc740b110d2614cba6b8dc`
+- `p-7ccff4fe70a401e6217e096d`
+- `p-f8b227c38092d08fd28b2510`
+- `p-5424340dbc07e13ebb391827`
+- `p-1d29f5b47b892cc1a9879433`
+- `p-a38bd2936e680b0c37e193c8`
+- `p-e963d53bded8ef2eb8b2a0a6`
+- `p-dccb37e1d7b938f72b8999d9`
+- `p-5ed4ef306e7beacbb7d99626`
+- `p-2c35eed45c9892e962fd9223`
+- `p-0a5f70eca844a9030f28472b`
+- `p-c4f88f3335cc69b5bb60f24d`
+- `p-1dda10be95a426d67f1642dd`
+- `p-0ac34b217d3fa5071e7bc54f`
+- `p-0ecc6f31c243a45ec7f2d366`
+- `p-277f525920917768e2a1dfd7`
+- `p-e9b77f28a4815afc506bc242`
+
+## rq-3c7fb3ec891f3575d831ce42b2796d9f
+
+- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
+- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
+- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 49
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b2562e1fb100abad89f814a4`
+- `p-6f688c998014a10cc9b84b3b`
+- `p-d0decd887e7aafdf8c91020c`
+- `p-4dfe712c13a8c695678dc651`
+- `p-1385f7d306d2f4f20ba34e66`
+- `p-462bd9203ca9aa0bba3214b5`
+- `p-1b35e23723ab1a91cf633d64`
+- `p-9768cc42b6943cf6922b9a79`
+- `p-7a318080a41d158f40ddc84b`
+- `p-ed5e0968f1713fd7ce894e5a`
+- `p-3244163c86c5887821906e8c`
+- `p-ea1d545731d358671ca5a90b`
+- `p-3c03b20237b7748325f189f8`
+- `p-8ff9e2ab5fe9202b9015744c`
+- `p-436a2a0888903dce71839b51`
+- `p-319ac4d617e81e55f7d81f76`
+- `p-5b73d0ea819215a9e6cbd698`
+- `p-0e1eab60879def19773ecf83`
+- `p-4720c671a99212471430b3eb`
+- `p-18455ebab6878f7e9da2464d`
+
+## rq-e21d24bc335c0405b380a78fa3341b6a
+
+- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
+- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
+- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 4; candidate signals: 8
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-680421d31ea0055ebbfa0385`
+- `p-564ba41358fd5abaf9229b6f`
+- `p-a24b3a9c1bc2b5761a1f3105`
+- `p-a8fc26b63e4777761b455a00`
+
+## rq-14ddc61ad0e7c666a8dc6ca6899b67be
+
+- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
+- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 117
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-610720b4d57c30d72b82a38e`
+- `p-3b6513a5e0925090ce5bd027`
+- `p-cecabcc2d428b2918d6c6e24`
+- `p-b33b65a6a076c071d0bdb5a9`
+- `p-91b51c77b0c6bdd0959fdd8d`
+- `p-a193efda1516920d8ea127b6`
+- `p-5d64b16532ea48d4b5e2491b`
+- `p-e1ee2944471bd286fe591cb8`
+- `p-a0bb6e298490ec10274ef2e8`
+- `p-c6cc974153227a60590d89f5`
+- `p-52cb59d0500912c9d27441e1`
+- `p-59c84c14522281fe9d5f0686`
+- `p-73b882e453244eb37889567a`
+- `p-70b398538e738a7c3f4aad18`
+- `p-b92985bc30ec3fee3a345a49`
+- `p-36a8e3fb9b131b70d830eb44`
+- `p-6d14894ca6266fd3fffa91e3`
+- `p-444bb8acdcc9ffa93fe74e0e`
+- `p-1976b6ac703377397ec01e71`
+- `p-c1ba43a9bdbfb0343c19a1df`
+
+## rq-c641dfded237a8dfe8a2fb17eaf6c4b8
+
+- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
+- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 75
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-eb89c5af90e363d494e8d44d`
+- `p-c031897f715650d65936ccb7`
+- `p-b192a2a9c7e444162026b30e`
+- `p-c06041d631c15369282f74f1`
+- `p-2ee7621092e3d58901512886`
+- `p-77dad5dfec40190ca51cfff3`
+- `p-c4b2498f9fabed5947822396`
+- `p-e46e781f1d3455a8aa8ac86e`
+- `p-20ef543b96aaaab8a8833d2a`
+- `p-2329a5fcd33530f650f816bc`
+- `p-1287ab548558919ca61ba419`
+- `p-2c012adc2e18e6b77bdc35f7`
+- `p-f8879df518cced9758bd4ee2`
+- `p-3c286137673e7ce9aad7377f`
+- `p-f4f7bf5045a5773e5bb19f1f`
+- `p-278f5ccfd22df2c1ff72879a`
+- `p-c01f83d4a916b37a591e79dd`
+- `p-c8ac453d70489963295e8dbe`
+- `p-870dce0578711fc3ac77d594`
+- `p-3d517999403e87f817b438e8`
+
+## rq-9f782056a4f94ea79abdedafa48c4854
+
+- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
+- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 143
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c55d72538cef1e41f11ff68a`
+- `p-9219c6f2ee0f336c0fe47203`
+- `p-e0af483af3a491ba3a246108`
+- `p-23d30ae2ca6dc6084c8739d3`
+- `p-529e823b232e363c7702c7fc`
+- `p-74d8b9a66f4b1e4da3b546a0`
+- `p-100b7d16f276ffb2d6c97618`
+- `p-353ad318ce8ac25f0782d2c7`
+- `p-20f55e18a632ed7c2fcca099`
+- `p-9bf6b59ee12861e95297dba9`
+- `p-6d83a0969371877c13d1a683`
+- `p-555b9abb4f48bd7dc423382c`
+- `p-7ca9b102f9a6ecf9b1b770b9`
+- `p-d9bd4f7f7419c90606dc92fe`
+- `p-2c972ecaeb66acbb7fb99de4`
+- `p-7cbd9d625351f768bcea2bd0`
+- `p-c56236fd9dc252e9990eb378`
+- `p-30883be927babb42a8cc6025`
+- `p-56b7cbab38110139f782ed29`
+- `p-bbf159f360851b771cf7c1c7`

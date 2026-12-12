@@ -2,264 +2,303 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-71742bc297df1568c84df439`
+Batch identity: `rb-54765ff829d0fa2fbe6a84dc`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-1b0b2525f24431dfc1dd7b7efad5a686
+## rq-e2882a69530533e6b8c51c9185a73695
 
-- Source: [programme-act-i-2002-12-24](../generated/sources/programme-act-i-2002-12-24.md)
-- Archived SHA-256: `4f92f248a338d722fce41295caf5b7838ab6f5be59ef68059744e749d7e112c3`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 135
+- Passages: 20; candidate signals: 70
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5740ed6e47a471d2fc8638dc`
-- `p-78b8ba5de3442a3335bc50e0`
-- `p-2174d0efb5178b6f2466af08`
-- `p-5ceff0424966ce5353a3268e`
-- `p-9e23af04c90c567ff8a04c90`
-- `p-374508f341a950d4701ef5cb`
-- `p-1728772fa32ed48dd9c13594`
-- `p-7ddb3f141005d47da784ec34`
-- `p-71a8d705a3841639626ef324`
-- `p-d61a9e0c935cae95d073c5aa`
-- `p-83fdc37e400ca3de66334ad9`
-- `p-ef23ced66f66946009945fc6`
-- `p-6e6309b9124885f28988f44f`
-- `p-8aeb348bb896f2e5622a9c97`
-- `p-84b90535b489fd0d6a632dd2`
-- `p-f33ef8f605635dc2867536e3`
-- `p-bba83a0e36e7254fd6d51852`
-- `p-ea41d1e1fce535cb53739611`
-- `p-5120fdcefabe475d95488fb2`
-- `p-680aa1345c9f6a1b2348cb39`
+- `p-a09c2f7a86f3200d5c868757`
+- `p-46d595d42b07abef35b78547`
+- `p-176103f5866fdd64c46e84b2`
+- `p-66cd6872d6f8e459a46af5db`
+- `p-05dd76ca6106a0a431c9c5cf`
+- `p-635b8b62702a5883555d89ad`
+- `p-1b78fa4142f5cc206ad9e846`
+- `p-ab45101878f921c176eb83f2`
+- `p-bb121b7d729633ae25fcd392`
+- `p-ac30d6ba49ea1ccca1f0bc9d`
+- `p-993f75a0c0cfdb1616e1c398`
+- `p-bd5e6d3511980ec55bc0dadc`
+- `p-9967d675d785520a262e1f27`
+- `p-41490359358b748fbcf693c9`
+- `p-3b20302fa522a929c1acdca9`
+- `p-8fb84adb8d5089b8a97dcc12`
+- `p-ec8b169caf9f2918c120532b`
+- `p-8aa3562bc08a103bb7cbc2c8`
+- `p-0bd3fef64e9253b4897d335f`
+- `p-8cf5b9111c3452375736cc62`
 
-## rq-46f080cf9d8281560b796f252a85e9db
+## rq-660927a1132ff85743e0044e1d43444a
 
-- Source: [programme-act-i-2002-12-24](../generated/sources/programme-act-i-2002-12-24.md)
-- Archived SHA-256: `4f92f248a338d722fce41295caf5b7838ab6f5be59ef68059744e749d7e112c3`
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 64
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-51a98c908f856e0516d8e937`
+- `p-95fac564e2a887fd319d5a81`
+- `p-81b27682d896b5298712c6c9`
+- `p-53a349642e29fbb5d1d689f9`
+- `p-1b45b723c56871c9f66ca1db`
+- `p-9dfaf73e249492a3e3d5eeba`
+- `p-b2ef7ae2339f1a6b51b9119e`
+- `p-fb65d4b5fa1241d0e0e28950`
+- `p-69581ce11d21bb74a3fc857e`
+- `p-6a7e8646954efc20d7946e9a`
+- `p-3947999749f591542b3d353e`
+- `p-c947140337fb8dc8c70f07e5`
+- `p-23663428a42cbe465b7085b6`
+- `p-a530b64e9df36b3a4eba1c5e`
+- `p-9addc54111cc7483ecf3b75f`
+- `p-63c3fa54749e3800cde8a0ad`
+- `p-8517c57f09e00eaecc86f3e3`
+- `p-7e2e8d59c7bacc9f09ce5ffc`
+- `p-7c9f8e34d452e9040d8fe563`
+- `p-68dd9c27de4bef45ee72ceaf`
+
+## rq-cb8bdbe5edf2bfe868437f3ed4f26541
+
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 86
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-818b83f41b2c5034d9070b07`
+- `p-3b82a392130eea0d243a4294`
+- `p-fb5de9222abea7c593c3f26c`
+- `p-eb69082d36445aea0e4ce2b4`
+- `p-b258444eaa049fab798981bd`
+- `p-96f7a87826124114a3283a88`
+- `p-461311850c2e2b8b9715cfa5`
+- `p-3ca1f4c233ee91889bf3fd51`
+- `p-9f91082449d76b9305517942`
+- `p-30f0cbaf29de39f2755181a6`
+- `p-def3153e633d38b2c8109f1b`
+- `p-efa66e8ced311b1489cb337c`
+- `p-4912a717a1d4d30223c53abf`
+- `p-0805e2990a1502fc83ffd55d`
+- `p-3e2ac3775f0e9985ebdd7f34`
+- `p-4a7c3b048a6e68eb9cd80d08`
+- `p-e7dd35ce6500bf470c13a0ba`
+- `p-877540bc5528235d592fde22`
+- `p-32570661e6a0096528e40bae`
+- `p-5fc119bc829490f4598712e6`
+
+## rq-e7a3f372e3fd0352af993b955e74b29f
+
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 109
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6d70da9b92a1b4537d6b4f05`
+- `p-258d70ac10bf93e9948d7755`
+- `p-40e8ebc9b680fe665d09764f`
+- `p-1f0a8b23e7dad3c2be9b000c`
+- `p-91855b759ca5b008c0269e79`
+- `p-096ae8dacbb20281a47204a1`
+- `p-ffc2ab22f5b8c0f3e224794b`
+- `p-04cc445752688b97ee94593f`
+- `p-168f006f99d0c2548ec60894`
+- `p-bb91412e2b8cd470d1379394`
+- `p-563a31560395c5d55f06a3e0`
+- `p-524cbd0bb7116a65f777ab6e`
+- `p-8a5c6ed5814654494bfae95c`
+- `p-d735bdb59001adb0d4615294`
+- `p-02572b030322848c14cfee83`
+- `p-eece91cbef7b4396cbc4019e`
+- `p-85a2a1855772a57711be7dd9`
+- `p-980f4b0fec9bfd8a83054705`
+- `p-beb2d9b7571e9f55cc28dcc0`
+- `p-f47d266f852978b819f01ef5`
+
+## rq-460572920f37452fedac86fc261ffbce
+
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 125
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d950d652fc98de75032d5d37`
+- `p-5cd821627f93f0adeb1fc76d`
+- `p-c8c2300c72f4030220c5027e`
+- `p-25b45a38dfd27ccb437a6f9b`
+- `p-d7c0b3413e2e8bf83e08bb8f`
+- `p-5efb8e7d26e4981e5920289d`
+- `p-9aabfa6b29281a3bad88f3eb`
+- `p-5758f86a1801088d4b4c84e6`
+- `p-32ebba69c067e26c1ff2b2fe`
+- `p-9fc8998d5f069994869ce13f`
+- `p-73ba3d105f2b8c8311c094a3`
+- `p-3bfe2583818129600aeb9dd5`
+- `p-84e64c539c4b90cb09105596`
+- `p-cb3e0d6cf6724b956175abd6`
+- `p-9c1f4179e162b61f1cda17cf`
+- `p-f97e045133e3c39c000944c8`
+- `p-46cc9b218eb6671067c91fdf`
+- `p-95a3a8b83a8613de6c751e90`
+- `p-32b08e1eb4bcbdc291f0ecbf`
+- `p-415347f1de4006caf3bfee43`
+
+## rq-8f6a5241355eedea812bb816c5526089
+
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 69
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b16ccea2d644057513b024be`
+- `p-6461feacc4709dbdf0542847`
+- `p-d12d5300d122689651e37416`
+- `p-95c751cfc3729163f836ddd5`
+- `p-78755da1f158bfc2e3d3441a`
+- `p-ad7db50b0f2d41786a34369a`
+- `p-cc77fc20a35b9ba065466ed5`
+- `p-cf9b1e3e0bc3fcd957a3a695`
+- `p-7a48359692205a53ed1db534`
+- `p-2fa0287a5aa76b27b8f04030`
+- `p-1d42e3f912852b5d7fcc6feb`
+- `p-edf93f92aec0972ff688201d`
+- `p-45654da9407a4d1c9187aed5`
+- `p-2cefebd0c3499c9661b3a222`
+- `p-0bff935a0748d3a78b5eb91f`
+- `p-2cade71622b9475bb8a9a5fd`
+- `p-7beb28ea747cfe2bdf11748d`
+- `p-ac10a64349b0e4d679045aad`
+- `p-892f4dda969bdc3dd8b5fec1`
+- `p-af1cf78fc0f2ef49eb6a6992`
+
+## rq-8e97f7bbb94a65968142118b3c8bde86
+
+- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
+- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 14; candidate signals: 55
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5ac245ad0b9bb5fa05aa9ea6`
+- `p-745281a41d521c0ca609f0d0`
+- `p-8b1c2a1cf22feccd1eaa12e1`
+- `p-af5d655f4584cb5424637385`
+- `p-9dd2c66471403b187d5d1db3`
+- `p-a6390746625251a45ca55a51`
+- `p-174234fbf7135120ebe27007`
+- `p-1de754c7494b0844caa9f1db`
+- `p-b40b224fb7cd3181d5a703e0`
+- `p-e30e2ecf83bf06fa0b525bf9`
+- `p-01bb89eca38866328c8fd93b`
+- `p-d6f06b0d61b4821539cbd995`
+- `p-b3219c5abc1b17d934d0886d`
+- `p-59fc28a4fbdeec933943e44d`
+
+## rq-d5527f5839ae56e983d98355a359a617
+
+- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
+- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 78
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-2a17d534f1ea86a2f7f243d3`
+- `p-c4d4a14dfb316f30ebed893d`
+- `p-4565b029da42a50b7d9ef4cf`
+- `p-a1af0634f2d4f3d3552ecbe8`
+- `p-f72fa42a9dc60b314fa452e3`
+- `p-c1179e52fa128fb096384bf6`
+- `p-fe4cf3054e31796270cbd1bc`
+- `p-6c2dc7320be389340fbbddfc`
+- `p-5be4a530fa4816f760d5a78f`
+- `p-560f696268e9f06294e5841a`
+- `p-d63e9b5900fcc3b32899f989`
+- `p-e2d799427c2d37551f05e8ba`
+- `p-3486646b97ea949ef111d66a`
+- `p-eb94c748114fe4affacd4f27`
+- `p-dbf2934bd45a275e34ea4df1`
+- `p-50a6beb563213cfbc22929f9`
+- `p-d62c13e87d01150e3355d529`
+- `p-1a05eb0b800d72353ce96902`
+- `p-ea592b9d514c4d12326f7f94`
+- `p-12223d3221439e5527dd5526`
+
+## rq-e71fd6c9e664e574304c7bd169f768e5
+
+- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
+- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 72
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7e4800fb1d3b2700432875ff`
+- `p-b8783326d52e4efe85ff927a`
+- `p-9c1a42c2bdbbf1bfed7caf39`
+- `p-bb720ff12f72ba436c8cabf3`
+- `p-9aad611346593d5b56a08baf`
+- `p-34b6cf0775de0c84a0b6e7ef`
+- `p-f8f5022b4089a462b804ed28`
+- `p-8b19d889881f918a8754d454`
+- `p-cd50b5847415bfb50b82507d`
+- `p-958375f8b895d1dc93613594`
+- `p-8ca8996867a1f032c1e43e0d`
+- `p-60b05feffc33f5793a2d134c`
+- `p-4dd3a99052ce297f2706abfa`
+- `p-27fb684cb3cea795e20188ab`
+- `p-f59e4e6094b6c9a3ef2aec61`
+- `p-b2be164e692999709275516a`
+- `p-494875a935f9e4ee1752cd9a`
+- `p-4f2a55aa76faedee84cf11b2`
+- `p-a07784dd162fba0f048639ad`
+- `p-86096d25d8e3d34a6b869cfd`
+
+## rq-0cc9c649ad7d2f481567c7b645d7ce87
+
+- Source: [programme-act-2006-12-27-gazette-fr](../generated/sources/programme-act-2006-12-27-gazette-fr.md)
+- Archived SHA-256: `ffbc1a55f4fdd987d93fc7f228cbb3bb7fa9d3cd01b7acaaeef3f2c16a546efb`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 120
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f51bd6e48f20cdc594888e57`
-- `p-da6f6fac947a84b99d3b430e`
-- `p-81fb1cbc298c42531f29a8ba`
-- `p-c9c7081c46c82b71687ab386`
-- `p-7c3605297b24872c7aa1baf4`
-- `p-59a7941fbf80ed8f5f9192bc`
-- `p-69fe1f7f706f56314b52fc17`
-- `p-30592cfd58c540ee8b365cae`
-- `p-7463f8c28c4d6e140bec9622`
-- `p-adf513356d010cbed06dd91d`
-- `p-996a9e67840893d1f3be6d7b`
-- `p-56a5608447fb092e19e564b1`
-- `p-39c7ccaaa96fe78e0bf8dbf1`
-- `p-443b78f2aa1b7d130148840a`
-- `p-e17eb92611cb973d02d53b4c`
-- `p-b60a46fa463f180087c0d631`
-- `p-d35982cb51724c87b17bcfb4`
-- `p-b21b1ec12428a01539dea7b9`
-- `p-d1b1b0d6584070a9056594f2`
-- `p-fe393ccc81a96f59d5fc16bf`
-
-## rq-bdb9ce320127ae58687c0a2cc5f6e414
-
-- Source: [programme-act-i-2002-12-24](../generated/sources/programme-act-i-2002-12-24.md)
-- Archived SHA-256: `4f92f248a338d722fce41295caf5b7838ab6f5be59ef68059744e749d7e112c3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 137
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5b8d38cbe03e1fe09c626d08`
-- `p-0af1a528e98deaba245b2564`
-- `p-edce09010ae9be8284c4298c`
-- `p-96cff468e25a5947c952a38b`
-- `p-33448e85b5b3e9d716de448a`
-- `p-e663e7d1c81e10e5d50ddb2b`
-- `p-3948416faa07bd84b1e9693e`
-- `p-be5e92e1d65e0bb86abcb932`
-- `p-de444d447706b3def0aa857c`
-- `p-88916178c04cc493ec3e6a02`
-- `p-202ea699db47d8cfd6c8ada9`
-- `p-0c9d83bb8003c3ef9bc954ad`
-- `p-2dff74a28088d53ea7b5ab7a`
-- `p-9cf6d4937f2357182ba686b5`
-- `p-edfff0ceeca8ac29f6a1323e`
-- `p-bb30f299017dc3d5a85d4ac3`
-- `p-2a8fa95377a037ed352c52bc`
-- `p-7f4741d9c3a22083b8b1bfb9`
-- `p-923534113a4aa29c70045c07`
-- `p-7736f8c370488c9ad173ee38`
-
-## rq-051014dd677f6194498736285442759d
-
-- Source: [programme-act-i-2002-12-24](../generated/sources/programme-act-i-2002-12-24.md)
-- Archived SHA-256: `4f92f248a338d722fce41295caf5b7838ab6f5be59ef68059744e749d7e112c3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 187
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-90be83f5131181c004870579`
-- `p-e6d28b3571e454aff4ee6c1e`
-- `p-b669a1877f0a8caf0d5a4811`
-- `p-02f3c15e48feaad98fba39bb`
-- `p-50eeee1f7c90b4d78076de1c`
-- `p-9e7d0ce9ca0f9984e14b9f48`
-- `p-2ffcd2ba3a00c1193402e9c5`
-- `p-11813a5f4b597fd648fa71fb`
-- `p-b1f746c59602395a01167bb4`
-- `p-3ba179444246b8a530ae8037`
-- `p-563d9857abbd88d5ff4344b4`
-- `p-715d503bbd9a93c015d9e4f6`
-- `p-00e065f701134a0dcf558b3e`
-- `p-78343c880ba769803f4c230d`
-- `p-f73fba6e93d098b9f79b04fb`
-- `p-ba7f9f5924f32b7974348962`
-- `p-bc16d7332da5307539568bb2`
-- `p-1bad26eb9ac218f81124bb3d`
-- `p-64668f457aabfce0fb7392b6`
-- `p-028215b29cde3f6a1485a792`
-
-## rq-731b71086f3fc18e92ae331cbdb1ccb7
-
-- Source: [programme-act-i-2002-12-24](../generated/sources/programme-act-i-2002-12-24.md)
-- Archived SHA-256: `4f92f248a338d722fce41295caf5b7838ab6f5be59ef68059744e749d7e112c3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 267
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3f348bcd3ae418bb05ad2ff3`
-- `p-2cf55faa50d1f77b8a8b9ac1`
-- `p-f77d6010295f1a409351635b`
-- `p-832585392ef537d0ea3de1dd`
-- `p-dadb3e8409468677178e2c0b`
-- `p-25dbef82668e7852605714f1`
-- `p-7c8088b0d0e0f4a35bd76efe`
-- `p-7f9c788482051b1950c6a4d2`
-- `p-42e30f7986c4c10822694394`
-- `p-51312df35b76663f5041ff3c`
-- `p-f50c81f63f524e54bc17c091`
-- `p-65243f3de20024b7735f0324`
-- `p-bfdda8f632b13bc6551925e8`
-- `p-95922dea0e959224085c0731`
-- `p-3a0b88d8091905a032bba2b6`
-- `p-9c8877bd6fed4a4d1c8025f3`
-- `p-29e2adbbed5b4f960507423a`
-- `p-aed3f9147bfcb9dc08e34219`
-- `p-8363d693e1b39a08ae583b95`
-- `p-870be6df19bb11955f72fcb2`
-
-## rq-098b3b0160b6fb0474a9a8d3c5eb5a6f
-
-- Source: [programme-act-i-2002-12-24](../generated/sources/programme-act-i-2002-12-24.md)
-- Archived SHA-256: `4f92f248a338d722fce41295caf5b7838ab6f5be59ef68059744e749d7e112c3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 131
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a6cc3a24a41a34de3741cc2b`
-- `p-bbf4cd1def037c79bb004619`
-- `p-bed3d8b278022fc0f507e53b`
-- `p-6e34876655af71e1ae190adf`
-- `p-9016894ebc71514ab2dc0635`
-- `p-35784298ab8008db4fb82061`
-- `p-0f43b43e23c704aba933cdd3`
-- `p-064f0aadc9d50cf470737933`
-- `p-627ec5c28f798e8dfed07d3e`
-- `p-86ead375d26d6675434042da`
-- `p-18c394d802792b34f4156583`
-- `p-3dfa6d7a18210aeeabd5d9a8`
-- `p-98b9ce026cf307e80df37d19`
-- `p-60fd2ea509dd4965aab2fa99`
-- `p-24e54bb07346ca8179fc6472`
-- `p-fe7cf94890565c9a687d3d92`
-- `p-6a598a9e4ef8800ae022f590`
-- `p-a9ba5905229672f40edbbc3a`
-- `p-38786588879f593514c9aef8`
-- `p-9d5be2d45f1f6c50c5e63438`
-
-## rq-f363f27fd8073598f8e5c3965e1d6554
-
-- Source: [programme-act-i-2002-12-24](../generated/sources/programme-act-i-2002-12-24.md)
-- Archived SHA-256: `4f92f248a338d722fce41295caf5b7838ab6f5be59ef68059744e749d7e112c3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 80
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-05facf1c9c40339c61b0a091`
-- `p-9dbde14516d00afe9c5c54a5`
-- `p-477721f618040f3ae966c3fa`
-- `p-d401529f6df6dfcf2128601b`
-- `p-ecfaae3247389a6259845dac`
-- `p-6010b89d3063f8517895756a`
-- `p-b476e6569a42da80ba7c9005`
-- `p-aaafea9533990dcb0179445b`
-- `p-9ae605e2585e05563ea2782d`
-- `p-484b5b5f78055307d6f22d30`
-- `p-17ed1a93a817f08d895c1fc3`
-- `p-5e0349415ca7e4dbca78a5c3`
-- `p-cb256d85e82ceb6575cf8142`
-- `p-877bf30648db2f62737b1686`
-- `p-836e65cacd16b21a8c7b0fea`
-- `p-a04185ee11a7dfd8951c43bf`
-- `p-2af412edc97cacee93f41317`
-- `p-f32002f6f79c8da5272f2ed3`
-- `p-be9faca14664ff1a8adc2609`
-- `p-8b22237f731f296c0aecf961`
-
-## rq-28a5ed4a28e694f2807c4825255f3c54
-
-- Source: [programme-act-i-2002-12-24](../generated/sources/programme-act-i-2002-12-24.md)
-- Archived SHA-256: `4f92f248a338d722fce41295caf5b7838ab6f5be59ef68059744e749d7e112c3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 42
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-fbb39e1d2f7c6a56c1be1885`
-- `p-93dd6391bcf517a3d9f426ca`
-- `p-68788af3dee7fd39bd385983`
-- `p-b8d4ecf9b72f7d54c147163c`
-- `p-d3d3a876ecf7855e7e73ba58`
-- `p-12b8b533e5cf33712b367882`
-- `p-70911f4832833b340161cb86`
-- `p-e61feff8f949f930e670d514`
-- `p-6ee1d3e134866b8bdafd5ae9`
-
-## rq-009b06f7b4bb9f2a4d7d0ac3687e3ab9
-
-- Source: [research-risk-groups-royal-decree-2013-02-19-art-189-2](../generated/sources/research-risk-groups-royal-decree-2013-02-19-art-189-2.md)
-- Archived SHA-256: `f7811036f3f055bf9eb6368079bc4622079b1f81274d63d718e9c11452ca4442`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 9
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2a28df1dc46901bdf718a55e`
-- `p-c22c35fd69e70c861deb095e`
-
-## rq-8765af6c525a784c0986d410ad16d649
-
-- Source: [research-risk-groups-royal-decree-2013-02-19-art-189-4](../generated/sources/research-risk-groups-royal-decree-2013-02-19-art-189-4.md)
-- Archived SHA-256: `095c0b5a1ab1a765cbe6ad832e47cf0bd34329c04895ec876eb49fede47d2626`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 28
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f10a30f51504aa41bee2c2a9`
-- `p-d53eb93eaaca4b4d8f34df91`
-- `p-716b5626e4992c22b9b423c7`
-- `p-b214824d56bee09f12edd1bc`
+- `p-050b1e72425d7d8b3fc73ce1`
+- `p-d440ad9ef63ca6ded208f5a1`
+- `p-e410126e54dd1d8bc7a47713`
+- `p-c9266fb07f8138d1da32115f`
+- `p-3be6bab5ee8687c43f4b7116`
+- `p-fc8ffc343a339cdcb2a92a28`
+- `p-8c46cd25321956e6e227b1ee`
+- `p-156bcfbdc47f02e0e78eed88`
+- `p-7ac20ac681de8de47122b7b3`
+- `p-752c4d3ce3f737379674c9e2`
+- `p-b1027ae22dbed34cfdb6a082`
+- `p-a700e2b9f49985b2a86bbca6`
+- `p-3f65a05bb5f37a04ef1771bb`
+- `p-e43096c0637d532ddd9100e5`
+- `p-7f6efa23bd57256960fd82f8`
+- `p-86dde9e9d3e5c0ae8f40f0e9`
+- `p-c5a5ee9da27831bd3158c7db`
+- `p-0d2e0afff56343253a00e704`
+- `p-9f46c5065c9fe2f1697b6a6e`
+- `p-12e03e092c1132185e8e4bd2`

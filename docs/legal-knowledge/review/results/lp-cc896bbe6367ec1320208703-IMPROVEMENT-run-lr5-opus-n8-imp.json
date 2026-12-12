@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-cc896bbe6367ec1320208703",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n8-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4f0846b128fa273ff3a7bfe975ee76f33ac50a68",
+  "startedAt": "2026-12-11T00:59:37Z",
+  "completedAt": "2026-12-11T01:01:08Z",
+  "assigned": ["lk-d903f986-3746-4669-bc38-cacc8d055bae"],
+  "items": [
+    {
+      "propositionId": "lk-d903f986-3746-4669-bc38-cacc8d055bae",
+      "inputSha256": "f098eb4a767bdc08e00d73fb41495c57f45eb9796c5192fd65f4d7918ee55095",
+      "outputSha256": "fd3090d5e3a6e7fa91c86bd9797bc46500548512689f04cbf8f9437f197ac298",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus a f1] The action says the worker is entitled 'if all listed conditions are met', and condition 4 (part-time worker who switches to full time or raises the regime by at least 20%) is listed as a fourth cumulative condition. In art. 3bis, § 2 is a deeming rule: such part-time workers 'worden beschouwd als een werknemer die een activiteit hervat in de zin van § 1, 1°'. It is an alternative way to satisfy condition 1, not a further requirement. Read as written, a full-time new starter would fail the 'all conditions' test, which misstates eligibility.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6", "e7"],
+          "proposedCorrection": "Make the cumulative conditions 1° (start or resumption), 2° (three-month run-up period in the same calendar year) and 3° (art. 3 days used up). Move the part-time rule into condition 1 as 'Resumption also includes, under § 2, ...', or mark it as an alternative to condition 1, with the four-day shortfall sentence of item b) kept.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Action now requires conditions 1-3 only; condition 4 is recast as the para. 2 deeming rule ('Wordt beschouwd als een werknemer die een activiteit hervat in de zin van de eerste paragraaf, 1°'), an alternative way of meeting condition 1, with conditions 2 and 3 still applying; four-day shortfall sentence of item b) kept.",
+          "resolutionEvidence": ["e10", "e6", "e7", "p-cf326c25c4ce9f8c0c8da0e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f2] For 'aanvatten' (start), § 1, 1° defines it as first employment in the general employee scheme 'en dat tot wanneer de werknemer 4 weken vakantie heeft kunnen genieten, in verhouding tot zijn arbeidsstelsel' and then says it runs until the end of the following year. The four-weeks boundary is omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Timing: 'A start of activity means first employment in the general employee scheme, until the worker has been able to enjoy four weeks of holiday in proportion to the work regime; it runs until the end of the year following the start. A resumption likewise runs until the end of the following year.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now states that a start lasts only until the worker has been able to enjoy four weeks of holiday in proportion to the regime, quoting the archived definition (e8).",
+          "resolutionEvidence": ["e8", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 3bis, para. 1, 1°, second sub-paragraph defines 'aanvatten van een activiteit' narrowly: a worker employed for the first time in the general employee scheme, and only until the worker has been able to enjoy four weeks of holiday in proportion to the work regime. Condition 0 says only 'an activity with one or more employers is started or resumed', which reads as any new hire (e.g. a worker moving from another employer) and so overstates eligibility for supplementary holiday. The resumption definition is summarised but the start definition is omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Add, quoting the passage: 'starting an activity' means being employed for the first time in the general employee scheme with one or more employers, until the worker has been able to take four weeks of holiday in proportion to the regime when taking the days; a change of employer alone is neither a start nor a resumption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition 1 now carries the archived definition of 'aanvatten van een activiteit' (first employment with one or more employers in the general employee scheme, until four weeks of holiday could be enjoyed in proportion to the regime; e8) next to the resumption list; it notes, as an inference from both definitions, that a worker previously employed in the general scheme and in none of the listed situations (e.g. only changing employer) neither starts nor resumes.",
+          "resolutionEvidence": ["e8", "e2", "p-cf326c25c4ce9f8c0c8da0e1"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] The timing claim says resumption also runs until the end of the following year, but e5 quotes only the sentence about 'aanvatting'; the separate sentence 'De hervatting van een activiteit loopt tot het einde van het jaar ...' is not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an evidence quote for the resumption sentence of the same passage.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added e9 quoting verbatim 'De hervatting van een activiteit loopt tot het einde van het jaar dat volgt op het jaar tijdens hetwelk deze hervatting heeft plaatsgevonden.' and cited it in timing.",
+          "resolutionEvidence": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5b3a3f2ffee5294af38ca8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023"
+      ],
+      "notes": "LR5 improvement 2026-12-11: start-of-activity definition added (e8), para. 2 recast as deeming rule alternative to condition 1 (e10), resumption-duration sentence quoted (e9); review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

@@ -1,0 +1,686 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b8b2e2e71d662febcac0f2ed",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p10-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:44:21Z",
+  "completedAt": "2026-12-11T22:47:37Z",
+  "assigned": [
+    "lk-2108465c-10de-45e1-abc4-a21d1b6161dc",
+    "lk-6d26adcd-7273-442d-bf65-888b24636383",
+    "lk-95b81b94-ba24-415a-a38b-6aa7a7e4f796",
+    "lk-ab850b00-e2fa-46e0-9eea-1f608a7d744e",
+    "lk-aeb744d8-7a1a-4fd2-8f9c-ec2736536d37",
+    "lk-e28fad42-2512-4d0b-b508-050150199e3f",
+    "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+    "lk-1a1f621d-3936-4d87-bfbd-9c18ed0e2049",
+    "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+    "lk-228eea22-b377-41e6-b6d4-39a5ade3e5bb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2108465c-10de-45e1-abc4-a21d1b6161dc",
+      "inputSha256": "f19a94d6da9612822b26d56f0782f1d4e391ec6c8bc72568ebde3d0f338a8599",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c2271c5d542349bab606b274",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcae0f8d44af6627a0f9d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1230ed42d83cfa2f87e4ff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c826efdb30dd847471766429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c4dde5aca5a5cf61769dc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f10372c54b62a55510fe84e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7b123ae96304aa56d4040ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b0c1b38e7429f2720932e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1386d6baaf569648a14bb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecf84fde57066cd9d68642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f19a94d6da9612822b26d56f0782f1d4e391ec6c8bc72568ebde3d0f338a8599",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book XX applies to any Belgian enterprise in judicial reorganisation, including a construction company that employs staff.",
+        "blind": true
+      },
+      "notes": "Arts. XX.74/1, XX.77 § 7, XX.83/4 § 2, 7° c)-d) and XX.83/8 verified verbatim. XX.66/1 confines chapter 2 (XX.74/1, XX.77) to debtors outside XX.83/1; the large-enterprise chapter has its own informing duty in XX.83/11 § 6 (same wording, cross-referring XX.74/1 third paragraph), which the record does not cite but which does not change the rule. Negative scenario: no social section required if continuity does not need a smaller wage bill or a social plan was already negotiated."
+    },
+    {
+      "propositionId": "lk-6d26adcd-7273-442d-bf65-888b24636383",
+      "inputSha256": "4d8f86fe9bdee506356855cd2c1caefa76856735a9be093f1bd51cedff1fc45d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The maintenance-debt, personal-injury and criminal-fine items of art. XX.73 are further prohibitions on what the plan may contain, not exceptions to the labour-claim prohibition; listing them under exceptions inverts their logical role. Also, XX.73 sits in chapter 2 (SMEs, art. XX.66/1); the identical rule for large enterprises is XX.83/7 (lk-ab850b00), and XX.83/32 § 1 applies one of them to the closed procedure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "proposedCorrection": "Move the maintenance, personal-injury and fines items from exceptions to the action (or a condition) as additional prohibitions; add a limitation that XX.73 applies to chapter 2 debtors (XX.66/1) and that XX.83/7 is the large-enterprise counterpart."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d6ad8d2199c8d51d6d3fa7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2271c5d542349bab606b274",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bcae0f8d44af6627a0f9d3e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4d8f86fe9bdee506356855cd2c1caefa76856735a9be093f1bd51cedff1fc45d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any Belgian employer, including a construction company, can be a debtor in judicial reorganisation; the rule protects its workers' suspended wage claims.",
+        "blind": true
+      },
+      "notes": "Art. XX.73 verified verbatim; no derogation found in Book XX (XX.75/1 lower percentages do not override XX.73). Negative scenario: tax and social-security contributions on wages are not protected and may be reduced."
+    },
+    {
+      "propositionId": "lk-95b81b94-ba24-415a-a38b-6aa7a7e4f796",
+      "inputSha256": "364e5a872cc1c888ab8d232e67164d6b2fa117b4a7a5563e1c18015d4e7e4818",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44fe2fda16ded57c28014f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69abcc7364c9b750a259c1bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7e20267d29e75156dca73c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0cae0b84596963d98b71593",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "364e5a872cc1c888ab8d232e67164d6b2fa117b4a7a5563e1c18015d4e7e4818",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book XI title 8/1 applies to any Belgian trade-secret holder, including construction employers, in relation to their employees.",
+        "blind": true
+      },
+      "notes": "Art. XI.332/2 § 2 verified verbatim, in force 24 August 2018. The paragraph is a rule of construction (the trade-secret provisions give no ground), qualified by \"met betrekking tot de uitoefening van deze mobiliteit\"; it does not invalidate restrictions validly imposed under other law (e.g. art. 17, 3° and art. 65 of the Employment Contracts Act). The record's action wording is consistent with this. Negative scenario: a valid non-compete clause under art. 65 remains enforceable."
+    },
+    {
+      "propositionId": "lk-ab850b00-e2fa-46e0-9eea-1f608a7d744e",
+      "inputSha256": "19ddf25cf0e4eb8b1253613101f8d162eee44dec3c2e61686d17fc76b39bd428",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says it was not resolved whether the closed procedure applies art. XX.83/7. The archived art. XX.83/32 § 1 settles it: a plan in the closed judicial reorganisation must be drawn up and filed in accordance with arts. XX.70/1 to XX.77 or XX.83/4 to XX.83/11, so XX.73 or XX.83/7 applies there too. Also, the opt-in in art. XX.83/1 third paragraph is reserved to debtors referred to in art. XX.66/1 (the SMEs), which the condition does not say.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Replace the unresolved-point limitation with: art. XX.83/32 § 1 (closed procedure) requires the plan to follow arts. XX.70/1-XX.77 or XX.83/4-XX.83/11, so the same protection applies; state that the opt-in is open to debtors referred to in art. XX.66/1."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7b123ae96304aa56d4040ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b0c1b38e7429f2720932e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1386d6baaf569648a14bb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a931b7c17ac507b64e8b569d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd9c6aea300a96d2bdc9c21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecf84fde57066cd9d68642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "19ddf25cf0e4eb8b1253613101f8d162eee44dec3c2e61686d17fc76b39bd428",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian companies above the XX.83/1 thresholds or opting in, which may include larger construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. XX.83/1 and XX.83/7 verified verbatim. Negative scenario: a company below all three thresholds that did not opt in falls under XX.73 instead (same content)."
+    },
+    {
+      "propositionId": "lk-aeb744d8-7a1a-4fd2-8f9c-ec2736536d37",
+      "inputSha256": "26b630a3541535e981df70b146626ab6c553f2725423993d578a76ea4602bf3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f789aa6de0653c5ac80b3eed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe0d1054f24909ccad882550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b50a5c8c465d66b70d22257",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8eb31992a889f98707de504b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["nar-cao-102-insolvency-transfer"],
+      "attestation": {
+        "propositionSha256": "26b630a3541535e981df70b146626ab6c553f2725423993d578a76ea4602bf3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian enterprise transferred under judicial authority and to a construction company acting as transferee.",
+        "blind": true
+      },
+      "notes": "Art. XX.86 verified verbatim, including § 3 third paragraph (amendment 2023, in force 1 September 2023). § 6 second sentence (collectively agreed changes subject to a CAO) and § 4/1 are not described but do not change the claims. CAO 102 not read, as the record states. Negative scenario: if the reasoning per category is adequate the court cannot refuse on this ground."
+    },
+    {
+      "propositionId": "lk-e28fad42-2512-4d0b-b508-050150199e3f",
+      "inputSha256": "e7edec5e672becd3e076ed2e0322b94ffba7def2d4162d6a4e62b0dcea6edef0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The quantities entry says indexed amounts take effect on 1 January of the following year. Art. 1409 § 2bis (amounts adjusted within the year when the index moves more than 5 %, in force from the first day of the month after publication) and § 3 (adjustment for the economic situation) also change the amounts; the reduction per dependent child (§ 1, fourth paragraph) and the deduction of supplementary social-security contributions (art. 1411) are also omitted. In addition, the title says consumer-credit wage assignments follow arts. 27-35 under art. VII.89, but VII.89 covers only art. 1410 § 1 amounts (benefits); for wages under consumer credit, arts. 27-35 apply by their own scope (art. 27), not by VII.89.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Add that amounts may also change mid-year under art. 1409 § 2bis and § 3, and mention the per-child reduction and the art. 1411 deduction of supplementary social-security contributions; in the title, attribute the consumer-credit rule to art. 1410 § 1 amounts rather than to wages generally."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27baa1cffeed00317cdfa227",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc6e0a24c80aca99337e212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11ed90fade99ee01dc70fd89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa3518853be798493d58d31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70470f4fbc7fa899e3ac5861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-378b5a1e4e41743313023759",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a382efc5f2bbe466a19fedac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26e1b88d6bcb31a794dc8db1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2edd4ec1cadc34ff80fff5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2fb5b5be282664ca75eeae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a91bc3fc6b273bd6d843e301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2def108539642b26ad3b4e76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e7edec5e672becd3e076ed2e0322b94ffba7def2d4162d6a4e62b0dcea6edef0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer is the assigned debtor (gecedeerde schuldenaar) receiving notices for its workers' wage assignments.",
+        "blind": true
+      },
+      "notes": "Arts. VII.89, VII.147/2, Judicial Code arts. 1409 and 1411 and Wage Protection Act arts. 27-28 verified. Negative scenario: an assignment for a minor worker under a credit agreement cannot be executed."
+    },
+    {
+      "propositionId": "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+      "inputSha256": "74ec7b77e48883cfc0fd8034722ca7d9a9f5ca332fb51325815276133afca6e3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The title presents arts. 70, 73 and 73/1 as the exceptions to the art. 70 guaranteed wage, but art. 31 of the same Act expressly limits it: under art. 31 § 3/1 the right to the wage of arts. 52, 70, 71 and 112 can be refused for the days of incapacity before the notification, if the employee fails (save force majeure) to inform the employer immediately, fails to submit the medical certificate in time, or evades the medical check without legitimate reason; under art. 31 § 4 the wage can be refused from the first control examination or home visit for any disputed period of incapacity. A payroll rule built from this record would treat the 30-day wage as unconditional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. 31 § 3/1 and § 4 of the Act of 3 July 1978 (quote \"kan het recht worden ontzegd op het in de artikelen 52, 70, 71 en 112 bedoelde loon voor de dagen van ongeschiktheid die de dag van deze verwittiging, voorlegging of controle voorafgaan\"), and reword the title so the listed exceptions are not presented as exhaustive (e.g. \"subject to the exceptions of arts. 31, 70, 73 and 73/1\").",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d23906ceec946edee0900ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1bb079d828144efa40a1912",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4588adc6f6c492c1cfe8cb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f23e22860dc770fe9c88976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 19 December 2025 (W 2025-12-19/20), not archived"],
+      "attestation": {
+        "propositionSha256": "74ec7b77e48883cfc0fd8034722ca7d9a9f5ca332fb51325815276133afca6e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies employ white-collar staff (PC 200) to whom art. 70 applies.",
+        "blind": true
+      },
+      "notes": "Arts. 70, 73, 73/1 verified verbatim, including the 2026 amendments. Art. 31 §§ 3/1 and 4 (same Act, cross-referenced to art. 70) missing. Negative scenario: a bediende on a contract under three months falls under art. 71, not art. 70."
+    },
+    {
+      "propositionId": "lk-1a1f621d-3936-4d87-bfbd-9c18ed0e2049",
+      "inputSha256": "c83fade4cf993a4649766083677963d5ad0a86dd2ffc719a7e7b7a12411b4b92",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 19 December 2025 (W 2025-12-19/20), not archived"],
+      "attestation": {
+        "propositionSha256": "c83fade4cf993a4649766083677963d5ad0a86dd2ffc719a7e7b7a12411b4b92",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies employ manual workers (PC 124) whose guaranteed wage follows art. 52.",
+        "blind": true
+      },
+      "notes": "Art. 52 § 2 verified verbatim; eight weeks inserted by W 2025-12-19/20 art. 37, in force 1 January 2026; transitional rules not archived, as the limitation states. Negative scenario: a new incapacity after the eight weeks reopens the guaranteed wage."
+    },
+    {
+      "propositionId": "lk-1a8ff38e-abec-443a-af85-2af7d5816c8f",
+      "inputSha256": "37de75f7421ff91a09d22bef88e95944ab5d843a5c0c2bbde0fa6078a43a36bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 37/2 is the general scale, but other articles of the same section cap or shorten it and are not mentioned (the limitation only lists 37/6-37/9 as unread): art. 37/6 (employer notice at most 26 weeks when dismissal ends the contract from the month after the legal pension age), art. 37/11 (reduction to at least 26 weeks for SWT in recognised companies in difficulty or restructuring) and art. 37/5 (seven days employee notice in re-employment programmes). The § 1/1 cap of 52 weeks also derogates only from § 1 (employer notice).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add exceptions for arts. 37/6, 37/11 and 37/5 with quotes from the archived Act of 3 July 1978, and state that the 52-week cap applies to employer notice only."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8f90bb5e16cc97e4971b681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e1b75796fc2a909e390ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-338c65a89b82c464c2010fef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f301fb5cb41c4ecdc16a91e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b57cc5ba3d42dee95cfef2d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5924b8ff13a9595089b4c1ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1c66ca599918dddd4a37320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f6ddfbd2569525680e0a833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3c8f9a36e52ed883cc9a477",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed6a3e11f7bc9913bb85ce6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e2f9c5b1f177cf11446d2bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd43189223350b647dbfd44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-230115811614637416317aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da7cae447e3176d6d4514e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cee909f21de8182fbac08cee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-127dbfd51e6ad65aef7922ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-143605cc87fbda2795384171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edf99391c00c44c565054b5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47141779587a13949be5ac3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-259cbe16b268befac66c9bd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121cac168b882ef0e255ed53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685c522352731d4143c80b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d493570f69d3307b88bc988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-550aad9ed9b25c6984267dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05a8188a9f5958e25e091162",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32fa47e567caad6a41a17bc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bee939b0777ada28605c66b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3a8d9bc83da0e0a96e7d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb95eb4300233878edb21057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1dd34612dd5edbcf79a246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b5533515547a569f75a1064",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e0a478e383b35ce0a15cdba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "37de75f7421ff91a09d22bef88e95944ab5d843a5c0c2bbde0fa6078a43a36bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to all employers and employees under the Act of 3 July 1978, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 37/2 current text, the Acts of 3 June 2026 (arts. 2-6), 26 March 2018 (arts. 2-4) and 26 December 2013 (arts. 3, 67-69, 110) verified; timing statements accurate. Negative scenario: a contract that started before 1 August 2026 keeps the 2018 employer rows below six months."
+    },
+    {
+      "propositionId": "lk-228eea22-b377-41e6-b6d4-39a5ade3e5bb",
+      "inputSha256": "ce89245cbbf059b57efdc79447c74671ffff80ae82a72adc841898455fbc6141",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-354bc3dccc765e119321e06d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b3837cb3dd4e79bc1fdbf9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df73f9204aecc11cc2c469bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa025020104bb5b9697c95c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e3fe1de06796c2fbc7a4c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bf5409d86120884f90aaa59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NAR collective agreement of 12 February 1970 on the non-competition derogation clause, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "ce89245cbbf059b57efdc79447c74671ffff80ae82a72adc841898455fbc6141",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers with international activity or a research department could use the derogation clause for white-collar employees.",
+        "blind": true
+      },
+      "notes": "Art. 86 and art. 65 § 2 verified verbatim. The derogation covers only the first-six-months and employer-without-urgent-reason limbs of the ninth paragraph, not termination by the employee for urgent reason, as the record states. CAO of 12 February 1970 not read, as stated. Negative scenario: an undertaking with neither international activity nor its own research department cannot use it."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

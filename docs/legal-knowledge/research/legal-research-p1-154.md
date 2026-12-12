@@ -2,12 +2,42 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-529c4253787a4ababe1c1564`
+Batch identity: `rb-c89a5469206668be9150b1bf`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-8644bfb9c7a79e73f1eb8ebc0d20cba6
+
+- Source: [chamber-doc-56-1094-001](../generated/sources/chamber-doc-56-1094-001.md)
+- Archived SHA-256: `d7b1c467d24bafd1a254b8d0250b17868b9fdf4eac093c65b2aac2370bc20511`
+- Authority: PARLIAMENTARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 93
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-fe60b8a632dbaa9be1a25bf9`
+- `p-72bef98fe5b17aeabbfafcf8`
+- `p-d41146fd005fc63f67c3055f`
+- `p-8a501e7719d68ca4401fe688`
+- `p-db045364143681d5b96c7531`
+- `p-acf1e4193d95be5c750d2d55`
+- `p-cf9c0389aa44d70408f436d4`
+- `p-ca365c0bc5fe70150a803c04`
+- `p-ada7a72773f554ed49d3afd0`
+- `p-93424bad3f61d6d2a00dc467`
+- `p-5712723ecb487d075f9623bc`
+- `p-29114c00d5b82c947ef96e15`
+- `p-e337f16a6da588cf3c07046d`
+- `p-8adbcf168ccb3489e18c785c`
+- `p-a0027729a55f12982a8cf50e`
+- `p-14a808c27a97ca802a91c47a`
+- `p-84e7e7ba59e70752d162d7ed`
+- `p-7aa7f31ba98c3ab1ce802378`
+- `p-ee113ab3fb14fec903a4ebc9`
+- `p-70342453450d622978aec6bd`
 
 ## rq-1954a3c37b33a7a2ecaccbb3cb8c4f4b
 
@@ -208,15 +238,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-c35789d6576604266c7d7b47`
 - `p-f27aa50910b9d99a35c56cfe`
 - `p-7304426885470ac1009ad8c2`
-
-## rq-09f1d6452025c7b0a129f398dc0ee9a1
-
-- Source: [circular-2026-c-40-overtime-road-rail-works](../generated/sources/circular-2026-c-40-overtime-road-rail-works.md)
-- Archived SHA-256: `972c55af279d12d7daf5200e38826afa3e171f9cb6dc8dcfdc9ad1a2dee84dfe`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 23
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5adc2d9a0d53cde05d68883c`
-- `p-7a56daa227e6d3e526c3a917`

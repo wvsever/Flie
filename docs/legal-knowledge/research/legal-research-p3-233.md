@@ -2,12 +2,44 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-9d79a9be2946c7adfb4050e6`
+Batch identity: `rb-f77f5a60f8e334a0665c5d7d`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-27ac4d2ae006adda473ae4dbbf2346c1
+
+- Source: [pc124-cao-2022-01-20-worker-categories-amendment](../generated/sources/pc124-cao-2022-01-20-worker-categories-amendment.md)
+- Archived SHA-256: `ece5b458602a352fdbba8a21d5df1f6c53daaaabd5a7abc517bf9109b4b34b65`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 4; candidate signals: 11
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f6c60f3a2beb59dcc0209e3a`
+- `p-b18ca4e4ddac948d4ebb0655`
+- `p-9275227a0b851ddee03343ee`
+- `p-30efff3526f54986a3bf4401`
+
+## rq-f75f7d4fc809c22f1a41e3016758a762
+
+- Source: [pc124-cao-2023-06-26-application-procedures](../generated/sources/pc124-cao-2023-06-26-application-procedures.md)
+- Archived SHA-256: `1924dc0c788d554222de646e6a89e039b16f4c9edffb2cd2312705983f0eb27d`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 8; candidate signals: 24
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3eae770f883496a337f9fa58`
+- `p-1994aa75d9ba464242047ef3`
+- `p-66943c57533b40a202509e22`
+- `p-43f477dbe29019a43d829cc1`
+- `p-a89ab616474235667c681d0f`
+- `p-38991f8b75179afd868cda7b`
+- `p-df651b8daadd7f622e7e1b2c`
+- `p-89e790a1c8a5c3705720d921`
 
 ## rq-6d4210b80caf9de4d02f8bf923bab1f5
 
@@ -138,42 +170,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-bbb2d0c5714f3d927b963c99`
 - `p-b01f81f600a88d1dd63df66f`
-
-## rq-45fc6e5ba57dd80cd53dd47a9510a6e7
-
-- Source: [pc124-cao-2026-03-19-landing-job-supplementary-allowance](../generated/sources/pc124-cao-2026-03-19-landing-job-supplementary-allowance.md)
-- Archived SHA-256: `509c09c81afef957613a6e5f4d02dd2dcc7e4ac74fbef3d8078537027584bd70`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 6; candidate signals: 17
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bba252cf242b79ed7c9b257b`
-- `p-e4fabfbe5608ffb3d3521b58`
-- `p-b0a17ac7c210afae74db9eb2`
-- `p-a9f767263e28c9ba3a9078f0`
-- `p-5f4cdcb705a17aaa2371d341`
-- `p-67ac9282e9a8a8bfb5e90464`
-
-## rq-e478089368fb126be9ef7ac9e4fb6ceb
-
-- Source: [pc124-cao-2026-03-19-meal-vouchers](../generated/sources/pc124-cao-2026-03-19-meal-vouchers.md)
-- Archived SHA-256: `3e1442dfc22e0a858d9633169863af4b34865d068dda684cbc09f0b01e225077`
-- Authority: CAO; extraction: EXTRACTED_WITH_GAPS
-- Passages: 13; candidate signals: 33
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4b091c15fbf32185936574f9`
-- `p-647fbb9024f784c915911cd3`
-- `p-7e80f050e6ad9a880abbbc8a`
-- `p-a4fd1b67dcd01494d04ce7e4`
-- `p-3169ff258316071802e97679`
-- `p-e2b0cecbc9d40bee63c5528b`
-- `p-4d719739a1eabff1dd6727d8`
-- `p-559bf6feb6948fef60e617d7`
-- `p-482492785ca466ae1b2483d9`
-- `p-d3e370e0832184cbfe16a758`
-- `p-87c98342b93d743b467cc51a`
-- `p-ede5a0255c31b9a7998f1d27`
-- `p-070263b7ddaf80b02f649dce`

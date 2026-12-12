@@ -2,12 +2,111 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-25eb9e68b82e2c2309b5cdb1`
+Batch identity: `rb-9f333947fb669311d7eb4582`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-52b4aa710ab45ae3aa7fb069d2e19d22
+
+- Source: [klip-amendment-decree-2014-01-17](../generated/sources/klip-amendment-decree-2014-01-17.md)
+- Archived SHA-256: `38b5851ed93f8e682a193bc7cdff541c418febd1143985928135653542f9605f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 7
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1b96f3a95dd53294d54c5f8f`
+- `p-cc6ce89586378b3f9328ae2f`
+- `p-bce1f2d7cd90754097f5cc21`
+
+## rq-d1eaccb7892b145bbd0d216f9facb1fc
+
+- Source: [brugel-decision-380-2026-electricity-technical-regulation-amendment](../generated/sources/brugel-decision-380-2026-electricity-technical-regulation-amendment.md)
+- Archived SHA-256: `e51326a0eca7efcb1302cadbe1dc225746f14dd69e1c8acb1cae113be453d545`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 6
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-543c8c9a89eead8dfaf89d7c`
+- `p-d197ff49d3bc1aa2ae7fbd4a`
+
+## rq-0fe728a2b20b91ef35d484254b925c93
+
+- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
+- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 6; candidate signals: 33
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-372163911c020c7991229f40`
+- `p-90c10b27776f6fa72081e508`
+- `p-7b84b3cd5a27622eec7ab787`
+- `p-6a370b099e886d2d8ab944de`
+- `p-337d993a05a539b3f4f42afd`
+- `p-2d07c40a0999b83cc2c50007`
+
+## rq-38b2656061dd349c1fe38ca8dc543015
+
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 2; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-8bfe5c36724ad7fa8603e7e6`
+- `p-31a7fb87cb0a9bbb365874dc`
+
+## rq-eb8c41e166c74bc4e3d88e8811b3cf2c
+
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b8545803be2e2e2d93007b11`
+
+## rq-48ea7fd1421cd21afad3173793b4e1c0
+
+- Source: [brussels-pesticides-ordinance-2013-06-20](../generated/sources/brussels-pesticides-ordinance-2013-06-20.md)
+- Archived SHA-256: `1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 7
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6a6d9eca9c5cf9649730bca8`
+
+## rq-eb0fac3171dd2018f338a2f85300377b
+
+- Source: [brussels-plant-protection-low-risk-decree-2024-06-06](../generated/sources/brussels-plant-protection-low-risk-decree-2024-06-06.md)
+- Archived SHA-256: `4488f5549bb6663dacfe97afff04761325003f12d5926f7d6d77d52bbd384659`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3b9b9a2d18feb320c241ce6e`
+
+## rq-bea4d1fc85e521af38a585a9648c580b
+
+- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
+- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-23b2f8556e882445f7bc6e7c`
 
 ## rq-fb4788143aa147b13208ad77b15595f7
 
@@ -51,120 +150,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-e9c234ddd648654f587c0394`
 - `p-7dd15203ea72318766a00186`
 - `p-fa1976f00019af4d83df6bbf`
-
-## rq-fb1c67470b76d1335b181a929ec4a205
-
-- Source: [flemish-air-quality-decree-2026-10-01](../generated/sources/flemish-air-quality-decree-2026-10-01.md)
-- Archived SHA-256: `858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 29
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-712dcd836383d76b0d352f98`
-- `p-4b18e9d489827b4703a65f01`
-- `p-46c5ba0a96e71c508c338dfd`
-- `p-327f641797c45e5cadf21b1d`
-- `p-062dfbc7f33743a736bb0795`
-- `p-5b2c3b156f2605c7c7e2375f`
-- `p-2f13f8a661ccd7aae52052eb`
-- `p-92e3741ea1232a3df84ed25d`
-- `p-c2f6075221ea05712be4e262`
-- `p-135d9f8b8f8d35ddd29f1a69`
-- `p-42b2f555c08d27481ee229ff`
-
-## rq-e66587560c59b48bb3b915697b1d24b8
-
-- Source: [flemish-central-heating-annex-iii-forms-gazette-2019-09-26](../generated/sources/flemish-central-heating-annex-iii-forms-gazette-2019-09-26.md)
-- Archived SHA-256: `bca0258682194bad274e8a90b1572c4e90d0bafb69483751b0718962edda365d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-afd75b6d2f2e6ada66086083`
-- `p-bdb4fc0e0c2e058f0b3206f1`
-
-## rq-d3564b980530c921bd53614266699ac2
-
-- Source: [flemish-dabm-amendment-decree-2026-07-10](../generated/sources/flemish-dabm-amendment-decree-2026-07-10.md)
-- Archived SHA-256: `71ef950fe5944597fb5fc427ea245bc718aa00d5ba0501303580bbbcc5a6b6eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 41
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-c43891357d10d412081fb1e8`
-- `p-1e61df1bab9a97b678c2c249`
-- `p-8d406cff1cdef8f3bbb9c89b`
-- `p-2b622b2ab110673c3513fff6`
-- `p-8fa11bc8dae3ce2778ed97b2`
-- `p-1d8f21de685001205e680053`
-- `p-0c5a3b9fdcf7a3852a9c904e`
-- `p-b1e0541650cf52650e355600`
-- `p-bd9fe53fc1227ff4669d68fd`
-
-## rq-152d769aa7e2a06bdd9c2b3b06bfa7dd
-
-- Source: [flemish-dabm-decree-1995](../generated/sources/flemish-dabm-decree-1995.md)
-- Archived SHA-256: `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-7fec92c26f1e729918c1526d`
-- `p-be7a1e24d78fe1f120667d4f`
-- `p-f4ba2f8ab6bf7f150d2d7fd6`
-- `p-6130cb0bf16b3b3756a8c3b8`
-
-## rq-2635c7fc8f3e1980ccbb71ef88e6e4b6
-
-- Source: [flemish-energy-climate-amending-decree-2026-05-29](../generated/sources/flemish-energy-climate-amending-decree-2026-05-29.md)
-- Archived SHA-256: `94f1095305cf3205a94d228de506f6a17b29da9e556799f6eb742bf866a8e45c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 22
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-7a5dfcd6d7f52005ea38504e`
-- `p-0002f7ed10c1aaa83651d7a7`
-- `p-a522b75c90a01e762e67856d`
-- `p-cefacaada930cd3bad7bd654`
-- `p-0428e1a663daad82eb7d1c1c`
-
-## rq-687f5e3377084ee9074be2eef0937f47
-
-- Source: [flemish-energy-premiums-amendment-ministerial-decree-2022-06-29](../generated/sources/flemish-energy-premiums-amendment-ministerial-decree-2022-06-29.md)
-- Archived SHA-256: `1ac80faf9713e797fb43f16fee02733aaacd5a2723763735aae372204724bbb5`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ca3fef81b36fd9c4a2fefb73`
-- `p-7e14b71596794f6b0433150d`
-- `p-9949d349e59fe04799a2a6ab`
-
-## rq-4a0aed4c02959fc762d87035f3ad0395
-
-- Source: [flemish-energy-premiums-amendment-ministerial-decree-2024-04-15](../generated/sources/flemish-energy-premiums-amendment-ministerial-decree-2024-04-15.md)
-- Archived SHA-256: `57af1f125b288b23c0c5944376955cdc947b1e62b702bfd1745d2494e429a754`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-772c389fe582a66454468c14`
-- `p-3fcb11d03e76e14679ede163`
-
-## rq-c5ce3faa2959cf32a6c9b26e1e0952bc
-
-- Source: [flemish-energy-premiums-ministerial-decree-2022-05-20-last-version](../generated/sources/flemish-energy-premiums-ministerial-decree-2022-05-20-last-version.md)
-- Archived SHA-256: `ebda88fcfd0615e448b80530b068bf641b902379490c0b601969a694655f3fcd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8d350155e0bcd9c73caa5e71`

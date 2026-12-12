@@ -78,6 +78,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "sinds minstens 8 weken arbeidsongeschikt is."
+    },
+    {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-5489b82b46e1c1f2f1b16c14",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval van een arbeidsongeval of beroepsziekte, kan het re-integratietraject bedoeld in deze afdeling ten vroegste worden opgestart voor de werknemer die het overeengekomen werk niet kan uitoefenen, op het moment waarop de tijdelijke arbeidsongeschiktheid die voortvloeit uit dit arbeidsongeval of deze beroepsziekte een einde heeft genomen in overeenstemming met de arbeidsongevallen- en beroepsziektewetgeving."
+    },
+    {
+      "id": "e9",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-5489b82b46e1c1f2f1b16c14",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2022-09-11/03, art. 8, 020; Inwerkingtreding : 01-10-2022>"
     }
   ],
   "actor": {
@@ -94,7 +114,12 @@
       "evidenceIds": ["e4", "e5"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Where the incapacity results from a work accident or an occupational disease, the reintegration pathway can start at the earliest when the temporary incapacity resulting from that accident or disease has ended under the work-accident and occupational-disease legislation (Code art. I.4-72, third paragraph, inserted by the royal decree of 11 September 2022, in force 1 October 2022). The text read does not say how this affects the six-month request of § 1/1 or the 8-week work-potential assessment, which is not itself a pathway.",
+      "evidenceIds": ["e8", "e9"]
+    }
+  ],
   "timing": [
     {
       "text": "Paragraphs 1 and 1/1 as amended by the royal decree of 17 December 2025, in force 1 January 2026.",
@@ -110,7 +135,9 @@
   "limitations": [
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
     "How 'twenty or more workers' is counted is not stated in this passage. Whether the 8-week assessment request has its own deadline was not found in the text read. Relevance to Flie: absence records could flag 8 weeks and 6 months of continuous incapacity for the office, without medical content.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Transitional application of § 1/1 is unknown: the royal decree of 17 December 2025 that inserted it (in force 1 January 2026) is not archived, so whether the 8-week assessment and the six-month request apply to incapacity that began before 1 January 2026 was not verified. For incapacity resulting from a work accident or occupational disease, a six-month flag in Flie can only be informational.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "LR5 improvement 2026-12-10: added the exception of Code art. I.4-72, third paragraph (pathway after a work accident or occupational disease starts at the earliest when the temporary incapacity under that legislation has ended; evidence e8, e9) and a limitation that transitional application of § 1/1 is unknown."
   ],
   "secondOpinions": [
     {
@@ -120,14 +147,5 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "bd4ea293e874df9bbac7a8a02a2ef2eefed27c57849cb7669c1c10bb5d731b59",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Code art. I.4-73, paragraphs 1 to 2 read; the request after 8 weeks, the option ('kan') for every employer and the duty for twenty or more workers within six months match, in force 1 January 2026. It applies to employers with long-term absent workers."
-  }
+  "review": null
 }

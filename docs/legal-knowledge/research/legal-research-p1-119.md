@@ -2,15 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-e471f9e28fcec7dfbccaff5f`
+Batch identity: `rb-faf6dfcfe57d33d68520cd8f`
 Packages: 10. Research priority: Actionable signals.
-
-**Historical assignment: 9 current packages; 1 retired IDs.**
-Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-da7420e533de7b8ebf44f907aa8d9e11
 
@@ -282,14 +279,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-33dd75d090ba04e39acf18c1`
 - `p-681496ae9ae30fe1205de632`
 
-## rq-db4d3e2aafe2eec4bac9c06358096713
-
-**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
+## rq-7df9ced1ab5b401ef7e87df8cd573cec
 
 - Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
 - Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 79
+- Passages: 20; candidate signals: 94
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
@@ -308,3 +303,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-c7f18f3eb38ae45e394bd261`
 - `p-8c4d49dc9b4d69836b47340a`
 - `p-42d024095c1cc18de079bb61`
+- `p-6d955d3584cc4089099da71b`
+- `p-19aa25575514da274509c9ed`
+- `p-f0c3cf2cb64699e4abbddfbc`
+- `p-908970bf4fd96f31d94fb0d6`
+- `p-93c278d4fe9a7977706a4084`

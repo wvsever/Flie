@@ -2,302 +2,209 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-61295e95edbc220fb5aa2249`
+Batch identity: `rb-2c69e6177c4b19c2da170065`
 Packages: 10. Research priority: Actionable signals.
 
-Product relevance: Contracts, liability insurance, public procurement and contractor recognition.
+Product relevance: Structured invoicing, VAT, payment terms and price revision; Contracts, liability insurance, public procurement and contractor recognition.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-e1a8aea2ebe712f2142bd66727cd7c14
+## rq-8f130de71007fea641c39d411a45e7ca
 
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Source: [various-fiscal-provisions-act-2022-12-21](../generated/sources/various-fiscal-provisions-act-2022-12-21.md)
+- Archived SHA-256: `86b3733accffb37da4a7748a075bc7b3636e17d6725c9d5f99a9bb04485cb32a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 88
+- Passages: 18; candidate signals: 103
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-09d4768f0e7d44a2ce2b7965`
-- `p-7e3b8c2acc112715b69d320d`
-- `p-64b290fc0c62084df8fa8a67`
-- `p-efbe7697bb3e4e026bddb59b`
-- `p-351f92c1e3f526e24fbc3238`
-- `p-001ed3f842bf515b4c8a9515`
-- `p-6ea71b761d51c1e370a3d0d0`
-- `p-120d471b3cebf79da3a0886b`
-- `p-ffcb9cfa0097cb5eecf83e19`
-- `p-8f1e1a90bbabed3654d296ac`
-- `p-f887ff5e8993853a6ded19e1`
-- `p-558f45c8982da0e896bf2c75`
-- `p-d6a7e4efb9c41698ea67a836`
-- `p-bcb88c2d59e42c4ac86a0bca`
-- `p-192d808ca745b0c4706b5b08`
-- `p-552e2b0f3068709d0ce9e77e`
-- `p-3b7ca74810ac7c63ea25148e`
-- `p-8275e343a24204ee65edf0b4`
-- `p-c8751efddf98a2ae60a79ee7`
-- `p-a45b6c5197432dda2f1bfa26`
+- `p-0d9e5809a3f099b58bc8b08c`
+- `p-1fb15ca267b160c6ffc1614a`
+- `p-0d2434ea7b198daaa6aa7195`
+- `p-9791d56bb1dd98deddf0677e`
+- `p-0ba00c7a448c62d648410ff1`
+- `p-b9c6b424362819c66bdb1567`
+- `p-c1b6b6a1d6ed133f3572587e`
+- `p-fd013e90541c65362bbc7395`
+- `p-8be10e2d2f8f9300c7967a8a`
+- `p-1374bd3160b519e8a7979646`
+- `p-221154aa8212db808fa07bda`
+- `p-dbdd2097101ea7682d2a7025`
+- `p-63a8f38fb3a3862818af616b`
+- `p-8372d83b92f0043716aaea41`
+- `p-e2e31f1e4129603e6a8bb4dd`
+- `p-04fcb28fae640e6d882827b1`
+- `p-165fcfed7f05cb46b7aaf8ae`
+- `p-ee08849bfbd0ee5732adca32`
 
-## rq-543d0ba91f43675e2ef4d9c7be161293
+## rq-3fa95eacc0ca7a7ad5f54d59d10f2a6d
 
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Source: [various-fiscal-provisions-act-2023-07-31](../generated/sources/various-fiscal-provisions-act-2023-07-31.md)
+- Archived SHA-256: `3935a7119c4eb55ffe2f1adbd4af07b16a48cdea0208f4229dd4bc3f24ae6ca4`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 100
+- Passages: 6; candidate signals: 19
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7e1eff995420e17f4edc2de4`
-- `p-f83a5ffc4f008b41a1c90a60`
-- `p-7a6abbe490de4472c5592da8`
-- `p-3fcf0ecd5529ef9c9db6d5db`
-- `p-6503e330f660f2f9672f0439`
-- `p-e007068f5693bd9acf58c3ab`
-- `p-70892b4281a5390678168990`
-- `p-f0c15bc1e16f582291251d72`
-- `p-9ee1e7ac225c7e777663464c`
-- `p-92d13c4c80ce6eb8e79bd5c4`
-- `p-aec265eeedadec7d6e0ca1bf`
-- `p-6f9d89cebf05e9cd6d1ed1c2`
-- `p-32a6f7741d143511f5869b2f`
-- `p-1e2472f6449727724a0f92d9`
-- `p-3e020e9246d73532d5aa7a5f`
-- `p-fdf16eb5138a13f1a6b9b87a`
-- `p-d9f5a5b765ecb7394c2e5e14`
-- `p-090569e22b364bda5a499fc2`
-- `p-aa93c6c1a929c1ab3fc2a51e`
-- `p-03f27a4069d75891ca333e8a`
+- `p-c169c767f1e74eb754659546`
+- `p-4408e20055a9a63c9837495d`
+- `p-3b595217ebeb37131ab1659e`
+- `p-9df8c1fadb777c43f9a589d7`
+- `p-347bda395d0ecbd32ecf9078`
+- `p-b79eecb03f7b13eee6476bb9`
 
-## rq-c14fcac7115c44960e9510f209be0d31
+## rq-110bdd8a4c1b71ebc1c53982e705f3b3
 
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Source: [various-fiscal-provisions-act-2026-02-10](../generated/sources/various-fiscal-provisions-act-2026-02-10.md)
+- Archived SHA-256: `5aa080be6cdb28392a4e7d1f0dcdda25f4d5f54a95dfd3d1b8bc80976e739034`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 96
+- Passages: 11; candidate signals: 63
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-aef13f29d4e06ee3940a841a`
-- `p-6cfa39dc41e3f81151c43f23`
-- `p-06200130a8e28d20f6093f25`
-- `p-25784563062b67d58249dcba`
-- `p-d4098faa31547e11ba4b77cc`
-- `p-b568078a589d4cbd37dfe5b2`
-- `p-200625df7361f1f12058aafd`
-- `p-65ebdaf484d626a18e1ae296`
-- `p-41feed74726f6e6ab9773faf`
-- `p-1b2d8b7bf18c2a3b8fd88956`
-- `p-4428b637bd343b3781bc2080`
-- `p-fa10cf367f835c8c8287ca55`
-- `p-b4cbba53c490e971c98f61a8`
-- `p-b7bab2a043054632a8bf9f5f`
-- `p-658e3a63b859b4f95e50de59`
-- `p-a544b0f318bae568739e5fcd`
-- `p-0975770c0bcf7d8d8619425a`
-- `p-aef330c6708b3b964505f77c`
-- `p-3e73491b36550f999512661c`
-- `p-c2394f7d41549179996835cd`
+- `p-23dc1d024ba9f963fbb6bf41`
+- `p-02b4c0eeaf5af7740b71ebb3`
+- `p-d13392f9b0e69cd173fd4a4b`
+- `p-c6908d440edb08a544640ae3`
+- `p-563df601f02c9b2c78717f58`
+- `p-ab6759248c8eab51632da036`
+- `p-8aa6d1345de630f7de00e4de`
+- `p-d290849426d5773018517fa4`
+- `p-d82bff811c87c3cfe1073acb`
+- `p-0a94ea750d7587eab7351c81`
+- `p-11cc97f496b772ab84fd1b2c`
 
-## rq-5bb4f238487577536c2bfe2ad9b6206e
+## rq-67ec25b689db17f4aa73fcc04c755283
 
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 90
+- Source: [vat-circular-2019-c-19-work-in-immovable-property](../generated/sources/vat-circular-2019-c-19-work-in-immovable-property.md)
+- Archived SHA-256: `d9580991e26e8246cf793cb8bbfc628786a8fcee5a289c7166d019ca81addda1`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 321
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1c36bd65f56b84144fed0294`
-- `p-4dab62561b6c58ca8b8de1f5`
-- `p-75ea3212956a9ed9aa0a7e9b`
-- `p-bd5f373e33eabc4f9caef8d0`
-- `p-9f3d2d98d91bc5050790b0f1`
-- `p-57695506805b9d8b040ff2cb`
-- `p-772864559dcc6b22177ee72b`
-- `p-9e0e4973539a10ebba7669e1`
-- `p-a60ebaffdda59f791cd120f8`
-- `p-88cfdbfaa7eca20c191e71b8`
-- `p-73667d5a3d3a171b3a549bd4`
-- `p-941a58fa8f22181e55549343`
-- `p-dac512cf20ab67125abf2732`
-- `p-6c824e344b4dc02f70466e3c`
-- `p-84e372a74128eb3d2f59f184`
-- `p-f42df9ee404b357a8358fa82`
-- `p-708e1e60664d016de0bed1ba`
-- `p-0b63e8378eb30ef560d88a79`
-- `p-29cfa9b3d72ff186bbf1b324`
-- `p-e86d2729bc6693acf4c7786a`
+- `p-546f0bb94a6884bd16de2eee`
+- `p-5ad50f66c727a50e1a13a94a`
+- `p-b2bf224d8c9bf694ca49944b`
+- `p-d92bee9d38de43cd8c624de7`
+- `p-c9b468cea35c38d11b0e4ef8`
+- `p-8e9c06d065deec2b6454e53a`
+- `p-c508dfe38fc080c19a03133b`
+- `p-2bacd54b3fe27bc9c15c672b`
+- `p-de919952b900dc37181d7746`
+- `p-f23d736a2990ce9b98c912b8`
+- `p-d669e989cf27a36a4eb33cbc`
+- `p-0af4f183207367b386a5c175`
+- `p-fb8dd7ccc5f28b2b4d15d68d`
+- `p-946f424089ff6097168d4de9`
+- `p-9e4e3ee57598ba58bc8eae57`
+- `p-2d33584418fe9fe310774d66`
+- `p-8e64a1ea411d392e22a7cff3`
+- `p-9d28062cad9ce62500472bff`
+- `p-adfeb7c4dcaf42df37dc7adc`
+- `p-2d0d9932aeb4939926e163cc`
 
-## rq-47b81c1a3bbb5a0b3a35b99767a2306f
+## rq-19488c20f2fad262e73c70d5ffea9c94
 
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 120
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2536083fc1c8e4e02b5134c2`
-- `p-5bda3a5a19bab595ce00cab2`
-- `p-73b255808d6965958f72c4d1`
-- `p-311e0c496af70e8dda58a6ff`
-- `p-b51bbb1fc54dd8be1e1ee119`
-- `p-f2e37936eda1597f55b9f5be`
-- `p-f1a4fdd3195de42b6845cf27`
-- `p-2d8c1687fa5cb61f0ff3afe6`
-- `p-cb9d49da5b83691a1d0462c6`
-- `p-b1d99ae07813cacfca9c11a7`
-- `p-e424a23e710281752df5e29a`
-- `p-f851ba82a1eaf994c0cc642a`
-- `p-8c2e254cd11e41ac3f710c4a`
-- `p-57780bbf97434cadf0261cc1`
-- `p-7a5831a96755687c9d6298e6`
-- `p-574486d68608f88710d7253c`
-- `p-572ba7edf5640a07f8352e7e`
-- `p-4845a401e43923c38f2d6a6a`
-- `p-aab40c59fc346eef1cdde755`
-- `p-799a6eeedeb1dda4d3f6f48b`
-
-## rq-056002e789a7b5d96719ce80983dd615
-
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 173
+- Source: [vat-circular-2019-c-19-work-in-immovable-property](../generated/sources/vat-circular-2019-c-19-work-in-immovable-property.md)
+- Archived SHA-256: `d9580991e26e8246cf793cb8bbfc628786a8fcee5a289c7166d019ca81addda1`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 5; candidate signals: 84
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c8ebeeda0fa40f042a40ba44`
-- `p-c25fcad5d3d2739270377e89`
-- `p-afe681314d6ed52e1e09b38d`
-- `p-3415555053e420e2f262349c`
-- `p-870fd53902ca069baad3a08e`
-- `p-9d134a8f192c08d8a579f9d6`
-- `p-e70a94cd8c175777efbc0e85`
-- `p-ad56b8956771b88bc9589b23`
-- `p-633d71573a76bb1f4490e591`
-- `p-1124f741467d39ca33eada99`
-- `p-60edd46ece592a00f963579d`
-- `p-4534acd73f192a5593176ecf`
-- `p-70923d3076d5eea8abf89dbc`
-- `p-f62818e7a0295dafacca5df9`
-- `p-f145bb8825d2dba846bf7115`
-- `p-7efced0e0d5fdd3b0b295a21`
-- `p-f48ba6adb98ee2f1f6205085`
-- `p-643e2f341f0f40349c8d5001`
-- `p-3c36ffd47787f882ffbf979b`
-- `p-3da8acf7b6e4d9d35c1baf0c`
+- `p-46d1be69bfed835b15fa12d2`
+- `p-1fa79a8e2ebd7e025a098e82`
+- `p-49dfdd2c9d0e16be689fed5f`
+- `p-761c6b36b81f7a4f418325df`
+- `p-d91a4bd8ef894217ce91cf4b`
 
-## rq-d29bf3b653b8334097b27a623d844eda
+## rq-25a654c47c88003760a3e9dc516331d6
 
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 203
+- Source: [vat-circular-2025-c-2](../generated/sources/vat-circular-2025-c-2.md)
+- Archived SHA-256: `9e71e29636fd2096275a0a5888a65422078371bf30617673f6cd757b19699871`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 13
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b200f83299dd88ae6d49d114`
-- `p-d72f6d231b619f4fe2e37e31`
-- `p-9afd47259458f0f20255507e`
-- `p-1e49976e68b1b063fe18e5da`
-- `p-32100e54ac5e3244cc2555c4`
-- `p-fda3c95f7d09808cbf4c51a4`
-- `p-ce13dcbc3668c98c36497631`
-- `p-50dd27c2643579a17c7af648`
-- `p-e2081309ab63a9239856e193`
-- `p-418155683865549b453a2a0a`
-- `p-cb114409da4e016287eca96c`
-- `p-7961d1fd038bbd7ec7c29a1a`
-- `p-4d8dd702618f4fbdadb56ca9`
-- `p-285b06f203d04275b5b8ea53`
-- `p-1a38acd71a44579d09504d69`
-- `p-6a4ab22200979721da585434`
-- `p-130059fe95b7c2307f1cf725`
-- `p-62143f38fe0de116df03dd4d`
-- `p-51166e0324db2e040bd3b5df`
-- `p-cddd2954015237bfff49c016`
+- `p-54adcc0dc17840640a0982b6`
+- `p-06a4128360d2b22fa20d814c`
 
-## rq-fbb1a9951d271525ff8796cf22e8f731
+## rq-42de48ffe894aa003df0a11139a85699
 
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 184
+- Source: [vat-circular-2025-c-44](../generated/sources/vat-circular-2025-c-44.md)
+- Archived SHA-256: `5590ac0a6cef78caf0d24b2773e1812af9a57ec7673d26ec490e81c6f7187e8c`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 26
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-aa5875cab9707d8ff11d41dd`
-- `p-895fc6d2fc7b342d7e683441`
-- `p-bcd7fdb35ca825ba9591ac02`
-- `p-eca7cc732f4105f8fce6de95`
-- `p-3335726f728d0c0070487354`
-- `p-07d34530eaa894a990693fbd`
-- `p-7ac9b0da702e3b5cd7378c7b`
-- `p-ebffc768ab0b6e3578e65d08`
-- `p-333a98d54e47fefe4522c3df`
-- `p-8b34febbe23af58bbc3ab0c9`
-- `p-584ab2c71d11ade6c560de6a`
-- `p-17520f2b328ee3c54ef64610`
-- `p-6a7f3ca9095a12d881e18336`
-- `p-52947738d51360a71bda2d97`
-- `p-3d69bb1d152f0405deca16a4`
-- `p-5199e58ddb0cd60620e364f5`
-- `p-59407ae0f64764d984861ad6`
-- `p-596b79b5c90ef70c6fb4b580`
-- `p-ea9c5062c49652e8c837465a`
-- `p-b0e41a930f5d74b4f2a1f927`
+- `p-1c48848de71b27af9e2932b8`
+- `p-824715abafdfc84628ab3336`
+- `p-97e62cdd7e416e581e7856a0`
 
-## rq-50ff2876f912b1df387ccf5560df46e9
+## rq-4eb7ec964ba94583ebe5722fa13df38d
 
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Source: [vat-code-art-19](../generated/sources/vat-code-art-19.md)
+- Archived SHA-256: `8cc09e4f8d943827b4f829d9cb932bbb3e069a390f7d29235057a3c117de7001`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 164
+- Passages: 16; candidate signals: 36
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-18315a9d38ec563a14c6cce9`
-- `p-5be9e84df7c14f5133f345e5`
-- `p-a8e2b365feceea6a99c3a989`
-- `p-d6c97716347958a818b4ba23`
-- `p-c475b9bd35deb839377c123b`
-- `p-b614ed3c8cf474911672b977`
-- `p-ebe8c0005b9e63c6c9a1811a`
-- `p-a2601d600859b25e300a07cb`
-- `p-1b6725f865ad75ce7425a7ce`
-- `p-4eafb79256cd250c51c4a1e6`
-- `p-1bb2ba761671c26dd1c378ef`
-- `p-ca555684adecc93e064c7f92`
-- `p-cd4c8f5d6b6504c053e04e7a`
-- `p-c702b10c55a0afa23ef8b7c3`
-- `p-64d82785cbe2da19f1d42a3b`
-- `p-b40a19617cd7c1c65ba0300b`
-- `p-bb6105403acf2a746cd4e779`
-- `p-fece4ca75ea531e5a8668d9b`
-- `p-f0d4a83ef2763a0241efc60f`
-- `p-fcefffd559589fad9729569b`
+- `p-39f9713f2bfdd74a3d68b41c`
+- `p-d540ce2de54f8ddd36a33007`
+- `p-9a19d8caee7feac6d57601db`
+- `p-67b32765eadee7b5a4e017bd`
+- `p-3cfb707f538537be77a5b125`
+- `p-f19a70d838dfb7fc68ff494e`
+- `p-8af95801b0bcbc4a3f61aa5b`
+- `p-18f77840a5ebf196de73f8be`
+- `p-caf744d0c774522eb49ec1c4`
+- `p-6c0e04e781048ac75e37b566`
+- `p-6a4550caa217967b939af972`
+- `p-23ba0ba4095b452cd69830a7`
+- `p-8f684325638bd83da9bef0d1`
+- `p-c9563c6ecfc1cf912a13c9a1`
+- `p-d9e2a9fb6ba4b9a34d4b8a4f`
+- `p-276f9e2e2c18f2a7d9a51011`
 
-## rq-085d3026f5353dc4cdfc7bfe1473e84e
+## rq-f7a61993f7799731db97e79eee749cca
 
-- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
-- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Source: [civil-code-1804-limitation-part](../generated/sources/civil-code-1804-limitation-part.md)
+- Archived SHA-256: `175f1dc833a95b357dfdc85e45be0dcaed3394805d8aba06a3075b88a799dc02`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 182
+- Passages: 18; candidate signals: 72
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-28e9064e514bc645a08ab919`
-- `p-5e7f2f0f5d522d1270bbcb18`
-- `p-e9b234809943840dc9bb03e8`
-- `p-cb0c3d201e27b7a33de6e56a`
-- `p-cbb4b0084d51c933a32ba25e`
-- `p-83473d43d2b2a1d639b3e0d0`
-- `p-9924dc815840593953f2e8cd`
-- `p-e0579ad64c1fe036f7763e6e`
-- `p-9704f416f878e65539faca5a`
-- `p-9681ab174eb7bffc48ac8d7b`
-- `p-caded5b9380ff66af53f36c0`
-- `p-51a66b0c172ab07a94019e11`
-- `p-fced056e77ccbbf469792140`
+- `p-7abf136e0818388e2abb9f11`
+- `p-55e0a066926ea037420c11d9`
+- `p-2868bf2337db04e9390b267c`
+- `p-4e44b26f2db1040ee27011e0`
+- `p-8583c33ece6d4f35e6689a59`
+- `p-49091b7ac5083976aa429143`
+- `p-b5bfff5f1df25f6f88f81407`
+- `p-005ed3b179e1028921cdc6c2`
+- `p-6f20e66bd1c021daa55dfddf`
+- `p-33492728eda9015ee5c085e8`
+- `p-222bdb51a51a8c6c9fa4c4bb`
+- `p-5a4b22e5c14848d4213f0af1`
+- `p-b83f4e7130714ece0ed84fdd`
+- `p-7c9e14e4d7b1cbaf1bd8ef72`
+- `p-525f0d22db4a76fbcc0bdb92`
+- `p-d3d854b2508c1a492591ab2a`
+- `p-0a9379ce44dc4480fb0560b3`
+- `p-5a40f213e4725ed835df6c0e`
+
+## rq-a0f45d169d2851883b66442ce611293c
+
+- Source: [civil-code-book-1-act-2022-04-28](../generated/sources/civil-code-book-1-act-2022-04-28.md)
+- Archived SHA-256: `697c5ee5ebf5cc5e1ab70bb0190928b97476bb4ffe80c9065f0555ab88bd7452`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6f565fbe28efd07f4905bf1c`

@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-49058e2603bed99db8682138",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-rF7-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "340d4a77192aad24f09cda60d1ca127d90a1415f",
+  "startedAt": "2026-12-12T00:38:15Z",
+  "completedAt": "2026-12-12T00:44:15Z",
+  "assigned": [
+    "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
+    "lk-499530af-8ce4-4c11-af76-f9bfe7da3360",
+    "lk-491b0b6b-3004-4a59-b545-ee780133495c"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6507 propositions; version-status warnings only, none for the assigned records or the six new successors"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6507 records, 483 edges: 0 errors, 4 warnings (unresolved references on unrelated records), 0 cycles; register 0 errors, 0 warnings"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
+      "inputSha256": "6a61198ffb2af91ec2fd78acf75cfdf70a1e1ab5f428daefe11da2a966a006f5",
+      "outputSha256": "a446211ff6b56e2dbd43d852f9f5141609620eb1b60d44f3110b2d72b92c1667",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record joins independently amendable requirements of annex VI.1-1: part B (preferred order of measurement methods and use of the listed European standards) and part D (content of the measurement report), plus two interpretation rules in part D, 10 of which one binds a different actor (the supervising official uses the lower confidence limit to establish an exceedance). Under the LR5 atomicity probe a distinct actor or independently amendable consequence gets its own record; the official's rule is placed in 'conditions' of an employer obligation, which it is not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "proposedCorrection": "Retain this record as SPLIT and create successors: (a) part B choice of method and European standards (employer/measurer, 'bij voorkeur' kept); (b) part D report content items 1-11 with the employer's upper-confidence-limit rule as the condition for showing compliance; (c) the supervising official's lower-confidence-limit rule as a separate record (actor: official in charge of supervision). Keep the KB 25 May 2026 timing note and part C as uncovered in each.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against annex VI.1-1 in the archived Code (passages p-461162a8..., p-86aed881..., p-61ba6189...): part B (method order, 'bij voorkeur', European standards), part D items 1-11, and two sentences after item 10 binding respectively the employer who wants to show compliance (upper confidence limit) and the supervising official (lower limit). Split into four successors: lk-83561780 (part B), lk-928310d7 (part D report content), lk-5e887ed5 (employer's upper-limit rule, own actor/trigger rather than a condition of the report) and lk-aafab867 (supervising official's lower-limit rule, actor the official, with the 'meetonzekerheid afgetrokken' quote added). Each carries SPLIT_FROM, the 13 June 2026 timing annotation and the uncovered parts; original kept as SPLIT with successorIds. No other record cites these passages (only lk-0d5fa656, a part A limit value) and no edge pointed at the original.",
+          "resolutionEvidence": [
+            "p-461162a8f360ff127ab22a54",
+            "p-86aed881f92d52ad031b329a",
+            "p-61ba61891c816dffa450336c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d557f8372962c513911f7e82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-461162a8f360ff127ab22a54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86aed881f92d52ad031b329a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-83561780-a7ff-4453-a428-c96247d069ff",
+        "lk-928310d7-1e24-4c94-8106-ab62471439a8",
+        "lk-5e887ed5-5596-4e35-bc51-80d42f362411",
+        "lk-aafab867-67d1-4e92-8ab2-5604599019f0"
+      ]
+    },
+    {
+      "propositionId": "lk-499530af-8ce4-4c11-af76-f9bfe7da3360",
+      "inputSha256": "abad40d344e9af7957328923945930c295e767320ad06b9f6b0ea952c6785611",
+      "outputSha256": "c56af0b7e44d2728619605dea0cb2a7cee6223720aafe53b09bcdb45ea8dbb56",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. I.3-43 has two paragraphs with different actors and triggers: the first gives the outside worker an entitlement (use the host's internal procedure) triggered by believing he is the object of violence, harassment or unwanted sexual behaviour from a host worker; the second obliges the host employer to make useful contacts with the outside employer whenever individual prevention measures must be taken concerning an outside worker. The record joins them in one action with a mixed actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Mark as SPLIT into (a) the outside worker's entitlement (first paragraph) and (b) the host employer's duty to make useful contacts (second paragraph), each keeping the applicability limits (permanent work in the host's establishment; construction-site applicability unknown via art. 13 and art. 32bis, third paragraph of the Welfare Act).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. I.3-43 in the archived Code: first paragraph gives the outside worker an entitlement ('kan een beroep doen'), second paragraph obliges the host 'in wiens inrichting permanent werkzaamheden worden uitgevoerd' to make useful contacts. Split into lk-2928203b (worker's entitlement, complaint condition kept) and lk-6220d887 (host's duty). Both keep applicability PARTIAL with construction-site applicability unknown (Welfare Act arts. 13 and 32bis, third paragraph). Original kept as SPLIT; no edge pointed at it and no duplicate record cites p-1111cf0b.",
+          "resolutionEvidence": [
+            "p-1111cf0b7c6a00b9cd3dd0c9",
+            "p-09168745a720e46dc0295782",
+            "p-6263a1c24ffb720b4dcc4962"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The single condition ('Only for a worker who believes he is the object of violence, harassment or unwanted sexual behaviour ... by a host worker') is applied to the whole record, but the second paragraph's trigger is that individual prevention measures must be taken concerning a worker of an outside firm; by its words it is not limited to the complainant under the first paragraph (it is limited to the host 'in wiens inrichting permanent werkzaamheden worden uitgevoerd'). The record thus narrows the host's obligation beyond the text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e6", "e4"],
+          "proposedCorrection": "In the host-duty successor, state the trigger as 'where individual prevention measures must be taken concerning a worker of an outside firm' working permanently in the host's establishment, without the complaint condition; note as a reading that the article sits in the psychosocial-risk chapter.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "In the host-duty successor lk-6220d887 the trigger is quoted from the second paragraph ('Wanneer er individuele preventiemaatregelen moeten getroffen worden ten aanzien van een werknemer van een onderneming van buitenaf') without the complaint condition, with an explicit note that it is not limited to a complainant; the psychosocial-chapter context is recorded only as a reading in limitations. The complaint condition stays on the worker's-entitlement successor lk-2928203b only.",
+          "resolutionEvidence": ["p-1111cf0b7c6a00b9cd3dd0c9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff9a9fbbe8b5e39e7e2ad275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1111cf0b7c6a00b9cd3dd0c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-555623145705440f99c1cd7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd27312152f83e440c7424aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09168745a720e46dc0295782",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c1d31203c99b5f9b2d28e56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb4e7f7beed70527d71dfcf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6263a1c24ffb720b4dcc4962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47d32bb0be6942b3ad2b5560",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-2928203b-58d9-4d17-96a9-b917ab420c03",
+        "lk-6220d887-7001-4e2f-8b50-7bc05cb54a32"
+      ]
+    },
+    {
+      "propositionId": "lk-491b0b6b-3004-4a59-b545-ee780133495c",
+      "inputSha256": "1e09a8e4723c4aaca297ea0d9a3efa3d2c47534f8bdd7580bcdd3290922dd302",
+      "outputSha256": "bae13ac70699b8504d017456b2a1f22b56e9f9c21b5a3c5f8137a3ced01439df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "STALE_LIMITATION",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus a f1] The LR5 improvement note says items were added including 'the derogation from art. V.4-12, item 3 c (information for treating decompression sickness)'. Art. V.4-29 derogates only from art. V.4-12, second paragraph, 5 (names and functions of workers); item 3 c is a point of art. V.4-29 itself, not of art. V.4-12. The action and the EXCEPTION_TO relationship are correct; only the note is wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e12"],
+          "proposedCorrection": "Reword to: 'the derogation from art. V.4-12, second paragraph, 5; item 3 c of art. V.4-29 (information indispensable for treating decompression sickness); the oxygen, recompression-chamber, decompression-table and open-fire items and the art. V.4-30 entries added from the archived text.'",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation 4 reworded: 'the derogation from art. V.4-12, second paragraph, 5; item 3 c of art. V.4-29 (information indispensable for treating decompression sickness); ...'. Body, quotes and EXCEPTION_TO edge unchanged.",
+          "resolutionEvidence": ["e6", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus b f1] The LR5 note reads 'the derogation from art. V.4-12, item 3 c (information for treating decompression sickness), ...', which suggests a derogation relating to item 3 c. Art. V.4-29 derogates only from art. V.4-12, second paragraph, 5 (names and functions of all workers); item 3 c is art. V.4-29's own item. The record body states this correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e12"],
+          "proposedCorrection": "Reword to: 'the derogation from art. V.4-12, second paragraph, 5 and the items 2 c, 3 a-c and 3 e of art. V.4-29 and the art. V.4-30 entries added from the archived text'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same correction as f1: the note no longer ties item 3 c to art. V.4-12.",
+          "resolutionEvidence": ["e6", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-986291d3ed20205c24aecedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dadfc0f13c9e86c38338d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f9f4d430f9b852281e4f277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-748e7a6d97d07f8428ee9b87",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    }
+  ],
+  "notes": "Splits verified against the archived Justel Code (annex VI.1-1 parts B and D; art. I.3-43) and Welfare Act arts. 13 and 32bis. lk-491b0b6b MINOR is wording only. The royal decree of 25 May 2026 itself is not archived; only the consolidation was read."
+}

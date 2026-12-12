@@ -1,0 +1,569 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-779e7fd39232dc7f4c275290",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r63-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f407586cb4e55c2938f18a118ce4a7f043f73d70",
+  "startedAt": "2026-12-11T06:30:12Z",
+  "completedAt": "2026-12-11T06:33:15Z",
+  "assigned": [
+    "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+    "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+    "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+    "lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0",
+    "lk-55bab137-79b8-4951-8d4d-8d053fce4ad9",
+    "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+    "lk-6d677893-398b-49d7-bfc4-69ba690ffaf4",
+    "lk-8141b1c7-7adf-4832-88bc-77251c81cc7a",
+    "lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+      "inputSha256": "f37bd55d2969029d4baeb7165b24ba12c31c14ad9cb7a01ec0c0a123baab89d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 55 para. 2 makes the up-to-50% reduction of the art. 54ter flat indemnities conditional on the employer both filing ('het indienen') and paying all overdue contributions beforehand; the condition only mentions prior payment. It also omits the carve-out from prior payment for 2009 quarters under a payment plan (art. 43octies ff.), which is historical.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add to the second condition: for the art. 54ter indemnities, the declaration must also have been filed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f18c1c947fd3f764a3caf647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd5fba816247e35e85bd6a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f37bd55d2969029d4baeb7165b24ba12c31c14ad9cb7a01ec0c0a123baab89d1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 55 of the royal decree applies to every employer liable for RSZ contributions, including a Belgian construction company; it is a discretionary RSZ power.",
+        "blind": true
+      },
+      "notes": "Read art. 55 in full (paras. 1-5 and footnotes, last amended 1 October 2013) with art. 54ter as context; no later amendment of art. 55 in the archived consolidation to 17 July 2026. Waiver and reduction cases, 50%/25% limits and para. 3/1 match the text."
+    },
+    {
+      "propositionId": "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+      "inputSha256": "1a1dbbb55736b560aba5b8217e74fedcca9d88ba0d817b6bb28ea1baebe1b368",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc2c13f68cc4a54755c32192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed6f064a130d2550d5d5ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1c160fcdf42a9afa201be99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8bf2bbf90f3a6131585f5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-777b6cbeaf69a9d8960a0eaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507279eb7cb6f93a361ae698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 31 July 2023 implementing the 2023-2024 interprofessional framework, art. 2 (not archived; only its deduction effect for 1 January to 31 March 2026 is stated, from 29deg itself)."
+      ],
+      "attestation": {
+        "propositionSha256": "1a1dbbb55736b560aba5b8217e74fedcca9d88ba0d817b6bb28ea1baebe1b368",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Point 29deg and Labour Act art. 25bis apply to any private employer, so a construction employer relies on the 240 hours; the 360-hour part is confined to PC 302 by art. 31/1 of the 2015 Act, as the proposition states.",
+        "blind": true
+      },
+      "notes": "Checked 29deg (KB 9 July 2026, in force 1 April 2026), Labour Act art. 25bis and 2015 Act arts. 31 and 31/1 in their wording from 1 April 2026 (Act of 18 May 2026), and Act 1969 art. 14 para. 3bis. Reading of the 360 hours as PC 302 only is supported by art. 31/1."
+    },
+    {
+      "propositionId": "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+      "inputSha256": "f5a9eadc690cba5b84adf41496b441a3cc5ed02cc17a53e18704ad2b739dcd22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97ef76e6d7bee5e8980722f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086894168c50d100063a6252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f5a9eadc690cba5b84adf41496b441a3cc5ed02cc17a53e18704ad2b739dcd22",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19ter applies to any private employer that grants sport/culture cheques, including a construction company.",
+        "blind": true
+      },
+      "notes": "Read art. 19ter paras. 1-3 and footnotes (last amended KB 2 June 2024, in force 1 July 2024); no later amendment in the archive to 17 July 2026. EUR 100 cap, 15-month validity, anti-substitution rule and para. 3 conditions match. Whether a later (post-archive) instrument changes the cheque regime was not checked."
+    },
+    {
+      "propositionId": "lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0",
+      "inputSha256": "9f0a3b6bd26952d63ecdda473de51e576306dabcd7634592fa6cb04255e88415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a31a584f4573ce60e450b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a03987f0fcd1779cbad0fe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61fa96a73ab94f3a3e1a2c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6fb816db3882f98639f59a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a97b94481197ca328fd9bbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab360744cde6dabfbacd7038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924ca065a71c2eff464a7f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1db650a292943829f78b95a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9f0a3b6bd26952d63ecdda473de51e576306dabcd7634592fa6cb04255e88415",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 43octies and 43decies apply to any employer owing RSZ contributions, including a construction company.",
+        "blind": true
+      },
+      "notes": "Read arts. 43octies, 43nonies (repealed), 43decies (KB 1 December 2016, in force 1 November 2016) and Act 1969 art. 40bis with its 'onbepaald' entry-into-force marker, which the proposition reports without drawing a conclusion. 12/24 instalments, ten-day first payment and registered-letter effect match."
+    },
+    {
+      "propositionId": "lk-55bab137-79b8-4951-8d4d-8d053fce4ad9",
+      "inputSha256": "c898d15ac6b28a771051f3f41d1c496f1993e912cbffc96106707a1fd59bc103",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97ef76e6d7bee5e8980722f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-086894168c50d100063a6252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d841aa0e232cf1ca917ff7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c898d15ac6b28a771051f3f41d1c496f1993e912cbffc96106707a1fd59bc103",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19bis applies to any private employer granting meal vouchers; PC 124 employers commonly do under sector agreements.",
+        "blind": true
+      },
+      "notes": "Read art. 19bis paras. 1-2, 1deg-10deg in the full archived text (including 4deg and 5deg, EUR 8.91 from KB 10 November 2025, in force 1 January 2026) and art. 20 para. 2 (second meal EUR 1.09). Conditions, exceptions and amounts match."
+    },
+    {
+      "propositionId": "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+      "inputSha256": "10b6765e01340ad7e96e7f5d98d20e2d0e3ceb0c4f8946ae7854900388692159",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b4052f233f16758b1d6c0ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ccd63258b6fef933823e7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34489f698b34797ddbda425a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "10b6765e01340ad7e96e7f5d98d20e2d0e3ceb0c4f8946ae7854900388692159",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 24 defines working days for every employer under the decree and expressly singles out construction compensatory rest days.",
+        "blind": true
+      },
+      "notes": "Read art. 24 (in force 1 January 2003, formula carve-out 1 July 2005) with arts. 23 and 25 as context. Categories, A/B x C formula, rounding and quarter definition match."
+    },
+    {
+      "propositionId": "lk-6d677893-398b-49d7-bfc4-69ba690ffaf4",
+      "inputSha256": "42a08e0b244eb9daf25ac53c09afb38a1afc0d5eeab021107a986b90ae3365bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d55a6c89da9a5d2e403de7b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6185e1d8e3c6196925cadc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c424468e1643dea8a25f1f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72248895191518327206ee67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c2bea17a663b6ab564b6d45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 29 June 2014, art. 3 (transitional provision referenced as 'Zie ook art. 3'; not archived; the proposition records this)."
+      ],
+      "attestation": {
+        "propositionSha256": "42a08e0b244eb9daf25ac53c09afb38a1afc0d5eeab021107a986b90ae3365bc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies train apprentices in alternating training; arts. 1bis and 4 apply to them.",
+        "blind": true
+      },
+      "notes": "Read art. 1bis (in force 1 July 2015), art. 4 and art. 3 (6deg shown as '[1 ...]1', footnote KB 15 October 2017). Six cumulative criteria and the holiday-only coverage until 31 December of the year of turning 18 match."
+    },
+    {
+      "propositionId": "lk-8141b1c7-7adf-4832-88bc-77251c81cc7a",
+      "inputSha256": "08536f64ce5285decc7a2232c1e99291482ec2d1267b6f7676e3d6731bb34c3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4d79049d3254b2f748d06979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08536f64ce5285decc7a2232c1e99291482ec2d1267b6f7676e3d6731bb34c3d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 35bis applies to any employer paying termination indemnities that count as wage or wage arrears, including a construction company.",
+        "blind": true
+      },
+      "notes": "Read art. 35bis paras. 1-2 (cross-references amended by KB 14 April 2026, in force 2 May 2026) and art. 19 para. 2, 2deg, which confirms that the indemnities meant are termination indemnities excepted from the non-wage rule. Deadlines and rate rules match."
+    },
+    {
+      "propositionId": "lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab",
+      "inputSha256": "3f8890472bb48572c44e084c626525f321bcc31f5fb6e0c4872ac894c93e28aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "For 23deg the proposition says the company-bicycle benefit is not wage 'except for workers with a mobility allowance or budget'. The decree's follow-on paragraphs make it wage for such workers except in the cases of art. 9 para. 3 of the Act of 30 March 2018 and art. 10 para. 3 of the Act of 17 March 2019, a sub-exception the proposition does state for 16deg but not for 23deg.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add 'save in the cases of art. 9 para. 3 of the Act of 30 March 2018 and art. 10 para. 3 of the Act of 17 March 2019' to the 23deg exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2c13f68cc4a54755c32192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29ce69903a2d0c7516f60a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25a8179ba551549e9cd8cd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd51554872b45db48da56b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0199aad19163c6614d95807b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5794288d503f8f3ac665604d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4591ba88d07092af0e49ed14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a29e578759fe9b9f38cadd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2db1b50ed3d7f50825df1ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3beb6097257dd149d3c9ea06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85728979ba2f46c1af71b3eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-909059acb16fef56bcf922da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12bb1b8457a9f93db05595e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4902f63c0f6fbe86f680de8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992 art. 38 para. 1, 14deg (not archived; the vehicle scope is taken from FPS Finance notices and labelled as such).",
+        "Any RSZ publication of the indexed per-km and annual amounts for social-security purposes (not archived; the proposition correctly leaves them unknown)."
+      ],
+      "attestation": {
+        "propositionSha256": "3f8890472bb48572c44e084c626525f321bcc31f5fb6e0c4872ac894c93e28aa",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "16deg and 23deg apply to any private employer paying a bicycle allowance or providing a company bicycle; PC 124 employers pay a sector bicycle allowance.",
+        "blind": true
+      },
+      "notes": "Read 16deg (base EUR 0.178/km, EUR 1,795 a year from 1 January 2024, indexing via art. 178 para. 3, 2deg) and 23deg in the full archived text, and the FPS Finance coefficient notices for AJ 2026 and 2027. The tax amounts are correctly labelled context only, not as RSZ values."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.8,
+      "detail": "exit 0; 0 errors; warnings only for unrelated propositions (version ENDED/ENDS_SOON/NOT_YET_IN_FORCE), none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings (unrelated propositions), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

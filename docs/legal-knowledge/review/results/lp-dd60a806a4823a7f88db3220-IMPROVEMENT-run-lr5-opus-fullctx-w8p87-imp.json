@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dd60a806a4823a7f88db3220",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w8p87-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41668253acfd7eeab8506ef65b47b2b8c917bc34",
+  "startedAt": "2026-12-12T01:55:52Z",
+  "completedAt": "2026-12-12T01:58:11Z",
+  "assigned": [
+    "lk-121ae916-3334-48d7-bfa4-7f65469b22a7",
+    "lk-c864e5b5-b6e1-4b94-b5b6-7f4b280d29ad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-121ae916-3334-48d7-bfa4-7f65469b22a7",
+      "inputSha256": "ae90d03895fa98072f324fb8aa5147b7cda0c12e35c64831aeb30a49360321a4",
+      "outputSha256": "4361e6058fa540f3a106bf2fd1414996b12f0a8759d0eb8f0d24d0cccaef2ffc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record presents the 'permanent 180-hour construction ceiling with registration' as a standing rule and gives no end to it. The Act of 15 July 2026 on personal income tax reform (personal-income-tax-reform-act-2026-07-15), art. 48, raises the general ceiling of art. 275/1, sixth paragraph, WIB 92 to 'eerste 180 uren', repeals the seventh paragraph (temporary increase) and replaces the eighth paragraph with a text that keeps only the 280-hour road and rail works ceiling, so the construction 180-hour indent conditional on electronic presence registration no longer exists; art. 49 gives this effect from 1 January 2026 for overtime worked from that date. The archived FisconetPlus consolidation income-tax-code-art-275-1-income-2026 reads the same. A company reading the record for 2026 would wrongly believe that hours 131 to 180 still require an electronic presence registration system and are subject to the combined-50 rule; neither applies to overtime worked from 1 January 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e12"],
+          "proposedCorrection": "Retitle as historical (remuneration 2021 to 2025) and add a timing claim and applicationUntil: the construction 180-hour ceiling with registration, the temporary increase and their non-cumulation apply only to overtime before 1 January 2026; from 1 January 2026 art. 275/1 sets a general 180-hour ceiling for all employers without a registration condition (Act of 15 July 2026, arts. 48 and 49; income-tax-code-art-275-1-income-2026). Note the boundary difference: the 2025 rules are framed by remuneration paid or granted, the 2026 rule by overtime worked from 1 January 2026; the treatment of overtime worked in 2025 but paid in 2026 is not settled by the texts read.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in the archived Act of 15 July 2026 (art. 48: sixth paragraph 'eerste 180 uren', seventh paragraph repealed, eighth paragraph replaced by a text keeping only the 280-hour road/rail ceiling; art. 49: effect 1 January 2026 for overtime worked from that date) and in the FisconetPlus consolidation of art. 275^1 for income 2026. Retitled as historical guidance, added evidence e13-e16, a timing claim and applicationUntil KNOWN 2026-01-01 (exclusive, overtime worked), cross-referenced lk-d90aedcc-e5a2-4a6d-afa3-801a2fda39e7 for the 2026 rule, and recorded the 2025-overtime-paid-in-2026 boundary as unknown. Dated LR5 limitation added; review stays null.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-6e409bb31c9deec5af3084c8",
+            "p-37e6893031054149d376ced9",
+            "p-7be0f569a2c820eb982d6790"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82caa5076a80b53bea13fa02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64022ffa2d68e2168d9361b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55114c1cb6ff51c5c01afaee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c40651a50904483d3e73b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3104bc7441d3e91ffe750558",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e409bb31c9deec5af3084c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e6893031054149d376ced9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7be0f569a2c820eb982d6790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "MAJOR verified against the Act of 15 July 2026 arts. 48-49 and the 2026 consolidation of art. 275^1; record marked historical with an end date; review null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c864e5b5-b6e1-4b94-b5b6-7f4b280d29ad",
+      "inputSha256": "e9419a869a175eb2df7ce5ff16d0ca933991c08a6e715c5f83651afe1bbaa27d",
+      "outputSha256": "9e7f8542108204fa80a53de5f0cdf1863d4fb402cbd6ee4ba4118f2d439e5eb6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] From 1 January 2027 (the record's own legal default) the record states the RSZ guidance duty to give employees a registration means compatible with the device on the workplace (e4) with no statutory qualification. Programme Act of 30 May 2026, art. 127, 3 deg (programme-act-2026 passage p-28c919c227d4b4a905e3c395; consolidated welfare-act-1996 art. 31sexies, para. 2, last paragraph, in force 01-01-2027) adds: when the registration means used on the site is the social security online application, each person who presents on the site must, by derogation from the preceding paragraphs, have their own registration means. Those preceding paragraphs hold the employer's duty to deliver a compatible means to its workers and the contractor's duty to deliver one to self-employed persons. Check in and out at work is that online application, so for its main use the binding text displaces the duty the record states. The memorandum remark that employers need not provide a smartphone only hints at this. A company or Flie would build or apply a means-issuing duty that the law does not impose in that case. Guidance is stated against the binding derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e12"],
+          "proposedCorrection": "Add an exception, with evidence from programme-act-2026 p-28c919c227d4b4a905e3c395 (art. 127, 3 deg): from 1 January 2027, where the registration means used on the site is the social security online application, each person presenting on the site must have their own registration means, by derogation from the employer's (and the contractor's for self-employed persons) duty in art. 31sexies, para. 2 to deliver a compatible means. Qualify the action: the RSZ guidance duty to give employees a compatible means applies only where another device or means is used. Optionally note that the binding duty to make the registration system available to subcontractors rests on the execution directorate, contractors and subcontractors (art. 31quater, para. 1), not on employers as such.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified in the archived Programme Act of 30 May 2026, art. 127, 3°, and in the consolidated Welfare Act art. 31sexies, § 2, last paragraph (in force 1 January 2027). Added evidence e20 with the verbatim derogation and an exception stating it (cross-referencing lk-47f4364c-db3f-4846-b262-8988321a843c, which states the binding rule), and qualified the title and action so the guidance duty to supply a compatible means applies only where a means other than the social security online application is used. The optional art. 31quater note was not added: the limitations already point to the binding records. Dated LR5 limitation added; review stays null.",
+          "resolutionEvidence": ["e20", "p-28c919c227d4b4a905e3c395", "p-8e9bd7ac6be1801242e271d9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4204a25ab33f47b40264dd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97a1cba0740e7e32089681ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-976cc57040869f2d6e6edf55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "MAJOR verified against Programme Act 2026 art. 127, 3° and consolidated art. 31sexies; own-means derogation added as exception; review null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}

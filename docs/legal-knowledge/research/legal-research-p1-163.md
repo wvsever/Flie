@@ -2,12 +2,42 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-3e1629fde60fbc2da8a77f8c`
+Batch identity: `rb-aef97ec2d0a3946aa2cf4691`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-1941d307625f8541059f43a1a46df2da
+
+- Source: [itc-royal-decree-art-95-2-historical](../generated/sources/itc-royal-decree-art-95-2-historical.md)
+- Archived SHA-256: `af7c01cc7bd8dc67fec740b0b27235aafc3e01aec5190a4c2f501a706e0b9ae7`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 176
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e8c7b90f0ccd46e4fe267bd9`
+- `p-64194ba6be074e844cee2794`
+- `p-ec97f6124e2fb73640db8259`
+- `p-f3f62df8e35fc86818fda2a3`
+- `p-5da12c207026b0c57a404e4f`
+- `p-16eb94a797fe483c21407ef6`
+- `p-893bf4a3128682747c64ee9f`
+- `p-cc9883152c9ad7711222fb42`
+- `p-1c64f399b352e1ce7af0e89a`
+- `p-93aa303a15d8b8d1a7450550`
+- `p-08eb7cc846a072c28e397c07`
+- `p-18e5f3df77b820398eff870c`
+- `p-db2e519d7d01057ee8f774e2`
+- `p-d04d3842b03b3707d5a4eaa3`
+- `p-015bdffe071faafbdee305f5`
+- `p-4d22c579d6e81ac65b0dddea`
+- `p-05926aaae5af22755cfd0a8f`
+- `p-00ade5a5fca084140aede5fa`
+- `p-48dace3f9e97112cd848441e`
+- `p-2741c17d98cd9b779bbc123d`
 
 ## rq-bcc6a4938bc198a8603db52ef943c82a
 
@@ -228,20 +258,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-1e1e5331b98bd268e1d2ef5a`
 - `p-706a8bb8d53314dd8826edc1`
 - `p-a0a84b40dd9787c1986795fe`
-
-## rq-2316fc4f208899fb63436bfd4e165482
-
-- Source: [kb-wib-92-amendment-royal-decree-2007-03-12](../generated/sources/kb-wib-92-amendment-royal-decree-2007-03-12.md)
-- Archived SHA-256: `ec60a613bf6471893919ac3509a0415f222348a4e0cbc96cd7e4954bf439be3e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 33
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5529ea169779d1b50c7bd178`
-- `p-a34c140b863be9b979d4692a`
-- `p-e5a65860860e8c9771c64673`
-- `p-ad26db9840f81ff19836a069`
-- `p-4ef072ab08fcb94b083731fb`
-- `p-27171625afb2afe6b819df12`
-- `p-b78fd968d54669b389dea9e9`

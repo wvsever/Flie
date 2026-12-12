@@ -95,6 +95,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "ingevoegd bij de wet van 7 april 2019, bedraagt 3 000 euro, exclusief belasting over de toegevoegde waarde."
+    },
+    {
+      "id": "e10",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-1816f8fc2e943a7cd09f740b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit artikel is niet van toepassing op opdrachten waarvan het geraamde bedrag lager is dan of gelijk is aan het bedrag bepaald door de Koning."
+    },
+    {
+      "id": "e11",
+      "sourceId": "e-invoicing-public-procurement-royal-decree-2022",
+      "sourceSha256": "44f7b4c95b36e04dfb8f8abaeecb7bd8a7e39163b7e52399a49ebaf57060f338",
+      "passageId": "p-ba965535245aab8f1d28ed83",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het onderhavige koninklijk besluit treedt in werking op de dag bepaald in artikel 1, 3"
+    },
+    {
+      "id": "e12",
+      "sourceId": "e-invoicing-public-procurement-royal-decree-2022",
+      "sourceSha256": "44f7b4c95b36e04dfb8f8abaeecb7bd8a7e39163b7e52399a49ebaf57060f338",
+      "passageId": "p-ffc9154f30d59ed16bcafce7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "op 1 maart 2024, voor de overheidsopdrachten en concessieovereenkomsten waarvan de geraamde waarde lager is dan 30 000 euro exclusief belasting over de toegevoegde waarde"
     }
   ],
   "actor": {
@@ -107,12 +137,17 @@
   },
   "conditions": [
     {
-      "text": "The legal bases (Public Procurement Act art. 14/1, Concessions Act art. 32/1, Defence Procurement Act art. 11/1, each fourth paragraph) exclude contracts whose estimated amount is lower than or equal to the amount the King sets; the Council of State asked the Report to the King to be aligned with that wording.",
-      "evidenceIds": ["e4", "e6"]
+      "text": "The binding exclusion is Public Procurement Act art. 14/1, last (fourth) paragraph: the article does not apply to contracts whose estimated amount is lower than or equal to the amount the King sets; it disapplies the whole article, not only the operators' duty. Concessions Act art. 32/1 and Defence Procurement Act art. 11/1 have the same fourth-paragraph wording according to the Council of State opinion (those Acts are not archived); the Council of State asked the Report to the King to be aligned with that wording.",
+      "evidenceIds": ["e10", "e4", "e6"]
     }
   ],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Arts. 2 to 4 enter into force with the decree on the day fixed in art. 1, 3°, which the royal decree of 4 September 2023 set at 1 March 2024 (art. 5).",
+      "evidenceIds": ["e11", "e12"]
+    }
+  ],
   "quantities": [
     {
       "text": "EUR 3,000 excluding VAT, the same amount for classic and special-sector contracts, concessions and defence and security contracts, as an estimated contract value, not an invoice amount. The High Council for the Self-employed and SMEs and the Commission for public procurement called it very low and proposed a higher threshold.",
@@ -124,7 +159,9 @@
     "Source: royal decree of 9 March 2022 (e-invoicing-public-procurement-royal-decree-2022), Justel consolidated Dutch text with updates to 21 September 2023, including the amendment by the royal decree of 4 September 2023. The passages have no version ID; later amendments and force on the research date (8 December 2026) were not verified against the Belgian Official Gazette.",
     "Arts. 2-4 of the decree set the amount and are cited directly (e7 to e9). The Report to the King and the Council of State opinion, also cited, are preparatory documents and not law. The opinion records that the High Council for the Self-employed and SMEs and the Commission for public procurement found the threshold very low and proposed a higher one; the decree kept EUR 3,000.",
     "Contracting authorities may impose electronic invoicing below the threshold in their contract documents (see the separate proposition on stricter measures).",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "The EUR 3,000 exclusion is a public-procurement rule only. It does not lift the separate structured e-invoicing duty of VAT Code art. 53, § 2bis (from 1 January 2026) where that duty applies to the customer; that duty is recorded in other propositions.",
+    "LR5 improvement 2026-12-11: after review run-lr5-opus-p102-b, the archived Public Procurement Act art. 14/1, last paragraph, is cited as the operative exclusion (the Report and the opinion remain context), the 1 March 2024 application date of arts. 2 to 4 was added, and a limitation separates this threshold from the VAT structured e-invoicing duty."
   ],
   "secondOpinions": [
     {
@@ -134,14 +171,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "728d2d9f4bfeae08085d050a41877a59619a3af786088dac1c8c06cd52476b28",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 2 to 4 of the royal decree of 9 March 2022 set EUR 3,000 excluding VAT, and the Report to the King and Council of State opinion (not law) confirm it is an estimated contract value at or below which the duty does not apply. It applies to a construction company that invoices public clients and fits the register's B2G invoicing scope."
-  }
+  "review": null
 }

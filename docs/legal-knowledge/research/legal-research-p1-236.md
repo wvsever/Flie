@@ -2,288 +2,278 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-fdc15bc8fc4fd0eaeff9e04a`
+Batch identity: `rb-be2a89e9d08467b57363fb7e`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-bc7d6ef6c6ff101212f2e61b74bb9e8b
+## rq-5916aaaabd339f6ec3435703073150f8
 
-- Source: [ciw-rainwater-regulation-2023-technical-background-v1-3](../generated/sources/ciw-rainwater-regulation-2023-technical-background-v1-3.md)
-- Archived SHA-256: `ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241`
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
 - Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 69
+- Passages: 5; candidate signals: 6
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b27b3b8bf9c2f22805891b24`
-- `p-e420cfc56213484b0938a298`
-- `p-6e1dfac4493aef0c11a472df`
-- `p-6cd7e6224379661fa5ec139f`
-- `p-13ef8e4a1e8064255cc6264c`
-- `p-01f635a44b0e737a3a4e1b40`
-- `p-e4cee01a7cc04bb426382514`
-- `p-9199331a44c28c1543f81a15`
-- `p-56687a41e16131a8a6a480f4`
-- `p-be75da9b689f43d33ab79acf`
-- `p-9a2577102ef1daf174ca2012`
-- `p-0bedf98bce8c519d4c57ef84`
-- `p-2169daf4c04d83e77af49580`
-- `p-9f8e7293981629ce5d56df0a`
-- `p-69dbc7cb3de2855791657739`
-- `p-24650f25a49c1156642e4ef6`
-- `p-6774a31b983449bcb84b5dc4`
-- `p-717bd49c077e40cef9a1f896`
-- `p-9d50844766cf7dbc6aff4054`
-- `p-c6875f9ef88b46306902f6be`
+- `p-524b4b95b6d5b225364f0e91`
+- `p-e815d80d07bccd494f92f663`
+- `p-8a496cf28790d645f8754f89`
+- `p-8ffea175ae2b57810d805d8a`
+- `p-031b5ceef5532b217fbd8584`
 
-## rq-0a021a5b7ca3e010790a02e898688d75
+## rq-a60a577306e1326a4be115fb1526069c
 
-- Source: [ciw-rainwater-regulation-2023-technical-background-v1-3](../generated/sources/ciw-rainwater-regulation-2023-technical-background-v1-3.md)
-- Archived SHA-256: `ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 63
+- Source: [brussels-fiscaliteit-rename-decree-2026-09-17](../generated/sources/brussels-fiscaliteit-rename-decree-2026-09-17.md)
+- Archived SHA-256: `836eadd8ee3c6d6270bc9ee7eb583228cf224eea166f4eb751ecbb8494f43286`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 4; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1b8b707ba85db2b8687e392a`
-- `p-5d87801a2fcac435d5cbd786`
-- `p-b47d8dfcef2b722d00e70785`
-- `p-a882e9dd529cc17f11fae4a7`
-- `p-d3b3deb2677184a556aa6e93`
-- `p-50430dab438c8d8070293769`
-- `p-f4aa8127594c0b51934d1a04`
-- `p-f1ad4f2a7f32f6c4b168b0c5`
-- `p-e1060dbda0b9aa294f6151fb`
-- `p-c544e66c5d6baf0087bc2050`
-- `p-fb8d5b96700815a2b6d6ae00`
-- `p-e08fd74db20d4d2a8ce62d24`
-- `p-c6704c0042f8a888f74ff2ad`
-- `p-f9f0a85ee8a038b3c9b8350b`
-- `p-86a37a1968f39fc1bd1af105`
-- `p-3d3ae1e39d8ef46773376b3f`
-- `p-12315977eda0025b1f9dc8f6`
-- `p-121c39746927cadd77943146`
-- `p-83d002130aa00ee91628490b`
-- `p-20c69ab7ce1361196b25dd86`
+- `p-9ba3a61fbbfd78ae29447874`
+- `p-2ae7dead430746d312da3092`
+- `p-53e22d6f0e45022e57c500c7`
+- `p-bf6603adddb5236ef7b27a60`
 
-## rq-c54a98c314990ba2ef7937fe9d838782
+## rq-f03bbea75af4585b28a6d1da626264d8
 
-- Source: [ciw-rainwater-regulation-2023-technical-background-v1-3](../generated/sources/ciw-rainwater-regulation-2023-technical-background-v1-3.md)
-- Archived SHA-256: `ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 9; candidate signals: 19
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e4711a9a6af7b359ea0d8dc5`
-- `p-e7a85cf140d983d863a048d5`
-- `p-f812039a60a0907b0a5fabaa`
-- `p-360ba4e2ff672e8fef31a169`
-- `p-098957318e9634bdab238ed2`
-- `p-5f8df05f6efb89708c2e9885`
-- `p-fd6a16332cb8491294ef8eb6`
-- `p-53a9336b69f4e5e797b1a6b7`
-- `p-83b44d09634811c3c6b3428e`
+- `p-74ac8d96c29d746356e25aa4`
+- `p-0235a6560ca976aff0f6dded`
+- `p-85caa87c84b4598baba04fe1`
+- `p-956fbbc85a4684033d83bf6a`
+- `p-742fb366b6a61c88c7ffcc9a`
+- `p-bf718258e3f5bf0b81eda643`
+- `p-5e2e3deda793323b36e05ba5`
+- `p-81ef240dfc7b2ad8466ff7fd`
+- `p-eb491095208b40bbbd710db9`
+- `p-15267d2f3bd4f35e58ed6200`
+- `p-3946fdd0b7e2b734ad25fa14`
+- `p-849e67bf7225dfc2774a7cb8`
+- `p-a631f00c8433d53181beab2b`
+- `p-db028f9ab7f9f724b02530ff`
+- `p-3ba9cab8e36f90214d8825ba`
+- `p-0c44e696a622cbf29ef8758c`
+- `p-c412b5ea1626ebe2bc3b042d`
+- `p-8e1eabcc9febb1dca5b5358a`
+- `p-5a85374d3a62c51d8ab483f6`
+- `p-f5ae48758b1c6783377696ec`
 
-## rq-fa911f243a624a2ce373b1e181686230
+## rq-3e4c0975258cc299980ef319888674f2
 
-- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
-- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 68
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-98d4ee1f22f47a16347e2c6a`
-- `p-3f0eaeb92d6c433da2d96c1f`
-- `p-ea10122f28a4a7613b504c4a`
-- `p-c5452c99fb99de873c226245`
-- `p-f39574b5a09a096924123879`
-- `p-437e127bbf56a840067421ad`
-- `p-2641f7abb2457d2e19267fb6`
-- `p-84d87d44eddc48e49ba69d03`
-- `p-5bf832cb674b6e0421957884`
-- `p-1a71aa78a3074f3e0d28d99d`
-- `p-b768d98d42a98349b9842c5e`
-- `p-d5623e8ca583bc4a4f785408`
-- `p-573e0c0dd37d8ef94ce3dced`
-- `p-a517ae7bfe419c091dcdf213`
-- `p-6d610376ce30c919abd489b7`
-- `p-0d7a921c0cca0d23b5d14853`
-- `p-36fc203dce499b514ed067af`
-- `p-7d84de56fbfead798bd69ea6`
-- `p-52d9a1475f462701d36d3550`
-- `p-c05039d0176803f279f84ebd`
-
-## rq-ca28b0dc47b1a77df2cdcf12d9ab217d
-
-- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
-- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-550b63094d08817747281a66`
-- `p-6b7f55e9fd81a454f9346ffe`
-- `p-0bf29ae374a96b436be53265`
-- `p-1c998ae51605377635fdf2a6`
-- `p-c5ae6f0699924bc41d8d6bcd`
-- `p-6690678bc750935344e67afb`
-- `p-110d2bbaa59124288f1bffa8`
-- `p-aab339db9efb1eed34cb8056`
-- `p-7d909671cf0914026285a23f`
-- `p-37c12da6342db2dc4394c354`
-- `p-f354c7031feaade9b34444a3`
-- `p-3b15c2731f34cf7b6a34cf97`
-- `p-e3b3d3e45b6e6118d949f60c`
-- `p-9d1023bb76780511695eb1a3`
-- `p-5809c88b54903cfe0b76aae3`
-- `p-e6c2c0784be77b18d6ac113e`
-- `p-0d7da8d3680dbfdaeddd404e`
-- `p-2862f1bce99a998e7e756cf0`
-- `p-3620bbe7b57bf31e9c283e15`
-- `p-0a5c65e3122d0efba362e575`
+- `p-5d7c1ba8a65df8415d5e701d`
+- `p-c3fb539cd3438df05a93193e`
+- `p-70f5383a96d008a0b1cf49b7`
+- `p-9c47842df9a9bec64aa90663`
+- `p-bdf1f165fc79f2a312173d77`
+- `p-59138ac2bde8d1f107e7d34e`
+- `p-79cac771c65926c15488bbc0`
+- `p-b70a5eb94dd5562c9d7c0bcd`
+- `p-126e4fb6fdd964f0310e7bbd`
+- `p-a820523a16074b033629e101`
+- `p-c342171e193ae82e3fb65425`
+- `p-ce39236fe920df3d26c4ac9a`
+- `p-7c07565cc4fee3c75cc0acac`
+- `p-0969303a8bbe1c6625ef3abb`
+- `p-b34e59170d11ab07aefa3d98`
+- `p-108f75cbb6bcf0e0bc08b1fe`
+- `p-df07a8f5d1862105aa061f8a`
+- `p-c01920b78e15adb5e32a894e`
+- `p-2c3ea5b133c3497a9f8e4f9c`
+- `p-0797073ad06042340cec0531`
 
-## rq-dc6380d37fe6f0c499761348ffac24bf
+## rq-798fbd961ba0c7eac70d35389c61aea7
 
-- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
-- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5e61314cfa65ce09bda8120d`
-- `p-375e8bf4522e829b22e48cc1`
-- `p-f6c77a4bc740967dc894e395`
-- `p-dfbebc93bbcaa7138c4b293c`
-- `p-92ea9d8de5f87a17a2072aa2`
-- `p-e09ed0d24738b84a07b093e8`
-- `p-42ae8618c2d359a51906505d`
-- `p-160c2441b45ada8b3515eeab`
-- `p-2c6551ac5e22592fb04aa771`
-- `p-80e6cdbbc8acf0c15968cb16`
-- `p-5b4c9b1b90cd73042799702d`
-- `p-21b67ced90de8f33d0fd0806`
-- `p-e62d33be8d50841be04ebaa9`
-- `p-61e628c9b54583a51741c121`
-- `p-fc475b38cfd4cd7b44d5ed28`
-- `p-9ba348ffdc9733cb38d50b98`
-- `p-2a1078a844154b09348ad051`
-- `p-7328332e1cf1d866686631aa`
-- `p-b9fe1dc4b2254a3d7b68eeb6`
-- `p-c381d233671f940585281fac`
-
-## rq-fec9f8c1fda0643ac2c7e4c3b796338b
-
-- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
-- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3cf77fea277f46c4772b7aca`
-- `p-35b44dfd174e37035e08f2ab`
-- `p-4721bf9c3158d916afa9fb8c`
-- `p-c15c2a4b9749305827fc5911`
-- `p-6a38906de0b6dfcef39647f4`
-- `p-c99fb0154a31c5d20a157d13`
-- `p-b8fb893f329c152877ee15ab`
-- `p-bc3d8cb6aef351f518b4fab1`
-- `p-11d7a42224b039e407e3af33`
-- `p-34c4f37f7b8e9aab353073a2`
-- `p-cb8ca35d6eb6dff46d5389fa`
-- `p-cccb27c302515e7bbb2ae70a`
-- `p-972fef27c8dee84a0d1b74c8`
-- `p-f427c64867650e73b7f4c5e2`
-- `p-d2e65012ce3fae7f3c221910`
-- `p-ea11854ec23f3eb4073a3769`
-- `p-d3131b17a29c42ceab317dea`
-- `p-dd652cce5252d85568e15494`
-- `p-9e2ab963609bb52b26840276`
-- `p-0608e0ebd2420831fb4f9f83`
+- `p-3be07c9ec0e34100ea88696d`
+- `p-bc3fa20838a6840c4e1bbb82`
+- `p-c53bec28ef42ee7450d82019`
+- `p-e6051425d8af85138cd5c163`
+- `p-2ef1d258d051ec16afe45f38`
+- `p-9d52f12495d24ee1b6cbe071`
+- `p-fcb42359c1f67c2e046b249f`
+- `p-0bd8771be3535cb854af566d`
+- `p-228b7512d9cd38a0cceeeccd`
+- `p-2de09a042c6a10f95b3a473a`
+- `p-9345a89b6837341572fb8f32`
+- `p-6e6621731bf41b986d3b5377`
+- `p-c7b07ac530db405bd64f440e`
+- `p-696ce2f6396562296c300859`
+- `p-6e6f4208791db12031d4c0c4`
+- `p-bd0d3e87c6ccdd382c13268c`
+- `p-5900004e944e03a770463850`
+- `p-ca1e0c173dab24be0779b160`
+- `p-decbd1bbb7f6bf024ed6d16b`
+- `p-b457fbe87b7ebcd3e46b9d7d`
 
-## rq-0b44c39a4c513728ce4c6435742a86bd
+## rq-7f97e178b47125cb296d83bd9c089e24
 
-- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
-- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 24
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 74
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-93b29bc795f1e33c7d983f52`
-- `p-1bc5ac2ac39385552f2d44d3`
-- `p-e203697be8b1ee9d27c6b39a`
-- `p-6fbd52b74e1b59d861d62e76`
-- `p-fd185b9a6b0ad7a1bbc72b21`
-- `p-2c55c940cd07921c85c7ac56`
-- `p-fe0e0d7f60747641736c3d31`
-- `p-5ea9073b3786aa099a1d75cc`
-- `p-d320a0eb25ae86f1184cf487`
-- `p-b5207556fe66af8f5d9538ba`
+- `p-45ccd81857ad042c881963d4`
+- `p-8a441ec21460beefd80fb7dd`
+- `p-d60ec4725e7510cb53467dd1`
+- `p-9f9e9640bd2d89b76999cce1`
+- `p-a851b38de7b62a958ed344bc`
+- `p-c43839743df1d05a81dc8e5c`
+- `p-711f76997464c91a8e65b3f7`
+- `p-59422846e76237166a8b2655`
+- `p-a065932d8974f6f2e8b37426`
+- `p-042adc6860cf94cfec1713d3`
+- `p-9e23b3ad92afae9501e6680c`
+- `p-ac3ef01d7473ba5c514fd813`
+- `p-85ec6cf161f21ff2f86688d2`
+- `p-0e133b18d0d61359cb43f7b7`
+- `p-db0bb2f1749e89875efc5ab2`
+- `p-c2adae1cee1cda323e11772a`
+- `p-cbe027497ea435ffae47b50e`
+- `p-9613c04cd076ac6fc5c0b855`
+- `p-88ea535575bf5d8228de593e`
+- `p-02691b0302e8e5dcaddd0edb`
 
-## rq-d6732a6743dcfb8a16fa9ac02d22d6fa
+## rq-c6c6abdb07c2d7afbb38180d5dd34b0e
 
-- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
-- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 121
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-52ec344d51560b37797d42f5`
-- `p-8c2195896ca316d073d7f76a`
-- `p-c3615120f92e2778333bf984`
-- `p-20c9eabe99838f4a732e2782`
-- `p-6e1ce845b596cfcce89fb053`
-- `p-b0dea98669a0971d45f0c8c9`
-- `p-9988a6803494873686ed99e0`
-- `p-959daa3df1d77c769af018ec`
-- `p-4ac960261deeaa21f18043c3`
-- `p-1a1dad56c5288c5b60c6c589`
-- `p-b24baec5b925403faf92bde3`
-- `p-2481dc8f43f4e11e7372b540`
-- `p-e39fac8acef19aabb70135b3`
-- `p-319fea5efb53b8b0f8d44fb7`
-- `p-24555e3ca8e01ef541f83759`
-- `p-75304d485874e0b7a2c97e4f`
-- `p-069c2e79f9eec18c3d6f6cd6`
-- `p-4600ca38e12451f5cfdbf1e9`
-- `p-1841032d7d0ffee112a0cbcf`
-- `p-ae2551f98137bb9d4de1464a`
+- `p-6c740c26a365e1da78b0c767`
+- `p-4e0ab924330c76488885cc7c`
+- `p-460c3b745a5748869337002e`
+- `p-76af17ec996967a6b2fbbbb7`
+- `p-951dad7813f780a083785661`
+- `p-a3d2c3a76695614b9abacfe3`
+- `p-21fe23f1cbda8418867e241c`
+- `p-41f842a9ee830ed1473d23cf`
+- `p-1fa3c3d4ca093cd5fc4e7135`
+- `p-3bbfffa8adc2b08552289e8a`
+- `p-9ea018bb4178d1217a31ecb8`
+- `p-decd0727415d498281b1072e`
+- `p-dd7e94037bb6797bc6478d8a`
+- `p-2e67e56ba7978d259f4a842d`
+- `p-d4b57a028a72d89856fcbd56`
+- `p-33993cc7479d1abd9722e332`
+- `p-7d342304ce20278832ba6c5f`
+- `p-3a4499a667118a09effc51e9`
+- `p-d795a82bbeae99ce20d3a557`
+- `p-f548c591b81d7d17d55a829b`
 
-## rq-e9af0bca09d239793271f81c9bc75cf1
+## rq-b07b1b43c962065a010dc072f3a1e242
 
-- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
-- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 85
+- Passages: 20; candidate signals: 128
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bf7a0db46c1ec9f894e74fb5`
-- `p-aa6c2d085a8fbcbab61215e5`
-- `p-2d5daaf02987339f9691579b`
-- `p-15dc492d89e5b605fa40f2a9`
-- `p-65ce1239cc3340b79140354f`
-- `p-20a3e22339259ecc1bd4eee7`
-- `p-54fd80a9bdf3e99cc5f7d30b`
-- `p-d34675f9b2c9a1789a213193`
-- `p-47d9ce32c5319ea6b5363b95`
-- `p-082d4f00b30e2be4c289a45b`
-- `p-01d9d4557aa95f1f3a4b53e3`
-- `p-1b54ed84efcdee1c631dc439`
-- `p-ecfd2df27034f90bdd03328d`
-- `p-7b2a967163d0a3937ece6b21`
-- `p-5456518914608b2d4cd9a4e5`
-- `p-60b7aac73d049baafb91d0ac`
-- `p-c8a820e3f6ac8eb793434f27`
-- `p-b6dee88e5392e16aabb8fa54`
-- `p-7797380a89d1d0f9d1364cb9`
-- `p-cf117c0fa18bcd98c5b4990b`
+- `p-93ce24c244af5e9f6414c9d7`
+- `p-9a8ed2f96ff3b8f7b7c3e7b2`
+- `p-c889e7848d8e8dcddba54c8b`
+- `p-4fde1a6d29d3040e813bc005`
+- `p-8c1fe541d3168cad2da40c76`
+- `p-ce7fcf1f81da0c2b3b71390e`
+- `p-04b46c697b514cd6e7709021`
+- `p-982a066055427a1849929f24`
+- `p-e19b7a1b458eb188ab901aa4`
+- `p-eb380777c7ae2c5dbf8d9a47`
+- `p-00497fea829106ce42467fa0`
+- `p-182f87d3fb3089cdd8c3c799`
+- `p-3c94c1f6b5a7432becedb3dd`
+- `p-d0b530bbb946ac9be04c7598`
+- `p-76e1e8a867af8e056a0cea99`
+- `p-ad10cc4ef30560e6f9891555`
+- `p-631cd485fc860a4e3c0421e4`
+- `p-c1d352657537bb4205e93940`
+- `p-ca96fa94d3e83910901612b7`
+- `p-f1e9bc1ea16431d0c27668b5`
+
+## rq-b0b0d14e345ef67153e391cc93b1a867
+
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 131
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-792ace415298bebb794e10b5`
+- `p-49f0c96463598561b347a1bd`
+- `p-c3d9fc288735009229ab4312`
+- `p-72d23952099e46d2ce44f945`
+- `p-f1ab2392814b4b65766fd8e6`
+- `p-7303f2cee5669f7f83ad1af7`
+- `p-bb06dd5292c261fe8ad6b5b5`
+- `p-0b9421c3ae9c8493613cb5fc`
+- `p-afe6e1606897c5b7a61dfb9a`
+- `p-dba6f01400c419c91bcf6b99`
+- `p-4d23fff324fed8ffcbf9213f`
+- `p-06a725db3d239745f4fe9108`
+- `p-88a809f640e236e573798432`
+- `p-15f0b4b1e0226ca79525a4b5`
+- `p-52864a77b4dad48d8a1c8f8d`
+- `p-70c4d3763c1e4d6f1c9d86a7`
+- `p-8cdfc22e0a2c65a7a83a83e4`
+- `p-cc4866b74581c77fb4611122`
+- `p-bbf1b094d1c99a38537bb734`
+- `p-9b211dcc32a8f5347825b6dc`
+
+## rq-1d16d866fbe7e8e4d11e3c46190ec89f
+
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 137
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b14b0192b6b1c27c4b1adcd7`
+- `p-4008a0f159f60266e04b3303`
+- `p-ca363638693368cd505bf585`
+- `p-ee7901c04cad2d9eaa340bd5`
+- `p-3c0aac148233f63e5ac88f9a`
+- `p-22f0ddfd586d105d113a144e`
+- `p-a6bc6dc740ec0c0c24e890f9`
+- `p-06527cac9b00c568e302b239`
+- `p-ec8fbdb47a454e772d17a312`
+- `p-6c3f457e87fc35a4eb32ff64`
+- `p-30403f7e341130e32c4049f0`
+- `p-5eef624aacaf71003b37abdc`
+- `p-3c0ff5181fd50b3d7602d14d`
+- `p-563180f223c4a8f4039eaaae`
+- `p-5af6a0b6d0300a5897e403a8`
+- `p-5e61d25004084b01914b9bd7`
+- `p-def8470692cb14ec5f66040a`
+- `p-c286a40b032cd676b4925895`
+- `p-dd38465a92250baaf8b72402`
+- `p-925274f3b7eccd2adf16b1f0`

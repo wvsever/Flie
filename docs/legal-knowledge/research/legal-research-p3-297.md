@@ -2,180 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-e84da5e156aa7775e98aba85`
+Batch identity: `rb-4abbc39cb6bd0db356c79313`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-be978b31d5e19af830202755841cc61c
+## rq-b4519858b5b1935db0584f0411b425ae
 
-- Source: [flemish-lez-amendment-decree-2019-09-06](../generated/sources/flemish-lez-amendment-decree-2019-09-06.md)
-- Archived SHA-256: `cf7cfd93a7e69c78492f13abd0902c4bbe463f9967caae0ea2fd33192f756314`
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 5
+- Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-73ecc533f7004dbc81b0469b`
-- `p-29015e9c2464068b8e20f4fe`
+- `p-9928d02d408f7c758bd565d4`
+- `p-4fdef2f60919adf8cae0cc0f`
+- `p-0f74adf326448807b8ed994c`
+- `p-6bf49d289111821cbc9b8641`
+- `p-1cab0765e2c5350b23cad366`
+- `p-e524f5fbf545059613416b46`
+- `p-0b76625c518e7d4f359f201f`
+- `p-ef8404bce587af6037925d99`
+- `p-08ef781e5aafa23d412e92b8`
+- `p-459eb39e6fee00a7e8e55d2f`
+- `p-e56cf45cae5df62953286e2a`
+- `p-e866e5c968a6354988accf6e`
+- `p-c7c4690cf09ba21bd28c4df7`
+- `p-d540e95727dddfad845b1ea3`
+- `p-032edc4f5a4f3cabdcc47a40`
+- `p-c9bec9c024eff7e0cc07e42c`
+- `p-9249852f5f2d030cfca33ae4`
+- `p-d368aa110a5b1ef48f33274b`
+- `p-c75311dbe0981a0f336b104c`
+- `p-225b2f3ba11de1e4dba70535`
 
-## rq-6de22637e251f130275ebc19b51493c8
+## rq-55dc68397913706849c683ee3b2b8962
 
-- Source: [flemish-lez-amendment-decree-2023-09-22](../generated/sources/flemish-lez-amendment-decree-2023-09-22.md)
-- Archived SHA-256: `64966675792e24fc14e184a953217345590d7330658d3ba505601d48c8d86366`
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
+- Passages: 20; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4e617b78d7d23bcba0e9f679`
+- `p-83c8169406ae659b5f438b17`
+- `p-056b77ab68f016cdae3aa1c1`
+- `p-e9af45460e1272543ee04e9d`
+- `p-2318a2386f6990195f7bdafa`
+- `p-d64016fb3a126640f40090ac`
+- `p-a13de477cf62b784ca10348e`
+- `p-91ae3a13de211c0d15861031`
+- `p-87aa863254718813c7d56a86`
+- `p-9a48405fb50bce2ae4472184`
+- `p-5f0fa41b28493cf863d13f21`
+- `p-e40f6ff6a3433c75ef82cbc5`
+- `p-c1c7c890c761a72ce34e9f20`
+- `p-2baade560c999e1d68005300`
+- `p-3b9a8f99310ea3686f991211`
+- `p-de173c3660803e256b4b76b5`
+- `p-724f455b7345e7c046d256c5`
+- `p-dbdc504fd2d3985fcfceebc5`
+- `p-5483481f9ddbb521c471fda3`
+- `p-2aee5233d63a30d9a16ce71b`
+- `p-eada697222e2d6b7f2779446`
 
-## rq-4f6a0d2ad5ddfa84e5a86df4da5129bb
+## rq-0fb02a1ea5bb931a889385c020daac78
 
-- Source: [flemish-lez-amendment-decree-2024-04-26](../generated/sources/flemish-lez-amendment-decree-2024-04-26.md)
-- Archived SHA-256: `1d34ce055e95838cb2f21af6b95e4a7fc7a3b47cbd7f415a53b3095fee9fe6d4`
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 9
+- Passages: 20; candidate signals: 57
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ac52739bd3a3f411b4e55eb5`
-- `p-69a8bec4e52f5a1823927523`
+- `p-33804cac658786c23ffdd6cd`
+- `p-5a44121bee9a88dfc7f62805`
+- `p-0efd4d7c90d7624c051190e0`
+- `p-874dc95e7650c27e8da8c147`
+- `p-34643f463aeba4143e19caba`
+- `p-c85f4fffe9ebd52edc32d93d`
+- `p-7963416732911eadd0a6be2a`
+- `p-8ed14d81dc634a03303335bc`
+- `p-a51aa93fc90af70649f883f0`
+- `p-6f3ed67ee538b4e0397f82a4`
+- `p-3a28134b01d812331d6e75de`
+- `p-0418d94da306502399a5389e`
+- `p-482c14bb2e00e0474b0c25b3`
+- `p-9e651c694a2fcb3020b2b83d`
+- `p-f77c83dbd1b8cdbee1768a67`
+- `p-3d6cee3251a5df0895863c76`
+- `p-091ddc4b77731f6228c88d56`
+- `p-f6a957aa057e13abd45e6086`
+- `p-937150edd852447920dcf5b8`
+- `p-195ae8b9cbef1c271ef0eee8`
 
-## rq-4c97b0b83afccff070d3785a64f74aa2
+## rq-03f2fd41729c94540b04481f5bc16875
 
-- Source: [flemish-lez-annex-gazette-2017-05-09-transcription](../generated/sources/flemish-lez-annex-gazette-2017-05-09-transcription.md)
-- Archived SHA-256: `04c672739cc4a50d5bd12464065ad178d52fcd79e15096f27191eacc7ed7312a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-dad856e5ac78fb6d6bf39c33`
-
-## rq-0475341de5f8f8dc7d4885a7e3f66de8
-
-- Source: [flemish-materials-decree-2011](../generated/sources/flemish-materials-decree-2011.md)
-- Archived SHA-256: `5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 30
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-7c1d8a6dfaddac8315245b23`
-- `p-4e31919d191592a7537d39f6`
-- `p-7cdf43047d8f142bf3ecb46d`
-- `p-b5af3836daafcf25908b20e8`
-- `p-34eb6bb51b6ab55d2b974654`
-- `p-88555b714a033b64421a990a`
-- `p-d406643b06180d0e90053b8f`
-- `p-18c0fe1aa21242ad860fa3cc`
-- `p-9ce7e071c6502e462a059ee9`
-- `p-88298aa322549f288916341e`
-- `p-3b90f1364e25bdc87bb895d4`
-- `p-d8e8a95dbbba338147d70b70`
-- `p-d8bfaa42af3d6895e8bd790d`
-- `p-47e49daa55772bee8a32afbf`
-- `p-6f5bf045fae89160643411c2`
-
-## rq-c6768df9bb47a97ab3cf0fb5343542ee
-
-- Source: [flemish-materials-regulation-amendment-decree-2024-06-07](../generated/sources/flemish-materials-regulation-amendment-decree-2024-06-07.md)
-- Archived SHA-256: `d265b970c9094952caa0376d84743cc3b9621c5d7c0cc0f435f28f15f6af3af2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 63
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-597010e173ec2c2c8ab6fb3b`
-- `p-1c323e63a1a10c7cb79d9a24`
-- `p-3ba533009647698911b5669b`
-- `p-0d5aae111fa1380e6cefd25c`
-- `p-19a344c967bd61d5e62ff8d0`
-- `p-851f10fee475679f10d9fb87`
-- `p-e2c03b1332c1ac5688a6f81c`
-- `p-f7ed1641f59c8c6b4708bc24`
-- `p-c9a2870025d681681a2d8b4e`
-- `p-b6e762ee3948f9216f21957d`
-- `p-581801a558f4a067bfc01e2a`
-- `p-11f0d7e906267e1c9cbc6649`
-- `p-27189d351e72d58047b94f96`
-- `p-4e86518c40796c984e45970e`
-- `p-719568b55dcfcfb65ca425da`
-- `p-3dcee2999f387840c9692605`
-- `p-4edca6f32ee974b7ff3426cc`
-- `p-cfdfd2fdca590714fe91b2b5`
-- `p-97b4965631554ebe2fe9d381`
-- `p-1215c205dafa55c33243b274`
-
-## rq-f06f49b137f4d1b0e079f3c262b4abad
-
-- Source: [flemish-materials-regulation-amendment-decree-2024-06-07](../generated/sources/flemish-materials-regulation-amendment-decree-2024-06-07.md)
-- Archived SHA-256: `d265b970c9094952caa0376d84743cc3b9621c5d7c0cc0f435f28f15f6af3af2`
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 58
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0d3962d74738a3f21c700fa0`
-- `p-7a2d4877c8c64c8c9011fda4`
-- `p-1b79a01c93989978e4d1e62f`
-- `p-028f80ebf963f2a58cb72ea4`
-- `p-bd3c034c8eacd90c51eaaaf6`
-- `p-72cb4e59fa587190bae1a3c2`
-- `p-706c9dfff5b64457d38bc417`
-- `p-ba1b8774e4e632bb164e4538`
-- `p-83977bd3c36e45f2161cf225`
-- `p-eb2e3d2212e13e9200d86fde`
-- `p-f8924860bd6ff20faa7da220`
-- `p-b059503bbd0e5eaa0ebec5f0`
-- `p-b9542357a82158cd857656f7`
-- `p-960b1c4a3494180a82178615`
-- `p-c51ea02ad69b6972fcc9e879`
-- `p-4fe8753956eca10be290a745`
-- `p-57e0c7cf4d97cd923ca7288d`
-- `p-32c995dfe990987a38da717b`
-- `p-6c87457001a85147aec1feea`
-- `p-a75b38ca0dfef342621664c5`
+- `p-78d75a215eef934b7fba2e9a`
+- `p-62e60f743ad10ff809741376`
+- `p-990c55057956a3b199d8f950`
+- `p-7a558a3e47f38df20dbddf3f`
+- `p-84f4e4a617296f27387903ee`
+- `p-d1a489f29bf945159b447042`
+- `p-f5138e782a2d960a89b1603a`
+- `p-c79a5cbc307d402f272f3096`
+- `p-edcb64eec0555fbdef73571b`
+- `p-24b735c6c1ad75a5d760adf0`
+- `p-39b7a1c2b7edccb747f47a00`
+- `p-9656b7c504d44287bed6735c`
+- `p-c957409645a3526a8c31c8e9`
+- `p-6f1e1a0c6240a86d73b3270b`
+- `p-2e79c7f89e91c2b4a8d75268`
+- `p-f9672062246c34452a8d8490`
+- `p-d5960639a9be53a9a51cfe3d`
+- `p-a962d6c7cba358b81401e1f3`
+- `p-d6e2a801f0070e9ac2075a81`
+- `p-81bf628ea02e244b10e32e39`
 
-## rq-ec0e0a83907877496b570a25d59445a6
+## rq-8d0be0c3105b1fb6b7572826a514473d
 
-- Source: [flemish-materials-regulation-amendment-decree-2024-06-07](../generated/sources/flemish-materials-regulation-amendment-decree-2024-06-07.md)
-- Archived SHA-256: `d265b970c9094952caa0376d84743cc3b9621c5d7c0cc0f435f28f15f6af3af2`
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 9
+- Passages: 20; candidate signals: 36
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-47f8d7d4827a1b9790bd1bb8`
-- `p-c94eefe7c7e155f31f4b5303`
-- `p-dbef9b12fed93642bd0428a0`
-- `p-412648661674c757c50867cb`
+- `p-0af71df7b78c57cba5a9849a`
+- `p-de89d92c1e3d414bccc2548a`
+- `p-608b2f066543faf25ecdd3fc`
+- `p-22853820296355c020b589f5`
+- `p-da3a80fc63c322eb281ee262`
+- `p-95381808482e90e747986eae`
+- `p-f7afb585d01c949e54ae182d`
+- `p-c727408e2e121270a9d7f795`
+- `p-a9318ddadd7609307833bef2`
+- `p-058843a0997518405134979a`
+- `p-299d0d906944dc263409f15d`
+- `p-781053957395408730f92eee`
+- `p-b2419ed9ecab7b6d0bf552e8`
+- `p-a7a0ad15fbd432fe43a0f29c`
+- `p-2a0fe92004fb2891301d7995`
+- `p-ef685810e1e8d03dd0cc8fd0`
+- `p-835e191f23e922c5f249247b`
+- `p-c3e3c3f57e2fb5c82c80b7e9`
+- `p-32082772677f935862f5baf8`
+- `p-b71b2d688c003ed93a0c73d7`
 
-## rq-dade2edf4ebb564c71f79665bd6fcab4
+## rq-621c1f5054f63cc4b6a84fc9afa53d68
 
-- Source: [flemish-municipal-permit-acts-list-decree-2026-02-06](../generated/sources/flemish-municipal-permit-acts-list-decree-2026-02-06.md)
-- Archived SHA-256: `b660c8885b7fe0fab488461290240717f52214cff86782f4d201a613a6d2988a`
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
+- Passages: 20; candidate signals: 75
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-dae89634d07782b72dbcbe5e`
+- `p-e3a587f3ed78ee74502ab2e7`
+- `p-162a8da378c346472ad03300`
+- `p-d992a8febe7800e63b9aa810`
+- `p-1cac3b3898af29bd0421fd70`
+- `p-5fd04bc2e6c44d457b4d8dc9`
+- `p-3a097feac7d8d8482ad32452`
+- `p-6c726d387705fe863e474bd5`
+- `p-fc98391eabcc30c433704a9b`
+- `p-bbdaa5ec464aec247f852c12`
+- `p-485f31193d3ec29512a30f33`
+- `p-04b8958fd9935ce407a0d8c0`
+- `p-1fdde808eba019c5d1c70389`
+- `p-d3eec50ff690b4ab672f6bf3`
+- `p-688cb95399e02bd3e642687d`
+- `p-d7d17d8ce9cbe1ec712b55a4`
+- `p-63a84bfe770b87730c5d36ec`
+- `p-0c9d2fee841cbc706787dd60`
+- `p-52d0584531ef4704ac25f19e`
+- `p-39a8768c9496d152e05ed7f9`
+- `p-8caac42cc8435aa5be4ffe46`
 
-## rq-f53d6a1b605625604035a4c137707aba
+## rq-a1348fe3f76399559520f4d8da98409d
 
-- Source: [flemish-notification-acts-amendment-decree-2026-02-06](../generated/sources/flemish-notification-acts-amendment-decree-2026-02-06.md)
-- Archived SHA-256: `7dbea71df5fc3c6d9987daf6f5624ddaac1e92b3739d2e7f2e2e0eb500bc4985`
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 11
+- Passages: 20; candidate signals: 47
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5043469aa1680d523713ee2a`
-- `p-5f68d6e509e12ec7bbdb15f5`
-- `p-afd5d0d1695cfe9152320d03`
-- `p-c3d01c53412c531904c2cdf5`
-- `p-a2187b35a5f0942b5f4979b8`
+- `p-62787558a952d1ed6a973f56`
+- `p-72dd0e7e2e40cd70dc770cf5`
+- `p-59e1e78c9274b984b6c383e9`
+- `p-50625d3106cdb3a0f16a5c76`
+- `p-a61ac723469f4ee1232d4a3d`
+- `p-86536b9414162f92f4a9f44e`
+- `p-020158fa8d42067b2e8a3907`
+- `p-d4163ef7e762e11777d2d054`
+- `p-cbdbfd0b1c1242ca694ad560`
+- `p-3ee3696d30cf76d389696a13`
+- `p-cd2b2b9533699bf244103631`
+- `p-e3985107eaf458579e3d0daf`
+- `p-acefbe707e5d9f0be1775027`
+- `p-00d6bdfee375d2a27a289966`
+- `p-e9054ff923006cc9b3eaaa3f`
+- `p-964007030966ad3753b06155`
+- `p-9bb90c81f63f27b65a8994dd`
+- `p-a4853d70af867b0dbb51265b`
+- `p-fbec9a4761d281db5e0b6b44`
+- `p-b192e3333dd01249988c5b34`
+
+## rq-ae02ddbe200ead1e7576eaa49dfc1cbf
+
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 30
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-aa7e505e6e7647e6a37da498`
+- `p-76c23c76969a7c2bbbd16c5a`
+- `p-3d4d2663d8391e0f2a50ee46`
+- `p-fe1e2587aa90caa8865548cc`
+- `p-4aa67fd74326eb0b4dc937dc`
+- `p-df9c06077cf129fd17c94eeb`
+- `p-a0b0ac188e2d10ba4e77e6ee`
+- `p-227d6e019c82e18b6a719974`
+- `p-ce4c896ce71cc96d008ceaea`
+- `p-fa2f7acb2226b9801f400d50`
+- `p-59900f965d343de5871a0264`
+- `p-607412dce23d67a49dbb785a`
+- `p-753c2abd5cc84142b49378e1`
+- `p-e5d986e3e3f74cf1d19d4266`
+- `p-81903ba07fe1e648ddb4e8a1`
+- `p-4b04a7c5b970f868d9506480`
+- `p-aaf6c0e837421f27bbb26175`
+- `p-79af765ac80f482a647909bc`
+- `p-d170395efcb225d3e5bfd43c`
+- `p-78f023291a556ca92122ea0d`
+
+## rq-1801eea0ba13603ae16b1d9be7d4a022
+
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-acbdd2aa5b013adf2c252fef`
+- `p-a50b1ff8b8c8fe348ac94659`
+- `p-3e07ee7ae67448818ad0e267`
+- `p-55b9d911339dbbe0a1b0b283`
+- `p-f954c5283526972ba8debeb7`
+- `p-adad337a7d8eb79754c18c6c`
+- `p-ddab93085ba7ea326d45f5a0`
+- `p-ba78abb47b12708abaea77a3`
+- `p-d45f021faba61df90ec4a376`
+- `p-cdd910041f3469928374fee5`
+- `p-45142d2ccef77e6ffc40e300`
+- `p-79c41f55bfe4f31e0d2c1d26`
+- `p-565782e3448179f44ddea888`
+- `p-c8287bb72ab920056fc52ce6`
+- `p-306d180b9c02069093766681`
+- `p-ed42d70cd00e7ecd2a1066d7`
+- `p-def616f67b8b0b8bccfd8401`
+- `p-fe10eed740ed2935e00e6f60`
+- `p-b2edef4fcf200e312de968b4`
+- `p-4a72d1096f47a61a06c15a9b`
+
+## rq-9fd415cdcaf5ac45a9a5926a5817eb13
+
+- Source: [flemish-environment-eu-directives-amendment-decree-2013-06-07](../generated/sources/flemish-environment-eu-directives-amendment-decree-2013-06-07.md)
+- Archived SHA-256: `4f1c463c635c21d1e8af967ec664ab71cc7bb4ce341ce09dd3de4bcea9f2435a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 36
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0c195abd640ec29b646936d8`
+- `p-a258b1a0b119a1b6b115fb6d`
+- `p-9b29740ac3755a753ff31296`
+- `p-6b2ef10d6504fb14e7a0331a`
+- `p-4289fdacb7957420e48cd53b`
+- `p-ec06f992319fc2e1e5b14a57`
+- `p-09511e7b457c278e5c094666`
+- `p-bf47c8d185c87884842b78c6`
+- `p-98a0256ea395286fe066b07f`
+- `p-00f6952694783af09ed2ce2b`
+- `p-b7e748447650047ec096f24c`
+- `p-1777e339ce4a9fb2c3475773`
+- `p-a22b3c7c962fb287f55100a7`
+- `p-d8833d2c42cd3b2853853d0a`
+- `p-805c269a4d9262de387878a1`
+- `p-b9c128724691af486d477f58`
+- `p-3c3da663908498b3d4cdea63`
+- `p-aee1a01cd76752c31abd2023`
+- `p-c5b6a66825b023a13fa16c38`
+- `p-80a81302610f59089c73227c`

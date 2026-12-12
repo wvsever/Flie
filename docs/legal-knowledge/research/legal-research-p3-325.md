@@ -2,309 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-2568a515b60c7e1a5259d2a1`
+Batch identity: `rb-55bf9bd392d1d46f53c0ae36`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Other sources not yet mapped to a relevance group.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-1515b6fc4538793bbbef81a1dddbd895
+## rq-9617f8d8ca418f3cd435340f3e31b59a
 
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 30
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0b14d3b03139e0a4b5949e68`
-- `p-5be79ad7ddac58006f443bb0`
-- `p-763c684b4917b74458c08a6a`
-- `p-b57b2331ea7ac1ddc045e07d`
-- `p-95552c0e6f369cead839b64c`
-- `p-4ef666d1a325634e528c63be`
-- `p-896969936e9c6c084c852348`
-- `p-5c9ff9ceb806aaa5be5e02b6`
-- `p-fb61c021d7e74cbb172c8527`
-- `p-9153ca67e7be4e103d327afd`
-- `p-3a70dc6aa1da38cdd64b615f`
-- `p-4653f8999dae4e8355ff5891`
-- `p-07e373496ad8cffa818a0c22`
-- `p-cac36d1d9940c1d08db55ec0`
-- `p-0c3f38080ac1d1db5ae8ee83`
-- `p-655e9449d8fb091f145dceed`
-- `p-b38c9b954fad91ca7114dc1d`
-- `p-7092e017cb677654514d23d7`
-- `p-ac7e7a26b5e3008fa921364b`
-- `p-6cdb87ad0150750d669f4824`
+- `p-44782fed70bf92c5e316aeb3`
+- `p-599150bdeebc521cdc478c40`
+- `p-20e2b1b0b3fb53d99e6b3c96`
+- `p-ac6ec09e2fff009dab82adb1`
+- `p-651c0c06d6d4bbb0e598ae24`
+- `p-eef8f9f670bed172f193d1a3`
+- `p-477c2357c0fdbe3c6a926ab3`
+- `p-e1974a852f2649292d4b8957`
+- `p-9634e5831918e3136ecfa88e`
+- `p-42743583ceaf388d36c98669`
+- `p-64c5bd7b3cca971789081651`
+- `p-dbc47368d3c2bb1b32d8b4a2`
+- `p-e65c941f92fa2524a654a3ae`
+- `p-2ffe32f2ba8fca0ba94e2386`
+- `p-4b95fb1530e7764d712d4de1`
+- `p-e8ebe89be4a917e72ef2b6f1`
+- `p-f7334518dec5bd64b4df7a62`
+- `p-6142c410344a8bccf4d25a74`
+- `p-d9d190281e2c4c26426d89d3`
+- `p-023613b00935d4cc15eb45aa`
 
-## rq-b3f3b078f64beed332ed97020205759b
+## rq-1719bdb1d09127074186ecda83143bd7
 
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0247bfe0eda55d3b65166a36`
-- `p-e8982d71f2d9fb66520f588d`
-- `p-fe6115923a85f8a2f38ef51c`
-- `p-b8e79de7767c47e2eb64bc2a`
-- `p-f00939ca0a7d2547759c9bc1`
-- `p-bfaf9ecbd4010f022638675c`
-- `p-c0fa32c239101e0e7712002a`
-- `p-07961e3bd376a8d2713246d0`
-- `p-1791dc68a4131ad4a853b80a`
-- `p-6642027b09e35d505d0e27e5`
-- `p-e7adea6b2ff20636bcdfc9f0`
-- `p-864cf76bf00ae15da971dc40`
-- `p-1548bdd07ab2e5377afc0b1b`
-- `p-8572ee95bc7d7bbbb6e4538c`
-- `p-37df20b0a7f676fafd4f9c92`
-- `p-4373833ad51c4cfda9306271`
-- `p-1d702bf26a9c3f8185269080`
-- `p-a96e68dde2361c0a11306185`
-- `p-7f08052284346b3aea86aceb`
-- `p-2a45d9fcde03a4092a51beec`
+- `p-617d775472b03f0d0b6f2dd7`
+- `p-4772baf85e3c162889e8fba2`
+- `p-5dfd5fc1681297fbeadd8c8f`
+- `p-b856fd650d5d5e472da4b5d8`
+- `p-dd5a01caccdd5de6131dd244`
+- `p-50a2f17d53e8dff029ba3677`
+- `p-caccee19fe7a5f33fba3516f`
+- `p-0e6100050a6ee0876bffd8ba`
+- `p-3a2cde06c251e4783b351fe9`
+- `p-ab3bf1507b7e76d7e782b06b`
+- `p-743da871d5732797c11796d2`
+- `p-6bc06d623ae6b747a0b693d7`
+- `p-e5a6c2ee3603dc202cfa3cf1`
+- `p-e3fe682999dd2f97698d62db`
+- `p-dff004c3a63f0e529d5c78e5`
+- `p-1cca06baef9cc27cc2361f8f`
+- `p-1e1fc58679341c147195f228`
+- `p-5bb5575ffcd2531f74671284`
+- `p-0d692920c18cfd5e528a1849`
+- `p-f806365347e068d828608370`
 
-## rq-0c877db494eb17e9901ce2b40a33cad1
+## rq-c3accda5326088a66a769a29af0916f4
 
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
+- Passages: 20; candidate signals: 242
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a6455b66b80210a905d1ad82`
-- `p-9424ef0a75257137f8a9cea2`
-- `p-dcc8f9f8288d49ff2b24193f`
-- `p-8745453a829c6a025657e1cc`
-- `p-6a80f928613f71749daab7e5`
-- `p-bab8425694ad146637d8e8e0`
-- `p-c9d4d13433dbdd08bfa8ce6e`
-- `p-dc4f16ecbdc7e586f23e221b`
-- `p-a9982c57015fda13c1996d88`
-- `p-9cdbbe224148c70288f4a80d`
-- `p-9e008b0b25e1391cb613ca97`
-- `p-82c95967f64ff86788285e4e`
-- `p-5c4f6795165cfc36068459d6`
-- `p-35c8b02ba3702aeb955b4e4e`
-- `p-3b375103546330bb385453d9`
-- `p-36a1ed59dcc7393d8620e375`
-- `p-308ed8f7fda6bc8feccc0041`
-- `p-6133d7ab2d4f833d74200815`
-- `p-955729d1923a9e943c4cd1e6`
-- `p-9691e1e860e24c2029515d36`
+- `p-d790a8038e4b4ba6d05d3541`
+- `p-cf25b54669b5842289c0f231`
+- `p-e641ba4644562a511b0b6820`
+- `p-ab7b57ea3a0a0dbd7369fbd9`
+- `p-d1e51400d7a09fa8ea8bea84`
+- `p-91e1971de2eb0b1ff8f01166`
+- `p-f53a97c8eb9d661eba7d01e5`
+- `p-325b717c83df13bd6fe7dbe5`
+- `p-772ca4255b5d5d92cb152a5f`
+- `p-01077615e756649e40181a0a`
+- `p-40c53e7fa22dafae930452eb`
+- `p-fa8f2a14e0fb81730a48361d`
+- `p-3c3eb2fab633e477d8ca531a`
+- `p-33a3056bb4c35bebd2e6f7e4`
+- `p-d2d822b3721565bce8c8dfb6`
+- `p-c484c43fb993de1b53743054`
+- `p-b94ab5bb2045c73758b5028b`
+- `p-f947d3e31d88bbf84e8ce77d`
+- `p-2d7d73686c7196bfde736acf`
+- `p-78a2ad1a9607058b2c571c8b`
 
-## rq-92de6385075cce17d99d8e0db69de7c7
+## rq-628cbaa722f56f884c265b6313da6eae
 
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
+- Passages: 20; candidate signals: 185
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-62b0db329547824081a024d3`
-- `p-dda791d33ef1e72f3448fc7d`
-- `p-dbc1002685f023fc9f0c02d1`
-- `p-733d82c16c4ed8ddcd177f8c`
-- `p-3eff161dd11618187281fe94`
-- `p-70204d7399831b7b8fef86cc`
-- `p-0731888e41de0f90a861a67f`
-- `p-6b49f3fd94a83948aee51ba1`
-- `p-4225f9fa84a0644d4777ad17`
-- `p-3b0566f3d0900b5922b51380`
-- `p-4911d46653085f38af8a1eb3`
-- `p-85c9f15e2b233a0bf703ac4c`
-- `p-b6ae58a326e3bfd1fc072d13`
-- `p-2c455dbd2de0c055fcb97cbc`
-- `p-74941d99224006d7d4dc1895`
-- `p-e7aab21dcedf02984885f3e1`
-- `p-0edc429d85d81c1093bbd89d`
-- `p-9f9680d9262cba17253fe63a`
-- `p-3cda807e5e02763bfb4a2050`
-- `p-e0f6fb0fb87669667c069722`
+- `p-bbb11ce9050fd3d7943228be`
+- `p-61db34a31535fda4262c0ef4`
+- `p-f0ce66f343dadfa4ed9ae6e0`
+- `p-07307dea3bb1cac9627b9318`
+- `p-1939f2debf17a185c98527bd`
+- `p-7fb28b99460f7c935a3be0d3`
+- `p-4e2875cdc76fcc6dee5baefc`
+- `p-841a8cb9d243b6f4655d366f`
+- `p-bd4f198f8bcc11599d2544fd`
+- `p-c60e47dd3d7cfa710287222f`
+- `p-66b1bbb56137f9ae6dba3a0d`
+- `p-110a957bdb905fe024b6ca66`
+- `p-ee486ec547ee6a3f406f881d`
+- `p-3ad90dc5a546feade59e5a7d`
+- `p-6bd730c7f4e4ba1b540f4f91`
+- `p-03b0862f9239fc98778ad41a`
+- `p-710276117c593f075b5bb674`
+- `p-cade9ba10e199bf51db32364`
+- `p-e6b9c6c30f2c82d963321451`
+- `p-277ce6c2a5ab83d200af89d6`
 
-## rq-7d2c4e8408da80b17b408f67840ed42e
+## rq-9c059844b0b4dff390a66a3fee5717b6
 
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 161
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b44317a0660bac8d7a5c39fd`
+- `p-2fee90afa444c301882ed2e0`
+- `p-b242913b1098d9692af0977c`
+- `p-5f4c7835d9a6a2985fdf5a3d`
+- `p-a8ba7caf7b545879b45556fc`
+- `p-f91371b1a3a6e8d79a6ec0d3`
+- `p-b140fa05a730f5eaeddb6052`
+- `p-28f2034bbb84ce16f28cf44b`
+- `p-c5d33ebcaf086ba1bb06e1ad`
+- `p-7a41076b3c66752bf0269d3b`
+- `p-2c22664e9163c1cf46185141`
+- `p-0dad1acd886805f39558a1df`
+- `p-35777dbca29824d673aca680`
+- `p-af4e88c584e8a21780bd9729`
+- `p-26dc9cf9305f31e580c58cb2`
+- `p-814f2bcbb6955f748618638a`
+- `p-0d739529fe0eb787e3c532a6`
+- `p-7f27147c7aa85ddf672f8169`
+- `p-d47de9f9553fc8345f19e407`
+- `p-d6fc487050c3853b154219b6`
+
+## rq-214bb1d5544c8e263a65baacd0f843eb
+
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 241
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0d9ee90863ba1438bed91645`
+- `p-534462782bfab194af224783`
+- `p-b14ddcb3f16ace8c0e841152`
+- `p-8ad8c2754726a68834179d74`
+- `p-6c4fd38bb15cf01f6598ddaf`
+- `p-0b57ed97c7649b6a53862ccb`
+- `p-df9e7d596f987f9d8ee644ff`
+- `p-aaed7eaea5d16ceee9f74569`
+- `p-5dbe2a2192777b94222e8ff3`
+- `p-07d5b77d4ab6158b1c24b163`
+- `p-897786551b80cc7cf9de8c81`
+- `p-d4323f2915a89b12fd01036c`
+- `p-7870710b672c2657b2de5501`
+- `p-a682d7aa2392c9bd66dfa1b3`
+- `p-20b6fcb03d90ce7894af85b6`
+- `p-5c2881da7c3260b9a0fac9f6`
+- `p-bc5defd83b8619cbf1c72320`
+- `p-0dd5592d314d59af0578ece8`
+- `p-ac368764e8143b62f7232b1f`
+- `p-65844262db1cc5fc3a4b0028`
+
+## rq-6181e28e17e2cf154daba85db4387673
+
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 117
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3b9f38b1e6cba106f700843b`
+- `p-79737195fadc792a99992319`
+- `p-62fcdc5283200476b79a7424`
+- `p-5ffa07d5163a18731860763a`
+- `p-42a8badbf236d1a53e57dab7`
+- `p-d1d3e7cdf32042d71e8b9e45`
+- `p-db88a943a459d0a13fe58ad0`
+- `p-47fb69c8a41c07aa1eb10d5c`
+- `p-429283744d1d02ed4b96826b`
+- `p-cec3e1fc4c0bb69cb7bedbb3`
+- `p-9531df9de6f4133bf50da05c`
+- `p-401584f3f31d3e6a94b77a6f`
+- `p-994b5e4caea332cb61ef24bf`
+- `p-9b6f00036b013d24938a74bd`
+- `p-039e7560201cde62ca3a9f5e`
+- `p-39a19a9c72dfebb15e958dcf`
+- `p-acbb45a787fa4cb1f64162ee`
+- `p-41271fe5d5892b948b0acb3b`
+- `p-6c7c132fb5d253d9a534ecb7`
+- `p-a66af00e63e3a1e8692fcd8e`
+
+## rq-c6ea3e289258f5d8f28aee106e60676f
+
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 57
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e4c0b1d6c8f5482a297ed9e0`
+- `p-d60472752bcb0bae5ab54e0d`
+- `p-fdc29a1b1402cd8d65253153`
+- `p-cc1dbe147d7b30ff44785666`
+- `p-6efbbc08802dd7a79de86a15`
+- `p-42c2b95a4dcfdd9a69ce42fe`
+- `p-8fa79a2f514f0a67ab887fba`
+- `p-8da4bd048313c6e6eea3925c`
+- `p-0c09e133243180747d1f018d`
+- `p-5e840b5ece779398db869be0`
+- `p-9014bb7df2eb342a97f8eb43`
+- `p-eba9710d39483c377225e00d`
+- `p-5e2d81ac284791a0398ab0a6`
+- `p-fc7623c6bfe7de8587d864a0`
+- `p-1312a43db497925c5c73b7f5`
+- `p-c903e3fd4bb056c0931232b5`
+- `p-6069a370323c3dd95eab4b87`
+- `p-3acf0c13a07392d70c103727`
+- `p-cbd0843e1b4279aa0a3b1566`
+- `p-eb376a9cf286df614ac4f9a7`
+
+## rq-b37b1782e896a3abdda7e4c730c6fc23
+
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 123
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c8643d2ac8e2713bd2c8ecfa`
+- `p-02ca1c6ed73969cd806f1c36`
+- `p-66124e61e4d0b1386ae3a50b`
+- `p-cb56528f2f10eb59440e7024`
+- `p-fb0b3eb77be3ccc9c231a772`
+- `p-adde41924a122a2c723637d8`
+- `p-2a8378e5c5159d6665b8bfa2`
+- `p-266e5810746aa6e39a3473b9`
+- `p-66d2719432b3fabb7800521a`
+- `p-9ed63cbf6333634b19e9c770`
+- `p-6a7854673aeefb8e089b6eb0`
+- `p-c69698e983737cc613bf7c59`
+- `p-d56c8cc29d7c35845e4d38d4`
+- `p-abd37734b3cda06d4180c641`
+- `p-475b663919e8dd8646c23222`
+- `p-f43954b65b7142c7f48fc542`
+- `p-5a097bc70f5c9456bd048e5f`
+- `p-b39235c80ad3f462bdbb4e09`
+- `p-9b12fd8ad9b3a3ed14f2ff01`
+- `p-2dd198c439ac62a7f4052e2e`
+
+## rq-b9b645cc8af12765afbf1a93275be86d
+
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9f6614231170dc395ab00ed9`
-- `p-1aee550d02f1c3eca9dd589d`
-- `p-93a4e385205608dcf3ea76eb`
-- `p-afa507ba4573659f7e71c7a0`
-- `p-fcc429f2c31cb38c728a8790`
-- `p-7e526c94d17e6fcb623483ea`
-- `p-cbd7c8f92d42826938013c7d`
-- `p-f59c9c60f664420fc143f2ba`
-- `p-5532f11fa90592306decb9d5`
-- `p-5b939f84f1f284db4e28fd66`
-- `p-ff4ad4bf54f67cf44720e952`
-- `p-24ef7bc0a0e6083c113e54f8`
-- `p-a259ad404659dcc1fd941480`
-- `p-3c1cbc4da976409446e75fd6`
-- `p-ee3432b3528550071ad53a12`
-- `p-d85b3e1ba7072a61f375fd5c`
-- `p-7482f413690d0e0f4be7b01e`
-- `p-e9be356337c218a638d21eb4`
-- `p-6f155efe6ff96783f91233d3`
-- `p-1d84ab493bd206ac974e5099`
-
-## rq-87dad582c56f4c940c4ce1d9a97fb4fb
-
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4fba57a3ec68f3fee182d1dd`
-- `p-6f10d46bf65e0454ceabf224`
-- `p-89baa38b48492b1065b4102e`
-- `p-7c7e575adea1baad71263f9f`
-- `p-880a941c25ebe8821b405b81`
-- `p-a0816c589a49135f0dfdb4d5`
-- `p-b1bccd1c7ac81ecd00f6e22a`
-- `p-1e4de420cde66c0996d4ed1c`
-- `p-bc9e8aeaefc57caee29a6e36`
-- `p-e9f67f8a255a8fb4de996336`
-- `p-1f99356fa719db1e78a619bb`
-- `p-345c0c69eaf78f7c576c9088`
-- `p-33ffccd6158febe431ab07d9`
-- `p-0d5774968ea92506bd41705b`
-- `p-6dc318c503062d8de1d7e234`
-- `p-f8994d8696aa3d61d4934a6d`
-- `p-3e952e2a4507e2dafd0dab77`
-- `p-4f55c6d7dd5d86f6dcd458ba`
-- `p-021a7d37932b0145fdad40d9`
-- `p-c5ed5acfae0d343907e7456a`
-
-## rq-dbdb72bc0e36cad84ad889d2e63b1596
-
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 30
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8105f44eb631416ff4da5a02`
-- `p-95c0091a80c061f4319d142e`
-- `p-38c6cce40236ae4cd79dd456`
-- `p-bb4b4b697a39120d3421cdfd`
-- `p-fcb67357d9f6203aaa9db277`
-- `p-6bc0c7a80e0589adc9bd7d28`
-- `p-350c2e3ff066c3e241ac2328`
-- `p-5f28542cccd928ad055f6cc2`
-- `p-ee3312d091f0a02647146eae`
-- `p-13369fc34ff67cc992d62811`
-- `p-82a0a431722c06803506bf63`
-- `p-b424b7cb9f6cd2608f866268`
-- `p-54efc952d08110f1f577ab58`
-- `p-979d015a0e9068032d49f108`
-- `p-44900835bb50156e5efde24b`
-- `p-7198336529c4653e6963f327`
-- `p-ba750e056d9ed3c731f4135c`
-- `p-ce4f32f2508b612f09d0d8ff`
-- `p-43c4f74a9bcfca3a3c017427`
-- `p-6b1c63cdfa5d11182fe488f5`
-
-## rq-bf3a00f2b3cdb52c677d45eeb68371f2
-
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5d78a4a98c6f6d40c9d66c84`
-- `p-0d568753bf558bdca9e55d2f`
-- `p-9f8ab07f525dc174014e44a5`
-- `p-e6a6ac07ba21ebaf0ed05dff`
-- `p-ecd29aa738d96aa0784aeff6`
-- `p-9279daad48ae5105db1422b0`
-- `p-a814831e4e07ac2a1ad32d1b`
-- `p-393d59fc19707f298520ecfd`
-- `p-23665b14cd67678ed5edde6e`
-- `p-af567046dfba295974c4fbfd`
-- `p-ff64e125fad1b48430782483`
-- `p-e4150094b167c3ffd8a35399`
-- `p-0155ebf711057a4cb9b1ca22`
-- `p-1fcd1263e5451f5c0405991a`
-- `p-0cc7984d7c47e885b841d18a`
-- `p-1a9e8f450e979fdc29d66b87`
-- `p-2d04248311a9286c4fb4ef62`
-- `p-56b72f8c0a6a80242260f7ef`
-- `p-1d29bd4ab1352bbb230edfe4`
-- `p-f3b3206500e5595d46de1bff`
-
-## rq-794f3c757e54b83a392297f9cf185326
-
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 39
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-511a65cd9f16681292cad627`
-- `p-272e90c273c1487e14f87a46`
-- `p-4daee2df910e3bc5700cfc23`
-- `p-c780ca63af8c216114c2d3eb`
-- `p-aa845169394d80384bac278d`
-- `p-f970ad6108deba2d46514b0f`
-- `p-90c56cb44545832e0bd10367`
-- `p-41b0650bf14f853f9f31860a`
-- `p-217f77c58890ca85a9d3d614`
-- `p-a08f2e1e0dcec6d279044f12`
-- `p-37cb457aee3db033d28073c3`
-- `p-a0697fc7cb42532c38d9e46e`
-- `p-a3e971ec584a7b7aa6542962`
-- `p-86018ed80de473e71b6bafa2`
-- `p-70ede65ef31826e025c821ee`
-- `p-ffdea8dc638a9f8d869fcaea`
-- `p-7e18a38c9a461a98e59ecc50`
-- `p-cfc31ffcc3bead059ecacaae`
-- `p-677034e5bddef4c501146ccd`
-- `p-352d5976001d316997717ed9`
-
-## rq-ba348213d8a90ee562dcd0f143bed0eb
-
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 95
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0e6528c389e58186ca1536b0`
-- `p-155f412b5be8b01b9598d25d`
-- `p-52f2e6f4a1ec74329ba7f12b`
-- `p-35109d9f4275f3ca4cc1b8ae`
-- `p-d827b529ff0159895422067d`
-- `p-9d76b5f994f31c8e3ef63513`
-- `p-4a1cfe32fbc709e52ef3c59d`
-- `p-714c3087d9d05bc27e035e78`
-- `p-6e615f644ed7dd41c99ab7d5`
-- `p-ea3a503e609f19841ab32620`
-- `p-0fadd5916d96008c3ec0dd8d`
-- `p-5200f721cd2133241e9ad6b2`
-- `p-73a9ca778ea7cd313a0bc78f`
-- `p-849471dbe56c2934905a6f1c`
-- `p-c7b8f37825d063d96241d208`
-- `p-b5b44b1441944aa8142ffac2`
-- `p-8b36d8f4841bba2d4169c3c5`
-- `p-1ab953001aa32db835b50085`
-- `p-1958411942f70a0481e5f46c`
-- `p-20b0c8f8e7ae1d553632b88c`
+- `p-055b69269f417430bb8fb89b`
+- `p-7ea571085aa85749f78953f1`
+- `p-504d6f8ccb3484b1f63a8f27`
+- `p-28da27459bf4bfd60bf2fcf6`
+- `p-228a57472d86d6d09d6631e4`
+- `p-09a8008983b90076ac4d0e98`
+- `p-4eb27526d2dc5f40defa2641`
+- `p-fbdb42c12936df263b18b5bf`
+- `p-628ac9f3e459195e661a6eea`
+- `p-ca3d4f6c52b807041d6cd98e`
+- `p-93de066d67fa70c1a9a0c087`
+- `p-91d5c958c14f0f2d257b3320`
+- `p-f413a71e357e46db905b4b51`
+- `p-d7cdab7172c2023c121b0d6e`
+- `p-a1cb3da83e5293aac267d588`
+- `p-0226c4d8683bb88b4cc7ec84`
+- `p-89f6c8b455263d6da1c7efe4`
+- `p-de64805553769b96251f9780`
+- `p-2252b2385d16b7a55b54f625`
+- `p-8bc27d095f071f786faa82e5`

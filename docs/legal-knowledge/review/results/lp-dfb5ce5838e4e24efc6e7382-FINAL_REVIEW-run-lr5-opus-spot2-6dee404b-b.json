@@ -1,0 +1,507 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dfb5ce5838e4e24efc6e7382",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-6dee404b-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:03:42Z",
+  "completedAt": "2026-12-11T22:07:33Z",
+  "assigned": [
+    "lk-44888d9b-3f70-4bc1-8e53-dfbdb0a2e770",
+    "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+    "lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46",
+    "lk-4b6baf6f-b67d-4c3b-8cea-d24825e9fd97",
+    "lk-4d5981e9-84de-457d-9d7a-6429c45df1f6",
+    "lk-55411989-0e5f-4cd9-870e-9de7f75af592",
+    "lk-5546fcc4-5703-4e5b-9f81-4a9fe4bdd9b1",
+    "lk-55db2d4e-9368-4791-8cbd-e0f22d61e444",
+    "lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5",
+    "lk-5c74040e-41bd-4c0a-b16f-e80d163069e4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-44888d9b-3f70-4bc1-8e53-dfbdb0a2e770",
+      "inputSha256": "b965c9a586d382a7eb667496fc07ad123e4597ce29c420d97d3327586a49939d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation reasons only from PC 124 not being listed. The § 5, 2°, a) list also includes the supplementary joint committee for white-collar employees (PC 200), which covers the office staff of construction companies, and the supplementary committee for manual workers (PC 100). A construction company's PC 200 staff therefore meet the first cumulative criterion; only the activity criterion (retail partly online, wholesale including sales to professional users, third-party logistics, e-commerce) keeps a pure construction undertaking outside the 23:00-06:00 definition. Verified against p-d2468476d92d8240d8cc36be and p-fdd7b7d5a130a168f1ee3102 and the amending Act (labour-act-2026-05-18, art. 12; section 4 in force 1 June 2026 under its art. 27).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add to the limitation: the listed committees include PC 200 (construction white-collar staff) and PC 100, so the activity criterion of § 5, 2°, a) 2°, not the absence of PC 124, decides whether a construction company falls under the 23:00-06:00 definition (for example one that also resells building materials to professional users).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2468476d92d8240d8cc36be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b965c9a586d382a7eb667496fc07ad123e4597ce29c420d97d3327586a49939d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Labour Act definition applies to any Belgian employer; for construction the general 20:00-06:00 definition applies unless the company meets the cumulative distribution-sector test.",
+        "blind": true
+      },
+      "notes": "Quotes, § 2 and § 4 premium rules, § 5 new-worker definition and 1 June 2026 entry into force (amending Act art. 27, section 4) verified. Atomicity accepted as a definition with its sector derogation; § 3 minimum premium and § 6 evaluation correctly bounded."
+    },
+    {
+      "propositionId": "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+      "inputSha256": "4a9152423a6a17fd2c774aa2eae5863c509df2ba096e95b5b167a451404ded52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 3 (§ 1 and § 3), 3bis, 3ter and 3quater of the same Act exclude chapter III, sections 2 and 4 to 7, for public-sector staff, family undertakings, employees designated by the King as holding a managerial or confidential post, domestic workers, commercial representatives, home workers and others; the record names none of these, so its actor reads as covering every employee (for example a construction site manager designated under the royal decree on managerial posts). Already captured in lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that arts. 3 to 3quater exclude listed categories (including King-designated managerial or confidential posts) from chapter III, section 2, citing lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9489352f5707f2246a382bf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4a9152423a6a17fd2c774aa2eae5863c509df2ba096e95b5b167a451404ded52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Daily working-time limits of the Labour Act apply to construction employers; the ten-hour rule and site-wide extension expressly concern distant work sites.",
+        "blind": true
+      },
+      "notes": "Art. 20 §§ 1-2 read against art. 19 (8 h/40 h); the King's power in § 2 concerns the ten-hour limit of its first paragraph, as stated. Negative scenario: a worker away from home 14 hours or less does not qualify for ten hours."
+    },
+    {
+      "propositionId": "lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46",
+      "inputSha256": "00ff049dbd8d55e130aeba98ebccd82bccadc35e069222295c5319992bc4249e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 3 (§ 1 and § 3), 3bis, 3ter and 3quater of the same Act exclude chapter III, sections 2 and 4 to 7, for public-sector staff, family undertakings, employees designated by the King as holding a managerial or confidential post, domestic workers, commercial representatives, home workers and others; the record names none of these, so its actor reads as covering every employee (for example a construction site manager designated under the royal decree on managerial posts). Already captured in lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that arts. 3 to 3quater exclude listed categories (including King-designated managerial or confidential posts) from chapter III, sections 4 to 7, which include art. 38bis, citing lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd885806e7bf645e3bb084c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "00ff049dbd8d55e130aeba98ebccd82bccadc35e069222295c5319992bc4249e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The schedule-compliance prohibition applies to construction employers whose schedules are set in work rules; Flie only compares attendance with them.",
+        "blind": true
+      },
+      "notes": "All eight exceptions of art. 38bis, second paragraph, match the text, including the art. 26, § 1, 3° procedure and art. 24, § 2. Amendment notes (2017, 2022) checked."
+    },
+    {
+      "propositionId": "lk-4b6baf6f-b67d-4c3b-8cea-d24825e9fd97",
+      "inputSha256": "3d0f44e0006037a9c26a69d20b81f64efac6240aca46c4650adb9b0c6dfc70db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 39bis attaches the advance notice of the absence to the right to pay ('Om gerechtigd te zijn op het loon'), not to the right to be absent. The condition lumps it with the medical certificate as a general prerequisite, so a missed advance notice could be read as removing the right to be absent rather than only the pay.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Reword: 'To keep her pay she informs the employer in advance of the absence; she provides a medical certificate where a collective agreement or the work rules require it or, failing such rule, at the employer's request.'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9190caa9eae66e3b8b1bee8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a095c551bbc51bfe5690552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b8107523ffe4cde0dd8232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d0f44e0006037a9c26a69d20b81f64efac6240aca46c4650adb9b0c6dfc70db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Maternity-protection rule of the Labour Act applies to every employer of a pregnant employee, including construction companies.",
+        "blind": true
+      },
+      "notes": "Wording in force since 10 May 1995 per annotation; no later amendment shown. Arts. 3 exclusions do not cover chapter IV."
+    },
+    {
+      "propositionId": "lk-4d5981e9-84de-457d-9d7a-6429c45df1f6",
+      "inputSha256": "fd3d05eec0a5ba3ad828108f64e88cabbfc1fcf15cc71a78ad7316cbc72f7416",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6a6fa9842a591b0eed81f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1182be0002e35ce54b3fa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fd3d05eec0a5ba3ad828108f64e88cabbfc1fcf15cc71a78ad7316cbc72f7416",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers employing young workers (art. 2: minors aged 15 or over no longer in full-time compulsory schooling); section 3 is not excluded by art. 3.",
+        "blind": true
+      },
+      "notes": "Text, thresholds (more than 4.5 h, more than 6 h) and the King's reduction power with joint-committee consent verified. Art. 7.15, 4° repeats the rule for 15-year-olds doing light work. Negative scenario: a worker aged 18 falls under art. 38quater instead."
+    },
+    {
+      "propositionId": "lk-55411989-0e5f-4cd9-870e-9de7f75af592",
+      "inputSha256": "098b44a7b1351a637ca1c7a4924c5a8141c0ddd9b453b336802d9dab160c4d24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eb6a6fa9842a591b0eed81f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1182be0002e35ce54b3fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "098b44a7b1351a637ca1c7a4924c5a8141c0ddd9b453b336802d9dab160c4d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers employing young workers; the 2026 night-work reform (arts. 35-38) did not change art. 34bis.",
+        "blind": true
+      },
+      "notes": "§ 1 to § 3 read; the midnight-04:00 ban correctly tied to the King's derogation (§ 1, third paragraph) and young workers. Negative scenario: a 17-year-old working until 22:00 in an art. 26 case with notice is permitted."
+    },
+    {
+      "propositionId": "lk-5546fcc4-5703-4e5b-9f81-4a9fe4bdd9b1",
+      "inputSha256": "2ca92ec9c3626618950851a5887b840c06d485227088fd33351418eaad659439",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The update note concludes that for a construction employer 'Sunday site work remains under the art. 11 prohibition, the art. 12 exceptions and the Act of 6 April 1960'. The same section also contains art. 15 (the King may allow twelve Sundays a year in open-air undertakings hindered by bad weather, with notice within 24 hours; covered by lk-3494d022-062a-4e4d-89a4-df65c02cabec and lk-b4159235-6dac-4d6b-8f77-d98ebb17eaf6) and art. 17 (successive-shift workers may work on Sunday with a weekly 24-hour break of which at least 18 hours fall on Sunday, a direct statutory exception needing no decree). The title's list of exceptions likewise omits them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the closing sentence with: 'Sunday site work is also subject to art. 15 (twelve Sundays by royal permission, see lk-3494d022 and lk-b4159235) and art. 17 (successive shifts), and to the Act of 6 April 1960; whether an art. 13 or art. 15 decree covers construction was not established.' Optionally add 'Labour Act art. 11' to the title.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees under Labour Act arts. 13 and 15 other than the two archived ones"
+      ],
+      "attestation": {
+        "propositionSha256": "2ca92ec9c3626618950851a5887b840c06d485227088fd33351418eaad659439",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Sunday-rest prohibition applies to construction employers (art. 3 exclusions aside), alongside the Act of 6 April 1960.",
+        "blind": true
+      },
+      "notes": "Arts. 11-13 quotes and the art. 12 'normal operation' qualifier verified; arts. 14-17 read in the archived text. Construction-works Act 1960 not re-read here."
+    },
+    {
+      "propositionId": "lk-55db2d4e-9368-4791-8cbd-e0f22d61e444",
+      "inputSha256": "ff60662b728459381c77acd5f9c17e163c246d469af6c22dbe3d33d25483b352",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Besides a generally binding collective agreement, art. 26bis, § 3 (passage p-b1b2620b0375fa0dd3c87764) lets the King raise the § 1bis limit where a maximum above 65 hours was set. The record also rests on the consolidation's removal of a § 1bis paragraph by the Act of 18 May 2026 (W 2026-05-18/09, art. 3, in force 1 April 2026), which is not archived; what was removed is not shown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the exception: 'the King may also raise the § 1bis limit where a maximum above 65 hours was fixed under § 3'; add a limitation that the Act of 18 May 2026 (2026-05-18/09) removed a paragraph of § 1bis from 1 April 2026 and was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 3 (§ 1 and § 3), 3bis, 3ter and 3quater of the same Act exclude chapter III, sections 2 and 4 to 7, for public-sector staff, family undertakings, employees designated by the King as holding a managerial or confidential post, domestic workers, commercial representatives, home workers and others; the record names none of these, so its actor reads as covering every employee (for example a construction site manager designated under the royal decree on managerial posts). Already captured in lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that arts. 3 to 3quater exclude listed categories from chapter III, section 2, citing lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 18 May 2026 (2026-05-18/09), art. 3 (amending Labour Act art. 26bis, § 1bis)"
+      ],
+      "attestation": {
+        "propositionSha256": "ff60662b728459381c77acd5f9c17e163c246d469af6c22dbe3d33d25483b352",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Overtime limits of the Labour Act apply to construction employers; PC 124 agreements may adjust them as the record notes.",
+        "blind": true
+      },
+      "notes": "143-hour internal limit, generally binding CAO increase, 91 hours on request (art. 25 or art. 26, § 1, 3°), pay-period deadline and 130/143 raise verified against current consolidated text."
+    },
+    {
+      "propositionId": "lk-5695b1f2-346c-492b-bd4c-8e4d87e734d5",
+      "inputSha256": "8bade342275212e5d26d1c1e06b9b7d97388448312837a07812958e713ae043f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty and the title reads as absolute, while art. 7.2 (individual derogations for artistic, media and modelling work) and art. 7.15 (light work by 15-year-olds still in full-time compulsory schooling, inserted by the Act of 18 December 2025, in force 9 January 2026, with hour, night and Sunday limits) derogate from art. 7.1. The limitation names them, but an actionable record should carry them as exceptions; art. 7.15 matters to a construction company offering holiday or weekend jobs to 15-year-olds.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: 'Art. 7.2 individual derogations (artistic, media, modelling) and, from 9 January 2026, art. 7.15 light work by 15-year-olds still in full-time compulsory schooling under the conditions of that article and the royal decree defining light work.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0edf69d42f51f0d2803f1d5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e1bab590e7724cb8fa67aa9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1aa5f9cdfd7bbb7db4ce61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc7862084523992b76d447dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8bade342275212e5d26d1c1e06b9b7d97388448312837a07812958e713ae043f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The child-labour prohibition binds any construction company; it determines who may not be employed at all.",
+        "blind": true
+      },
+      "notes": "Art. 6 definition and art. 7.1 prohibition verified; arts. 7.2 and 7.15 read in the archived text."
+    },
+    {
+      "propositionId": "lk-5c74040e-41bd-4c0a-b16f-e80d163069e4",
+      "inputSha256": "940a5309dc05426a913cd3f73bfc2057c92a8c158910731f458f2bce639059d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc3295d6a8b18164afb8d61d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a66554b15e01dd15b1e5db",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ba68551f3619e2bbedddbe16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35053acdc31aa97756e2642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "940a5309dc05426a913cd3f73bfc2057c92a8c158910731f458f2bce639059d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 sets the Act's personal scope for every Belgian employer, including construction companies and persons working under their authority without an employment contract.",
+        "blind": true
+      },
+      "notes": "Art. 1 assimilation and both carve-outs (2018 and 2020 Acts) verified with their annotations; the continued force of the 2018 Act's chapters is correctly bounded as unchecked. Chapter-specific exclusions of arts. 3-3quater are separate (lk-a7056964)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.0,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

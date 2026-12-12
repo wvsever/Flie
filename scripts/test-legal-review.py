@@ -379,6 +379,13 @@ class Review12Tests(unittest.TestCase):
                 review.migrate(root, ["lk-not-an-id"])
 
 
+    def test_blind_check_output_hides_second_opinion_verdicts(self):
+        result = {"propositionCount": 1, "byStatus": {"PROPOSED": 1},
+                  "propositions": [{"id": "lk-x", "secondOpinions": ["CORRECTED"], "status": "PROPOSED"}]}
+        self.assertNotIn("secondOpinions", review.json.dumps(review.shown_check(result, True)))
+        self.assertEqual(review.shown_check(result, True)["byStatus"], {"PROPOSED": 1})
+        self.assertIs(review.shown_check(result, False), result)
+
     def test_check_enforces_the_graph_leaf_rules(self):  # L4
         full = full_fixture()
         args = self.args(full)

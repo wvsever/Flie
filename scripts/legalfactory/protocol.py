@@ -27,7 +27,7 @@ ROOT_CAUSES = ("MISREAD_TEXT", "MISSING_CONTEXT", "STALE_VERSION", "COMPOUND", "
                "EXTRACTION", "GUIDANCE_AS_LAW", "STALE_NOTE", "OTHER")
 PHASES = ("INITIAL_REVIEW", "IMPROVEMENT", "FINAL_REVIEW")
 REVIEWER_FAMILIES = ("Fable", "Opus")  # protocol 1.0.0 reviewers (D-17105b00, D-9583b168); 1.1.0 follows the policy
-FAMILIES = REVIEWER_FAMILIES + ("Sonnet", "Haiku")
+FAMILIES = REVIEWER_FAMILIES + ("Sonnet", "Haiku", "GPT-6.2")  # GPT-6.2 reviewer eligibility is policy-bound; existing improvement results remain valid
 OUTCOMES = ("YIELDED_CLAIMS", "NO_RELEVANT_CLAIM", "DUPLICATE", "BLOCKED", "CONTEXT_ONLY")
 PRIORITIES = ("P0", "P1", "P2", "P3", "UNKNOWN")
 

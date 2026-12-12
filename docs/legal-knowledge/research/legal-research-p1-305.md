@@ -2,309 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-c8fe405b4ae5871d2fc593e9`
+Batch identity: `rb-c14a5ea651df84546f851020`
 Packages: 10. Research priority: Actionable signals.
 
-Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-87d31a26a87c521d639a6e1c0f32d9f0
+## rq-2229de06fd73ea6b01df3e881604a36a
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 120
+- Passages: 20; candidate signals: 66
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-388445ab8f154647cec60af5`
-- `p-8a8660a757b3009347f9d1bf`
-- `p-20f16ec050d34538700a7b04`
-- `p-81f6fd86102da602bf44d93a`
-- `p-dd930a005c91d245c625a156`
-- `p-9e35c50df2c02c485d09cf6c`
-- `p-b2b289fb0159c680da48fde0`
-- `p-8f0413207c29bb41dbeedcbb`
-- `p-7e861d96504e37914f4d5023`
-- `p-6c986a1c19a57e4ed29083c9`
-- `p-aacb0ca26e245ecc5aaf77ba`
-- `p-77d97a165f43b19ef21cf75d`
-- `p-80fac8ed91f16a545fd1bff5`
-- `p-cf208b1bc048a10b43ae2282`
-- `p-e68d0257671f371a5c2679d1`
-- `p-99c31fe9d5e02422452ffb7c`
-- `p-404e6497a808d98dbe475dd9`
-- `p-f30b1e7fa5985122028fbdd0`
-- `p-4c63272d13434ad052930719`
-- `p-b0f308bf1ae7be03edeee35d`
+- `p-775d619b20808de7859c18a3`
+- `p-83c44d77320208dcc8767bd4`
+- `p-8950be906ac24e72770673b9`
+- `p-a3989aac0c43bf9fbb9ce838`
+- `p-83d9abff26971bcfa9e03dc4`
+- `p-c782fca719ed1dd1120c2b0f`
+- `p-6de81284a5c3a12af16a070d`
+- `p-d22d2d2c680ba1d247817e7f`
+- `p-2fd89d0ea78d85b417bb8ca0`
+- `p-c30dbff1571ef7b291b86d0e`
+- `p-ac41cb3680695b2a42dfde31`
+- `p-906e973b2fe1387fbda606df`
+- `p-da24eb516c98fe74eb7ac507`
+- `p-0f8926edaef5626ce8ddca77`
+- `p-2a2d63c518cf295ab5db3133`
+- `p-c65b2e1d454503a8c1b5f4c3`
+- `p-4da1d4dc48d3adb7d43fdbd0`
+- `p-3bfacc60f7f98cf5c7e17312`
+- `p-dd7f8653e56bd91ff1fc778b`
+- `p-d86e3ec80f050ff0c60047ea`
 
-## rq-178fb9eeb7621a8688ce1eff7bc010cd
+## rq-af46e6c8f474053f847db08459310ad8
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 110
+- Passages: 20; candidate signals: 73
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-95a4e9549333971f7e8ccce2`
-- `p-c4e9e27db8cf440f6d693148`
-- `p-f15f446296057c7344580b9f`
-- `p-1a8daae3a7f4cf73544ef9aa`
-- `p-f367420fe5d1194ee1e4c1d5`
-- `p-ef19566311cd5ccadeee5224`
-- `p-288be9128102c849be3e01be`
-- `p-b7319bd2ab3d3931c364ee31`
-- `p-f862a4c762e201cff3406762`
-- `p-1eac7f2973f6d56bd8efc34e`
-- `p-7b16480c7028b71a74a06a65`
-- `p-2b5e18081aa9bbff2fc0674c`
-- `p-44f2f7e3ae71ea678fa0c943`
-- `p-edec85caed9b8ea1885eb45b`
-- `p-2883d742169266f139456292`
-- `p-079ba7130a082fdcd4113959`
-- `p-3690897545be1d1dc6413766`
-- `p-e0f80a225527f4ddf47aee6f`
-- `p-fa2ba8a24ac90ca4cb443cba`
-- `p-6a9b4febd72a94ae46aea830`
+- `p-78d4ece84ee513e464b845b5`
+- `p-dfe83e2bd48e1a0036d862fc`
+- `p-cafb1fe7cdd7723fafb1e9f3`
+- `p-c540bb33d1d9fafcb37cf158`
+- `p-3b726d154bf9f1ccd1e4b5f0`
+- `p-2221c7d1e3d0d1b157f0c58c`
+- `p-40c226b3e6cc5d2b2d905a70`
+- `p-0f6a8d5c2c91e2ecfb326547`
+- `p-fd60265df5438b9a12936a38`
+- `p-db445669b59e53f8b3107d10`
+- `p-09dded4cbca7ca30593b97d7`
+- `p-6512f08b9b730dcccf36ef14`
+- `p-2d1dfae8080f1c5f4f1d0b51`
+- `p-cccdd46c6c0ada9edab584e3`
+- `p-30b25ff330168601813b1dd4`
+- `p-b41c81cd0409bce62ab484be`
+- `p-0b0d1d81951ff2b4348b03d6`
+- `p-68ef5b6cc45fa3869cde5647`
+- `p-6cb24dd3f1def1c4bd5de589`
+- `p-d4f66fce327bf04159ccc894`
 
-## rq-e327a491f4b395a19364c9f6873d9f08
+## rq-6892e27b8d1d4eb0462170c8fe94bbe8
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 110
+- Passages: 20; candidate signals: 100
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4988b4c4573c13aa2618c327`
-- `p-0eb7e20e958dfaaee08bb4ce`
-- `p-ec09e94555153de840634dff`
-- `p-7759ac29aa584643f091ad54`
-- `p-63f6efb6eaa5306c0537d397`
-- `p-7b7095d38d2190b532861947`
-- `p-8c01831315beb04f6940d71c`
-- `p-8c942fcfde39918675eca1c4`
-- `p-c50f8756f662d73951675364`
-- `p-63ba4098e797a1ed503fe44c`
-- `p-7a96053e61e9ba2a2aa45f5b`
-- `p-0c9a0e9e8ec5d0215d36816a`
-- `p-07c3ae34996789b145126126`
-- `p-b70f97a188a1ee2ee479fa36`
-- `p-d8b0d9fb41b05877e5f8748c`
-- `p-e58cacd40d5acf0f1b8eefc5`
-- `p-5dcf5fe0e8fef6e1b997978a`
-- `p-d307aea60104c6749f148ca9`
-- `p-84f7c84297d6e384f2ce7a39`
-- `p-efaf0b7353789f214ddedf45`
+- `p-0a5628a3e8a5d91b29b71832`
+- `p-f081a042bfae160779a0ce92`
+- `p-def48f94c63a66cdf3ff6a9a`
+- `p-d33f75b0809771fb8a69c36c`
+- `p-167368022be38e1c012d4c7a`
+- `p-5c2534b8b69e1904a44a1216`
+- `p-bcde255d67858a98c15c4d7d`
+- `p-8b7a57ad9bca456dfe6e6eeb`
+- `p-7a453250cd04fc08bd5693df`
+- `p-92116870f799179a6f0789d5`
+- `p-4720ff7e8c274f997d5c681e`
+- `p-11d3a25588bf25c42aba56b2`
+- `p-11113b6741c185d7c8d99e21`
+- `p-5fc4b5463658923d6ddf6099`
+- `p-c3d183267aba8f44cfd6791c`
+- `p-5d31304d1641f0f1fe618828`
+- `p-7018931b87a539b2de1994ce`
+- `p-7d0790adc0fcf0b54a0834a0`
+- `p-212607be0fd25e6e08e83f15`
+- `p-94cd39b59a9e722c3cb80509`
 
-## rq-438d060c271c1b13e9ca43cfa2124fd6
+## rq-0b962580bd6538570719e0ba48147d66
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 140
+- Passages: 20; candidate signals: 63
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4ecd2e7577f85798561a6777`
-- `p-aca6b3b642aab9324f7cccea`
-- `p-390fb4baa5252bc6e48f194f`
-- `p-839f97e762ab9fb114ef9f50`
-- `p-29e82c056c181c5c680540e7`
-- `p-85446be8ac19038f3990de90`
-- `p-3a2f26cf0c721ccdbe1b799d`
-- `p-e3740dd442d55d668c49feaf`
-- `p-cd388a9883cc03353521e2be`
-- `p-0c263f36de04262aaca781d6`
-- `p-73b57e1df28c6a968d441f7e`
-- `p-8f40f6b6a4ebc133b9e5e604`
-- `p-77581382029e1cbd1dc79929`
-- `p-361a8a88f6284a016c58048a`
-- `p-e63106b54961826afaca7f9a`
-- `p-8a4c803845621f9ff67e2e89`
-- `p-1172a00e25a480ec2c082966`
-- `p-54c4a4e372c57bff740263ce`
-- `p-1287c9ebd9698f985e298fda`
-- `p-2a1d1519f15a9811cbf3d0f9`
+- `p-fa2ae9c29c18847d9036e133`
+- `p-9b486d82683d26416a84c809`
+- `p-404ec4ddce1ee7df013bc085`
+- `p-f2a5d22eb32731879949e5e5`
+- `p-5c5c0752e69afde1ea6a412a`
+- `p-835c9ef979503116e8ba06a1`
+- `p-9bf7ea42a639f98dd5cdc69c`
+- `p-4a7182f24a55ab23b8004594`
+- `p-0ae62ffaddb6924758cc7140`
+- `p-5f85dafe18d72318eca6350c`
+- `p-563653be5defa192ad9b094d`
+- `p-7cdce5a3cbcc91b9e92c382f`
+- `p-b912a49afc0828b0380e8c51`
+- `p-713825601a3c572281e96d43`
+- `p-60d9d31c5f267691c6fa9b7e`
+- `p-869f8997249025b3e84f6d4d`
+- `p-a394b32bf6a53761336add1a`
+- `p-83e7f5a913c05f213a52336b`
+- `p-2119866edb994c088fe89839`
+- `p-6f8e8515ca4bf60a817e0176`
 
-## rq-ca88bbf9bb7d19e205a2bceef5f5b67c
+## rq-ed8f370bf207c12b75f0b7de027f3569
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 132
+- Passages: 20; candidate signals: 123
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-88a70950d190129aa8a05c41`
-- `p-5f7f45b6ebca376bc60f84e3`
-- `p-2e59efb4a244a3638ced939d`
-- `p-07cdda5de7089cf3a2150351`
-- `p-10a0d094b59cbc6c60493071`
-- `p-bd38c4e7a25536296b3e2b2a`
-- `p-c4418234d093ac9ad4e54e1c`
-- `p-0cd4e7de4c65ed8a8a1eb873`
-- `p-c4309dec9648bae8841952fa`
-- `p-f0455bfad4ff0c160e36564c`
-- `p-e45dd82624d0f5955387fa56`
-- `p-2145cac27ec9c35bb9bf7a1a`
-- `p-80c2fa69b819d6d53fea5650`
-- `p-4ce03f55ae3a07eb17f0867d`
-- `p-2ba1734aa516182eacea51cc`
-- `p-2a915fee639969323e9dbfee`
-- `p-ee24142d75c29153fb4302aa`
-- `p-3dbeeb3d306c277800e452ff`
-- `p-d603bb6d7f3e7a089a7e47c1`
-- `p-d53df62b5dfc0ae7ba20e4e0`
+- `p-d02897c51c614f53161dea08`
+- `p-303e36d5dc7cf51cc2c1cb53`
+- `p-bce95e7fd956ca960472ad8d`
+- `p-cb5bc4cf3ce8931f656c0ec4`
+- `p-6ce4ea44a2a8ec5ae8038480`
+- `p-d6a72715dad689958a7f0c97`
+- `p-f4bdbe12303a607ec82a08a1`
+- `p-b2b25fb89f3792c20f61971a`
+- `p-33402ddaf9ed68e57920da63`
+- `p-0f2ab15e4432bed6669a9a1a`
+- `p-bd197b24ac55d938c48f60d6`
+- `p-bb4945f7e5cef1ce05edafae`
+- `p-939b4c261e83505990e27caf`
+- `p-2aef09ac96d2f3011375ab32`
+- `p-2619c8a92bdd29d47b10a23f`
+- `p-c85bcd393657963801a69a1f`
+- `p-474b4cec0f756012f487ffa5`
+- `p-86401351456dde80df546a01`
+- `p-3dfc2d2cd46cf42dcd7d452d`
+- `p-db1a05b4f6b35395772213fa`
 
-## rq-4beedbbab15ce06f15fffbb0e43aa185
+## rq-477ef1dbd730c4116634ce5446971a14
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 114
+- Passages: 20; candidate signals: 96
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e35489db259315a5d05cd2c5`
-- `p-7d81ebe5da718908d0e600a2`
-- `p-862899d74c81b84ab26c2fd8`
-- `p-c1d3735a27f827a92fa93bf7`
-- `p-4ca5b217146e38d8532c1134`
-- `p-896ac611fd88084496f845e0`
-- `p-05f038047a6cb94318e41898`
-- `p-79527fb027de43dd50e569f6`
-- `p-03155da8429692e3a42e43d0`
-- `p-643f37d7c1c2001804798864`
-- `p-fe3e40a2a58218c1e94d2a56`
-- `p-c5f8bdb2771001d5b4ee06a6`
-- `p-1f338e3d994f4926c413edd1`
-- `p-9b85ed0e51fee8305b03c958`
-- `p-ba47882ff93efe2fdc728049`
-- `p-003ee3bab1a30684ca97f7ee`
-- `p-a990d7968c937246e88360c4`
-- `p-795a3b2d9a72d9dbc1176fa3`
-- `p-025db8f676c4140a4f4d4acd`
-- `p-39fb61c989aaa9d5d1f9275e`
+- `p-bda77ffd7b4538bb824f9cfb`
+- `p-9ad1cbf27bcb4f254aec17f1`
+- `p-dfedd0f902fb44c1534e9be4`
+- `p-e46622b7b3da85c2b74d1273`
+- `p-6ba4e484a0da7ee75f1b4693`
+- `p-b38620e9dce1e61cc4ae5d1c`
+- `p-bba9a3690e95049e2744a91a`
+- `p-a3b69d7313d9094aea588fa2`
+- `p-26d0ead58c2a2c34bbb75097`
+- `p-a9adf3c983167935f171b364`
+- `p-fb1e743b0ac1fd34d7b54236`
+- `p-a595bf10634e50aedb7dc81b`
+- `p-6aa1c4ea487d90e2c85a0a8a`
+- `p-9e26da1e4a9f227fe80a473c`
+- `p-8772bb48dff8e3938dd4832d`
+- `p-6b3c6460bc80cb55d227822d`
+- `p-2bbc4d517731ed6ca81a1b77`
+- `p-27fa322e2c2aafef2d69720a`
+- `p-861d8de5ddcb8f2c25fc63a5`
+- `p-6714f385c4b5cd463ac5e317`
 
-## rq-0b8b9969cf0c0b97221a4de9fa07a745
+## rq-66037263120c502d4fbf899121043fcc
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 117
+- Passages: 20; candidate signals: 93
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d30375511943008b4f217610`
-- `p-76c07ed85c481293b5b74125`
-- `p-f1e9913cf49f59a58ae644f1`
-- `p-8eb69e263555be0d2969a602`
-- `p-0584c0048f62c6d488a9353b`
-- `p-f75f6bae597986bdd021010d`
-- `p-6e914c73a5b863dc42514434`
-- `p-8e046f65337aa3aa7f615abd`
-- `p-22c76a3dca45a2257a2d14c6`
-- `p-80c7743b5480d203e6a4a88d`
-- `p-578c3feac6e5fea995712bc5`
-- `p-cc33b3a3877affdd72b18480`
-- `p-fe2950d6c33da4315370053e`
-- `p-5732c214893ae533e9b4a66a`
-- `p-46df760821511ee8f7bf9d11`
-- `p-abf5551c805efaf58b1a7e73`
-- `p-10b92b5f97f4fb0f8a7f74fd`
-- `p-8f226e20e2dc40222cace303`
-- `p-7506451b4b8e68d468c00b8e`
-- `p-f9aeffb1eebeaef69a55bb18`
+- `p-c13c52cbf51fceb3059e5f85`
+- `p-f54ed1689bf8d09291809d30`
+- `p-8bbba5e9200f7591a03d3d94`
+- `p-450ab64add148b0f6928d109`
+- `p-a05077a6fc4635a24511a4b1`
+- `p-e1417e848e501f6ac997eaa5`
+- `p-438faaee1e55c63f8e145ecd`
+- `p-ca06b16f7519735380a5a885`
+- `p-9312a260b635d12b5fcec241`
+- `p-c8baa1152ba8db6df8a14459`
+- `p-7cddea931f98ad4b93dd9dde`
+- `p-5ed713695c2725a475ce862b`
+- `p-21585524832dcabd93652cd3`
+- `p-dacfb37f9bc5e9ad2be21ee8`
+- `p-9884e6b81844fb5d2cb4b16c`
+- `p-4d6e09595dc2b41c7666cc1e`
+- `p-9645e635be5b872ee0bb432d`
+- `p-51468243b1afaddd21d6d4d0`
+- `p-17f90e462e72f974f22c1a20`
+- `p-632db8c8fbfb7ae8e3f05693`
 
-## rq-77f646e30cf65b66e13806d3e26214e7
+## rq-703f9e40a5b70cd9ea64d67a7b6edb94
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 120
+- Passages: 20; candidate signals: 88
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a32b8ce43f36460a15d32484`
-- `p-f6251f4a9fc68da29ee6c1bb`
-- `p-b1347689d3c6fb820ea50fe6`
-- `p-2a5c6d203c3391e974da490c`
-- `p-d9850178f1e58ec7b2b57f27`
-- `p-08b617d0a3f44b53ae794831`
-- `p-78863f77e41d8925865819e9`
-- `p-2089f487bb50ae61154e9231`
-- `p-e6babe409044071f127cfc92`
-- `p-0871f0a8bf80197d5a278bf2`
-- `p-7ccdb1289001e978d731fc91`
-- `p-7498a97b837ad7ebad554790`
-- `p-98c6bf84dd05dbb0a3f520d2`
-- `p-37cd8275da024807f060eea9`
-- `p-6b68f3d8f4cf27ec9194d382`
-- `p-5573753b2ee1324ba395d057`
-- `p-83244b4c374737b86569222e`
-- `p-631b26f02d61cb17672ab438`
-- `p-8c2cbf2347fb70f43fc6c884`
-- `p-51e29a6fb4fccb6b20accfdf`
+- `p-de56a75d44f29d8820541ffc`
+- `p-f8bb1cb2a06aec91d201c316`
+- `p-1bf4a5179285228bb878eda5`
+- `p-ab601194db3cb9344622e80e`
+- `p-12500d412585262cd1e68701`
+- `p-9feeb5487127b979373685e1`
+- `p-1798ef3021b652a001f9109e`
+- `p-b94430676114fa4a06393276`
+- `p-0f910e37a40f4b92d50a5150`
+- `p-78395322e0c5b9927327c2c4`
+- `p-fff2099c90f7c1364bbef0c0`
+- `p-e9cec0b74a84dbe4afb64080`
+- `p-ce5cc6e62be159564bd78cbc`
+- `p-840a6a86b8c8c4596959245c`
+- `p-e098a43affd19a99668c0014`
+- `p-d48420fdbbd0f2a7c8d58736`
+- `p-0744f46c926e65f63fd6f485`
+- `p-60d0d6428427c7cdd13527c8`
+- `p-2ce2ac19466ff353e9653ad4`
+- `p-7702c39d690e19998dd89777`
 
-## rq-190ccb81be971b55968791767731af96
+## rq-194d493821c90daf1d74d761e5d99157
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 132
+- Passages: 20; candidate signals: 56
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-25bce774d026d4cb02ee5245`
-- `p-0fa4a84fb50f7a4f55856819`
-- `p-b6e68bf8b8ba69f898376b1d`
-- `p-e0a44232191858dabdec5123`
-- `p-8e9bfc01552452b823f92d04`
-- `p-56d04ec4297f2ad2366bcece`
-- `p-cde28a9fb81c80066f30e046`
-- `p-cad9670d26116ad1a844d45e`
-- `p-84bc77c8d04e24a9e1c3bc81`
-- `p-5d48a6fc14fb634e4d022745`
-- `p-29f02718d272afef149f9249`
-- `p-c244e3cae436c768d04967b3`
-- `p-27a8a46878ae8c213346c658`
-- `p-f381904b1b05f5ececec43a5`
-- `p-eef30f6f02dc762af88f6efa`
-- `p-a56b80a52186ade0192cbd51`
-- `p-108bb6543107658cdf3fdccf`
-- `p-c7af8ff20fd9366e33c8e435`
-- `p-395a6ee306b5eb5da803a36e`
-- `p-ba7869884c593a4e9cd33c29`
+- `p-18d303761fa432169085e904`
+- `p-8d2f59433d79ef6b6d684f9f`
+- `p-56d3fb9ef14e6f27cfbf86b6`
+- `p-79f8546f2ce858f2b6c0fc46`
+- `p-d6cad466f3fda5a7f21a15de`
+- `p-e33d87a74316c1b2f88d838d`
+- `p-0b890d5e718c5fac5f5cbada`
+- `p-2cde53bf849f149fc3ca1c81`
+- `p-840d92cc11c39268977c20a6`
+- `p-13b7a0207bd07e0da9380032`
+- `p-61c2fc460b442dccee05e0c0`
+- `p-10c7885d70e230f2c495a887`
+- `p-b5ba894da6cca5d8a91d1ce3`
+- `p-5405cff447ebef4991740ff7`
+- `p-abf65903a44a1a023595774e`
+- `p-bc83cc7f42faa0f1bc9bdd6b`
+- `p-92be9069d37a231e460e26cf`
+- `p-c872c23c83bced449f2aef61`
+- `p-d3065f909ada234a29a95057`
+- `p-a654e04ab735e505360b0ab6`
 
-## rq-08975609e4c04a0b08adde03ecd79691
+## rq-4f0d01aec433fe072105ef30735a4ea0
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 92
+- Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c8867b69788146e91f8cf75f`
-- `p-2459412bfe3b82cacc1f40da`
-- `p-30fd15308dbdfb0713be0a8e`
-- `p-76de7e84c54812264ce20c35`
-- `p-a90955e8af47380f3c83bab4`
-- `p-8532f697e022498d96787958`
-- `p-8712f3a5f0f46764824fb8b2`
-- `p-8d282c6974235bf6e271bcf2`
-- `p-11f8e9b54d5f5313a6ca867f`
-- `p-2ba203069becd5be20956552`
-- `p-4b8e69498f4fd47a34e3d2c5`
-- `p-332941b36cd24ebc86ecb364`
-- `p-0db763e5d47e228dd4e00790`
-- `p-e98262e97710093344829596`
-- `p-777e2b1ba243d3dc8124939c`
-- `p-da0c7c31be7e90be506104e1`
-- `p-db6934b2bfb248df495cc4e7`
-- `p-ff4106ab3aa2d8efcabd3f93`
-- `p-f0d05ee71f3126bd1afe4a20`
-- `p-8e0d925a9ebebfeb4f474bd7`
+- `p-9bf336083da5c072c2d58130`
+- `p-3a4aa74c75f57add6f330421`
+- `p-622bd5dd94fc982c949c36d3`
+- `p-39318f3b1dcfed0832a3caea`
+- `p-5b7730779b7669cb14a4c98c`
+- `p-eeb635db9c48f0f7e8f55b8f`
+- `p-d53f2747fd5195058ec3bd27`
+- `p-dd76a1cce4b612e1c86c57f2`
+- `p-ef0241602ebc9208e14115d2`
+- `p-c2e6b14b4e57a568c1ea4964`
+- `p-9fd8252894c047061fa5f16b`
+- `p-879bbe4f45d5b0e92cf10761`
+- `p-71d6187c7747f6d569426c83`
+- `p-a51c31714f6581193312e4a4`
+- `p-5eb9ede73a166f738c8e7b75`
+- `p-8805f13670d5ec2b3c6de124`
+- `p-80ad2100900ae7ad29ae9c22`
+- `p-dc2e5c5c88573467e1903708`
+- `p-6902fd5f4167b9565d7ad7c4`
+- `p-d4ca607f7985a37f3bd6ec63`

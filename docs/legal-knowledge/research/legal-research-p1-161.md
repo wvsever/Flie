@@ -2,12 +2,42 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1d20468028aeec197d7c6a16`
+Batch identity: `rb-eaf11636f0650addfe63e2b1`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-bf75737591989dc72c4df1c9829b1acd
+
+- Source: [income-tax-code-art-275-9-1-historical](../generated/sources/income-tax-code-art-275-9-1-historical.md)
+- Archived SHA-256: `72ae71690be03898fa129aabbf25b200849714e0a56b9989fdf34a0eb339929b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 150
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0607101651dd42565dfaa90d`
+- `p-a6494bbfafbb55cc8533cb80`
+- `p-7b9b5c64fb2a0ffa1fb9fece`
+- `p-429b9067a011a425a47779db`
+- `p-6fa2f9f1cc694f60c727b1db`
+- `p-d57a95245742282ef7b5930d`
+- `p-0a846eee57b892f31bac1516`
+- `p-94125c3a05c83442777e3ad9`
+- `p-f987760248c8cb21e1b9b066`
+- `p-403598f35e1e5f8ca1ac0b92`
+- `p-4a79d21ddc3142128fdff889`
+- `p-ccd44ef452baa7b726ac99a4`
+- `p-957bfbe8017c9d92e8bb0c36`
+- `p-c1451cb8d98873197fc72dd6`
+- `p-b40b81383ebba7c773c4c519`
+- `p-17c664faeade603879b2cef5`
+- `p-baa5c4359f6c31b3fe6f3594`
+- `p-c83163140b43919292768b03`
+- `p-5ccb1e68a4ec3eef330f3d02`
+- `p-606925595f750dbd3b7e66f6`
 
 ## rq-442eded7dd4d9fdbde3406b55709d19c
 
@@ -209,33 +239,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-178f6436d62af07a08b3c365`
 - `p-8dda8aa3e2dec957075cdfa0`
 - `p-eebc404d5f9bafeec9cf96c8`
-
-## rq-eabd2e91e76b17f776e4e245a7a2aa7a
-
-- Source: [itc-royal-decree-annex-iiiter-historical](../generated/sources/itc-royal-decree-annex-iiiter-historical.md)
-- Archived SHA-256: `a1ced51b1a4bc9b3bc543f14dac61a21b5b27590e47447eb78dd637422338800`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 180
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-449e56a1a74541243639c80c`
-- `p-840b3377e17241435d53477f`
-- `p-f1dfdcdc94b71a753d5d8676`
-- `p-1e0e65cc5c546d063abfae97`
-- `p-5f9e11fa540e5574870f1678`
-- `p-335bf4f14f3622d39e257ffe`
-- `p-6d29ac224ef3c8538fc1a553`
-- `p-21f6a058c53bba4d5d1c18e2`
-- `p-ae56bdbb5209daa6bba7e21a`
-- `p-5e9b139517fe9edd10d7e47c`
-- `p-6c8a192a8e10de1503870c2e`
-- `p-decc80fff1fca0e95d3da993`
-- `p-0c874a27a4dae4e0fc5a603f`
-- `p-db97e313f9ae70660d0acd12`
-- `p-cc5127ab6425d236f153d369`
-- `p-a1ce79fdb4f72a68f5580aad`
-- `p-04e7e01c8062a9f121405c97`
-- `p-078d4782f811849b46925488`
-- `p-db1483f9a400d11b761584c8`
-- `p-95a3e9b24bcb05673c404a52`

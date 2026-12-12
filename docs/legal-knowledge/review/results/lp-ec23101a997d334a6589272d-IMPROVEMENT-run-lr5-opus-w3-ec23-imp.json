@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ec23101a997d334a6589272d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-ec23-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d99298d21577cf4b6b81312dd31f9165aa90a6da",
+  "startedAt": "2026-12-12T00:15:21Z",
+  "completedAt": "2026-12-12T00:21:44Z",
+  "assigned": [
+    "lk-4c6205c1-bdc3-464b-b49f-d11038bdad71",
+    "lk-4d1422fa-92ac-416a-a0fb-445c7785f71a",
+    "lk-53666ff2-4454-418c-b35d-6b8daaec7ab3",
+    "lk-54f4b069-3d78-4469-9102-41972e11137d",
+    "lk-5a54ee82-ea3f-4abd-84bc-c5e91295acef"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4c6205c1-bdc3-464b-b49f-d11038bdad71",
+      "inputSha256": "7685062a6b7d1a215cf7d2bddfb9cb4905b003c343df7aee15534458fba2e450",
+      "outputSha256": "5bf91d69a3aa73357498360920baec318478f62ec87318ae05f5ec430271a494",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f1] The art. V.7-36 temporary exceedance is presented as something the employer may do once the listed conditions are met. Arts. V.7-37 to V.7-41 of the same chapter (HOOFDSTUK VIII Afwijkingen) make it a derogation granted by the Minister or delegated official after investigation and advice of the inspection (deemed favourable after two months without advice), on an application to the general directorate HUA with the Committee minutes and the prevention service advice; the authorisation imposes reinforced health surveillance, is time-limited, must be renewed at least one month before expiry and is withdrawn when the justifying circumstances end. Omitting the authorisation step materially misstates when exceedance is lawful.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "For the V.7-36 case add the condition 'only under a derogation granted by the Minister or delegated official (art. V.7-37), applied for under art. V.7-38, with reinforced health surveillance (V.7-39), for a fixed period renewed at least one month before expiry (V.7-40), and withdrawn when the circumstances cease (V.7-41)', citing passage p-2954f39d25da54c43360fa0f and the following articles.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. V.7-37 makes the art. V.7-36 derogations ones granted by the Minister or delegated official after the inspection's advice (deemed favourable after two months); arts. V.7-38 to V.7-41 set the application, reinforced health surveillance, fixed term with renewal at least one month before expiry, and withdrawal. Successor lk-7332dd9d-627b-4718-81d3-e205c4c7bc37 records all of these as conditions, exception and quantities with quotes from each article.",
+          "resolutionEvidence": [
+            "p-2954f39d25da54c43360fa0f",
+            "p-239020770feabc5f42c77ea1",
+            "p-39beef007da134ff22fff022",
+            "p-a0340eed910dc7d0310ce58a",
+            "p-c383ec9a53865e4d5f9c24d6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Two independent derogations with different triggers, conditions and procedures are combined: V.7-35 (MRI in health care, self-applied after advice of the Committee and occupational physician, five conditions a-e) and V.7-36 (other sectors, ministerial authorisation, four conditions a-d). The conditions array lists only V.7-35 c); conditions a, b, d (and V.7-36 a-c) appear only in the title. Both also remain subject to art. V.7-20, first and second paragraphs (minimise risks at source).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e6"],
+          "proposedCorrection": "Split into one record for art. V.7-35 (MRI, conditions a-e, with V.7-20 reservation) and one for arts. V.7-36 to V.7-41 (ministerial derogation procedure and its conditions a-d), each listing all its cumulative conditions in the conditions array.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: arts. V.7-35 and V.7-36 have different triggers, condition lists and procedures. Split into lk-f980e4fd-3220-49c3-ac77-cda5789689ec (art. V.7-35, conditions a) to e) each as a condition, V.7-20 reservation) and lk-7332dd9d-627b-4718-81d3-e205c4c7bc37 (arts. V.7-36 to V.7-41, conditions a) to d) plus the grant procedure, V.7-20 reservation). Both carry SPLIT_FROM and an evidenced EXCEPTION_TO lk-5d2a7de2-353a-4a53-b958-30d862565525 (art. V.7-26).",
+          "resolutionEvidence": [
+            "p-6f97956f725232fc3d8f65fe",
+            "p-90d20c35be80af78a04b91f9",
+            "p-b1bcb6e4897eff988b99b6a7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f1] Art. V.7-37 (same chapter VIII) provides that the derogations of art. V.7-36 are granted by the Minister or a delegated official, after examination and advice of the inspection official; absent advice within two months of the employer's request the advice is deemed favourable. The proposition presents the temporary exceedance under art. V.7-36 as something the employer may do on its own when the conditions are met, omitting the required ministerial grant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the V.7-36 exception and to the title: the temporary exceedance needs a derogation granted by the Minister (or delegated official) on the employer's request, after the inspection official's examination and advice, which is deemed favourable if not given within two months (art. V.7-37); cite passage p-2954f39d25da54c43360fa0f.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as review a f1: the ministerial grant of art. V.7-37 (and arts. V.7-38 to V.7-41) is now a condition of successor lk-7332dd9d-627b-4718-81d3-e205c4c7bc37, with its title stating it.",
+          "resolutionEvidence": ["p-2954f39d25da54c43360fa0f"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] The conditions array carries only art. V.7-35 c). The cumulative conditions a) risk assessment shows exceedance, b) state-of-the-art measures, d) workplace characteristics considered and e) employer demonstrates continued protection (for MRI after Committee and occupational-physician advice, including following the manufacturer's instructions) appear only in the title; art. V.7-36 has its own a)-d) defining 'duly justified'. Both derogations also leave art. V.7-20 first and second paragraphs (eliminate or minimise risks) unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e6"],
+          "proposedCorrection": "List the cumulative conditions of each article as separate condition entries (AND), and add that art. V.7-20 first and second paragraphs continue to apply.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Each cumulative condition (V.7-35 a) to e); V.7-36 a) to d)) is now a separate condition entry in the successors, and both state that art. V.7-20, first and second paragraphs, continue to apply.",
+          "resolutionEvidence": ["p-6f97956f725232fc3d8f65fe", "p-90d20c35be80af78a04b91f9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f97956f725232fc3d8f65fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90d20c35be80af78a04b91f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2954f39d25da54c43360fa0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-239020770feabc5f42c77ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39beef007da134ff22fff022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0340eed910dc7d0310ce58a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c383ec9a53865e4d5f9c24d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bcb6e4897eff988b99b6a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04d8173bdcbadd26d7046fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 14 May 2019 amending art. V.7-35 (not archived)",
+        "Royal decree of 12 May 2024 amending art. V.7-38 (not read)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into an MRI successor (art. V.7-35) and a ministerial-derogation successor (arts. V.7-36 to V.7-41); original keeps its text with lifecycle SPLIT, review null.",
+      "successorIds": [
+        "lk-f980e4fd-3220-49c3-ac77-cda5789689ec",
+        "lk-7332dd9d-627b-4718-81d3-e205c4c7bc37"
+      ]
+    },
+    {
+      "propositionId": "lk-4d1422fa-92ac-416a-a0fb-445c7785f71a",
+      "inputSha256": "73cf795efa1112631d3b75e10ab1cbb196741855ceb0b7a77a695af96003bb25",
+      "outputSha256": "bcbeaabf0a4ca4a015889abd77499a6cfc4b7504e2dcd1d425c0ce7ee0740741",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The record combines the admission prohibitions of arts. V.4-33 and V.4-34 (addressed to the employer, triggered by caisson overpressure and oxygen-decompression equipment) with the general smoking ban of art. V.4-35, which has a different actor (anyone in the caisson, phrased impersonally) and an independently amendable consequence. The record itself needs a split actor text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep arts. V.4-33 and V.4-34 together as the employer's pressure-limit prohibition (4,000 hPa; 2,500 hPa without oxygen decompression) and move the art. V.4-35 smoking ban to its own prohibition record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. V.4-35 is an impersonal smoking ban independent of the admission prohibitions of arts. V.4-33 and V.4-34. Split into lk-b1a26c04-f510-4e5f-9846-28863e08ae5b (arts. V.4-33 and V.4-34, 4,000 and 2,500 hPa) and lk-572cdcd8-757a-4146-99a4-63d3e46c8219 (art. V.4-35), each with SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-9943f9e33ac142e84b1d08c5",
+            "p-bcd5d9a2408ce51ce39e7fc0",
+            "p-1f41e77e2e5a06582e4e4022"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f2] Compressed-air caisson work is a construction (foundation and tunnelling) activity, and art. V.4-26 applies the chapter without prejudice to the royal decree of 25 January 2001 on temporary or mobile construction sites. 'Not a typical activity of Flie's audience' is fair, but the scope note should not suggest it is outside construction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword: 'Applies to compressed-air caisson work, a specialised construction activity (art. V.4-26, without prejudice to the royal decree of 25 January 2001); uncommon for Flie's audience.'",
+          "rootCause": "OTHER",
+          "resolutionNote": "Both successors state that caisson work is a specialised construction activity under art. V.4-26 (without prejudice to the royal decree of 25 January 2001), uncommon for Flie's audience, with art. V.4-26 quoted as a scope condition.",
+          "resolutionEvidence": ["p-34fc9c268e6e9a8268a08fb5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9943f9e33ac142e84b1d08c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd5d9a2408ce51ce39e7fc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f41e77e2e5a06582e4e4022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc9c268e6e9a8268a08fb5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 25 January 2001 on temporary or mobile construction sites (archived, not read for this record; art. V.4-26 applies the chapter without prejudice to it)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Split into the admission prohibition (arts. V.4-33, V.4-34) and the smoking ban (art. V.4-35); original keeps its text with lifecycle SPLIT, review null.",
+      "successorIds": [
+        "lk-b1a26c04-f510-4e5f-9846-28863e08ae5b",
+        "lk-572cdcd8-757a-4146-99a4-63d3e46c8219"
+      ]
+    },
+    {
+      "propositionId": "lk-53666ff2-4454-418c-b35d-6b8daaec7ab3",
+      "inputSha256": "82a0118eb32d28124598abee797213d7b421ed76d221d6187d0505c7a1a89a0c",
+      "outputSha256": "098cdfcad7c2461cb13593d5fcade3958d38747eb23a506355e8865551f3e67c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. VI.1-5, 1° b) requires that a non-CLP agent may present a risk 'door zijn fysisch-chemische, chemische of toxicologische eigenschappen EN door de wijze waarop het op de arbeidsplaats wordt gebruikt of aanwezig is' (cumulative). The action text says 'through their properties or use', turning the cumulative test into an alternative and widening the definition. The title states it correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Action: 'Treat as hazardous chemical agents (a) any agent meeting the CLP criteria for a physical or health hazard class, whether or not classified, and (b) any other agent that may present a risk to workers' well-being through its physico-chemical, chemical or toxicological properties and the way it is used or present at the workplace, including any agent with an occupational exposure limit under chapter X.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: art. VI.1-5, 1 b) joins the properties and the way of use or presence with 'en' (cumulative). The action now states (a) CLP-criteria agents and (b) agents presenting a risk through their properties and (cumulatively) the way they are used or present, including agents with an exposure limit under chapter X.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The definitions of occupational exposure limit and activity involving chemical agents are recorded as 'conditions', although they are not prerequisites of the hazardous-agent definition; the 'activity' definition also covers activities in which chemical agents are produced.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move the other definitions to limitations or separate definition records; add 'or in which chemical agents are produced' to the activity definition.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The two other definitions are kept (their evidence must stay used) but each is now labelled as a related definition in the same article, not a condition of point 1; the activity definition now includes work in which chemical agents are produced.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ba31352a92026ecc92064bb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "notes": "Action corrected to the cumulative test of art. VI.1-5, 1 b); related definitions labelled; review null."
+    },
+    {
+      "propositionId": "lk-54f4b069-3d78-4469-9102-41972e11137d",
+      "inputSha256": "9b317e1f6fc51ffefea623c20907bbd82faa8ff78393c341c2f04d37cd144762",
+      "outputSha256": "1aff38510058671bd893c4dc48fc94745ef3c6cad7b6586f9847fa42c86ff1dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. II.7-1, first paragraph, defines 'Comité' for chapters II and III of title 7 (art. II.7-14 is in chapter III) as the Committee for prevention and protection at work, failing which the union delegation, failing which the workers themselves (art. 53 of the Act). The record speaks only of 'the Committee', which suggests the duty lapses in the many small construction companies without a committee, whereas it then runs to the union delegation or directly to the workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add to actor/action and a limitation: 'Committee means, for this article, the Committee for prevention and protection at work, failing that the union delegation, failing that the workers themselves (art. II.7-1, first paragraph; Act of 4 August 1996, art. 53).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. II.7-1, first paragraph, defines 'Comite' for chapters II and III of title 7 as the Committee, failing it the union delegation, failing that the workers themselves (art. 53 of the Act); art. II.7-14 follows the chapter III heading. Added evidence e6 and e7 from art. II.7-1, stated the meaning in the actor and a limitation, and added DEPENDS_ON lk-f3e612b9-b0c5-49b1-858e-e7d5949f7853 (the art. II.7-1 definition record).",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-2b9d7dc4fecae0bc5a4a3273",
+            "p-bd2d47ec839356acea57a277"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Keeping the order form, delivery documents and commissioning report available and regularly submitting an overview is a further obligation in the same article, not a condition of the information duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move this text from conditions into the action.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The equipment-documents duty ('Bovendien') was moved from conditions into the action; conditions are now empty.",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. II.7-1 provides that, for chapters II and III of title 7 (art. II.7-14 is in chapter III), 'Committee' means the Committee for prevention and protection at work, failing that the trade-union delegation, and failing that the workers themselves (art. 53 of the Act). Most of Flie's small construction companies have no Committee, so the proposition should say who receives the information there.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or limitation: where there is no Committee, the information and documents go to the trade-union delegation or, failing that, to the workers themselves (art. II.7-1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as review a f1: the actor and a limitation now say that without a Committee the information goes to the union delegation or, failing that, the workers themselves (art. II.7-1).",
+          "resolutionEvidence": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acb2236d09b7a1af657c912a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd2d47ec839356acea57a277",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Annex II.1-1 of the Code (content of the documentation)"],
+      "dependencyDigests": {},
+      "notes": "Committee fallback of art. II.7-1 added with evidence and DEPENDS_ON; equipment-documents duty moved into the action; review null."
+    },
+    {
+      "propositionId": "lk-5a54ee82-ea3f-4abd-84bc-c5e91295acef",
+      "inputSha256": "1564513f4cfceb9fcc2d1a47f52285ffdaf9740c73a3410f8ff69f5c78ed47e9",
+      "outputSha256": "ad97ab1558279639995d341aafc7a6152d0f70764dd099db584bbc140376b03c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The signage of stores holding significant quantities (art. III.6-11) is an independent obligation with its own trigger (storage place, significant quantities), its own exception (individual labelling suffices, by reference to annex III.6-2 point 1, 4°) and placement rule. Recording it as a 'condition' of the container-labelling duty of art. III.6-10 misstates the logic: it is neither a prerequisite of nor a limit on that duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e11", "e12"],
+          "proposedCorrection": "Split: one record for art. III.6-10 (labelling of containers and visible pipes, replaceable by signboards; short-duration / changing-contents exception with equivalent alternative measures) and one for art. III.6-11 (signage of stores of significant quantities at the store or its access door, unless individual labelling suffices given annex III.6-2 point 1, 4°).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. III.6-11 is an independent obligation with its own trigger (storage of significant quantities), placement rule and size-based exception. Split into lk-80074032-153c-40df-8d95-73efdb90b4a1 (art. III.6-10) and lk-5fb0813c-db57-4992-baba-324cf048d03d (art. III.6-11, with an evidenced DEPENDS_ON the III.6-10 successor for signalling 'overeenkomstig artikel III.6-10'), each with SPLIT_FROM.",
+          "resolutionEvidence": ["p-02f4c17538c6c8b77e1c22bb", "p-1cfe9c14aabf729fa24e4957"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f2] 'fall under the short-duration exception only with training' narrows the text: it requires adequate alternative measures guaranteeing the same protection, 'inzonderheid' (notably) information and training; and whether a decanted bucket is short-duration work is a fact for the company.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Reword: 'may fall under the short-duration exception only if adequate alternative measures, notably information and training, give the same protection.'",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Successor lk-80074032-153c-40df-8d95-73efdb90b4a1 rewords the limitation: decanted products may fall under the short-duration exception only if adequate alternative measures, notably information and training, give the same protection; whether work is of short duration is for the company to assess.",
+          "resolutionEvidence": ["p-02f4c17538c6c8b77e1c22bb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02f4c17538c6c8b77e1c22bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cfe9c14aabf729fa24e4957",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Annex III.6-2 of the Code (signboards and point 1, 4 on size)"],
+      "dependencyDigests": {},
+      "notes": "Split into art. III.6-10 (labelling) and art. III.6-11 (store signage) successors; original keeps its text with lifecycle SPLIT, review null.",
+      "successorIds": [
+        "lk-80074032-153c-40df-8d95-73efdb90b4a1",
+        "lk-5fb0813c-db57-4992-baba-324cf048d03d"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6452 propositions; no warnings for the assigned or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6452 records, 418 edges: 0 errors, 4 warnings (none on assigned or new records), 0 cycles; register 0 errors, 0 warnings"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "notes": "New successors (schema 1.2.0, review null, original regulatoryIds): lk-4c6205c1-bdc3-464b-b49f-d11038bdad71: lk-f980e4fd-3220-49c3-ac77-cda5789689ec, lk-7332dd9d-627b-4718-81d3-e205c4c7bc37; lk-4d1422fa-92ac-416a-a0fb-445c7785f71a: lk-b1a26c04-f510-4e5f-9846-28863e08ae5b, lk-572cdcd8-757a-4146-99a4-63d3e46c8219; lk-5a54ee82-ea3f-4abd-84bc-c5e91295acef: lk-80074032-153c-40df-8d95-73efdb90b4a1, lk-5fb0813c-db57-4992-baba-324cf048d03d. No record outside the assignment was edited."
+}

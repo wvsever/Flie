@@ -2,12 +2,42 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-89044d1119b98d44e230eebe`
+Batch identity: `rb-34237aa0b309aee2699d90f2`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-733fc18783bf214cfa5eb47066489e42
+
+- Source: [criminal-code-book-2-introduction-act-2024-02-29](../generated/sources/criminal-code-book-2-introduction-act-2024-02-29.md)
+- Archived SHA-256: `996f8ffcbbbb2e6903995110156dfc1d0b365a990cb624fff8e3c175273814bc`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 23
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-cfccb2ec03b0a975bb9c3a9d`
+- `p-871e1bc6470cb2513fd484a2`
+- `p-e496f8e49abcdca4fa05e0f8`
+- `p-3cfb856e2490c81c3ad33fbc`
+- `p-89ca50ffea33cd4be35037d2`
+- `p-fd0fdf33d570309fdf40dbd3`
+- `p-194f9053b0595703c0a92cd0`
+- `p-4d5bea0c516ea89782e1fe96`
+- `p-9b7aaa4ef0d1f6f4c74c25ca`
+- `p-0f0e70f5bbfde7a3b0082e49`
+- `p-846fd55e4138bb998b999514`
+- `p-d974c5d6bbe9d5df6eb692fc`
+- `p-f5bcf1a4d21456b9225329b7`
+- `p-86643478493130bca11e4d8e`
+- `p-960e19966c8c2c37053cb944`
+- `p-0236c9e2eead2614cc6cd5e3`
+- `p-6f315facda51c8cd4510fac4`
+- `p-39cf2a6307507618fada2a5b`
+- `p-739dfcd618362c7f61208a4e`
+- `p-944da3abebc94768887cf1c1`
 
 ## rq-ddcf45b9acc6d58ef30b3472e1105338
 
@@ -278,33 +308,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-e8f4960513fb029cf2074b62`
 - `p-08564111cf2a0739a93e1e28`
 - `p-e87b852ef66a6db49101edb8`
-
-## rq-aa86f62e674858e7c8ed346484656edf
-
-- Source: [criminal-code-book-2-introduction-act-2024-02-29](../generated/sources/criminal-code-book-2-introduction-act-2024-02-29.md)
-- Archived SHA-256: `996f8ffcbbbb2e6903995110156dfc1d0b365a990cb624fff8e3c175273814bc`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 22
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f82dcacf94835ead25761659`
-- `p-09a8dd778b6f06bce1752042`
-- `p-0838ead6ca1802419239b01a`
-- `p-a1a7aaef12950307980bbc80`
-- `p-5af7890ad6bbd893e98157dc`
-- `p-e0eb674794cdfe662920dae2`
-- `p-0ae7225a992ba752e1987bac`
-- `p-3009b8fabfc6a08873db2194`
-- `p-5f4eafe2d32adc1b28e16aae`
-- `p-8610007a348a5e611804dfed`
-- `p-3040d005788f8fb81dbb3983`
-- `p-d8fa1104f00266d730900c73`
-- `p-559a1730e4d310ad1e7b8cf2`
-- `p-163ef56d41b6293269765a99`
-- `p-4e73de5407f7284e52e48696`
-- `p-e5b04577204c300806aa8da9`
-- `p-c1664c2143e335cd144d6bf6`
-- `p-6c48a92421ccad4f4ab6c0ce`
-- `p-13676b7f0ed5b2a69d048443`
-- `p-cef46d518ce573430c2e2670`

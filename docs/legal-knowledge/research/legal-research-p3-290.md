@@ -2,309 +2,306 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-05ce4ffa6bd71ef231f2c8ce`
+Batch identity: `rb-df4047d3473086f7a1e3fe7b`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-fc0b9705eb888c9d15c5105f2fa0a0c7
+## rq-6b46b14a1a627d08d45277aaaf070dd8
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03-codex](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03-codex.md)
+- Archived SHA-256: `425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
+- Passages: 20; candidate signals: 23
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-09c3dc856bac9807509a7102`
-- `p-d75d4d56305a78f0c26283c7`
-- `p-3c94a55bf8645cb777f59c78`
-- `p-fc588e07d75a88289acec762`
-- `p-f29006906552aea97d8e05dc`
-- `p-213094ad26f72ef58ec6f88d`
-- `p-dc7dc4a38dd269807eee1b6b`
-- `p-a70bf7bb295783b070beed5c`
-- `p-0c36348d48b94c72f16c5171`
-- `p-c6b77611c9c1c61a287a7beb`
-- `p-7e14369cc7bc93d5aa8a9f22`
-- `p-096cb716981b67f614e30c1f`
-- `p-b2cd97bfaf57fb7410a77302`
-- `p-25713a04ea2c21ec9678452f`
-- `p-ed0a82a4829b2c385289d2cf`
-- `p-77fbdc9f60e98440cfe17adb`
-- `p-d53d39498f5dab46875117e5`
-- `p-2fa6b1bf18499465f824ca65`
-- `p-9641d3aed209278881ff0f20`
-- `p-5b50f8eaef38d28206bcbd79`
+- `p-9afc097a54c53dce707a78ab`
+- `p-2da248424fa81450ff89ba43`
+- `p-9e8b0450d814eacd1b29f1f7`
+- `p-241a1d0028ef401aee2118e0`
+- `p-c68f9125d5f2c5afcc140ffd`
+- `p-5b1aed0f362dd6e0b26742b5`
+- `p-2be57cb692fe32ba3454368f`
+- `p-9089d76d06ebc11000bde5f6`
+- `p-92a4f57a9eac3341ed37e0c5`
+- `p-7158a2f9446ae0d5c3c5bb8d`
+- `p-9b2896b5fd09bb45f13c6afe`
+- `p-3aed1fb5da7ae73a7cd52f85`
+- `p-34d2fd9e21e3399b7a55190e`
+- `p-c6e74960fabef8a30ddcec34`
+- `p-877eaf9698b1aa6e84c7d6f5`
+- `p-c19903199adf2695af3b0e37`
+- `p-9a1d01ba5988ac2f8a25c631`
+- `p-12884428b58bf0c31a8f2466`
+- `p-f8ee754a39065490b657f32f`
+- `p-378a9125938ac4e419da6d3b`
 
-## rq-1bd97718a603a55fd6aeb2eb93b9fb5c
+## rq-72b94336d49efd14f8157d0bfe160523
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03-codex](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03-codex.md)
+- Archived SHA-256: `425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 25
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-84f93f175e2f779bf080c224`
-- `p-ce35333a5583c1c0add3b34f`
-- `p-8e1e4399a074920e3d0e5324`
-- `p-5994f2310cd0cd07977debff`
-- `p-904a2f5778a571c109561286`
-- `p-550cc93beab04b5205fc028e`
-- `p-fdbd2fe9b99f3ae1231f78ad`
-- `p-c45ae4374721a8924be7fe4a`
-- `p-9573e999aacb4266bb4b7893`
-- `p-09f1dd56d00f3a4009276669`
-- `p-afe9a7702bffc082d8f1ced0`
-- `p-c9c0edc404d8c56ba4ff7804`
-- `p-8790c31227e274e9fea28466`
-- `p-8e6e1a582ee326090bf9ccac`
-- `p-d35b68caf0c85472d113e8e7`
-- `p-6b0f9ace51290b584b47299c`
-- `p-f98fc18d290e8e8898173823`
-- `p-f304b364109487de0f807b5c`
-- `p-aeac7fcb8289341dca42a7bf`
-- `p-cd9fd53a55f6d08138a21415`
+- `p-cc32c988d83de63bd22cce37`
+- `p-162b15385f0897a756c5e987`
+- `p-7c7551253ca22a959f5945db`
+- `p-8ffba22af6608ac3901b9a50`
+- `p-8a09bad3e052c4fb8f3cfbdf`
+- `p-843b2a1382f4fbc7ccdf8047`
+- `p-93bc5d10e0b27ef1238aa850`
+- `p-0be6056ef76d8b24862a6738`
+- `p-d80fee5cfac3191217d8163a`
+- `p-85cc687d7f0ec10cbbbcdd52`
+- `p-c21ae7881f3bb040cac5cf6f`
+- `p-73ed3ac594a0e63569a32780`
+- `p-1c729d165fdf827053f18f1f`
+- `p-0951a0fac82d085907f90c5b`
+- `p-5c0c9ce1d574cf747380fa82`
+- `p-2ab26e7504dae539c4016855`
+- `p-9c4a5939e363074764ae8bc3`
+- `p-dee7712765d91a6ffd9e125f`
+- `p-0aef05d5427bba19e069730f`
+- `p-4f6e90c6c671aae3bb813bb3`
 
-## rq-153d3282ac3c1f92b8bfcd684ac75b65
+## rq-b26d28f365c172bbcb3775bc4e15dbce
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03-codex](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03-codex.md)
+- Archived SHA-256: `425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 23
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7c52778d53c368c0ea566ddd`
-- `p-9b2d286e95992a2582a62499`
-- `p-8fe0ab0c35b436d8d0196d59`
-- `p-ddfd5c27da9ff6e09091f934`
-- `p-6197df467fada905e7854012`
-- `p-ba62371d28f362b42bdc4d58`
-- `p-08c00d79f6821aa0c938c84c`
-- `p-23bf2e83a9fc40201d540110`
-- `p-19c05bdc3ed083416a9eae8d`
-- `p-ad11920208fa8b67001374ad`
-- `p-f15d9d66d3910bde7e02d8f4`
-- `p-19dcee66ca4ebc42676e4572`
-- `p-f4470b3809bbb742e157f519`
-- `p-372d2a90914aa4801f6dc882`
-- `p-7cc529d50f87d81bea210442`
-- `p-85f6517688a5a531b5306ddc`
-- `p-6a431ce02b8e08f900ede9cf`
-- `p-7650acba82fcd9c89bbd644a`
-- `p-e02a771949b911ce07cb2b43`
-- `p-fc23af54783ef5d771478a3f`
+- `p-a8b240ca39b0a277dd9c6a42`
+- `p-77a4f2d64afe1f03d7cac6ce`
+- `p-dfa6ba119ee30f974038f062`
+- `p-9fa1f8e96ba32bef20a114b1`
+- `p-7d12d159cad4b4c3dab4bfb6`
+- `p-2f32516c8f57426f4b53b4de`
+- `p-13af09b48fbb7cd12bcdcc8b`
+- `p-ea77527627035825db05c07a`
+- `p-ef71380b36c06b78ce753861`
+- `p-5973dee6a25b87bbf11f3a8a`
+- `p-3a68bfd142c153c0cf8b74fe`
+- `p-832dbce5ab31a22a53f5a322`
+- `p-45e62c860e8c602206a7dc00`
+- `p-e8899747030fd6deaed3a63d`
+- `p-49d9d3e0ad140fa8e8c29fce`
+- `p-fa1a769779738036755c6e3a`
+- `p-3266a74703865fdbfff8de5b`
+- `p-f0aa6cfb4f69ce7741b8a712`
+- `p-8ba4758572f67f0ad0360e95`
+- `p-f6337bc185f6d887f01772a9`
 
-## rq-e2f60ea9880a8be695c191df2b5bbacb
+## rq-74c1f7ff11367f8ef03e884a8ce2421e
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03-codex](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03-codex.md)
+- Archived SHA-256: `425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 22
+- Passages: 17; candidate signals: 53
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0574dabd8b987dfdbbf0fe7d`
-- `p-4186cf0c99d91db2561493ee`
-- `p-a57fc6cf023b23526c1ec68a`
-- `p-2522dfeb785f5a4ddaeb2adb`
-- `p-d9c7cf6527f9cf339da9753d`
-- `p-0241669c9bf7a24e2b6e3f1c`
-- `p-d1f3515319984fb6512d1f60`
-- `p-c3645d6c188c119face114f3`
-- `p-2c9393e571678fdb608ed56a`
-- `p-ede2b5701bd118bbc9ab9c26`
-- `p-171ac073a429c4a23df84350`
-- `p-5faf6b667340ec7ca1c3e191`
-- `p-637b8552648f5d4a0392c20c`
-- `p-233d33bbc242c1deb2007beb`
-- `p-b6268e693b5c40a3cdec3b0b`
-- `p-9020e39a8ba319c3aeedadb3`
-- `p-0614bf730ff3fc914d9d3842`
-- `p-3b0721420f836f478a2d6897`
-- `p-79e3f6609141a77428475551`
-- `p-79cf49d28f70ae037e8f4035`
+- `p-dc5d4b4f0662720c6c53564e`
+- `p-4e6eb4400aa643ed580a91cf`
+- `p-dce330b0a5f077fff062fd73`
+- `p-a6cfeb69a12f959159c40ec2`
+- `p-0a95f0d928350fbec63b4489`
+- `p-a34180059017169dc00988b6`
+- `p-cebdbbb662e680280e11945c`
+- `p-c38643338fb3ac7ca1b05404`
+- `p-ddcd72ad8db46d8700771296`
+- `p-ef04ecb8bf35cbd4107d0455`
+- `p-30f105db1c796fdc92ad198e`
+- `p-7b3b64da11ae7d5260071d8d`
+- `p-39cfe3e0805fa4c5eaac1266`
+- `p-36a183871a58613855efa32e`
+- `p-2317f07ff9f1b447fa51c780`
+- `p-0cfba3b544540041584afd0e`
+- `p-49fa1d0576b2150c69ab5d30`
 
-## rq-2735cc70c17f1d6cf58d6e9505502726
+## rq-0297d236852250053e1503d82bedb805
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-amendment-decree-2016-03-18](../generated/sources/flemish-environment-amendment-decree-2016-03-18.md)
+- Archived SHA-256: `e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
+- Passages: 20; candidate signals: 58
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6f7840130df2532b71ab5906`
-- `p-9296d5818ef0b89669d29759`
-- `p-1b2fe04cee493b5a27064a5a`
-- `p-16ed7a0674712f8463c5032f`
-- `p-6c6ad4d01ce899c17ff456dc`
-- `p-5c473718ad97f1c313cef4b8`
-- `p-49044ff7698d3f27b3d9c5fa`
-- `p-e92165cb1ac77c9390fbad35`
-- `p-d990375fa9bee669515fd15a`
-- `p-28b21894ef357a91ea20f733`
-- `p-a65333ebad02d6025f8ef5f0`
-- `p-61940fefd8e068088aaff19f`
-- `p-30ef9f6aae04f518b325d3cc`
-- `p-ca24f8f88aade22d0ec12ee0`
-- `p-16fa773530526afcd04d326e`
-- `p-a22479314546de492d20f5c8`
-- `p-cd4ce5a2ce352a61769f5f58`
-- `p-d3132b25caa72793db0dd64c`
-- `p-05ddb301d19b44b5e5d54149`
-- `p-6dd53ff5f9b24ea597f8435a`
+- `p-7751244c6fab53e46a161fb2`
+- `p-c38960acb4763c7d87ec84f9`
+- `p-7bf7bbc02cfb7366f1c3c9ad`
+- `p-50d8091f3ffbd2664e41f71e`
+- `p-1b810d86f53e69ecf72c6e68`
+- `p-1025a7db9aa764b6cbaef4a8`
+- `p-a897233e37b3922b4e8cdf3c`
+- `p-9b6b6f9f50dadfb0008af942`
+- `p-9611664af5cd8827c75a6f1b`
+- `p-bbb88ca4e085cf5d3329f590`
+- `p-d6aab0b7ffc5f346311ae191`
+- `p-acc5e3a3cc903f17ae3a44e8`
+- `p-b9ca531efbdf1ae171f80bb0`
+- `p-e204985be22a447b8e95d196`
+- `p-73f27a3c45df586a5f8593de`
+- `p-e156e2a5a09eaaef07104944`
+- `p-37e9831fdf682c1d524498fc`
+- `p-73d125382879deb2d62f4674`
+- `p-25c2846e48af7eadb6c34051`
+- `p-af0f36b5ba829ab063878185`
 
-## rq-ad8b78ba0ddce39af0ca5cfd0790dabe
+## rq-652910ef91dc1646f816c16ebdc8bf06
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-amendment-decree-2016-03-18](../generated/sources/flemish-environment-amendment-decree-2016-03-18.md)
+- Archived SHA-256: `e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
+- Passages: 20; candidate signals: 53
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-154dd9f8b29b2229853893ac`
-- `p-06aeb49cc1c07a1ca5e5e20d`
-- `p-3a8653774e83d630eb413102`
-- `p-62333da3c31d8a60238ceea8`
-- `p-cc940478a1d3608f06523ee2`
-- `p-a9fb90725924c5e87f2e229a`
-- `p-88b9d8a21770c2e94b1d84bc`
-- `p-310671ca9a12e9853a2e6425`
-- `p-2a5a75cd3cf8867d6ae19ecf`
-- `p-97555712e6f02e09629c9138`
-- `p-137ec4d2c12d487045fed450`
-- `p-0b335dd3d05d855fa02d69f7`
-- `p-f15123603ccb8cbf6e043fec`
-- `p-f7f6a65af12797eb6b7d4a06`
-- `p-dd7fd910e177c70a2fe8ab5f`
-- `p-5e4b856ee881a16132e059c1`
-- `p-c01387afb517ec113e949f80`
-- `p-c9986ca9e1f208ef0b897615`
-- `p-12d4969523f306b10672a1ee`
-- `p-5b0e8a92e9470a4c0fb9ea98`
+- `p-6ba73e72b35de66fc21a1983`
+- `p-fe07d93054314d77545d44a8`
+- `p-345b38665fb7cf4ee093faae`
+- `p-f7a12d7e3b4ee9c03bdff9e2`
+- `p-912995c85bf3a6ebbe8ca182`
+- `p-1226fdc771fff19a9cf22b8c`
+- `p-acd288d22b76f5bff048d066`
+- `p-caa10a65d6f56e69bcf004d7`
+- `p-1cfa84010c8794ed126615c6`
+- `p-f3b59d19963b9f88e697f426`
+- `p-4cd4ca9c1b933fc34fe7e2fd`
+- `p-bb44c3eb9b782f95ee67bb9e`
+- `p-65907c8c1d56fe203334b82f`
+- `p-e806e0f4c9f83b0d2f33ed2c`
+- `p-2a8f3d5a218a8b5bd553f5c7`
+- `p-d42d3ea7121ae9a7664d19fd`
+- `p-b8541fd15bf8db8f7fc3eb7a`
+- `p-1ba4d91861cec9462776be3d`
+- `p-30bab93fba7957f361b15d87`
+- `p-4bee4efe87338389b8fdb348`
 
-## rq-65b4ab84775d0b81f9b3e09e4a1fa056
+## rq-51389668f74d90db859a2d72caace2f6
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-amendment-decree-2016-03-18](../generated/sources/flemish-environment-amendment-decree-2016-03-18.md)
+- Archived SHA-256: `e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fd77ff427100b2a02faa21aa`
-- `p-dce3fc69bb36fe9f7f2edd14`
-- `p-0a68707ab6ae0aa8f9ee141d`
-- `p-d79fe8777ed91dadf6627c3b`
-- `p-9f56c5843256fe40c3ab2c7c`
-- `p-94be7a1bceb01abf350ef6d5`
-- `p-da6565eddf9bf70f88bb997d`
-- `p-320de3be8183b3476cd10c98`
-- `p-97e0d678ca629b3e3dd27f18`
-- `p-8b79d8d8c8fc391fd52e6962`
-- `p-a1313b0b2221c0ce9c7905b2`
-- `p-b2be25b1d584133a88520a87`
-- `p-3804cd6af705ebfb3caab207`
-- `p-3bcb2f073594f8372316ff83`
-- `p-a45d22fb5f5a811816396762`
-- `p-232c54a36c72c81964fe799f`
-- `p-129c30f11a887ff8866bc092`
-- `p-3efd3e6f2ca43c84b601b5dd`
-- `p-87e4f09e2dc9906e48152239`
-- `p-d1b0a115d1f677ab9a075516`
+- `p-59e020ac85deab2e0ad5c3ff`
+- `p-6ba121570084cd0030d31c51`
+- `p-fc0ed5566a93b524fd2e7e03`
+- `p-2441701edcda7ff41d84b1a4`
+- `p-f0f50b124a8e6d4ba9ff641b`
+- `p-caa02927873416beb9741179`
+- `p-3f6b9d52f26f58fd7f32dcb0`
+- `p-4c265e0e3f7f2cad3cabd9d4`
+- `p-012155c991eb6851e4df102d`
+- `p-1ddeffde5f1e047cd97ad7c0`
+- `p-d93447b64009341f1b781d94`
+- `p-57dfcbedb68d19a395a5b849`
+- `p-4819d459c9c35ceebad9dd95`
+- `p-ed949c32ae486505dc357d95`
+- `p-fa6d03cbac220b2f71e2dd0e`
+- `p-a681d8dfca39739662327a55`
+- `p-7e7c162fda164025158727d6`
+- `p-865c681d57722bda619aae26`
+- `p-779263fb207f40b4e8c4864b`
+- `p-838855e8ee473ea2facd24ce`
 
-## rq-1b524de01660d36f9ed91aff1e581888
+## rq-16a5c6fca9895b2f2a2eefe66c329338
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-amendment-decree-2016-03-18](../generated/sources/flemish-environment-amendment-decree-2016-03-18.md)
+- Archived SHA-256: `e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4952dcc9cb3723741111207e`
-- `p-fb05db2db9997514aa053f74`
-- `p-c52f84eab6cd3fa02d07071c`
-- `p-90aae59d0280f7b62fdc4f23`
-- `p-5bafbc3b5360f4e2d32445af`
-- `p-5cab7b9fff6c7aafd4bf2a53`
-- `p-55d70052d2d38001a2850c31`
-- `p-addc1969b4b94ca08597d06f`
-- `p-7ed507be20ac158aac551e25`
-- `p-103fe9f325619eb8128dd2a6`
-- `p-f48ac937e8199a9c31c34dfc`
-- `p-5e3d35667236147eedaba1b3`
-- `p-840b9530abf8720dd7782f6a`
-- `p-a5831b4947252606b3fa1597`
-- `p-eaade4f87288c1a50fa182a8`
-- `p-0cc7b769b13c77cd5d4cbe4d`
-- `p-888e52463dbbe58e5546cef3`
-- `p-154e3d337a9ac8a392867ef5`
-- `p-30a8b6e10b8458a3891f8e41`
-- `p-6a8cadc0bec304e80023ee4e`
+- `p-cc50a9e85936e8d175c93e1c`
+- `p-6f21ed9bbefcabcff4f929ed`
+- `p-44e79e6488fc2ebaf904dc60`
+- `p-a37febed8b80f80a543231b8`
+- `p-25ee836cf9106fa0c92ba7c0`
+- `p-ab402616e2caa676aad52918`
+- `p-ca8d4fb4678cf8aada38aaac`
+- `p-ac7c7909739004a300226099`
+- `p-65a1a8b70d0e4a0cf04f4d26`
+- `p-8784ec65bfaccc2451cb0991`
+- `p-27f2fafbe29736c05fe2c35c`
+- `p-9ed4d0a38e5689038da5bebd`
+- `p-3a4c1bb60a96407dc38f1a55`
+- `p-405454152d118a42f1d4fef4`
+- `p-26ac595813b76f5a4fa00a7b`
+- `p-77da75336e62d9974971982f`
+- `p-d2142bedfd54340275d81e3a`
+- `p-334e80fa3af2ccca21fb602f`
+- `p-b9e755bfc746503d39cbb133`
+- `p-8e3229c7b3378c57e588cd29`
 
-## rq-f0e37e5df7bbbb36a7040eb97f4be08e
+## rq-8c3557e1a45755e78a7aa77fbdbc8db4
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-amendment-decree-2016-03-18](../generated/sources/flemish-environment-amendment-decree-2016-03-18.md)
+- Archived SHA-256: `e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 39
+- Passages: 20; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-495dc18537d804701921802c`
-- `p-6f6be9d82fc56b9ce9212786`
-- `p-996e1b32057a511e6e5f1b35`
-- `p-b7333b389dfd98ea782c60cd`
-- `p-9e8da85df80568213c0f8b67`
-- `p-80bc0e4eedf51b9f4062d342`
-- `p-e80573967f6fe8ed1bb905f9`
-- `p-331118808c56406fde1f917b`
-- `p-2283af1e425359a299c44998`
-- `p-04ff51373327ef3f6a1a8691`
-- `p-74a4bf5c90deda7d5f2d40f7`
-- `p-852431ff67b2de8da4417a39`
-- `p-100f3442397802f27a156390`
-- `p-869c1bcba0687ffe03a7bb97`
-- `p-b872032de07d9735e4bc0820`
-- `p-c174a4469ba5c2af14d63109`
-- `p-c1843df3f999c7242561cb44`
-- `p-0a79ba3c16181b244d06c7cc`
-- `p-5f68784bd242ced59e61ca69`
-- `p-ce4978934b3e61d2fb3b006e`
+- `p-3faf37a36107d1007c93795f`
+- `p-e34106371f0c66a344c05d70`
+- `p-cd45a9158396717ea59c5d12`
+- `p-0f93ae7ae7cfec41824d6c7a`
+- `p-a8ad320e5799edcc0646d12b`
+- `p-cbc63a09ccbf4219cfb608f6`
+- `p-7925260f5d5d0b4b456b0ceb`
+- `p-a5c0d9207b111cd73927d0de`
+- `p-71cb8b515f276d0ba479b58c`
+- `p-05d425d8b95d0c4560a685c1`
+- `p-75d9829e17b7df2e74751379`
+- `p-7c1a9bd25087a144d7f0a49c`
+- `p-a0770184de9fe161ba775908`
+- `p-ef65ed3242f6cbf13b5c7034`
+- `p-52769f9d6a62935c212473f8`
+- `p-8e2518c9f96503ed05d0f9cf`
+- `p-14e9274437d910385055a4d4`
+- `p-2d04ecc30c512824506be984`
+- `p-15f317146bc66778bdd69dfa`
+- `p-b92cf1b73d241282278cf4e7`
 
-## rq-eb50073f60fb5fb8ba984b01502d9ed8
+## rq-2f2816291876b65edb189a41209188f3
 
-- Source: [flemish-environment-clp-technical-update-decree-2014-05-16](../generated/sources/flemish-environment-clp-technical-update-decree-2014-05-16.md)
-- Archived SHA-256: `10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1`
+- Source: [flemish-environment-amendment-decree-2016-03-18](../generated/sources/flemish-environment-amendment-decree-2016-03-18.md)
+- Archived SHA-256: `e510e88bbce9d6f5ccd37ff77aae3b0f556f87d781006b6290ddaf5550e3c896`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 30
+- Passages: 20; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6fa5f2cb3be21417a43d572a`
-- `p-3c818737b908ede6da60aca6`
-- `p-0d099769776dbb9232aeb724`
-- `p-06a9ffe0cfd07be39674fe3d`
-- `p-4fac87102813b9ba4ca1953a`
-- `p-b3164041410ef109ac8796e5`
-- `p-311f5323c605316010cd1a91`
-- `p-c7e1b63f81fcf4e610f429e7`
-- `p-fa15ea9d4d1afa9a21fe04a1`
-- `p-a9e37ac9baa0f6df64924ab7`
-- `p-d92ddb08b66f94b7022f0d79`
-- `p-b5db7537eec45b96652cc1c5`
-- `p-4f9b8d092f78a516a3b2aeab`
-- `p-effe9a9596d2a4723de58c8a`
-- `p-82fc9647b499ee4ed456a91f`
-- `p-0e279eb090b531a4ca7a039f`
-- `p-6127c63ac9da930b38aacf88`
-- `p-d3c9d40ef2d69665fb4af631`
-- `p-cf950004a5db9b3bc6e7fdf9`
-- `p-5acd28aba3c4eba2b75001e7`
+- `p-d8dfab74ed8c15dec90698b6`
+- `p-7e2cf385e0bf0975d1f4c6fe`
+- `p-449ec5af41c824b893055de8`
+- `p-c187dc14455216aa226e6ea1`
+- `p-8cd9ca147302d900f99254d3`
+- `p-67405384f72c5f8b306cd52a`
+- `p-bebfb33da4290bd73fc25c65`
+- `p-1df7210a79eb189fc8a8bf34`
+- `p-9e74515badfb808325c6248a`
+- `p-836292a852c580ee5c4801b1`
+- `p-8e8cda7a9fe671980dff599e`
+- `p-7ac9d1357cb59a4f141b661d`
+- `p-b4afc1880a27da9e175244ac`
+- `p-d1c2d7815b1be4b5b2ff76e8`
+- `p-d443148e176037723b60b77f`
+- `p-53d5b7978a873d21e2ae620e`
+- `p-1f7625344a6d37eea20e11b9`
+- `p-2481ff2f89ce84281bd9d162`
+- `p-26bad7c28fb8ebd5b3b7e433`
+- `p-cc16595a780308d12139d9be`

@@ -2,12 +2,42 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-63e525edc0c466c28f37df34`
+Batch identity: `rb-0753e744820165013468e563`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-33e8fa1e2258d0aeb169e6ab27800b7b
+
+- Source: [belcotax-on-web-brochure-income-2026](../generated/sources/belcotax-on-web-brochure-income-2026.md)
+- Archived SHA-256: `be2170e4155eec7b39bb90064dbaf09b8dedd6173ec5cb4fee85fa24a930a367`
+- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 58
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-fa68a1d5be9591af376bed9b`
+- `p-973a4411056137f54b008657`
+- `p-b3639187488721ee3851ac5b`
+- `p-0495c88baf400b98f243b19d`
+- `p-1ada0402abc0e5dc7022cf35`
+- `p-79b7067edbf218c2e9ac86bd`
+- `p-4e5f76483a69f6d4bd93c503`
+- `p-194d574ae4e5f2e648c83cc9`
+- `p-e64fe17da9462d2d537be7b1`
+- `p-5e0503d21c51045bfc310b98`
+- `p-8dfb471f29f819fff2cd9108`
+- `p-63cff164f0d2ac9847298eb6`
+- `p-befa222c7b9f1d72e72f9c42`
+- `p-f21d3fde53c5e3f7539db1c6`
+- `p-95f8a7ba1c5e83b479785d3f`
+- `p-b0a2d13b9e841edd61dca2ac`
+- `p-e4aafea7d085a4bdc528690f`
+- `p-e440b2706eacbeab2c931324`
+- `p-e2c1176169f40b4d19255fb1`
+- `p-3a1e11337686669580c09c7b`
 
 ## rq-6590dde4f8f34713c7571f675e975bb6
 
@@ -257,33 +287,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-499f0e6e0435fd0600f503ad`
 - `p-19a13ac7297cca1165fb834c`
 - `p-815631ba571ae8b6f85055ab`
-
-## rq-8644bfb9c7a79e73f1eb8ebc0d20cba6
-
-- Source: [chamber-doc-56-1094-001](../generated/sources/chamber-doc-56-1094-001.md)
-- Archived SHA-256: `d7b1c467d24bafd1a254b8d0250b17868b9fdf4eac093c65b2aac2370bc20511`
-- Authority: PARLIAMENTARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 93
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-fe60b8a632dbaa9be1a25bf9`
-- `p-72bef98fe5b17aeabbfafcf8`
-- `p-d41146fd005fc63f67c3055f`
-- `p-8a501e7719d68ca4401fe688`
-- `p-db045364143681d5b96c7531`
-- `p-acf1e4193d95be5c750d2d55`
-- `p-cf9c0389aa44d70408f436d4`
-- `p-ca365c0bc5fe70150a803c04`
-- `p-ada7a72773f554ed49d3afd0`
-- `p-93424bad3f61d6d2a00dc467`
-- `p-5712723ecb487d075f9623bc`
-- `p-29114c00d5b82c947ef96e15`
-- `p-e337f16a6da588cf3c07046d`
-- `p-8adbcf168ccb3489e18c785c`
-- `p-a0027729a55f12982a8cf50e`
-- `p-14a808c27a97ca802a91c47a`
-- `p-84e7e7ba59e70752d162d7ed`
-- `p-7aa7f31ba98c3ab1ce802378`
-- `p-ee113ab3fb14fec903a4ebc9`
-- `p-70342453450d622978aec6bd`

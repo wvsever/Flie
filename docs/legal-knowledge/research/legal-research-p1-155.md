@@ -2,12 +2,24 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-5ec39930e7db9b2c8306f90f`
+Batch identity: `rb-102d1189f340c2bd309017d6`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-09f1d6452025c7b0a129f398dc0ee9a1
+
+- Source: [circular-2026-c-40-overtime-road-rail-works](../generated/sources/circular-2026-c-40-overtime-road-rail-works.md)
+- Archived SHA-256: `972c55af279d12d7daf5200e38826afa3e171f9cb6dc8dcfdc9ad1a2dee84dfe`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 23
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5adc2d9a0d53cde05d68883c`
+- `p-7a56daa227e6d3e526c3a917`
 
 ## rq-bbf003880ee1bd5d9b73b9f9b1221868
 
@@ -263,33 +275,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-b6351af6922bbd23a24dff9e`
 - `p-05aba61041d14ae689112e85`
 - `p-85a889f7d094b6ddece54995`
-
-## rq-40ec06e71d2342d13511683ddb428610
-
-- Source: [criminal-code-book-2-introduction-act-2024-02-29](../generated/sources/criminal-code-book-2-introduction-act-2024-02-29.md)
-- Archived SHA-256: `996f8ffcbbbb2e6903995110156dfc1d0b365a990cb624fff8e3c175273814bc`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 79
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-09b854c2046448d1d55f5eff`
-- `p-da6982645c9d0ea70efb7221`
-- `p-02ca46851cafa903f4ae314c`
-- `p-99911015fa6c5be355c75c9e`
-- `p-8834eb41dca3ca3d9078e190`
-- `p-2c06cc425eb7ad06329d02e1`
-- `p-01f85ac8a295831b00263cc4`
-- `p-1744e64c6046f87be7bcff66`
-- `p-49a6de3c2f6952859f59a9f9`
-- `p-462e2fd36c7ac2d197607332`
-- `p-6bfb87760f9bc3f398b98cea`
-- `p-43e35781a4f36b029fb7a8ac`
-- `p-ff9b54faa5bcca19f9032a2d`
-- `p-67c8fc41eab4d164e614e4e0`
-- `p-2a2c32375e795b3f32b4ddf0`
-- `p-3f0a0f1ce1c19dbe14ecedd1`
-- `p-5739c8b0295ec56e9ec86c9d`
-- `p-73f03989e84a42022b0da8ee`
-- `p-abb113d64d43007ee16cbc72`
-- `p-c60ebe718ee9accd1f4fc79b`

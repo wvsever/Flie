@@ -1,0 +1,885 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1d25aed53d24b367e950e3d1",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-gpsr-minors-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7b2bf1dcbb1a00327d20dfbc3ed3403631f4fb5e",
+  "startedAt": "2026-12-11T18:23:29Z",
+  "completedAt": "2026-12-11T18:25:10Z",
+  "assigned": [
+    "lk-690a2d73-f3c5-4003-adca-f3fee1b5d693",
+    "lk-867545f5-29d4-4337-b73d-b950e6b4620d",
+    "lk-25db440f-3c61-41a0-b37a-581de726cf10",
+    "lk-81ce6e49-cac2-4460-b2d4-50148de168c9",
+    "lk-6ee6d497-9fe6-44f0-ba68-2fe17bc10621",
+    "lk-6196290e-9e5f-4f53-894e-85132ce066a8",
+    "lk-1da9ff85-0bfd-4953-be37-23f1fd03a5b5",
+    "lk-252305ad-67f0-4146-bef7-cad08f743421"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-690a2d73-f3c5-4003-adca-f3fee1b5d693",
+      "inputSha256": "c09c0e6b9367ab7ee5957503ffead50f261810739fc6d6f8e878cccf157ed2e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The scope condition names art. 2(2) exclusions but omits art. 2(3) (archived text, same art. 2 passage): the Regulation covers products whether new, second-hand, repaired or reconditioned, and does not apply to products that must be repaired or reconditioned before use where they are placed or made available clearly marked as such. Relevant to a construction company handing over reused or refurbished items.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add to the scope condition: 'Art. 2(3): it applies to new, second-hand, repaired or reconditioned products, but not to products to be repaired or reconditioned before use that are clearly marked as such.' and quote art. 2(3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e4ee6ae619c3255f475cb79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7669e636baf40268e7dd5617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba817b723e3f2a7150affcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5dff9efecf781b8be3cc64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b194d4c8d475a124beed3ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a1490d529996f6e1e3af4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e42b3197b8e3da18c73b14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2019/1020 Annex I (not archived; defines the harmonisation legislation that excludes Chapter III Section 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "c09c0e6b9367ab7ee5957503ffead50f261810739fc6d6f8e878cccf157ed2e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/988 is directly applicable in Belgium from 13 December 2024 and binds a construction company only where it acts as the stated economic operator for consumer products, as the record's limitations say.",
+        "blind": true
+      },
+      "notes": "Art. 9(1) with art. 5, art. 3 points 1/8, art. 13 and art. 2(1) three subparagraphs read; actor, trigger (placing on market) and Section 1 exclusion for harmonised products correct."
+    },
+    {
+      "propositionId": "lk-867545f5-29d4-4337-b73d-b950e6b4620d",
+      "inputSha256": "a79af313ac1ccb89be5cfc0e5e0a0760a796665599022ecd29dde6a654d3e8f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The scope condition names art. 2(2) exclusions but omits art. 2(3) (archived text, same art. 2 passage): the Regulation covers products whether new, second-hand, repaired or reconditioned, and does not apply to products that must be repaired or reconditioned before use where they are placed or made available clearly marked as such. Relevant to a construction company handing over reused or refurbished items.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add to the scope condition: 'Art. 2(3): it applies to new, second-hand, repaired or reconditioned products, but not to products to be repaired or reconditioned before use that are clearly marked as such.' and quote art. 2(3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e4ee6ae619c3255f475cb79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7669e636baf40268e7dd5617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba817b723e3f2a7150affcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5dff9efecf781b8be3cc64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e42b3197b8e3da18c73b14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2019/1020 Annex I (not archived; defines the harmonisation legislation that excludes Chapter III Section 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "a79af313ac1ccb89be5cfc0e5e0a0760a796665599022ecd29dde6a654d3e8f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/988 is directly applicable in Belgium from 13 December 2024 and binds a construction company only where it acts as the stated economic operator for consumer products, as the record's limitations say.",
+        "blind": true
+      },
+      "notes": "Art. 9(2)-(3) content, conditional technical-documentation items and ten-year retention correctly stated; Section 1 scope correct."
+    },
+    {
+      "propositionId": "lk-25db440f-3c61-41a0-b37a-581de726cf10",
+      "inputSha256": "a97d41183415d047e29b85873463487fdcdc109873c28d5e06c69957c50b3bf9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The scope condition names art. 2(2) exclusions but omits art. 2(3) (archived text, same art. 2 passage): the Regulation covers products whether new, second-hand, repaired or reconditioned, and does not apply to products that must be repaired or reconditioned before use where they are placed or made available clearly marked as such. Relevant to a construction company handing over reused or refurbished items.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add to the scope condition: 'Art. 2(3): it applies to new, second-hand, repaired or reconditioned products, but not to products to be repaired or reconditioned before use that are clearly marked as such.' and quote art. 2(3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf99b401a6a0978c28583c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5dff9efecf781b8be3cc64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2019/1020 Annex I (not archived; defines the harmonisation legislation that excludes Chapter III Section 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "a97d41183415d047e29b85873463487fdcdc109873c28d5e06c69957c50b3bf9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/988 is directly applicable in Belgium from 13 December 2024 and binds a construction company only where it acts as the stated economic operator for consumer products, as the record's limitations say.",
+        "blind": true
+      },
+      "notes": "Art. 12(3) trigger and prohibition correct; cross-referenced art. 9(5)-(7) and 11(3)-(4) summaries checked against archived text; art. 51 transition acknowledged as unanalysed."
+    },
+    {
+      "propositionId": "lk-81ce6e49-cac2-4460-b2d4-50148de168c9",
+      "inputSha256": "ec1c400ec5a760ce600494feb065e95f696c5be4c08ac37c2628c4b4d85ba844",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The scope condition names art. 2(2) exclusions but omits art. 2(3) (archived text, same art. 2 passage): the Regulation covers products whether new, second-hand, repaired or reconditioned, and does not apply to products that must be repaired or reconditioned before use where they are placed or made available clearly marked as such. Relevant to a construction company handing over reused or refurbished items.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add to the scope condition: 'Art. 2(3): it applies to new, second-hand, repaired or reconditioned products, but not to products to be repaired or reconditioned before use that are clearly marked as such.' and quote art. 2(3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e4ee6ae619c3255f475cb79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7669e636baf40268e7dd5617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba817b723e3f2a7150affcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da682d833262ce8f778e5cc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5dff9efecf781b8be3cc64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e42b3197b8e3da18c73b14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2019/1020 Annex I (not archived; defines the harmonisation legislation that excludes Chapter III Section 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "ec1c400ec5a760ce600494feb065e95f696c5be4c08ac37c2628c4b4d85ba844",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/988 is directly applicable in Belgium from 13 December 2024 and binds a construction company only where it acts as the stated economic operator for consumer products, as the record's limitations say.",
+        "blind": true
+      },
+      "notes": "Art. 9(8) three cumulative actions, 'onmiddellijk' timing and information items for points b) and c) correct; arts. 35-36 not analysed, as stated."
+    },
+    {
+      "propositionId": "lk-6ee6d497-9fe6-44f0-ba68-2fe17bc10621",
+      "inputSha256": "a60ef77bec664f77715d0fc7a09ce1e2f22cd187637bb1e37d02ab9cbab5b67c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The scope condition names art. 2(2) exclusions but omits art. 2(3) (archived text, same art. 2 passage): the Regulation covers products whether new, second-hand, repaired or reconditioned, and does not apply to products that must be repaired or reconditioned before use where they are placed or made available clearly marked as such. Relevant to a construction company handing over reused or refurbished items.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add to the scope condition: 'Art. 2(3): it applies to new, second-hand, repaired or reconditioned products, but not to products to be repaired or reconditioned before use that are clearly marked as such.' and quote art. 2(3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf99b401a6a0978c28583c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5dff9efecf781b8be3cc64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2019/1020 Annex I (not archived; defines the harmonisation legislation that excludes Chapter III Section 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "a60ef77bec664f77715d0fc7a09ce1e2f22cd187637bb1e37d02ab9cbab5b67c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/988 is directly applicable in Belgium from 13 December 2024 and binds a construction company only where it acts as the stated economic operator for consumer products, as the record's limitations say.",
+        "blind": true
+      },
+      "notes": "Art. 12(4) trigger (dangerous or non-compliant with 9(5)-(7)/11(3)-(4)), three actions, timing on a) and c) and the details for b) and c) correct."
+    },
+    {
+      "propositionId": "lk-6196290e-9e5f-4f53-894e-85132ce066a8",
+      "inputSha256": "99d7114d8be608f7afc0dd8c9f8186c147f0c71d6ef63c3cee3adef411396eb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The scope condition names art. 2(2) exclusions but omits art. 2(3) (archived text, same art. 2 passage): the Regulation covers products whether new, second-hand, repaired or reconditioned, and does not apply to products that must be repaired or reconditioned before use where they are placed or made available clearly marked as such. Relevant to a construction company handing over reused or refurbished items.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the scope condition: 'Art. 2(3): it applies to new, second-hand, repaired or reconditioned products, but not to products to be repaired or reconditioned before use that are clearly marked as such.' and quote art. 2(3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6728193639864f8e822ccb46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b40ae8bf84203d41c205cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d86d60bd455678522ffdd6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e42b3197b8e3da18c73b14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "99d7114d8be608f7afc0dd8c9f8186c147f0c71d6ef63c3cee3adef411396eb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/988 is directly applicable in Belgium from 13 December 2024 and binds a construction company only where it acts as the stated economic operator for consumer products, as the record's limitations say.",
+        "blind": true
+      },
+      "notes": "Art. 20(1)-(2) and (3) second sentence correct; art. 20 is in Chapter III Section 2 (arts. 19-21), so not excluded by art. 2(1)(b), as stated; art. 13 deeming applies for the whole Regulation."
+    },
+    {
+      "propositionId": "lk-1da9ff85-0bfd-4953-be37-23f1fd03a5b5",
+      "inputSha256": "3ac8028d856cdd1653a6046edd446c9df1ee6b9ccec45924cb69e1a8c4630198",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The scope condition names art. 2(2) exclusions but omits art. 2(3) (archived text, same art. 2 passage): the Regulation covers products whether new, second-hand, repaired or reconditioned, and does not apply to products that must be repaired or reconditioned before use where they are placed or made available clearly marked as such. Relevant to a construction company handing over reused or refurbished items.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the scope condition: 'Art. 2(3): it applies to new, second-hand, repaired or reconditioned products, but not to products to be repaired or reconditioned before use that are clearly marked as such.' and quote art. 2(3).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/evidenceIds",
+          "explanation": "The first sentence of the condition (accident caused by a product they placed on the market or made available, of which they have knowledge) is supported by e3, not by e4 (art. 20(2), which only supports the second sentence).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Cite e3 together with e4 for /conditions/0.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6728193639864f8e822ccb46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b40ae8bf84203d41c205cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d86d60bd455678522ffdd6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3ac8028d856cdd1653a6046edd446c9df1ee6b9ccec45924cb69e1a8c4630198",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/988 is directly applicable in Belgium from 13 December 2024 and binds a construction company only where it acts as the stated economic operator for consumer products, as the record's limitations say.",
+        "blind": true
+      },
+      "notes": "Art. 20(3) first sentence correct; open question on whether the art. 20(2) threshold bounds the duty is honestly flagged."
+    },
+    {
+      "propositionId": "lk-252305ad-67f0-4146-bef7-cad08f743421",
+      "inputSha256": "6c379b4c735a736a63760078eb571530f7678e4bf1d02c97ce5f8d9f8449774e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The scope condition names art. 2(2) exclusions but omits art. 2(3) (archived text, same art. 2 passage): the Regulation covers products whether new, second-hand, repaired or reconditioned, and does not apply to products that must be repaired or reconditioned before use where they are placed or made available clearly marked as such. Relevant to a construction company handing over reused or refurbished items.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the scope condition: 'Art. 2(3): it applies to new, second-hand, repaired or reconditioned products, but not to products to be repaired or reconditioned before use that are clearly marked as such.' and quote art. 2(3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6728193639864f8e822ccb46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b40ae8bf84203d41c205cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d86d60bd455678522ffdd6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Regulation (EU) 2019/1020 art. 4(1) (not archived)"],
+      "attestation": {
+        "propositionSha256": "6c379b4c735a736a63760078eb571530f7678e4bf1d02c97ce5f8d9f8449774e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2023/988 is directly applicable in Belgium from 13 December 2024 and binds a construction company only where it acts as the stated economic operator for consumer products, as the record's limitations say.",
+        "blind": true
+      },
+      "notes": "Art. 20(4) correctly stated; who the responsible person is depends on art. 16(1) (archived, not analysed) and Regulation (EU) 2019/1020 art. 4(1) (not archived), both disclosed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.4,
+      "detail": "run once by the orchestrator at 7b2bf1dcbb1a00327d20dfbc3ed3403631f4fb5e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 7b2bf1dcbb1a00327d20dfbc3ed3403631f4fb5e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

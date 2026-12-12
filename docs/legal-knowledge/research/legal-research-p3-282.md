@@ -2,309 +2,290 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-0b165b8be72176307c59e0de`
+Batch identity: `rb-b17525cfea5f23b061abd802`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-469b4e41a9dfd83a54f21d7283a3e1eb
+## rq-9dfeb306b559d547ccf38e40e6275e1b
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
+- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
+- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 46
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-251ff6a20b9ab2fcda2d857a`
-- `p-8f27a515257ae628e456dff6`
-- `p-7507d610398cee5092032bf3`
-- `p-7b88716de94d91126e1b14ea`
-- `p-012aded6277320ae5ba73266`
-- `p-bc71ddacb32ff92c283b0d2a`
-- `p-856af70f9bb0328c7dc486f4`
-- `p-4d8c6938c76f44c3d78f211d`
-- `p-af3b91293ec78f4a4182c318`
-- `p-dbfc0c0b0e28284f7acf5122`
-- `p-be86b96be5a736023d8948ce`
-- `p-67b3379cc3d50bfa225ba894`
-- `p-19cbd197da6c0bf9f6e54565`
-- `p-623f6f25ccaa102a3c81c374`
-- `p-75aea3db48944491fe7838d7`
-- `p-15b4bbeda9a32261ab668309`
-- `p-ff884da24ba96705afeb1266`
-- `p-e4a5d4271f93c39334eca002`
-- `p-bee9e153f4887776c9308c2d`
-- `p-f93e13d2a607a99908a0a635`
+- `p-44ff919610eb0f473767f0d3`
+- `p-9c6ac6821dfdc5e242878e53`
+- `p-48e2880567f1a69e66325f59`
+- `p-5a219d50298b6dc57c994de4`
+- `p-bb3e08d91f903a82c7b2918c`
+- `p-4543d3e6c8bdaeadb2718e58`
+- `p-960fc445d1510adc690d709c`
+- `p-af1ab6cf8692c88e2ef79da4`
+- `p-11f2cd7cf0c7452ede001779`
+- `p-b1c26ee31cc5ba775b1ebe76`
+- `p-f1c7df36893afa4384e5d62c`
+- `p-e8d04f813c9d76766e6c4d7a`
+- `p-45ee9da8f4bcc2902ed07924`
+- `p-e50e4b210e9875de607afee9`
+- `p-59dae0a4f1136fb77f723836`
+- `p-5a907332ae5d1361f2d80756`
+- `p-96a8c23e5da502901550623e`
+- `p-5006d73ca1752745cf83cb52`
+- `p-64f878ef9cef9771be75665e`
+- `p-97ef5d9eca8f156f7572206e`
 
-## rq-7e1a4513f1a33b14c8e64cb2d04cac2b
+## rq-6d48e8353d0a5f9d4f1ca63da5af335e
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
+- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
+- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 34
+- Passages: 20; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-960792d9048d5b319a8657a4`
-- `p-c5c084817991de47dd9a184e`
-- `p-730505d1df966d73b1fd7cb6`
-- `p-e545e6fc1f178eea69ffcc24`
-- `p-5958341f02ab0a7722e4acae`
-- `p-9c088b699b319e118e4cf220`
-- `p-027eb8c2ab00c50795e29983`
-- `p-f54b35ee610da1a85b90bb1c`
-- `p-343ec7f73f188af59cf82464`
-- `p-f1a562315a97f7b80906d261`
-- `p-e4c6b11d5f587f54d9cdacd3`
-- `p-24a8ae8c92ceee4a6dac37ad`
-- `p-597cdaca69a2a826917a5866`
-- `p-f54335aefc696dc923f70507`
-- `p-c47324848e8e1f4d63a069d5`
-- `p-f5163705b1ceef41e4a46895`
-- `p-3abe3008ab3df646718b6e9a`
-- `p-0bbdbce7b1b43052797ad4ca`
-- `p-7f8793d7382b583e13066811`
-- `p-48b70f012945e5cbcaafb3e9`
+- `p-e8863d567e7f6a04eb48984d`
+- `p-0e9399b3b35528f5cad0baf4`
+- `p-0bea8634e6af45666deb44a0`
+- `p-84ab53a1b4349cb1b460281a`
+- `p-8b993cd55685345b46892a8c`
+- `p-df7a657f7df2a6f67db32f6f`
+- `p-6cbf5c42ce306f48c323ae85`
+- `p-6ed1f6d4675aaec71e4f91b8`
+- `p-65c468fa8cee279016603919`
+- `p-50306ee7612d852dbcc6d7d2`
+- `p-93bc5263e4e8db13a9e9e784`
+- `p-3dc3855d7c8a8ecbb15258dc`
+- `p-3b9b7e0b4e6ef74753ae325e`
+- `p-aa09d36e06275573d7d3cfa6`
+- `p-14d3f1d964ccbbb222b92252`
+- `p-63b7a94e968fe986250153fb`
+- `p-5ae79093ef727d2cdc60e029`
+- `p-2acda89c75556aafdbc8fb2d`
+- `p-efe27b1e8910e3ee6bd2c968`
+- `p-7697027f1da3712bd47e62c7`
 
-## rq-ff5f1421ad2dc23f87c49a8d24562d4b
+## rq-d3556ca69032c79dfeea640eb9ed5f80
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
+- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
+- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Passages: 20; candidate signals: 81
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2570cd72626159ca92835016`
-- `p-d8d913da0319cc7bed1df5e2`
-- `p-5a7ee745b88e0a06f29a829e`
-- `p-a5feb472aea0a2c33f0a85eb`
-- `p-f7f138d2a4962ac644a9b8e5`
-- `p-d52d787cd4bae18829af5980`
-- `p-641d2d8e42832c4bb06dfc0d`
-- `p-fe69e9352439004b4fae4872`
-- `p-327caaf047bb7806840f5b23`
-- `p-f82002dc806faf17aa62319b`
-- `p-c76b9536ca3eb2f7fe2145c9`
-- `p-e3bc280b0fb2057429c82108`
-- `p-106c7cae2960514d16bd098c`
-- `p-6b3ef73fa1f85d57d4b891d5`
-- `p-8229292b451b8614ba153292`
-- `p-2986445a1bddf23ee944eb02`
-- `p-4c5e69ad9e067fb64d672209`
-- `p-779ff9756695a7155a209dfc`
-- `p-0444c03e588bb80ced6f1f0f`
-- `p-c2b2ce73f46cb444b8c7c6c5`
+- `p-73b670dd4accdfd94b890618`
+- `p-591957a29491f2aff761e76d`
+- `p-6285f431bf86905997e1d12e`
+- `p-288ae5bf858fd0a351f53e63`
+- `p-410292eaa7a0ab5d5e1b5e1b`
+- `p-29d15ccf79cb892ad83008d3`
+- `p-762e4620f5717ce3a2b210bd`
+- `p-9a080056f87bdd2681b9352d`
+- `p-d9e938468b5d49712f89b742`
+- `p-48529cd2c7cdce4357e0a55a`
+- `p-8bd9189913db642b8a43f206`
+- `p-c8f908d65fe6a63bf3a07ddf`
+- `p-349c4df234303ccd62207f7e`
+- `p-d8b45bda6d41f51bd807c044`
+- `p-01d71302413be1aa83e693ed`
+- `p-73deae77748436aebd98fd19`
+- `p-944724258d4bb33d5e252a2b`
+- `p-0d14bdbdac2146827b62e170`
+- `p-041aec4e116ef1e1f3f94787`
+- `p-8a39b54c96f282232ec23231`
 
-## rq-d4bde1a40a5b2148ff30ddfb803d813b
+## rq-bb1ce4a6ca740498fb29548a6322d895
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
+- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
+- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
+- Passages: 19; candidate signals: 52
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ad4dc4dd1bee51bac30879e2`
-- `p-6078b84fcfdee431711ce714`
-- `p-dea8dcc35268883510a62781`
-- `p-1c5881984436f3896a4c158f`
-- `p-9613f4bf63750f663b5671f9`
-- `p-5be08ac6ac8458c81649ee77`
-- `p-02a55aa903931f88fa590f02`
-- `p-cb44faaa0df5c4b184366dac`
-- `p-a8bcfb25157f4469c2fe4c86`
-- `p-5afa8e394e6664800758ee78`
-- `p-7dd14c2bfbd447196ace8c4a`
-- `p-89bdbb7ccf5b78215285d84a`
-- `p-c380482c330f9f9090eeb0d8`
-- `p-8d5be14c45ceb952bcb4ae0d`
-- `p-f730845348b6aaae2d97e1cf`
-- `p-703750f376586eaed3ef108b`
-- `p-eab0988ff2a5c098a1374cf8`
-- `p-f9e2da7220431fa401c1f1df`
-- `p-b77292fc2ed3f0ef3f110f81`
-- `p-43b2a3004417eca13e6c99ef`
+- `p-2a76a3eb0d84094c06761eb9`
+- `p-7c7d41f867a531e2e71c80f0`
+- `p-5626e5d03fde2788a901b195`
+- `p-75248e486096ac7e3768d9c3`
+- `p-6ea569d53f4a731559fa5809`
+- `p-3e80e049b3b4dca52522d9b3`
+- `p-b5db9c334da74127a29b427e`
+- `p-eac3de94b63fc229347161c4`
+- `p-ffc87fce654e04f3f7a1f567`
+- `p-b6901288798bbce45a715626`
+- `p-40ed65ecf2579212f251d628`
+- `p-d8a88ee85f87c463259b6ade`
+- `p-13f565f993b39e9a74f4de1b`
+- `p-42730d4fbff95afb19a5f9f0`
+- `p-f4ea7fab6bd821a10db7fc7a`
+- `p-3ed3d5cd2c9cd4f064595211`
+- `p-01172f019f79bd28bcb55e38`
+- `p-91e055df0dcb5235af9800d2`
+- `p-daafaa59e1565455b2d881c8`
 
-## rq-69417f99289e22ec4ff3bb3d7c0e99a2
+## rq-4347fc0ddb491c591840b50b8f125d8c
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 25
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f6d7862f1c5426de4b1d1340`
-- `p-77240a0f961a8df5f118c903`
-- `p-119ab20627b0c1aecc3045c9`
-- `p-b911a0c729ee7646f594a13b`
-- `p-3527a7df4a5c7661ad561d9b`
-- `p-b63826f2fe479529595227c6`
-- `p-0e086c6ae8254639b9b6337c`
-- `p-6f95dbd8f44c84dcab5ece50`
-- `p-8efc4916935fb2b869e77f7b`
-- `p-aee2c6d2e2d2919754965ee1`
-- `p-ee86a9fb9b4f112b73223839`
-- `p-1eefeeaefd3f2dbf3607240c`
-- `p-6d964a2bc322992a3510d938`
-- `p-ac2af0a1de6ea3e1ca33f79b`
-- `p-e969e6a7110a4d7fb5f6fd38`
-- `p-bf40c7edeb57ecc3b45ca07d`
-- `p-881bb1e6578a95643772b245`
-- `p-9de78239c15f3c30e576addc`
-- `p-3eeb2f20a97b7ea6a1646205`
-- `p-d425f682fe97968b7d4c097c`
-
-## rq-9ebcf3f1c1eec24f634d88f6c277ed59
-
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 62
+- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
+- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 4
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d113afdcd2effdedd77c017b`
-- `p-3258975c31423caf50e522bb`
-- `p-92d42a924f95d5c8f95ace81`
-- `p-9d42fb941bcf38413732e312`
-- `p-d5addbf64278d68fd4a5fc8b`
-- `p-7d5188a61770bfe7a841b9ef`
-- `p-bf680b68da03132c8111d851`
-- `p-6c5761d97c93a6928d8883e0`
-- `p-21d4500548f7d97ab7956335`
-- `p-3e51d0d3923500ba06abd800`
-- `p-dbdbd037897d4d7869637cf4`
-- `p-7ed998c8fbd644e69d36a5e0`
-- `p-8943bad0f9ab0fa0ea68c43e`
-- `p-58c3742ef245da098f5a13ce`
-- `p-42bd6c6c50d381988de2141b`
-- `p-36f620e6647c81b245ed3a0c`
-- `p-502544ad6df47bb84a0eaa13`
-- `p-08dd439b84fad7d0e7647c8d`
-- `p-3e24aebe9974f226df391914`
-- `p-95bd68afdd42800414ed7897`
+- `p-39f5f5facdd0ef1325230c34`
+- `p-a0274130c5dce4596d280a75`
 
-## rq-8aa1bc3797fb658eb6d1ac652e00e000
+## rq-1cee3649d78a5fc0e54970aa2a61a479
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
+- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
+- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 65
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f075bbb0224e063f86379b18`
-- `p-1ed729cefcc479793900edc0`
-- `p-247482637215c744633fb7d2`
-- `p-4c8d637fa8a4b85098586917`
-- `p-4131038c8fee19b37182cc2d`
-- `p-e9469bbc992c966d457cba91`
-- `p-a16f57e6e2f4aa7aac6d9175`
-- `p-7b376cd6d4eace929f1f0cc8`
-- `p-03903987f20e6e8aa1637137`
-- `p-6f136c4e61d9c075908acbc2`
-- `p-0e8deeeeac953d0491bb14a6`
-- `p-562e43c0616aa734042833bd`
-- `p-a2c5ba8566edfcfa20ebdd1a`
-- `p-d5c5c747131e8c0c25243805`
-- `p-09116a1021966f9005519edb`
-- `p-994bc7a30f9e6c9f6c8a2366`
-- `p-358e4bfb40d44d3c06460875`
-- `p-5a68b68b9c999fed67912493`
-- `p-ff4d5eecb96e7c787a3f8ed6`
-- `p-15c4e6c254ea59400778d934`
+- `p-8204d63a926c4a1ad4a5bccb`
+- `p-4b6158ef3b4b674364355fd5`
+- `p-f577bebc495351eec4e98a08`
+- `p-fae4043ad25a34bc89617628`
+- `p-99dd9c554bec81ba46f6c03e`
+- `p-d75b99316527756a4457ad83`
+- `p-96c9384c974ab1e61c507b33`
+- `p-885b0d9b909b013417db734f`
+- `p-1a4913fa8618d09e170463bd`
+- `p-c54d882ed32943adc7caaed0`
+- `p-64d31101cf6717f20a6b46f4`
+- `p-1afcc2269cc31fa6a4951a50`
+- `p-f43f34af8b5601e3115ee7a5`
+- `p-85755d3f16f31ae42fa9d982`
+- `p-5bf2ec4a8ee33e03660fb051`
+- `p-2f2cd6b4a63b5a0fea0e6219`
+- `p-2059d201db3c6d0c311ea155`
+- `p-c4548a3de2758a045ea27528`
+- `p-8b3d56edca5f7234aa21edd7`
+- `p-919821e8c2396c60a224736d`
 
-## rq-59e5e76dad3ba908d5d221e64ff2ab6f
+## rq-1d2a22120907dcd9e6c225a4ada7b6eb
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 61
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8c336f060e316f65324f4e98`
-- `p-2743ef582613296c1bba5e82`
-- `p-83a54a21ff68b71adb1dba13`
-- `p-f57bbbc72eb487fa973f6f75`
-- `p-337340be6b53bc14a6acc89f`
-- `p-20111cc90566cd965e9b6484`
-- `p-6637054f94961f24c5c8a6d8`
-- `p-f64f9347e1c6e378284dd894`
-- `p-e24dd24bd2044d78b1fcd4f7`
-- `p-9613be9bafd20b699cd70ffd`
-- `p-4649baf5b6c65bb81c034311`
-- `p-0f196aaf3ba8ab1cbb84c4e6`
-- `p-eaa3d69fd64a12e899e6af72`
-- `p-a159da51402bc29cf724f3ef`
-- `p-58c51f2029457291db4abc54`
-- `p-9183777950a284109a0d30a8`
-- `p-a6240f96572ad15ca8902989`
-- `p-e078f55b4eb6afc7ae9471d3`
-- `p-c61c841647ac93461b6b400e`
-- `p-e0192d1e9090e499022cbdb4`
-
-## rq-41aea7bdb8fb9014e69dbe18de0e129c
-
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 56
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-98903b35d1197ec8ef1e503d`
-- `p-cdbeea2040e0ac4151602674`
-- `p-e880987b4b38591d85bd7b99`
-- `p-9144e977b1e3875fc75bceba`
-- `p-6ffde68dd5600d59d16f37ea`
-- `p-c3d99d25f8507773786f1dff`
-- `p-a79f37f6c9900f0e563a94b0`
-- `p-10d04001ddb28e05d7d43935`
-- `p-4a2082712789e55cb6f295fa`
-- `p-52563ab3de14a3e9d17bf4ec`
-- `p-827d33420bcee672460365f2`
-- `p-2e850f5aecf35d17d915008e`
-- `p-6366abeb7899ef89843a3e34`
-- `p-6622cdeb3f2569a0b29ab0f4`
-- `p-7c49db2d94f1c00cc721cadf`
-- `p-6ff7a0f3cdf1f3f7b69315b0`
-- `p-99b0bf883f0e4d7ede62db3b`
-- `p-71b0f25d267f4f54f165e15e`
-- `p-e5b77ad65ab8fa733dbbbe32`
-- `p-97be69b034ad54e92639b15e`
-
-## rq-60586a7320abcafecf872867f5648d42
-
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
+- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
+- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 39
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-345e0c0a062775caf6feadfd`
-- `p-13c3adb56bbb6c4683f12171`
-- `p-e592c19537f7425471868fe4`
-- `p-61522001d5745659088dd2dc`
-- `p-7bac966eb385dfa2e1a55397`
-- `p-f58560511e9c70616115a59a`
-- `p-5a59bdba83dd26a5afcfd9ee`
-- `p-8d75ddaf17ca29550f77fed0`
-- `p-690e382fe4c6d4415445d473`
-- `p-1726eb8a0fc5e8cddfa106ed`
-- `p-7e60cce8491e167ca33e5fa4`
-- `p-d89d70502f8f1d4992e09b6d`
-- `p-92fb13ad1732dd7d7fb94a40`
-- `p-4821494585485e671246edbb`
-- `p-3e2491aed853935cc3f8628b`
-- `p-19a95d887804444e5723d15e`
-- `p-ed426ef0d4a823f5c29e20c3`
-- `p-d42992c30e94201598c43298`
-- `p-b69068f3ab098cc00a21cf19`
-- `p-dbc21591590ae3da4188fce1`
+- `p-1763c7d6351889aabfde1224`
+- `p-ed40edfaa77e99fc3d3362a2`
+- `p-1d1d24038e7b2e38c754bf4d`
+- `p-17c6f7091cc7586d532d3ad3`
+- `p-1c757f8dfa1c7331f7b30788`
+- `p-95f580b6a10eac4d77adccae`
+- `p-46c780637abca214fb506d9e`
+- `p-0a896276a0c2418dbc3cfcc6`
+- `p-4fe584ae4ca3b271e9283bc2`
+- `p-460d7094835804d1e0046fab`
+- `p-f8c03b599ca905db20d308a0`
+- `p-33ecd1bf984a208d2a285cec`
+- `p-63d83b4033e4a6fc4ec07759`
+- `p-1406bf694de14e7099725c51`
+- `p-5791a2f95ea2545b914a27f0`
+- `p-221c4d7c84ad324166b3d559`
+- `p-156aa4018e53e293cb56281a`
+- `p-7d2c061b796ede3629250fb1`
+- `p-71efe166c4ac317ba6b634ae`
+- `p-2e7fa98449ffdfdd127e6dcf`
+
+## rq-06643e31ea669860aeae371fb2efd778
+
+- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
+- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 70
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-35eac7fa02f6f44dcf3d1a97`
+- `p-0a75ea63329bcc8b12474e56`
+- `p-e007f816377234e4f695fcad`
+- `p-c27a15ca7bcb9f0fa3424161`
+- `p-c3c46e7ffd76debefaf44ad0`
+- `p-5e8ce41780f34ff015886051`
+- `p-ba12bfa95c182f776ff21336`
+- `p-37bc7cf4e292de846103ca9d`
+- `p-0c0eddf6b44410e7deb0ecaa`
+- `p-cc48a9307ae10386c1bb14eb`
+- `p-a07a43e15dbc716495a6094b`
+- `p-707af37f30242ac04144f418`
+- `p-edb7236422945abe4d42bdaa`
+- `p-7d95643d0abaec997cbc8b05`
+- `p-0dae973e8703ef021a939817`
+- `p-8d181e4d353395261cf1b19e`
+- `p-27a60c693ce915afcc55ca46`
+- `p-ac4c02f8947a9fc05243bcc2`
+- `p-72cf2204ec8fe90189ec36f0`
+- `p-0d1ab8839847f8de1b15b9db`
+
+## rq-61426f628bc00b6bcbfdb2ca0b52cfad
+
+- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
+- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 57
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-779cd69ce1cc597a37fe1523`
+- `p-339dd5d2bfe6a682fff5da62`
+- `p-72185fe6fc404d6650cd2790`
+- `p-7ab58736bafec90a9ddb807a`
+- `p-4194f19e4da2f2689ccaf04f`
+- `p-ed707404b062c6c883728f94`
+- `p-09eaf0d53002456b6ba35840`
+- `p-0881314c4dcfd664a1fde8d1`
+- `p-8bba595fd456bc7b3da97097`
+- `p-d12f33fe4f754a2f2b3683f0`
+- `p-2e8e1fa64375064651142930`
+- `p-afcedb7b726702afc47f3d5b`
+- `p-f21e06d1d7d0d82585f5bc2b`
+- `p-aebd5fa8d8b6a1741543007d`
+- `p-b22a0893ee8368e27ee57d38`
+- `p-0b803c5c227aa5db9480b846`
+- `p-21a88db76e05ad36168aeeda`
+- `p-e94da9240d4a60deccfd99df`
+- `p-182705b7c4d7b70f8161e022`
+- `p-39f90b66a58b67585ecd64ec`
+
+## rq-a43ca460037daee9ec43e7023f8d4b56
+
+- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
+- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 45
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-45f83306756eab77cc5d49ee`
+- `p-5c89acf422adf1fc01827a48`
+- `p-28239d515c4f99ebfcf9256e`
+- `p-bd83c9e213f5c769fca420de`
+- `p-4259ae8861bba50d4192442a`
+- `p-051f20a2d14071037db16edd`
+- `p-fb7b286011d79289b44a537f`
+- `p-6f6fb936d8321997815c6073`
+- `p-8049c47b7a86b1536b200ad3`
+- `p-972ece9a701934db3a225aad`
+- `p-ff4e35b2e9d2a3dc773a1a5a`
+- `p-e32318d1cc53122d2dc1ec4d`
+- `p-80c09cc773ab4b98f6799c99`
+- `p-761fff3601bf50a34169f2bb`
+- `p-72595ca87b61e1de0e7d3374`
+- `p-0178741f1a3f5e1f77dbe856`
+- `p-dc2ed02a17cb37bc38ca9fcd`
+- `p-3d56ce64c58bee7b3612f85e`
+- `p-7044aca9d7f23789d3fa7eb0`
+- `p-024aeb5ce7b4475400dbbad0`

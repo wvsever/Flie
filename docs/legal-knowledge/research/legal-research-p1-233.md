@@ -2,278 +2,216 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-02bcd09b88698ab8e197a685`
+Batch identity: `rb-f77ac4b280ac5d6f432cd618`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-2dc545431890d350592d99bb483ea4fe
+## rq-948445ce4777a17d93d1b698729fffac
 
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-95911226baf722f55b21428d`
-- `p-4b84dc7dfbca24e0cad61b38`
-- `p-655714b1a5119aa6e6963b5f`
-- `p-3d1922c1742920eb3d83de37`
-- `p-8dee954a88601ae1730ab318`
-- `p-35a2d12e399033933bc3bfa7`
-- `p-b593aa7567a785883ee43f1e`
-- `p-b3fd448c4d9c2e61c6e97772`
-- `p-0fa28c2cdbeb5b1f24cb8afb`
-- `p-cfe583f39da86aa4e6c7f8b8`
-- `p-c5eb430952f7dc8b12771b8f`
-- `p-98245e88347b21f0441d8bde`
-- `p-bd5b658ec2d0933ec7606f48`
-- `p-e304bd18102363c9421b18bc`
-- `p-a6f8324632cf0c4efeeb8104`
-- `p-274a795c7b121852ad0b68b9`
-- `p-380d13ed0c26993327ed8467`
-- `p-3200c74c25fbe9ca75a76ede`
-- `p-cd0124f959be127f74bdaeb3`
-- `p-2136040d65149e23b73d4e23`
-
-## rq-8ed996ab54f96c411fc522ae18e5e71d
-
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0a9571f6dffaa8fbb302be88`
-- `p-b066ef221074475f41c55d6d`
-- `p-b5ebdb3611d8cb3d6e5dd0c6`
-- `p-42d615be21e603a43cb25162`
-- `p-f28d7bb062d1326fe117d16b`
-- `p-4ad659657502a99ba40517ea`
-- `p-fe556945a5d1bedc82366b1a`
-- `p-86e1b6de0d70fea55ac26c29`
-- `p-46540b9ea12296faccd39e27`
-- `p-d653b35304399480cbec09bc`
-- `p-dad4a3a052176b2d67281935`
-- `p-439b85c99de307605554a89a`
-- `p-181e3a85d042ab1de5b2e12e`
-- `p-dceaa664bd7deac4ae336ac5`
-- `p-b2900601d34a2404ebe02afa`
-- `p-18229d25434525234bd9c444`
-- `p-7dad9fb19e5137ba071872a0`
-- `p-38ffee172615ea11353ee4b4`
-- `p-4914073c27a75f1c919a285f`
-- `p-700860e532be9d5935dfc2d3`
-
-## rq-9c8649fd0784d079d7d63f4607096c6a
-
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-70bb095eefe784cbfd992041`
-- `p-96cfe16eac6ec73712af66d4`
-- `p-ae5170862bd061674585adff`
-- `p-da15772876f388c937ee6c0e`
-- `p-b8d5f5651f61a31e52460299`
-- `p-43f87f12a93ca5a45b8a6d3c`
-- `p-930cd0c6da80e5245027ec35`
-- `p-0660e82466fd76fd167e7260`
-- `p-4b268b5d84f736d9818558cc`
-- `p-96f3a8ab593ef4c9489ac6d4`
-- `p-343d6222cb63805f392735da`
-- `p-45fd8fbe7987a954a5aed133`
-- `p-4f065e2ec04dcf556adbd342`
-- `p-6ab91f9ea4a9c2d46983dd56`
-- `p-29f8cf223c498d3046068af6`
-- `p-f6857104c6018d9b8ce3f991`
-- `p-9217b68d22792605c1feebfb`
-- `p-23ffa3488512fcda8acb8848`
-- `p-0d8b88b055bbcb8624df85eb`
-- `p-9e72c869dc1b3f33809e1227`
-
-## rq-5916aaaabd339f6ec3435703073150f8
-
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 5; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-524b4b95b6d5b225364f0e91`
-- `p-e815d80d07bccd494f92f663`
-- `p-8a496cf28790d645f8754f89`
-- `p-8ffea175ae2b57810d805d8a`
-- `p-031b5ceef5532b217fbd8584`
-
-## rq-a60a577306e1326a4be115fb1526069c
-
-- Source: [brussels-fiscaliteit-rename-decree-2026-09-17](../generated/sources/brussels-fiscaliteit-rename-decree-2026-09-17.md)
-- Archived SHA-256: `836eadd8ee3c6d6270bc9ee7eb583228cf224eea166f4eb751ecbb8494f43286`
+- Source: [flemish-accessibility-amendment-decree-2011-02-18](../generated/sources/flemish-accessibility-amendment-decree-2011-02-18.md)
+- Archived SHA-256: `981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 25
+- Passages: 14; candidate signals: 274
+
+Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9ba3a61fbbfd78ae29447874`
-- `p-2ae7dead430746d312da3092`
-- `p-53e22d6f0e45022e57c500c7`
-- `p-bf6603adddb5236ef7b27a60`
+- `p-2383d7a7bdfe0b49518614a2`
+- `p-4593ee0f97a73a72e7132c5a`
+- `p-edb3debace06c4ff317ed913`
+- `p-61f19299a479d57c05e657b9`
+- `p-516a52122c99218a569d686b`
+- `p-65d92e07d2053d8205c8f19c`
+- `p-65a320bb2363c1e9799ab548`
+- `p-42a7b46ac1307b435ce22da5`
+- `p-3bd66f4bffcc67de75d633cb`
+- `p-e0c76b3c25d6654fc2586c7e`
+- `p-e946f55b3ff9fb51d4302c9e`
+- `p-04acd8096cb30c0e3a09f001`
+- `p-a37e2ec62f942aca3785dcca`
+- `p-f74116c4632128d5d9087e05`
 
-## rq-f03bbea75af4585b28a6d1da626264d8
+## rq-6476b5f3d2051ae1f1a8ce01fa181b33
 
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
+- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 20; candidate signals: 130
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-74ac8d96c29d746356e25aa4`
-- `p-0235a6560ca976aff0f6dded`
-- `p-85caa87c84b4598baba04fe1`
-- `p-956fbbc85a4684033d83bf6a`
-- `p-742fb366b6a61c88c7ffcc9a`
-- `p-bf718258e3f5bf0b81eda643`
-- `p-5e2e3deda793323b36e05ba5`
-- `p-81ef240dfc7b2ad8466ff7fd`
-- `p-eb491095208b40bbbd710db9`
-- `p-15267d2f3bd4f35e58ed6200`
-- `p-3946fdd0b7e2b734ad25fa14`
-- `p-849e67bf7225dfc2774a7cb8`
-- `p-a631f00c8433d53181beab2b`
-- `p-db028f9ab7f9f724b02530ff`
-- `p-3ba9cab8e36f90214d8825ba`
-- `p-0c44e696a622cbf29ef8758c`
-- `p-c412b5ea1626ebe2bc3b042d`
-- `p-8e1eabcc9febb1dca5b5358a`
-- `p-5a85374d3a62c51d8ab483f6`
-- `p-f5ae48758b1c6783377696ec`
+- `p-1e601c473bbce45da9e696a3`
+- `p-fb692446962843bc918d2695`
+- `p-766d20c582f4dbaa91a1b9a1`
+- `p-1fe8d0d1bc5020e235ec3f90`
+- `p-9351b0ac117250b908c938a2`
+- `p-35c453d88a32cbf4c0fc4731`
+- `p-43fc5a1d1dbd2683c8d8ea5d`
+- `p-46785f18e2d5d8a6bb8c8369`
+- `p-79d80464e114215e0b3a2445`
+- `p-dbd6f3990481919f45e4e41a`
+- `p-173c14482993b6a451eb5ed6`
+- `p-216624c407b1becb7932774f`
+- `p-062ea6898ae290ef6a331717`
+- `p-ca73309b2420e30882c78401`
+- `p-340f1787b5a6bce02506ad24`
+- `p-e750025e269678049f07e8e4`
+- `p-db54228601a030646c1d5822`
+- `p-10eb82579f033fdb77ad00d2`
+- `p-90dfdb131f812d849c0c7bc2`
+- `p-cddfc91c6c86e121c0db5633`
 
-## rq-3e4c0975258cc299980ef319888674f2
+## rq-8d1d0a7bc8b7349927303aefdfd1c165
 
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
+- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 20; candidate signals: 140
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5d7c1ba8a65df8415d5e701d`
-- `p-c3fb539cd3438df05a93193e`
-- `p-70f5383a96d008a0b1cf49b7`
-- `p-9c47842df9a9bec64aa90663`
-- `p-bdf1f165fc79f2a312173d77`
-- `p-59138ac2bde8d1f107e7d34e`
-- `p-79cac771c65926c15488bbc0`
-- `p-b70a5eb94dd5562c9d7c0bcd`
-- `p-126e4fb6fdd964f0310e7bbd`
-- `p-a820523a16074b033629e101`
-- `p-c342171e193ae82e3fb65425`
-- `p-ce39236fe920df3d26c4ac9a`
-- `p-7c07565cc4fee3c75cc0acac`
-- `p-0969303a8bbe1c6625ef3abb`
-- `p-b34e59170d11ab07aefa3d98`
-- `p-108f75cbb6bcf0e0bc08b1fe`
-- `p-df07a8f5d1862105aa061f8a`
-- `p-c01920b78e15adb5e32a894e`
-- `p-2c3ea5b133c3497a9f8e4f9c`
-- `p-0797073ad06042340cec0531`
+- `p-5873610b28245c0d5d6e16fc`
+- `p-e780fc308fad666b0da5cca4`
+- `p-92ade6e0e1ac191299f2e668`
+- `p-7879e97f303e07a246d87543`
+- `p-2390aefe683dad093559bc8c`
+- `p-88287c8ca7f8844a161b441e`
+- `p-468516ec0598161f706a8331`
+- `p-a7fb04f81bac8b86c5357a5c`
+- `p-1a8b2c57a3c1e353525051f7`
+- `p-4e7f5b10ad282798cba2110a`
+- `p-073daf7decccfdac2a851688`
+- `p-7f474f39f87c56e8e5237458`
+- `p-9e23a406631f1739405a0ee7`
+- `p-96007c69d09fd61d224daf8b`
+- `p-fe04d8cfeaf9a1664b349d1c`
+- `p-5804142fb907709b840304d9`
+- `p-59b1736c7140af954d6d33e9`
+- `p-424dcd487a0b104ae8b130d4`
+- `p-d4735f52ba2b7913ce33e23f`
+- `p-d61bb3a09544f09369b40c65`
 
-## rq-798fbd961ba0c7eac70d35389c61aea7
+## rq-dac6b913f5bde8251f8ca4b505b6d5b7
 
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
+- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 5; candidate signals: 55
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3be07c9ec0e34100ea88696d`
-- `p-bc3fa20838a6840c4e1bbb82`
-- `p-c53bec28ef42ee7450d82019`
-- `p-e6051425d8af85138cd5c163`
-- `p-2ef1d258d051ec16afe45f38`
-- `p-9d52f12495d24ee1b6cbe071`
-- `p-fcb42359c1f67c2e046b249f`
-- `p-0bd8771be3535cb854af566d`
-- `p-228b7512d9cd38a0cceeeccd`
-- `p-2de09a042c6a10f95b3a473a`
-- `p-9345a89b6837341572fb8f32`
-- `p-6e6621731bf41b986d3b5377`
-- `p-c7b07ac530db405bd64f440e`
-- `p-696ce2f6396562296c300859`
-- `p-6e6f4208791db12031d4c0c4`
-- `p-bd0d3e87c6ccdd382c13268c`
-- `p-5900004e944e03a770463850`
-- `p-ca1e0c173dab24be0779b160`
-- `p-decbd1bbb7f6bf024ed6d16b`
-- `p-b457fbe87b7ebcd3e46b9d7d`
+- `p-cc941f72f14661687a6cda06`
+- `p-b589253a5f06ef61c54663e9`
+- `p-f4ef2c8109a2f8c266326039`
+- `p-b758bf191ce78221002a5d31`
+- `p-dadd997f771153145c1b54dc`
 
-## rq-7f97e178b47125cb296d83bd9c089e24
+## rq-b599c001345b501a51ad86fe21c45741
 
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Source: [flemish-soil-decree-2006](../generated/sources/flemish-soil-decree-2006.md)
+- Archived SHA-256: `368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 74
+- Passages: 18; candidate signals: 44
+
+Topic hints: REG-1cc2f949-a294-424f-92f2-1da01744e317.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-45ccd81857ad042c881963d4`
-- `p-8a441ec21460beefd80fb7dd`
-- `p-d60ec4725e7510cb53467dd1`
-- `p-9f9e9640bd2d89b76999cce1`
-- `p-a851b38de7b62a958ed344bc`
-- `p-c43839743df1d05a81dc8e5c`
-- `p-711f76997464c91a8e65b3f7`
-- `p-59422846e76237166a8b2655`
-- `p-a065932d8974f6f2e8b37426`
-- `p-042adc6860cf94cfec1713d3`
-- `p-9e23b3ad92afae9501e6680c`
-- `p-ac3ef01d7473ba5c514fd813`
-- `p-85ec6cf161f21ff2f86688d2`
-- `p-0e133b18d0d61359cb43f7b7`
-- `p-db0bb2f1749e89875efc5ab2`
-- `p-c2adae1cee1cda323e11772a`
-- `p-cbe027497ea435ffae47b50e`
-- `p-9613c04cd076ac6fc5c0b855`
-- `p-88ea535575bf5d8228de593e`
-- `p-02691b0302e8e5dcaddd0edb`
+- `p-f01188d756941c2c63220eb9`
+- `p-37b3ea738e479c4f5335d0b1`
+- `p-45d84bf551180738cd79fd31`
+- `p-cb3c1c12e35610a65e787d5c`
+- `p-7fe3d3d7397eafa5c1229b9d`
+- `p-1d9ca83c9dd69146f4937e09`
+- `p-6959e3d2eedad1ee7d75802a`
+- `p-4cfac7e4987a1e21df17173c`
+- `p-918b900ca695a25bed6f9efd`
+- `p-8578c4c6b1d409ac77ced086`
+- `p-6bddb95a6315a00554fe5ad1`
+- `p-41d654304ea9ba8512553091`
+- `p-517c69bb11dc9d1670b48d3e`
+- `p-b7777ff230913bc131f77e9a`
+- `p-0861139b52d3c4c0e8254c57`
+- `p-f4a1265a3c36a63f7de06113`
+- `p-5ff338290e4604382c720c37`
+- `p-d9dc8fd43804ca0f0b80fb8f`
 
-## rq-c6c6abdb07c2d7afbb38180d5dd34b0e
+## rq-df0da2329ecc3336c5449ebe22e529f1
 
-- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
-- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
+- Source: [klip-amendment-decree-2014-01-17](../generated/sources/klip-amendment-decree-2014-01-17.md)
+- Archived SHA-256: `38b5851ed93f8e682a193bc7cdff541c418febd1143985928135653542f9605f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 121
+- Passages: 2; candidate signals: 7
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6c740c26a365e1da78b0c767`
-- `p-4e0ab924330c76488885cc7c`
-- `p-460c3b745a5748869337002e`
-- `p-76af17ec996967a6b2fbbbb7`
-- `p-951dad7813f780a083785661`
-- `p-a3d2c3a76695614b9abacfe3`
-- `p-21fe23f1cbda8418867e241c`
-- `p-41f842a9ee830ed1473d23cf`
-- `p-1fa3c3d4ca093cd5fc4e7135`
-- `p-3bbfffa8adc2b08552289e8a`
-- `p-9ea018bb4178d1217a31ecb8`
-- `p-decd0727415d498281b1072e`
-- `p-dd7e94037bb6797bc6478d8a`
-- `p-2e67e56ba7978d259f4a842d`
-- `p-d4b57a028a72d89856fcbd56`
-- `p-33993cc7479d1abd9722e332`
-- `p-7d342304ce20278832ba6c5f`
-- `p-3a4499a667118a09effc51e9`
-- `p-d795a82bbeae99ce20d3a557`
-- `p-f548c591b81d7d17d55a829b`
+- `p-bffa0e2b3b2dc7a353ada12f`
+- `p-55daaea67f7b0af9ff3da6b7`
+
+## rq-f2f85e4b82df5b940a231a4d80fddcde
+
+- Source: [brugel-decision-259-2024-electricity-technical-regulation](../generated/sources/brugel-decision-259-2024-electricity-technical-regulation.md)
+- Archived SHA-256: `a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 4; candidate signals: 9
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e8062a6e17f381b469812c0f`
+- `p-b8706ceb4187ea2ba4561d8c`
+- `p-e37daf3b829da40c52924de6`
+- `p-3b771deea231d50ae876d0d0`
+
+## rq-82bdf23017d46c774e8702c30e6dd3b1
+
+- Source: [brugel-decision-260-2024-gas-technical-regulation](../generated/sources/brugel-decision-260-2024-gas-technical-regulation.md)
+- Archived SHA-256: `51745e952e42b6de7ccce0677902190fecfef776faad907179b2f0bfa7f04665`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 7
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-477ae6882f034529930614fc`
+- `p-6f0ce98f52452b52bf8ff3a8`
+
+## rq-bfb7753c08f53d0661a4f6a9111ee628
+
+- Source: [brugel-decision-305-2024-electricity-technical-regulation-amendment](../generated/sources/brugel-decision-305-2024-electricity-technical-regulation-amendment.md)
+- Archived SHA-256: `527f167f026d640f180a0ae5cbb9d6e1d63205e7bf9ca8598062d5495dd3576c`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 5; candidate signals: 11
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ad1c51cc864d1d3513968be3`
+- `p-8bc9627293751dc5acddc4d8`
+- `p-b7db354db14db97d89f1bd4a`
+- `p-84f9ae189592704799ca5953`
+- `p-0bfffe85ee9e4e261bd0bbf6`
+
+## rq-5a36aee28e13ef9d707437705398f568
+
+- Source: [brugel-decision-380-2026-electricity-technical-regulation-amendment](../generated/sources/brugel-decision-380-2026-electricity-technical-regulation-amendment.md)
+- Archived SHA-256: `e51326a0eca7efcb1302cadbe1dc225746f14dd69e1c8acb1cae113be453d545`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 5; candidate signals: 13
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-8b4169bee6c7dcd166113fce`
+- `p-dbd3280dda878f5d501b4792`
+- `p-01bbdafaa3df46ff0a689ff4`
+- `p-01c6a2ff72edd4d4f8557d84`
+- `p-b562e6713439b235a9585dff`

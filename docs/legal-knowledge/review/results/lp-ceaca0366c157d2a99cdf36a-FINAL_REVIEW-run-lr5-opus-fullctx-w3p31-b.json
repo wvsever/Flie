@@ -1,0 +1,818 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ceaca0366c157d2a99cdf36a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p31-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:18:18Z",
+  "completedAt": "2026-12-11T23:21:02Z",
+  "assigned": [
+    "lk-5faf7137-b5ff-426c-bac2-441e2c9f157d",
+    "lk-6dc16ad6-c5c1-43bb-b00c-89ec1a9dfb09",
+    "lk-78b32839-97d6-4c50-be07-5c8e21325ea1",
+    "lk-9408cb62-ece6-4817-b360-74149f2fa0da",
+    "lk-b18f1288-1abf-4994-9411-b8616a268719",
+    "lk-ec2e9579-63cc-4886-8a11-073f70136469",
+    "lk-222cc63e-b5b1-454f-8633-1bb0fa5854ce"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5faf7137-b5ff-426c-bac2-441e2c9f157d",
+      "inputSha256": "d4262e9aaae7dc86aa1c4111ea95ac1c236e2353bf45fdccc34fbfd345b7bb6b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The footnote of the model form is read without the operative rule that decides which firms conclude a collective adhesion agreement at all. Art. 40 § 2 of the CAO of 22 December 2005 (pdf p. 10-11) requires firms that have no union delegation and employed fewer than 50 RSZ-declared workers on 30 June of the preceding year to use the 'toetredingsakte' (adhesion act), which no union signs: art. 42 instead requires a copy to every worker, an 8-day observations register (with possible remarks to the Social Law Inspectorate) and then the employer's signature and dispatch with the register. Only the other firms (art. 40 § 3: a union delegation, or 50 or more workers) use the collective adhesion agreement signed under art. 43 § 1. As written, the title and the exception ('without a union delegation, it must be signed by ... at least two unions') tell a small firm without delegation that it needs two union signatures, which is the wrong procedure and would make its file non-conforming before the restricted committee (art. 45 § 3). The same split is repeated for 26bis adhesions in arts. 7-9 of the CAO of 12 June 2014.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a condition citing art. 40 §§ 2-3 (p. 10-11 of pc124-cao-2005-12-22-working-time): the collective adhesion agreement, and so these signature rules, applies only to firms with a union delegation or with 50 or more RSZ-declared workers on 30 June of the year before adhesion; firms without a delegation and under 50 workers use the adhesion act of arts. 40 § 2 and 42 (copy to each worker, 8-day register, employer signs and sends act and register), without union signatures. Restate the exception as 'firms of 50 or more workers without a union delegation'. Cite art. 43 § 1 (operative Dutch/French text) as primary evidence instead of the form footnote, and add a negative scenario (30-worker firm without delegation: no union signature required).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-163b043f0fe9e6f24d81a87f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-236676603464eeadaed6b8b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1e63e0bf614656dc1100b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b5cb7e8fc6b9519192f413",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4717ae0f5e3fd94d283e4f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47718499be6e106598612797",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65cbf437502698066445e098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd1cb24781e116e67b1232a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 declaring CAO 78810/CO/124 generally binding (named only by the FPS posting sheet; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d4262e9aaae7dc86aa1c4111ea95ac1c236e2353bf45fdccc34fbfd345b7bb6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers that adhere to the sector flexible-week or 10-hour regime, but only those with a union delegation or 50+ workers (art. 40 § 3).",
+        "blind": true
+      },
+      "notes": "Signature rule matches art. 43 § 1 and the form footnotes; scope split of art. 40 §§ 2-3 is missing. Later amendments (2009, 2014, 2023) do not touch arts. 40-43."
+    },
+    {
+      "propositionId": "lk-6dc16ad6-c5c1-43bb-b00c-89ec1a9dfb09",
+      "inputSha256": "5815194c684356132d84be86757a7e490b63d85129b036cf310872b5a8154bbb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13557efdf521117ee6a05f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3dc2c4bcb7313d4faed831d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a69b4039acd31f4d4a276269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b329a3d546e3e5d554a6434c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9193ac3896d8796b5a6f5c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4115ea9d46aa56f7158a392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 declaring CAO 78810/CO/124 generally binding (named only by the FPS posting sheet; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5815194c684356132d84be86757a7e490b63d85129b036cf310872b5a8154bbb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Approval procedure for PC 124 construction employers adhering to the sector flexible regimes.",
+        "blind": true
+      },
+      "notes": "Arts. 45-46 verified against the PDF; arts. 44 and 45 §§ 2-3 read; no later amendment of arts. 44-46 in the archived 2009, 2014 and 2023 amending CAOs or their binding decrees (2014 CAO arts. 10-11 set a parallel procedure, as the record says)."
+    },
+    {
+      "propositionId": "lk-78b32839-97d6-4c50-be07-5c8e21325ea1",
+      "inputSha256": "3453eb3d7d1281fb073e7307de316ab982d4458bf5c01cecf20866534b157984",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-27762598926a4a6086a1fe8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b86231c5b42aec4efa9d70cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 declaring CAO 78810/CO/124 generally binding (named only by the FPS posting sheet; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3453eb3d7d1281fb073e7307de316ab982d4458bf5c01cecf20866534b157984",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Commitment of PC 124 construction undertakings applying the sector flexible-week or 10-hour regime.",
+        "blind": true
+      },
+      "notes": "Art. 38 verified; chapter 4 section 2 is the sector flexible week and chapter 5 the 10-hour day (checked in the PDF headings). No amendment of art. 38 found."
+    },
+    {
+      "propositionId": "lk-9408cb62-ece6-4817-b360-74149f2fa0da",
+      "inputSha256": "e2f982f45e1bb556dfda67ebfb5921c615253e19991d128f323e2083ece7945d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and exceptions list the Saturday-rest derogations as if complete (arts. 53, 53bis, 54 and royal decree no. 213 art. 7 § 2). Art. 5 of the Act of 6 April 1960 (construction-works-act-1960, archived) keeps the derogations in the laws and decrees on working time and rest days (for example Labour Act arts. 25-26 on exceptional work increase, urgent work and force majeure), with notice to the Minister, and RD 213 art. 7 § 2 itself applies 'onverminderd andere bepalingen genomen krachtens een wet, die zaterdagwerk mogelijk maken'. The sibling record lk-ec2e9579 already notes art. 5 of the 1960 Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e28", "e29"],
+          "proposedCorrection": "Add a limitation (or soften the title to 'including') stating that the listed derogations are not exhaustive: art. 5 of the Act of 6 April 1960 preserves derogations under the working-time and rest-day laws, and RD 213 art. 7 § 2 is without prejudice to other statutory Saturday-work provisions; Flie should not treat Saturday work outside the listed cases as unlawful per se.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140dbe4cb05ef28e3466cd5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149e2b740d8f833b8d880bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb175964a2c8a4ba378d5e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-453e541c5ea228bed0a9d6d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583fee2be53e569af42e5c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e30c0204028d7a496562ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7501ccc4566278d7b99bb676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c3d1b2fc7316ae46e927bf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-849202d769a2bd0bd21c1405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c04d81409493c53a50f6ece7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a96c0153c34f6189fde5f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb77b635638f7e296100605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73ecbc01be3663b81e7fd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbcdc2276a50940e23cfc77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcbce402e73e173f235012f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfd9a2b9f2ed8378dd703d34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea9a12fc8486400494fa0966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e8a44a011b49a422cf011f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83f5e647cffb7f5041aec3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa00ea582478f59b5bb5fa7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 declaring CAO 78810/CO/124 generally binding (named only by the FPS posting sheet; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e2f982f45e1bb556dfda67ebfb5921c615253e19991d128f323e2083ece7945d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Normal working week of full-time PC 124 construction manual workers.",
+        "blind": true
+      },
+      "notes": "Arts. 5-8, 53, 53bis (2014/2023), 54 (2009/2023) and RD 213 art. 7 § 2 verified against archived texts. Art. 4, 1° and art. 4bis of the 1960 Act were repealed from 1 June 2026; the Saturday ban (art. 4, 2°) remains, so the record is unaffected. The 2006 binding decree is not archived; the record says so."
+    },
+    {
+      "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+      "inputSha256": "89b58ee8a13cafe432fda16128e50ce725801ee161d2127143bd0de15fd6a28d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f3516436078da9655d7fa8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13557efdf521117ee6a05f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27762598926a4a6086a1fe8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f38561865cc3f8c9e2292f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b823c28ee12ee5dd86147b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-491c64f5ab751b917871e70c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c90e93e41e1fa77bf18743b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d3123d63bc90c984f5ded3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754ec217d2a1f4ba5a2c3ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7926c6e52eb96b8d735a488d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a71aaa840cbd68dfb3dad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8afbcd50ed5009305b0cc396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c773676840b4835506e28fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f4ee4c3eddcd42a66f77c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f994aea36f0b3fb7f786498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f688e26c6ad8890ce8c5ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a20fc9ad7ae77bdaffa6e630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3dc2c4bcb7313d4faed831d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a69b4039acd31f4d4a276269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac96c6fd42bc4b2bc5562810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0d2593af847ed46c9083ad6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b329a3d546e3e5d554a6434c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44440f33bf8ec0b7fe32e8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b699af3c3138ed6b484961c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b86231c5b42aec4efa9d70cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c32737637b3f1b2b4519b300",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9193ac3896d8796b5a6f5c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf2f751f43d0143cd8c7a445",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4115ea9d46aa56f7158a392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ababe5f83bce3283636483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3dbf7067a2ca7d7b5ae579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dac06528176c6ee3041c7ed8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5361f062f926b56d3ab0dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5d66ea11cd43200b45c0dd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6c928bee848122efab82903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9067ba0ac580f4270931905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff4fab2d9dc9040a3b4f4f8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 declaring CAO 78810/CO/124 generally binding (named only by the FPS posting sheet; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "89b58ee8a13cafe432fda16128e50ce725801ee161d2127143bd0de15fd6a28d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Sector flexible week available to PC 124 construction employers after adhesion.",
+        "blind": true
+      },
+      "notes": "Arts. 13-20, 36-50 verified in the PDF; conditions (arts. 20, 36, 38, 40 § 4, 45-47) and timing (arts. 17-18, 48, 50) are accurate. The stale 65-hour/130-hour references (art. 17 § 3, art. 19; the 29 September 2005 CAO was repealed by the CAO of 12 June 2014, art. 14 § 3) are flagged in the limitations."
+    },
+    {
+      "propositionId": "lk-ec2e9579-63cc-4886-8a11-073f70136469",
+      "inputSha256": "9a668ee8a3ed2b3324ba365b4fba863ce4bc60882c58771215989870fee40417",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cb175964a2c8a4ba378d5e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd47dc5842fea1640a2a858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e30c0204028d7a496562ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8862c65affe5fb580432f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1ab71150f28394ffd07f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f7d8f191112eff5ba181e25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0bf13452eb16c89cd3e5949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbcdc2276a50940e23cfc77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea9a12fc8486400494fa0966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa00ea582478f59b5bb5fa7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fca7f5044707bba726897207",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9408cb62-ece6-4817-b360-74149f2fa0da": "e2f982f45e1bb556dfda67ebfb5921c615253e19991d128f323e2083ece7945d"
+      },
+      "unreadSources": [
+        "Royal decree of 24 September 2006 declaring CAO 78810/CO/124 generally binding (named only by the FPS posting sheet; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9a668ee8a3ed2b3324ba365b4fba863ce4bc60882c58771215989870fee40417",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Six-day spread for specific PC 124 construction works (tides, intermittent work, maintenance teams).",
+        "blind": true
+      },
+      "notes": "Art. 53 verified in the PDF; permissive modality right, the EN sheet's 'should' correctly flagged as translation error; 1960 Act interplay left as unknown. EXCEPTION_TO target digest bound."
+    },
+    {
+      "propositionId": "lk-222cc63e-b5b1-454f-8633-1bb0fa5854ce",
+      "inputSha256": "55105555470ceb077a9060bf9fbc328182eb0adb37b5b40728841026c5c22cf5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b59ab5e154cf147d108ec0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd4f8345d5219d98c80b822",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ede01a00cdd76b42b4dc58f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17a0e00e2a07c11c2ffd4aa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23f290a7dfdcd896193d8dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d88404ec1b8f2d002a1faa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e4723f304745cdb63c1b5b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fe4f31df8c59cdd3d586dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65492bb022086b11994603a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7668d6bb12729e12bd0883ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8652a895785e61eacc4b944c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c0080f7e38e2009273a5b8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cf5419b2a4a576b619f69dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e86ee5cb1c629bb58a47c23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fb2f6bc016743cc5ebdebc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b52d1f29ace498d874086b87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5ba5eeb681e0dfd6db0b8ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd602421f64c118b4668de02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be2ae0162b9b289cfe4a7154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8f623f83f1d5245a06805c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf710d441e444ff40c8f27d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d513229099e749bcbff60d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b4668561f7394a4a660ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7ca0d1a511dd2581bb6583d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf3cc9ba37838441066c7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df33359e71a8302b3ffa7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66941a02872e23117b53828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe51fc7a0168ae2eeca6b039",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "55105555470ceb077a9060bf9fbc328182eb0adb37b5b40728841026c5c22cf5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Seniority bonus owed by PC 124 construction employers to manual workers.",
+        "blind": true
+      },
+      "notes": "Arts. 2-7 of CAO 93291 and the binding royal decree of 28 April 2010 (Gazette 16 June 2010) verified; art. 32 of the 1968 Act applied correctly. No later PC 124 seniority-bonus CAO found in the archive; the FPS sheet of 13 October 2026 still lists 93291. 'Suppletive' left unexplained, as the record says."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

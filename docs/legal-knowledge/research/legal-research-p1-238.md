@@ -2,276 +2,291 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-c5e58f58a0fc1cea4fd0c221`
+Batch identity: `rb-8847dfec56748d2b881d13bc`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-247eaf86b9785aa2ce1dbe7937552eea
+## rq-a4e91fdaef3be871abafc3e76838194a
 
-- Source: [flemish-central-heating-maintenance-decree-2006-12-08](../generated/sources/flemish-central-heating-maintenance-decree-2006-12-08.md)
-- Archived SHA-256: `33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3`
+- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
+- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 5
+- Passages: 20; candidate signals: 206
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d9bec3a37834d84cdc3003e3`
-- `p-69aadf019756ac9b460fd406`
+- `p-e8acb2b925d6246a9f81afd6`
+- `p-8043d5549900d3ec4fc61183`
+- `p-b221cb15af9e38205ad3860c`
+- `p-03491c2478b8812f7cc57486`
+- `p-e060dd7593b4b5d9645aa88a`
+- `p-9ea24f7a999eeeb64909ae2e`
+- `p-57f439158af068b4947ab05e`
+- `p-d603838b69535a21782b8c53`
+- `p-93087b1dfcfc59a521111d06`
+- `p-6d60b35381c5f7e36b00cf85`
+- `p-9304ffd8f6b69ef5624c7d91`
+- `p-361e12f36906e4c05084c06c`
+- `p-b3cf1751932e1b8b26df90d8`
+- `p-b15b84064a6563067bb426ff`
+- `p-559e8eaabc2bc5f6ff1d4f37`
+- `p-d39105bdf5762212fc3b00de`
+- `p-17479c5a0c3df8d00b23d1aa`
+- `p-615aeb654ecdcc6cb6c51784`
+- `p-e534fb3dc8edf0444ed18804`
+- `p-07947b32b434e05b7238dc41`
 
-## rq-2df6d9c4dc390e93c74d58bb5f6ca8ff
+## rq-f1f3c52ca450b73ac8e8737572895c00
 
-- Source: [flemish-dabm-amendment-decree-2026-07-10](../generated/sources/flemish-dabm-amendment-decree-2026-07-10.md)
-- Archived SHA-256: `71ef950fe5944597fb5fc427ea245bc718aa00d5ba0501303580bbbcc5a6b6eb`
+- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
+- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 26
+- Passages: 13; candidate signals: 107
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b56c7a9d9ec2c19527654f9a`
-- `p-7cbcb75faf86b2fb50ec5da6`
-- `p-8590bec87eca33c9a29907b0`
-- `p-6a9c9f539a1a8e57265fba3f`
-- `p-5b979050613bc9344c57489e`
+- `p-42879c9db245b6e2b13aa869`
+- `p-903de890cefd6aa6bd8b4add`
+- `p-c4f5bc01d35721cce4adbe12`
+- `p-8e3deb4fbeccb347ce2e4f7f`
+- `p-dbb1219b978dd3594eaac210`
+- `p-1df0e8e478f08d6d4846205c`
+- `p-cb127b8bdcc4e93a71eb8897`
+- `p-b947e00b2e739971b2419061`
+- `p-56abe634d44b7aaa600fd908`
+- `p-a99334137f095f2785b6ea40`
+- `p-51ae4ef6c5a71742b69e2b3a`
+- `p-d5b5f167900b6aa95dcbbeda`
+- `p-77ac70f3c468c829a140c789`
 
-## rq-fc4a2688b25223b4bd0847513fb82044
+## rq-dcc64082888c429f00e85b55f879106d
 
-- Source: [flemish-dabm-decree-1995](../generated/sources/flemish-dabm-decree-1995.md)
-- Archived SHA-256: `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-47126fdacf5c534d081f08c9`
-- `p-d224be4f5d8fd9d9d6c99d0d`
-- `p-86295f83b62bf593914af215`
-- `p-d60e110736ce227aaa26fac1`
-- `p-a1c293745bc65d9036ffbe03`
-- `p-69a8b96153aa5dc7845964b1`
-- `p-06313245853d37f46278554f`
-- `p-81dafd99be0255975f368b79`
-- `p-47664e58b8853090fc0140ad`
-- `p-350e59dcfc2319b27412e32c`
-- `p-3f16509cc52f2dc7c5553ea7`
-- `p-b1a68e83d643145d47abc30c`
-- `p-7910c11216aeb1b8bd4a234e`
-- `p-c789eb7a27b85d23ded6c669`
-- `p-4d95a8a8603b358327b2ee75`
-- `p-753c8f3f135ca0d839b29c98`
-- `p-d1049115114a104c71873d27`
-- `p-a5dc309de1f9893629c9e991`
-- `p-bee5f33ea539cc59dec0cb5a`
-- `p-4e15b30b2b3233c8b5b0614b`
-
-## rq-a8ed28f758144fc3068442cf99efb23d
-
-- Source: [flemish-dabm-decree-1995](../generated/sources/flemish-dabm-decree-1995.md)
-- Archived SHA-256: `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
+- Source: [ciw-rainwater-regulation-2023-technical-background-v1-3](../generated/sources/ciw-rainwater-regulation-2023-technical-background-v1-3.md)
+- Archived SHA-256: `ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 61
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2502cea20686248c4619f7f8`
-- `p-07233b92c5dbcd4edc42b527`
-- `p-d1c6bb5bb5d2557ee0979d44`
-- `p-3cdf8ee2ba31da57fc1eda54`
-- `p-558c2f4887a750ad7143dbbc`
-- `p-ebbc86f6bdffdbfe6a739fec`
-- `p-14f5d322865bbb85c6fc6149`
-- `p-af2746bde8ebc73f5bbd0cb7`
-- `p-213e706652daa76496e6e767`
-- `p-8afd5b567e6ffce1bbf400ae`
-- `p-5ff7841c2f63762d0d836d94`
-- `p-50127dd1a043769a6d437344`
-- `p-41cf4761a8186cfbd955c970`
-- `p-7e6429067b09d35a7f84785a`
-- `p-f2e60f6e7d334151fba0ef52`
-- `p-074bbf65be992bd7d1533d1e`
-- `p-32602ec73e18d0a88a2847b2`
-- `p-24d7f6a257f74bacc19211c6`
-- `p-b60c072f2d1c399733f7ec6f`
-- `p-3f871129e792b5d551aa9890`
+- `p-428cb32c939abae2c6537bc2`
+- `p-4b4de3ca9bd75a7e95ce0d46`
+- `p-216b442570bdc62174603361`
+- `p-07e80c98be423fe630d7eb72`
+- `p-f9dacab85b499b552888eb0e`
+- `p-0a880d71c5f812558ac0de98`
+- `p-6f59e50060d66a9354dcc184`
+- `p-52a1da4c29219c201a9ffef2`
+- `p-757eac2d68de8d7ef5dbfcb1`
+- `p-f6a3330ae517f0bb1d107f50`
+- `p-a9c88407625d8fe373e216f1`
+- `p-8aedecc4f55c446fe3e22600`
+- `p-53b1ea601b4700a7ae9d4785`
+- `p-b9dafebe9bdfa054aa79cf18`
+- `p-66307d6695ddc38d45a3a8c2`
+- `p-cce08a040be6b3d3d3dbc1d3`
+- `p-a925db140efb80686038ea27`
+- `p-21b2818f6c2ea511d8b74fd4`
+- `p-919d69c2a660ad7d861b25fb`
+- `p-7ed944790047453f055da7a4`
 
-## rq-10aff0abca98bc820238f92cb452f849
+## rq-ae3ab8ccb2b453da3b0fa45d1211bce7
 
-- Source: [flemish-dabm-decree-1995](../generated/sources/flemish-dabm-decree-1995.md)
-- Archived SHA-256: `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0c5b43377ccbfbb8879a13bf`
-- `p-66141f022ed68bda21fc7402`
-- `p-3103376ea0b3108c501eeabf`
-- `p-fd7de6f0eb686c0394a477d8`
-- `p-67d38bbbe2cfe71506e24860`
-- `p-0df936122212520ae32b3991`
-- `p-47ddfc217f20cc93e0caa41b`
-- `p-713aefa0769ee03822baa11c`
-- `p-0b81c2a4010576ad01c9ee1a`
-- `p-20cc7c1f69aa6668b1f5a6ad`
-- `p-b4cd3768ad0727ae8fb00c64`
-- `p-ee6fce51584da1f98b53ecf1`
-- `p-39b6617e7acff04c999b57e9`
-- `p-d199f264b09979554c1f9141`
-- `p-7b8dc7671ee449e365286bd6`
-- `p-52c4d7971b6134e7a183b3eb`
-- `p-f19bbcdaeb20267db44e9a0a`
-- `p-a993a255ab999bab5bff8291`
-- `p-de45125d8c44e331f7b9e549`
-- `p-e21038ca8fcf44c0cf1b0f5c`
-
-## rq-a183b22e075721f350c745d0232588ad
-
-- Source: [flemish-dabm-decree-1995](../generated/sources/flemish-dabm-decree-1995.md)
-- Archived SHA-256: `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Source: [ciw-rainwater-regulation-2023-technical-background-v1-3](../generated/sources/ciw-rainwater-regulation-2023-technical-background-v1-3.md)
+- Archived SHA-256: `ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 88
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2a336ca48e3d632dfc8746d1`
-- `p-2849bdc08acd00c7f8b3033d`
-- `p-84b500804b759f9b1d6946dc`
-- `p-63eff049856dae7327812cce`
-- `p-6c84a2676f0a9e39de9162b3`
-- `p-848391baee0d4e4cfa2c5c05`
-- `p-f5e6b5156f425cb875d2eef1`
-- `p-1643808945070f14d1a93f48`
-- `p-dd44dcca16973d502c7c6472`
-- `p-59bb6696e5096f51df3497eb`
-- `p-9079e25b415a787c174b1592`
-- `p-ea4cd6ded2ea994efaff6efb`
-- `p-1b8e17f261b2201c1aced839`
-- `p-f757d5ca21534dea3c39079b`
-- `p-6afc365a0f15ae2ce57e7446`
-- `p-a0ca81cfe98d959c4a8dcd96`
-- `p-f8d24b28ebef38c4fcafbc92`
-- `p-06424d6f64c316ff51a1ee41`
-- `p-b89efd23be6280416ff5b5b7`
-- `p-8bf05d1b100bd5fd1fee69dd`
+- `p-8de154ca2fb8c7701f1b53a4`
+- `p-1c5827bb4441dda327f096d2`
+- `p-404ad453e95f7339bfe0f79f`
+- `p-b355740875dbfe95ed6d879a`
+- `p-784ea8655d9e3edb0dcfbd6a`
+- `p-e9ff2fd90b6e521e2d8cafde`
+- `p-0bfe69fa8e9e448288054bf4`
+- `p-edd2b6bfdfbe3fbc43520e48`
+- `p-edd81b7d811022a8508c2d5d`
+- `p-23dcb12c4cd55a22cd82028f`
+- `p-75e58f0ca2c93775a8e3a599`
+- `p-b1bb93e66ca0c8fb64ef9d91`
+- `p-befafb437835c213b5c32d7c`
+- `p-81c9987d4da89b455b202a33`
+- `p-1f961c0ac79ab11b911d63e6`
+- `p-b18a7a64baabb985f3b7be60`
+- `p-4d3ad77d1bbed8535f0b9bf6`
+- `p-bac2f49a99072b7b683d3639`
+- `p-c99496dd9c4932f6c21162fa`
+- `p-517ef8e8059bd7bdab6cf1c4`
 
-## rq-c497abdea6efdfc8eab1e7d84a29130c
+## rq-bc7d6ef6c6ff101212f2e61b74bb9e8b
 
-- Source: [flemish-dabm-decree-1995](../generated/sources/flemish-dabm-decree-1995.md)
-- Archived SHA-256: `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f474ea7209aaaa2631511aa8`
-- `p-1b048dae353687d16516b322`
-- `p-1b48d83aa506f464e13da492`
-- `p-9b7c11d959b1d6f6c939938a`
-- `p-8043a0713a358615e88360d5`
-- `p-aef0a2fc8be6070b3ea5f655`
-- `p-2e46b762ef853fcedab33aa6`
-- `p-f72917296bd1e1975eae4132`
-- `p-c49c7088f32d49069d391aed`
-- `p-622dcac61980526236211989`
-- `p-806fe6ccb23f37fbbc1cb579`
-- `p-240b4325c591c6935105ef47`
-- `p-db40aac4bd2d6e16293b22d9`
-- `p-69b4fe861e306a58fdc450ae`
-- `p-9356c716bdacf689817da8d4`
-- `p-22a2a1de03667f9cf79df2a5`
-- `p-9ddd61dcd1e741da28fcbca9`
-- `p-efb73276d720968405ec7059`
-- `p-fc261166947ef584272f08f9`
-- `p-9028765c67ef801a3dbe33fb`
-
-## rq-6ac3a428aafdeb113627d8c2ced20ce3
-
-- Source: [flemish-dabm-decree-1995](../generated/sources/flemish-dabm-decree-1995.md)
-- Archived SHA-256: `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
+- Source: [ciw-rainwater-regulation-2023-technical-background-v1-3](../generated/sources/ciw-rainwater-regulation-2023-technical-background-v1-3.md)
+- Archived SHA-256: `ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 69
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-77bfc2a081db8c90f408ae30`
-- `p-e12e7639601debc05ffc4d01`
-- `p-871f9ff1de94f0d2aa9bfad3`
-- `p-82b34adffa13e63648ede4e4`
-- `p-fe6e3847b46955f964694535`
-- `p-1cc495fd2e6dcc9bda453d19`
-- `p-c9c35b005e7c6298107f647d`
-- `p-e2c2e0a70c9162503b551d8b`
-- `p-231c99a186bcdf3d4d3001e3`
-- `p-52781aba4b02a53f2d5f872a`
-- `p-40fba0d3d24b53ea6d55c43f`
-- `p-a776cfa654706bf90d4fcdf6`
-- `p-808a15020264f31b470437db`
-- `p-c589ecd838ee8b0a575d703d`
-- `p-7d423683ab487e5d1672fc37`
-- `p-2f2a3b4e36781604c88abc97`
-- `p-4e2b4429e3c2864bcd5901dc`
-- `p-147ad96e7988a8e289bb8998`
-- `p-a97ee7edf4ff2c9d1540f90a`
-- `p-ddfe3708d28d812b54e3e0f4`
+- `p-b27b3b8bf9c2f22805891b24`
+- `p-e420cfc56213484b0938a298`
+- `p-6e1dfac4493aef0c11a472df`
+- `p-6cd7e6224379661fa5ec139f`
+- `p-13ef8e4a1e8064255cc6264c`
+- `p-01f635a44b0e737a3a4e1b40`
+- `p-e4cee01a7cc04bb426382514`
+- `p-9199331a44c28c1543f81a15`
+- `p-56687a41e16131a8a6a480f4`
+- `p-be75da9b689f43d33ab79acf`
+- `p-9a2577102ef1daf174ca2012`
+- `p-0bedf98bce8c519d4c57ef84`
+- `p-2169daf4c04d83e77af49580`
+- `p-9f8e7293981629ce5d56df0a`
+- `p-69dbc7cb3de2855791657739`
+- `p-24650f25a49c1156642e4ef6`
+- `p-6774a31b983449bcb84b5dc4`
+- `p-717bd49c077e40cef9a1f896`
+- `p-9d50844766cf7dbc6aff4054`
+- `p-c6875f9ef88b46306902f6be`
 
-## rq-6d3142ad1213a93eb24343a35b58d585
+## rq-0a021a5b7ca3e010790a02e898688d75
 
-- Source: [flemish-dabm-decree-1995](../generated/sources/flemish-dabm-decree-1995.md)
-- Archived SHA-256: `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
+- Source: [ciw-rainwater-regulation-2023-technical-background-v1-3](../generated/sources/ciw-rainwater-regulation-2023-technical-background-v1-3.md)
+- Archived SHA-256: `ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 63
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b9ddf49ab75091781afbb155`
-- `p-a1b3058212fb81a3aab0258a`
-- `p-cf803f33ae3eb3366939f265`
-- `p-1f1f5568b52a926ba5233d06`
-- `p-cadcb4ef24060d0919d3c5c9`
-- `p-63926f6b8b0224cd970744d4`
-- `p-b0af5e0be8fdb9e0bc281699`
-- `p-71f7f6df70b2203e6550cf65`
-- `p-3ed60f5b80ec685665f1dbf1`
-- `p-1ca063fda6455827c2822ef1`
-- `p-7bf2b35b462e17c915591770`
-- `p-7950317de3b2456da592c15c`
-- `p-ef0d34c90e1997abca39df62`
-- `p-944d153f18540b5d0f6089fb`
-- `p-5a70f3660003d05e0d625ff5`
-- `p-cfaeb37f8537af256ae14861`
-- `p-805b790b2ffef5b48bc3904c`
-- `p-64db17aec3c80cfb2f0d1001`
-- `p-9084aaff9a01ebbccdd63574`
-- `p-f16cef26ccfcfea198b3cb98`
+- `p-1b8b707ba85db2b8687e392a`
+- `p-5d87801a2fcac435d5cbd786`
+- `p-b47d8dfcef2b722d00e70785`
+- `p-a882e9dd529cc17f11fae4a7`
+- `p-d3b3deb2677184a556aa6e93`
+- `p-50430dab438c8d8070293769`
+- `p-f4aa8127594c0b51934d1a04`
+- `p-f1ad4f2a7f32f6c4b168b0c5`
+- `p-e1060dbda0b9aa294f6151fb`
+- `p-c544e66c5d6baf0087bc2050`
+- `p-fb8d5b96700815a2b6d6ae00`
+- `p-e08fd74db20d4d2a8ce62d24`
+- `p-c6704c0042f8a888f74ff2ad`
+- `p-f9f0a85ee8a038b3c9b8350b`
+- `p-86a37a1968f39fc1bd1af105`
+- `p-3d3ae1e39d8ef46773376b3f`
+- `p-12315977eda0025b1f9dc8f6`
+- `p-121c39746927cadd77943146`
+- `p-83d002130aa00ee91628490b`
+- `p-20c69ab7ce1361196b25dd86`
 
-## rq-484155b0d29e7c9a6da2e29e9c0f34b9
+## rq-c54a98c314990ba2ef7937fe9d838782
 
-- Source: [flemish-dabm-decree-1995](../generated/sources/flemish-dabm-decree-1995.md)
-- Archived SHA-256: `a2208b6263bf1be44a2d42d64e6ab494da806be93749e5c7f7855600190428eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
+- Source: [ciw-rainwater-regulation-2023-technical-background-v1-3](../generated/sources/ciw-rainwater-regulation-2023-technical-background-v1-3.md)
+- Archived SHA-256: `ecc9a0bd18e88f1cbeb11ea8f93c0ceb5d8cfd64b7c5f3f17409ad67c8ac2241`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 9; candidate signals: 19
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e4711a9a6af7b359ea0d8dc5`
+- `p-e7a85cf140d983d863a048d5`
+- `p-f812039a60a0907b0a5fabaa`
+- `p-360ba4e2ff672e8fef31a169`
+- `p-098957318e9634bdab238ed2`
+- `p-5f8df05f6efb89708c2e9885`
+- `p-fd6a16332cb8491294ef8eb6`
+- `p-53a9336b69f4e5e797b1a6b7`
+- `p-83b44d09634811c3c6b3428e`
+
+## rq-fa911f243a624a2ce373b1e181686230
+
+- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
+- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 68
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-98d4ee1f22f47a16347e2c6a`
+- `p-3f0eaeb92d6c433da2d96c1f`
+- `p-ea10122f28a4a7613b504c4a`
+- `p-c5452c99fb99de873c226245`
+- `p-f39574b5a09a096924123879`
+- `p-437e127bbf56a840067421ad`
+- `p-2641f7abb2457d2e19267fb6`
+- `p-84d87d44eddc48e49ba69d03`
+- `p-5bf832cb674b6e0421957884`
+- `p-1a71aa78a3074f3e0d28d99d`
+- `p-b768d98d42a98349b9842c5e`
+- `p-d5623e8ca583bc4a4f785408`
+- `p-573e0c0dd37d8ef94ce3dced`
+- `p-a517ae7bfe419c091dcdf213`
+- `p-6d610376ce30c919abd489b7`
+- `p-0d7a921c0cca0d23b5d14853`
+- `p-36fc203dce499b514ed067af`
+- `p-7d84de56fbfead798bd69ea6`
+- `p-52d9a1475f462701d36d3550`
+- `p-c05039d0176803f279f84ebd`
+
+## rq-ca28b0dc47b1a77df2cdcf12d9ab217d
+
+- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
+- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
+- Authority: INSTRUCTION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-329718ab46ac34f8f110ce6f`
-- `p-b56d634f41ff2b6515453a65`
-- `p-9297fee7082196417d803096`
-- `p-1e5c18a7e10d31f0b6c36f24`
-- `p-9212500b90b8a3ec8f2683b6`
-- `p-90865ba9496e146e942dc52f`
-- `p-4ca86ba8b5a61920c6545154`
-- `p-10778e490d499dbfdad2dbd2`
-- `p-764ebbbcfe35ed0b31e6d1b6`
-- `p-df22bf2106602283ec992423`
-- `p-5c9ef8b3f089a2f160022226`
-- `p-e161c50a909af3d5513f3c00`
-- `p-9c7bf64f9743dd390973616e`
-- `p-1e02f47d4be582627238fc6c`
-- `p-5fa1a38a3d4fa46c421b0658`
-- `p-045dab8ab49dd61de9376219`
-- `p-8df12571edbcc14bb3d580bf`
-- `p-843b0b29416d36fe4e669570`
-- `p-1968284bde1246d5d4e6bc2a`
-- `p-2fcc8e10e90f3509e01ed38c`
+- `p-550b63094d08817747281a66`
+- `p-6b7f55e9fd81a454f9346ffe`
+- `p-0bf29ae374a96b436be53265`
+- `p-1c998ae51605377635fdf2a6`
+- `p-c5ae6f0699924bc41d8d6bcd`
+- `p-6690678bc750935344e67afb`
+- `p-110d2bbaa59124288f1bffa8`
+- `p-aab339db9efb1eed34cb8056`
+- `p-7d909671cf0914026285a23f`
+- `p-37c12da6342db2dc4394c354`
+- `p-f354c7031feaade9b34444a3`
+- `p-3b15c2731f34cf7b6a34cf97`
+- `p-e3b3d3e45b6e6118d949f60c`
+- `p-9d1023bb76780511695eb1a3`
+- `p-5809c88b54903cfe0b76aae3`
+- `p-e6c2c0784be77b18d6ac113e`
+- `p-0d7da8d3680dbfdaeddd404e`
+- `p-2862f1bce99a998e7e756cf0`
+- `p-3620bbe7b57bf31e9c283e15`
+- `p-0a5c65e3122d0efba362e575`
+
+## rq-dc6380d37fe6f0c499761348ffac24bf
+
+- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
+- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 40
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5e61314cfa65ce09bda8120d`
+- `p-375e8bf4522e829b22e48cc1`
+- `p-f6c77a4bc740967dc894e395`
+- `p-dfbebc93bbcaa7138c4b293c`
+- `p-92ea9d8de5f87a17a2072aa2`
+- `p-e09ed0d24738b84a07b093e8`
+- `p-42ae8618c2d359a51906505d`
+- `p-160c2441b45ada8b3515eeab`
+- `p-2c6551ac5e22592fb04aa771`
+- `p-80e6cdbbc8acf0c15968cb16`
+- `p-5b4c9b1b90cd73042799702d`
+- `p-21b67ced90de8f33d0fd0806`
+- `p-e62d33be8d50841be04ebaa9`
+- `p-61e628c9b54583a51741c121`
+- `p-fc475b38cfd4cd7b44d5ed28`
+- `p-9ba348ffdc9733cb38d50b98`
+- `p-2a1078a844154b09348ad051`
+- `p-7328332e1cf1d866686631aa`
+- `p-b9fe1dc4b2254a3d7b68eeb6`
+- `p-c381d233671f940585281fac`

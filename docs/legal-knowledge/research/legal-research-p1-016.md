@@ -2,13 +2,10 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-9313456512a30097dc2cca19`
+Batch identity: `rb-43752014ab64dbe8fc6571a7`
 Packages: 10. Research priority: Actionable signals.
 
-**Historical assignment: 9 current packages; 1 retired IDs.**
-Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
-
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-55db14100daa575b94fc7f3239dda958
 
@@ -295,14 +292,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-57b7c3e74700a3ce3dc6c76c`
 - `p-9ac023e6425904203235d8f3`
 
-## rq-f9d6aa3810da088585be03565392dd5a
-
-**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
+## rq-84f923cda7758f369867e0be10bca953
 
 - Source: [flemish-soil-decree-2006](../generated/sources/flemish-soil-decree-2006.md)
 - Archived SHA-256: `368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 36
+- Passages: 20; candidate signals: 62
 
 Topic hints: REG-1cc2f949-a294-424f-92f2-1da01744e317.
 
@@ -321,3 +316,10 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-c8be7638ee59ce44ecbdb628`
 - `p-c0f48091c372d35699b337af`
 - `p-99e259364e287a571dcfece9`
+- `p-b922d947a552bccd23824377`
+- `p-f1af77cb8f3329521a605975`
+- `p-d93c40f6af05e1eb8a4f2ccb`
+- `p-dcc5634e87353ca68ec8ae67`
+- `p-f8216975785347a3ad5c7212`
+- `p-266d10bbe0f0f19cfcd7d3b1`
+- `p-5de7875164d08857e122c621`

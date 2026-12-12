@@ -2,245 +2,294 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-7188131b723a67a816bc552e`
+Batch identity: `rb-87952bb6c87e09dc61fd64ff`
 Packages: 10. Research priority: Actionable signals.
 
-Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
+Product relevance: Contracts, liability insurance, public procurement and contractor recognition.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-82bdf23017d46c774e8702c30e6dd3b1
+## rq-c7c8139a497c79775d4af098682ba528
 
-- Source: [brugel-decision-260-2024-gas-technical-regulation](../generated/sources/brugel-decision-260-2024-gas-technical-regulation.md)
-- Archived SHA-256: `51745e952e42b6de7ccce0677902190fecfef776faad907179b2f0bfa7f04665`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-477ae6882f034529930614fc`
-- `p-6f0ce98f52452b52bf8ff3a8`
-
-## rq-bfb7753c08f53d0661a4f6a9111ee628
-
-- Source: [brugel-decision-305-2024-electricity-technical-regulation-amendment](../generated/sources/brugel-decision-305-2024-electricity-technical-regulation-amendment.md)
-- Archived SHA-256: `527f167f026d640f180a0ae5cbb9d6e1d63205e7bf9ca8598062d5495dd3576c`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 11
+- Source: [product-liability-directive-85-374](../generated/sources/product-liability-directive-85-374.md)
+- Archived SHA-256: `1e236ba3e8a020a5d74c26c38c290017926ef64914f21cd2a187e35d2337690f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 11; candidate signals: 53
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ad1c51cc864d1d3513968be3`
-- `p-8bc9627293751dc5acddc4d8`
-- `p-b7db354db14db97d89f1bd4a`
-- `p-84f9ae189592704799ca5953`
-- `p-0bfffe85ee9e4e261bd0bbf6`
+- `p-5dd3d09c9a3cf031434e2e29`
+- `p-31b79e34cb8185abe166f456`
+- `p-e6b36c1aa9cf13b39c28d71f`
+- `p-ce112adfdd9042efd2d2b77f`
+- `p-73556dfa4fb89ff0659cdd98`
+- `p-ff7757e7b86773c134df8d2e`
+- `p-8017eb37082a669bbcdfd84c`
+- `p-b7fa6820902425360e96607a`
+- `p-673055e1cc42df07758667e3`
+- `p-59a3f1d23ef11c8cdcad4b3a`
+- `p-d89217e6d35463a546600fca`
 
-## rq-5a36aee28e13ef9d707437705398f568
+## rq-d8417ba97048b7ec002e138eb550b89e
 
-- Source: [brugel-decision-380-2026-electricity-technical-regulation-amendment](../generated/sources/brugel-decision-380-2026-electricity-technical-regulation-amendment.md)
-- Archived SHA-256: `e51326a0eca7efcb1302cadbe1dc225746f14dd69e1c8acb1cae113be453d545`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 13
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8b4169bee6c7dcd166113fce`
-- `p-dbd3280dda878f5d501b4792`
-- `p-01bbdafaa3df46ff0a689ff4`
-- `p-01c6a2ff72edd4d4f8557d84`
-- `p-b562e6713439b235a9585dff`
-
-## rq-810866e10f1691164448779d9d29942c
-
-- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
-- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 37
+- Source: [product-liability-directive-85-374-consolidated-1999](../generated/sources/product-liability-directive-85-374-consolidated-1999.md)
+- Archived SHA-256: `4d82a1cc26cc0db43fc571c684e762df32c0b34f246ea1dac8eeb0b480ae7e7a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 14; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-11fea4c3c713d35be8df5617`
-- `p-06c4aef4aa73fdda574d99e4`
-- `p-a11182030f716c5d317f30bd`
-- `p-e97f3aa7b32e0fe71dd0b880`
-- `p-5df4be33d619f87cc615dda6`
-- `p-fcf88cbcb1cea0405d0a8413`
-- `p-d36ffd0783970f8f7d9544d4`
-- `p-93a1775a1012baaa6665119d`
-- `p-cd980b86e7a15a61796d61ac`
-- `p-322ea60e76074736f1726590`
-- `p-f4844447ed12f2234a7e1fe4`
-- `p-c4cef66ac1d84225ba200282`
-- `p-6657299adebedbcdbed01091`
-- `p-e8659c33986c781d597afaba`
-- `p-fa10a080e7f5a3bfb1d07360`
-- `p-4058942614063bedbd20b724`
-- `p-ea5805686608b0602f6a4f44`
-- `p-0997d7add27dd6f7b0c01019`
-- `p-d838b8f2e20f886e78ea24c2`
-- `p-f2aefb3ac585cbc5f50a3761`
+- `p-89f52af7581453a05d67930d`
+- `p-8bf90a04ca98f67420f10df9`
+- `p-f8d4b76b5f87410c4834f11a`
+- `p-a2d31f3f7ab5c491ba74cfec`
+- `p-78618e58e6390cad681016dd`
+- `p-367653fee4ff0e0506786c36`
+- `p-7bb6992b5925fe408df9a8c9`
+- `p-360032f8202d89a0ace90b36`
+- `p-ad8f0766f0e0566abe955a3e`
+- `p-3ac53ff2f862d466f0a2b7aa`
+- `p-dc8d6bad36f52b5012a939f5`
+- `p-f1884d39bc6b51e5b5112fa2`
+- `p-df637ccd48a9f35450df03ae`
+- `p-a4e5d0f8ac546660ebdf2074`
 
-## rq-be020beb2761550d6a5fd031299a5b34
+## rq-e1a8aea2ebe712f2142bd66727cd7c14
 
-- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
-- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 38
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 88
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-199d2a9e90f25ec6bd29aaff`
-- `p-b144ca4f9b8d43f1e8b7ffc9`
-- `p-a2db0e177f08fd26e05b3325`
-- `p-4293ce4d7062d8c6e5cdaed1`
-- `p-76d022554d3cd5a5fe421216`
-- `p-0f421854313d1902e7dff586`
-- `p-595db06fb6e41d0f170c80cf`
-- `p-c209af9ccea64b268a848df9`
-- `p-f3ab8b5d17a856f214f6fd19`
-- `p-1dda853866c92828263928e0`
-- `p-b54e84ed2b0a2ec003c525a8`
-- `p-6cf491e86276da8848f01f43`
-- `p-90612d84a0a63788ee18ac2f`
-- `p-d0274e72dd147218c23c0ab7`
-- `p-b454908e0248cad14c05382c`
-- `p-30fa83e055a5f3ae1a948efc`
-- `p-613fba6fef09b576db162367`
-- `p-4a7ea4d1d21ac90ecb2e18e7`
-- `p-b6226809779144e827e5219c`
-- `p-ccdada31c0bf9a7fffa1a702`
+- `p-09d4768f0e7d44a2ce2b7965`
+- `p-7e3b8c2acc112715b69d320d`
+- `p-64b290fc0c62084df8fa8a67`
+- `p-efbe7697bb3e4e026bddb59b`
+- `p-351f92c1e3f526e24fbc3238`
+- `p-001ed3f842bf515b4c8a9515`
+- `p-6ea71b761d51c1e370a3d0d0`
+- `p-120d471b3cebf79da3a0886b`
+- `p-ffcb9cfa0097cb5eecf83e19`
+- `p-8f1e1a90bbabed3654d296ac`
+- `p-f887ff5e8993853a6ded19e1`
+- `p-558f45c8982da0e896bf2c75`
+- `p-d6a7e4efb9c41698ea67a836`
+- `p-bcb88c2d59e42c4ac86a0bca`
+- `p-192d808ca745b0c4706b5b08`
+- `p-552e2b0f3068709d0ce9e77e`
+- `p-3b7ca74810ac7c63ea25148e`
+- `p-8275e343a24204ee65edf0b4`
+- `p-c8751efddf98a2ae60a79ee7`
+- `p-a45b6c5197432dda2f1bfa26`
 
-## rq-3b1f01938a2a3dd73599916024c1f66e
+## rq-543d0ba91f43675e2ef4d9c7be161293
 
-- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
-- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 43
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-fdee678c83bb31404fbc5019`
-- `p-ca24e1742525d8d6177afe3f`
-- `p-fc63cad8faa9d0c09309c0f9`
-- `p-c0c74675cdb2e449ff9af28f`
-- `p-8b4d928e9e19ec7210dd9465`
-- `p-a41d93f6d195cd27a55d2147`
-- `p-d00bc241370109c1223659e1`
-- `p-ee70ca8d5ee1d6d1e11adda8`
-- `p-5014c15e0899fec58274a40f`
-- `p-f032f0411a61b2946a6ff94f`
-- `p-c9a2b12d7c496972fda97fbe`
-- `p-3f41e39ab85125c6520e8480`
-- `p-ff10080974138d352b53f9fc`
-- `p-eaaeb6919192fe2aeba16e75`
-- `p-2161a520ea77696f31a6672f`
-- `p-f0e214cfe05a52db9226ac60`
-- `p-9d4881e2e1f129223824745f`
-- `p-6ff6e78c2ebe5024ed5c5f72`
-- `p-847918ce59a0b7d589652102`
-- `p-6799efd39a3e14512ac7f7a2`
-
-## rq-d9e2043c2ec8cb87bf8bf3053e45a67d
-
-- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
-- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 46
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 100
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-be31bd6f9e7d350f671e5908`
-- `p-d350d2c44c44e7bd8978a1de`
-- `p-4c387036270a832dc66ed5ca`
-- `p-1a07f05d9db303ca787e9af8`
-- `p-5c3d23072bd67166d5a3329a`
-- `p-5f6acb1fa66b5888678e961e`
-- `p-352529564637491178021788`
-- `p-a7d13457361ef7d91aafb70a`
-- `p-928e91a0b4b8bf6027666aa3`
-- `p-9e12a18c8dbcb9c8cbc9b0cf`
-- `p-86747f0b546cdd3bd179923a`
-- `p-6a23bf195f3151923d055cf4`
-- `p-8b05dcb2fd3378a4479ac682`
-- `p-5a4fb81e9a349f49e38d9771`
-- `p-e5d29548897b4a080e100497`
-- `p-6a72606f32517cfded8375bd`
-- `p-9524058b1336562367f70220`
-- `p-ac1eeb72371db3c030bff896`
-- `p-b9260e128cb685667a68d56a`
-- `p-e06c77468286c14d08243e43`
+- `p-7e1eff995420e17f4edc2de4`
+- `p-f83a5ffc4f008b41a1c90a60`
+- `p-7a6abbe490de4472c5592da8`
+- `p-3fcf0ecd5529ef9c9db6d5db`
+- `p-6503e330f660f2f9672f0439`
+- `p-e007068f5693bd9acf58c3ab`
+- `p-70892b4281a5390678168990`
+- `p-f0c15bc1e16f582291251d72`
+- `p-9ee1e7ac225c7e777663464c`
+- `p-92d13c4c80ce6eb8e79bd5c4`
+- `p-aec265eeedadec7d6e0ca1bf`
+- `p-6f9d89cebf05e9cd6d1ed1c2`
+- `p-32a6f7741d143511f5869b2f`
+- `p-1e2472f6449727724a0f92d9`
+- `p-3e020e9246d73532d5aa7a5f`
+- `p-fdf16eb5138a13f1a6b9b87a`
+- `p-d9f5a5b765ecb7394c2e5e14`
+- `p-090569e22b364bda5a499fc2`
+- `p-aa93c6c1a929c1ab3fc2a51e`
+- `p-03f27a4069d75891ca333e8a`
 
-## rq-673a34ce5442663946072fd173c8676d
+## rq-c14fcac7115c44960e9510f209be0d31
 
-- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
-- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 45
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-fdb10b58b07e18b09b47ca35`
-- `p-bd5ee56c814dab48bb3f30e5`
-- `p-ebda0db193d5ef116220c002`
-- `p-f6dc740b110d2614cba6b8dc`
-- `p-7ccff4fe70a401e6217e096d`
-- `p-f8b227c38092d08fd28b2510`
-- `p-5424340dbc07e13ebb391827`
-- `p-1d29f5b47b892cc1a9879433`
-- `p-a38bd2936e680b0c37e193c8`
-- `p-e963d53bded8ef2eb8b2a0a6`
-- `p-dccb37e1d7b938f72b8999d9`
-- `p-5ed4ef306e7beacbb7d99626`
-- `p-2c35eed45c9892e962fd9223`
-- `p-0a5f70eca844a9030f28472b`
-- `p-c4f88f3335cc69b5bb60f24d`
-- `p-1dda10be95a426d67f1642dd`
-- `p-0ac34b217d3fa5071e7bc54f`
-- `p-0ecc6f31c243a45ec7f2d366`
-- `p-277f525920917768e2a1dfd7`
-- `p-e9b77f28a4815afc506bc242`
-
-## rq-3c7fb3ec891f3575d831ce42b2796d9f
-
-- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
-- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 49
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 96
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b2562e1fb100abad89f814a4`
-- `p-6f688c998014a10cc9b84b3b`
-- `p-d0decd887e7aafdf8c91020c`
-- `p-4dfe712c13a8c695678dc651`
-- `p-1385f7d306d2f4f20ba34e66`
-- `p-462bd9203ca9aa0bba3214b5`
-- `p-1b35e23723ab1a91cf633d64`
-- `p-9768cc42b6943cf6922b9a79`
-- `p-7a318080a41d158f40ddc84b`
-- `p-ed5e0968f1713fd7ce894e5a`
-- `p-3244163c86c5887821906e8c`
-- `p-ea1d545731d358671ca5a90b`
-- `p-3c03b20237b7748325f189f8`
-- `p-8ff9e2ab5fe9202b9015744c`
-- `p-436a2a0888903dce71839b51`
-- `p-319ac4d617e81e55f7d81f76`
-- `p-5b73d0ea819215a9e6cbd698`
-- `p-0e1eab60879def19773ecf83`
-- `p-4720c671a99212471430b3eb`
-- `p-18455ebab6878f7e9da2464d`
+- `p-aef13f29d4e06ee3940a841a`
+- `p-6cfa39dc41e3f81151c43f23`
+- `p-06200130a8e28d20f6093f25`
+- `p-25784563062b67d58249dcba`
+- `p-d4098faa31547e11ba4b77cc`
+- `p-b568078a589d4cbd37dfe5b2`
+- `p-200625df7361f1f12058aafd`
+- `p-65ebdaf484d626a18e1ae296`
+- `p-41feed74726f6e6ab9773faf`
+- `p-1b2d8b7bf18c2a3b8fd88956`
+- `p-4428b637bd343b3781bc2080`
+- `p-fa10cf367f835c8c8287ca55`
+- `p-b4cbba53c490e971c98f61a8`
+- `p-b7bab2a043054632a8bf9f5f`
+- `p-658e3a63b859b4f95e50de59`
+- `p-a544b0f318bae568739e5fcd`
+- `p-0975770c0bcf7d8d8619425a`
+- `p-aef330c6708b3b964505f77c`
+- `p-3e73491b36550f999512661c`
+- `p-c2394f7d41549179996835cd`
 
-## rq-e21d24bc335c0405b380a78fa3341b6a
+## rq-5bb4f238487577536c2bfe2ad9b6206e
 
-- Source: [brugel-decision-414-2026-gas-technical-regulation](../generated/sources/brugel-decision-414-2026-gas-technical-regulation.md)
-- Archived SHA-256: `c4c5b6fff553b770165bcc9604470ac2c8b59ca4b961224fd50173e6a454889c`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 4; candidate signals: 8
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 90
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-680421d31ea0055ebbfa0385`
-- `p-564ba41358fd5abaf9229b6f`
-- `p-a24b3a9c1bc2b5761a1f3105`
-- `p-a8fc26b63e4777761b455a00`
+- `p-1c36bd65f56b84144fed0294`
+- `p-4dab62561b6c58ca8b8de1f5`
+- `p-75ea3212956a9ed9aa0a7e9b`
+- `p-bd5f373e33eabc4f9caef8d0`
+- `p-9f3d2d98d91bc5050790b0f1`
+- `p-57695506805b9d8b040ff2cb`
+- `p-772864559dcc6b22177ee72b`
+- `p-9e0e4973539a10ebba7669e1`
+- `p-a60ebaffdda59f791cd120f8`
+- `p-88cfdbfaa7eca20c191e71b8`
+- `p-73667d5a3d3a171b3a549bd4`
+- `p-941a58fa8f22181e55549343`
+- `p-dac512cf20ab67125abf2732`
+- `p-6c824e344b4dc02f70466e3c`
+- `p-84e372a74128eb3d2f59f184`
+- `p-f42df9ee404b357a8358fa82`
+- `p-708e1e60664d016de0bed1ba`
+- `p-0b63e8378eb30ef560d88a79`
+- `p-29cfa9b3d72ff186bbf1b324`
+- `p-e86d2729bc6693acf4c7786a`
+
+## rq-47b81c1a3bbb5a0b3a35b99767a2306f
+
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 120
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-2536083fc1c8e4e02b5134c2`
+- `p-5bda3a5a19bab595ce00cab2`
+- `p-73b255808d6965958f72c4d1`
+- `p-311e0c496af70e8dda58a6ff`
+- `p-b51bbb1fc54dd8be1e1ee119`
+- `p-f2e37936eda1597f55b9f5be`
+- `p-f1a4fdd3195de42b6845cf27`
+- `p-2d8c1687fa5cb61f0ff3afe6`
+- `p-cb9d49da5b83691a1d0462c6`
+- `p-b1d99ae07813cacfca9c11a7`
+- `p-e424a23e710281752df5e29a`
+- `p-f851ba82a1eaf994c0cc642a`
+- `p-8c2e254cd11e41ac3f710c4a`
+- `p-57780bbf97434cadf0261cc1`
+- `p-7a5831a96755687c9d6298e6`
+- `p-574486d68608f88710d7253c`
+- `p-572ba7edf5640a07f8352e7e`
+- `p-4845a401e43923c38f2d6a6a`
+- `p-aab40c59fc346eef1cdde755`
+- `p-799a6eeedeb1dda4d3f6f48b`
+
+## rq-056002e789a7b5d96719ce80983dd615
+
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 173
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c8ebeeda0fa40f042a40ba44`
+- `p-c25fcad5d3d2739270377e89`
+- `p-afe681314d6ed52e1e09b38d`
+- `p-3415555053e420e2f262349c`
+- `p-870fd53902ca069baad3a08e`
+- `p-9d134a8f192c08d8a579f9d6`
+- `p-e70a94cd8c175777efbc0e85`
+- `p-ad56b8956771b88bc9589b23`
+- `p-633d71573a76bb1f4490e591`
+- `p-1124f741467d39ca33eada99`
+- `p-60edd46ece592a00f963579d`
+- `p-4534acd73f192a5593176ecf`
+- `p-70923d3076d5eea8abf89dbc`
+- `p-f62818e7a0295dafacca5df9`
+- `p-f145bb8825d2dba846bf7115`
+- `p-7efced0e0d5fdd3b0b295a21`
+- `p-f48ba6adb98ee2f1f6205085`
+- `p-643e2f341f0f40349c8d5001`
+- `p-3c36ffd47787f882ffbf979b`
+- `p-3da8acf7b6e4d9d35c1baf0c`
+
+## rq-d29bf3b653b8334097b27a623d844eda
+
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 203
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b200f83299dd88ae6d49d114`
+- `p-d72f6d231b619f4fe2e37e31`
+- `p-9afd47259458f0f20255507e`
+- `p-1e49976e68b1b063fe18e5da`
+- `p-32100e54ac5e3244cc2555c4`
+- `p-fda3c95f7d09808cbf4c51a4`
+- `p-ce13dcbc3668c98c36497631`
+- `p-50dd27c2643579a17c7af648`
+- `p-e2081309ab63a9239856e193`
+- `p-418155683865549b453a2a0a`
+- `p-cb114409da4e016287eca96c`
+- `p-7961d1fd038bbd7ec7c29a1a`
+- `p-4d8dd702618f4fbdadb56ca9`
+- `p-285b06f203d04275b5b8ea53`
+- `p-1a38acd71a44579d09504d69`
+- `p-6a4ab22200979721da585434`
+- `p-130059fe95b7c2307f1cf725`
+- `p-62143f38fe0de116df03dd4d`
+- `p-51166e0324db2e040bd3b5df`
+- `p-cddd2954015237bfff49c016`
+
+## rq-fbb1a9951d271525ff8796cf22e8f731
+
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 184
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-aa5875cab9707d8ff11d41dd`
+- `p-895fc6d2fc7b342d7e683441`
+- `p-bcd7fdb35ca825ba9591ac02`
+- `p-eca7cc732f4105f8fce6de95`
+- `p-3335726f728d0c0070487354`
+- `p-07d34530eaa894a990693fbd`
+- `p-7ac9b0da702e3b5cd7378c7b`
+- `p-ebffc768ab0b6e3578e65d08`
+- `p-333a98d54e47fefe4522c3df`
+- `p-8b34febbe23af58bbc3ab0c9`
+- `p-584ab2c71d11ade6c560de6a`
+- `p-17520f2b328ee3c54ef64610`
+- `p-6a7f3ca9095a12d881e18336`
+- `p-52947738d51360a71bda2d97`
+- `p-3d69bb1d152f0405deca16a4`
+- `p-5199e58ddb0cd60620e364f5`
+- `p-59407ae0f64764d984861ad6`
+- `p-596b79b5c90ef70c6fb4b580`
+- `p-ea9c5062c49652e8c837465a`
+- `p-b0e41a930f5d74b4f2a1f927`

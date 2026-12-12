@@ -2,12 +2,38 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-4450313415472e51f285ec6d`
+Batch identity: `rb-4704bbabf5948e04fe145602`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-93367317ab656dc87a5ce11a2e83bf7a
+
+- Source: [income-tax-code-art-275-1-historical](../generated/sources/income-tax-code-art-275-1-historical.md)
+- Archived SHA-256: `c2dd1f8bb83afda8d57b217541974d71dc8cefaedf94e5e52ae732bf1a065e49`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 16; candidate signals: 173
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0cfa09c01f45423d01a6856e`
+- `p-cef63c289f0724290a474c99`
+- `p-db86d4141dc385ebdb2a4087`
+- `p-9706af669d616b59351e2ce9`
+- `p-e44e00e0ca6473033c9cd213`
+- `p-af92da9983ca5ffd99dea70b`
+- `p-322529676b4eb74e6e68156d`
+- `p-3ac707a5f6d617be686597f4`
+- `p-b8ee102c06776d411fa6431e`
+- `p-3a8c6347dd8c49e42f6a88fa`
+- `p-ec8a90efa247691bd190422c`
+- `p-592e16101cb4d663ea8b19e1`
+- `p-e4bfaedfc399703ebd859b71`
+- `p-e2d27fa2d322bc6f5692f92c`
+- `p-3c3f077aa408612d40ce09b0`
+- `p-f8ac368506aeb54bed83c191`
 
 ## rq-ef609b3b4b99d52b3dff4bf972b6ad0f
 
@@ -234,33 +260,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-88df517473ffdcb4bd0e51e2`
 - `p-c69fc62371496a5a9aa5e1c3`
 - `p-36b8a55e39bd1da1a4eab9e6`
-
-## rq-fac23750c98658d0205ece9ae3fc92c5
-
-- Source: [income-tax-code-art-275-5-historical](../generated/sources/income-tax-code-art-275-5-historical.md)
-- Archived SHA-256: `1f536598d8a65463c74eec5ceb7d900b06039a506b991976a26140f13e93328b`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 154
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5500f09943e209eb6009bc54`
-- `p-33423edc1c8a302a351ddc69`
-- `p-8b5597aedc5a01880b184993`
-- `p-ee7bf28f94793fce882af421`
-- `p-6258caf08ce2310f1c7bcc7b`
-- `p-9f42692b89bbffd761c97a48`
-- `p-d3560cac48f6b78d7e53b100`
-- `p-088f55d562ac894cb8ccadd0`
-- `p-629d9e5540ac4d38c4ddf8fb`
-- `p-c275e2849eb2dcfe17b92b9b`
-- `p-c66359dd49489d22b2d9e08b`
-- `p-9b77c4ff8e659a6c1662f35c`
-- `p-6c300594bafe8ee6f57add99`
-- `p-8dcafe4f9a5115e9be06306f`
-- `p-9c2b6b9cca4c54a48c927677`
-- `p-8f7394179ddb4cb6da6e329c`
-- `p-cfc0eb8e4256a6ae86eeb381`
-- `p-a366016619121386f6f35953`
-- `p-5a99c9079ae6f5889fb1817e`
-- `p-60235bc9caa638cf202c9592`

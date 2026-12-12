@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-732360167ddb9ebf5d1fef0b`
+Batch identity: `rb-9e3efd21c30508d73537c2ef`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-ba3b68bc16267374b4f30b94d899e943
 
@@ -65,6 +65,17 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-2045ce4d04dfc019f369fca9`
 - `p-57d30f23caee3e38c50c9fd8`
 
+## rq-eee6465b70d05203a72479bf5a875143
+
+- Source: [pc124-cao-2014-06-12-wage-supplements](../generated/sources/pc124-cao-2014-06-12-wage-supplements.md)
+- Archived SHA-256: `b47a1759633f5867fef72524168c8c2c477a93012f07944e56ce25968e2aa550`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1af3759e8f56272fa78edf56`
+
 ## rq-be39570115adc46896a6eddd6bb37b8c
 
 - Source: [pc124-cao-2016-02-11-travel-baremas](../generated/sources/pc124-cao-2016-02-11-travel-baremas.md)
@@ -108,14 +119,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-171751d18f2a7770ea5375f9`
-
-## rq-6d345768f59f9642ed55b454a65db8d2
-
-- Source: [pc124-cao-2023-06-26-application-procedures](../generated/sources/pc124-cao-2023-06-26-application-procedures.md)
-- Archived SHA-256: `1924dc0c788d554222de646e6a89e039b16f4c9edffb2cd2312705983f0eb27d`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5b380dd7f62ea16d1888c7d0`

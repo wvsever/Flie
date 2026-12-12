@@ -2,302 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-55ea2dc3d3cfe75d6fccfc03`
+Batch identity: `rb-81360082f22f09cf30a06f50`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-23e7f192266f7feb8f1c8797ddae271a
+## rq-0e39357ff1dfe2f27793d9f1599a84a6
 
-- Source: [flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01](../generated/sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md)
-- Archived SHA-256: `2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 16; candidate signals: 86
+- Passages: 20; candidate signals: 114
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c6a007d5366f3b879a28a4dd`
-- `p-cf685d4bc82f2dbae2772cda`
-- `p-cd274867cee9313a19b5ccd6`
-- `p-01628f51eb49fb25143b5525`
-- `p-4e7da2bee8412e2858ff58ee`
-- `p-c4e60d4d7f0c78b10430648c`
-- `p-0e8c2a379fa91ff41f199a3a`
-- `p-9c71cff23ff7ea37b50ee366`
-- `p-ffd13984297c0ee266b3748e`
-- `p-81502f1a4bb6c1c8a0fec8e9`
-- `p-a948a532dd75c9691d9488ba`
-- `p-ebd2c53ff3e35551fd2835fa`
-- `p-3016bfd2fa006a2eabd3c424`
-- `p-450c9af4a634cdc988605120`
-- `p-94e6a3a7c2f4cc3db956e103`
-- `p-3e6d1224b7c2e4595cb14930`
+- `p-08f8b582853d88e46623b229`
+- `p-49a0a15b28b86da968fc8202`
+- `p-2051a75555e88cb34c7f698d`
+- `p-394b7f1698a9dc657691749b`
+- `p-416237a464471d35d8601260`
+- `p-a7bc8b4e2b255302fa491ef6`
+- `p-bb6d7a00bc5e144e86a508b5`
+- `p-6ece2f03feb4065c72698ce7`
+- `p-61e630729e4bc42e655ec7d1`
+- `p-3499e59fa1f18a97b250b633`
+- `p-3cc98688c9625c65084d8350`
+- `p-4cc157d8d491d8e2f35945df`
+- `p-a5db10caadc1a3ab7ee45746`
+- `p-f7823e4e2fc768446731a007`
+- `p-f7b9b1949e3193b592ac85b0`
+- `p-adfbb63826c5363a121f8ca2`
+- `p-459b4daa0f0add017287bed0`
+- `p-b61866bc5ec1d158fb3b5388`
+- `p-9573eb293430f5e82506897a`
+- `p-4e941995fa340ad5a50e70ab`
 
-## rq-2188d06e78bf9183489c73df0be1bb44
+## rq-436899b359e2fc34000b24bbd81587e0
 
-- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
-- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 80
+- Passages: 20; candidate signals: 104
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1be1ce3fa181c219fada1b05`
-- `p-4cb2e68e7b67c044eebc0b4b`
-- `p-5edb23e422aceb3fe331a342`
-- `p-5ff204206a4a780bf4cc7a8b`
-- `p-ecb46422c348c1b2d08883a7`
-- `p-c3caa1966e48806e0a86b8e5`
-- `p-f8649a90cd2171c6edfd09b9`
-- `p-4c302aa7fddf072500c21082`
-- `p-2e584c8f6807a73fc5e47f1c`
-- `p-031d37c4d7eed075efe82da0`
-- `p-b0062133dd32db440003ca3b`
-- `p-2b4b3c12820702c9add7a35b`
-- `p-5172b14949b8179cf9cb36f8`
-- `p-0598643e2fc05bc42a234921`
-- `p-170185db9c0f66f99c3d6776`
-- `p-3b7b88d024160a4f49569999`
-- `p-e05dee7b198202cc361d4e65`
-- `p-b676a91dc5a6ee89cc2251b3`
-- `p-3c27fd37ca4567bcf068f208`
-- `p-02e1b4193dc4b9ad114ae506`
+- `p-e680772cd2419f1d4e8029ad`
+- `p-33f867d68acda84d8d53abc8`
+- `p-875a7b2849f855e8f24c70f9`
+- `p-d97b7756802081110d1e0bdd`
+- `p-87bba3f6a0b42f182fe67a5b`
+- `p-9509b20bdff366a08270f451`
+- `p-7bb66732bba909fa8f0b61a8`
+- `p-2488612b91ac0c31f1460c66`
+- `p-6c42f1b2492bffe6f1fc411c`
+- `p-97e241ff4590a25fdbdf6fc1`
+- `p-1cd421c53b063b43e3066307`
+- `p-866a4774ee5c25d4df903164`
+- `p-cb41542de02e531a7d9745c8`
+- `p-c5549c7739c4e3c55671a319`
+- `p-2d2137a9d1ab5bb1228e0239`
+- `p-322fa0cfcff96ba093d873d4`
+- `p-3f58141e2016f8e18bbbc5fb`
+- `p-353eb32bf42c9682b2f940b4`
+- `p-e54a22719f5850427533bca0`
+- `p-d162c21d0562e5a84d524246`
 
-## rq-61c39b331a821c8dc5c51ee807c1cf74
+## rq-612f728d3739f47acbe867ab0ff08b4f
 
-- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
-- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 79
+- Passages: 20; candidate signals: 87
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fb3d34ec917cbfac770f1792`
-- `p-7a7d4af400a2f8198a13b263`
-- `p-b9b8eaa5590f6e599ffa6d26`
-- `p-a9773b905eae4f7aefe5c9b7`
-- `p-98ede9d7734fb7e2691dba37`
-- `p-b9e5807942e45ab8f2021781`
-- `p-a6cfe2c0c8c599fe01bf4c3f`
-- `p-187089151e60fc016f78666f`
-- `p-81cc5f3d1e20b7d7de7df62d`
-- `p-b8f2df71d43bf93c6e15b271`
-- `p-ce3abe4cbe4253721597d865`
-- `p-b98c289aac00e6c6869391cd`
-- `p-b80c3a7bbdfa17a2e1e0ebfb`
-- `p-f3c7998dc15eb01860a66e82`
-- `p-8cee1edb789f876b9c1a1b87`
-- `p-8fcb5461c60195d54e4513d3`
-- `p-027b04894b0dd4a6daf91966`
-- `p-e0c19538501f2c090de0ecbb`
-- `p-d64add1b5dc1e4c50ff618aa`
-- `p-41ff509fc2d988a58e80a725`
+- `p-b10f999e85b267b51e182e1b`
+- `p-14ca3071d8d80dd1f6725e4d`
+- `p-3f74475035de9b0024258070`
+- `p-4e72f5c3e6db2ccc3eef4991`
+- `p-ba98de42cc79a2f3164b0c69`
+- `p-69f2969cb101a0e1ce5e9642`
+- `p-0c95925ba5abd45b54a2978d`
+- `p-f90ea9b575b6b004bbe8c725`
+- `p-5e5c9b1892af5162c2487c46`
+- `p-2d7b9e2a93567cdd8ac4576d`
+- `p-b50d6ddc485aa704e0accb0f`
+- `p-c0fb9ac57c93c1fb237cb7c2`
+- `p-d9fdcfc1aa5e1ec9262cfe0d`
+- `p-b82bae1b213a1d6ad293dcfe`
+- `p-9a8ed844cafd4eb30eedd1fe`
+- `p-1b0a96e4966f0a736eeb87a9`
+- `p-771726cf25fc14dd7f39e190`
+- `p-683fbc947cd6cdbe92daef6f`
+- `p-1f366c3d0df67208f6e34116`
+- `p-62c13da39ff7bf592dc592e0`
 
-## rq-747b74d45de11741cf2cdfd605496038
+## rq-ceb7d750549e47eaa11648a47a173e60
 
-- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
-- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 79
+- Passages: 20; candidate signals: 60
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4a2bd3c2131939975fa419b6`
-- `p-053957c6891e92c60c67b777`
-- `p-9cfc8dd6e336de266be89c2e`
-- `p-d662304ef38718d482b98013`
-- `p-8da3ef28a6ed45f73dcf409a`
-- `p-ff341806cdbf251482f1705d`
-- `p-fc99d498a50aa92321d7a38a`
-- `p-d4e3564f3cfcebd2c7d7582c`
-- `p-9069f2b7f062d93f0846e435`
-- `p-544ffc15394df425c773ef1d`
-- `p-5eff89dbc8ef7b062ace512d`
-- `p-f16f9355b0aa94e23ea98289`
-- `p-9da7df25cd99cf5388ee4523`
-- `p-b539ecf44f4952f11af00e02`
-- `p-d4941f6aa4c446ddd06c07f0`
-- `p-4c596267cc4290e44a28ea3f`
-- `p-78be6ac89135b335565689c5`
-- `p-058bed500e60119901e2fe51`
-- `p-a4a015efef1ef8be8ae6efef`
-- `p-3a92ba8758c5a2d1540fea58`
+- `p-4551d5b4b7b22beed7f8c593`
+- `p-4444e6e721a5e1c6b2a9dc29`
+- `p-7944714986ac14257b234934`
+- `p-669c02972852b723d4bd28e3`
+- `p-c9e83120b35e39f333626fb0`
+- `p-b98a0d86789eb5af8ed3f775`
+- `p-612a7c9b9a90001f6c2a08f6`
+- `p-79eb082e9075a15a68f37992`
+- `p-6168648c4668111874eda202`
+- `p-0fe1ab70718d5250c2dad1fd`
+- `p-e2817e4e2cc21cd148581714`
+- `p-8a61a7770d9a1ba1be6511b3`
+- `p-96188d375f9709cb6f0f98d8`
+- `p-6b1983cb076efddba2f2f934`
+- `p-df75972fa89b6d66a554b4fd`
+- `p-12d083726520aeb9bd49ad7a`
+- `p-9707b80b4eb47e965ad6f504`
+- `p-220832146ae85850c318259e`
+- `p-9f44796b77852af07cb32d01`
+- `p-d19a4e42b9f99c2bcbcd06a4`
 
-## rq-0ec738b23c6ac1325efcc8a2d7dfd080
+## rq-57d98591e24d6e7cb660f841402bb9b9
 
-- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
-- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 67
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c067d046fdf975119fe0e26d`
-- `p-0805e0283f098743fc14b95c`
-- `p-19025da546697350f71ab9e2`
-- `p-60001702ffb5a67f5a6e7479`
-- `p-d92477a605ee846287a4acf3`
-- `p-18d3ae85e9e8ec8c1bdbb7aa`
-- `p-70bf3d3c7ab83d598c7ed707`
-- `p-7a589a031b2b53ec511b9b3e`
-- `p-03fba3020be68974d3287109`
-- `p-bc56fe7802fbeb11062cfd4a`
-- `p-1c3c24829532e6fa3be268a8`
-- `p-fa91c80e0bbd695d5be400fa`
-- `p-93d2ceca003cca510455e79b`
-- `p-fcbe6f59923423abe1330ee8`
-- `p-dbd2328fd6fc529c4b04fea7`
-- `p-bf2d92c5df417c7026d81ebf`
-- `p-a409a5d28c7dd1055dfab81f`
-- `p-a950e93601835f29e927ff57`
-- `p-256b709a51b33a30e8f1e701`
-- `p-a75eb364186f783cfa3ba105`
+- `p-4a46f53b9ecf22ccd36e459e`
+- `p-8e155dfcf4017a1f91ef4ca2`
+- `p-ea373d288cbba6627e56fbfe`
+- `p-2ce8a6e932c072da155d42e2`
+- `p-2daa9f17aca8320885146b40`
+- `p-0ee292bae8bc392edbdf4d38`
+- `p-ae9d0fc28b1704e16893cfbc`
+- `p-c0182182cc2895df18fbde6b`
+- `p-f155e308c835e110955b34ca`
+- `p-b54e1f6c116e34473932031a`
+- `p-4ffe7c596dc83949492454fc`
+- `p-1ab6af8b523df87152401ff0`
+- `p-a055c0c809e6e714f794c90c`
+- `p-45106f64ba126319cdbecc2e`
+- `p-ea4624cd34651c880766909f`
+- `p-c46b84d9a369e1548ea0bce8`
+- `p-ac1ac9971416b804df60720a`
+- `p-64ceeaaffa31d2dfae4de086`
+- `p-537cf7fe4146266bc5ea4715`
+- `p-5e66f3e4e922d29364d44b52`
 
-## rq-6cea3cf089a8728f8770ab3ad905ec1e
+## rq-01933e6d6260d76e53ca5e32d7051be0
 
-- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
-- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 92
+- Passages: 20; candidate signals: 40
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9277940993c007a797e02c9a`
-- `p-9c6e9421f3b3d5a7d74a6f7e`
-- `p-ead7d5dc145821bcc552bce6`
-- `p-370ceddc5459bbc5c0cae17f`
-- `p-c015a79b799950c68b63b716`
-- `p-2200df979f824e0ad1a221c8`
-- `p-23919eaa99718b58607dd865`
-- `p-6fe2c806ce7ef7af6a707586`
-- `p-1525801d74ce10cad20bcd3b`
-- `p-4c31c772b960bd9c30ea490c`
-- `p-bf234aab8b828dc9c265f8bb`
-- `p-3f07cedf1d568473b2f10a94`
-- `p-8d608fb59aa3c69a76f1b4de`
-- `p-15b46c09c59a1a3f7e7a0970`
-- `p-dff49d907f1128cc9d50c504`
-- `p-a7c45b67853ca1ce7b9d7408`
-- `p-247c78de0c1f62cac64b0c18`
-- `p-443abe87db9b103963d97549`
-- `p-e4dfa7f9f314dd60f0f9755d`
-- `p-4abb11fe99d1b842e4600652`
+- `p-fc91d4a938f39a7364174153`
+- `p-fc9658dde00cc93ef72b7fc3`
+- `p-29c8fb169588f7a6bf0993e7`
+- `p-d4c9fe74c9e185d44e4b4b2f`
+- `p-cc46334fcf037923e6e41ce5`
+- `p-a7421f7806808ebf1b6b84ee`
+- `p-e6fa5a57f2bbbed1b5d327d3`
+- `p-34fc3c6ede2fc823a38ed78e`
+- `p-53abcdb6621f59a6d37d0328`
+- `p-52deea7f8adfae3aada3f9f6`
+- `p-8cbf8ba0c60e5c1665884ea6`
+- `p-afb12feabefb62d2828359fe`
+- `p-d9f14d68e134bc14d5a92b0d`
+- `p-18240c82f5a7541092516f19`
+- `p-c49257cb0d35f831577afae7`
+- `p-e3be8c393c75fcaf3c90a270`
+- `p-61459ae83519bbb6e7cb5776`
+- `p-925aa39a6b6eefbc9ffa24f4`
+- `p-b0eb57f3c91041b11cd42bb2`
+- `p-76e7ace038e7c4033e193f58`
 
-## rq-e086943943142fe706321909931a72fa
+## rq-114c503007369f5f6cde08e95da0475b
 
-- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
-- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 97
+- Passages: 20; candidate signals: 76
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bad49d65fb32656e98c251d2`
-- `p-36e9d4fbee5fa4f1fc19fbef`
-- `p-72ee82e4424d17b4f34df1d7`
-- `p-a54712f98c2eeba65eda6690`
-- `p-ffbfcacf8f1f0409350e8e9a`
-- `p-c756d7d36d4d2732e17d5ad0`
-- `p-60fd35c14f58da6db719c7b5`
-- `p-93e45a726399b97651b95f87`
-- `p-de437a8d1d59fb137e952bfa`
-- `p-f686248985f3e3efd10a641c`
-- `p-29f23ba2c2cdb2e64b13a424`
-- `p-4b301e3a96faf1fc6030ac5a`
-- `p-7081997be165e473c93ad44b`
-- `p-4fd11c7da5c046ddd402d0a6`
-- `p-e1d3543a005470e23a609ca1`
-- `p-3755104aa637e790671b86df`
-- `p-7fc3b8a2e246f2da3e47a3a5`
-- `p-3a71803becfe4cc9e8b95dfd`
-- `p-c98ae3e6114ff5f1ddcd9512`
-- `p-9f56dab5a9a586da5dce3ffd`
+- `p-f7c86d4cc094e7231ac74b38`
+- `p-6856ab88acdc05ed600e29d2`
+- `p-11613352a37155ce394ffc86`
+- `p-5626685610fa09e104a3fb96`
+- `p-8b43bacd85eb4bd4d07b118d`
+- `p-5afd55d03afe5b959d6ec2fe`
+- `p-8e663698985cc28199420ff5`
+- `p-b74b51f60b2c8a7b248728e7`
+- `p-f13c08634f4b695d040161d2`
+- `p-7e3b89e2eb61354129458014`
+- `p-9a819560f373f650bb1705f9`
+- `p-7bc7289ee7f60cbb773771b5`
+- `p-dfa71cb2bb57eca8bfa25b06`
+- `p-500631a21696db3605239093`
+- `p-695430486dbba39d628b0765`
+- `p-3fd56d57c896a77be9cc2bc9`
+- `p-453723af130f165861ee72e9`
+- `p-109755836409743ac0b62a45`
+- `p-a6f805b91a53856625d7d4cb`
+- `p-8f01c15d6d8443be15403304`
 
-## rq-637f4bcfc3455f093946d3008011ea8e
+## rq-a1fbd8290677e80c89b0a48e1432c526
 
-- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
-- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 85
+- Passages: 20; candidate signals: 65
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c5c3aefeacfcb222cf72a470`
-- `p-c1bce76bb4453d9060c69c31`
-- `p-88b8316ceb1080c180be4e5c`
-- `p-b599ea2382a02c5d2b5a9b67`
-- `p-658b47854b44c76504d89bd6`
-- `p-5a32c7210fc7fb8c0312949a`
-- `p-3e865b81a2d483225d121cc8`
-- `p-fcc4d8da998dc366aca341e7`
-- `p-4a4eb20735eabbc444ce29f0`
-- `p-112a0af7c787c2b0efa3dd08`
-- `p-e66533aa59b06e9cd38820b4`
-- `p-169495aa4e718f5441921b5f`
-- `p-7aabe343b6a255a22a99ad70`
-- `p-856705dfb3fe248b41a37061`
-- `p-368bdac3ffbe674932268946`
-- `p-ea33d0a23439f76a79ef455c`
-- `p-458f8ecef39c940642ec99a2`
-- `p-cf7ee054e8330e142c5eb728`
-- `p-30087274170f229d2378c641`
-- `p-2180e2a64f65e95234dd58a9`
+- `p-22c284daaca7169cae0d0b14`
+- `p-a8f8816286a1e81396c42bae`
+- `p-7aad9041df96c195929d7d03`
+- `p-718e70987bf005c269fb60cc`
+- `p-b4255e15a967d07a26b0d624`
+- `p-a01e24bc247b71209ee56ac6`
+- `p-c1787906ec5337ffd1a4bd28`
+- `p-de196a68cf459bbdcb20a2cf`
+- `p-27a66025de6e3f0260b88022`
+- `p-d5d93a1400a489187cf256b0`
+- `p-6a67ddbbf87133dba5c1e12c`
+- `p-4006a991de101b637a8ba3ca`
+- `p-fddb2d4d0d9e3d7de4b7d17e`
+- `p-5aeccd9c2467c5147ae51154`
+- `p-1f97f9bf5f3e66722ff7b9a4`
+- `p-04b5828382dc435c61d57ed9`
+- `p-8c6dc5f87a44e4e0e3c15828`
+- `p-6d0f678e6c306343f7459b38`
+- `p-356c01d85b2808b1d5d13eef`
+- `p-3ab960fffbde48efa4a218e4`
 
-## rq-903320e74196079a49f1a88d15c08174
+## rq-098efcb384526f3d217f4128849a0c9d
 
-- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
-- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 160
+- Passages: 20; candidate signals: 114
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-daab600a2d4205fadec77232`
-- `p-e5acdfccb3926daf8b209fd6`
-- `p-4f38f847846a333e941e96bf`
-- `p-3780dc2b9a74a81d7390995e`
-- `p-1d92d824b64e5c7651034feb`
-- `p-8cf2a636be7364d5ccfe4cb2`
-- `p-5aa04f6f0c0b12ea2f8623ee`
-- `p-64ea59a516109f9e9cdeba61`
-- `p-6429265063bd5e5aa8131833`
-- `p-391083a7b8b67f0b5a0ecfd9`
-- `p-844f2959b81a51b0cc9b68a4`
-- `p-d9192c22c3440864b215842f`
-- `p-525be036cb92735da8239391`
-- `p-3c46a577b9d62f25693579ba`
-- `p-d8e776fcaedd1149b6e5ff7f`
-- `p-7acb88680681dee1f80dde3e`
-- `p-88a03e7cf3d01864bd2627ac`
+- `p-891a78659266f84da976bc7a`
+- `p-f862abfd5b27f4c2c7d00a6a`
+- `p-06db61e119ee59f3b6306f58`
+- `p-453eeeddbaf0f6bc40a7810b`
+- `p-0e293d5edb2ef745d56d98b2`
+- `p-054e8bbc0dd37e20e39a33f0`
+- `p-bbd0821a0fa11f98a64baeb0`
+- `p-a7c5fae66e11f0b7b1df8207`
+- `p-69b397a63649ea8063af7c6d`
+- `p-40bd3dc30df931ca15d199ce`
+- `p-7d3640db9d562992622c090c`
+- `p-a534564ae5e7c88c552133a0`
+- `p-708529764b3b60df00385dfc`
+- `p-2e3854ab94e75595847ebf72`
+- `p-7b69a44e46d4e622eeb38f24`
+- `p-120dc0b6ef1747edd2f73341`
+- `p-2981e15673130cdbf45f194e`
+- `p-559d352a8c8821e13b039446`
+- `p-4e7bdcc84f258643f70e16e3`
+- `p-f574f02fe86fe0d70866c051`
 
-## rq-a497f590402678a069b3ec529e4041a6
+## rq-e31765c163b1174a547d3a4eef97a8e7
 
-- Source: [flemish-vlarem-ii-water-amendment-decree-2024-06-21](../generated/sources/flemish-vlarem-ii-water-amendment-decree-2024-06-21.md)
-- Archived SHA-256: `3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5`
+- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
+- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 74
+- Passages: 20; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c38b3b6a121616f147178015`
-- `p-8d783d9329a7228450ec3a58`
-- `p-cb29d923c51056d29e886503`
-- `p-7e4f56dd6ed9dc32ddd5fed9`
-- `p-3d1449a5a51a8fef57992746`
-- `p-ac2c396a5f967665cf922712`
-- `p-81d1286b37e8c28ecd294661`
-- `p-feccc8d37127da95c135388c`
-- `p-822db08c92b0ec348d5a46bc`
-- `p-d4396a3fdaa7e9fac50b3c3c`
-- `p-791d2742311f93d63e7bfd92`
-- `p-60d06efefe89d51c62490fb8`
-- `p-5813ef3351198ca1c416a8a7`
-- `p-f99ab8067d7389c7298c3baa`
-- `p-eebae1cf307e83e6960b63f6`
-- `p-f848dec6e6e32b5f0dcb1826`
-- `p-aef9848a5dd3b3e2516a24cf`
-- `p-677b74fb8a6b48494d761b43`
-- `p-87a3fb60fe89dd5c6e405aab`
-- `p-141c4395b030aefecaad33dd`
+- `p-4b194a244adb95843e48577c`
+- `p-4694fb078268a2c36cae3d85`
+- `p-abf01a3ccf1b41725535eba7`
+- `p-f52ffc29ac6db6e8fc12651e`
+- `p-aec1689494428359ccef7123`
+- `p-5322997a352b3506a97aa53a`
+- `p-a21a2ad569cabcfc1d71e633`
+- `p-f0c7ecbccc4fc1dd23189c10`
+- `p-7bf28ccac3e0029871fcb6b8`
+- `p-c351731ecdc6c56a8fd943f0`
+- `p-04f1324d6ef1ff514cfcca09`
+- `p-4d09d04cac8b34e41a6606b2`
+- `p-e660920d3c83fdc7d120fde9`
+- `p-e4dcc0338c09e64402947115`
+- `p-642379095b24bed7fc246250`
+- `p-ed00e4f46334a0ac0acb5eb3`
+- `p-f0b15c4f44e9308eff98d466`
+- `p-4dd7fd84825eb3d961c63efc`
+- `p-4a819989c0eb4dba05778836`
+- `p-8189dd704499127dd4d95259`

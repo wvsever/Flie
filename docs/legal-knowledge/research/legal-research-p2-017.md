@@ -2,15 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-88791e44aad90fc434e4e6cc`
+Batch identity: `rb-76e17c02853d34024ec22685`
 Packages: 10. Research priority: Structural signals.
-
-**Historical assignment: 9 current packages; 1 retired IDs.**
-Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-287946ef2fddf37518a7349b0a21160e
 
@@ -54,14 +51,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-c1bade937848c7802d2d3c8e`
 - `p-336cf8f431dbee8313cf83ad`
 
-## rq-2988455341f9969e9537db509baf92be
-
-**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
+## rq-f0c06b77f4bcc3d78ac5ba1984f26ca4
 
 - Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
 - Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 16; candidate signals: 49
+- Passages: 17; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
@@ -81,6 +76,7 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-ea8475f82e7225f793621610`
 - `p-e7c5492be68f47621a6cf624`
 - `p-54e830e50a8310f27572cdd4`
+- `p-dacd6ac32c8d30e3c7d00747`
 
 ## rq-054cd50d9da6c0af07a414b4455c8672
 

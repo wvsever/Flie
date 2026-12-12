@@ -4,20 +4,33 @@
   "kind": "financial",
   "title": "Circular: cascading subsidiary joint liability of upstream contractors and finally the principal",
   "actor": {
-    "text": "Contractor that engages a defaulting subcontractor; then, in chronological order, earlier contractors in the chain and lastly the principal.",
-    "evidenceIds": ["e2", "e3"]
+    "text": "Contractor that engaged the subcontractor which did not or did not fully pay the sums claimed from it; then, stepwise, the contractors at an earlier stage, and lastly the principal that commissions, for a price, the works of art. 53, first paragraph, 1°, a, WMGI (art. 54, § 8, which names that principal, the contractor of art. 53, first paragraph, 3°, a, and every intervening subcontractor). The circular describes the chain in chronological order up to 'de opdrachtgever'.",
+    "evidenceIds": ["e8", "e4", "e2", "e3"]
   },
   "action": {
-    "text": "Is jointly liable for the 35% joint-liability amount claimed from its subcontractor, which itself failed to withhold and pay on invoices of its own subcontractor.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Is jointly liable for the sums claimed from its subcontractor under the joint liability of art. 54, §§ 1 and 2, WMGI that the subcontractor did not or did not fully pay (art. 54, § 8). The circular describes this as the 35% joint-liability amount claimed from a subcontractor that failed to withhold and pay on invoices of its own subcontractor.",
+    "evidenceIds": ["e4", "e1", "e2"]
   },
   "conditions": [
     {
-      "text": "The subcontractor failed to make the required withholdings and payments when paying its own subcontractor.",
+      "text": "The sums claimed from the subcontractor under the joint liability of art. 54, §§ 1 and 2, WMGI were not or not fully paid (art. 54, § 8, first paragraph).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Circular's description of the case: the subcontractor became liable because it failed to make the required withholdings and payments when paying its own subcontractor; this explains the subcontractor's liability and is not itself the statutory trigger of the cascade.",
       "evidenceIds": ["e2"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Arts. 54 and 55 WMGI do not apply to a natural-person principal in so far as he has the works of art. 53, first paragraph, 1°, carried out for purely private purposes (art. 58 WMGI), so such a principal is not the last link of the cascade.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "The joint liability of art. 54 WMGI does not apply to a principal or contractor for whom the joint liability of art. 30bis, § 3, or art. 30ter, § 2, of the Act of 27 June 1969 has already been applied (art. 54, § 7).",
+      "evidenceIds": ["e6", "e7"]
+    }
+  ],
   "timing": [
     {
       "text": "Liability moves up the chain if the contractor does not pay within 30 days of service of a writ (dwangbevel).",
@@ -26,8 +39,8 @@
   ],
   "quantities": [
     {
-      "text": "Amount is the 35% joint-liability amount claimed from the subcontractor.",
-      "evidenceIds": ["e2"]
+      "text": "Law (art. 54, § 8, WMGI): the sums claimed from the subcontractor under the joint liability of §§ 1 and 2 that were not or not fully paid. The circular (guidance) describes this as the 35% joint-liability amount claimed from the subcontractor; the statute does not restate a percentage for each link.",
+      "evidenceIds": ["e4", "e2"]
     }
   ],
   "limitations": [
@@ -35,7 +48,9 @@
     "Source is FOD Financiën circular 2024/C/88 of 23.12.2024 (replacing circular 2024/C/11): administrative guidance of the General Administration for Collection and Recovery, not law. It paraphrases the Code on amicable and forced recovery of fiscal and non-fiscal claims (WMGI, law of 13 April 2019) and its royal decree; the WMGI articles and implementing royal decree themselves (researched separately) and their current consolidated versions must be checked before any reliance.",
     "Recorded effective period of the archived circular is unknown; current force, later amendments and replacement by a newer circular are unverified.",
     "Circular footnote attributes the mechanism to arts. 53 to 59 WMGI (art. 53 as amended by the law of 20.12.2021) and, for the social-security counterpart, to arts. 30bis and 30ter of the law of 27.06.1969; the statutory texts are archived as recovery-code-art-53 to recovery-code-art-59 and social-security-act-1969 (art. 30bis), the royal decree of 27.12.2007 as royal-decree-2007-12-27 (Justel, amendments published up to 12.02.2026) and the FOD Financiën pages as fod-withholding-summary and fod-withholding-construction; read them for the exact definitions of works, sectors and exclusions. The circular cites art. 54, § 8, WMGI for the cascade.",
-    "Cross-check 2026-12-08: recovery-code-art-54 § 8 (p-db38d9a6a5ee242177fc6071) applies the liability first to the contractor who engaged the defaulting subcontractor, then stepwise to earlier contractors and lastly to the principal who commissions art. 53, first paragraph, 1°, a works, when that contractor fails to pay within thirty days after service of a writ (dwangbevel); this matches the circular. The statute does not itself restate the 35 percent amount for each link; the circular describes the cascaded claim as the 35 percent amount claimed from the subcontractor. The social counterpart (social-security-act-1969 art. 30bis § 3/2, p-07a31f6a647d23be01194a45) runs from thirty days after a registered notice instead. Current force not certified."
+    "Cross-check 2026-12-08: recovery-code-art-54 § 8 (p-db38d9a6a5ee242177fc6071) applies the liability first to the contractor who engaged the defaulting subcontractor, then stepwise to earlier contractors and lastly to the principal who commissions art. 53, first paragraph, 1°, a works, when that contractor fails to pay within thirty days after service of a writ (dwangbevel); this matches the circular. The statute does not itself restate the 35 percent amount for each link; the circular describes the cascaded claim as the 35 percent amount claimed from the subcontractor. The social counterpart (social-security-act-1969 art. 30bis § 3/2, p-07a31f6a647d23be01194a45) runs from thirty days after a registered notice instead. Current force not certified.",
+    "LR5 improvement 2026-12-10: Trigger restated from art. 54, § 8, WMGI (non-payment of the sums claimed from the subcontractor under §§ 1 and 2) instead of the subcontractor's failure to withhold, which is kept as the circular's description; art. 58 WMGI exclusion of a private natural-person principal added for the last link.",
+    "LR5 improvement 2026-12-10 (round 26): art. 54, § 7, WMGI (e6, e7) added as an exception: no liability under art. 54 for a principal or contractor already held jointly liable under art. 30bis, § 3 or art. 30ter, § 2 of the Act of 27 June 1969. The quantity now gives the statute's measure (the unpaid sums claimed, § 8) with the 35% labelled as the circular's description, and the actor's last link is limited to the principal of art. 53, first paragraph, 1°, a works (e8). Review set to null."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
@@ -69,6 +84,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Indien diezelfde aannemer op zijn beurt in gebreke blijft dit bedrag van de hoofdelijke aansprakelijkheid te betalen binnen de 30 dagen vanaf de betekening van een dwangbevel, wordt de hoofdelijke aansprakelijkheid voor de betaling van dit bedrag vervolgens, in chronologische volgorde, toegepast ten opzichte van de andere in een voorafgaand stadium tussenkomende aannemers en in de laatste plaats ten opzichte van de opdrachtgever."
+    },
+    {
+      "id": "e4",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-db38d9a6a5ee242177fc6071",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de betaling van de sommen die van een onderaannemer worden gevorderd bij toepassing van de hoofdelijke aansprakelijkheid bedoeld in de paragrafen 1 en 2, niet of niet volledig werd verricht"
+    },
+    {
+      "id": "e5",
+      "sourceId": "recovery-code-art-58",
+      "sourceSha256": "3e8a5765676ae5604429454adf35f422a7ae1832b315b017fac57d89522972c7",
+      "passageId": "p-54dfe4105857b24085801843",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 54 en 55 zijn niet van toepassing op de opdrachtgever-natuurlijke persoon in de mate dat hij voor louter privédoeleinden"
+    },
+    {
+      "id": "e6",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-2972ee5f2782dd611601d0cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in dit artikel bedoelde hoofdelijke aansprakelijkheid in hoofde van de opdrachtgever of aannemer is niet van toepassing wanneer de in artikel 30bis, § 3, of in artikel 30ter, § 2, van de wet van 27 juni 1969"
+    },
+    {
+      "id": "e7",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-2972ee5f2782dd611601d0cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bedoelde hoofdelijke aansprakelijkheid reeds is toegepast in hoofde van dezelfde opdrachtgever of aannemer."
+    },
+    {
+      "id": "e8",
+      "sourceId": "recovery-code-art-54",
+      "sourceSha256": "17d7d6061461ab2afab51e06ca62679911ec45761eac405ee6385ee7b5981d5b",
+      "passageId": "p-db38d9a6a5ee242177fc6071",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de opdrachtgever die de opdracht geeft om tegen een prijs de in artikel 53, eerste lid, 1°, a, bedoelde werken uit te voeren of te laten uitvoeren, de aannemer bedoeld in artikel 53, eerste lid, 3°, a, alsook iedere tussenkomende onderaannemer"
     }
   ],
   "secondOpinions": [
@@ -79,14 +144,5 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "b1c5a28155b07e5ab61e03d045afbc6eb18fde552b9d4b7bd20e273cace3b35c",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: circular 2024/C/88 and Recovery Code art. 54 § 8 were read and match the claims on how withheld amounts are applied in turn."
-  }
+  "review": null
 }

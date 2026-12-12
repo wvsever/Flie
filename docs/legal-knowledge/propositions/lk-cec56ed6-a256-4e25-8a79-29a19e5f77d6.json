@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6",
   "kind": "threshold",
-  "title": "Labour Act art. 19: normal working-time limits of 8 hours a day or 40 hours a week; working time is time at the employer's disposal",
+  "title": "Labour Act art. 19 text: working time may not exceed 8 hours a day or 40 hours a week (weekly limit reported by FOD WASO guidance as reduced to 38 hours since 1 January 2003 by the Act of 10 August 2001, not archived); working time is time at the employer's disposal",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -45,11 +45,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de werknemers tewerkgesteld aan werken die hoofdzakelijk bij tussenpozen worden verricht."
+    },
+    {
+      "id": "e5",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-a4d828ee38eeebc38b66f114",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de door de Koning aangewezen werknemers die een leidende functie uitoefenen of een vertrouwenspost bekleden"
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813",
+      "passageId": "p-20dca576856104e5d0c74265",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kunnen de grenzen van de arbeidsduur, vastgesteld bij artikel 19 van de arbeidswet van 16 maart 1971, overschreden worden"
+    },
+    {
+      "id": "e7",
+      "sourceId": "fod-waso-working-time-and-reduction",
+      "sourceSha256": "eddfa79b54faea4a9516c07963ca3d22e8783297520f9d36f43a78baf940e624",
+      "passageId": "p-5096c8720dbebb96c8c05841",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sinds 1 januari 2003 is de maximale wekelijkse arbeidsduur verminderd tot 38 uur ingevolge de wet van 10 augustus 2001 betreffende de verzoening van werkgelegenheid en kwaliteit van het leven."
     }
   ],
   "actor": {
-    "text": "Employers and employees within the scope of the Labour Act.",
-    "evidenceIds": ["e1"]
+    "text": "Employers and employees within the scope of chapter III, section 2 of the Labour Act; art. 3, §§ 1 and 3 exclude among others public-sector staff, family undertakings, managerial or trust positions designated by the King, domestic workers and commercial representatives.",
+    "evidenceIds": ["e1", "e5"]
   },
   "action": {
     "text": "Working time may not exceed eight hours a day or 40 hours a week; working time means the time during which personnel are at the employer's disposal.",
@@ -60,37 +90,46 @@
     {
       "text": "At the request of the competent joint committee the King may define time at the employer's disposal for transport undertakings, transport workers and workers doing mainly intermittent work; other provisions of the Act (arts. 20 et seq.) allow the limits to be exceeded.",
       "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "Construction (companies within art. 1 of royal decree no. 213 of 26 September 1983): art. 7, § 1 lets the art. 19 limits be exceeded by up to 180 hours a calendar year in the summer period or a period of intense activity, at most 1 h 30 a day, with prior majority agreement of the union delegation for the first 130 hours (see lk-23560af8-4e3f-4cb3-9bfb-c9de7e21f77e).",
+      "evidenceIds": ["e6"]
+    },
+    {
+      "text": "Art. 3, § 3 of the Labour Act takes managerial or trust positions designated by the King, domestic workers and commercial representatives outside section 2 (see lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba).",
+      "evidenceIds": ["e5"]
     }
   ],
   "timing": [],
   "quantities": [
     {
-      "text": "8 hours per day; 40 hours per week.",
-      "evidenceIds": ["e1"]
+      "text": "8 hours per day; 40 hours per week as written in art. 19. FOD WASO guidance (not law) reports a maximum weekly working time of 38 hours since 1 January 2003, either as an average over a reference period with compensating rest days or as an effective weekly limit; not verified against the Act of 10 August 2001.",
+      "evidenceIds": ["e1", "e7"]
     }
   ],
   "limitations": [
     "Research package rq-d10b393bac42c9a3d738159922fdc88e. Reading of the archived Justel consolidated Labour Act of 16 March 1971 (text updated to 1 June 2026); generally binding federal legislation. Effective period and current wording of this provision are not independently verified; check Justel and later amendments before relying on it.",
     "The archived HTML contains legacy-encoded characters rendered as U+FFFD (for §, °, é and similar); quotes were chosen or cut so that they are exact extracted text.",
     "The definition of working time (at the employer's disposal) is relevant to whether travel and waiting time are working time; sector rules on travel time are not cited here. Lower limits may follow from collective agreements (art. 28).",
-    "For PC 124 construction workers, sector collective agreements and royal decree no. 213 (construction) may set specific working-time, overtime and catch-up-rest rules; those texts are not cited here and must be checked separately. No executable rule; empty collections do not imply absence."
+    "For PC 124 construction workers, sector collective agreements and royal decree no. 213 (construction) may set specific working-time, overtime and catch-up-rest rules; those texts are not cited here and must be checked separately. No executable rule; empty collections do not imply absence.",
+    "LR5 improvement 2026-12-11: the weekly limit is qualified. FOD WASO guidance (INSTRUCTION, not law) states that since 1 January 2003 the maximum weekly working time is 38 hours under the Act of 10 August 2001, either as an average over a reference period through compensating rest days or as an effective weekly limit, and that companies without a 38-hour arrangement on 1 January 2003 were brought to 38 hours effective by law. Art. 19 still reads 40 hours in the archived consolidation. The 2001 Act is not archived and was not read, so the 38-hour figure is unverified here; do not use 40 hours as a weekly limit without it. For PC 124 the 38-hour week on an annual basis through rest days is recorded in lk-68bff9be-2200-4e42-b2a7-06fc1e98d246.",
+    "LR5 improvement 2026-12-11: added the construction derogation of royal decree no. 213, art. 7, § 1 (archived) and the art. 3 exclusions from section 2 of the Labour Act as exceptions; the remaining paragraphs of RD 213 art. 7 and its art. 1 scope are recorded in their own records and not restated here. Negative scenario: a commercial representative (art. 3, § 3, 3°) is outside the art. 19 limits."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "9347d1f5eb24a99125cc6d4671c2d4f55e7cf20ad57922b918898a779c8c7127",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read Labour Act art. 19; the 8 h/40 h limits and the definition of working time as time at the employer's disposal match. It is the base working-time rule for every employer."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",
       "reviewedOn": "2026-12-08",
       "verdict": "OK",
       "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
+    }
+  ],
+  "unresolvedReferences": [
+    {
+      "type": "DEPENDS_ON",
+      "citation": "Act of 10 August 2001 on reconciling employment and quality of life (reduction of the maximum weekly working time to 38 hours from 1 January 2003)",
+      "evidenceIds": ["e7"],
+      "note": "Not archived; reported only by FOD WASO guidance. Archive the Act and record its reduction before using 40 hours as a weekly limit."
     }
   ]
 }

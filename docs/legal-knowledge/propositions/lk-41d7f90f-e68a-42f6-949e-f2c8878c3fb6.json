@@ -145,6 +145,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Cet acte d'adhésion dûment complété, daté et signé doit être envoyé en double exemplaire"
+    },
+    {
+      "id": "e15",
+      "sourceId": "pc124-cao-2014-06-12-working-time-organisation",
+      "sourceSha256": "d41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51",
+      "passageId": "p-b05771bdf817d336a54d6a31",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toetredingsakte van 1 van de onderneming"
+    },
+    {
+      "id": "e16",
+      "sourceId": "pc124-cao-2014-06-12-working-time-organisation",
+      "sourceSha256": "d41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51",
+      "passageId": "p-d8adf89176f884dcb1eed993",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "se fait en double exemplaire, la copie étant"
+    },
+    {
+      "id": "e17",
+      "sourceId": "pc124-cao-2014-06-12-working-time-organisation",
+      "sourceSha256": "d41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51",
+      "passageId": "p-4b41ac51315f844bc06b6c5e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "et/ou le nombre d'heures pour lesquelles l'ouvrier"
+    },
+    {
+      "id": "e18",
+      "sourceId": "pc124-cao-2014-06-12-working-time-organisation",
+      "sourceSha256": "d41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51",
+      "passageId": "p-a0bcdb909fd2de118d0e473e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "interne de 91 heures à 143 heures maximum par"
+    },
+    {
+      "id": "e19",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-121770d601780853e9c32a7a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "overschrijden met meer dan 143 uren."
+    },
+    {
+      "id": "e20",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-b1b2620b0375fa0dd3c87764",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<W 2017-03-05/03, art. 5, 038; Inwerkingtreding : 01-02-2017>"
     }
   ],
   "actor": {
@@ -153,9 +213,33 @@
   },
   "action": {
     "text": "Use the 'adhesion act' form; the employer gives each worker a copy of the completed act, keeps for 8 days a register in which workers may record observations (workers may also send observations to the Social Law Inspection district head, without the worker's name being disclosed), then signs and dates the act, attests the absence of a union delegation and the consultation, attaches the observations register, sends the act in duplicate (original and certified copy) for approval by the Restricted Committee, and undertakes to annex the approved act to the work rules.",
-    "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14"]
+    "evidenceIds": [
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9",
+      "e10",
+      "e11",
+      "e12",
+      "e13",
+      "e14",
+      "e15",
+      "e16"
+    ]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The procedure applies only where the employer adheres to raise from 91 to at most 143 hours a year the number of art. 25 or art. 26 § 1, 3° overtime hours a worker may choose not to recover (Labour Act art. 26bis § 2bis; CAO art. 5 § 1).",
+      "evidenceIds": ["e17"]
+    },
+    {
+      "text": "Until 31 January 2017 it also served to raise the art. 26bis § 1bis internal limit from 91 to at most 143 hours (CAO art. 4); since 1 February 2017 the Labour Act sets that limit at 143 hours.",
+      "evidenceIds": ["e18", "e19", "e20"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -171,19 +255,11 @@
   ],
   "limitations": [
     "Research package rq-ff0462c9bc79f542c754f2e974ac3b60. The source is a PC 124 sectoral collective labour agreement (CAO/CCT), not legislation. PC 124 CAO of 12 June 2014 on modernisation of labour law and working-time organisation, in force 1 January 2014 for an indefinite period (Art. 14 § 1); no royal decree making it generally binding is among the archived sources, so its binding status beyond the signatory organisations and their members was not verified; later amendment of the articles cited (other than Art. 53bis, replaced in 2023) was not verified either. The underlying statutory limits are in Art. 26bis of the Labour Act of 16 March 1971 (see existing proposition lk-55db2d4e-9368-4791-8cbd-e0f22d61e444 on art. 26bis §§ 1bis and 2bis).",
+    "LR5 improvement 2026-12-11: added the trigger (adhesion to raise the § 2bis non-recovery quota; the § 1bis internal-limit purpose ended on 31 January 2017). The dispatch in duplicate of the adhesion act now rests on the Dutch adhesion-act header (e15, same passage p-b05771bdf817d336a54d6a31 as its duplicate wording), CAO art. 8 last paragraph (e16) and the French act header (e14). e12 comes from the header of the Dutch model collective adhesion agreement ('Toetredingsovereenkomst'), which repeats the same duplicate requirement for that form; it is kept as parallel context, not as the act's own wording.",
     "Companies with a union delegation or 50 or more workers use the collective adhesion agreement, which must be signed by representatives of each union sitting in PC 124 and represented in the delegation, or without delegation by at least two most representative unions (passages p-7cdb9f4de95145b93fd784c5, p-1ea7b62f1009932c1e6584c8, read but not separately proposed). The same structure in the 2005 agreement is in existing propositions lk-d445b94b-bfe1-4c69-9563-b626e44319d0 and lk-fea31cde-b1f1-4c21-9ec0-2116db9b1c99. Personal data fields of the form are not reproduced.",
     "Research proposition only: not legal advice and no executable rule. Empty arrays do not establish that no conditions, exceptions, timing or quantities exist."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "53ac9a43bfd30cdf71dc23c9b9e3de13138201821298e6e08e01530f2ae02a4e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 7 § 2 and Art. 8 and the annexed adhesion-act form of the PC 124 working-time CAO of 12 June 2014 support the procedure for companies without union delegation and under 50 workers. It is a procedure a small PC 124 company follows itself."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

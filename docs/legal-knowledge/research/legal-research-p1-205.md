@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-dbb801d7cfbeaf0c82ddba49`
+Batch identity: `rb-84729a15c5e644e3279f464e`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-7cd7f389829af569b33a2bdc8adfd9de
 
@@ -34,6 +34,18 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-6374c595e21effb1d7fd85b1`
 - `p-a8107d617e106002a349e1f7`
 - `p-7c453b01514b3258112d047c`
+
+## rq-536e9ab4a7414545c2ad375252d39a0b
+
+- Source: [pc124-application-procedures-binding-royal-decree-2024-01-24](../generated/sources/pc124-application-procedures-binding-royal-decree-2024-01-24.md)
+- Archived SHA-256: `0c65c2efc828495bc7ea76f284ef1e04e369757c7ebd0c0a5ad617eda4afae23`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 5
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4154de5d102eac97d054eaf8`
+- `p-ee6e8f921b80fefa6af00ac1`
 
 ## rq-b08521f3019ce3eebcf54173ef408ec2
 
@@ -138,24 +150,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-900787966aa7950a03cad0ec`
 - `p-be58673b2d21295ed5eb888a`
 - `p-cf93a8d426df4a629ab9b45f`
-
-## rq-e5c2acb6fb419bc490779f9f93dbe1b4
-
-- Source: [pc124-cao-2016-02-11-travel-baremas](../generated/sources/pc124-cao-2016-02-11-travel-baremas.md)
-- Archived SHA-256: `8fa826c0804b9a7a987be6b1ad122f252fcb1784b96e04142b19ffda81e215ae`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 11; candidate signals: 32
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-92c5224ff56643e9da7c8f5c`
-- `p-9b9e9ab7b1f1726c8ca23618`
-- `p-d75b395b1f6d6ae1e89a6564`
-- `p-be0b0d189a43f90eb4d943e2`
-- `p-b26359d1e0bee6d0f90fb47f`
-- `p-811ba7ea6c41752e80a5e650`
-- `p-b7704c86aba928f90ec8e71d`
-- `p-84614d4af723355d0982a4a5`
-- `p-2a03dae56bd7061af2337cd9`
-- `p-86d305abe093f1e32819176b`
-- `p-43590ab32dedf5f2cbe14261`

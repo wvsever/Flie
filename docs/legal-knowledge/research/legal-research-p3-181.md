@@ -2,12 +2,42 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-fc059c6380c999cc8400c25b`
+Batch identity: `rb-b6722df7254102ac76b76d23`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-1de4472db45a5ebbf2db7921bea774e3
+
+- Source: [criminal-code-harmonisation-act-ii-2026-03-30](../generated/sources/criminal-code-harmonisation-act-ii-2026-03-30.md)
+- Archived SHA-256: `909496c93337aae110aba5424aaeb94ac41edfb21f47fff825954dae7ca00873`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 46
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f5c8db50359577e081477444`
+- `p-a28b54029d17e0fe6bbccb82`
+- `p-f259004ffb8bbee311b30b4e`
+- `p-2d921d85c4fec14997618d3d`
+- `p-8a81a4db8743b886103d79b9`
+- `p-c0c49ba1d1d224824729bafb`
+- `p-af2fb612deac208bd95344a2`
+- `p-ae143e0b08598b8b5bcab026`
+- `p-53913df8e0c6512f591f2164`
+- `p-633063723ba6d5d5f33aff74`
+- `p-3090683fcb666b4f7e491c75`
+- `p-e0ac523ef9567bea4f9fae83`
+- `p-8bf4eb6b0f487e1f027d802d`
+- `p-111bae0216180d8249596023`
+- `p-2fe7993c880956a062b21220`
+- `p-84254d3e408788d63ab7ab26`
+- `p-7ed33eeea9e744fc0e987f46`
+- `p-09584256d57fff6f98c6b3db`
+- `p-838f7e5e7108db5c862486bc`
+- `p-f613b8a2916ba29590377523`
 
 ## rq-0dfc23607d1972d8bd272392371e34a3
 
@@ -232,33 +262,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-5e84a9652b7c6c847bc0e792`
 - `p-2e5328c59f8f06bae25f1969`
 - `p-f62dd5f237fef6b71e24955a`
-
-## rq-ed50fc6e42bfa020859f3b2dee87921d
-
-- Source: [economic-growth-social-cohesion-act-2018-03-26](../generated/sources/economic-growth-social-cohesion-act-2018-03-26.md)
-- Archived SHA-256: `edbd6fb55bc6c3128d8fe88e855a64d31372bc965cb89a9ddca6fc74b7a253c5`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-77d83d89d3dc4a08435b5119`
-- `p-1b25b90d1258e5d3587f765d`
-- `p-535380cf836f40542f18fb7f`
-- `p-8b4a36d7c3eb7a9a3e5d28f0`
-- `p-2c3fe24460b60abb9abbb00e`
-- `p-4ebe05074c434e7da427f0cd`
-- `p-df226a4c986cf4fa16b35d6c`
-- `p-ab91c856d49407c0d91b6dc6`
-- `p-67af8ed3d984aede9cc901df`
-- `p-d8d546bd680d8aafc2c160a2`
-- `p-e9edfde2f38ddf66f2c2b989`
-- `p-77d0182c245915bd45116c72`
-- `p-7bbf70c0f0f3f72eac32789c`
-- `p-96ff5384e8ac01fdb5dfaba0`
-- `p-db516e66b3484fe9fee5d082`
-- `p-9636bc5cede73eca70d37a92`
-- `p-86b2bc9865de31435e8bcee6`
-- `p-650d1ab5c38d49b1f0b430df`
-- `p-058ff0d6213479f096fb8d16`
-- `p-db295528763277508bf7059b`

@@ -2,309 +2,300 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-aa9c80eed8c18c47a2cf2e96`
+Batch identity: `rb-13184c2d0e71b5bfe915d4e9`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Other sources not yet mapped to a relevance group.
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-97c5dce6c548621e87de90e2d1ea3f4e
+## rq-a4a1fd1c08469a751fc2b6546f287a5c
 
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-db260959f43be39e7be0cdc2`
-- `p-db697dacde4efe2787cd5218`
-- `p-d25667a64c3602c4224bfd9b`
-- `p-1acb6b248a1525031e86d2d3`
-- `p-42f8f935f12155e647319be3`
-- `p-4a992379b1971aae88e20e0e`
-- `p-9cf57ac58453dd685105b4dd`
-- `p-66413014e71ed470a918ff02`
-- `p-26502a24a3874a114ccd11e7`
-- `p-af13c18077429c4e8de2b92e`
-- `p-55866ff141898adac3792e89`
-- `p-6de1a1bab5acaeb6921b3b5e`
-- `p-942998189e37c30017b745ab`
-- `p-5b15fba4d964e935105d3f17`
-- `p-b258fad3a5d1771fab64c33e`
-- `p-8ed45bd23d0fab3e01551f27`
-- `p-fa3dc29648fa49e05422fdb3`
-- `p-741bee9485d5189fe275f3c2`
-- `p-929d344f08ecac42ddcbe819`
-- `p-9b1f0898cfb2c646ef8b7ffe`
-
-## rq-a6732623d2abc131e54c0510a485412b
-
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-39add91dd2030cd10e59113f`
-- `p-a90a250f6ea0cc3ac28cea63`
-- `p-4bd726b16c4f3dbc12667749`
-- `p-1d2558ae76699ad346bdc527`
-- `p-c2ea7393d04b2133c977c6f4`
-- `p-5e28e4a577c6557075575272`
-- `p-487685132b949e472e727dbe`
-- `p-94f814a658c4f4df516d1842`
-- `p-50e0fa0bd64725d2e80cf2e0`
-- `p-e289b33a3d2157710362f71b`
-- `p-ae43c59ffb51d59e57573a27`
-- `p-d9a71445c52d823cd68dd69b`
-- `p-687db615fe2675213043162b`
-- `p-172e599754ccdf1cddf4dfcf`
-- `p-34eadde472cf500608afb3f6`
-- `p-3ea3569e972962e2f037330d`
-- `p-f204a1329d915e469f2f9fd6`
-- `p-4fd4674361fc96704e695d59`
-- `p-e9785971cbe2a4d6b0f4077d`
-- `p-b6e41a5e311b35485544a4f3`
-
-## rq-bfc74837b5cdf282d678a2d688899054
-
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 25
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-12e1f92e80b38220d6ea8c34`
-- `p-20a39604ccef7961ddbcd6e7`
-- `p-3270f9fa1ed8e14886d51740`
-- `p-b8856bd2f1a53bcc62c0635f`
-- `p-6149d2ff2fb486735b6ede00`
-- `p-dc80abac70e540e6898946e5`
-- `p-dde053f5f13e09863228627c`
-- `p-a746616cc4b06b106965a27a`
-- `p-f8a4498b7bca8b3d441ee766`
-- `p-f77970407ea4fa927b94b508`
-- `p-341cd21b4a2c06fe6aa81cbe`
-- `p-21c861d198262303ded88619`
-- `p-d187c5c1e6a563da3de7ff79`
-- `p-9964a4b207a237e3ebf9a09c`
-- `p-a8a1f241ea4e1eaf65694e5b`
-- `p-d3ae3179ffdec0c3a4e1bc4f`
-- `p-f36273ff1c489b5c5036ddc4`
-- `p-4ce3416b6d09ea3be4a3b326`
-- `p-d4726f103123bd1da793d0b6`
-- `p-240e744ff41079976545a378`
-
-## rq-9c26798ab1b2e045690af705ef3b32a9
-
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e4d9bd7e2c655d70ad30c1d7`
-- `p-494aa44ddf699bfbdf91b9bd`
-- `p-b8a1d4595c81f9e5229aa6db`
-- `p-a589aa67e012531236e984ab`
-- `p-0b01cc0926f46c8782f42566`
-- `p-0672967e70c8bfa4f3db636b`
-- `p-bdd21774571fd17ab474da53`
-- `p-415b4264dc66624d3d2c2580`
-- `p-f2a38b7c8911a652b1185af3`
-- `p-e74c3fd4b5348c9c5dedc6e4`
-- `p-556eacb58084f0a07535824c`
-- `p-06ecb33860cd5dff2aa6a0fd`
-- `p-c9556c17a4c50b5e0f3a906f`
-- `p-4ad2dca9d8877db0c8c01974`
-- `p-c44262d395d60ef144206f93`
-- `p-8180936a41879e0fe3bf2a55`
-- `p-3da00edcf13412b7c76d5f12`
-- `p-697a9dddf5ec9b4132bf6658`
-- `p-c06afc614f96b8d43b69b968`
-- `p-112af00335ee1e03b1973741`
-
-## rq-926a5c857d08df18f220d5ccffc43c99
-
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-852e213b4320431a2a2c5944`
-- `p-43105324c0c3d02e683aa685`
-- `p-b482741b3596f510b7a076f1`
-- `p-a6fb88557957a66ebcd5b192`
-- `p-19d18b624f06790c5e5334c1`
-- `p-86d7bf2226406e8feff18774`
-- `p-557e916dd3e0383de1ad250e`
-- `p-efc6b6e86579bd571d4d21ea`
-- `p-454c2c71d9015c84d367164f`
-- `p-0159236c57124933ce3c5d94`
-- `p-b205eab323486e0574e55d61`
-- `p-5827df30e507817e7d6a4213`
-- `p-1eb63a98e9e62e2210055438`
-- `p-5f1b8d35fb95a29a7a3c5b52`
-- `p-d941d9e77a45446330edd96f`
-- `p-d47c80ee58af63e8a09ab342`
-- `p-a1908d6371a1663cb4aa520f`
-- `p-ee3d226854b1345773a230f9`
-- `p-a023018d258eeea48c786b18`
-- `p-8a0df3af80a7d63b1285fb5a`
-
-## rq-6978f2f6c4457387fe1fc8ac7abaeed4
-
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2a3690b7d56b175417f7f4c1`
-- `p-138b7e22e7155a32cdb472a1`
-- `p-7cd91519e834039d850210c1`
-- `p-3c6d65b8040fe49c9f8755e1`
-- `p-4d99218a0a9da99147945121`
-- `p-6065825b37178c1bafbb6a91`
-- `p-ec9a2bf62cc174defb7d7ba7`
-- `p-d4d4de27c5f1ed815e41a460`
-- `p-a9868b6a55a93609c886892a`
-- `p-aff746bfeeb61249a36c0757`
-- `p-d3458e4b33b9d2c17f87b301`
-- `p-57d277d165d6177de71b320b`
-- `p-13232ad58f346a03cd5ff5f9`
-- `p-162e6eb933f0e33f29b108e8`
-- `p-d7698fce834dd9cdeffb6fb0`
-- `p-c06f2da37d098c7ede936fe1`
-- `p-bc2110dce209c20b774cdd84`
-- `p-314ed09b0fbfde2283b16a05`
-- `p-31a973c9e72e40d9ca31fcf4`
-- `p-e4e4de651e7377a5162a3857`
-
-## rq-97dd9865af825ab82a95f44566f32fe5
-
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a66626bc6c3652d59deb7f41`
-- `p-2348fa6368065326cdfd8ab3`
-- `p-9fc7bfb4a8241f664490a6e8`
-- `p-fa0956736f6474611193f263`
-- `p-12703216d2bf5ded4d3085c1`
-- `p-7923d6aeb273b60de8512010`
-- `p-ab7dfab3f8588cffc5cf74d9`
-- `p-7991e58eb1835e5af998ab0a`
-- `p-0302089fb67d5cb32c1a2860`
-- `p-60004b4376d011184796e29f`
-- `p-12be9bed153edda7966a50e7`
-- `p-75f8d30437954f6f696d9490`
-- `p-955adf5be69eda4db431bd2e`
-- `p-92297af56f6a9de434843353`
-- `p-d25fa77f5174f4d7b4e6120a`
-- `p-fcf5432c73b10e3519d0e303`
-- `p-1ea60bd2246cc28397b25d4e`
-- `p-9a1843a693dec175cc9e39f7`
-- `p-6ccdf693dea4255f7607478c`
-- `p-b8a3651f28fa4c98173ffdd8`
-
-## rq-75338c98975b71a203c5b6f4e5b221ff
-
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 58
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-7c333912079a811d41d9dc90`
-- `p-5c71c3ed0614d5cde6dfcfe2`
-- `p-8c3bcd9853159b69ff035971`
-- `p-3dd5a7284e177e2538fd6394`
-- `p-e818ce7d6faf14975fb945ca`
-- `p-cd2ce4b113a26cd660dea7f9`
-- `p-1d15e8ec327a9d1c98dbaf70`
-- `p-cad3dfffae95adeed5b42f05`
-- `p-07d536b3bb929386bf2558f1`
-- `p-bd785c180b35eab9d944c15c`
-- `p-c85f14f18db3f8079f9dc1af`
-- `p-583ba1015715499d4d646d41`
-- `p-b6f7d9707e8a597e1edc0797`
-- `p-9fd400219c81a320714f607f`
-- `p-b25e79a6840020a567f0d10e`
-- `p-5a1385c7b501951f55063221`
-- `p-24a26d38ed537446264183af`
-- `p-4c6dbde530a8a79044c8a1b8`
-- `p-9286c33a8680af9fd3e6fa7c`
-- `p-35243da087c44dfc4fadc394`
-
-## rq-8744e7802201552c4a61c7e33bcd119a
-
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 72
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f26fa07523033599666a309e`
-- `p-76844d8bf05af0d3bbf6562e`
-- `p-93503e7947e40d6787be6e31`
-- `p-12182098d69d692d14af9e30`
-- `p-15c409319d1dd23605facc50`
-- `p-99df6907daac8667854cbdd0`
-- `p-f87c9457bcdbfb07624e2c33`
-- `p-51bc61337aaee213d82e9cdd`
-- `p-65a622f9dccca55abce32192`
-- `p-6f74156ec8dc1ace57f5195e`
-- `p-bf3ac9baf1bcf1911275ac6e`
-- `p-43437d7c1e7b32e8804c725c`
-- `p-528ca274efdfb91ac8a0037e`
-- `p-fd178602442029f3330ed98d`
-- `p-46531f8f325c67eea90bdabf`
-- `p-e433a7cb56a36e61fe565eca`
-- `p-4b1e90667525a26a7254078b`
-- `p-72d5bf099c0f96a304ffc1ca`
-- `p-7a9790b163789fe144dd3341`
-- `p-62610de06e753160174a7aba`
+- `p-32a7d7f47ac1db108841b13b`
+- `p-88938bc5493e6c11dfa3a957`
+- `p-d097df2c03bb6e39cd5611a7`
+- `p-87f9085f68bdded4c78ce020`
+- `p-015943d56e7eb6e51d9b78a0`
+- `p-d70e2c4f3f3d7888cf87067c`
+- `p-26f7a984d3ec4cadad483b9b`
+- `p-d92dfb3f9650b7093e392304`
+- `p-cc8b93609d8f8ffdc2d8f20b`
+- `p-270f8ea4217b0f3605ca364b`
+- `p-31faab088b8cab4afdf789dd`
+- `p-72dd223b6f35b6b9ad135d39`
+- `p-ccfe9bc18d1019f947162e0d`
+- `p-3b9f7bbdb1458bb3af7b1901`
+- `p-29ef0c19b65e3e9b256bc781`
+- `p-5abb4b2a3603395cba2b8fc8`
+- `p-2ad6debf5bcd21b908aa0114`
+- `p-d1690563da67b87e7c55f871`
+- `p-5571df07ee522560804aff40`
+- `p-3849a3f2a114cd21a2e42366`
 
-## rq-269748b2aec04dc80431ea527ea4b39b
+## rq-d3c71c4dd0ed22514f520fea34eef854
 
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 61
+- Passages: 20; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f9a8172999a0d1cddaac2133`
-- `p-4f0c9a45936a61a00fa51590`
-- `p-5a34077618d84e0a04219849`
-- `p-8f45d1fd694721a69715e5ad`
-- `p-4aeb610cdf3f2c44595e8652`
-- `p-49960260c250d0ca8c213f71`
-- `p-0464c726fcf81b0716f83604`
-- `p-f8254e8ed8b4ffa90e22eea5`
-- `p-53198dd8b1c41698de606c97`
-- `p-5526c814dc68f838385a6382`
-- `p-f77bd674bd1a53d68449622e`
-- `p-46a5c1b0f902d3cba8426fd0`
-- `p-fe65b00f358a7d6974c23675`
-- `p-4f09837a9446d239b5d4f03d`
-- `p-be067510be6945e43bd7a8b6`
-- `p-34f7cbb428893a22de80afe6`
-- `p-58daba403c8df59511fc5588`
-- `p-991c1a81333dc50a038265b0`
-- `p-1e696deb641f4d3168b8f78e`
-- `p-e9a1194891643e35615da767`
+- `p-f201ecc152eaffea11dff780`
+- `p-85f8b5a1c6c243d77835434a`
+- `p-4d9c9680aa945c79407d396f`
+- `p-28478ae470cbca4c0df7f06e`
+- `p-ff4645207012149b53018e3f`
+- `p-20de0614df83e6d6cf8e41b5`
+- `p-019a3a8e7ba3d782757e1fb1`
+- `p-491ae62c6d207e06690846e8`
+- `p-a7f9e4b777ec13681b469a7e`
+- `p-44b44eaafc19f6fd93408759`
+- `p-545d8d19f84614bdc404694b`
+- `p-5b6e365e74f5e6fa76891d92`
+- `p-1fc45fb54cad7218667d64e8`
+- `p-322ff0bdb69faae73bfcf838`
+- `p-a8eb926916ec770f76bdb5e2`
+- `p-db861911aab2168755c67aa6`
+- `p-600b21be9e0cde84f35824b2`
+- `p-87a56c9888ec07dd9d6fe180`
+- `p-d6050d20286c58a5e424329e`
+- `p-0f99122a3e4d5cd9012ea5b1`
+
+## rq-0e008b78551708658bd95e09246c3c54
+
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 78
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-78824fd5030b788724c76c5b`
+- `p-fa0b12a5174ba6e9644934b3`
+- `p-112cfdf5acd129f1712e2e93`
+- `p-42a8796a749adb50f1caf78c`
+- `p-718c676cf36246d510e74d7e`
+- `p-1461c6d88e18e399860cdefc`
+- `p-12dc57c09f602c5a1a7241e9`
+- `p-2e10e37a1372418429e5319d`
+- `p-71bd655291a1be27c6859897`
+- `p-2d04e4579fee00877794b469`
+- `p-4861679ca489f6cc9e523c0d`
+- `p-7c6cf0a50820448a83a5076d`
+- `p-e4da61b6b4d3c5959faddbb8`
+- `p-3815300a8a90a45e168ec23e`
+- `p-2dafb1db06755cb0475442da`
+- `p-6c44505aec725d6d3562e149`
+- `p-45776acafec654ab22671498`
+- `p-30fd0d6dea651245226b3d32`
+- `p-fc588cb23c25d8a350063115`
+- `p-6f856272376a1c8dc5cb33d6`
+
+## rq-a921bec61cb1c3f4429ca242c1adecba
+
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 70
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1b3bf243f1ae52794c910580`
+- `p-03d9846648525898611c7d87`
+- `p-76eeb6c15751c6ef4842ae7e`
+- `p-6c187545dd93cd5c10cf2df6`
+- `p-16fe55d4bb2d29ca1250f8e6`
+- `p-e34dcfad84d35c29d31a06c9`
+- `p-fa0657952a4ca7b6d035b2db`
+- `p-44c7acdee34f0f7ddfdd71a2`
+- `p-a5e817b4ea849971ca88f2e6`
+- `p-c344be255c1c5a2ea0e05479`
+- `p-0973201136c62e1d83a64401`
+- `p-d877b6b1e7165d0245c1d369`
+- `p-7d2bac8d4670c0ae78ace2a3`
+- `p-016af7c7e082de1abcb486a2`
+- `p-575146017f9e4993246b8ae1`
+- `p-b24408a7b2a40a0dd5e7cc30`
+- `p-bed30d35790b099eb80e82d2`
+- `p-9f20cffa92d4df00ff863f1d`
+- `p-76dddf9ca05656e259ca5330`
+- `p-503d79e39cbbb3b8691a1a39`
+
+## rq-61f3c3be04d6f825bef0caf4d2ee97f7
+
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 59
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6f882a81cfa33825452547d2`
+- `p-a4bc95ceaf3eb18978468ae5`
+- `p-c64628f1143318c09c5258ff`
+- `p-0553a9462b1f203783b175aa`
+- `p-0fd7ee2bfa3d75964dd20bb7`
+- `p-8be76116665c06361e9eb03e`
+- `p-189d5e1f8068f72685d4c5a9`
+- `p-ee8f6d2fef3e86134122d951`
+- `p-5408469b8d888fd42e73b78b`
+- `p-b4344b2d06017caee7315236`
+- `p-e6b811986a7ef9dae11fe591`
+- `p-fa7f96e192437acc6e747460`
+- `p-0a3bfefa94d310cb189db6a6`
+- `p-075b5289e232e15b767274e1`
+- `p-2cd586a4961293379704bc98`
+- `p-2bbf1aea8bb6766bb9b6045b`
+- `p-15556af89a84f64fb00835ff`
+- `p-2d1130a48b4c32b8a172b9b6`
+- `p-e1e995d7006dd268e48fe2e6`
+- `p-31bcff0faeb42b453c0b4e54`
+
+## rq-a48b9a5b55ff660c93ca6e2968f92076
+
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 65
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d324e30eca8d37c882366fb5`
+- `p-402deeea1048e238185ee052`
+- `p-1d8c6a5b08c67f1c15425dc0`
+- `p-e2e7ff8c18d05d5b32331080`
+- `p-dcf742a2b77fa5308edac551`
+- `p-79f7e38752aa157462b5eb7d`
+- `p-7569b027a26ac4150102c1ae`
+- `p-0dd463f0120272b1dfe7f1a7`
+- `p-5b27c11f0fb71ca7264c7022`
+- `p-23c0611a2e91eb23781ba793`
+- `p-501ab1bc4fefae65ba4d38ee`
+- `p-e75cc4a0a2b70e17ef927855`
+- `p-4c0750b0d082cb4a275be512`
+- `p-15d594cdfe8d0a392bb682a6`
+- `p-287e47bfcc37d21a2269ffcb`
+- `p-424a0b10f5b4db19f2c02fca`
+- `p-582b13def767a13ff49c6dae`
+- `p-5b41a608324e58026c931495`
+- `p-37872ca373b2be3d79805940`
+- `p-fdd9082aea50a813b9348a49`
+
+## rq-c240bdd364663da0b088a603d7bca9e4
+
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 73
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bf8d395a30c85e103b7761c5`
+- `p-ccb9c2a354bb2abedaedc3ca`
+- `p-bc0c7843985e5bbd4e158b10`
+- `p-efbd4b6b145e2f0ce1ec91c7`
+- `p-a31cc25c5f0e5d4fbe8612c7`
+- `p-338c6dd9db91d733e2eec47f`
+- `p-fe1b30d6895687ab32aabbc9`
+- `p-06baad0c3c6ebea4e2e75deb`
+- `p-f776768141c64d14336323a7`
+- `p-9022fb67456f2b9258820434`
+- `p-50cc97adcd9f053fa79c749d`
+- `p-9aaa181e67a27762b4430ca2`
+- `p-0cf28ebc8889a501e04da68d`
+- `p-fb05d2a6f743b9ea4cb6a703`
+- `p-b89fc7c20c41174f249aaf4c`
+- `p-c883f5df5a4fae34dc3506f4`
+- `p-c358e66028f8353ac93babb7`
+- `p-d78e8a138f4b0df812e52121`
+- `p-c9ec86b770df34ad232068f9`
+- `p-b6e85099b6c0795f533ac277`
+
+## rq-ddb60c3768480a04537128eba8dd62af
+
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 54
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a67f8896df281dafbd8b0e6e`
+- `p-615d05c400ff24dcafaba010`
+- `p-80076d0281168aa34cf14a27`
+- `p-54c63e3ded5fb93c69eb2c36`
+- `p-c615fd84e73114a9be278f41`
+- `p-3f13b9468eefb528f3ad6afe`
+- `p-9db52a2e79e2bc4976401f04`
+- `p-70a7440ca5d3c5e321642c35`
+- `p-c812400a81a5dd18583392c3`
+- `p-2b9a21242c67ed3f49f19d9c`
+- `p-07cd0c4fbf4e0f2d08648081`
+- `p-f9b1165dc7278a1909a9f744`
+- `p-e664579534c36761d5be7008`
+- `p-fb1593f177596ba819f4c7ae`
+- `p-9861b1587b7769ee8e379fd1`
+- `p-6d45411ad15462390d997621`
+- `p-e6afef334b895f7caf2a731e`
+- `p-45f099c9eb48ccaf84b91d20`
+- `p-833db918a04cc773fecb2a16`
+- `p-3ee4421ba5fac35245d45e0c`
+
+## rq-e1e88835252284cd2396ca3d019cbde2
+
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 45
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-785984b1895761f3d609b869`
+- `p-d28481d7ccdf1c21730388c4`
+- `p-2c1ba44047710054686c408e`
+- `p-3090c6b2b996156a173080d3`
+- `p-d3f320826640b2cbc4ca73c8`
+- `p-ad973ec6cc4bc85cd2f8cf64`
+- `p-fc37b4cea6c285f258508470`
+- `p-68736da51733f299508467f6`
+- `p-2d1d3a489df37cb7bcde910e`
+- `p-cb2a43e6ef68ac39095b50fd`
+- `p-d249888148f27d26547c1245`
+- `p-1649a9e0a0d01f93ef7e1834`
+- `p-4d8f7d0f650e86f284e9ba9a`
+- `p-ee6cb4e41cd0e050668830d4`
+- `p-7a33fdbb94f22d3e73f3c446`
+- `p-6ebf657ff7ac2c5ad9fdae6e`
+- `p-dafda8f74675beca6863385d`
+- `p-b0485aec56c950cb7afe6405`
+- `p-332fa302f07d33aa1f64e8b8`
+- `p-3aa9177807703f4fdb377be1`
+
+## rq-e2bed9072871512c6e1dc1af68605aee
+
+- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
+- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 11; candidate signals: 39
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4a3844732e76b9b670393a1f`
+- `p-4648a5fc3e23c0c487684c6a`
+- `p-f5d265e8dfb6f963c1770f84`
+- `p-3aa2244d3e560068f22fbee6`
+- `p-b39e43c5eb68890b78f47246`
+- `p-8af2e9d6158746222802da18`
+- `p-c5cafa738e3c9c6b0e5ffedd`
+- `p-84a43c00be0b8d36e171048a`
+- `p-971758c8c3bc05089ccbd6b7`
+- `p-6e58f63df91c0c84d6d34c3d`
+- `p-10ae8ffa060078cfd31ac080`

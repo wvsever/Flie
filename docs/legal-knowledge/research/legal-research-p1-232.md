@@ -2,299 +2,278 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-6a901ee581d03f1c642bb735`
+Batch identity: `rb-33222e73feb2c2c99de4b3d6`
 Packages: 10. Research priority: Actionable signals.
 
-Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
+Product relevance: Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-14ddc61ad0e7c666a8dc6ca6899b67be
+## rq-50ff2876f912b1df387ccf5560df46e9
 
-- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
-- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 117
+- Passages: 20; candidate signals: 164
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-610720b4d57c30d72b82a38e`
-- `p-3b6513a5e0925090ce5bd027`
-- `p-cecabcc2d428b2918d6c6e24`
-- `p-b33b65a6a076c071d0bdb5a9`
-- `p-91b51c77b0c6bdd0959fdd8d`
-- `p-a193efda1516920d8ea127b6`
-- `p-5d64b16532ea48d4b5e2491b`
-- `p-e1ee2944471bd286fe591cb8`
-- `p-a0bb6e298490ec10274ef2e8`
-- `p-c6cc974153227a60590d89f5`
-- `p-52cb59d0500912c9d27441e1`
-- `p-59c84c14522281fe9d5f0686`
-- `p-73b882e453244eb37889567a`
-- `p-70b398538e738a7c3f4aad18`
-- `p-b92985bc30ec3fee3a345a49`
-- `p-36a8e3fb9b131b70d830eb44`
-- `p-6d14894ca6266fd3fffa91e3`
-- `p-444bb8acdcc9ffa93fe74e0e`
-- `p-1976b6ac703377397ec01e71`
-- `p-c1ba43a9bdbfb0343c19a1df`
+- `p-18315a9d38ec563a14c6cce9`
+- `p-5be9e84df7c14f5133f345e5`
+- `p-a8e2b365feceea6a99c3a989`
+- `p-d6c97716347958a818b4ba23`
+- `p-c475b9bd35deb839377c123b`
+- `p-b614ed3c8cf474911672b977`
+- `p-ebe8c0005b9e63c6c9a1811a`
+- `p-a2601d600859b25e300a07cb`
+- `p-1b6725f865ad75ce7425a7ce`
+- `p-4eafb79256cd250c51c4a1e6`
+- `p-1bb2ba761671c26dd1c378ef`
+- `p-ca555684adecc93e064c7f92`
+- `p-cd4c8f5d6b6504c053e04e7a`
+- `p-c702b10c55a0afa23ef8b7c3`
+- `p-64d82785cbe2da19f1d42a3b`
+- `p-b40a19617cd7c1c65ba0300b`
+- `p-bb6105403acf2a746cd4e779`
+- `p-fece4ca75ea531e5a8668d9b`
+- `p-f0d4a83ef2763a0241efc60f`
+- `p-fcefffd559589fad9729569b`
 
-## rq-c641dfded237a8dfe8a2fb17eaf6c4b8
+## rq-085d3026f5353dc4cdfc7bfe1473e84e
 
-- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
-- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
+- Source: [public-procurement-award-royal-decree-2017-04-18](../generated/sources/public-procurement-award-royal-decree-2017-04-18.md)
+- Archived SHA-256: `dedd04856ab41cfd5463b2e794ceb1792140e6566bd33e60c8f6d62b1535be1d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 75
+- Passages: 13; candidate signals: 182
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-eb89c5af90e363d494e8d44d`
-- `p-c031897f715650d65936ccb7`
-- `p-b192a2a9c7e444162026b30e`
-- `p-c06041d631c15369282f74f1`
-- `p-2ee7621092e3d58901512886`
-- `p-77dad5dfec40190ca51cfff3`
-- `p-c4b2498f9fabed5947822396`
-- `p-e46e781f1d3455a8aa8ac86e`
-- `p-20ef543b96aaaab8a8833d2a`
-- `p-2329a5fcd33530f650f816bc`
-- `p-1287ab548558919ca61ba419`
-- `p-2c012adc2e18e6b77bdc35f7`
-- `p-f8879df518cced9758bd4ee2`
-- `p-3c286137673e7ce9aad7377f`
-- `p-f4f7bf5045a5773e5bb19f1f`
-- `p-278f5ccfd22df2c1ff72879a`
-- `p-c01f83d4a916b37a591e79dd`
-- `p-c8ac453d70489963295e8dbe`
-- `p-870dce0578711fc3ac77d594`
-- `p-3d517999403e87f817b438e8`
+- `p-28e9064e514bc645a08ab919`
+- `p-5e7f2f0f5d522d1270bbcb18`
+- `p-e9b234809943840dc9bb03e8`
+- `p-cb0c3d201e27b7a33de6e56a`
+- `p-cbb4b0084d51c933a32ba25e`
+- `p-83473d43d2b2a1d639b3e0d0`
+- `p-9924dc815840593953f2e8cd`
+- `p-e0579ad64c1fe036f7763e6e`
+- `p-9704f416f878e65539faca5a`
+- `p-9681ab174eb7bffc48ac8d7b`
+- `p-caded5b9380ff66af53f36c0`
+- `p-51a66b0c172ab07a94019e11`
+- `p-fced056e77ccbbf469792140`
 
-## rq-9f782056a4f94ea79abdedafa48c4854
+## rq-75f66336b38e7f6a2f5fbd640c76dca6
 
-- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
-- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
+- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
+- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 143
+- Passages: 20; candidate signals: 69
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c55d72538cef1e41f11ff68a`
-- `p-9219c6f2ee0f336c0fe47203`
-- `p-e0af483af3a491ba3a246108`
-- `p-23d30ae2ca6dc6084c8739d3`
-- `p-529e823b232e363c7702c7fc`
-- `p-74d8b9a66f4b1e4da3b546a0`
-- `p-100b7d16f276ffb2d6c97618`
-- `p-353ad318ce8ac25f0782d2c7`
-- `p-20f55e18a632ed7c2fcca099`
-- `p-9bf6b59ee12861e95297dba9`
-- `p-6d83a0969371877c13d1a683`
-- `p-555b9abb4f48bd7dc423382c`
-- `p-7ca9b102f9a6ecf9b1b770b9`
-- `p-d9bd4f7f7419c90606dc92fe`
-- `p-2c972ecaeb66acbb7fb99de4`
-- `p-7cbd9d625351f768bcea2bd0`
-- `p-c56236fd9dc252e9990eb378`
-- `p-30883be927babb42a8cc6025`
-- `p-56b7cbab38110139f782ed29`
-- `p-bbf159f360851b771cf7c1c7`
+- `p-4af69c78bee4661e3df7ce48`
+- `p-783576daa5bbc0856eb6676e`
+- `p-5560de89bc2d2047607af407`
+- `p-7387ce54f796274566c9a4df`
+- `p-7163759837fe3b5f92712652`
+- `p-0770f3aaedc690a5a332833c`
+- `p-363b40e16618ec55fa0e13ae`
+- `p-f90b81583675acf95b6e1a00`
+- `p-c633362940eac83a61fa3e6b`
+- `p-7390dd4cfc0206cfeac95122`
+- `p-4babf2cd3aa773041fcd2070`
+- `p-9f4e960574bb089b9e4d21a3`
+- `p-54104575a21887c97063b32e`
+- `p-dd406d8caf0f99b4c95d74a5`
+- `p-9a4a0491627ebeed5c7032e5`
+- `p-0862834290aa1e5a5f53e869`
+- `p-966a8d4a4b80558e7af1d3a9`
+- `p-5aadd2711c180665c80f2f58`
+- `p-01cf0e8eb383f6d0af1c6874`
+- `p-69dfc175c47ed0e19b27cfda`
 
-## rq-ffd988b698a1c5fc404a574a9760fe80
+## rq-7fb24b39c1f20c846bcb3730a1cd8f72
 
-- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
-- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
+- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
+- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 114
+- Passages: 20; candidate signals: 120
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e6222187308a8a95d0fd257c`
-- `p-c34487626cfb283770a63a82`
-- `p-8fead4e2c1c39e48d9514416`
-- `p-795626c15c38039dd0d42ee1`
-- `p-51effa647c39925db3abd6f7`
-- `p-9161df147126e109d52338cb`
-- `p-1103ee46b983d72780b5c09f`
-- `p-e3d9829e87ffd426d203a5f6`
-- `p-6de86b57f4ee34f33da4e0c9`
-- `p-a32a084736e04aa923b1a8b7`
-- `p-2867904ef883e9e26d95b65c`
-- `p-89e6699c5a3e8805bbe7e7b1`
-- `p-6827b7a253989c0d6474dc8f`
-- `p-71f763d6c04e3b9369a2c3bd`
-- `p-85787c64a50bcf7bc70888d1`
-- `p-5f57be630f1d0698a124daa2`
-- `p-ec479d6c6328a2992d32899c`
-- `p-fe1955108f4878ac02636ed6`
-- `p-10604cb1f7b0863c6d745f16`
-- `p-6f642ec9dd6fa95fc124632c`
+- `p-d96eb23e0adcef0f4f732501`
+- `p-6ad8fb36d792d1fcdab4c5b9`
+- `p-d1a8d1b0f5cc9ef77638ece6`
+- `p-bbf5be4ac130040ff37f28fb`
+- `p-f0d9a5e37b9eb50bed391e8d`
+- `p-f13c119c2f7ad1ebeaa2d21a`
+- `p-b54ace7f65ef1fbee9c9ff16`
+- `p-099367dba4feed47a18c842c`
+- `p-948b6a9d059fa39f8297e88d`
+- `p-0dab78bfbd14b8a02c0f9f50`
+- `p-14509016b0e3634592f7b806`
+- `p-aea0397780f407a1194fa924`
+- `p-e97a651fb6db577c90027f4c`
+- `p-617f531582f4147ee91cd3f3`
+- `p-742e6c9dec2e50213772e1fa`
+- `p-42d1ad42856d6af1033a0ff8`
+- `p-d3ec7d4e3a0ed51442e31452`
+- `p-a0b646c597ddd78cd53aa9a3`
+- `p-7c0eec0e361e532fe1a980d4`
+- `p-42d708f288fef06ece455557`
 
-## rq-1794f897076e66d80d497de257b1906e
+## rq-10fa8699cdd178769003e1e85dcb3dd3
 
-- Source: [brussels-air-climate-energy-code-2013-fr](../generated/sources/brussels-air-climate-energy-code-2013-fr.md)
-- Archived SHA-256: `1c6c7e513b8a00c7853b766e84d03d830a060179d5e1e59eb70f2458f2f6a21a`
+- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
+- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 88
+- Passages: 20; candidate signals: 99
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2bd7966fae5ad138c89de7e9`
-- `p-8679f1d66183aa2c19e1e364`
-- `p-66341cffdecb651edb84b5d0`
-- `p-6c16b9ff5f489bc5b7d2221a`
-- `p-09c9a7a63d9524301af176c9`
-- `p-872889d753899a910fdcf776`
-- `p-c4016927e4b41cc56c0c64ae`
-- `p-b9624af50e97b094757a5d41`
-- `p-440a7abdd1dc5ac721240cee`
-- `p-0af7cbaae4e2e693749ecd02`
+- `p-9b49a48af7190865e4273d25`
+- `p-c8cc13b3185909ca969260c1`
+- `p-2a7c85704aa7aaa47e8aab42`
+- `p-76dc15e558af5c5904754163`
+- `p-62126adc5b8e4168b3755d99`
+- `p-5352d7fd7b63a42ed3dc5958`
+- `p-9fdcf51aa9c70378a45a86b6`
+- `p-c7fae3cf10bb9d95f21f4eca`
+- `p-a3d63c963b6c8f5cfd6997d2`
+- `p-4e28afc5a9ba9c5667494445`
+- `p-60d2eb5121bd9b7cc2cfc164`
+- `p-d74bf1fc81d7ce9c6409dd98`
+- `p-4ebb87173747f7bb8031ac42`
+- `p-55707c3a20180795a9c85cd6`
+- `p-4351b02fe14c846e40d00bf8`
+- `p-157d8e29e6fd5f36dfabbd4f`
+- `p-5471ffefeac1a57d346a2a84`
+- `p-00467a86db8b204680f193f8`
+- `p-cd7a39a8c692f52871dd84e7`
+- `p-98680795c311d87ac68bc780`
 
-## rq-1a630ba834181baa36a9996194bd989e
+## rq-7b84a9d5501a3f0edfe66e286fff7114
 
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bda2cc957abbebd40a93987a`
-- `p-37ebce62ed7e3c5a3d334239`
-- `p-06076c1f18f8a3f79d784643`
-- `p-447dc7dc9db17f84a9d91f4e`
-- `p-0c1d4d3b943650210ad91cbc`
-- `p-04aacdd25774649bae6505a1`
-- `p-50ee85a8a8b5bd91eaa2a0c6`
-- `p-310b939af0736e59bf60b317`
-- `p-68387cd6bfc9779f1a76f899`
-- `p-f58ed95c7a388c065693215c`
-- `p-b06568d3f14f54212016a103`
-- `p-b368b9b94c892b2c5dcd17c7`
-- `p-af99a7604379d98a2b603c21`
-- `p-ee1e549eee367f939a1c2ef0`
-- `p-fbd9b3446908ad8c08e2d2c1`
-- `p-4f624e55005885e40bb1f6d3`
-- `p-7e6aab92a984287bc6c04c89`
-- `p-b730bd2b45adf17a70dba392`
-- `p-354112640d683b3d308e71ee`
-- `p-16e86c384cb926da95fa3178`
-
-## rq-6f43be35606f8b28ecb4c005800bc9ac
-
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
+- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 91
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-420690b95cf81b8e6b78f258`
-- `p-76710bb16090b649bc7b747d`
-- `p-01a7e6c2d16d017facd685cf`
-- `p-2b39563716833a27851d74b3`
-- `p-adb7368559297eeb86f8a1b0`
-- `p-042d3f5f115d404937534ac8`
-- `p-067c55ba85cc07033d083102`
-- `p-f360f70bb402eecaa55b8b6a`
-- `p-a0820dbaa767c19226fa65a4`
-- `p-3ff19d46fd8999c8274dd8e7`
-- `p-4ec102ed423db74fb4289e4c`
-- `p-4ac084ca567b1eff59d5c8c1`
-- `p-d088d365cce09f6fa1e36adc`
-- `p-c34fd698d26a693044770e67`
-- `p-67ffc0f3548d98016cfdb774`
-- `p-b1080c4567829817bb97c361`
-- `p-04ed6689531f9dc135e5c063`
-- `p-0fb235af7bf5a950aa76504e`
-- `p-812883211708c665fe2f36d8`
-- `p-99795dc2ebcdaafbbaa5e192`
+- `p-769d1ae910ec7dffceca0fd9`
+- `p-2d7e2a81d17cfe05171a21d2`
+- `p-b4e6d6f301ab76dd56e99048`
+- `p-320054ca94981f49b0e442ac`
+- `p-0c1c717aebee5f006e408168`
+- `p-80f07ec444b80d6e62f3a4fa`
+- `p-77d48276c3bba850cd9d5614`
+- `p-74d68249fc6f5d66202a4b83`
+- `p-473c18e24c91f25fd33dbcbb`
+- `p-94d1ee4be9a07b30eed9770a`
+- `p-1c4366d4b5204ad8ae076182`
+- `p-2281434d22a4a0a06890b6e1`
+- `p-f0b0af40ad1ca095f7e9dcd9`
+- `p-2b7a38fc7ebda39107f01fa7`
+- `p-6cd989729c3a70deabceb715`
+- `p-65bddb29f2a6207d474bf212`
+- `p-2e5195ec130429478922e17b`
+- `p-ca13081557aec9840e2117c2`
+- `p-92567b2e7cb5ca6420ebcfd5`
+- `p-0694452e54c463a1697de2f0`
 
-## rq-d0692c989a9deb7c85e8e2aa15a42e14
+## rq-3df908aa6da76be139e0d785861efa24
 
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-de54618e44939b27a506822b`
-- `p-7299c4b1a78406f4d5efb0ea`
-- `p-aa8a47799dc75b5b1c87a2b5`
-- `p-e694b300b8d99305032cd3fd`
-- `p-770c3c9666a32d77744132e6`
-- `p-1cbceb40bea57318e876ce87`
-- `p-203c2586f8c9fe3a111ffb53`
-- `p-9cab3d201125604890d2d28c`
-- `p-278c96235fda9ec87bbb93cc`
-- `p-94252404f5d5e76958f6239c`
-- `p-48e69ee124f529cf3e5a5e29`
-- `p-66bdf51ee41fb256fe9c4aea`
-- `p-3fc66f61ceb169ceaceef11a`
-- `p-110ec183dd7f982e70d3ca7f`
-- `p-9f20a327ce3d445a379a825d`
-- `p-de362249ee119decceb43698`
-- `p-a52afe747dbe7cb378982baf`
-- `p-48d64dff24958692a3eeb642`
-- `p-6a60f8634dd23ece82404e26`
-- `p-7e17450a4521deb7de357296`
-
-## rq-8f293a34d7e8d0908ba4ccec1449d974
-
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
+- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
+- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 160
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6d64189da22ed8920dd10719`
-- `p-33d87db9e37f12a6e6d4a51d`
-- `p-bff392517eea92c349c963db`
-- `p-cf47f1da167eae240e07e473`
-- `p-4cd21b4f2c6350caa34df184`
-- `p-4e7f94170cd9dd4e61f312b8`
-- `p-49391515158e72053c26c014`
-- `p-bb38d1c8b2d1bf4c842b8530`
-- `p-7af11e3bf430f7667f239dc4`
-- `p-9890a840b173db6238c770f8`
-- `p-d5b885ca3ab88fbae2af92b6`
-- `p-0741f46429f672dda1663974`
-- `p-5079bb0cadb4fd9f822eac65`
-- `p-96db9b1329340ce662d4a0e7`
-- `p-7f0fad5cff1ccc25108fa8ad`
-- `p-01334250a20386a97cb72f0a`
-- `p-ee9abba0ee9fe507e9ba297c`
-- `p-8101ab2b54996504efb271eb`
-- `p-298ce01a51e3fb732b46299e`
-- `p-1979efa89b0c7d32404aa5f7`
+- `p-1a35f2c5912ca1fb74c3913d`
+- `p-38b6f09e5ec32363fb3c49ed`
+- `p-601b908df7a31ac33934bff5`
+- `p-46d94ba0ab36bbd397eded2a`
+- `p-0778152cfcc9c115b53cc9e8`
+- `p-2a6f4d045876a10e2b7cb78f`
+- `p-9bc4c4f7700b2d4480c0cf45`
+- `p-21105827c818c154df343212`
+- `p-9efbc3a2bf638aa6d972c4da`
+- `p-45cf5478b949f336fdb824ab`
+- `p-3575df37a88f96aabbcfe466`
+- `p-fadd42bf9e26b51415630418`
+- `p-c741fb0243595a7cbf459b24`
+- `p-69bab2d54cee5c59a3e59829`
+- `p-f58718b419523a606784be58`
+- `p-f570603dda3bf3924f218369`
+- `p-0232a22d00038205d77e8e2c`
+- `p-b2ac5599aecfbdbc6cb49edc`
+- `p-e2d97b2604bdd3e5468f9afd`
+- `p-14addbc94e27f5fc9c61cfeb`
 
-## rq-fab17d68df422b6490519c83d21123d1
+## rq-ca393ef5f5cce2474531724951064c3c
 
-- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
-- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
+- Source: [public-procurement-placement-special-royal-decree-2017](../generated/sources/public-procurement-placement-special-royal-decree-2017.md)
+- Archived SHA-256: `9f4e18dcb3f2866fc9fdeb5281eac89b8eacc577b5d82db7d85c6ffccfb7f8fc`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 8; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7755ea20b07a5ef366bd23ca`
-- `p-e42ebbf07eebc190a54c34cf`
-- `p-da1efd64de6a9053955a8185`
-- `p-cdfd416894a052d6739a1778`
-- `p-160fdd059520ed5e6a060162`
-- `p-aa56e696fa9dc781703aaf7e`
-- `p-4afa8b63167ffc18f6479811`
-- `p-76a50f9133bd4f700ba31fc3`
-- `p-403d23da65bc901e7495a552`
-- `p-ef547de1083f6a476484bf18`
-- `p-7cce4cde2499fd7c6578c705`
-- `p-aea73abf519310aee29cf99b`
-- `p-1e5b44e5a47ee4fb93a6eb16`
-- `p-57988575367a37cbaf03ad65`
-- `p-461c7dad990602cd440f7ca5`
-- `p-9cb30c3bbb97f84094b05cd6`
-- `p-1cde18383558dc32e39d82f2`
-- `p-2a61b0712ab41e89b065af63`
-- `p-b2be44da50c78cd847b08f22`
-- `p-325a7bd5b62b85c0ff21642f`
+- `p-92b2d0333110cdbc989a4b60`
+- `p-d20a01a210c24c72538702cf`
+- `p-c4d4f6f9fcf7b33ef8151863`
+- `p-717788faea15e87fa553ff00`
+- `p-0935615c416c647fba9d3238`
+- `p-5c8f04b452b7562b913b4d40`
+- `p-331d7b492f8f01d266e7a7a2`
+- `p-4e642de02b14c90ec9a9df25`
+
+## rq-7ba56edf8e686a44d05b5bc9473ab06c
+
+- Source: [regulation-1182-71-time-limits](../generated/sources/regulation-1182-71-time-limits.md)
+- Archived SHA-256: `6abdb3b5ad99c3d6a63eb5f39e1912f1e8c30716590386006ddf4583cfcb4750`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 6; candidate signals: 27
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4dfcd094f702bd3c65c894b6`
+- `p-eef5fcad10fb922e2a3434fd`
+- `p-9badd6e431967999933d43fe`
+- `p-545846aacd04215405806a05`
+- `p-4a93f4114df5903ae9830256`
+- `p-86a8405bc574d60b5e2c2670`
+
+## rq-9179e1478f0228fafc78e7db6d9e1039
+
+- Source: [flemish-accessibility-amendment-decree-2011-02-18](../generated/sources/flemish-accessibility-amendment-decree-2011-02-18.md)
+- Archived SHA-256: `981651254847c41624c8da23eff8538ff4f796c44881c35304e654aa5cbaaac0`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 110
+
+Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c842de92274e05ad3a6d6b1d`
+- `p-025a07be207aca5119898374`
+- `p-fff4ed9d8d426eae460b28d5`
+- `p-6613df5f6094ad8e6e3b44c9`
+- `p-2fa02857e1c67dc59951e200`
+- `p-1e123ec65e3df0d5c3aa7a6c`
+- `p-9ad09a5ada4329e323aba007`
+- `p-4cfeb4f89b4d15a620c09e6a`
+- `p-dcb101dc13d8ffd1a32f2aa7`
+- `p-895be6171eb9902b27b7f7cc`
+- `p-56a614f8e0bedbd1cd591f8d`
+- `p-9bdd125452110a1e7d48877e`
+- `p-45938b6880e000dde2527907`
+- `p-d67f15a0aea1c61bae839947`
+- `p-1f4c06dbd6b839fff5adcc24`
+- `p-99e80ad55e8e5882f8b41f70`
+- `p-9508f0af3289a1784984b243`
+- `p-932e41df9e6488cd285feb01`
+- `p-dd455e29691dbea919391283`
+- `p-5ec41f6331671e215053075f`

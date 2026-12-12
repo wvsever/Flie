@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d95773b62879af07407c60e4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w8p90-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41668253acfd7eeab8506ef65b47b2b8c917bc34",
+  "startedAt": "2026-12-12T01:55:52Z",
+  "completedAt": "2026-12-12T01:59:03Z",
+  "assigned": [
+    "lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055",
+    "lk-c158fddb-cc9f-4ff8-8615-b082d706c479"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/fc/imp/run-lr5-opus-fullctx-w8p90-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  },
+  "items": [
+    {
+      "propositionId": "lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055",
+      "inputSha256": "232094794cdbca933761a4f77c2bda35962f8aed382e947bf4a829bc98efb065",
+      "outputSha256": "0157c7944457f1529101aa54121e12448a6a85e6ce75be2d8ba81ee28ff8fc18",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The monthly first-day notice of art. 49 § 2 is stated as due 'immediately'. The implementing royal decree of 14 November 2011, art. 1 (as replaced by the royal decrees of 20 September 2012 and 3 February 2014; rva-communications-royal-decree-2011), makes it due on the first day of actual suspension after the seven paid days of art. 49 § 1, or the next working day, or the preceding working day when the suspension is certain, and lets the first month's notice also serve as the six-day list of § 1, fifth paragraph. A planner built on 'immediately from the disruption' would date the notice too early.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to timing: per RD 14 November 2011 art. 1, the monthly notice concerns the first day of actual suspension after the seven-day paid period, due that day or the next working day (or the working day before if certain); in the first month it may also count as the six-day list.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now gives RD 14 November 2011 art. 1: first day of actual suspension after the seven paid days, that day or the next working day, or the working day before if certain; first-month notice may also serve as the six-day list.",
+          "resolutionEvidence": ["p-f76744394b2b52d6650bacea"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The record gives the art. 49 § 2 monthly first-day notice as due 'immediately' on the first day of actual suspension, read from the Act alone. The implementing royal decree of 14 November 2011 (rva-communications-royal-decree-2011, art. 1, as replaced by the royal decree of 20 September 2012 and amended by the royal decree of 3 February 2014, in force 23 March 2014) fixes that notice for technical disruption as due on the first day of actual suspension AFTER the seven-day period of art. 49 § 1, first paragraph, in each calendar month, or the working day after it, or, if the employer knows with certainty, the working day before it; for the first month it may also serve as the § 1 fifth-paragraph list notice, and its content names the first suspended day 'in voorkomend geval na de periode van zeven dagen'. A company or Flie following the record would date and file the monthly notice from the day of the disruption (inside the paid seven days) and would treat a notice on the next working day as late, which matters because the record itself attaches the whole-suspension wage sanction to a missing or late monthly notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e12"],
+          "proposedCorrection": "Add the royal decree of 14 November 2011, art. 1 (consolidated; KB 2012-09-20 art. 1 and KB 2014-02-03 art. 1) as evidence and state in timing: the § 2 monthly notice concerns the first day of actual suspension after the seven days of normal pay; it is due that day or the following working day, or the working day before if the suspension is certain; in the first month it may also count as the § 1 fifth-paragraph list. Keep the Act's 'onmiddellijk' wording as the statutory basis.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived RD 14 November 2011 art. 1 (as replaced by KB 2012-09-20 art. 1 and KB 2014-02-03 art. 1, in force 23 March 2014): 'moet verricht worden de eerste dag van de werkelijke schorsing ... na de periode van zeven dagen bedoeld bij artikel 49, § 1, eerste lid ... in elke kalendermaand of de werkdag die daarop volgt of ... op de werkdag die voorafgaat'. Added e15-e18, a timing line for the window and one for the first-month list function, reworded the action ('after the seven days of normal pay'), kept the Act's 'onmiddellijk' as statutory basis and added DEPENDS_ON lk-5773e314 (RD art. 1 record).",
+          "resolutionEvidence": ["p-f76744394b2b52d6650bacea", "p-8be670a9a4bfd16086a6af7f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f76744394b2b52d6650bacea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Monthly-notice timing from RD 14 November 2011 art. 1 added; DEPENDS_ON lk-5773e314."
+    },
+    {
+      "propositionId": "lk-c158fddb-cc9f-4ff8-8615-b082d706c479",
+      "inputSha256": "8ce2547f698d9dc15a5995cf6ee89826ff5e510b3a0cd1c67f3c01a1aefad216",
+      "outputSha256": "18ad75e405d9332fe4628aad7bd3661d68069d59fcdf163f30f28a5804613aa7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The title and action present impossibility of work and prior warning as the only conditions ('suspends ... only if'). Art. 51bis of the same Act (p-1480a7883b2375ca735b67a7) adds a cumulative prerequisite for every suspension under art. 50: it is possible only once the worker has been granted all full compensatory rest days due under arts. 16 and 26bis of the Labour Act and art. 11 of the public holidays Act, and it must be postponed while hours exceed the art. 20bis average. An employer relying on this record would place workers on bad-weather unemployment while catch-up rest is still owed. The sibling records for arts. 49 and 51 (lk-5cc8baa7, lk-8f6da454) were corrected to depend on lk-f7cb768c; this one was not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition quoting art. 51bis (suspension under art. 50 only after all full compensatory rest days have been granted; postponed while art. 20bis hours exceed the average) and a DEPENDS_ON relationship to lk-f7cb768c-bbd0-4c04-a624-bc6afec56219; drop 'only' from the title or name the art. 51bis prerequisite.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 51bis (p-1480a7883b2375ca735b67a7) reads 'De uitvoering van de arbeidsovereenkomst kan bij toepassing van de artikelen 49, 50 en 51 maar worden geschorst, wanneer de werknemer al zijn volledige dagen inhaalrust ...' and 'moet eveneens worden verdaagd zolang' the art. 20bis average is exceeded. Added e8, e9, a cumulative condition, DEPENDS_ON lk-f7cb768c (as in sibling records lk-5cc8baa7 and lk-8f6da454), and replaced 'only if' in title and action with the art. 51bis prerequisite.",
+          "resolutionEvidence": ["p-1480a7883b2375ca735b67a7", "p-14098c14dd502a9c0e98ccc2"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] Royal decree of 14 November 2011, art. 1bis, allows the monthly notice on the first day of actual suspension or the next working day (or the working day before if certain); the normal wage due for a missing notice is defined by the royal decree of 3 May 1999 (capped after seven days at the unemployment-benefit wage ceiling).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Add the RD 14 November 2011 art. 1bis timing and the RD 3 May 1999 definition of normal wage for the art. 50 sanction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing adds RD 14 November 2011 art. 1bis window (e10-e12); the sanction now gives the RD 3 May 1999 normal wage (seven days full art. 56 wage, then capped at the unemployment wage ceiling; e13, e14); DEPENDS_ON lk-56619d5f and lk-a63db3cc.",
+          "resolutionEvidence": ["p-4dca780e033145e94c78620e", "p-8299b4540343c7ce4c2921ec"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] 'Monthly notice immediately on the first day of actual suspension' restates art. 50, third paragraph, only. The royal decree of 14 November 2011, art. 1bis (as amended by the royal decree of 3 February 2014, in force 23 March 2014), allows the notice on the first day of actual suspension for bad weather or the following working day, or the working day before if the suspension is certain, and lists its contents (nature of the weather and of the work, why work is impossible). Not unsafe, but a lawful next-working-day notice would be flagged late.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the royal decree of 14 November 2011, art. 1bis, as evidence for the notice window and contents.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing adds RD 14 November 2011 art. 1bis (first day of actual suspension or next working day, or working day before if certain; KB 2014-02-03 in force 23 March 2014). Notice contents are left to lk-56619d5f, linked by DEPENDS_ON.",
+          "resolutionEvidence": ["p-4dca780e033145e94c78620e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4dca780e033145e94c78620e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8299b4540343c7ce4c2921ec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Art. 51bis prerequisite, RD 14 November 2011 art. 1bis timing and RD 3 May 1999 normal wage added; schema 1.2.0; review set to null; later amendments of the 1999 decree not verified."
+    }
+  ]
+}

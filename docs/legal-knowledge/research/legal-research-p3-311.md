@@ -2,290 +2,264 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-70d8022643ca7935b6fd446e`
+Batch identity: `rb-0dc26130faac48177f202628`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-243df5273c4ca96967ae9a2dd4271736
+## rq-bc4e3f373d3f83f5c93b74cc3df29166
 
-- Source: [eu-gigabit-infrastructure-act-2024-1309](../generated/sources/eu-gigabit-infrastructure-act-2024-1309.md)
-- Archived SHA-256: `5cbb59a6817a92ee648c2b23649ed482873ccb83d8b48c0ca1b83f2d903a005d`
+- Source: [flemish-vlarem-ii-explosives-amendment-decree-2026-09-11](../generated/sources/flemish-vlarem-ii-explosives-amendment-decree-2026-09-11.md)
+- Archived SHA-256: `a5a092932a6f5538a2147aa221efbfffc2a0bd0fd4f2bf8c177feb8a68a12de8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 62
+- Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0990be28d82e3f58ccb8e727`
-- `p-c7155d3ec43760867bbbd9da`
-- `p-f10c3ebdb0c699d244bc74cb`
-- `p-73e40146c501bbcfff0c46b3`
-- `p-d54207350bf721a7c404980d`
-- `p-b68ac8508480c0a3dca8b023`
-- `p-aa21fa72e0baec9ef5783686`
-- `p-78b5bfe62ea9bb5d0e1ce43c`
-- `p-81c9cf77a350bb923008a622`
-- `p-119ed3b896a974ebf9190735`
-- `p-923702ed2c9e0652b9d21369`
-- `p-bdc40b51fe996f598fe6fab6`
-- `p-0b7ea0871044dfed5c10dc19`
-- `p-c5152dff4e2c31c7b711ea3c`
-- `p-7944c45da79352b266f3c658`
-- `p-e6389a81e54afc9c573ecdaa`
-- `p-f2dbe26f379fcd2b50f346f8`
-- `p-1b79cb1ec4a17ffe7e9e4405`
-- `p-9dd88220366bea15727422a6`
-- `p-dc87b6ad7a61d38d6eadfa0c`
+- `p-f03c1f4aae5869633647d1b6`
+- `p-7b7d59c9bc4c308dcc9379fb`
 
-## rq-65cb7d2a7e09f4933b90481f14692005
+## rq-77cdc64cfbd8f8033d9eda66c4ce5336
 
-- Source: [eu-gigabit-infrastructure-act-2024-1309](../generated/sources/eu-gigabit-infrastructure-act-2024-1309.md)
-- Archived SHA-256: `5cbb59a6817a92ee648c2b23649ed482873ccb83d8b48c0ca1b83f2d903a005d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 57
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a446ecef5a578c670ca093d1`
-- `p-e297ea2e51d9bdb009468927`
-- `p-3998fa9fc148bb563ea95b25`
-- `p-8c72266a5c30f34e3f6a9626`
-- `p-d8c1c33b8a9f6c72afce142b`
-- `p-d94afe7ea7eecbf373240b61`
-- `p-e4ca3e73a690c9ec05019b9a`
-- `p-5cdc28fd74cd2eb4e2e758a4`
-- `p-5e774b4d7cc1ff3b09169064`
-- `p-7a41edf85b4e8ca935ad6155`
-- `p-8a3c05017e7a49c30ce64889`
-- `p-43ced579773193b7698e4417`
-- `p-9ee78cb2cd007e1f8e4d8d5c`
-- `p-6d218f6c8f3f64a1cddc63db`
-- `p-0e73f008dc54f50361a7504e`
-- `p-317fc519e374de8097dd479c`
-- `p-af02b8839cd7992021045097`
-- `p-f98374454f091f34e6d7eadb`
-- `p-cb717df282ade54c3d6f740a`
-- `p-57c3189084564c8b17d85c49`
-
-## rq-be72f970076950e031f2c729e786e027
-
-- Source: [eu-gigabit-infrastructure-act-2024-1309](../generated/sources/eu-gigabit-infrastructure-act-2024-1309.md)
-- Archived SHA-256: `5cbb59a6817a92ee648c2b23649ed482873ccb83d8b48c0ca1b83f2d903a005d`
+- Source: [flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01](../generated/sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md)
+- Archived SHA-256: `2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 53
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7209be4ad9bee9718b9af1bf`
-- `p-4a53b481662397eeeb6b2652`
-- `p-c435da9ee1b44317f497ef8f`
-- `p-4e01b7171c454337f153bec0`
-- `p-967ce45edfecb8c782fdd0bf`
-- `p-857bc91518e2fae1728cbb27`
-- `p-9472ee5238aea62fb3759186`
-- `p-942ba24b367e6c4a00e29378`
-- `p-71fa60bda4757f95df4efe7c`
-- `p-244a1eb04acca27e4dcf114c`
-- `p-496ba2b31bd3116224cf3925`
-- `p-c1f56fad89b43383085375be`
-- `p-375f6312719767fa294ea58f`
-- `p-e6fcd581c7c840e6502b6c0f`
-- `p-70664529608db321ab582a48`
-- `p-8fe98f558bde9bed173bcf4d`
-- `p-b907b56489fb47d3d93a18d9`
-- `p-bd17a48fb7242b9b6a9e3211`
-- `p-b3cc56ea8fec60f30f916468`
-- `p-56cd9bacd7160628941ec7cd`
+- `p-9ee581d9efe09cf8c4e11c9c`
+- `p-0a2e80710be1f1aa2c084c18`
+- `p-237647af439dc8d14a0e1e3d`
+- `p-8b67a2d0fadc6d807960c59a`
+- `p-47a31f0d76ef64ffe7906f16`
+- `p-f6b1cf003baad28340944e3f`
+- `p-839e5193825acc9048070807`
+- `p-3a03fceab1e064b7456bbe8b`
+- `p-50471ecf0c8c20ddbb7acf1a`
+- `p-a10daebf51c6540853aaf132`
+- `p-7665d4d56fcf12d0e982ece4`
+- `p-715f6ec62930308a40fbe6e4`
+- `p-32a36c8c864e229a3cbf978c`
+- `p-de873ac9a6863cdfaed9b2b3`
+- `p-5236ee39aa5ceed87a2df75f`
+- `p-1e6806025bfe1e9c1da96a6a`
+- `p-038064afdd23d584d518d2f5`
+- `p-7e32c3e56bc0c0c771c7f461`
+- `p-e733546c97f6c7057999d6c3`
+- `p-8dc1b006abf7d101b2c7f62b`
 
-## rq-bb024591218a6e1e20b661dc2831d234
+## rq-d155084128f25d10bcef0364205f9d6e
 
-- Source: [eu-gigabit-infrastructure-act-2024-1309](../generated/sources/eu-gigabit-infrastructure-act-2024-1309.md)
-- Archived SHA-256: `5cbb59a6817a92ee648c2b23649ed482873ccb83d8b48c0ca1b83f2d903a005d`
+- Source: [flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01](../generated/sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md)
+- Archived SHA-256: `2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Passages: 20; candidate signals: 42
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-be992037a4d9e0afe7827b8f`
+- `p-109ea2fab55a64c8ef4c4e76`
+- `p-682e2fdb99be13a0bf11c4ab`
+- `p-cf8dcf5425444d406d6d1e0c`
+- `p-2af72d0527cb3e580be27c8e`
+- `p-86b2577fb25bd25c32ab2411`
+- `p-19003b913fc2a414df5ca767`
+- `p-5b58c6a72db039afae0d1802`
+- `p-79f2a9631c7fd79ddfea6556`
+- `p-bbc1229e1a49a3ed6b9b633e`
+- `p-b153b93de2fd1900a9775787`
+- `p-b0706060bcef50ff1b6a51e8`
+- `p-7d5d972a7c0eae9049ed4bb9`
+- `p-03342210edb77cc287656961`
+- `p-d48e4ff203f1b13433e3225b`
+- `p-1dc59e61857577919526777b`
+- `p-4c873186cc2f999fe56f12b8`
+- `p-4edbe91e7a7b52b4b0ddee61`
+- `p-8faa636583a5296a972838ce`
+- `p-a61f854dba7cc38fe67c37d9`
+- `p-b257d3e0ac09b71b72c66ccb`
 
-## rq-b1587578824ea3db1a9c383de73dd5a5
+## rq-508a783b50e79f28910f9edf6929aa14
 
-- Source: [eu-gpsr-regulation-2023-988](../generated/sources/eu-gpsr-regulation-2023-988.md)
-- Archived SHA-256: `993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243`
+- Source: [flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01](../generated/sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md)
+- Archived SHA-256: `2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 55
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8484324b82178b515dbd3d5f`
-- `p-fe3f9ceedadfcfb69e47f634`
-- `p-9b5dff9efecf781b8be3cc64`
-- `p-9b194d4c8d475a124beed3ff`
-- `p-6e4ee6ae619c3255f475cb79`
-- `p-da682d833262ce8f778e5cc3`
-- `p-fdf99b401a6a0978c28583c3`
-- `p-70e42b3197b8e3da18c73b14`
-- `p-7e01a0ce9cad06303cdbab7b`
-- `p-3b40ae8bf84203d41c205cc1`
-- `p-1d86d60bd455678522ffdd6f`
-- `p-c2e9f8fe119fe684b2f99420`
-- `p-9c0788334a2f3a43ac8a4138`
-- `p-ba24e119a18ea9b2cd9a3870`
-- `p-9797ebe4ab52c529f4c0f0bc`
-- `p-a4bff3fe211a25af08b5ddef`
-- `p-dd7d7ecfa0dd4fbb7d3d4789`
-- `p-ffda6bc14661c3e7ad7c1fb5`
-- `p-3ec9cd0d514449789d924497`
-- `p-abc8964f00429343bfe12648`
+- `p-15ee9f0d4c82789fa1767be4`
+- `p-5ad89633285d50074e7e92ae`
+- `p-af9fee2aac6e2901b3142e89`
+- `p-0631fbc0ba5942ce2162e36c`
+- `p-e46a8b3e5d2c11ffc63286cb`
+- `p-22cdc19ca116f5279642c071`
+- `p-219416036c3b3fee6fbf1bf8`
+- `p-5744001594bed57163259c4c`
+- `p-a4ea0ccca36536a216cc1eac`
+- `p-291329aab0533cdc8999a0ef`
+- `p-bb670326633097a19ba2723d`
+- `p-1f50f6c4190c260959d7d265`
+- `p-ca1f15520e677e11061930de`
+- `p-cd57424749552d96cf4edd9e`
+- `p-2db13083bc06cf1fffff5ebe`
+- `p-13f83781f818d530d4307260`
+- `p-7adbe6983a59fea561404730`
+- `p-ae3595779f9e04bfd4c760a2`
+- `p-4eb5dfee0378e8b8d066e627`
+- `p-ab92e7c0f8f0fd3a817ba89c`
 
-## rq-52e9be37e4f4d1e481436529dacd2351
+## rq-774407ae4c16bd4034119f5c9b0b415a
 
-- Source: [eu-gpsr-regulation-2023-988](../generated/sources/eu-gpsr-regulation-2023-988.md)
-- Archived SHA-256: `993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243`
+- Source: [flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01](../generated/sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md)
+- Archived SHA-256: `2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
+- Passages: 6; candidate signals: 14
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bb42879a438ff21e3e9f143f`
-- `p-ed6b30a10d4e51cd434de69a`
-- `p-0a2750c0987d3ded74abc714`
-- `p-5d7bc542a02856808fe2e175`
-- `p-899e4908bb1c9ee7f98cb5ea`
-- `p-58b8ae4b1d37f759172aff1f`
-- `p-5bad7717db48338aaf5c2266`
-- `p-87d193059049c0031564b071`
-- `p-dd04227237d394552de1b864`
-- `p-6ed31d2dd72197165fbe7f0c`
-- `p-b6299338771e0fd2eb05e7f0`
-- `p-ad18d4123f90c2fe021a64dc`
-- `p-518950a2ee62ab0e96a44a73`
-- `p-211ef79f446aac98e1f4a1ab`
-- `p-1e3b73a26cdf32be4c78db75`
-- `p-0a1c4346c3ffafe12f08fb8b`
-- `p-80c22f5276c37c6f24ed448e`
-- `p-16fd97192d36092a1fa73d4b`
-- `p-de41e513f3bd0fa907c0f4c0`
-- `p-124a5f9f0971f324a0939a46`
+- `p-6074459867f30ca58b1dc99a`
+- `p-ba049cb4765d781e452a0270`
+- `p-98d5af3afba3663dde099e77`
+- `p-5b777712d601113b8a5e7834`
+- `p-d1204045549df78997a05453`
+- `p-07eb82bff989783cd3f87749`
 
-## rq-98620e0a3d75feb5df1787a5bda0c7be
+## rq-f63523158bf3a8e8694579732a102760
 
-- Source: [eu-gpsr-regulation-2023-988](../generated/sources/eu-gpsr-regulation-2023-988.md)
-- Archived SHA-256: `993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243`
+- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
+- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 41
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6164212e2b54f266c3a5d8ec`
-- `p-1f7aae4ee1595e75c07efa62`
-- `p-133fc8612fe007be91ed14df`
-- `p-fade0f4b0bc2a3169e2f2160`
-- `p-75c3d0db3376b4a247f31b19`
-- `p-a04286bef2aa14de4f6548f9`
-- `p-577bd40a7687a26c8741d00f`
-- `p-53d8f354fb37a3467576b30d`
-- `p-5578e900b25e1408296d23a9`
-- `p-6b08c4e10b3e8f59e9e9f1b6`
-- `p-6b675c36cfe7e9d7e119fccb`
-- `p-ea3cf692e9819930d6a2cdf1`
-- `p-41489669589fdb712589642f`
-- `p-9890ac59a7b0318604fdca88`
-- `p-71a2edf8105940c1767cfcf0`
-- `p-83ea387bb98ed9be83a35fe9`
-- `p-d9154efc0da00e6bb277064b`
-- `p-fbdfbfa5daa3b40d848965a2`
-- `p-de0086b7f7593a1892cea206`
-- `p-c047938516d7a0553e97fa19`
+- `p-4b272d6b75eba6bba9efc0df`
+- `p-8e381a43eb72639ebe907226`
+- `p-3fcfd154eddde4fe94d5e6d9`
+- `p-1740378c9556ab54b661701c`
+- `p-41d5cd105eab683934d4584f`
+- `p-24cf8b948c3a00c28678fa76`
+- `p-5cd56eff067a27aacc93c5d7`
+- `p-472d2bb131e82723de4021df`
+- `p-17f9410981ac319b0529ddb5`
+- `p-da4bbcfa9a7ac8711b76683d`
+- `p-c671d3594f7805dae5d18958`
+- `p-28d9fa0f0b536b5bad7e6d34`
+- `p-87219ce30af5fff207b66c6d`
+- `p-edf500afddeaa529473707f2`
+- `p-58a1653328d3d10c4f129ab0`
+- `p-aef8dbd2f99ff3a348927751`
+- `p-f6840eca5986b9df4fb2b08c`
+- `p-67217f60ed7261df0732e142`
+- `p-48c4b373c2d079883eb62d32`
+- `p-df338f1da648ea6a9afb5241`
 
-## rq-c6cb08249e84b0b722afa4168f1e8908
+## rq-65caed44aa93bb9e56f62d7819f4e721
 
-- Source: [eu-gpsr-regulation-2023-988](../generated/sources/eu-gpsr-regulation-2023-988.md)
-- Archived SHA-256: `993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243`
+- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
+- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
+- Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-13c8d7fa2f9d4be6c13e66bd`
-- `p-3044c1c1ecd888a69b37bb73`
-- `p-0b595f27ed22e2b73920de9e`
-- `p-b37217cbed50fc786ec8b0ba`
-- `p-04238ba95ac7b6df43cb6133`
-- `p-1ce15a2dec4b2c75745bf293`
-- `p-d8b95f4ff9a1426ccf86aab0`
-- `p-879f445fe26637d72b7a88e5`
-- `p-f368277a5bdd03c14898ba5f`
-- `p-3c0ee2dff829611fd1df8465`
-- `p-e6e90941bdf395134de94873`
-- `p-ec5883eb586f47a4dd856572`
-- `p-4f3dd8decd47a598d026603f`
-- `p-e8c4aedd3058aa668cde91bd`
-- `p-4bd13dffe8023cd77be197d4`
-- `p-5120aeab7c23d4501ca4d43b`
-- `p-4500669abdbe69c65b8e7c18`
-- `p-0ecdd5352ed8b2a9c5f32f99`
-- `p-fec4fa9790508f59d8afc163`
-- `p-f7aaf6a4b3c074d395858ecd`
+- `p-cdd00fa16f9b5996153513ba`
+- `p-66f18e01b3bdb7a4244886bc`
+- `p-a5036a4be6f8a528003cdab5`
+- `p-61aed5e230db69ddc564bac6`
+- `p-50930af995be0eecfc750388`
+- `p-e43d20f7a8905851d584dacb`
+- `p-9a4f849d45c8debdf813e91d`
+- `p-45223cb25f3d47f19bd8c19a`
+- `p-db9041292cf0fabdb1ac0f49`
+- `p-8b4243995e38a308393e50ff`
+- `p-4f6db1670cdd2b87cdcedc7e`
+- `p-2c6c285aa76550fb3c1f5fd8`
+- `p-80f01a0e48dcc605c9d193bc`
+- `p-f0f43f3ebb29e628f06e6376`
+- `p-0279fb11edfc744bbc86dc62`
+- `p-f33a2e01251f0f34970b3cdb`
+- `p-6bb70d8beb5bf97a5ea1ed01`
+- `p-e3c36d526905e709a0a0f5b9`
+- `p-1f178919d24811e00cff1904`
+- `p-07a56a79ff0718d3cb58af91`
 
-## rq-4de3694ca9fedc6331c89632c8b17dbc
+## rq-3c0e1ca565f685f117d1d26127b14421
 
-- Source: [eu-gpsr-regulation-2023-988](../generated/sources/eu-gpsr-regulation-2023-988.md)
-- Archived SHA-256: `993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243`
+- Source: [flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06](../generated/sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md)
+- Archived SHA-256: `847cc12b26638a75379aebd776f8f4bd7b8d22852e436c78c5baa3d9d268b8e7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 22
+- Passages: 7; candidate signals: 19
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a4c578537fcf16bfc8cf94c5`
-- `p-32266976c7bc3777861ca64a`
-- `p-61b93d997c83f7427a35779e`
-- `p-e759a8529c56d2699a1ba8f2`
-- `p-d99186efc652dca076046522`
-- `p-6c5dbfd88c21d5e479bd8771`
-- `p-05550fadf255b49739c9ff83`
-- `p-87375c335a1ef1d7eca09806`
-- `p-1ada2b97cedae25be5bc5b6c`
-- `p-2448d882cf5ca25801661560`
-- `p-dc8c8906f1d6ee5ccc23971f`
-- `p-ccf955c4954596c24386d91f`
-- `p-a281de863cc7ce85ec3c77d4`
-- `p-67887d7c3195a2b0d87d5ecb`
-- `p-8c9155e43f5019786a80a61a`
-- `p-31be189ad073a72209a84254`
-- `p-df522e9373e7cf838728176a`
-- `p-4865f57f8ea7764d055e447d`
-- `p-d5ea5c10fd4f61cd606f1c1e`
-- `p-77112409b6d34dfe0444de54`
+- `p-69bb3b761f561113e1be4e8f`
+- `p-9429062fc8e659bc1f674a4c`
+- `p-718a00e64f2f34d0772720a1`
+- `p-c6f3e5b53faa8f2064ec7fb3`
+- `p-64acdad0388ba683977971ba`
+- `p-d954b611d5f3ac49f7e5a712`
+- `p-23df052398e3895e0e3e0aba`
 
-## rq-f192d8da5dcddbe19599d472ca1dfffb
+## rq-576fed7135b3fda160381cfcb66e9108
 
-- Source: [eu-gpsr-regulation-2023-988](../generated/sources/eu-gpsr-regulation-2023-988.md)
-- Archived SHA-256: `993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243`
+- Source: [flemish-vlarem-ii-water-amendment-decree-2024-06-21](../generated/sources/flemish-vlarem-ii-water-amendment-decree-2024-06-21.md)
+- Archived SHA-256: `3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-50cf6f236f1a61108b695584`
-- `p-32c5372ace2f83fa80d83fb9`
-- `p-c1d2c398aeb1fbf22a0ed719`
-- `p-3d2e5329a43b2e9e32890e94`
-- `p-a169efe025dc94e2717ca4f1`
-- `p-6c1d250e11f1157678bf690f`
-- `p-6843a4dc1c1cd860972fddaa`
-- `p-621447d70ca7a7c4765642ea`
-- `p-e3d5efe2bc6b4551c4923b8a`
-- `p-b338ee82d59a587758e07ab4`
-- `p-301a13a16f04bab00fa610ff`
-- `p-0276747873978c7a81ef38fb`
-- `p-73fffa280ef67c89eadb0df0`
-- `p-5d5275b382c3952d99447841`
-- `p-59dac0971bd4f73544f151af`
-- `p-f118a9b1910cab8955d1ec88`
-- `p-2be4511b35491dec9b414e40`
-- `p-345d5c8fc39200052fe75723`
-- `p-1e4af80a44cd537533a7d5a7`
-- `p-5aea29c23e5e8f206aceee72`
+- `p-97fdc13260912833df58d111`
+- `p-f14af99417fe49121d440d8d`
+- `p-4e4eac6cc492cb1f3e53d3bb`
+- `p-f200be9404332fb99c7a6df3`
+- `p-f7570b6632396cc056d4d682`
+- `p-17b20f96be145fbbbf2d5eaf`
+- `p-0b1044a25c32b00e726f689d`
+- `p-03d03ed9b84c24281111724f`
+- `p-84a7fde454fc003e01992edb`
+- `p-a5f64f84dc0f38b94c80ea17`
+- `p-e0fc540fcb2888861666916b`
+- `p-cbf02fd1940ababf20d76b1f`
+- `p-d962846620d04e9a5ed84a03`
+- `p-74b99b8f8db05b4d46d67a22`
+- `p-ea811d1465e1d2e626c93c58`
+- `p-9223a03daa3c1e214f35885c`
+- `p-525e25986c68a65d7205c828`
+- `p-fcb2c326f3942a68266011a8`
+- `p-b6029a676c968b4d9e0325ff`
+- `p-5779283e51a4a2a54a699ce7`
+
+## rq-03c7be5f208f763dc8601acec35a78f1
+
+- Source: [flemish-vlarem-ii-water-amendment-decree-2024-06-21](../generated/sources/flemish-vlarem-ii-water-amendment-decree-2024-06-21.md)
+- Archived SHA-256: `3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 153
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f28ba11cf38019b8208f05c3`
+- `p-a6398ea76b7cf9886c0d2524`
+- `p-1cf8fae94f49b52722d84006`
+- `p-336a286466a9e9b6c75f8d7c`
+- `p-cc570dfcb02edab58960a76a`
+- `p-6ad4c712c88a97da4dbc59ce`
+- `p-178ab4ef1d725fb7be207fa2`
+- `p-2403e28626bdcb2af8485e80`
+- `p-63c95b15bd935fd73df6e37c`
+- `p-83fd861b4bb1bd9026acd1ed`
+- `p-968c0537ff53a24d2a8e25bb`
+- `p-4e9b4b21e782d2f487420b75`
+- `p-990485a80d955402162442ba`
+- `p-d94b8be8c82333bb1ba9c9a6`
+- `p-ba36ec2980e0156afc16fdbf`
+- `p-939fe498aa327144bb8d56d2`
+- `p-d44d5c89a103f6804235d5ab`
+- `p-f4c8c846045162a07714fe16`
+- `p-9cf759a04d0420dccc8806cb`
+- `p-2ef3282f24b607271b2f0f8a`

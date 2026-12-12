@@ -2,290 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-cd70e0ef200bbcf51df2967f`
+Batch identity: `rb-3a5bb2c705cb1224cae829d8`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-6d48e8353d0a5f9d4f1ca63da5af335e
+## rq-a4af466dc01a07eb1630593d67eb65e0
 
-- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
-- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e8863d567e7f6a04eb48984d`
-- `p-0e9399b3b35528f5cad0baf4`
-- `p-0bea8634e6af45666deb44a0`
-- `p-84ab53a1b4349cb1b460281a`
-- `p-8b993cd55685345b46892a8c`
-- `p-df7a657f7df2a6f67db32f6f`
-- `p-6cbf5c42ce306f48c323ae85`
-- `p-6ed1f6d4675aaec71e4f91b8`
-- `p-65c468fa8cee279016603919`
-- `p-50306ee7612d852dbcc6d7d2`
-- `p-93bc5263e4e8db13a9e9e784`
-- `p-3dc3855d7c8a8ecbb15258dc`
-- `p-3b9b7e0b4e6ef74753ae325e`
-- `p-aa09d36e06275573d7d3cfa6`
-- `p-14d3f1d964ccbbb222b92252`
-- `p-63b7a94e968fe986250153fb`
-- `p-5ae79093ef727d2cdc60e029`
-- `p-2acda89c75556aafdbc8fb2d`
-- `p-efe27b1e8910e3ee6bd2c968`
-- `p-7697027f1da3712bd47e62c7`
-
-## rq-d3556ca69032c79dfeea640eb9ed5f80
-
-- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
-- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 81
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-73b670dd4accdfd94b890618`
-- `p-591957a29491f2aff761e76d`
-- `p-6285f431bf86905997e1d12e`
-- `p-288ae5bf858fd0a351f53e63`
-- `p-410292eaa7a0ab5d5e1b5e1b`
-- `p-29d15ccf79cb892ad83008d3`
-- `p-762e4620f5717ce3a2b210bd`
-- `p-9a080056f87bdd2681b9352d`
-- `p-d9e938468b5d49712f89b742`
-- `p-48529cd2c7cdce4357e0a55a`
-- `p-8bd9189913db642b8a43f206`
-- `p-c8f908d65fe6a63bf3a07ddf`
-- `p-349c4df234303ccd62207f7e`
-- `p-d8b45bda6d41f51bd807c044`
-- `p-01d71302413be1aa83e693ed`
-- `p-73deae77748436aebd98fd19`
-- `p-944724258d4bb33d5e252a2b`
-- `p-0d14bdbdac2146827b62e170`
-- `p-041aec4e116ef1e1f3f94787`
-- `p-8a39b54c96f282232ec23231`
+- `p-108d26cf3bc0a1ba9b1a3af8`
+- `p-f8f207c6180d621647aeaff0`
+- `p-8b89f94c5561b343fc998ea3`
+- `p-9b74b5da1d8f3d239d46eabb`
+- `p-22cb2c5e576198fc511cf814`
+- `p-d40ed57be0c676d8e22128b5`
+- `p-6a8efcd5a1ea0f2c7d9d36da`
+- `p-62678299db9dfc91e24345cc`
+- `p-3545edc8afa7c77ed8dc7594`
+- `p-753497359a906151c331ed0e`
+- `p-de64b939ce82690cef6cb04b`
+- `p-93605e13d24ea0e5b62b43ba`
+- `p-f44f3479bea851bb7c202a89`
+- `p-3e291980610661f48e19610a`
+- `p-a5eaca0fc60a99650b8a8896`
+- `p-70cea07d560950bb0a37ee9a`
+- `p-866dfcc5f832b1a90ab4b811`
+- `p-617ca1214461c014e30afd4f`
+- `p-12f2436864f1ab0de00e517f`
+- `p-f58a4bab73d7c54143170639`
 
-## rq-bb1ce4a6ca740498fb29548a6322d895
+## rq-4b92fba7b0deb42287636a34701f6ebf
 
-- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
-- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 52
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2a76a3eb0d84094c06761eb9`
-- `p-7c7d41f867a531e2e71c80f0`
-- `p-5626e5d03fde2788a901b195`
-- `p-75248e486096ac7e3768d9c3`
-- `p-6ea569d53f4a731559fa5809`
-- `p-3e80e049b3b4dca52522d9b3`
-- `p-b5db9c334da74127a29b427e`
-- `p-eac3de94b63fc229347161c4`
-- `p-ffc87fce654e04f3f7a1f567`
-- `p-b6901288798bbce45a715626`
-- `p-40ed65ecf2579212f251d628`
-- `p-d8a88ee85f87c463259b6ade`
-- `p-13f565f993b39e9a74f4de1b`
-- `p-42730d4fbff95afb19a5f9f0`
-- `p-f4ea7fab6bd821a10db7fc7a`
-- `p-3ed3d5cd2c9cd4f064595211`
-- `p-01172f019f79bd28bcb55e38`
-- `p-91e055df0dcb5235af9800d2`
-- `p-daafaa59e1565455b2d881c8`
-
-## rq-4347fc0ddb491c591840b50b8f125d8c
-
-- Source: [ciw-sewer-systems-code-of-good-practice-2012](../generated/sources/ciw-sewer-systems-code-of-good-practice-2012.md)
-- Archived SHA-256: `c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 4
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-39f5f5facdd0ef1325230c34`
-- `p-a0274130c5dce4596d280a75`
+- `p-64799d3976f0289b257d8c4b`
+- `p-c62317ea9f20cb0147df511d`
+- `p-b644da6a45f21c50544582ea`
+- `p-a21a5ea93ba103b526fe2c11`
+- `p-62e4ef580362f8d23275b241`
+- `p-de572e3062d860ff31734d6e`
+- `p-b1528a02c927373ffeb9ba42`
+- `p-06f98a0dbac7d3765e8c854e`
+- `p-8dc43cfed35dfe1463e7bbd6`
+- `p-58987bf2bdb5ac26f5ec5a07`
+- `p-84b819761d35109eae7cb1fa`
+- `p-f7a34c9bc3bed445e497c412`
+- `p-342e2ea1cc16d0f800b9cafc`
+- `p-e23945417ca18dca370965a8`
+- `p-bec73c3b75973def58003701`
+- `p-13d6017855706c0d09ed7729`
+- `p-06bcf0615ff18ea09deda9cc`
+- `p-d90c1457b6d0085bc1672626`
+- `p-2a99a58f3f6fa37cd4abaf26`
+- `p-139194d33f5109a59da6194f`
 
-## rq-1cee3649d78a5fc0e54970aa2a61a479
+## rq-f80694ac906e9af7f43ae981e49e7fc8
 
-- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
-- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8204d63a926c4a1ad4a5bccb`
-- `p-4b6158ef3b4b674364355fd5`
-- `p-f577bebc495351eec4e98a08`
-- `p-fae4043ad25a34bc89617628`
-- `p-99dd9c554bec81ba46f6c03e`
-- `p-d75b99316527756a4457ad83`
-- `p-96c9384c974ab1e61c507b33`
-- `p-885b0d9b909b013417db734f`
-- `p-1a4913fa8618d09e170463bd`
-- `p-c54d882ed32943adc7caaed0`
-- `p-64d31101cf6717f20a6b46f4`
-- `p-1afcc2269cc31fa6a4951a50`
-- `p-f43f34af8b5601e3115ee7a5`
-- `p-85755d3f16f31ae42fa9d982`
-- `p-5bf2ec4a8ee33e03660fb051`
-- `p-2f2cd6b4a63b5a0fea0e6219`
-- `p-2059d201db3c6d0c311ea155`
-- `p-c4548a3de2758a045ea27528`
-- `p-8b3d56edca5f7234aa21edd7`
-- `p-919821e8c2396c60a224736d`
-
-## rq-1d2a22120907dcd9e6c225a4ada7b6eb
-
-- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
-- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 39
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1763c7d6351889aabfde1224`
-- `p-ed40edfaa77e99fc3d3362a2`
-- `p-1d1d24038e7b2e38c754bf4d`
-- `p-17c6f7091cc7586d532d3ad3`
-- `p-1c757f8dfa1c7331f7b30788`
-- `p-95f580b6a10eac4d77adccae`
-- `p-46c780637abca214fb506d9e`
-- `p-0a896276a0c2418dbc3cfcc6`
-- `p-4fe584ae4ca3b271e9283bc2`
-- `p-460d7094835804d1e0046fab`
-- `p-f8c03b599ca905db20d308a0`
-- `p-33ecd1bf984a208d2a285cec`
-- `p-63d83b4033e4a6fc4ec07759`
-- `p-1406bf694de14e7099725c51`
-- `p-5791a2f95ea2545b914a27f0`
-- `p-221c4d7c84ad324166b3d559`
-- `p-156aa4018e53e293cb56281a`
-- `p-7d2c061b796ede3629250fb1`
-- `p-71efe166c4ac317ba6b634ae`
-- `p-2e7fa98449ffdfdd127e6dcf`
+- `p-ae55d2e8cdba973ff0b9270f`
+- `p-7bf134a9fbb66474bf629b75`
+- `p-03d78421c03d60cf0270d0c4`
+- `p-2f3866e847092e30455370c3`
+- `p-7468496ed2a846f6aff96b36`
+- `p-255074df3c29f70fbf9eae2c`
+- `p-17718785f76482609b0c2bf8`
+- `p-c7e92c3b65e5f15cdf1d332a`
+- `p-eb70d7ad2ee98368b6555924`
+- `p-39ecd7676b04888541ac04f3`
+- `p-b8764d0f2d02baa11911ec42`
+- `p-7df0de2bd0334762f7fc390d`
+- `p-654bf5d6cb36aebdfa6a30fb`
+- `p-c0fcbc84b4d017db65fe23b4`
+- `p-8bfb71948622716c32dbc6a2`
+- `p-bc7aad17014c6931e54da4d5`
+- `p-372035406a789756546115bf`
+- `p-ab0d7b7f8bb64719f65d7ef8`
+- `p-b6c0bd5924b08d6b3c035b1d`
+- `p-81fb1de77b328be40c1ca6f0`
 
-## rq-06643e31ea669860aeae371fb2efd778
+## rq-adff066a760e1fcefc97a0b678e0e282
 
-- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
-- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 70
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-35eac7fa02f6f44dcf3d1a97`
-- `p-0a75ea63329bcc8b12474e56`
-- `p-e007f816377234e4f695fcad`
-- `p-c27a15ca7bcb9f0fa3424161`
-- `p-c3c46e7ffd76debefaf44ad0`
-- `p-5e8ce41780f34ff015886051`
-- `p-ba12bfa95c182f776ff21336`
-- `p-37bc7cf4e292de846103ca9d`
-- `p-0c0eddf6b44410e7deb0ecaa`
-- `p-cc48a9307ae10386c1bb14eb`
-- `p-a07a43e15dbc716495a6094b`
-- `p-707af37f30242ac04144f418`
-- `p-edb7236422945abe4d42bdaa`
-- `p-7d95643d0abaec997cbc8b05`
-- `p-0dae973e8703ef021a939817`
-- `p-8d181e4d353395261cf1b19e`
-- `p-27a60c693ce915afcc55ca46`
-- `p-ac4c02f8947a9fc05243bcc2`
-- `p-72cf2204ec8fe90189ec36f0`
-- `p-0d1ab8839847f8de1b15b9db`
-
-## rq-61426f628bc00b6bcbfdb2ca0b52cfad
-
-- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
-- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 57
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-779cd69ce1cc597a37fe1523`
-- `p-339dd5d2bfe6a682fff5da62`
-- `p-72185fe6fc404d6650cd2790`
-- `p-7ab58736bafec90a9ddb807a`
-- `p-4194f19e4da2f2689ccaf04f`
-- `p-ed707404b062c6c883728f94`
-- `p-09eaf0d53002456b6ba35840`
-- `p-0881314c4dcfd664a1fde8d1`
-- `p-8bba595fd456bc7b3da97097`
-- `p-d12f33fe4f754a2f2b3683f0`
-- `p-2e8e1fa64375064651142930`
-- `p-afcedb7b726702afc47f3d5b`
-- `p-f21e06d1d7d0d82585f5bc2b`
-- `p-aebd5fa8d8b6a1741543007d`
-- `p-b22a0893ee8368e27ee57d38`
-- `p-0b803c5c227aa5db9480b846`
-- `p-21a88db76e05ad36168aeeda`
-- `p-e94da9240d4a60deccfd99df`
-- `p-182705b7c4d7b70f8161e022`
-- `p-39f90b66a58b67585ecd64ec`
+- `p-4e0b92862acb6c328178c25f`
+- `p-fef0dd97da64073175cc24e0`
+- `p-20ff5c9c6ca86ff596761e17`
+- `p-7dd2c0a23cd4d1df5448bc02`
+- `p-76f087003f8974dfe9d10cef`
+- `p-6bbd6eedd0d0f079b2504df2`
+- `p-03ec2263a898f10af61d13f5`
+- `p-203e2a960ecedefa4e6de97a`
+- `p-d56f0449894e69ffb29ec1c9`
+- `p-710f27214fc6935db7ef95d3`
+- `p-3fed89667cb49629265ffac1`
+- `p-104813e3d745a8d935b601ec`
+- `p-e7638399108bfac93ad7721e`
+- `p-f62d791d1f6336c1e0521891`
+- `p-e7291c21d87e0fcbf2fadde2`
+- `p-66bd1f96d0ccba26e16a6483`
+- `p-6b8f1cf2949ad1793859cde6`
+- `p-7a63663cdc9d3d8559817ca9`
+- `p-e0f249dfe7b02a14fdc5826d`
+- `p-9d8b3fe7b13f3d0f9445dbe3`
 
-## rq-a43ca460037daee9ec43e7023f8d4b56
+## rq-1ea3e18eec904fae2b827608a4366550
 
-- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
-- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-45f83306756eab77cc5d49ee`
-- `p-5c89acf422adf1fc01827a48`
-- `p-28239d515c4f99ebfcf9256e`
-- `p-bd83c9e213f5c769fca420de`
-- `p-4259ae8861bba50d4192442a`
-- `p-051f20a2d14071037db16edd`
-- `p-fb7b286011d79289b44a537f`
-- `p-6f6fb936d8321997815c6073`
-- `p-8049c47b7a86b1536b200ad3`
-- `p-972ece9a701934db3a225aad`
-- `p-ff4e35b2e9d2a3dc773a1a5a`
-- `p-e32318d1cc53122d2dc1ec4d`
-- `p-80c09cc773ab4b98f6799c99`
-- `p-761fff3601bf50a34169f2bb`
-- `p-72595ca87b61e1de0e7d3374`
-- `p-0178741f1a3f5e1f77dbe856`
-- `p-dc2ed02a17cb37bc38ca9fcd`
-- `p-3d56ce64c58bee7b3612f85e`
-- `p-7044aca9d7f23789d3fa7eb0`
-- `p-024aeb5ce7b4475400dbbad0`
-
-## rq-ea76c74a865d138c3907a876da08bec3
-
-- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
-- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ff2bf7c15bd2996c13e0531b`
-- `p-19defe1a75686524a884b46f`
-- `p-990b343b8d75c54941eef975`
-- `p-c50bae5df2e44b5fb80d3777`
-- `p-45a9f414b2d1d8b97c33cd01`
-- `p-bc565585bdf8e9fd42542981`
-- `p-832749b2b73e8a6d1d4ba429`
-- `p-66a4cea78800b3d24bee7c93`
-- `p-6176107f2541bfb224e200ea`
-- `p-11e8bbe68bb1fd82ffa32d55`
-- `p-aea20ee44bafe61a1de74005`
-- `p-3a859bd41e00a46232d35dee`
-- `p-3b26492ffd363204b4e53310`
-- `p-cee464bc8cb26a9b28ee1481`
-- `p-431a057adcf510e7b2ce3214`
-- `p-8d07292efccdf097c45ea6b5`
-- `p-4687ee34af080a1b9fbeb023`
-- `p-bd5539582f609851dfd46c80`
-- `p-59c2c5da77b7586dbcf17f9a`
-- `p-8d04e5d6ca896ceba1638e16`
+- `p-580280b7287a4219d58a6a9e`
+- `p-5cda2250d5a2f2daad9afcdc`
+- `p-2ea35060b8adf0190b53dc77`
+- `p-394b70a967b759e7e79cbd2c`
+- `p-60a44281c8af37122b327f2c`
+- `p-d7f7f7b0882d4dfb9d456aa0`
+- `p-1fc4de474e65c54772a92893`
+- `p-a2ea2105424db56d05b58e80`
+- `p-61b4469396d0c3e727693be2`
+- `p-3d86159489f1d780170745e3`
+- `p-307e1ca45795857461cd1bbd`
+- `p-a1ed0049bb1bad2357a4aa11`
+- `p-a517ef365a09e5bbd31b3432`
+- `p-10bf88b8904524ddaf1b1a4c`
+- `p-dbaf0580eeb0b164741f787f`
+- `p-3faacd732345cbf9c3fc4285`
+- `p-1e07c51581e4190ffc429cde`
+- `p-182c81825d742d9514cff41c`
+- `p-eea343cdb7666fa372f2417b`
+- `p-b4a8cb35ca0a9044ea62f04d`
+
+## rq-923678fedca09ab98dc73a7f512ef7e1
+
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 26
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-746022807dda03f1c1ce15a7`
+- `p-985775cbea180e5b682e3d9f`
+- `p-e67dc2359e7f6ba28e059959`
+- `p-c976817b186c6bada272e8f1`
+- `p-c56af37164aa570576bb5a3a`
+- `p-261db180a8428c94a37bb650`
+- `p-dd516bb62a987c4ca543fc43`
+- `p-5d0f1b6e41dc928332e044aa`
+- `p-ef13f1c521b128ea7c7ee55c`
+- `p-f65fa93c739ee0051069aad1`
+- `p-287967a724cbd66869b1e949`
+- `p-791e0a2392bbed81ca1c8af5`
+- `p-cb66d0d4e7593eecf35479ce`
+- `p-b6fc0ba0ada77900d62bb14f`
+- `p-7f6f6ba9b9b29fb7c3116ff7`
+- `p-2f5c8479e8c7155cf11c174e`
+- `p-8d5c96279b962a5980ea8fb3`
+- `p-85fb413098caef3755d3b774`
+- `p-889a65074ad4b8c31d9f7633`
+- `p-018e57a049a6099a5ed93df7`
+
+## rq-48172fb3cbb8ddbcd74b02ed9fed345a
+
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 25
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e0c30a187a0966dfa6b29c89`
+- `p-4ba709fe8d57d1e1a7e04388`
+- `p-2f3f7c5b055958d22f1a5664`
+- `p-a6aa4ce8852b3ccb6e6559e9`
+- `p-cfbe891ad18ab60bd9ec8d8c`
+- `p-d6fa4d9b85bd3be326333df8`
+- `p-c417f1b9c8bc9b83411df91a`
+- `p-a877497bbfe18bedf40a66bd`
+- `p-6521f1493c457d35edad235c`
+- `p-393306976a90c0d3d96dd751`
+- `p-6220d95576b9f6a5878d9325`
+- `p-7377c79592f3ebbed6ffa43f`
+- `p-a6f450701dbf1d145ebeca28`
+- `p-0354760def897f9e105f2257`
+- `p-b9aa82d79d2b02b1bcb39e39`
+- `p-804f4c0402564febb6c6aa77`
+- `p-24ee284af894c554b1197fa4`
+- `p-155d832dfd7e01b76d762f66`
+- `p-5e9b532b1cef0caa2422418a`
+- `p-7d8b90bec56613f6e8c0b7f4`
+
+## rq-cbad8c5760e94c1d6e6a05e56e6cd38c
+
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 25
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-33554f963a3b6228b94530af`
+- `p-a939da03e40c8f4229d3c600`
+- `p-473b1ad76fb9d7341d2f84a0`
+- `p-ff9323a98b70ca50262bda2a`
+- `p-a1278b7fa43ac558d16e6229`
+- `p-c6d49792d49e2e9b0cf618da`
+- `p-09be8c128c3aebe002a55f64`
+- `p-f33372baa566306b64f92364`
+- `p-a948d31de0bbc9fe60693368`
+- `p-643f503951c4ff799cfba0da`
+- `p-251c787c056370d99cb2de55`
+- `p-927351b56064b3b2209a6dd5`
+- `p-c44c11fd0dfced523f5b31f2`
+- `p-6dc757028cb032b3373633a7`
+- `p-6755c81239da43058c0e6e85`
+- `p-77603bb1e9f208e3c218b88f`
+- `p-f479fb123dae5711859c9649`
+- `p-85dddd6e23dbde8541f5e3ab`
+- `p-31c22c575deac8374d9f3314`
+- `p-abd2c46fa16c365f3d4ec626`
+
+## rq-e66837b54be2a7f22bed5b2dc12fb310
+
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 29
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a86f884184235a2051e1f10b`
+- `p-6346bbd4126fa15948892e05`
+- `p-ee83a42c2ce993ab5e574e1a`
+- `p-9efc46fc94e3f589c45ec471`
+- `p-7ac55275064ccf403952b3ea`
+- `p-9ed16d5c6d5957a301f6d09c`
+- `p-ea7376cba23298b246357cfc`
+- `p-ec3b550c06d1d67372db6a37`
+- `p-3c11e40944d0ee35ae8f4431`
+- `p-fc1c611bdb690d46d07f66fb`
+- `p-406c9cfafa44261a1cddec2f`
+- `p-22eb6adf68f10c02d6d55172`
+- `p-d68bf24e7bf3fb2f1ddb73fb`
+- `p-2aa5683a825cfcbf2d2b3550`
+- `p-78964d0e0361bddfc75f9414`
+- `p-2eaebf7af8eed80d94e5946a`
+- `p-880c3bc20eb46b68e4e8438d`
+- `p-3df6f2ae0240541943dd31f2`
+- `p-e427574f09f5668785792842`
+- `p-9ffbfc87eedfe5c5e5972b8f`
+
+## rq-2389a5c3fd7fbfc9bb335d2a497c2328
+
+- Source: [brussels-electricity-technical-regulation-coordinated-2026-04-01](../generated/sources/brussels-electricity-technical-regulation-coordinated-2026-04-01.md)
+- Archived SHA-256: `601fef7adcaeda7ec42be5875fe61d6a390196f73ad70b4605f73d94fd7a9efc`
+- Authority: SECONDARY; extraction: EXTRACTED
+- Passages: 20; candidate signals: 34
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5dee9d56694f628b15b75bcc`
+- `p-6d526a59ac115e2dc4b2ffe8`
+- `p-475f093641560a6d6c82a415`
+- `p-9bca95e5ec303b8883d1a761`
+- `p-98e0e1ca84c6f891c9cbe6bb`
+- `p-1d76f18a8a645917ed61a528`
+- `p-0e5fb60f429e51e56570c550`
+- `p-7d26e8028adb6452fefdad96`
+- `p-7c0e90a43b1038a78ccd9829`
+- `p-6aa2c0a6c1c02bfea12f1b8c`
+- `p-6a767d5df2fdf54d82bdcb38`
+- `p-9d3c8687993a41a7b1cb2976`
+- `p-5f9149d5bf92fa580d0509f9`
+- `p-187a6cf3a93f960d8352c6e1`
+- `p-7a054cd0fdcaa38d80acddbe`
+- `p-fb691dc7a2d64f92bb7fdfe1`
+- `p-4d754aa2adf07ebfbbdc20f6`
+- `p-8e84fda8ea651a3fa4ceb54e`
+- `p-39a00c507ba5c6548e194e90`
+- `p-dcd0cd3f91a0bfd785841e63`

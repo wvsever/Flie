@@ -2,12 +2,114 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-b4609a9cbcc9bbd4a2d7c20a`
-Packages: 5. Research priority: Structural signals.
+Batch identity: `rb-9dd7935d5c01a81d911c39ab`
+Packages: 10. Research priority: Structural signals.
 
 Product relevance: Other sources not yet mapped to a relevance group.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-22ea259101b9a44bb00e09199d4cdcdc
+
+- Source: [data-protection-authority-act-2017](../generated/sources/data-protection-authority-act-2017.md)
+- Archived SHA-256: `6a4b7fb4bd887bc890feef899d4ca61c361281a3b7ccc6c248ad390baef6a2e2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 7
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e937590ee7524ca8c22419dd`
+- `p-50c33ebfeed65b38f687508e`
+- `p-d0f27207977af49d4af44498`
+
+## rq-a93d535c929a6aa1698020ec0ebadccb
+
+- Source: [electronic-communications-act-2005](../generated/sources/electronic-communications-act-2005.md)
+- Archived SHA-256: `5a75d31313c884b26c0ad5f18173c1a49d5c6991807cf66c4546fa5ec42f64f8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-450ac76902a174153725ffe8`
+- `p-bf1b71164088fb664b3e7859`
+- `p-f5dac9479dfc9bac95ef65fe`
+- `p-5340d8a05e77acff767edd85`
+- `p-2dd1cec8b59484f4f310dd0e`
+- `p-92ee3cd1b4117419936d6390`
+- `p-33c0cb66115ca471b1ccfc28`
+
+## rq-8eae1025595652bebbec551a74cd9998
+
+- Source: [judicial-code-part-1-general-principles-1967](../generated/sources/judicial-code-part-1-general-principles-1967.md)
+- Archived SHA-256: `cf352a4102d2b9a7d2eaf430dc5685a79d6e0f9e403100a502ddc42bae4d0166`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 6
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-380b3686de7f563b6d61c845`
+
+## rq-c352c33cc4aa3f8580843324c55c0832
+
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 12
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c7f447a4fc573b39e22c4c52`
+- `p-df7f8b60d60430df1ce5c4b2`
+- `p-be72bf2adcb9fa1ff446e2c5`
+
+## rq-211c8fc972855ed591cd289ba1985a03
+
+- Source: [judicial-code-part-7-mediation-1967](../generated/sources/judicial-code-part-7-mediation-1967.md)
+- Archived SHA-256: `1b271345241943e356aa8ab2df33ae1e10ea2b9cceab2ed0def71b7f5368c395`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 8
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0b018618b843ac1f34f726a3`
+
+## rq-a551ef9c08591997151c73fe649187ca
+
+- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
+- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-8c34f6f8e6ece82739e852f6`
+
+## rq-a22fea219a0e821ad32da7e063e11b8b
+
+- Source: [order-of-architects-act-1963-06-26](../generated/sources/order-of-architects-act-1963-06-26.md)
+- Archived SHA-256: `eadc85bd58efe9519233131330160023732acc2d996c270b9ae25b5790413edd`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 12
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e46cf8c2273ff7ddd6b29f4a`
+- `p-3dc6341430302ca37e269725`
+
+## rq-7236a89989345e40f5071071ace97305
+
+- Source: [plant-protection-sustainable-use-royal-decree-2013-03-19](../generated/sources/plant-protection-sustainable-use-royal-decree-2013-03-19.md)
+- Archived SHA-256: `4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 4; candidate signals: 12
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-cf66267f526d40b2dde50c7b`
+- `p-b7992e9873c24ad67b9890dc`
+- `p-7a9835675c100e9429263876`
+- `p-c44502715ad57c735959d433`
 
 ## rq-b8cd7111c90a413cc60aab5f2feeb387
 
@@ -34,39 +136,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-f48898501425a80ab64ccb08`
 - `p-5e3b5221d8204427a296e46e`
-
-## rq-a1bf9518975405814e3f2b8c1d93272f
-
-- Source: [recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-04-19](../generated/sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-04-19.md)
-- Archived SHA-256: `89d486f43826014c9574d2d340a04f4de887520f3103c77edd8d632e6d54d1e0`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-983aedcaedc36c5f28dae447`
-
-## rq-f01b6485d3d29fa69c0ecdf0893f844d
-
-- Source: [recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-07-03](../generated/sources/recycled-granulates-unit-regulation-amendment-ministerial-decree-2018-07-03.md)
-- Archived SHA-256: `1b4fa6e2ccdb0cb3bcb3086f9f7dac269bafff63f8e373f20cb9861580912269`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 10
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-1eb93de507ae236b1722eec0`
-- `p-81e0598a9d4184d879b55457`
-
-## rq-c252c2e7275568df91f677233aaacaca
-
-- Source: [social-criminal-law-amendment-act-2026-03-16](../generated/sources/social-criminal-law-amendment-act-2026-03-16.md)
-- Archived SHA-256: `de75f37210492bbc6b2c91e949aeb5b545bc41e78b700d35f121ea631df7c1ff`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 9
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-724887f8365fba921e77e149`
-- `p-06b6c47933835cff5eea43ac`
-- `p-87e0c6713b853590871192a6`

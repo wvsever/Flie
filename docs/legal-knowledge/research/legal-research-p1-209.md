@@ -2,12 +2,84 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-9ee08f5996edb8cc307fa395`
+Batch identity: `rb-438055ca752e35f85fed89f3`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-2971a77937d49d6c4ef0b448278e3ae0
+
+- Source: [pc124-fbz-accident-illness-benefits-cao-2014-06-12-binding-2015-04-10](../generated/sources/pc124-fbz-accident-illness-benefits-cao-2014-06-12-binding-2015-04-10.md)
+- Archived SHA-256: `3d7c787790898a0cf0ba6373796eeb78f5c0e19b91420310d5da3cb416858002`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 10; candidate signals: 32
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-25b0fd2d4a9091531ca0864a`
+- `p-13a52686aeb971bb6130bc8e`
+- `p-a7ac8190e41f2cc078a786a6`
+- `p-05b00734d6f01b5272df7b26`
+- `p-532ee8a4e9f7b62e459046d4`
+- `p-9579343216fc8fa770a1ef31`
+- `p-4aa42f519c5fa3b8d1f3ed2e`
+- `p-f3f71d7f8248e9d35104b766`
+- `p-ecf33d7cb1629eb3dfb10b35`
+- `p-2d8962d5cf32612e799c8d44`
+
+## rq-8adc18c09476b012c5d6931e8f705efa
+
+- Source: [pc124-invalid-workers-holiday-pay-cao-binding-2026-09-15](../generated/sources/pc124-invalid-workers-holiday-pay-cao-binding-2026-09-15.md)
+- Archived SHA-256: `6fa5cb6f875e990a7c9f0e1e0a11138bb20ec8881fd9f66168930178bd9836cd`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 23
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a3a25d81ac922d3254b88499`
+- `p-708f9934a4edeb086fc78dea`
+- `p-9eebbf8771a50c39db7902eb`
+- `p-85f610a74fcf687b1c74a538`
+- `p-003b55a67e0f368f784c303c`
+- `p-49c90a58d45f93fba4441370`
+- `p-50307ab60366fc6d3866802e`
+
+## rq-eb570791a7ba0b8e11cdf0a003a17411
+
+- Source: [pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10](../generated/sources/pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10.md)
+- Archived SHA-256: `bb2c0c0b02b2bd189f0f2f6caf5b76ebdb610a45d303ffbc1af329c37c6e848c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 14; candidate signals: 69
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3127bd479b02719c7314fd84`
+- `p-abe90738442a7e1dcdafcbee`
+- `p-fdecc95ae80dc6e03d970048`
+- `p-ad8134cffde1053909ca2b1b`
+- `p-9d861fa29e7bd017e7260eac`
+- `p-ab8615fd4416b25fc96d91dc`
+- `p-517c42a425be637afa1fc0a3`
+- `p-d6ba67fa207fceb120d0aa1b`
+- `p-d5e1d28f638854e61cbfb27a`
+- `p-28031d8c22c31a45f70a32f1`
+- `p-25abc90bb2e0f3dfe1c89df3`
+- `p-db134b865e10f393b3d06517`
+- `p-43931cc00286fa72026a5ef7`
+- `p-a2ce1e881d3a8228025b09cd`
+
+## rq-3236e3b9988218c958d16269ac04dbba
+
+- Source: [pc124-notice-periods-royal-decree-2012-12-10](../generated/sources/pc124-notice-periods-royal-decree-2012-12-10.md)
+- Archived SHA-256: `c4eb9f985b1cc19fe34542c0503d92182198bac962edab65090a212b72249c6b`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-29227defb532b364e6fda99e`
 
 ## rq-d91f886c21a2c92c112c8d30ec0ef650
 
@@ -114,59 +186,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-7895989651c844a32b896aa7`
 - `p-54cf18bd56f48578d23a0006`
 - `p-a99d79571c98b5041fa5c360`
-
-## rq-78ed3ab4c0e7f232201065c7b982dba4
-
-- Source: [pc124-risk-groups-project-2024-2025-interim-report](../generated/sources/pc124-risk-groups-project-2024-2025-interim-report.md)
-- Archived SHA-256: `98f019734d9688589c5bc391a64b404febdd39cfa089874489da926d22ed819c`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 9
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-415097eaf53c5dd599b937b1`
-- `p-70e3f863756ffbb8b06a42c0`
-- `p-6a42980514874b26bbc2ebcc`
-- `p-f9c38040d78925b267d2ab0d`
-
-## rq-50cceacba529ecfb53d00b768e305231
-
-- Source: [pc124-risk-groups-project-2024-2025-summary](../generated/sources/pc124-risk-groups-project-2024-2025-summary.md)
-- Archived SHA-256: `186c53d6b659c365096850a54428e3c0fbd4e67c1049adc7de70f8a2524d6986`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b0d2c7b7bf0edeaac13fa7f5`
-
-## rq-3f8152c1734051ba69b738c68ed0998c
-
-- Source: [pc124-seniority-bonus-cao-binding-2010-04-28](../generated/sources/pc124-seniority-bonus-cao-binding-2010-04-28.md)
-- Archived SHA-256: `db1c105c5413413137c86d93afd0184a1f49e2edddcffe209c3ceb8c9f9b7c42`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 44
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4e4723f304745cdb63c1b5b6`
-- `p-d6b4668561f7394a4a660ae8`
-- `p-cf710d441e444ff40c8f27d2`
-- `p-df33359e71a8302b3ffa7051`
-- `p-7668d6bb12729e12bd0883ad`
-- `p-0b59ab5e154cf147d108ec0d`
-- `p-2f43bb70669c19eca3935030`
-- `p-0ede01a00cdd76b42b4dc58f`
-- `p-b52d1f29ace498d874086b87`
-
-## rq-fa9c6a6f5996e3040e330b0ba1179720
-
-- Source: [pc124-time-credit-cao-binding-2026-09-15](../generated/sources/pc124-time-credit-cao-binding-2026-09-15.md)
-- Archived SHA-256: `4b36780c332c2baba5b53510d95b04d37c43ba6ab541c9e69070cdf0bf27b1dd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 10
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6ace070b8041b840114a18cf`
-- `p-811f4d6e6ac2efc2cc081080`

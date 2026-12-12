@@ -2,12 +2,94 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-7c9f40dbe1b1c547381d4793`
+Batch identity: `rb-41f53a570e0c9cbb6e9218db`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-78ed3ab4c0e7f232201065c7b982dba4
+
+- Source: [pc124-risk-groups-project-2024-2025-interim-report](../generated/sources/pc124-risk-groups-project-2024-2025-interim-report.md)
+- Archived SHA-256: `98f019734d9688589c5bc391a64b404febdd39cfa089874489da926d22ed819c`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 4; candidate signals: 9
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-415097eaf53c5dd599b937b1`
+- `p-70e3f863756ffbb8b06a42c0`
+- `p-6a42980514874b26bbc2ebcc`
+- `p-f9c38040d78925b267d2ab0d`
+
+## rq-50cceacba529ecfb53d00b768e305231
+
+- Source: [pc124-risk-groups-project-2024-2025-summary](../generated/sources/pc124-risk-groups-project-2024-2025-summary.md)
+- Archived SHA-256: `186c53d6b659c365096850a54428e3c0fbd4e67c1049adc7de70f8a2524d6986`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b0d2c7b7bf0edeaac13fa7f5`
+
+## rq-df87f15bec3ad913a1b10c40f7ff4b4f
+
+- Source: [pc124-saturday-student-work-cao-2014-09-11-binding-2015-04-10](../generated/sources/pc124-saturday-student-work-cao-2014-09-11-binding-2015-04-10.md)
+- Archived SHA-256: `4a341cdb76cd36d088976a8093772d186f33cae177a5ce75e606268a84b5e803`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f0ccb3f055d7c41185996677`
+
+## rq-3f8152c1734051ba69b738c68ed0998c
+
+- Source: [pc124-seniority-bonus-cao-binding-2010-04-28](../generated/sources/pc124-seniority-bonus-cao-binding-2010-04-28.md)
+- Archived SHA-256: `db1c105c5413413137c86d93afd0184a1f49e2edddcffe209c3ceb8c9f9b7c42`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 9; candidate signals: 44
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4e4723f304745cdb63c1b5b6`
+- `p-d6b4668561f7394a4a660ae8`
+- `p-cf710d441e444ff40c8f27d2`
+- `p-df33359e71a8302b3ffa7051`
+- `p-7668d6bb12729e12bd0883ad`
+- `p-0b59ab5e154cf147d108ec0d`
+- `p-2f43bb70669c19eca3935030`
+- `p-0ede01a00cdd76b42b4dc58f`
+- `p-b52d1f29ace498d874086b87`
+
+## rq-0b908339a694ae9d08eb5b340b0e2c82
+
+- Source: [pc124-staffing-cao-2014-06-12-binding-2015-04-10](../generated/sources/pc124-staffing-cao-2014-06-12-binding-2015-04-10.md)
+- Archived SHA-256: `4a237394b2d4595e73396a96c2b45c2df018540560716d9ef07f1a1c4e18a8df`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 5; candidate signals: 12
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-019cda2a085916674d32babb`
+- `p-2c2c8223ed061d6ba3987355`
+- `p-9ba742d8c53d1572e3334fa5`
+- `p-147b2ee54fb51a0efde568f7`
+- `p-a71d6c96c8cac1ee5145ce5f`
+
+## rq-fa9c6a6f5996e3040e330b0ba1179720
+
+- Source: [pc124-time-credit-cao-binding-2026-09-15](../generated/sources/pc124-time-credit-cao-binding-2026-09-15.md)
+- Archived SHA-256: `4b36780c332c2baba5b53510d95b04d37c43ba6ab541c9e69070cdf0bf27b1dd`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 10
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6ace070b8041b840114a18cf`
+- `p-811f4d6e6ac2efc2cc081080`
 
 ## rq-b0ddf5353c79d75e95477edefafb99b4
 
@@ -115,96 +197,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-ac94247a2269764c31107876`
 - `p-4929ec53417c8c57d952def1`
 - `p-f8f00378c52948c116c0e81e`
-
-## rq-1441c6792d8f4a2436962b776ba00d1d
-
-- Source: [pc124-training-premium-cao-binding-2023-12-14](../generated/sources/pc124-training-premium-cao-binding-2023-12-14.md)
-- Archived SHA-256: `0ad25cbe21fcc08309f3e81063f6f385c064d9059bf10920f821eadd02b05eb7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 22
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-372db5b933be8a29e21d27a5`
-- `p-5c1b0b0fffe43949e6429489`
-- `p-2ac748f2e18e1238fb1164ec`
-- `p-55bb2cd52d396699ff797b55`
-- `p-798a477705ee09ed621586b4`
-- `p-ef6b54c118ec5f05a4598ac0`
-- `p-a0f74cf0283f9d68117fe28e`
-
-## rq-456548e16d7ae25c972882574fcaa1d5
-
-- Source: [pc124-travel-cao-binding-2015-04-10](../generated/sources/pc124-travel-cao-binding-2015-04-10.md)
-- Archived SHA-256: `72959300bfb81bbe769dae884f3a07e042effca52713441a4cd4575a57480329`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 42
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3dd5dc2ffa780e7d52e631c4`
-- `p-4746db85f08f33c27ef4746f`
-- `p-952176e8187fc951aa2fc823`
-- `p-1cd0f8e16e414ccd4c827a74`
-- `p-2c36695fa71be414be30c851`
-- `p-d9f4596174759da3571e8d14`
-- `p-86ce34c41bf059fa55b0816c`
-- `p-f9690e14723a534efa59fd75`
-- `p-da2947ab39f84a772225ea2c`
-- `p-410d04a0d55473da687e6bcd`
-- `p-096705a813852b02d48ba895`
-- `p-b733d1c435fc4c32e75c29e6`
-- `p-4b8461184b100ae00ec9b60f`
-- `p-24c83707a560f7925dc01f2e`
-
-## rq-c42c71c98e43b4488cc82ff042288ad6
-
-- Source: [pc124-worker-categories-amendment-cao-binding-2020-06-22](../generated/sources/pc124-worker-categories-amendment-cao-binding-2020-06-22.md)
-- Archived SHA-256: `823b197a459c08cb4d75611aab430345bb813b60bf0687df7c397c068c02f7f3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 8
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-c6c651850356167400f464b5`
-- `p-318f15c2c591bb2944aeaac9`
-
-## rq-c5f98fd8c40ef9297bb10086b5098a9c
-
-- Source: [pc124-worker-categories-amendment-cao-binding-2022-10-14](../generated/sources/pc124-worker-categories-amendment-cao-binding-2022-10-14.md)
-- Archived SHA-256: `6fc7b0cd5276723c84eddb64463cf00b8730f9b50ba29858eef66b448617b91c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 15
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d5274df2ba7ffa17e903f607`
-- `p-aa3f24ea4fc3ae1b631f8777`
-- `p-edac956af605e33e22b2572b`
-
-## rq-83125b89c9c7c6df40a7f8cc50f24834
-
-- Source: [pc124-worker-categories-cao-binding-2015-04-10](../generated/sources/pc124-worker-categories-cao-binding-2015-04-10.md)
-- Archived SHA-256: `a88a5472a73252b56714843162f191e2cae0ed5b151fb302b795abb8b55641ca`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 25
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d2909e4e07183525c5114f89`
-- `p-58984f4370748d1aac169c9d`
-- `p-7f1d17a2c7c0ae515dcf59c8`
-- `p-ae9af0b546140dc8994fe9d5`
-- `p-120a449c2c9f4e735430be90`
-- `p-84506925f001df52996d2eb0`
-
-## rq-dace7f44198ce62258c466bb2eac1645
-
-- Source: [pc124-working-time-cao-binding-2010-06-13](../generated/sources/pc124-working-time-cao-binding-2010-06-13.md)
-- Archived SHA-256: `06428bc360c402b8e22cc555ae65bfe303ed56594a88b2003d6dbc12ddcbc4fd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-23b8e09ba284f61f6ec9d16d`

@@ -2,12 +2,42 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-3a5f303c82b7d9de7111c328`
+Batch identity: `rb-26aa90d5c2df72ba34784394`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-b6d68e348a18824cf06da53f8ed10c5c
+
+- Source: [criminal-code-harmonisation-act-ii-2026-03-30](../generated/sources/criminal-code-harmonisation-act-ii-2026-03-30.md)
+- Archived SHA-256: `909496c93337aae110aba5424aaeb94ac41edfb21f47fff825954dae7ca00873`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 121
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7f6c1a4cae66c7b812b01e9c`
+- `p-6e98666b0282383852dda470`
+- `p-2a9354f30be82949b6ee6c3d`
+- `p-2fc9fa9acc19e1dffb531618`
+- `p-66411b876060585554dcd5f9`
+- `p-4811907bfbbc907db0cc4874`
+- `p-bffcaf36198fe7c221bda10d`
+- `p-67905d0da3e2bca2d1084cc4`
+- `p-97dbf5669a2d7c9801db9f81`
+- `p-2e2d9c7bcd0484387030881b`
+- `p-6a1db2226ac49ff7b8ecb138`
+- `p-d26982bbf3b53c0197914340`
+- `p-25700d2594bd57eca21d4ead`
+- `p-209bbd6db9d74c91cdc586ca`
+- `p-e30370c5c21da772f61758e3`
+- `p-08fad0c73d249d0fd326d8e3`
+- `p-612d66317041c3f3c3bcf476`
+- `p-1c2dce868b693dd592b5f9d8`
+- `p-b315cbe3d7fded14f25b0cd6`
+- `p-cb4a98bc130b7b7dbfcdb6be`
 
 ## rq-16522688e0acc7014c72a731220a5a3b
 
@@ -195,26 +225,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-56fa8272bfc32551ecd506a1`
 - `p-f12bdf009f364305795cec62`
 - `p-2ebf304bbd82d1317e6e4c97`
-
-## rq-87424b1959f21d2ea7c54286ac227068
-
-- Source: [federal-user-regulations-social-security-2026-09-23](../generated/sources/federal-user-regulations-social-security-2026-09-23.md)
-- Archived SHA-256: `82e4b8a0f5a9907e29cf95a98c59a1f1a55007593e249984ddfeb277e2f38120`
-- Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 28
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8169b92f9a6441fcc056cdc2`
-- `p-bb0b401075e3e9893a809b0b`
-- `p-9b483cddb6f09cfd51b0691f`
-- `p-18ec51f2fb90a5a5f3eebce3`
-- `p-a1097664bb22abaf6d310476`
-- `p-5f6e1e5cb2aecdc44cb16141`
-- `p-e55d1b888081eb5dacde4927`
-- `p-c4af99f8ecfced6516c962b7`
-- `p-e7becae1d8e59efd697e682a`
-- `p-df017f4ec32c2128cb4cec1a`
-- `p-bb9017934e6ed5d9816f1860`
-- `p-71edd35f16165ec3d14a0fa1`
-- `p-9c4232afe83eeb52308c27f6`

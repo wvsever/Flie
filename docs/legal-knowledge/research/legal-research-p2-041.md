@@ -2,12 +2,23 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-4de8da9d7ec342f5982dbfeb`
+Batch identity: `rb-9144d1df5ee029347e4ff66b`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-6d345768f59f9642ed55b454a65db8d2
+
+- Source: [pc124-cao-2023-06-26-application-procedures](../generated/sources/pc124-cao-2023-06-26-application-procedures.md)
+- Archived SHA-256: `1924dc0c788d554222de646e6a89e039b16f4c9edffb2cd2312705983f0eb27d`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5b380dd7f62ea16d1888c7d0`
 
 ## rq-ebdd8fd3d442d7fa654382d628745a75
 
@@ -112,14 +123,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-872cfcfdc93db7ceba27ee4c`
-
-## rq-2176efc88d24e1ff5074c6a8a2d45a31
-
-- Source: [pc124-cao-binding-2008-05-18-fixed-term-replacement-85650](../generated/sources/pc124-cao-binding-2008-05-18-fixed-term-replacement-85650.md)
-- Archived SHA-256: `8f0ef5c8b7889107467ee4642c3ac3e4cf25c4f6ba22ea25b92a894c167b3cf5`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b1795aef548165053468b9ae`

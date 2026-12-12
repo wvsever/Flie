@@ -1,0 +1,1112 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-a1e1cdc14fdaf7e0a94ecfb5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n54-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e7a5bb4a44af67bfb309f8ff6bf3e256c5cc06d7",
+  "startedAt": "2026-12-11T05:19:38Z",
+  "completedAt": "2026-12-11T05:24:24Z",
+  "assigned": [
+    "lk-1d03b9ac-7087-448d-8b51-6aa666b3bead",
+    "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+    "lk-33d17f42-06f7-4089-a4cc-99aaca8bf209",
+    "lk-69851fdc-ced9-456e-86f0-5c1685dc143d",
+    "lk-8b66ad3e-e77a-4eea-9afc-831601c0d947",
+    "lk-94d596fb-056f-43bc-9cf3-7ff96b214452",
+    "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+    "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+    "lk-d8a8fb64-b07e-462c-8db5-cf4247636ed1",
+    "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d03b9ac-7087-448d-8b51-6aa666b3bead",
+      "inputSha256": "dfbf464ff8f67c816d79e8a7be939555d632027644176d8dfd34516171b2f767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5872aa79f2686d24bb20b939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2b8c5b88e47eeee9a034075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00407e8b060a8b7ea89297ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dfbf464ff8f67c816d79e8a7be939555d632027644176d8dfd34516171b2f767",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the annexed wage-scales agreement covers all employers under PC 124 and their blue-collar workers, generally binding from 1 July 2014 (decree published 6 May 2015, within art. 32's one-year limit).",
+        "blind": true
+      },
+      "notes": "Art. 6, fourth paragraph, quoted exactly from the Gazette annex. Amending agreements bound by the decrees of 12 Dec 2016, 31 Jan 2018, 3 Dec 2019 and 26 Jun 2022 only add paragraphs to art. 4; those of 8 Jan 2024 and 15 Sep 2026 replace art. 10 and (2026) insert art. 8/1; none touches art. 6. Gazette date 6 May 2015 confirmed from the archived page link."
+    },
+    {
+      "propositionId": "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+      "inputSha256": "666baa05f87d405678087267ef9cd835c3a9d311d232aaa07cb6f6a84664aabb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation still says the 2011 agreement 'has very likely been amended or replaced' and that the current version was not verified, and the third and fourth limitations call the 2015 binding decree unverified/not archived; later notes supersede these. The rule itself is unchanged: art. 13 of 123570 in the Gazette annex of 29 April 2015 repeats art. 20 of the 2011 text word for word, and the 2019, 2020 and 2022 amendments touch only arts. 5, 6 and 11bis (checked in the archived decrees of 6 March 2020, 22 June 2020 and 14 October 2022).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Rewrite the first, third and fourth limitations into one current statement (2011 art. 20 is history from 1 July 2014; the same rule is art. 13 of 123570, generally binding from 1 July 2014) and consider marking the title as the 2011 text continued in art. 13.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d7d1d9797b3e0ed7cefedb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85809bdb7d406f58fe05f6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fc211e347dba439be36ab2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e003066a128ab2a4de4261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a63ae6a49cbc3c1df1ce297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17104f53c206fbaf2713a53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22999a4469bac289f2390aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13d771029f473ad6c454af37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5c41d5de691f84b0cb7a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76bfce169f3edcfbba54941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "666baa05f87d405678087267ef9cd835c3a9d311d232aaa07cb6f6a84664aabb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 worker-categories agreement scope (art. 1: PC 124 employers and their blue-collar workers); the 20% foreman rule continues as art. 13 of 123570, generally binding from 1 July 2014.",
+        "blind": true
+      },
+      "notes": "Historical 2011 wording, rule continued unchanged in art. 13 of the 2014 worker-categories agreement. Art. 32 application (1 July 2014; 1 September 2019 for 155214, Gazette 13 May 2020) confirmed."
+    },
+    {
+      "propositionId": "lk-33d17f42-06f7-4089-a4cc-99aaca8bf209",
+      "inputSha256": "b9b3cc043cb5f858fbc59f93160ee254811036c9ad79d374a813782ba114055a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The last limitation says the royal decree binding the 30 September 2019 amendment (155214) is not archived and the first says later replacement was not verified. That decree is archived (pc124-cao-binding-2020-03-06-worker-categories-155214, Gazette 13 May 2020); its only amending article (art. 3) adds an indent to art. 5, and the 2020 and 2022 amendments touch only arts. 5, 6 and 11bis, so art. 14 (team leader) is unchanged. Art. 14 of the Gazette annex (29 April 2015) matches the deposited text cited in e5 to e8.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e9"],
+          "proposedCorrection": "Replace the 'Still open' sentence with the 2020 decree reference and the statement that no archived amendment touches art. 14; optionally cite the Gazette annex art. 14 (passage p-84506925f001df52996d2eb0) instead of the deposited text.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a33c5a0540da3c6601520d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d566f513e3286a09301489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc77b9ad1279c86dde911ccf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b9b3cc043cb5f858fbc59f93160ee254811036c9ad79d374a813782ba114055a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope clause art. 1 of 123570 covers PC 124 employers and blue-collar workers; art. 14 binds generally from 1 July 2014.",
+        "blind": true
+      },
+      "notes": "Team-leader 10% rule and highest-qualification + 10% rule correctly read from art. 21 (2011) and art. 14 (2014); 2012 decree Gazette date 11 October 2012 confirmed (Numac 2012012040)."
+    },
+    {
+      "propositionId": "lk-69851fdc-ced9-456e-86f0-5c1685dc143d",
+      "inputSha256": "6f1de0e78452847deba6e000944b7a655c8847a505b569ee38d50ed6c69adf37",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6 of the annexed agreement 172483 (Gazette 22 December 2022, passage p-edac956af605e33e22b2572b, in the bundle) adds a transitional rule that the proposition omits: asbestos workers referred to in art. 3 who were in service on 1 December 2021 and had not yet obtained the person's certificate had to be enrolled in a certificate training before 1 April 2023, failing which they moved automatically to category II A at that moment. This changes the category (and wage) of workers hired before 1 December 2021.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e12"],
+          "proposedCorrection": "Add an exception/timing entry quoting art. 6 of the annexed agreement: workers in service on 1 December 2021 without the certificate must be enrolled before 1 April 2023, otherwise they move automatically to category II A at that moment.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 4 of 172483 (passage p-7ed1494b280638212ee21ad5, in the bundle) inserts art. 11bis into 123570: the categorisation rules for asbestos demolition and removal workers also apply to workers active in the processing and removal of weakly bound asbestos waste ('zwak gebonden asbestafval'). The actor and condition cover only demolition/removal workers, so the scope of the IIA/III progression is understated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Extend actor and condition with art. 11bis (workers processing and removing weakly bound asbestos waste), quoting passage p-7ed1494b280638212ee21ad5; same in-force date (1 December 2021, generally binding from 22 December 2021).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Actor, action, condition and exception cite only the FPS posting sheet (guidance, e1 to e8). The binding text is archived: art. 6 of 123570 in the Gazette annex of 29 April 2015 (pc124-worker-categories-cao-binding-2015-04-10) lists the same category II functions, and the asbestos rule is quoted from the 2022 Gazette annex (e13 to e15) but only under timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e13"],
+          "proposedCorrection": "Cite the Gazette annex art. 6 of 123570 for the category II list and e13 to e15 for the condition and exception; keep the sheet as secondary.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96761786145ddd590996d53a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a6513328c3023e00887e720",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e1a4df97b6e1e79fd13dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37a6eca33d8a2caebf6c1505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ab1757ed6127977b723a616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d463442ba358d170b7a9b928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d97cf598863e8beab37bc425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db02e47b4ea6e71e7522cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e179d7d73ca70c0243586f34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ea26f519e1685aa3a5966e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24216094460bde8cffb9b40e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55e6a8b622e2d2ada6db90b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ed1494b280638212ee21ad5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2e07555a145042635f2497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edac956af605e33e22b2572b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1422bea9150c247e10453058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5274df2ba7ffa17e903f607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa3f24ea4fc3ae1b631f8777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f1de0e78452847deba6e000944b7a655c8847a505b569ee38d50ed6c69adf37",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 worker-categories agreement and its 2022 amendment apply to all PC 124 employers and blue-collar workers (art. 1), including asbestos removal crews of construction companies.",
+        "blind": true
+      },
+      "notes": "Category II list matches the binding annex. Art. 32 reading (22 December 2021) confirmed. Omitted: art. 6 transitional enrolment deadline (1 April 2023) and art. 11bis extension to weakly bound asbestos waste workers."
+    },
+    {
+      "propositionId": "lk-8b66ad3e-e77a-4eea-9afc-831601c0d947",
+      "inputSha256": "c2924e5d4e3422a8c1efc40854bdfce7b1e82961cdcec27cd1d210313315cecc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing entry for the 2014 agreement has no end; art. 12, § 2 of the 2019 travel agreement (generally binding by the decree of 6 September 2020) replaces 123377 from 1 December 2019, stated only in the limitations, and the title reads as a current rule. Also, the 2012 binding decree of the 2011 text was published on 11 October 2012, so by art. 32 its general binding effect ran from 11 October 2011 at the earliest, not from 1 January 2011.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Add 'until 30 November 2019' to the 2014 timing entry with the 2019 replacement clause, and mark the title as historical (2011 and 2014 texts).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-150b85320014a83cf4898dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605abf84e2d27269a214178b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a124631df4b1cfc024252cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff730dd2565320c7e476ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa82286abc791a91a873144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f4596174759da3571e8d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 travel-scales agreement of 11 February 2016 (132620/CO/124) generally binding: not archived; the 2016 timing entry rests on the deposited text."
+      ],
+      "attestation": {
+        "propositionSha256": "c2924e5d4e3422a8c1efc40854bdfce7b1e82961cdcec27cd1d210313315cecc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Travel agreements 2011 ch. XV and 123377 apply to PC 124 employers and blue-collar workers; the rule recorded is historical (to 30 November 2019), current rule elsewhere.",
+        "blind": true
+      },
+      "notes": "Scale A/B wording, multimodal rule, first-kilometre rule and removal of the EUR 0.25 flat rate confirmed in the 2015 Gazette annex art. 4."
+    },
+    {
+      "propositionId": "lk-94d596fb-056f-43bc-9cf3-7ff96b214452",
+      "inputSha256": "240042864b18e7b41fd97873b60ceb10c70fadf789b762506b49534e758dc07f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title and action state a quarterly detail without qualification, but it applied only until 30 June 2014; from July 2014 art. 9 of 123377 (Gazette annex) requires a monthly detail, and the 2014 agreement was itself replaced from 1 December 2019. The second timing entry has no end date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Mark the title and action as the 2011 text (until 30 June 2014) and add 'until 30 November 2019' to the 2014 timing entry; also note art. 9's reconfirmation of company-level exemptions by 30 September 2014.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b92962cd635dd71ede4cbcab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6d5b648a364277e62c2b3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27888d2c0a0489815e29e4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc7564fdbddba77a59f3f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da2947ab39f84a772225ea2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "240042864b18e7b41fd97873b60ceb10c70fadf789b762506b49534e758dc07f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers paying the mobility allowance; historical rule for the period to 30 June 2014 (monthly 2014 rule to 30 November 2019).",
+        "blind": true
+      },
+      "notes": "Quotes and the monthly 2014 replacement (art. 9, first for July 2014, same exemption) confirmed in the Gazette annex."
+    },
+    {
+      "propositionId": "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+      "inputSha256": "224a5186c0386ae82d6228c1cf94751beb75fb4ac73ab6c1930fdbb957bcc4f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation says the amended company-vehicle table, bicycle allowance and mobility-day threshold apply to all PC 124 employers from 1 September 2023 by this decree, and limitation 3 says the date of binding effect was not verified. Art. 32 of the Act of 5 December 1968 is archived (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d): a binding decree takes effect from the agreement's entry into force but never more than one year before its publication. The decree was published on 7 January 2025 (e9) and the agreement entered into force on 1 September 2023 (e7), more than a year earlier, so the general binding effect runs from 7 January 2024. Between 1 September 2023 and 6 January 2024 the agreement bound only under arts. 19 and 26 of the Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Add a timing entry quoting art. 32: generally binding from 7 January 2024 (one year before publication on 7 January 2025); correct limitation 5 and delete the 'not verified' sentence in limitation 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The later agreement of 5 February 2026 (198496/CO/124, deposited text archived as pc124-cao-2026-02-05-travel) also amends art. 1 of the 2019 agreement (art. 3: trips to and from scheduled winter trainings give rise to travel reimbursement and mobility allowance), not only arts. 6 and 10; it is in force on 1 January 2026, its art. 4 (bicycle EUR 0.32/km) on 1 October 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the art. 1 amendment in the later-amendment limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf5a564835d225cf78d2f020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48e5738f9a37663b00c4bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2546be1be955c0f2a6e3c91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48f90d63dc4170dea69a6f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e05501551ca4f67864fda369",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f10d37be0057b8e753a4cd24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree (if any) making the PC 124 travel agreement of 5 February 2026 (198496/CO/124) generally binding: not archived.",
+        "Gazette deposit notice under art. 25 of the Act for agreement 181686/CO/124: not archived (relevant to the art. 26 position before 7 January 2024)."
+      ],
+      "attestation": {
+        "propositionSha256": "224a5186c0386ae82d6228c1cf94751beb75fb4ac73ab6c1930fdbb957bcc4f7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree binds the amended travel agreement for all PC 124 employers and blue-collar workers (annex art. 1).",
+        "blind": true
+      },
+      "notes": "Decree date, Gazette 7 January 2025, registration 181686, in-force 1 September 2023 and the three amending articles (arts. 3 to 5) confirmed in the archived Gazette text."
+    },
+    {
+      "propositionId": "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+      "inputSha256": "ff2b51eeca181542679533228ff6948808d81de52e6f607904b932b98c80e801",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1451bf3bdfa57e2783cc87ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5eb778782f9f6537dd20f24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96761786145ddd590996d53a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ecfcfdbc0f61a3e6a642827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5949c77240f8785fc55561c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cee29776f0a9f979466860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58984f4370748d1aac169c9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfae0d117c38193d269bd3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcf32a6264ab20ddcd18d31a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e32b843d513904262b4b26ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cb2c3db9302475c07b874e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bf62a76edab3db64df4fe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff2b51eeca181542679533228ff6948808d81de52e6f607904b932b98c80e801",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 4 of 123570 (category I) applies to all PC 124 employers and blue-collar workers, generally binding from 1 July 2014.",
+        "blind": true
+      },
+      "notes": "Art. 4 wording in the Gazette annex (p-3dfae0d117c38193d269bd3f) matches the claim: evaluation 'uiterlijk na 9 maanden', no duty to report, alternating construction training. No archived amendment (2019, 2020, 2022) touches art. 4."
+    },
+    {
+      "propositionId": "lk-d8a8fb64-b07e-462c-8db5-cf4247636ed1",
+      "inputSha256": "9a22099458f9e3296e3852ffbe4a837a51c108b458614ad1f72acea6875fe6df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action also includes the handover of the bad-weather and loyalty stamp cards (e9), which the title omits and which the overlap limitation assigns to lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101; this duplicates an independently amendable sentence of art. 6.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Drop the stamp-card clause and e9 (covered by lk-ec262ecf), or name it in the title and the overlap note.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5872aa79f2686d24bb20b939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2b8c5b88e47eeee9a034075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00407e8b060a8b7ea89297ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a22099458f9e3296e3852ffbe4a837a51c108b458614ad1f72acea6875fe6df",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 6 of the generally binding wage-scales agreement applies to all PC 124 employers paying blue-collar workers from 1 July 2014.",
+        "blind": true
+      },
+      "notes": "Pay-day, final-pay (four days after notice) and new-employer sentences quoted exactly; no archived amendment touches art. 6; Gazette 6 May 2015 confirmed."
+    },
+    {
+      "propositionId": "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72",
+      "inputSha256": "6eaf08e1c7d740ddd7663439b23b49b8c855acb9be96f42a575148640ce11c69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 2011 amounts are stated as applying from 1 January 2011, but the decree making the 2011 agreement generally binding was published on 11 October 2012 (Numac 2012012040), so by art. 32 its general effect ran from 11 October 2011 at the earliest; the 2011 amounts were generally binding only from that date to 31 December 2011.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Note in timing that the 2011 text binds generally from 11 October 2011 (art. 32) and before that only under arts. 19 and 26 of the Act.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The 10 km minimum is referenced to art. 30, § 3, of the 2011 text, which also states that the exemption below 10 km does not apply to train travel nor (from 1 January 2012) to a worker who, without collective transport, travels from home directly to a mobile site with his own vehicle at the employer's request; these exceptions are not recorded (historical text only).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two § 3 exceptions (context passage p-150b85320014a83cf4898dfc) as historical exceptions, or state that they were not assessed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-605abf84e2d27269a214178b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a124631df4b1cfc024252cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84ef1c28f35ee93a2936a3f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f4596174759da3571e8d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86ce34c41bf059fa55b0816c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9690e14723a534efa59fd75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35eb8cbe9a74438b62dc567b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6eaf08e1c7d740ddd7663439b23b49b8c855acb9be96f42a575148640ce11c69",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers paying the mobility allowance; historical 2011-2014 amounts, continued unchanged in art. 5 of 123377 until 30 November 2019.",
+        "blind": true
+      },
+      "notes": "All rates and the 10 km condition confirmed in the 2011 text and art. 5 of the 2015 Gazette annex."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; no errors, only lifecycle warnings for unrelated propositions; 6235 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6235 records, 153 edges: 0 errors, 3 warnings (unrelated propositions), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

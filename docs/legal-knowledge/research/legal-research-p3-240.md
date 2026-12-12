@@ -2,298 +2,207 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-3b24b066c0a384db795e4315`
+Batch identity: `rb-c6b9bff8e0f727312b568322`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-718cfedd0f158675166f92ef13b23915
+## rq-a116028342f6602d81443db07290f786
 
-- Source: [pc200-cao-2022-12-08-construction-white-collar-pension](../generated/sources/pc200-cao-2022-12-08-construction-white-collar-pension.md)
-- Archived SHA-256: `b278db3f7ad5d0c124d64394b7d4f31051d97ee3ff4baf118babd2da1aa0a781`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e4cc1c1678ee60a85f1a6f0f`
-- `p-5477ceed7df88d693221110e`
-- `p-52b5c1302b9a1b43b2c0f543`
-- `p-918951c68168bec297b1e890`
-- `p-cbfec3128c74dc9ab7a10c10`
-- `p-b4ea339feba6f3eeacbeeb89`
-- `p-837b58601f5e22b4f35edde6`
-- `p-e48a32420eb859c857193734`
-- `p-60f89935ecd1f482300c10c9`
-- `p-6a131c928cdf5d4da32865d6`
-- `p-237e2a639dc50e9247a02d2c`
-- `p-433941aa906e7285376b22fd`
-- `p-90c73f841f1b53c30d7e67cb`
-- `p-183ab51d0993fe5a71fa8ce4`
-- `p-12d6f41fa9ed9f7ab219a479`
-- `p-b1f33ce42e4ce4caae014f1b`
-- `p-ea32d292c17c028fa9d93a43`
-- `p-8c1a7518a9814358f2945829`
-- `p-ca772e046892c9295f5cbc0c`
-- `p-cecad1f54172b9a948130bab`
-
-## rq-328650849349bd215d2da7b2d87fd379
-
-- Source: [pc200-cao-2022-12-08-construction-white-collar-pension](../generated/sources/pc200-cao-2022-12-08-construction-white-collar-pension.md)
-- Archived SHA-256: `b278db3f7ad5d0c124d64394b7d4f31051d97ee3ff4baf118babd2da1aa0a781`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
+- Source: [pc124-worker-categories-amendment-cao-binding-2020-06-22](../generated/sources/pc124-worker-categories-amendment-cao-binding-2020-06-22.md)
+- Archived SHA-256: `823b197a459c08cb4d75611aab430345bb813b60bf0687df7c397c068c02f7f3`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 11; candidate signals: 22
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-98f024c837ee93738994e5d0`
-- `p-5df23f23abef717d3eba2019`
-- `p-c5663d46f559f2b60e3fea81`
-- `p-83537beb05ed82a001a0caad`
-- `p-e2bce1a4e9735bcd88e23e80`
-- `p-a8bedb790304d970ea406d44`
-- `p-7da72c08c5c9619e434be74a`
-- `p-ae5bdda6fd4733102fa46f28`
-- `p-9262823a60c19fe19bf923fb`
-- `p-e20b7303df974f82377baa92`
-- `p-ddcbf2f623a7ad93e346047c`
-- `p-4298bae907bb9f96923334a3`
-- `p-27fabc508ed2e5484fe178a0`
-- `p-333e6f49027e41e4d7a41d79`
-- `p-21e15054c4708bbc54696c74`
-- `p-171a71b3b78a559109825422`
-- `p-72dab861b9c11cd4ae042134`
-- `p-d1d0fd16ecdc06cd1db82053`
-- `p-0566111a9cc7e4893f276c73`
-- `p-d7dac742501bbeb1c16e0337`
+- `p-95cd9b9b689649b799717308`
+- `p-b10caa8321cf65c9dc05d677`
+- `p-e0ce2278393160eea917ef2d`
+- `p-f7faffa0818c72c16c5b05ed`
+- `p-0178bdc94528152dbf02c0da`
+- `p-b80b0175dcfeb138466ecbfc`
+- `p-7f56deffafe90406ae35edb6`
+- `p-f966896ab3450af27f52254d`
+- `p-2aaae3f22063c3e25ab8f03e`
+- `p-ca0acb86ffc704b30e02bf88`
+- `p-3311e4bae3dfff7bc02b0ba5`
 
-## rq-26204583c4d12a42ce95a3e3ce8832d8
+## rq-3bc3d4792586ad485cf5bad0a416208c
 
-- Source: [pc200-cao-2022-12-08-construction-white-collar-pension](../generated/sources/pc200-cao-2022-12-08-construction-white-collar-pension.md)
-- Archived SHA-256: `b278db3f7ad5d0c124d64394b7d4f31051d97ee3ff4baf118babd2da1aa0a781`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 39
+- Source: [pc124-worker-categories-amendment-cao-binding-2022-10-14](../generated/sources/pc124-worker-categories-amendment-cao-binding-2022-10-14.md)
+- Archived SHA-256: `6fc7b0cd5276723c84eddb64463cf00b8730f9b50ba29858eef66b448617b91c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 9; candidate signals: 18
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8e71af14a31e13b73abc483b`
-- `p-fb178243c97302be3fda6487`
-- `p-43b507dbbea6e20a2676ad4a`
-- `p-93efd64792a049e11e6fb30e`
-- `p-c4337d82371def7f56df3e2e`
-- `p-ad3b17fd700bcf87c8316326`
-- `p-e78a8080b06e4329bcd45b7b`
-- `p-faa555861dfead0ba0c0bd64`
-- `p-9e04f11406fd414d72ce5625`
-- `p-3b24836c42d94fc91f71ae93`
-- `p-35ee9299a8b15c06b7ef0ced`
-- `p-1d49b1ce9efce09015560319`
-- `p-5044917249e50a640d37d6a4`
-- `p-1fa924988d8c7bf2920518d8`
-- `p-cae29ab649321c0442971e4d`
-- `p-1b6145c9fbc8a6af7d20f0d7`
-- `p-05a59d4ce7d06d1574f470a3`
-- `p-69e8afd48245938bd25dd319`
-- `p-5989a705fb31a1873cfc4e8f`
-- `p-2b87260d42b801345782faaf`
+- `p-db02e47b4ea6e71e7522cf8d`
+- `p-e179d7d73ca70c0243586f34`
+- `p-6ea26f519e1685aa3a5966e0`
+- `p-24216094460bde8cffb9b40e`
+- `p-1422bea9150c247e10453058`
+- `p-7ed1494b280638212ee21ad5`
+- `p-4f2e07555a145042635f2497`
+- `p-5f9ca06baa38584ef901f81b`
+- `p-a71043d735666fd85b1e7b4a`
 
-## rq-0adaf4309c04e8cc48bb2b8ba7b90f7a
+## rq-9e7a5d340dda204a53e96165d92d6320
 
-- Source: [pc200-cao-2022-12-08-construction-white-collar-pension](../generated/sources/pc200-cao-2022-12-08-construction-white-collar-pension.md)
-- Archived SHA-256: `b278db3f7ad5d0c124d64394b7d4f31051d97ee3ff4baf118babd2da1aa0a781`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 10; candidate signals: 25
+- Source: [pc124-worker-categories-cao-binding-2015-04-10](../generated/sources/pc124-worker-categories-cao-binding-2015-04-10.md)
+- Archived SHA-256: `a88a5472a73252b56714843162f191e2cae0ed5b151fb302b795abb8b55641ca`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 15; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-310e6f252888f085ae82ef0d`
-- `p-627b29e60c0a0d81932e4dc7`
-- `p-f3c8ea77123a1eb7553a6b9f`
-- `p-118b3a4af1848cdada609121`
-- `p-06968f89d5fbca4d48b460fb`
-- `p-77d32563abaf08c6ff91b953`
-- `p-2bd140dbd08bac70be610797`
-- `p-34d9304417f7825ecd8b6af1`
-- `p-c30a023694d7e6fd5431b638`
-- `p-a9a156a95d638450a5f8985d`
+- `p-56365ba80b77603adfd856eb`
+- `p-643781e84eff6d4a22698310`
+- `p-11b8609f9cb61900f1cfb7d0`
+- `p-efaeb3e59ae2406a53feeb19`
+- `p-e0e0d220b057ce1e1d426af6`
+- `p-2064c8990f5f888ef1f485aa`
+- `p-3dfae0d117c38193d269bd3f`
+- `p-bcf32a6264ab20ddcd18d31a`
+- `p-7947a0d752725f55200be318`
+- `p-f0d4151a0fc2f7ae704f606d`
+- `p-940480ddfdeba0f123422c75`
+- `p-b99871078c21f47b7dc24b1d`
+- `p-0fc211e347dba439be36ab2a`
+- `p-4962b864d41cbe12267d8ccc`
+- `p-24e406a644ff851ff24c1896`
 
-## rq-e51e1d7c45b58ad1450c17b8df1330e6
+## rq-df29fdb3fcd244db83d7a6804709e8c8
 
-- Source: [pc200-cao-2023-09-14-construction-white-collar-pension](../generated/sources/pc200-cao-2023-09-14-construction-white-collar-pension.md)
-- Archived SHA-256: `c3aef1bfe2871ee29c8f9d3c89a57d53d386804789ed5cc8cc567035db2f13d2`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-021d6a2651ddaac348dbeac6`
-- `p-3585b209edb01136c8480f54`
-- `p-5ecbf4358a692be7543f685c`
-- `p-bcfead582ce9bc4fee5ac74a`
-- `p-093fb7da0f396d0ba23977c7`
-- `p-8fa98454e797a75adeb206ee`
-- `p-ec63fdfdbc0fe1ca8fec4792`
-- `p-4d2da39272111078b0372f14`
-- `p-b44b29199187bcaeaf880e32`
-- `p-5d86e744a0a346b36cab4631`
-- `p-3a7f8422f7e23110042fddd3`
-- `p-6b877452f53233429dc55909`
-- `p-f10a613f843d865702070739`
-- `p-d2cab3634ef426a2ac296c13`
-- `p-d644e63503ef8ff213ed9add`
-- `p-95e3eea81bcd9b5770ab578d`
-- `p-03727aecd2ad7c58ba971b5f`
-- `p-2c2a03eb9371241c866274cc`
-- `p-2b6450167e250df53002f09d`
-- `p-39ac1a3ccbe276907d14da9b`
-
-## rq-70ac3e971cc056e5dc3f7ce010779e5c
-
-- Source: [pc200-cao-2023-09-14-construction-white-collar-pension](../generated/sources/pc200-cao-2023-09-14-construction-white-collar-pension.md)
-- Archived SHA-256: `c3aef1bfe2871ee29c8f9d3c89a57d53d386804789ed5cc8cc567035db2f13d2`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 19; candidate signals: 19
+- Source: [pc124-working-time-cao-binding-2010-06-13](../generated/sources/pc124-working-time-cao-binding-2010-06-13.md)
+- Archived SHA-256: `06428bc360c402b8e22cc555ae65bfe303ed56594a88b2003d6dbc12ddcbc4fd`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 6; candidate signals: 6
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d7cba3fde16ab43c2fd2132d`
-- `p-ef0ce5c4326ddb6dffd14f02`
-- `p-12ffdeece11b8c9e8a01edf7`
-- `p-42212ea2bd7f8bb21ec7ef06`
-- `p-803f6131631ff38dbb43a378`
-- `p-035bfb4cab65cd4b1220a3a6`
-- `p-1b083d611e0acc2f1cb71663`
-- `p-0b1cccfa2ffb580f96c9f4f4`
-- `p-a29df2909c7fb653a960bae9`
-- `p-c931ab9f21caef7478168112`
-- `p-0ee3c8526e1d96463e674f8b`
-- `p-99f26d4a3ba5d4708a57cd91`
-- `p-3649a6006fd40b2b786784ca`
-- `p-1e03bd9a58cb8c42e7645592`
-- `p-a27aad74d8a61cc9b03d8f20`
-- `p-a90ff65989cf528c6c884781`
-- `p-d0acd9b471a331f5503737b4`
-- `p-ecd302fc480bd8c6c89aa139`
-- `p-b4989c5a4c396d56e8efd9b2`
+- `p-a835917f8a3f460e8d2d99c9`
+- `p-60a0fd504bcc569e021ef730`
+- `p-541ee634fdfcc35601b15c53`
+- `p-3071e9a1d3c7712997613243`
+- `p-a9c9b7feef56affab24749b4`
+- `p-322805a475836fc11b80d51f`
 
-## rq-7fa2847cd3dbb0372f6907748a8e97e3
+## rq-da6d067e70463835a4d5c3c707c6592b
 
-- Source: [pc200-cao-2025-03-13-construction-white-collar-pension](../generated/sources/pc200-cao-2025-03-13-construction-white-collar-pension.md)
-- Archived SHA-256: `bf182809f97efc3bf3edfff83b3e47e80dde1476a41b457d66b747aae6df2c59`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
+- Source: [pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25](../generated/sources/pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25.md)
+- Archived SHA-256: `7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 8; candidate signals: 10
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-66f3043693c317fdb2eee9a4`
-- `p-556a7d80207e16b0b976d68d`
-- `p-e46d38f0bed34375102cb610`
-- `p-1e6fe127b737120af01303f3`
-- `p-86afe2cf2af24ecaea3e6227`
-- `p-d1040398f14b7645e166fb66`
-- `p-76ff10bf45faac18e6c6961a`
-- `p-361048cc68369bf567e377dc`
-- `p-7f63113f6588256a30d606d8`
-- `p-68c0bd37d2eca03a5050c414`
-- `p-30f8f0eb0433546d3283e2b8`
-- `p-c40988d9dafc177a6bfd9624`
-- `p-680ee058659e82e337334c4c`
-- `p-16db74f6e392fb8b063fd10a`
-- `p-406b38f6a54eb30a83432f17`
-- `p-e338e745d71b213e66dc381e`
-- `p-07005acc4c6ec4a7bc0f6cd3`
-- `p-953dec540ce4e5cbf7329428`
-- `p-222a43cd25a67f65111fa24b`
-- `p-9391ccdde127354807eac52f`
+- `p-2508c7e43975513fcf6270e4`
+- `p-9afaa515fc4c689bd0e3cc7a`
+- `p-4ff111a395ef8108b12423c4`
+- `p-1c41607ea0aa0faa98ff19c6`
+- `p-9b53dc3f196c9d428259d270`
+- `p-2a2595f501f222615644ea1b`
+- `p-224633bbed8d3ab9f5692e2f`
+- `p-19d76d8d6c7e89ed79ec3554`
 
-## rq-96c989f07814927e79f487faf53ac418
+## rq-e4ec206166fb375544f207da77a0c6a0
 
-- Source: [pc200-cao-2025-03-13-construction-white-collar-pension](../generated/sources/pc200-cao-2025-03-13-construction-white-collar-pension.md)
-- Archived SHA-256: `bf182809f97efc3bf3edfff83b3e47e80dde1476a41b457d66b747aae6df2c59`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
+- Source: [pc124-working-time-reduction-cao-2014-07-03-binding-2015-04-10](../generated/sources/pc124-working-time-reduction-cao-2014-07-03-binding-2015-04-10.md)
+- Archived SHA-256: `77e6716b15e6a604137d6e8bad7c47131f7209d4db68cccf43003a6f45cf3d47`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 11; candidate signals: 15
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b857261db6417adc49fc4bcb`
-- `p-f23125c50709940e5a36baae`
-- `p-d7a2c70040adb821ce24129c`
-- `p-e46c43c7b632a676560af09f`
-- `p-9cdd752f3e4158a4a3a5b57a`
-- `p-90c9cda7cb70475f1458fdd6`
-- `p-2e03cd6c6f81f8dfd8d5aec0`
-- `p-88baccea54a95966ce3ec95d`
-- `p-c6164b2f56cba8a86507ba92`
-- `p-6ab7605680bee27bead4ee68`
-- `p-5d845518a1c8f62ed5d02574`
-- `p-065ebdb7be1c6f28f5b9a3c6`
-- `p-9622a7b7ab71b7aca74d5e42`
-- `p-796ecf50f055e316b414d0bb`
-- `p-e11f90ffa016f31458bb3b84`
-- `p-708b53b8a98fde56a9377aa4`
-- `p-0e0685aed0f394810db49749`
-- `p-3ea77ef291f84d8e37fb9007`
-- `p-ef19447b46f139f337da4b07`
-- `p-940af79557be3d0c3aa3d8a2`
+- `p-67bf91899dc421114ff111ba`
+- `p-e6da388d8b46dfa103b7c809`
+- `p-08e83511ac4c4e1d39c02c26`
+- `p-2f4c030de08f98e21140c91f`
+- `p-cff34877610c86c7cf65ddda`
+- `p-a62415fdd7822c56abc4b9ab`
+- `p-33b328c9b9b5a56819fc3bd9`
+- `p-b791ad4ed5ab8de2986266bc`
+- `p-c3f1577ba6183ec7de97a6da`
+- `p-4b31f31dc00dd1698e533e9e`
+- `p-2fa999ef624af99e2361ad02`
 
-## rq-2415adce2f9dfb12cd05508e2c8d7e7a
+## rq-544e7badd17975003fb53acdc51583ed
 
-- Source: [pc200-cao-2025-03-13-construction-white-collar-pension](../generated/sources/pc200-cao-2025-03-13-construction-white-collar-pension.md)
-- Archived SHA-256: `bf182809f97efc3bf3edfff83b3e47e80dde1476a41b457d66b747aae6df2c59`
+- Source: [pc14901-cao-2022-03-30-transport-costs](../generated/sources/pc14901-cao-2022-03-30-transport-costs.md)
+- Archived SHA-256: `f59be71a4813a9610dfc52700a3c17dd3dba2ab8feaebb4742c8ca88ec36fc0e`
 - Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 10; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-28a9f60ba4df7f4659730226`
-- `p-ecd4d65465c2cc0837fecb5e`
-- `p-7773524324e66b1a559198c6`
-- `p-188c3080d2dbba11976cbe0f`
-- `p-de894325220567962aea2ae3`
-- `p-b5c72f38d5e4168ef498b6a5`
-- `p-13f627025e7d9ce6ae1be3b5`
-- `p-110638ab91b1a9ab934c2bda`
-- `p-4ba920786e19df99940c5514`
-- `p-e5b2870cbc0f19306a803d42`
-- `p-181cbee700e98576318cecd4`
-- `p-77d5c8a412ed787080a9edd4`
-- `p-e1a20bd1fd1f4093f0420559`
-- `p-8eb8bdee036ea17863faf7d1`
-- `p-ad4f522822b890141909c02e`
-- `p-0f651b9dd76757f4701d65de`
-- `p-75fb3623d122568acd768070`
-- `p-a024667c93955a974cfd579b`
-- `p-e6811a75be6c18485b167081`
-- `p-b1d790de1610a089b87e3051`
+- `p-56d6a5ce9e4a54b9a6bfa820`
+- `p-47b10595f6f8b3c300fc9d6c`
+- `p-863fb8d64f3822c79fc94e13`
+- `p-c227ec3648d635b83e8623bc`
+- `p-6af1ab3463bd947d0654a8ae`
+- `p-138b8661574af69ed897daa3`
+- `p-a5e3d733f2d8eb242de7f922`
+- `p-6bc37bd43b39d706735e14cf`
+- `p-82e71d5d491b378bc85b908b`
+- `p-5b0dbad9b36989981919f340`
 
-## rq-8f2e59463f17179a4c4a2bae42eb40cd
+## rq-18fe70585c3ac755ebf2266d1f4690be
 
-- Source: [pc200-cao-2025-03-13-construction-white-collar-pension](../generated/sources/pc200-cao-2025-03-13-construction-white-collar-pension.md)
-- Archived SHA-256: `bf182809f97efc3bf3edfff83b3e47e80dde1476a41b457d66b747aae6df2c59`
+- Source: [pc14901-cao-2026-02-11-transport-costs](../generated/sources/pc14901-cao-2026-02-11-transport-costs.md)
+- Archived SHA-256: `6e8413b71e1cc965140611009c10b5b22beb45d2ca3f16ed44c4151acbcdce68`
 - Authority: CAO; extraction: EXTRACTED
 - Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b937d50aa590753fec805e9c`
-- `p-3bd2363478ed36dbb6d4c11d`
-- `p-89883272be03596c85378ad7`
-- `p-81ab5a2feb79f83f2e01576b`
-- `p-0fcff4677e9a74b375f2a206`
-- `p-b4386ab67df14d7464e69a0a`
-- `p-238459e5cb1c0d75bcc33da7`
-- `p-281ec2e61d8f64da07946a66`
-- `p-94af476a7d4190936023a395`
-- `p-d567f613beaf1e9440e7ddf1`
-- `p-5de20afa9ff00c900f8047de`
-- `p-bd2164dc6c994003837c9cc6`
-- `p-14741bd4a786891f3d769aef`
-- `p-72b54300215de80f4815c75f`
-- `p-87a42965cf23fde5c4655377`
-- `p-ac1949d45d97cec18369b11e`
-- `p-80be1b684232e2919780a517`
-- `p-1ac8aa5c3ae2acebba709572`
-- `p-528f9caaa20c357c8399e229`
-- `p-fc6b843d1691dce28af6e7a5`
+- `p-0ea57480a66aea821edbd2f2`
+- `p-a8d0d68f88b4a629f800a0ce`
+- `p-c18879d2b36638ab25fab58d`
+- `p-bb8a442ce963738a8bebdf94`
+- `p-244d86843c9681ef95072ecb`
+- `p-ff738fb485244f3ca012f492`
+- `p-8a4a1c689e4bd1457c7f6c6c`
+- `p-e5fc11cd1154ce94e303b99b`
+- `p-438b0e7d18a6cac0eb8d5ce4`
+- `p-49e7450ff5d8fe51d7f83104`
+- `p-fabaf12f0a6f981287a97f8b`
+- `p-206b6bb18014ab470e13646c`
+- `p-ef1c575be900625768df5a34`
+- `p-1a5b4865223161d4dc34dd76`
+- `p-0fe40ff60fca7ef8fa6ada15`
+- `p-9942408339e1da2a2639c24b`
+- `p-db9b7095ee824d1fe90334f3`
+- `p-653d809af9fb8edc52e10f15`
+- `p-326c0366e95eae262cea04b1`
+- `p-c8acd731e18d1d6da3597304`
+
+## rq-1e603e95d9800fac88f7e159f4839ef4
+
+- Source: [pc14901-cao-2026-02-11-transport-costs](../generated/sources/pc14901-cao-2026-02-11-transport-costs.md)
+- Archived SHA-256: `6e8413b71e1cc965140611009c10b5b22beb45d2ca3f16ed44c4151acbcdce68`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 6; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-71f8ed10934ac71740a1041d`
+- `p-9e1f592c3e5b3ae2ae1cc68c`
+- `p-e3c3ef62390499d09f8fdc30`
+- `p-3187fcf93806e0adb4b6501e`
+- `p-c568cd03f20a319fef8193c0`
+- `p-5791813ba41cf2d21d45328f`
+
+## rq-d4fc08ff7f47fa5f61ed34d9cf64884b
+
+- Source: [pc200-cao-2016-06-09-eco-cheques](../generated/sources/pc200-cao-2016-06-09-eco-cheques.md)
+- Archived SHA-256: `ee0f07e40353c8e95380cd4c4a06d1cb90bbfb1bb0e3841717d067cf986fabfd`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 2; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-61dff09d5458e92c04c4cc40`
+- `p-022e99ed5217fc9688fa2c07`

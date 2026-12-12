@@ -2,217 +2,232 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-09832209944a46825bc0bf3d`
+Batch identity: `rb-53c2adf5135640e7d884c23e`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Contracts, liability insurance, public procurement and contractor recognition.
+Product relevance: Site safety, basic safety training, coordination, accidents and asbestos at work; Structured invoicing, VAT, payment terms and price revision.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-2e317937ac9623d0ad20f0d3f60375c7
+## rq-8bce5e960844244235703d1339ffec19
 
-- Source: [contractor-joint-security-royal-decree-2002-03-14](../generated/sources/contractor-joint-security-royal-decree-2002-03-14.md)
-- Archived SHA-256: `e38eace78e2578378672ac68f57ebcf2ae23b5dd84031a1caa51a2bac50187bb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 19
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9cc5acc5ca7cebdf3f813e48`
-- `p-ef8ce040df985a7060421d6d`
-- `p-3198623a7ae13cdbbff6063d`
-- `p-747a9dd608183576f50a618c`
-- `p-8af1f61bccd5bea68dadc107`
-- `p-8e6331694083f2f92cea3389`
-- `p-472b41e649e609aa57cd8c92`
-- `p-b68dc8b9b851f542a4fc6a73`
-- `p-2d5bdd4a8955d07901b1803d`
-- `p-e233bc06a9a3eca5d704463c`
-
-## rq-4e54f3809f17d22fd24717dd208be8d2
-
-- Source: [deposit-consignment-office-act-2018-07-11](../generated/sources/deposit-consignment-office-act-2018-07-11.md)
-- Archived SHA-256: `d74f8af8f4b2c32ba291e0dd4755067c89a6321d861150c2d15cd23d22557737`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
+- Source: [fod-waso-codex-book-x-title-5-maternity-protection](../generated/sources/fod-waso-codex-book-x-title-5-maternity-protection.md)
+- Archived SHA-256: `9151594d7dc25a89ef497c16d609401b2595771d119584635c00c83a60c48b5a`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 8; candidate signals: 13
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-afceaac92b2924329f1ab6e9`
-- `p-802da6cb2825fb3126623948`
-- `p-21885d2e0a7ce7c4cfbdf40f`
-- `p-a12798faa2bf839f2dcef6c2`
-- `p-0109341863d4e8bc4605147a`
-- `p-a3aba2a505fd6d158d89d1f2`
-- `p-cb0955d209561a9b4dc1c5a9`
-- `p-b8bb2f60cbf23c858e163b3e`
-- `p-450c0f5f2c9e3b26b34012c8`
-- `p-c6446d6b950eaa55e8ae98df`
-- `p-b6bdb5c9e39b2706a94c9a62`
-- `p-1b3de5481161d784d36754e3`
-- `p-a365e4b8d3d914357fa7d811`
-- `p-901eff2d04ef0ab75e43371b`
-- `p-e1eab5f609f98d9523fed48d`
-- `p-af677fd2f0d4e39082b1f885`
-- `p-d93a43e4e645f3ac39608c1a`
-- `p-5f67f3b177ea4c07e8f4e376`
-- `p-34eaff978b90752d57e2baff`
-- `p-3261628e25949354857b6a51`
+- `p-4f8e4974268161aeb5530a91`
+- `p-d89e9167e94fb83d0a5b2acc`
+- `p-9c038fbcca4d24096b3ebec6`
+- `p-e2a6c464f777f6d8f2ae657d`
+- `p-3d2865509df2133d76e590bc`
+- `p-ae1b16a83fbc896f420b197d`
+- `p-36af707c9a71c617d75edb55`
+- `p-8753b9b1e47dafdabee87a00`
 
-## rq-04720c539a9cf2e66fbd548bf479a83c
+## rq-55fef7cfa20959aa3e96613177da7d58
 
-- Source: [deposit-consignment-office-act-2018-07-11](../generated/sources/deposit-consignment-office-act-2018-07-11.md)
-- Archived SHA-256: `d74f8af8f4b2c32ba291e0dd4755067c89a6321d861150c2d15cd23d22557737`
+- Source: [interest-act-1865-05-05](../generated/sources/interest-act-1865-05-05.md)
+- Archived SHA-256: `33316120fe81c882ef7af1c9a3ae41088b032a8c90ac73d5cc3b54414eea1e9c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 16; candidate signals: 43
+- Passages: 4; candidate signals: 14
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cba5e85b551af5b254506f79`
-- `p-b9e30be990166559ed58b217`
-- `p-a03325d508cc6fceff94fbeb`
-- `p-1528bca08d9127d1c816fac6`
-- `p-afc0b94476bae9a603f22682`
-- `p-3368aaae446aa55cc75a87c0`
-- `p-98e6d441fd8962fda9f02fc3`
-- `p-38afac79ec8a188cade12ffb`
-- `p-afc1715419f378e768aa0903`
-- `p-8df5c90c1bcb7e0fbaf4020e`
-- `p-2f377ba21c83c4194b241162`
-- `p-d1d15eddbf319389730bf564`
-- `p-e72ecb5950a39a9f53c4f974`
-- `p-9457acfa69adee083032e723`
-- `p-b1d14c5532c4f22a0ea69cfc`
-- `p-4b1feb04a2e069a7a8e00d1c`
+- `p-ae9333e0e4ac769a19189746`
+- `p-fe9820790d14ece45b5bcc3c`
+- `p-dcacef5fa2d065eacc064b97`
+- `p-6de2ad88ce47a1c2ff073692`
 
-## rq-8e58956a3a1d312e2225147134ead371
+## rq-54f4430142ef9f63525d7f05ad6ec78a
 
-- Source: [deposit-consignment-office-global-security-ministerial-decree-1937-01-23](../generated/sources/deposit-consignment-office-global-security-ministerial-decree-1937-01-23.md)
-- Archived SHA-256: `ce0be5033dfd4df54457aa62b9175fb4742bed39e28b4b933727620ed83a8557`
+- Source: [interprofessional-agreement-2023-2024-act-2023-07-31](../generated/sources/interprofessional-agreement-2023-2024-act-2023-07-31.md)
+- Archived SHA-256: `b87864a2f3cd8430ed20bb3cb758fa1b0e470d6c5e7e94e93403659c53a8aac7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 8
+- Passages: 9; candidate signals: 15
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5e23be8947fcb45906a58df2`
-- `p-3c0a266343abd6afa6d9b822`
-- `p-168b4b9c288fab35914b8126`
-- `p-526c7daf9678e161ce01c732`
-- `p-f819cf696e0ff283be2e6c38`
-- `p-724a1bf60705991c46c92fdc`
-- `p-06cedb3442666e61e1f6fd53`
+- `p-0a4a897a5d43b75bb4ddeacf`
+- `p-4775445c78f709ae36218e3a`
+- `p-35cca4411330383991614ee2`
+- `p-a65fd8c06da7e6079e80ceea`
+- `p-7a3b7acaa02c7313788ace5a`
+- `p-f5ff9910d58a05012d1ac260`
+- `p-113e5a3ed9cc0ab230fba418`
+- `p-0c221ef6ea5d34c15a1d7725`
+- `p-a9febbd4137eedef4b41b0f9`
 
-## rq-0986b434013259f2b42b2aebe3713ae3
+## rq-31ea5fa2efc43b3b21ff2cec2e496b81
 
-- Source: [deposit-consignment-office-royal-decree-150-1935-03-18](../generated/sources/deposit-consignment-office-royal-decree-150-1935-03-18.md)
-- Archived SHA-256: `eca18d2f9de0ea30b93805a9ce431b4ac2c71a13462d080ccb42d43b86bb9d21`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-eaf77757c8a71f4984aa2ac4`
-
-## rq-ebf83c81841d71f92fd2988aa747a49a
-
-- Source: [deposit-consignment-office-royal-decree-2020-05-04](../generated/sources/deposit-consignment-office-royal-decree-2020-05-04.md)
-- Archived SHA-256: `ab0c22854676fe59366fdecad91615bfe946cbdb4bbec078483a5f44f122ca5c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 24
+- Source: [legal-interest-rate-notice-2026-01-30](../generated/sources/legal-interest-rate-notice-2026-01-30.md)
+- Archived SHA-256: `0fd15e666ded41540ee39e11a99426c22457116af0ddb1b84808210ee3367a9d`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-128e0c5cfb34e9716aa428ea`
-- `p-fd67ca4c9a72d6ff4e30691c`
-- `p-49c18066566be682ed57f20d`
-- `p-0f2cf2dc336c958f84a96386`
-- `p-46464f0d5f9b41e30bbbe4af`
-- `p-1f672e360d6fb9bd185219ac`
-- `p-a7bfa6701ff2cba0fd772f8b`
-- `p-33a0d40608a82db77ca31d0a`
-- `p-0ea84f22d0cb5477dac872a9`
-- `p-ae0c2d947c3946666ff26deb`
-- `p-07dac3f1964645482a9d41d5`
+- `p-1bda65b4925937c7d6d8256c`
 
-## rq-bab896b46561907d249f7ac3d97daac7
+## rq-2b0dfedf6c5d6c9e69137de90d0b1dfc
 
-- Source: [product-liability-act-1991-02-25](../generated/sources/product-liability-act-1991-02-25.md)
-- Archived SHA-256: `0baf3149fb3d6c9ac75ceb98c79723fd43844521af63422d0d6befc7a8673f67`
+- Source: [programme-act-2013-12-26-part-1](../generated/sources/programme-act-2013-12-26-part-1.md)
+- Archived SHA-256: `9db20a8c986ccff9ac90087f81bec9ed49d8348670f9b7dec6b25bfef22b162d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Passages: 20; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ed8203bc19d7455cdbfb366e`
+- `p-131f31cab9f048b6262bb4d3`
+- `p-3fe55741d977061e893083a3`
+- `p-6bb1e54925100efd0475c003`
+- `p-5b3c1d4c5597b8bac26a0472`
+- `p-7a8d1defe4e1edd747bc387f`
+- `p-22bb7d29e9497850a7d9bd9a`
+- `p-07f8b8000c52338f63a6c2bd`
+- `p-58907bdf065a719822cb1c93`
+- `p-1efe8adb6126b0f50c582dd2`
+- `p-62af89cf9386e521f7bf9cba`
+- `p-62692824284db8efbe5a4003`
+- `p-fa75eab3aac9756d7d158c98`
+- `p-c253be81b1e7d879825e59fb`
+- `p-d6193f61fa06ab94d275c436`
+- `p-9d85ef93ad727603387bfcb9`
+- `p-ec8ac527331eb27d556e17b5`
+- `p-2742b95c925ab1b4b3795580`
+- `p-7520c2f61513626437466994`
+- `p-a7f6f12b8518bed49acce82c`
+- `p-e5afa41938578862dc9b4b45`
 
-## rq-e5d9a225889aa3493eac8a43700ce3ee
+## rq-a6bc0792e7cfeedb11952806f80361de
 
-- Source: [product-liability-directive-2024-2853](../generated/sources/product-liability-directive-2024-2853.md)
-- Archived SHA-256: `a44df5ff760839272698c5ca54c63dc20a037c054433727350f689420624ebe8`
+- Source: [programme-act-2013-12-26-part-1](../generated/sources/programme-act-2013-12-26-part-1.md)
+- Archived SHA-256: `9db20a8c986ccff9ac90087f81bec9ed49d8348670f9b7dec6b25bfef22b162d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
+- Passages: 20; candidate signals: 43
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b7199f9690d2156e84e18a82`
-- `p-df108af6a6ffbd33ab3cd4a8`
-- `p-a63b19bdbf9d52a16c33f876`
-- `p-b8de4d2539b3e4cccc7f6d96`
-- `p-d591b4c49667cc6cd7950339`
-- `p-0ec2c6943de8f28fad51c02b`
-- `p-5be1e7329353f1063d3afc4c`
-- `p-61853a49db221ad2f60bb0f9`
-- `p-cfac0402d2629a560cc52714`
-- `p-a26d660b4d9646b406fb6072`
-- `p-d4c3dd55909ca060177d01dc`
-- `p-f858349c523446d7bc24da6d`
-- `p-4ed078248242cd5ccd890895`
-- `p-5ab80b44cc05ab2c2753d33c`
-- `p-65be69be7d06b0a1b2a4bc96`
-- `p-2cdea2bbcb7a7d603f05bb81`
-- `p-d5b24ff9f7bf7c1b72282156`
-- `p-9a20b7708caa07de8da7a79a`
-- `p-5df51d2d1287b7d85ff2ab47`
-- `p-7375c19e89fdfeccfb7711ca`
+- `p-73c4024ea9d84ff72cbe6397`
+- `p-3240ec48e1ee46fa149c2af1`
+- `p-7190c4259e37ed13bc862f8c`
+- `p-f9f6bc9f723c3b89b50c3fb9`
+- `p-07f290e5b6b595c7df37ad94`
+- `p-5c128b76c3376cb55b442797`
+- `p-783865bc9b7a4f1736e49a21`
+- `p-7018e80459b2fd9326af2094`
+- `p-76d841e3935af08d4309a55b`
+- `p-3ecd960761c1f6e2fc8259b0`
+- `p-12fb266a7872ad3ce1c13d5a`
+- `p-4dd6067a2d1efe9de4e5d466`
+- `p-f25b756b1483cdd46dd09d09`
+- `p-3f24d456f0a7cd3bdcb9cd78`
+- `p-1147ce77458cb18e5d074ede`
+- `p-18d9632d8f2232e15fb092ef`
+- `p-642955320c42e8e7b4eee468`
+- `p-88c0802818bbebb2fd47b764`
+- `p-c4ef944980dc683b87728c42`
+- `p-8722e8e76693b4b68a4c0809`
 
-## rq-80686d7f64edb491a7de95ca2e686416
+## rq-51a8031a46ab5a2464da9a6108e7451d
 
-- Source: [product-liability-directive-2024-2853](../generated/sources/product-liability-directive-2024-2853.md)
-- Archived SHA-256: `a44df5ff760839272698c5ca54c63dc20a037c054433727350f689420624ebe8`
+- Source: [programme-act-2013-12-26-part-1](../generated/sources/programme-act-2013-12-26-part-1.md)
+- Archived SHA-256: `9db20a8c986ccff9ac90087f81bec9ed49d8348670f9b7dec6b25bfef22b162d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-70f68bbe8a8e5f35f3966fce`
-- `p-d4c461567a638a519043b4d3`
-- `p-0a669edeea364594d740ed46`
-- `p-0b9a2a50a1966ee8baeeaf7e`
-- `p-af08cb457b194c2b1c37b3fd`
-- `p-dfacd24ff33ca34ba26cb0b2`
-- `p-ab6068d2ed9a2b90a9e29adc`
-- `p-8777c3dc3429ce4b74256836`
-- `p-9f1c9253f6c747af1c7d7d93`
-- `p-534699e24cda36334172bf68`
-- `p-72333c625cdead0b01d89b86`
-- `p-506d85c9be6a9063ef967f04`
-- `p-196f17e26c5482304fb3205b`
-- `p-914cf9ce8fba003a253b52f1`
-- `p-c021a533fb2ccf0852b41d86`
-- `p-1efe1a7dfabcfe71a2980fc4`
-- `p-b005f6eae3bdb4446f818edf`
-- `p-3e64729f211488dd59a9a9ad`
-- `p-2b78021537a2e6e8456103ab`
-- `p-acaf9dd7aa8f66bc4687daef`
+- `p-beab738808bedce9050ea276`
 
-## rq-0374e19830a93073a2fd5e81a98a882c
+## rq-20549ba4e50be4c1ed70c01bd72071fc
 
-- Source: [product-liability-directive-2024-2853](../generated/sources/product-liability-directive-2024-2853.md)
-- Archived SHA-256: `a44df5ff760839272698c5ca54c63dc20a037c054433727350f689420624ebe8`
+- Source: [various-fiscal-provisions-act-2022-12-21](../generated/sources/various-fiscal-provisions-act-2022-12-21.md)
+- Archived SHA-256: `86b3733accffb37da4a7748a075bc7b3636e17d6725c9d5f99a9bb04485cb32a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 5
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-411861c3db1b6282ca77aff5`
-- `p-9a41b0e4a950757b8e8284aa`
+- `p-a02751880dd4457b54ffa9b4`
+- `p-0298038ab62f9dbb2c59f5a1`
+- `p-bf0a7cfbfd257a6c610e6adb`
+- `p-babb2d9d99e84d293ba19b06`
+- `p-2214d7fae761726d498c9508`
+- `p-edec5b2011cb9eedffecc2c0`
+- `p-52898c75c029c5ccf01f8ace`
+- `p-f6f1251d75eddae3640509ef`
+- `p-12e89816b9ae1e7af5e3af49`
+- `p-e1f90ad3f6ffbeeb5a49be2f`
+- `p-f1886b0399a80ffb02d99f2b`
+- `p-6716bcb5fd31ed98bcb04cfc`
+- `p-6d0c130c2d6be889ad2e5e93`
+- `p-aa4036b53bd4685dc53fb17f`
+- `p-51af82f23b3209cd1fa338f8`
+- `p-28f6c8e128522e5c9aca0f0d`
+- `p-5d0ca475dca97cd25deb901d`
+- `p-eddcb7f0a53963c113025e82`
+- `p-3c5883c9f996e5839c1bbbee`
+- `p-6a3176972c34adb12ecd32e0`
+
+## rq-b6e253fa8738aa679bbc69b51d4c0bb6
+
+- Source: [various-fiscal-provisions-act-2022-12-21](../generated/sources/various-fiscal-provisions-act-2022-12-21.md)
+- Archived SHA-256: `86b3733accffb37da4a7748a075bc7b3636e17d6725c9d5f99a9bb04485cb32a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 43
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d4b1b107b3cccb28cce2fbf9`
+- `p-08f93c72a4d98936a7340ab7`
+- `p-f61f2a59c0c4a547b45b8ebb`
+- `p-783cbff93aad1f932bb1d494`
+- `p-39b408b6f8d4c7322e08912e`
+- `p-81c388c83d15f46bda2948e2`
+- `p-e20409386a7dd60c96e7bc1b`
+- `p-a38d6fed19e2b524e3d01592`
+- `p-b14656937a4f3e69822a3e22`
+- `p-a77ec7f70bc4161b0a99d379`
+- `p-5b9eec7b79c2f2b4491fbaef`
+- `p-6078ae28008ea032a68320d7`
+- `p-169fc266cdf8a1c7928c2e37`
+- `p-232c344f78ed6f43e5102b14`
+- `p-f5753d1f246b62eac066ed8a`
+- `p-3ced1afd8cc412630cbaa602`
+- `p-747e427a656c5dd5221005f9`
+- `p-3168357af84774d0e5ef27fa`
+- `p-95318e07d082f4faa6f3c73b`
+- `p-f96eeb980a6a3ba740f00b73`
+
+## rq-6aeaf7b21df9f6a53890d1c1c7caa4fc
+
+- Source: [various-fiscal-provisions-act-2022-12-21](../generated/sources/various-fiscal-provisions-act-2022-12-21.md)
+- Archived SHA-256: `86b3733accffb37da4a7748a075bc7b3636e17d6725c9d5f99a9bb04485cb32a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 43
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c2d57bcf0bf9ffec60903b6d`
+- `p-2face7ffc091caafc1c04813`
+- `p-15ba2beca22c4af1f4b7b826`
+- `p-2a5a30e9cecc3477a0f0e8d4`
+- `p-ccf12a835df92647c7290ca6`
+- `p-a42c9244ff3dead8efe5a3c6`
+- `p-b8828323959377415c481872`
+- `p-0115cbdaf615a559b820c09f`
+- `p-b751977e9ce7c405ac966e76`
+- `p-55740a0f26a5c66c5f54e1d6`
+- `p-a375156670daa012ee309754`
+- `p-f498815b0d80c228c137f044`
+- `p-a0a9662ce4e735bc7096e6f9`
+- `p-a78edb21b2a24144092a0841`
+- `p-ba4816977349efc010a2c153`
+- `p-8a973d72eaf3434e15de1e4b`
+- `p-6b1bbb5e4f86596d5f98baaa`
+- `p-3997817299c2c244f0072fd5`
+- `p-5eca61a853c715ad6d198765`
+- `p-017255618506379883ff4634`

@@ -2,309 +2,253 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-5325ec02d381eb2ff908f1c4`
+Batch identity: `rb-eb7dfb9b941c1a3b2928f30a`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-1eaae350b4b1982961d724bce33f82ca
+## rq-ddab063f2da0db5438b78e93f07c8da3
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-decree-2014](../generated/sources/flemish-permit-decree-2014.md)
+- Archived SHA-256: `1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
+- Passages: 12; candidate signals: 58
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-584161b892426bf8e5b799b3`
-- `p-6beee62af0565183c38d1ba0`
-- `p-4dd0e525510499d44752ad28`
-- `p-26a9d5e18cd86691aeda59f8`
-- `p-d19e8fe9b02cb4736c65d209`
-- `p-22457aaaf91d5fd94eb493b4`
-- `p-01d91d34e6d56de45a1101d1`
-- `p-8f806ffd7fd38bfc7ab8b130`
-- `p-aa6c23bbf3efec317cb6b174`
-- `p-07bf361538501e261220751e`
-- `p-9d0d99e9546682981311938f`
-- `p-8569cb789ac8f11c06a18280`
-- `p-26eee7be624a0b7544581815`
-- `p-18c6c00baa972bd71d131bbc`
-- `p-4fbde5a6095b02a7418b580e`
-- `p-3f7c15de7f15471077ad157c`
-- `p-0a38fccbaa9b02162478a99a`
-- `p-edbec3255dcbed9b7484d86c`
-- `p-91d592a2b7e2c7704270d5da`
-- `p-73c7e431523498a8c4b714ba`
+- `p-be96111f77a4f7da0d3c425e`
+- `p-12e22d65830105fce1e76970`
+- `p-e41c9596410a3ea406d8a7d4`
+- `p-794a00c422d87dcea013e291`
+- `p-fc0d6563200f4984dd7972c5`
+- `p-9c1388f69d1bd79cb5bbb3ce`
+- `p-d540d1c40ba93e89e5421288`
+- `p-ed8598130f2b5132b76cd61a`
+- `p-c81fff0a512f804e72425250`
+- `p-822449350991fb81115fc68c`
+- `p-20e490175faa8ac13b698381`
+- `p-5ad3472d12567de3b4ec7368`
 
-## rq-3bbe1e0c2ba999af96a62f15581b6088
+## rq-ddebb0607b667dffc2b214ad69902612
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-free-acts-amendment-decree-2016-07-15](../generated/sources/flemish-permit-free-acts-amendment-decree-2016-07-15.md)
+- Archived SHA-256: `b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 84
+- Passages: 20; candidate signals: 343
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ff42f5a31e1ea8a1a276114f`
-- `p-35281245caa2a2c5bc2b20c1`
-- `p-7575ad9ca499b0063154e3ad`
-- `p-bca1d0c5678411f35082224e`
-- `p-c0eefe0cbe34f4cdee9171bb`
-- `p-37796bbd07411bb07f5f9263`
-- `p-4716c40876895ba04a80ac8e`
-- `p-d7e56853f90fd7df0de0e332`
-- `p-4ff5b7d6a7d732435fe280f0`
-- `p-e80670c46978452a42752ae4`
-- `p-b707c256c748e613af7bb20d`
-- `p-dd728a6b17d2f8160e301049`
-- `p-e55d84e3345650de85445d8c`
-- `p-3d7ca5d8498183a5056cab92`
-- `p-32dfa9c694bd113e9e5d0cb3`
-- `p-f5df92c25b1b8580a2a89639`
-- `p-bd445f88ea4a0739076d1a72`
-- `p-82fb34f61b850fc40a0f7f7c`
-- `p-b432370e2d592bd3e5c23aaa`
-- `p-a9ee14073b04ac820dbca345`
+- `p-f5e1dfb8ffe3504d59ace167`
+- `p-b64ca42d38b6b67f6895f3df`
+- `p-cc44b9d31c668224be67d042`
+- `p-044113100ee910bad2bc57c0`
+- `p-51813bfc7031a709f9e7c41b`
+- `p-22b37a1df4f0d2e14e4ff233`
+- `p-db4d30acb8f30036398ba010`
+- `p-4cea1bd3b73be409ee957ab0`
+- `p-7d2c215b436db65e14ab0b1c`
+- `p-b6113a13833a86ea542a227f`
+- `p-4970c079a908f52bbff73ce2`
+- `p-5caec63220d212e651bde425`
+- `p-35bc2f346bc50f03346b65f1`
+- `p-b8b712bb045bb41bf9e56f17`
+- `p-8cb766acad7e48796fe69216`
+- `p-6d17fbb405b62412b0d82932`
+- `p-8ac4a2ffd298da06ed181ae3`
+- `p-33dd04df4c413b9623f705fa`
+- `p-fa93c037a12ef6555c194a95`
+- `p-4bf0906f083c2cb33e1a5604`
 
-## rq-2c7000602a8da6cf6b2abaddd96989bd
+## rq-a77a7b6a8ae578c360d059f27cd3b8b7
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-free-acts-amendment-decree-2016-07-15](../generated/sources/flemish-permit-free-acts-amendment-decree-2016-07-15.md)
+- Archived SHA-256: `b81f5c79d02ed4bab1050559bcaf18f0bd2a59e18c64dbcd4fdeb6927c077cc8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
+- Passages: 11; candidate signals: 59
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-57919c705978e83caa71446d`
-- `p-58e6a7d8a0ae3613d97bc1af`
-- `p-7008f8ccf717ee507aa64f36`
-- `p-364f3dae48342a2a18afe1d5`
-- `p-c67d4864391614d59d9d98e4`
-- `p-a26583c734aeea4909cb43fe`
-- `p-9c36838d10d84077241474f9`
-- `p-efa34e92669e234a6f97ac48`
-- `p-e0780c5824ff41628078f430`
-- `p-11c50ae1b68d8e0d6fed40a3`
-- `p-101ba534ce3dc112187b948a`
-- `p-6e2357b77a31048bd24c20d3`
-- `p-d0d5edb534d9967fa45c433c`
-- `p-9578d21aa2707fe9c68c6962`
-- `p-42e372f1d8964a997e11cbd3`
-- `p-a38c9a091561a9a7eee853e6`
-- `p-bee883ac16576aa9ce3088b3`
-- `p-2d1466b207802c4c1d2aa821`
-- `p-84a00c4b8d5638ed6b20a680`
-- `p-180b3aee6cdc4d0c625f99a8`
+- `p-0bc10b1bc52348518306e9cc`
+- `p-1ad51aaf412a422bfe34cb6f`
+- `p-b177a6c385d121ba3b50373b`
+- `p-bb1a42b2711bf0b458350ab9`
+- `p-a00bca3b9706e038a16c79fa`
+- `p-afd80ac821fe9e23d851bfd4`
+- `p-8b48b50fda20a4172826bcf3`
+- `p-7cac16731cd4448957edfaba`
+- `p-62784b437a2714fdf7b788e1`
+- `p-2674af3fa83a6518ff6dec94`
+- `p-82f8a096728b3e0abf768946`
 
-## rq-b73612df51baea6a556a20fb8421e29a
+## rq-3b41b4f0d1a69750f6376046d470bb39
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-free-acts-amendment-decree-2026-02-06](../generated/sources/flemish-permit-free-acts-amendment-decree-2026-02-06.md)
+- Archived SHA-256: `86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 89
+- Passages: 20; candidate signals: 137
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8a43d4df5b9cd7c1c6fd125c`
-- `p-884828ffdb46053c1c6cbe97`
-- `p-0c5f8a0ab80e3529fef7e808`
-- `p-a5980c4e31b463f1485e9781`
-- `p-1ab3cb80080922e20aa26789`
-- `p-e7521a3173b09a9eda613c6a`
-- `p-47ea6366319d2f052126a76e`
-- `p-9c648768e66225702a177ecb`
-- `p-5956f78588c821bd33fcfbf2`
-- `p-3c49c56201b69cafd6a6e6b1`
-- `p-e3ee1f8f659d6f618d29e9ae`
-- `p-aaeb462719b37e93f4b6c005`
-- `p-39864c22f2fd0a20a79ae460`
-- `p-7a5c87e7638916474b7b8618`
-- `p-b03095de0f09040346c4907e`
-- `p-0e6fdd667eecbb20993de99a`
-- `p-46c336cb6c0e68ce3fe178f2`
-- `p-bdea9076f08104da5f07ea6b`
-- `p-0f0f10c72c8d0de51715d59d`
-- `p-ea001b6bbf69908b1f6bedc7`
+- `p-c3f15c4b9fc86725c1d9fe40`
+- `p-241d78e420519f38a6642a94`
+- `p-5bdd3ceba6c2aa7471c5fa5c`
+- `p-879a98e88594a328ef0a3509`
+- `p-92d55bac1fbdc708b1472888`
+- `p-f1c9df09dc7c27a731adbca0`
+- `p-7a4f4fc5d75c191140597567`
+- `p-64742e04e09f47634b9668d1`
+- `p-04fd421dca6806fa188483a6`
+- `p-1994368cf9d0733bc08a35dc`
+- `p-48d27740b9f61e66d587b6e3`
+- `p-aa38acac7032ebc355713f60`
+- `p-3ed1688913413cfa1fa78232`
+- `p-c9968c75ba111659ed6f9696`
+- `p-7fc36a61bd4f79c7f9d8251a`
+- `p-fea6c246289a1097d2ec855e`
+- `p-b161d73e5d933ae01e3be98d`
+- `p-2cace99cd11983f6afba920a`
+- `p-4855c3f73881fb555dd4389d`
+- `p-e692e8f95ca8cde8928c88f7`
 
-## rq-0553f8da8a44184aa94242105c899535
+## rq-5378e0abf74a295cf2f2a0692ad667d9
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-free-acts-amendment-decree-2026-02-06](../generated/sources/flemish-permit-free-acts-amendment-decree-2026-02-06.md)
+- Archived SHA-256: `86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 324
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-40506924f064cae9c2733785`
-- `p-df08dd319de6b0fd1063ec2b`
-- `p-226da382cfc534006301cdd0`
-- `p-8046e348d782ac3913dc6305`
-- `p-124ea3ce5b5a1497dcdbd9ab`
-- `p-361ee87d6254b21eb6316c3f`
-- `p-1d8b4264984a2eb742079d66`
-- `p-3ead1e2ff2de961c9332eb7e`
-- `p-39b73a634b994ed98867c51d`
-- `p-392bdb2137ae446edab5a098`
-- `p-f78921072e448d79938ee51f`
-- `p-8157eaf704d6095ba393e998`
-- `p-e1b879d1fba8c89840cec17a`
-- `p-07ae1b18afa49d761f26a3ff`
-- `p-ce4a1cf8a94b02f37a260fa4`
-- `p-8d37c59bfbc0801d6d8e64b3`
-- `p-146bfca35111d10e04aeaf56`
-- `p-fb83be269a5d83336930b876`
-- `p-f761940d0a2492e65246d4b8`
-- `p-d2764f58d35c152bd399015c`
+- `p-fb98e0235ba3756b3e2d2a02`
+- `p-540d02035ea6b1c049d1f0b2`
+- `p-2f9fb665523fe1a208dbd86f`
+- `p-555b677cd8851a039e63ab76`
+- `p-d76825c5ddc7d88bbfade38f`
+- `p-7d17c1c12abcfd2b9dd1fb93`
+- `p-59065c216481f21194908f97`
+- `p-0117cdbf4048f27a796bf5c6`
+- `p-64fe18db3eb4355c624affb9`
+- `p-f3663748896b5d64c21c7250`
+- `p-256283d6cbe568e8784f2d5a`
+- `p-657cf1136d7fb6b14b2bf507`
+- `p-704967c240d1e864212285c6`
+- `p-e0244a3cc3c20434734faa4b`
+- `p-da547c781e20b27e586803b3`
+- `p-b43fc4c84e5190f937cc8bec`
+- `p-241741f5d3d28be04c54be4e`
+- `p-b25ace19a1fb261f164649c6`
+- `p-c88826208d123c774da03ed8`
+- `p-defced1701bb8728e8873f18`
 
-## rq-0baaeec653de7e0a35103cbc26fc2d1c
+## rq-2657310be1b3d5bc4ba8ca237e4f8642
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-free-acts-amendment-decree-2026-02-06](../generated/sources/flemish-permit-free-acts-amendment-decree-2026-02-06.md)
+- Archived SHA-256: `86cf19c1ed7fa768c58cc8d316e7cb3e8dc0239739dc610dcdcf6be86087c657`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
+- Passages: 2; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9e864ae6108bc9f58a84595f`
-- `p-6d6f8884a4c3e4406b6fc9d3`
-- `p-836d29748f660903574baa80`
-- `p-0026c0e35623f8337c65cab5`
-- `p-75b155a09b9923decc9c2ab1`
-- `p-182bed4bfc3f167fe2cf810d`
-- `p-e0f4fb903468772ca56279b8`
-- `p-a06e294108596a99f6060cd4`
-- `p-565d587ca6a56c8107dbd1dd`
-- `p-e7bc69e565751d388de4b576`
-- `p-f3a1162018a63a29361adadd`
-- `p-6d87843e4675a15afdde7c81`
-- `p-a666dcb04cedcc28e97d77f7`
-- `p-ff5fb2df82004b73b7ff07dc`
-- `p-75503bdd8167472e51ae5cab`
-- `p-960c669e1fa03fcde1fa51a2`
-- `p-046bd6821f3a88104cbdf2d2`
-- `p-b5949318e7a4c160395eeb5e`
-- `p-a5dcc38398835d6fbbe10952`
-- `p-6b2247b2eb98f6b6a90cf7b2`
+- `p-748d2d8563900bf6e9617943`
+- `p-8335574616fd9e9811e20d5e`
 
-## rq-0b296f520e8fb697b94038befde812d2
+## rq-17ea0211caf8d21cb278b42e3c9139b9
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-free-acts-amendment-decree-2026-02-06-justel](../generated/sources/flemish-permit-free-acts-amendment-decree-2026-02-06-justel.md)
+- Archived SHA-256: `84d05a4bfe4ec5d614c66402409d86aef804f254f33299d5018cee3e80c16433`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 55
+- Passages: 20; candidate signals: 135
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6f2c707f350760433ba0f357`
-- `p-63fe6c5dc99baacf3390e3a4`
-- `p-221662c913da2577abab02b4`
-- `p-1567b5b078fd6fd1846b3ede`
-- `p-c93ad284daf74a8673f9e280`
-- `p-35c625beeb95cef3db6c68ef`
-- `p-f19a2dba0b5f3df78d68a785`
-- `p-a5b9cf26c605890db916591a`
-- `p-3b5f0bc7069130922b381004`
-- `p-7df50cfb00a21c201dabed9a`
-- `p-9a683f01926ed46cd9ed72cb`
-- `p-8385cd6f5778ec17091afe32`
-- `p-59e6e65db59328cffaf1771f`
-- `p-1ff1610e6ac0c70ec71655e6`
-- `p-f886fe11af978d6f24534789`
-- `p-a02513af83a7d9080f7f53df`
-- `p-f91cc798ae187aa144136979`
-- `p-08192d04d9f1830ed5b49f6d`
-- `p-9fe9a6a309370f38f8a5c3f2`
-- `p-4c42f81431052076f2fdab9f`
+- `p-19d885bbcba1762938c6972a`
+- `p-c6d3e2f1c437152b96729a5b`
+- `p-a5ce4c299a0506dfe6466490`
+- `p-ce7c9a3b0883f73325130347`
+- `p-e15eba568de6b559f82966d8`
+- `p-e473d73806a42e5f5df44da4`
+- `p-5bc6d73d3f1265f224853b3b`
+- `p-e1f30a3dc9ef2e7ff4deef9c`
+- `p-9cf4bc0bb9cd10d8ef141f79`
+- `p-a7d955e96e1cc5037996fa92`
+- `p-b4142a5facd7fda82b824bbd`
+- `p-4579dac8c150cebd7fa9e294`
+- `p-08d919956bde0ba50715ab1c`
+- `p-7ebf8a56568049f4298c02ca`
+- `p-8970b591f4f26ae0dabf570d`
+- `p-39dc6bd30ea4f45824e833d3`
+- `p-4d002d0cf9ab7bbfe0515866`
+- `p-d206c9593d8179ca9739d88e`
+- `p-fde08d13c9a9198eb1061258`
+- `p-010df044f44912ccfa343577`
 
-## rq-4b7bfec4a8760e0f58b8025276905a33
+## rq-135b79f253b9db65c034f4a9726cdfb7
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-free-acts-amendment-decree-2026-02-06-justel](../generated/sources/flemish-permit-free-acts-amendment-decree-2026-02-06-justel.md)
+- Archived SHA-256: `84d05a4bfe4ec5d614c66402409d86aef804f254f33299d5018cee3e80c16433`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
+- Passages: 20; candidate signals: 152
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e4926b1f806108583a2efcf4`
-- `p-5ea013cea4d90d75674bb148`
-- `p-6665f6812e7a0dfc63d0ef72`
-- `p-721979ac93e40cebc0c7cae6`
-- `p-0611a90de370448cb3779c17`
-- `p-1ca09f5f9bb93df527f591ff`
-- `p-7b9f3d6035bef52d9d816dce`
-- `p-305401d832dc9ecc2929e93d`
-- `p-90f0d9510e3e5d88e7dcd31b`
-- `p-ec9b7069da1b2230b1ab7af2`
-- `p-df802f271c98a1a1d6ec1989`
-- `p-adb6375f84a24ae8dfd258f4`
-- `p-3033ddaa595305c73a6aaa23`
-- `p-eacc8995e43d2dad4bd3d3d7`
-- `p-41eb0e07a60230b99331e2ee`
-- `p-6d252505809b5f5dfb7833bb`
-- `p-43251ad264d36f1588d4fca9`
-- `p-29b85d11e96524727c32e510`
-- `p-249db0af75afe41753783cdf`
-- `p-b809132772321e136303d839`
+- `p-3041b81338c8c120f2fa6143`
+- `p-8781a861997b86d4a0ff7fba`
+- `p-0d5a2bef975fa8abaf8f4c12`
+- `p-974b6260063dd854381cd708`
+- `p-c1a4e8831b375c6ad475213b`
+- `p-45dee75f0122e0098355dc12`
+- `p-6bb066d7b34bd2defa7aeba0`
+- `p-6eb2da5e004c0fe29fa37417`
+- `p-1019bd5a288e75c5e9f7b960`
+- `p-faedff47d3d30bcb7775ea43`
+- `p-5680fc0d7af5946524bbaa77`
+- `p-316b6a08e94d7ba56ad6cc8c`
+- `p-d0bd4a6bf501483a304bdd65`
+- `p-42f0538c8dea78e46632f7b7`
+- `p-6a2e94cd946fd3df71b6b9aa`
+- `p-84517a076de13cc652b401ef`
+- `p-70e5fe98089b953ccf78e66e`
+- `p-87fb9b0f307568fd6ea65a3d`
+- `p-cd7a5aea6e7a52f0a559bc16`
+- `p-3fde19127244ad003fc34411`
 
-## rq-bce72b0ff92aa0f611214faa61f2b4ac
+## rq-c6402ad8c4b82e58c99a82cd41f8ab13
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-free-acts-amendment-decree-2026-02-06-justel](../generated/sources/flemish-permit-free-acts-amendment-decree-2026-02-06-justel.md)
+- Archived SHA-256: `84d05a4bfe4ec5d614c66402409d86aef804f254f33299d5018cee3e80c16433`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
+- Passages: 15; candidate signals: 196
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-33ba138a379dbceae225e92d`
-- `p-50cd16441b631725a2a18e8c`
-- `p-0239e3735124a59dfefdd904`
-- `p-9e72a601c6d6920a958b1407`
-- `p-460ba7e327ee43973274cecc`
-- `p-b5d64b5b257111a9d2037e4a`
-- `p-b59061731ef14eb4efca1a05`
-- `p-d1ca37c03f8decf812269f03`
-- `p-defa3a6d6510a2556fc94a40`
-- `p-6817a0f8b3c56ccea1485e97`
-- `p-445ab4d8ad734bd2f2ca7374`
-- `p-f9619c5587ae86b71382bdec`
-- `p-fba0fa66bb03cc18775f0553`
-- `p-5c6e0ddcd1fdf313b71b3a84`
-- `p-0991f2484938f363501217f6`
-- `p-1420fe3f07cab199d9f9e6a1`
-- `p-06224793aa9ec8b3d7464fca`
-- `p-9d136c9529d703cf665cf3ce`
-- `p-5ec3342703942be5fe7dd7fc`
-- `p-abec11859178ec809e2684d5`
+- `p-061a465fd1f0d05c7f71dd05`
+- `p-b49cab775256122487435788`
+- `p-04871852d430ed0583d82ffa`
+- `p-194da2808a28e77a6e174f92`
+- `p-31df4227b02c88f011d6507b`
+- `p-514068a4d9364dec87ff35fc`
+- `p-097a34fc46653ef8bc243782`
+- `p-d823626d5185cf15827570e9`
+- `p-604931fb9cee64a30f8484c1`
+- `p-7efb8e275db135d310d7c460`
+- `p-09eaa5f22a5284e9101fcb32`
+- `p-716162df4b7018876e36c3ea`
+- `p-77cfc508ca55ce16de91d713`
+- `p-0eb3f37f377ccf4a83e4e0c2`
+- `p-035be9b49b226f7d669f84b8`
 
-## rq-752f8ab3358816586ec269dc36568929
+## rq-2e197fd52dd85e41df526737fbf9b0b6
 
-- Source: [flemish-vlarem-ii-1995-codex-2026-12-10](../generated/sources/flemish-vlarem-ii-1995-codex-2026-12-10.md)
-- Archived SHA-256: `2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3`
+- Source: [flemish-permit-free-acts-architect-amendment-decree-2026-07-10](../generated/sources/flemish-permit-free-acts-architect-amendment-decree-2026-07-10.md)
+- Archived SHA-256: `e72f2002172483d6d7ac46c8543ae968b8ce7519dfde9c8768e2da16189bdcb7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
+- Passages: 4; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6006e47c986f68d8e2c44459`
-- `p-67f3e176faee6f79401a24ce`
-- `p-5bbcd576abfa1357f3501e91`
-- `p-47d662128bf3339bf844abf5`
-- `p-f7fa65e1e4dc8235809f4871`
-- `p-49cb577e69313d7ff61912f8`
-- `p-17d2140d24458eed05c7844e`
-- `p-1e68dffc0f1f8f6a7080dbab`
-- `p-c9b7fd7ad7524ca4150331df`
-- `p-8e4590094b5e3a48f02be59a`
-- `p-a4c971a55753ee1696266040`
-- `p-ade784bc18713bbf04f2dccc`
-- `p-dab044715dba7664d6c59f1c`
-- `p-55dc3000822ceefbf147c433`
-- `p-061c46bb8d150b1cf9827fd4`
-- `p-63888649f652bd286f82389a`
-- `p-fa4d2a4f37ad47e3870c958f`
-- `p-cdb3b8b70e197ba3f9265c34`
-- `p-cefaf204e6ff6dbeee5d857a`
-- `p-05554abebad0f119f4b89389`
+- `p-3d74c7aa57c21ced84dfffc3`
+- `p-71edb344e542537ab763445b`
+- `p-6ec7e2272857d66f9ddc5c96`
+- `p-d54638ea71939790ebb0e894`

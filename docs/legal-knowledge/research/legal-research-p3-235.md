@@ -2,12 +2,36 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-386b0bc725da7fdebdcfeefc`
+Batch identity: `rb-3da666370787a364cd35b4b1`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-3b8e13b8df82e3c813fd7596281aa2b0
+
+- Source: [pc124-cao-2026-03-19-ready-mixed-amendment](../generated/sources/pc124-cao-2026-03-19-ready-mixed-amendment.md)
+- Archived SHA-256: `8c9638e3e4cc73064a4dd33bba4cb7b9c2b28092125643b7b8926c624eaada33`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 2; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-68f439d28bc7cbd10352b8cb`
+- `p-a8b019ec8bb31274bada1a60`
+
+## rq-8be17e491f8c20d7922d2dadb9277458
+
+- Source: [pc124-cao-2026-05-07-subsistence-fund-quarterly-contribution](../generated/sources/pc124-cao-2026-05-07-subsistence-fund-quarterly-contribution.md)
+- Archived SHA-256: `ae489a4055a23c543ac8fa7240b04ad5eb1f1258ed390fbdab1a9be181f09fe8`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 2; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e6e090a2fe34a6d408c84186`
+- `p-61ed627d52f6cd5d0651970d`
 
 ## rq-9e17ef75dc83aaea712fdea5dd612773
 
@@ -162,45 +186,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-835b2c9ad791b50810309f9d`
 - `p-83d69724943f608b0c938a41`
-
-## rq-f93bd1a9f0b8f6217ac6ef7b28d7e2ae
-
-- Source: [pc124-dredging-binding-royal-decree-2014-02-21-fr](../generated/sources/pc124-dredging-binding-royal-decree-2014-02-21-fr.md)
-- Archived SHA-256: `2e369ee5d5afbd5a3f0f5fdafcb650e2a7326c207765ba22ef8789862da92843`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d8efb7b43381d0403dd0aff4`
-- `p-77df2446dc12d4b6f9701cff`
-- `p-f1add0623ade89446129103a`
-- `p-f5335060b0bb55e8985d12a0`
-- `p-621c5d5cf70b7768fec23b45`
-- `p-8a7e0cfa6edf5cddeb1b90b1`
-- `p-0aa3cdbaccb660eeaf04e84e`
-- `p-4804bcf12a22fabce57edb5d`
-- `p-35642a520c35713aee8bfe73`
-- `p-223243b5cc091478f53e253b`
-- `p-81915bb320fa47a7124b1462`
-- `p-f9c35b4814a566c35b56c48f`
-- `p-b5175e35d60d0963981fec61`
-- `p-08af639f935e619e44daf3c1`
-- `p-460da6e820ca16d59f48c807`
-- `p-4d3784c5691ab7719a5db3e8`
-- `p-7b57aa28a91cf53e3007d698`
-- `p-6839b5c03ce942bb3a70d288`
-- `p-2f92bafc9775cb1d6094d269`
-- `p-5875407ec8961958e4d122f3`
-
-## rq-69cea232acedd4112be49f65e377e34e
-
-- Source: [pc124-dredging-binding-royal-decree-2014-02-21-fr](../generated/sources/pc124-dredging-binding-royal-decree-2014-02-21-fr.md)
-- Archived SHA-256: `2e369ee5d5afbd5a3f0f5fdafcb650e2a7326c207765ba22ef8789862da92843`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3c7018ee45e42b33a39eb981`
-- `p-30ff3d30b8b0be06fdf32d64`

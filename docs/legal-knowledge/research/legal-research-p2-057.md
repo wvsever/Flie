@@ -2,12 +2,84 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-c87e365fa2af5b5f2edbccf5`
+Batch identity: `rb-ed87b967609557e2f235cba9`
 Packages: 10. Research priority: Structural signals.
 
-Product relevance: Product, chemical, machinery, installation and vehicle technical rules; Other sources not yet mapped to a relevance group.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; Product, chemical, machinery, installation and vehicle technical rules; Other sources not yet mapped to a relevance group.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-5b68de36f9527a582aeccb5fcd3d7b7a
+
+- Source: [flemish-water-catchment-delineation-decree-1985](../generated/sources/flemish-water-catchment-delineation-decree-1985.md)
+- Archived SHA-256: `e903fa9187ca1002a0ddc83fb2a4836568790169c5320b92b94430df33ab099a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-89c93a98c256c679ab1c9ae1`
+
+## rq-1c6bbfb30018267f5e153b3db4025245
+
+- Source: [klip-gigabit-decree-2026-justel](../generated/sources/klip-gigabit-decree-2026-justel.md)
+- Archived SHA-256: `ea52b9e9c3bb0b75974a2edc7d997ae723eb6fd47ad5eaf9bdccc4bd62bd0d36`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 27
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-17239cc3f4c8e97fb0a340c0`
+- `p-ddb6cc184675aa6546d0d6b7`
+- `p-4e417b437f7980a65d5dd864`
+- `p-1ffbe78a1800fd9d2c25e002`
+- `p-94e45770efe0c9e5615a169d`
+- `p-db2b29406d328cd0401d3ba4`
+- `p-0e20886e24d0e4e6591a654d`
+
+## rq-f2d716242a31dc73f9e900b16435da45
+
+- Source: [walloon-audit-work-packages-ministerial-decree-2026-09-24](../generated/sources/walloon-audit-work-packages-ministerial-decree-2026-09-24.md)
+- Archived SHA-256: `c028d876d3274a3fbf4b2c874ae1e3ab93fa048009ea719d819ee9a5ca61c231`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3f918ebcae07cb168d215659`
+
+## rq-5b622895e9d6875600c1f180146864ac
+
+- Source: [walloon-heritage-code-2023-fr](../generated/sources/walloon-heritage-code-2023-fr.md)
+- Archived SHA-256: `bd0e7b38fb0f8ebc7f4b1e7258eb4cbb3baafdb15023f1e69d17175d99ef64e2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f3ef6e10fe9aaf16d81c5c8d`
+
+## rq-0e388607a9f7a69b596c528d8778401f
+
+- Source: [eu-accessibility-act-directive-2019-882](../generated/sources/eu-accessibility-act-directive-2019-882.md)
+- Archived SHA-256: `bd47421380d55776e3cbd5a74f55130522698a5067a0db518749a5be9e04732f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 6
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-43181c3365931514f09f0db4`
+
+## rq-31378b47f646e37037eaae6977aadbd4
+
+- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
+- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 11
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-737eb1c98a862348d8d7303d`
 
 ## rq-42345b92135aa14d368f981705110cfe
 
@@ -55,83 +127,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-d11155e77406a508113569d5`
-
-## rq-22ea259101b9a44bb00e09199d4cdcdc
-
-- Source: [data-protection-authority-act-2017](../generated/sources/data-protection-authority-act-2017.md)
-- Archived SHA-256: `6a4b7fb4bd887bc890feef899d4ca61c361281a3b7ccc6c248ad390baef6a2e2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e937590ee7524ca8c22419dd`
-- `p-50c33ebfeed65b38f687508e`
-- `p-d0f27207977af49d4af44498`
-
-## rq-a93d535c929a6aa1698020ec0ebadccb
-
-- Source: [electronic-communications-act-2005](../generated/sources/electronic-communications-act-2005.md)
-- Archived SHA-256: `5a75d31313c884b26c0ad5f18173c1a49d5c6991807cf66c4546fa5ec42f64f8`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 21
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-450ac76902a174153725ffe8`
-- `p-bf1b71164088fb664b3e7859`
-- `p-f5dac9479dfc9bac95ef65fe`
-- `p-5340d8a05e77acff767edd85`
-- `p-2dd1cec8b59484f4f310dd0e`
-- `p-92ee3cd1b4117419936d6390`
-- `p-33c0cb66115ca471b1ccfc28`
-
-## rq-c352c33cc4aa3f8580843324c55c0832
-
-- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
-- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 12
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-c7f447a4fc573b39e22c4c52`
-- `p-df7f8b60d60430df1ce5c4b2`
-- `p-be72bf2adcb9fa1ff446e2c5`
-
-## rq-a551ef9c08591997151c73fe649187ca
-
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8c34f6f8e6ece82739e852f6`
-
-## rq-a22fea219a0e821ad32da7e063e11b8b
-
-- Source: [order-of-architects-act-1963-06-26](../generated/sources/order-of-architects-act-1963-06-26.md)
-- Archived SHA-256: `eadc85bd58efe9519233131330160023732acc2d996c270b9ae25b5790413edd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 12
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e46cf8c2273ff7ddd6b29f4a`
-- `p-3dc6341430302ca37e269725`
-
-## rq-7236a89989345e40f5071071ace97305
-
-- Source: [plant-protection-sustainable-use-royal-decree-2013-03-19](../generated/sources/plant-protection-sustainable-use-royal-decree-2013-03-19.md)
-- Archived SHA-256: `4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 12
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-cf66267f526d40b2dde50c7b`
-- `p-b7992e9873c24ad67b9890dc`
-- `p-7a9835675c100e9429263876`
-- `p-c44502715ad57c735959d433`

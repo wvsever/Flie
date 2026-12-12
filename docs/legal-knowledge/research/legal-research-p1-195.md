@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-2316d29719870166139f0967`
+Batch identity: `rb-4e044e89cc5084bd94e07eab`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-99150831136b4a7624b205c28f020d5e
 
@@ -107,36 +107,6 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-675849849ae8bd6edbd80d8f`
 
-## rq-4a5ad258f5acc25c4726f942fa5ef419
-
-- Source: [flemish-enforcement-second-implementation-decree-2026](../generated/sources/flemish-enforcement-second-implementation-decree-2026.md)
-- Archived SHA-256: `0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 125
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-75636d087e62fe55d9bdc559`
-- `p-df4e6a0d241bf603e0a566a2`
-- `p-2e7da27a5b0d52915c3f581c`
-- `p-d8a47f93c0a691d44714635e`
-- `p-b82f6f171409e23dbbc5cb5b`
-- `p-5ca929f420ddefb1da28ace8`
-- `p-34711d02d8b1a73b8cc11dd7`
-- `p-9b9696fede4b86c8b3c3a202`
-- `p-9fa761a0c8ee18d9d8d987f9`
-- `p-55ff3281684b20735b6ccec9`
-- `p-067abd40b172ca73ca7df11f`
-- `p-97d0bbfe6127f9220e81e1a9`
-- `p-e5e3e3e1ca0d5c42dee159cd`
-- `p-56e53f814cc194b0d783c324`
-- `p-8e7665dd683a4550233bb129`
-- `p-09b913bc12b215bdbe1c031e`
-- `p-f02edab05fadc3e003ea64e9`
-- `p-7b8dc8ac070301e0fd07dafc`
-- `p-52d417469e45620a2bb5adfa`
-- `p-cef81e446cbc235bc10fb93b`
-
 ## rq-b76f85995104226940b72308a78c05b1
 
 - Source: [flemish-enforcement-second-implementation-decree-2026](../generated/sources/flemish-enforcement-second-implementation-decree-2026.md)
@@ -150,6 +120,17 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-118ddb0ab1c1e03f5ceed3b2`
 - `p-d3efb36a9c7f149463faed3a`
 - `p-4c5bee590d15df1a6b30253e`
+
+## rq-7897ee4a4a6eef703805ed7941ca71b2
+
+- Source: [flemish-foreign-workers-social-inspection-amendment-decree-2026-06-19](../generated/sources/flemish-foreign-workers-social-inspection-amendment-decree-2026-06-19.md)
+- Archived SHA-256: `fa699ea81703c804049122b65ae68c5de19f344e2cc8801f45509f8531fb3286`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0ff95885a4dd5ce2ce9e7334`
 
 ## rq-e0154cc30231bd781f8261b1c08ba4ad
 

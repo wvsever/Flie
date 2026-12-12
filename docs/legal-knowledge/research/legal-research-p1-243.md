@@ -2,292 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-2288b553f953cf7aaa4e8c1d`
+Batch identity: `rb-ae5189d6cb36614735a5ffa1`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-54c141030d7209428b263c04da73c2a8
+## rq-476e558e957414f77389ea330f8c9267
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 123
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-48885d45a25fdec561191a7a`
-- `p-3d62cbd7333e58bf1d070a4b`
-- `p-4eae615e4d2670ddc6d26c77`
-- `p-2f5037322a19bee355f3e801`
-- `p-34a9dac0bd13042decd02f02`
-- `p-2ace4719a136d2b3818c7847`
-- `p-4e829e76ceda74bb48696c40`
-- `p-0fb40f24f44eaf13e56eab5c`
-- `p-a58d7d5805ca973dff78f8d6`
-- `p-7ae3470fbe161fe68de21ef0`
-- `p-b96ab892da6a78e383602726`
-- `p-24e94728f750532f567e2038`
-- `p-5695b26139eef1eed544f655`
-- `p-82a0e4abb331b6860b66a6d5`
-- `p-a170aed6be2452923077af6c`
-- `p-ae68a1c170404a41f75e4e8f`
-- `p-44310961b77234b8056cd2da`
-- `p-7dc30b4657376c1094463b4c`
-- `p-8e08aaca2e0e7f223d022f3e`
-- `p-cc78bf12665135d4e30be0dd`
-
-## rq-c994d4f47a1eb75b63df757911f38740
-
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 111
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 78
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9ada7390e18f2d44693e6174`
-- `p-9cb13d8b3a647deda5101891`
-- `p-811c3e9471637cb01e61ad92`
-- `p-6a698462af804df60595ca8c`
-- `p-38e9585a834b2fed0a61fb7d`
-- `p-d9a8e88fe4823c98fa6dda34`
-- `p-67d038a44643d715ce49e7ea`
-- `p-919e9f515ef855910afde0ce`
-- `p-f52a4c981df5a67818c5d25e`
-- `p-0992326ec2c57aa2b944ef04`
-- `p-1106395250c92d4876cfbc51`
-- `p-75d0ac5d6fe1319dce1fdfeb`
-- `p-dae451333efe8644514f0eae`
-- `p-7a6eac748841d3657195e047`
-- `p-a86706f2983c6fa7ce6cfc43`
-- `p-84f64ff9174198fde025865e`
-- `p-96e4015634a8e68a7a88d7f3`
-- `p-bb2cd556baf1825ebc59c4e4`
-- `p-d94ee233d8ebaec491b7c13c`
-- `p-2d2a479d4fc141dae6907b1e`
+- `p-1a829ce0f2e0ce98f81008e5`
+- `p-b9249c22f87b8325be7b64fb`
+- `p-64a9786699f90570284f535b`
+- `p-7aff35a12f46d003a0ab6add`
+- `p-2405926ebb1770dbc6545569`
+- `p-2068a28b88e224b097c9ea94`
+- `p-13ab17143ba685eea97fe2a9`
+- `p-1cde4aae8865be0641794dd0`
+- `p-646971dcb71c2e67ad4a3faf`
+- `p-79508e738e1068654b14eaff`
+- `p-23d3d0230119642062ed54fa`
+- `p-6d5fc8a0ededbc620dd4654b`
+- `p-cd81be4f89c69ab75a9e7069`
+- `p-aad7d3665491b74a509e2518`
+- `p-c89f7726c031721b2ba391f1`
+- `p-74c7cbb338c6335191fed73f`
+- `p-b22133da0f031b81bc9c5e83`
+- `p-f4fd2694d2a8a5ee52a01a0f`
+- `p-60015dbff23518cf8c56c284`
+- `p-639f3db230af7f34adab26d7`
 
-## rq-12d94f99b8b48512113141f00f9c8e1a
+## rq-6b6da27d52967957622249a71efd8f0c
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 336
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9519a3437e23603e077f27b4`
-- `p-be1733327e77507b653f0cf0`
-- `p-962d71cbac63643c95610e51`
-- `p-b4e9ec2719841391357443fc`
-- `p-30302e1a12ac2d20a47927a1`
-- `p-76c20e0da09213841291d0ef`
-- `p-6f0fc193944b1d7b5f7b8715`
-- `p-5fc2589b3d0e6b9e5a09cdc1`
-- `p-b0c9b029c223d8c44a16469d`
-- `p-8d5b8b649958b2548ee14401`
-- `p-10df078ef1dee726ae24715c`
-- `p-a12b7b0abeff2fd0f65423f7`
-- `p-f31e80b87638e65549cb8d17`
-- `p-c8a071e8fc3571b88290c7c1`
-- `p-43bce817a63e51093342ad0a`
-- `p-8c47906c871522b36762baa0`
-- `p-7cb7af9ba46d7afc8512536d`
-- `p-41b8964acee38fe55f94cb93`
-- `p-ba85657c6e5647509e8080b9`
-- `p-dcd9058948e1adf9bfcb2213`
-
-## rq-dedf21bd1f87d8cc5be896f2a56a80c3
-
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 212
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 84
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-98d3d6ae919b9eb050e0acf4`
-- `p-eea918783a38fef358bf504c`
-- `p-28215c500714663a3b9d31fa`
-- `p-64c5ae5fc10429fea2cacb27`
-- `p-a23895ff8755c15cf9cdeba4`
-- `p-e7dfba95cd54e1f8c59d9464`
-- `p-99119718e71bc5a46c2c2c46`
-- `p-2ee7c6b15388079849d7efcc`
-- `p-51e1737615765a2ae28378e7`
-- `p-1612abaa3df83b0a83a37510`
-- `p-484ec65ce7e2be752d229b84`
-- `p-48446b08b053795e7791ee85`
-- `p-d70f1ade5e88fb840619e52f`
-- `p-73832a25a9ecea3f61e14d07`
-- `p-52d17d588d9b3775a3571f8d`
-- `p-4826ef9d6e3a843483684987`
-- `p-ff44e1bdbf05a5cd23dc258f`
-- `p-1f1c6e46755b98c210798517`
-- `p-e8ea4a7c3ea2f027c38fc3b3`
-- `p-df3ca0adb0e7db1de548bb16`
+- `p-699622ae255fc6f9626f0e53`
+- `p-9f65adc3438d073e1bc85e78`
+- `p-d1dd02c0288cb3e51d75e172`
+- `p-25449bc287172e3f76b7d495`
+- `p-2e3b666b233d2ac0a2225917`
+- `p-40d5396cce0b5967bc2dae09`
+- `p-16c0835561b1d097e64c953d`
+- `p-7e8f90acecc3a1beb53d371c`
+- `p-36c25a0d103a1a20fc91576f`
+- `p-20354503effe88de1b47e056`
+- `p-6ad486b79a0e480d7f64609f`
+- `p-ff53302d0982c96d9b83653a`
+- `p-2a7501a6f8e20946b573e280`
+- `p-41560ef2fe2ac46ac221d072`
+- `p-c13fc86dbfa353cb88eb8779`
+- `p-6ed61828da634d6da6892a94`
+- `p-c35068742e77f7120e37cc47`
+- `p-f800d1e0f01a5b44346fb530`
+- `p-97c955ee75bbd963a0da7948`
+- `p-c6381b5b19ef3663991ad24a`
 
-## rq-f8f59a44a206179f1d344a8465305222
+## rq-c37b258db57d21f8fe139cb42ab6f755
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 113
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ec868ef9477726d7d24fc0a2`
-- `p-6a2bf8a2775d79820dd8b209`
-- `p-bd65573163385b119f6c9c67`
-- `p-6acc17d1ce04144453f36802`
-- `p-8f598a02ce780a8fe22bd390`
-- `p-95c9f4573e0ace8fd6fae92a`
-- `p-ad58291652f0343872e7e155`
-- `p-a35f523dc47ee7b176002c9d`
-- `p-63e9c83290a3419873d175ec`
-- `p-de5bb6b17fc203f90bf4e9f0`
-- `p-457ac0647423e47e56a8ded1`
-- `p-34b0a7acae56aa0f1efc7c1f`
-- `p-2a66e9b5c9ab6372cc12b4e8`
-- `p-646dd0281e2f5944ba78728e`
-- `p-febf8e4d5242548d7151ddfa`
-- `p-bd44dbac8104bff8e1f30774`
-- `p-eba8c691d899e85fa592bb2e`
-- `p-60d989afbc667b405cc83f8b`
-- `p-edcb28a5e537c8068df8def6`
-- `p-d1a48d13994ac715938feca8`
-
-## rq-3a0c1615ebd0ca088b7be1b19e350637
-
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 167
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 71
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-68edc3f44acf1d8169c313ff`
-- `p-13aefb273e411afda24449c6`
-- `p-ff5adecb2f1c7b2c8f126306`
-- `p-5eedb6ea5e4577d5faa1cdc2`
-- `p-f161c1a1596be6d7ca4e482c`
-- `p-ee562454715076bb3858861f`
-- `p-aabab6b89ef4b699d4174e1b`
-- `p-a41ffb598427dfa5567cfe16`
-- `p-6a9625820578caaa5b668799`
-- `p-bf886a6d2f79f27eb73392f6`
-- `p-50c6a9fe3b4358717a76420e`
-- `p-920d7c33a29d5fb414d93afc`
-- `p-e8e401b0276358e8ffd6d64f`
-- `p-bae4804d00164c5cba899d0e`
-- `p-5f334b126d44b6bd47b2bee7`
-- `p-928172e9b028005ea5615740`
-- `p-72437094eb994c7f7640f26d`
-- `p-aae7ad66ee0f786ff4793897`
-- `p-f9c5760a433294b01851b5ad`
-- `p-55493bced1845b546c3d36d4`
+- `p-186b6e4117a1b6254e2879cb`
+- `p-31b9f6e6124c4e22eb6fc99e`
+- `p-c67d33e2302dcfe54b569b45`
+- `p-e00d492dc1068d4ecb1f6c4c`
+- `p-65872b4d6640331e52930cb2`
+- `p-7f56c20fc96a6517082e1693`
+- `p-aba0ef7db3e3f3a8a5b1a0ad`
+- `p-4da7918f510e58da32d2a7e8`
+- `p-91f30454f774a8ac79f2b037`
+- `p-6c9a494f25bf79023e3f0bbc`
+- `p-cf105d5bed3149f698cce1ed`
+- `p-6cd24087dfcedb2b6654376b`
+- `p-bac93ede0346add9e4a9b375`
+- `p-305f946df863413d32facb1d`
+- `p-fb815aa4e7a2f54be2f11c07`
+- `p-626393ace3f1cd075bb05c37`
+- `p-73c006e2aaa71c7395f61833`
+- `p-cb1319a630fc0a6f1eddafbc`
+- `p-21393f4ef4f251aedf382aa0`
+- `p-318c96d05c1e4b6921a90606`
 
-## rq-e4dee0c6c7ca39856452b05be660f264
+## rq-9e5ecca62c1a43d587fe44d08e3f8737
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 85
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-16d4cdf4894bf95c38180fda`
-- `p-7cc130d63ba41a3b9e7dfab2`
-- `p-6df4cce3f9007c340e7d9950`
-- `p-67362fe95aab821f8850f14d`
-- `p-63719af5f65fa8c8df8e4bb2`
-- `p-8e80c0d1db3dcfd0daa0658e`
-- `p-ea87cd8e7b580487e5ba9fd6`
-- `p-1a81afc31fc35692ee2adf22`
-- `p-928f87f2b58fed5ac0105da2`
-- `p-607e82ea6796437511416ccb`
-- `p-d6c4328be2d2eb64d2aca72c`
-- `p-9e2cce58765d15f4827c47fb`
-- `p-0126c73a9648987e79183dd9`
-- `p-9882e48de2fdb466b0d90e34`
-- `p-9bed75bfe8212c2a761865c3`
-- `p-83104d1d13f57329a4484d2c`
-- `p-e92f1661d8700b7511ad9f57`
-- `p-1b02e0dfea599e986101870b`
-- `p-74aaedbb333a1e1c777b9d79`
-- `p-29711aa1818b7a5bb7790ebb`
-
-## rq-01f748bb976098bbdfdc5608902302a0
-
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03.md)
-- Archived SHA-256: `bd0074df3945c0593f1bef80265bce6aef78f662cba3536235e556c365a163bf`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 8
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 99
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-40c1caf9e5cf152959ed9a25`
-- `p-a174788b8830b9d9ba211473`
-- `p-4b976756460624ae4225908d`
+- `p-c98b3a0842ef4b35516a4ebd`
+- `p-94ba7ea1474439887ecc8141`
+- `p-5bf0579d9d1c58de729dbebd`
+- `p-1755cb7b9cbd548fdab6d4d1`
+- `p-a6f648f185aac174d22e328c`
+- `p-8a724dec381567ca408386c8`
+- `p-e98a1a87a0aea5eb8d7455c3`
+- `p-29fdd09415d5cd98807ad2eb`
+- `p-f231be809a32d6fcd5223bc9`
+- `p-97b4b27539e6f62588b66b00`
+- `p-30922ea67681872ed74d6bbf`
+- `p-94c0dcec2760571a5a563645`
+- `p-e2f9f510930a89d23a1b0821`
+- `p-c4439a23109aa644e586f223`
+- `p-c255cd34037df8888ce3fc5a`
+- `p-970b988ba38cc21803951eb1`
+- `p-0a2a562696e1b95b370ec9d1`
+- `p-8be91422ab2591f66cd1cb7d`
+- `p-394b74b81607380c872610fd`
+- `p-020c58e8b2090e76f8c55c52`
 
-## rq-44ad9e8f743dd453196778a2b1a9cd1d
+## rq-35e205d00ded432d658528a282a2dbaa
 
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03-codex](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03-codex.md)
-- Archived SHA-256: `425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 123
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-82f0e6d1ec0291e19bd10096`
-- `p-c748abe356778d6983449180`
-- `p-9eeb86f0a9a880fd59e28999`
-- `p-760de6405b0c1df65467da10`
-- `p-e4d5fff42b76c55d1a80528d`
-- `p-c11d8deeb85ca93a983b7754`
-- `p-a95aead7dd7c8538f1f84d1b`
-- `p-95aa32b121c2351db3393311`
-- `p-5e3fed77b1d1f398540e0320`
-- `p-9131254baf279d1cfedb9812`
-- `p-ae1b5740d355fbe39d7bd0b9`
-- `p-124ccf88d13717e19a29156e`
-- `p-d226bf1f91c08017fa07f2c7`
-- `p-4f911f6d1f4e909666f82ba0`
-- `p-dc800b7ab743fa62e663a55c`
-- `p-4bb9d6d00138c7f50f87427f`
-- `p-54d6935a4aa7a24bf068f1f9`
-- `p-3aa0af1090e7f4838fd1e82e`
-- `p-4d9c48da2797e83a39ba0f61`
-- `p-461015d618ef6b826bc2a298`
-
-## rq-1aaf28b261c68d02f9e573d40d3227c2
-
-- Source: [flemish-environment-agriculture-amendment-decree-2019-05-03-codex](../generated/sources/flemish-environment-agriculture-amendment-decree-2019-05-03-codex.md)
-- Archived SHA-256: `425af9587b8fc3499aee70c087ae161f3c58496163ea4e04e4e429baad387d77`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 117
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 63
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f69ab4b28746ea0135150c50`
-- `p-a32e82f3d641957a912df22a`
-- `p-d99353145fba7f9dbc815882`
-- `p-ed0b21fc08426f3e33dee94a`
-- `p-a566c14afe3a209e8a0ee938`
-- `p-83fc84ac9a29e01c301db2b4`
-- `p-62702a66f70c330caddf7c3b`
-- `p-7d3866793b4ea2834f909bab`
-- `p-384a31023a8426665490198e`
-- `p-65841be3958f88d058728356`
-- `p-efef34bd73064b3596ebb229`
-- `p-8e7fe81225fd378f5eb928d7`
-- `p-99784e5ee23b079f78678464`
-- `p-a3949096995cefeb5d55636f`
-- `p-7d96e374f7005cf93df7120a`
-- `p-1405a6ffa48e4658acedd5cd`
-- `p-3dd7f837606d5f93dc6a3712`
-- `p-8eb8b172536523d9c2decb01`
-- `p-d4ca6693d18fd56014cf6723`
-- `p-e274f5c97fcf93a94f9ec187`
+- `p-3e8b1c7c7eff28f560b13dea`
+- `p-2d5b48eec684d059adad0d80`
+- `p-5b149fac2f660e0f56752541`
+- `p-537725c1571b5e2f52e86362`
+- `p-1f7588a797bf65056323ed55`
+- `p-3c524bb0c54a1409d3470631`
+- `p-23f95da9e6854ee810aae7fc`
+- `p-5903407513d8981c1a78f8fc`
+- `p-2d7a13b29c59812ccc7cf0fd`
+- `p-053f97459da37916c6b35371`
+- `p-5557d7d236fea5b35afe1143`
+- `p-8911d5ad2fe52b98a156a5e7`
+- `p-6bd001de5e926a27f0b12a82`
+- `p-94e494911c07118ad703ae09`
+- `p-638d12570aa9c5a20bd8bf7c`
+- `p-2f503d5b68ef42c67d0eda3a`
+- `p-a575e48ef9fa316bfb891a88`
+- `p-cd0b7e69bae57bc0abeb24cb`
+- `p-db6467554b0113b4358a297f`
+- `p-dfb8d825c1004869e3c4bf19`
+
+## rq-ef584a19c542c174c009666eff122f21
+
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 118
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-602cc445a4cf3339ace74388`
+- `p-2897c50669e01424c3f47688`
+- `p-a8e11ed31b9ea1a340eece26`
+- `p-8f82cbdacd9b87f32b4a1e4a`
+- `p-b3d98286fd8d67e25cde20e9`
+- `p-d06dc26a95d62214620f2e88`
+- `p-c9cc3a4db58951cab02d3e5b`
+- `p-eb857879914f7c77fbf8c6a2`
+- `p-164456e66b66f2003726e32c`
+- `p-c3bb354090d11f8b55d43ea0`
+- `p-bda3220c18a1e3d29934197f`
+- `p-eb9df6063d173620b5dec528`
+- `p-9eb32d0f585bf70c1b84e77a`
+- `p-eb50a8b252c45deb1920e3f4`
+- `p-f1104ced2abf002b844ac89b`
+- `p-c10b856f6ea5d2cec121c193`
+- `p-714042227b0033c2782a897c`
+- `p-04aaf6f72dae2e122faa88ec`
+- `p-e4ce97bd7cf7a443b2f57c06`
+- `p-f79a6962964b058f940352e9`
+
+## rq-ace70a9debaff6595ed6e80389c08b22
+
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 77
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e5a60ec8c35f3464ad48e254`
+- `p-82c3aa693425b0fb46cc7475`
+- `p-4f62918ab2d95982d9cc0573`
+- `p-c870f71395d89232b3da25c4`
+- `p-eaab3d4f845b455471581a79`
+- `p-43a5566d5370eac4cc1805cd`
+- `p-4b421d98044221e808b58c81`
+- `p-75585a00f50d32f64dd6e5fb`
+- `p-5bf8a28bf6e446da4b2a2c88`
+- `p-545f8f566e8e20f4c5b220d0`
+- `p-d11b82cb368d58a111416859`
+- `p-f3514e5143ece0810ba0f8a6`
+- `p-90773cd8ff6587688de8ffec`
+- `p-eb85ec12a052fe6b06c51f59`
+- `p-1b0ec9c3ca4b0f1b4d11c50b`
+- `p-ffd5846a1137bb92b21aa3eb`
+- `p-26eaf5900697cb735417162a`
+- `p-011dda47a0b98be3228a54e1`
+- `p-af15b8a6852a340d2a566d3b`
+- `p-2a02b563f2eb1319b4c4958a`
+
+## rq-e99ff53ba48227bf0706f089aa076468
+
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 87
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-aed4d895ed692a28d33b46bb`
+- `p-692221782178bf6d40ea053a`
+- `p-bd7a1fac1b9da6a9b73b7ba3`
+- `p-f102242dac622bb2925186d9`
+- `p-696ca11031a8be3b07efba1a`
+- `p-0b46b4f34112a88969474cfd`
+- `p-7162161cfb6a03a1a28ee911`
+- `p-0b75ee2e3f9c5024d6d96b70`
+- `p-40bec46ae3460c10129cab86`
+- `p-10b1a40b32cc21cb9d9f13fd`
+- `p-a9b4051436b91856314fc8d1`
+- `p-4eb3feef7f84f0a769dab66c`
+- `p-5759e2d94d9503fe6c7fcc6d`
+- `p-ba9af0fd529e9a4b10754c15`
+- `p-201c17cf0c7573c2ae7c30a7`
+- `p-0eb2b23bc14512a63dd247df`
+- `p-c2c5f41e283494012a408d54`
+- `p-895720495133d9c8bac15f93`
+- `p-69c88fc2322140cbccd4f6d0`
+- `p-b80db723d5e88aa7d9fcb1e3`
+
+## rq-de5ad3ba7b83fd65871155b1dfcf9738
+
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 58
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-42ee73e914d9b95ccb2746f5`
+- `p-55ef12d306e78259b241f9d8`
+- `p-af190f044b116b65ad43a39a`
+- `p-17ead8cca4da03c457a6f132`
+- `p-14dbbfd061add820e32680bb`
+- `p-e723cde498d06774e8965497`
+- `p-a327280e9501f06b46fab0cb`
+- `p-f5e7277089ce4b88f8f98586`
+- `p-f7414f9db389c21cee636dfb`
+- `p-a54c3e19849cbadc8b2ff091`
+- `p-e1496188f32d84ddff214eb8`
+- `p-157a220bd64da379026bd031`
+- `p-cea3d3109d997e8d9c5ef52a`
+- `p-c70243988a5e34b41d887d3a`
+- `p-8ac0f570233fb546ef7d00f9`
+- `p-65cdf9b11c5b073e6b3b0345`
+- `p-67dc420bee904d2af1a579e6`
+- `p-64ae9e6bfa376776e8fe8491`
+- `p-3964739ee98bc73b02cd9728`
+- `p-e91fd25d436346951ecf9207`
+
+## rq-246f284d298e893ec5652d9f3738ba48
+
+- Source: [flemish-bbw-2025-part-2-superstructure](../generated/sources/flemish-bbw-2025-part-2-superstructure.md)
+- Archived SHA-256: `dc0c377b46289e8f7720e4b9f182a12e681fff0b86d99bb48dd57ed0af0b8a1c`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 55
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-63d67db4dc215438eeac34a8`
+- `p-eb2e280a5463e1b42d8c561e`
+- `p-d884c047e9fea3d4b880aff6`
+- `p-15780b172689508e327f9052`
+- `p-786cacdac1a84a6274e42fc0`
+- `p-cbf5ccb260640f8adaf4589b`
+- `p-d84ce8020c0139bd8b5caaa7`
+- `p-90b3cb490c71379ad7f3efb7`
+- `p-da411b6708fa4aaa713e88a1`
+- `p-d0f4510d33aef6237cceb94e`
+- `p-51b28c98676fcdffc8aa0d94`
+- `p-30d88e083cd314c145930b0d`
+- `p-d363f4b30fd53cfb3a6167a0`
+- `p-c444ff7773879a920231e01f`
+- `p-8bb3e1f36c3aa98c27b7f4ae`
+- `p-9872f368de0b069477613721`
+- `p-83109c524f0870aa62e00bf7`
+- `p-a7e311d5cc3aa02efb5e23cb`
+- `p-3889b62453677871a549b700`
+- `p-722c5b69cc5ced568cd43db2`

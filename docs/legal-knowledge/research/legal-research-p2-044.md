@@ -2,12 +2,69 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-d48e65badf692dc38a24e766`
+Batch identity: `rb-88a86b70e9aea25e11ce44b0`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-6dda92dc158db8489fdcd7559a6db03f
+
+- Source: [pc200-cao-2016-06-09-eco-cheques](../generated/sources/pc200-cao-2016-06-09-eco-cheques.md)
+- Archived SHA-256: `ee0f07e40353c8e95380cd4c4a06d1cb90bbfb1bb0e3841717d067cf986fabfd`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 2; candidate signals: 7
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3b1cdb2f7947869cd0807250`
+- `p-34d9ba5fd49171cf5ff623a9`
+
+## rq-a47217f727e0d3f8b8007a82a5448ab7
+
+- Source: [pc200-cao-2022-12-08-construction-pension-organiser](../generated/sources/pc200-cao-2022-12-08-construction-pension-organiser.md)
+- Archived SHA-256: `c72103d0c61f7917ee40ba624aeab22e6bcfa926bfa2208914ca437b6cb155c6`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-70e34156f21b50fd60842987`
+
+## rq-95237340378fa6d3094f3a97aa13d75f
+
+- Source: [pc200-cao-2022-12-08-construction-white-collar-pension](../generated/sources/pc200-cao-2022-12-08-construction-white-collar-pension.md)
+- Archived SHA-256: `b278db3f7ad5d0c124d64394b7d4f31051d97ee3ff4baf118babd2da1aa0a781`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-29c7e1587deea41870715254`
+
+## rq-6f0c090cdb235e48d12eabb01a1273fc
+
+- Source: [pc200-cao-2023-09-14-construction-white-collar-pension](../generated/sources/pc200-cao-2023-09-14-construction-white-collar-pension.md)
+- Archived SHA-256: `c3aef1bfe2871ee29c8f9d3c89a57d53d386804789ed5cc8cc567035db2f13d2`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4331bbf190dc4d49381f8be6`
+
+## rq-789e52f28344ff4b38a8c59990a5437c
+
+- Source: [pc200-cao-2025-03-13-construction-white-collar-pension](../generated/sources/pc200-cao-2025-03-13-construction-white-collar-pension.md)
+- Archived SHA-256: `bf182809f97efc3bf3edfff83b3e47e80dde1476a41b457d66b747aae6df2c59`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 2; candidate signals: 8
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bf0ba4ea64ecc7ede3788ab2`
+- `p-a5726cb94a35b027fc51e939`
 
 ## rq-575160de33a20d8df35f544f64c89067
 
@@ -32,6 +89,17 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-ab6bf14444323086b714bdf8`
 - `p-8e15751fef073fc5c2c63917`
+
+## rq-fb126e14d81f01370bdb6aa11df0ce61
+
+- Source: [pc200-pension-binding-royal-decree-2024-02-21](../generated/sources/pc200-pension-binding-royal-decree-2024-02-21.md)
+- Archived SHA-256: `214611592f42a6daca5b4208fbe9698bd5df1362ffd7448ba6970b4c48955521`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c2f57da4f96b3db6840ebbad`
 
 ## rq-41fc96ad312bf4577fa1b03833f7fd53
 
@@ -68,140 +136,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-79388ed75a04c8a345de4143`
-
-## rq-c7b18ea94b7c0b0d9e3fc79df1d49372
-
-- Source: [programme-act-2004-12-27](../generated/sources/programme-act-2004-12-27.md)
-- Archived SHA-256: `4db3a9e69be1337de449df4592088f8ce94a60309cffd71f1fdf82771fdb28cb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 93
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b6aba396d83111a6ea33fcbf`
-- `p-af21c68843f8c79d9699041f`
-- `p-111295bf7454aa6d4410c740`
-- `p-94ceb2fc77c415c96b7f320d`
-- `p-6efbc105986738ed3cea52f7`
-- `p-647cdf60da5b63bee7fcd833`
-- `p-176b52a72022381fd0a8d409`
-- `p-d218b6f7acc8501be76becd5`
-- `p-09f70b67dcb4cde9d5cb9552`
-- `p-3ea1f9ef92a578cda6d8a324`
-- `p-b06020aa8031cf01f1349753`
-- `p-88526e87dedde9b4d614ab5e`
-- `p-c7d2de99ee03b189e4b8a609`
-- `p-9782a326001b395670914fb1`
-- `p-7ac872650f4a3fc31ec81591`
-- `p-d138f8215bfb8d2a73df4f65`
-- `p-a9abd375ef63ac40e5502ca9`
-- `p-65b3625c2e9527f374e1a333`
-- `p-aab5317544a49d6b49ce8210`
-- `p-3a02d38893145a7558557794`
-
-## rq-b076daa524baef9207cbca3d07561c73
-
-- Source: [programme-act-2004-12-27](../generated/sources/programme-act-2004-12-27.md)
-- Archived SHA-256: `4db3a9e69be1337de449df4592088f8ce94a60309cffd71f1fdf82771fdb28cb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 73
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-99ec3aaf2c6a751a26d4f7fa`
-- `p-ee9957d1f221704d2163769c`
-- `p-9390f6a6a64ab2d1ede1ced7`
-- `p-978cd8fb782dd2d0b7fc152a`
-- `p-833771cffd81343dd611e4a7`
-- `p-b320d1ab9c32a8a0334b08e6`
-- `p-cd1d35d94da5c8afd3b200f5`
-- `p-b20fe436e0bd16f8161b9c51`
-- `p-2ceb9d376fce16f89c5f2f95`
-- `p-4c1b461e8be6d294b90f71a4`
-- `p-383778884df7fdbe7169b914`
-- `p-3762f5d8ed3e9d9e650d5ced`
-- `p-556ddd577e3c63691989b571`
-- `p-6778c4c62a98b3ecb5ecee94`
-- `p-4236e5b62c72aa3a5fb2afd3`
-- `p-5659dbda9be1a9fa16bf7e20`
-- `p-62fd67dcbff58fd5ae353db0`
-- `p-a9d708df4797a45882c2346b`
-- `p-4c71688269fd8d176db03d47`
-- `p-41fd24b70009dfc339232a03`
-
-## rq-7917b3dea3bcc2a601e7b1ecbcb71529
-
-- Source: [programme-act-2004-12-27](../generated/sources/programme-act-2004-12-27.md)
-- Archived SHA-256: `4db3a9e69be1337de449df4592088f8ce94a60309cffd71f1fdf82771fdb28cb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 30
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-230e239a506384250d374e83`
-- `p-60ba8065a211e6a2a187f889`
-- `p-bc6f494eec25973dc3d3d921`
-- `p-ef1791fc2f1a123bfd56cf6b`
-- `p-5dad05cfc0df551f0d2fa182`
-- `p-d32cc783916ac98c86713f41`
-- `p-6d8f9acc3f70bfdf058c80da`
-- `p-d69e51a0fb86d1da6daca5a6`
-- `p-96ddd33cdb735f8cd35078d8`
-- `p-b332fb6856d7f2040ae1f44e`
-
-## rq-c708c2370b33ecda0a4c3b3548dcd781
-
-- Source: [programme-act-2006-12-27-fr](../generated/sources/programme-act-2006-12-27-fr.md)
-- Archived SHA-256: `4050e307e6ebfc96ad712caef5ef8ea208aec95a873ac4701c7b9310e06b1569`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 52
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-11d55cd6d59d443aea4eaf92`
-- `p-843e89d96e505a167c098cf1`
-- `p-9c07f7e24ae4b75cae5578de`
-- `p-fc9fa1a0d733857f05724d75`
-- `p-f9b2ad98eafde80244652d9b`
-
-## rq-56e01537eb2722d74c61aa25d77837e4
-
-- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
-- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 82
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8b8b874f0eec6b3159c99e76`
-- `p-9849ba10ed708b33191f8bbd`
-- `p-b57bd2722adef5a0d2e60943`
-- `p-cb62fd69a93ba228185150ff`
-- `p-b2a0d728185997bdc4c7849b`
-- `p-9d78888a8b4c552bbcdb925c`
-- `p-7537bf8d9e90aed0c6b7bb02`
-- `p-f85c0de38f11cc3d92ae44fc`
-- `p-492d206305f4fb44b508c0ec`
-- `p-1b03e6dfce0cfd7b0d3ea83a`
-- `p-5a684267e680788921d4ab84`
-- `p-bafcfef848b4ccfdb9c7b90a`
-- `p-4744e9f12153638b33d600b8`
-- `p-49f27550c65672c0383482d2`
-- `p-0a9a29b46a2ef3dc5c16d5ed`
-- `p-561cd23b92b9141319360e5f`
-- `p-d5c1d8a9ce251377f30ee082`
-- `p-f2f669fdbe837d906a8f56fb`
-- `p-b2b08f3753492e4a456940ea`
-- `p-b6e8b2b1e59c18a3ff63059f`
-
-## rq-e56b30381e8e01b2ffc71d3a8431a9f0
-
-- Source: [programme-act-2006-12-27-gazette](../generated/sources/programme-act-2006-12-27-gazette.md)
-- Archived SHA-256: `b7bb2165045279d610dfa7dd838928660aa8c1a241e85b44a922b61607ff19f2`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 10
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-57bbb18534387026111c0db1`
-- `p-a6f3cd92dfb173e14f058f27`

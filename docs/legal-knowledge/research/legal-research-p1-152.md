@@ -2,12 +2,27 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-e89b988a9825a0df07ef573b`
+Batch identity: `rb-0ec276a227255dc1ce5a91b4`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-d1b10513feb15afff53b0eb2c97b6108
+
+- Source: [overtime-relief-royal-decree-2007-06-03](../generated/sources/overtime-relief-royal-decree-2007-06-03.md)
+- Archived SHA-256: `2d7dd1b5330886a241f6e19051f9df3d031bac7a83b6e440222e3cdb156cf7b4`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 10
+
+Topic hints: REG-f8914123-76ae-408a-ad42-755998d8c635.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0c1bac979f2179df77bb909f`
+- `p-94a0dd1733abe485aebb82e7`
+- `p-86031c5a47cc1d060c36754c`
 
 ## rq-623beb4874094647f084c0257ca07abf
 
@@ -260,33 +275,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-45a185b3c8cf923fa86b46d7`
 - `p-000d3e07131537c563282301`
 - `p-836d8cab456f6cede5c31ee0`
-
-## rq-33e8fa1e2258d0aeb169e6ab27800b7b
-
-- Source: [belcotax-on-web-brochure-income-2026](../generated/sources/belcotax-on-web-brochure-income-2026.md)
-- Archived SHA-256: `be2170e4155eec7b39bb90064dbaf09b8dedd6173ec5cb4fee85fa24a930a367`
-- Authority: INSTRUCTION; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 58
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-fa68a1d5be9591af376bed9b`
-- `p-973a4411056137f54b008657`
-- `p-b3639187488721ee3851ac5b`
-- `p-0495c88baf400b98f243b19d`
-- `p-1ada0402abc0e5dc7022cf35`
-- `p-79b7067edbf218c2e9ac86bd`
-- `p-4e5f76483a69f6d4bd93c503`
-- `p-194d574ae4e5f2e648c83cc9`
-- `p-e64fe17da9462d2d537be7b1`
-- `p-5e0503d21c51045bfc310b98`
-- `p-8dfb471f29f819fff2cd9108`
-- `p-63cff164f0d2ac9847298eb6`
-- `p-befa222c7b9f1d72e72f9c42`
-- `p-f21d3fde53c5e3f7539db1c6`
-- `p-95f8a7ba1c5e83b479785d3f`
-- `p-b0a2d13b9e841edd61dca2ac`
-- `p-e4aafea7d085a4bdc528690f`
-- `p-e440b2706eacbeab2c931324`
-- `p-e2c1176169f40b4d19255fb1`
-- `p-3a1e11337686669580c09c7b`

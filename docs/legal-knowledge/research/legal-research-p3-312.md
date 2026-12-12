@@ -2,273 +2,237 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-679e4dd295dd977d39109a4d`
+Batch identity: `rb-94d8b6c902703268915b0c2d`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-c5f2e71205e504caf14fbe0cfcab8643
+## rq-cd4e5a8350571397e4109f8af80a6ed4
 
-- Source: [eu-gpsr-regulation-2023-988](../generated/sources/eu-gpsr-regulation-2023-988.md)
-- Archived SHA-256: `993e90ddf0db87eccb6230882b3fc6a0355e73be0f9df9560be5d3a0a6235243`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 13
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8482860892bde69f09fb1513`
-- `p-a3bbf7ac2ca2e01a56bc99a2`
-- `p-4304d7fcdef7790e0a68e636`
-- `p-7f75a7429665b2ea0da6538c`
-- `p-51bfbd7863f784bb530d5442`
-- `p-9616613261303c1d6cfaade8`
-- `p-4b6f8d8bdfabc6fe24649dbb`
-- `p-47a649dc3ab709d01a4b1377`
-- `p-3433cfca5f392f968dcf8f37`
-
-## rq-6784e61297221877bb1f8d3e9d5f26e6
-
-- Source: [eu-odr-repeal-regulation-2024-3228](../generated/sources/eu-odr-repeal-regulation-2024-3228.md)
-- Archived SHA-256: `fc80582d695082ffc6ca53b1b4767e1c024797deea1621d6102578f011f2dad8`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-1684bc47b99e3ac4d7dfee91`
-- `p-751f1b223270e64b59ee7bdb`
-- `p-4217a5e6c544dd383cec162f`
-- `p-7c6e6bd6be906efe8845d61a`
-- `p-9fea344aa73fa38f337c2874`
-- `p-65e088045ae606eddfb9a7f5`
-
-## rq-eeb0c474e79c0d22decfabb297e8c953
-
-- Source: [eu-space-heater-energy-labelling-regulation-811-2013](../generated/sources/eu-space-heater-energy-labelling-regulation-811-2013.md)
-- Archived SHA-256: `bdf48f3ac81f3ac1756006f8a36cbaa13f4a6ea65ed7b72f57fc0e06c9a24ede`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 15
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6b0036df3de498e8edde146c`
-- `p-89f589b0d0a4975468e1c0bc`
-- `p-0be16aba38fc35069c5f047d`
-- `p-f251832d83189fa64d1124e4`
-- `p-bfb3b1dd5fe8ebb739d49627`
-- `p-5693d1c3b920f3e6d2d369be`
-- `p-52551de949361f3e6a230e9d`
-- `p-ce7f27f4af18879813544dcb`
-- `p-9045b893e29275010d87ea36`
-
-## rq-661b9095738a98b15bea086c0b571f16
-
-- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
-- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 71
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-be6844f9ab20023991dfb2a0`
-- `p-390efba20276b72edfcb8d41`
-- `p-e45ea163bff68b8036398464`
-- `p-f9f732bcfbc52511841dd60d`
-- `p-97037d58a7a9866814e95990`
-- `p-24cb79a5c0bae94b085831c5`
-- `p-2423e2685d68f319dca0a023`
-- `p-658686a897f9894d7b415b54`
-- `p-a027a612b38a51e6dccaff44`
-- `p-7ebef1e49346da2960fd92bf`
-- `p-6ce7f742b0661f8c6a525eb8`
-- `p-0e52716c60d3b45e6c1b6f6b`
-- `p-413951b5078e4bc448027e05`
-- `p-575b602e4488014fd2b8f710`
-- `p-6aa310ff366aeffc293963b3`
-- `p-a7b9c64039c121d67e32b8d0`
-- `p-5bf9bd3092aab96ff61b553c`
-- `p-b63506483f286fafb0aa698d`
-- `p-ae3f23e21c8cde4fa319ae13`
-- `p-917acd489f5fbc0f833c07cc`
-
-## rq-a6719144a13206aff372e8dc12238eac
-
-- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
-- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8b54b31499d97e7c8c3a1c64`
-- `p-6c81a01cd26378f988f6f516`
-- `p-6072d0cce1ce14712e092e88`
-- `p-d246eb1222c9fed0587d9388`
-- `p-0ff495fe019abab31c4ad50a`
-- `p-18942a8c53a315c752086645`
-- `p-45f82d81bd4160ee7c2be1ab`
-- `p-e0b33b79c81f88e998e9da87`
-- `p-cce134bbdbb0f1334dc72501`
-- `p-b8518278023989cebdb11afa`
-- `p-73bd89d351bd9d2c1d15ec72`
-- `p-6ea5990b61639a3e13705879`
-- `p-8f0d6d27018823adc0308c85`
-- `p-c4e074369eb4e94c333bd981`
-- `p-752f95a0f1904d0762d9ac7c`
-- `p-c5f490b117636ec448cfd137`
-- `p-a5e70987e38fddef517e5c99`
-- `p-0d7db95c411d270853f920a5`
-- `p-dc857093d7eafaf64035b895`
-- `p-9f17ab37f408ab02b47ce400`
-
-## rq-d70bb93aab033d62452636b17805a5c6
-
-- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
-- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9c9cf06693b64bb8a6e5cb85`
-- `p-2cdb0e640d91e36889f4f1ed`
-- `p-62d69b46cd61cd14038aa210`
-- `p-bc60a8c018fe92b4fc63849b`
-- `p-5ebfdf9a004f6c0a56f50eb1`
-- `p-5b525878ea17a7f2d9229606`
-- `p-ba3102418b8e82cc552ab62b`
-- `p-89b75eb102d1bbc6d613c407`
-- `p-6e8896c85223de1a5389964e`
-- `p-b8fefe396a1a2ee0c5b01a95`
-- `p-24ac3e14c7b213a9f7d7abb0`
-- `p-a0be6d24c062d37ddc80ce8f`
-- `p-4b2c73fc43d9c0d0741c77af`
-- `p-ac7828b1fab857ea734ea637`
-- `p-42844102b7870f02d5de459d`
-- `p-791595c4c7812a21b8f9a703`
-- `p-d791dc1d3f476084af56e87f`
-- `p-5fa8ddc7c56e1685c8750716`
-- `p-a8b73100e54de940c0f0807f`
-- `p-0818d2c1454f33cf3275d7a9`
-
-## rq-bbdcfaec6dbe6b569e0d4bb58ebaaae3
-
-- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
-- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-16466459928233a22ef1b2d0`
-- `p-92aa7fca18c0def45f0bfea1`
-- `p-f366488616eed49880b20975`
-- `p-7b624a1aada6ee52a0730141`
-- `p-39da1c9001e4d632d7a2526d`
-- `p-a9df4c24a0185afac06b032c`
-- `p-f9756380e937e5c1d603102d`
-- `p-689d782cfc8e4f64861a5fc2`
-- `p-1052e6cbdd8bd5820eba6c5d`
-- `p-c817ecf1159a4b25728993d9`
-- `p-c17ec2f617010f65e6da95e6`
-- `p-f41fe80694cb9ea99e467230`
-- `p-952e5f9a01f4d34d382c16a4`
-- `p-40a9acfccf31e646548d378a`
-- `p-8a4bba78411e4c377f5e3ff2`
-- `p-4a28059f327caa67e2e80207`
-- `p-cc772d3de5bb1ff93eaf974b`
-- `p-7495bb1f764d020c05df63ad`
-- `p-4f43178b04fd1ba650164cf3`
-- `p-8a5ab4ea1a2170849bb4b740`
-
-## rq-9c6bff1da4e696590f4081752528adb3
-
-- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
-- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
+- Source: [flemish-vlarem-ii-water-amendment-decree-2024-06-21](../generated/sources/flemish-vlarem-ii-water-amendment-decree-2024-06-21.md)
+- Archived SHA-256: `3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 32
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-77903f3f1e4171f19a30a656`
-- `p-4405022d63fda947f3fef922`
-- `p-b2475c2e1da47ec79d015c98`
-- `p-48b6b321c9c60159175f807d`
-- `p-3e3d846674bc9ad8f17b65f3`
-- `p-e3b498a9b31f9a26696f504f`
-- `p-95f5a6e31b6965efa3cd3935`
-- `p-969e15bc571535d2c973af6d`
-- `p-577f0e3c3a7f5120064db7ae`
-- `p-2fb3538c596734d2872051b8`
-- `p-41ad0e9f075e00a133c3cacc`
-- `p-3f23d3385725a87ee59ec332`
-- `p-17fa635641a716214e2061db`
-- `p-496d0f75b6c2954e81130224`
-- `p-75bbff62c8ac7628513a4edf`
-- `p-b9a5d7304202d1dfb232df4e`
-- `p-acf82192f29627dd34c405a6`
-- `p-ba63555f222b6b0c3ac0ee3f`
-- `p-0aab42bbcebac58393099244`
-- `p-52ddfc12999fb67f8b29058b`
+- `p-ea1f6913b052be19fe2604c5`
+- `p-165dcf550e61f4e8ed985f0a`
+- `p-dc811a74c512c032c7f03fce`
+- `p-193d0dc34c6282817434817e`
+- `p-9cc6e4b0e0f82c8eb87f40cf`
+- `p-352d57c2d6be8148e7fc20a6`
+- `p-fc0efa665519da445cd83178`
+- `p-e8fd2c87c98d633540c8c9fe`
+- `p-76411653211870a5634bb346`
+- `p-5cea3bdd75c885f77562c112`
+- `p-54e5beec319bc142ed15783f`
+- `p-a36deb604a5792790fcca25e`
+- `p-2b5e8d50f2ec7d38f1c7e8f6`
+- `p-e3ff922261d0ab09ae55f5d4`
+- `p-5590cc9793b64a0efa95e8ee`
+- `p-77bdf48b8db99564532c4c80`
+- `p-41eba7cc952af8279ef0e128`
+- `p-352d1c05c9fe2ae40f559070`
+- `p-eac0cc7f506b770386f69c30`
+- `p-62c1a93a5f37ea3c7b01c423`
 
-## rq-6c7804057315f554e41c8a3f4c5c882a
+## rq-fa35b99f80a49829d0642e8c49f3b180
 
-- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
-- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
+- Source: [flemish-vlarem-ii-water-amendment-decree-2024-06-21](../generated/sources/flemish-vlarem-ii-water-amendment-decree-2024-06-21.md)
+- Archived SHA-256: `3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bb86083046a9794f1b406b56`
-- `p-d4e8dbac1b28d322022f2be0`
-- `p-70bc1e9a4afdb40808706850`
-- `p-912523178fec2a8f9ede49d3`
-- `p-0c000fd6263d0e5b68002130`
-- `p-52f5dabfa15e8ffbb479edab`
-- `p-43f3eafb0e5fbfcef12bf1f0`
-- `p-6edb2cb77764a6083ede1972`
-- `p-0d18b334cd8cf572697b88f7`
-- `p-00b8e6576391a308afc65b1d`
-- `p-495f62d85ecd12e056f84ff5`
-- `p-46ca84d9f98f9df04bd929f9`
-- `p-c38f8d364f924c6e0e2b8a4c`
-- `p-63bc0a46caf39ad8fe7c2f2b`
-- `p-2a333328050f8dd1777ff4f5`
-- `p-84a77a12f1a4e47650db5240`
-- `p-6d57880eba6da19904318031`
-- `p-a7affae66e68b557cbc97541`
-- `p-117413e9430d181bf31ec969`
-- `p-788a2f20a7c6834a0f37b385`
+- `p-a0e94a031d63e6aa0e244f07`
+- `p-9f3a63a93676c2f9d24c3de1`
 
-## rq-77399d1b0e8a151298b7219dd43bb5e4
+## rq-443290a54382f6f53b93a4fe42c6f452
 
-- Source: [eu-uk-withdrawal-agreement-2020](../generated/sources/eu-uk-withdrawal-agreement-2020.md)
-- Archived SHA-256: `b4a45814e418b131b6cc846c97cc8586d8ec869b0a0c91515eae081b70b9bd29`
+- Source: [flemish-vlarema-amendment-decree-2026-06-05](../generated/sources/flemish-vlarema-amendment-decree-2026-06-05.md)
+- Archived SHA-256: `4811ab94f18239c13799b4e1b6ec349e6e2fc6cc8f997afda1fdb15074fb8227`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 34
+- Passages: 16; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-095cda732d347a88989b0eb6`
-- `p-8894eaca671d78d18494fbcb`
-- `p-101cc07fe62e20afe590b1e8`
-- `p-dbee701c5fa302d84e5fcef9`
-- `p-066eb0ff147f8f4bb5bbe4c0`
-- `p-d36a2b83c9478b0b33d2d4a5`
-- `p-076a4bf3ec95b42963b33493`
-- `p-cb163a86658dbc768632930f`
-- `p-abbf3dde85200d773d887c12`
-- `p-c7e956c96430d39e74977f1c`
-- `p-448ddc7257bd64f1b66d0e17`
-- `p-1f2fa45f1c088cfedc012c0b`
-- `p-14565ddd4cd1e523717656fd`
-- `p-bac815ca2c192f77f3ebc509`
-- `p-2fefa09e28c087db8f267a37`
-- `p-1e5d910e56d4e510ca4ecc8c`
-- `p-3dcd42cd48ac051e34ed83b0`
-- `p-c75229fa19f2ad47c6b491d7`
-- `p-983568e1487a1e35c5d81262`
-- `p-ccb7ca77c66167d6c9271ae8`
+- `p-09b27462743045c42200e557`
+- `p-10c1f8ece48fd19f66eb967a`
+- `p-8178118aadbedea247c586ed`
+- `p-c33600305d0e0292d4ebf158`
+- `p-c479fec93c900cf872a755f8`
+- `p-26c8e4b90708a3f418ac8b8c`
+- `p-8976ec4b4fedec7b3a0c0805`
+- `p-a72b5e50a3218d6a2097a4a9`
+- `p-2d284d9c0e179b903e473042`
+- `p-18b0286707751843bb15431a`
+- `p-b0733a35b05014a529c6733a`
+- `p-de5347845d25e6d3a4ec4912`
+- `p-f5c9113740d0d401edb9e113`
+- `p-5624c04072b67c6836c3fd7f`
+- `p-8fb887d0bed735fd895be851`
+- `p-7003c43cda341a37348f8794`
+
+## rq-83d7ea056a141352e662ecee5121763a
+
+- Source: [flemish-water-catchment-activities-decree-1985](../generated/sources/flemish-water-catchment-activities-decree-1985.md)
+- Archived SHA-256: `4b95f943e540c02b68e8e840a0b41f107bb1e7c0a24c23720e2662f206ef75ae`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 4; candidate signals: 11
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5c83d20e92824fc138baf3ee`
+- `p-511b628c6144cdc98c5262d6`
+- `p-24ff76c69ef96a6dbc10eef2`
+- `p-d55bf7c4a66ae024c0ecbe42`
+
+## rq-dd45df8d867133ed4270a6a4c1dbd3a6
+
+- Source: [flemish-water-catchment-delineation-decree-1985](../generated/sources/flemish-water-catchment-delineation-decree-1985.md)
+- Archived SHA-256: `e903fa9187ca1002a0ddc83fb2a4836568790169c5320b92b94430df33ab099a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1783afa74d01c446c5d54bbd`
+- `p-0bf07376632273cf06665bf3`
+- `p-9af363de33e74ed5d413f958`
+- `p-d68c085eb6990eefe938d8ed`
+- `p-4db3a0278657b208b78e059f`
+- `p-de89adecd5255f36636187d4`
+- `p-e04edba796b3f5acd299c60b`
+- `p-aeea48bc83fabdab468a8499`
+- `p-a7ae17eed850eaf19f7ea6ac`
+- `p-6aac774a78feb426c71526ed`
+- `p-832c567eff453b79ce114242`
+- `p-161c2c81b6307ecfcc439456`
+- `p-03cd6e2710528dece518a80a`
+- `p-698455f9cf239b4234aee4c5`
+- `p-06a4d3f37d70d8fe496ab93f`
+- `p-e36b14b9bb98104d413e0a91`
+- `p-e426cc49e2721d2b99768a97`
+- `p-2b636d8e70e94e49caf9f923`
+- `p-91c460852acbfd8cdda57f7d`
+- `p-5be9208b0ee14b3aed5a1627`
+
+## rq-b12dec5e3ea5e10f8ca40ba7df7567b7
+
+- Source: [flemish-water-catchment-delineation-decree-1985](../generated/sources/flemish-water-catchment-delineation-decree-1985.md)
+- Archived SHA-256: `e903fa9187ca1002a0ddc83fb2a4836568790169c5320b92b94430df33ab099a`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 4; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f41ba3042b3e30b3855ca1a1`
+- `p-5f09776a8d7d96d1a6914bb7`
+- `p-ad4a7bad29fa2ce1d34f5b5a`
+- `p-76824ffc2949fc0d7ae82f41`
+
+## rq-c7be3f41332eb4a5f10a3e71e73eda81
+
+- Source: [flemish-water-codification-implementing-amendment-decree-2019-04-26](../generated/sources/flemish-water-codification-implementing-amendment-decree-2019-04-26.md)
+- Archived SHA-256: `3546332a48108a1db58d3012e66c0ca7b5c12a8861fd23b33c442817dac90158`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 12
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-db36a68d02b943e317633484`
+- `p-a0625d944135312d68162a27`
+- `p-30c7a4e46e723caaf8189d39`
+- `p-0b9c9c9450b794851b1ad756`
+- `p-19ca2716fc6bd2d94fd78b5a`
+- `p-17ad80a75cdedd242772cdf6`
+- `p-8702557b8532aaf3d5b6dfc6`
+
+## rq-f00b1f88b6822f6f61588257e54f4940
+
+- Source: [fluvius-gas-connection-regulation-2020](../generated/sources/fluvius-gas-connection-regulation-2020.md)
+- Archived SHA-256: `60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d74fd626d76cfcab3b63ef0d`
+- `p-2b1f5066adb26b5a953157e1`
+- `p-5eeecdd27f12830a7295fa6e`
+- `p-2eb6a499e0459ce52747e2e4`
+- `p-8e46f9545bcdd64d714059a2`
+- `p-59fc1969ed68c46f0f8ddc33`
+- `p-37e51ced5ec698ca0a872051`
+- `p-4216869b946b907735f51d56`
+- `p-99b0033a4b3e29679ec2d177`
+- `p-015864217fbca0324f7f4625`
+- `p-3cfd679c0d060dc9ae321a97`
+- `p-94dcedca678170c8b9acfcae`
+- `p-e4c4a41d3ec9a9833c1c7104`
+- `p-d9ca1d69f3a8e8903377856d`
+- `p-6c3c3f3b9fe2cc43e27bc3f8`
+- `p-016c0ca881c1a8fb93d3dabf`
+- `p-386b48d1903d41fbbfdc0b22`
+- `p-b6ba1e0c8368a728e3e7b56f`
+- `p-d349cd792fec57820d5823dd`
+- `p-52f831e521a36a7effe8e6de`
+
+## rq-e94947f0dc778c1e0f95eb50c2f18129
+
+- Source: [fluvius-gas-connection-regulation-2020](../generated/sources/fluvius-gas-connection-regulation-2020.md)
+- Archived SHA-256: `60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-73d6169b5bcc72ef93476e11`
+- `p-89a691c84b97f1edda275a5a`
+- `p-e75e9bbc9c37ab1a29f917ae`
+- `p-5ce953207c80d2035a618805`
+- `p-d66dd81817de5dbf9cb428fd`
+- `p-11bb67d4ed1731badb20846e`
+- `p-d524d2aa38f6847f8c0638f6`
+- `p-acdb5d8b1897c00c108b2c22`
+- `p-2f89f1b407db8d4fdc2ee956`
+- `p-9b6bc09af9b8b8d9300abf31`
+- `p-9b9a2821c07cae0b1aa2f212`
+- `p-fa8002aa7e8d496f01bc3bb6`
+- `p-ceafd79f1006b60adb054a98`
+- `p-083386d978430b0d3a75e8ab`
+- `p-f83cff22b33f3c28f403bfaf`
+- `p-bad64f798dc1ed8f13893fc2`
+- `p-7ef6a2760461e85f2ed0476d`
+- `p-9a19930e08f787db6c49e845`
+- `p-c925d7f8c53b5f108d04e0cf`
+- `p-ab1cb0013615d78699eabf1c`
+
+## rq-3fc03049f28dd1e123fe9229abaf9679
+
+- Source: [fluvius-gas-connection-regulation-2020](../generated/sources/fluvius-gas-connection-regulation-2020.md)
+- Archived SHA-256: `60b12af1a2e8249bc8f98d3bdad2a16bca85136367eb65bc4085c182e086c53d`
+- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
+- Passages: 15; candidate signals: 16
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4d722054523ebc45c5657756`
+- `p-328d27826a6cb53eb2acd19c`
+- `p-78a2319b225e5cb4f5b295f1`
+- `p-44f23e8bd51bde3780b6be4a`
+- `p-a32e30db3076117f538853c4`
+- `p-373ccc877436552854320d3c`
+- `p-c2f2cc5448a72d40a766c412`
+- `p-d56b342186e38585c250f470`
+- `p-5d7a9aa6c46e4aa88498c2d1`
+- `p-b3adf6df4ab8dcc2aa81c75e`
+- `p-89dc8f4a563ebbd257a2e43e`
+- `p-efb4b8fe03bce9958e77f84e`
+- `p-c89ca3ece15658e92f9af057`
+- `p-fdef0e46d279d5174f81cda5`
+- `p-8b0676b9bcd3d5660ed6c30d`

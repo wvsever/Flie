@@ -1,0 +1,971 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-875d7685fb1288f07c13934b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n47-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "debe1b486d250d720e5ff205defa06128a6aa552",
+  "startedAt": "2026-12-11T04:24:29Z",
+  "completedAt": "2026-12-11T04:31:40Z",
+  "assigned": [
+    "lk-0271c6df-04f6-4219-82e5-e9bf71922bf7",
+    "lk-1470f954-a9f0-41e7-ba7e-e424ba4921f6",
+    "lk-1983b488-67dc-458e-af80-61a4e74a59df",
+    "lk-30cb5482-0dde-44c4-8039-0b2ab66c28fa",
+    "lk-5c39045c-33e8-425e-9bf5-6930d5531c70",
+    "lk-626f9514-9255-4ffa-bcc1-726b7479ea6b",
+    "lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0",
+    "lk-ed9c1317-4a97-4e9a-b129-df522db1d617",
+    "lk-f6b5eca5-515e-4c34-9d55-065ee539f3e6",
+    "lk-fa755712-94ea-4aa6-a70c-e3400a200bcf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0271c6df-04f6-4219-82e5-e9bf71922bf7",
+      "inputSha256": "c9ab0d9682fca374c8cccc749fa3f91425b1448b82096261eb11cb6ecbc1d727",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-664e6f1c5e1c55e1c0fab0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9320b1da518dc0c7b8915b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a231cf63d9211762fbeb98bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97abfaf526468ee4480dc5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbb2d0c5714f3d927b963c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b01f81f600a88d1dd63df66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52b0028366bb252bb9a98e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ee5d6944102477192341f1e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c9ab0d9682fca374c8cccc749fa3f91425b1448b82096261eb11cb6ecbc1d727",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Social-peace agreement 199117 of PC 124 binds the signatory organisations and names PC 124 employers and manual workers in its scope (art. 1); in force 1 January 2025 to 31 December 2026 and so still current on 11 December 2026.",
+        "blind": true
+      },
+      "notes": "Deposit notice entry and archived agreement text (arts. 1, 2, 5, repeal of 181684) match the claims. Limitation on art. 26 of the 1968 Act is confirmed by the archived act (normative individual clauses bind all PC 124 employers 15 days after the art. 25 notice, unless a contrary written clause); no binding royal decree for 199117 found in the archive."
+    },
+    {
+      "propositionId": "lk-1470f954-a9f0-41e7-ba7e-e424ba4921f6",
+      "inputSha256": "1ba5644d882bc861c60f74cd070812e95b0de334f984dd92d701c70d76e7121f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Arts. 4 and 5 of agreement 199087 (archived, passages p-c5681e1166909a0a8ba46ce3 and p-581fe0c809601c7e856dc98e) give the start of entitlement when the 15-year career or legitimation-card condition is met only during the landing job: from 1 January of the year after the reference year of the last required card, or from the start of the landing job if later. Art. 2 also covers workers already in a landing job at entry into force (for the period from 1 January 2026). Neither is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a timing or condition entry for arts. 4-5 (late fulfilment: entitlement from 1 January of the year following the reference year of the last required 'rechthebbende' card, or from the start of the landing job if later) and note art. 2 second paragraph (existing landing jobs covered from 1 January 2026).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f26bf312dffedcfcfff0e7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e7a997708db3c0f5b5373e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05dd64ab29af16815a973541",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fb00dcb7bcb3def0e21ee98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bba252cf242b79ed7c9b257b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4541c1598ca6038525bb5fe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5681e1166909a0a8ba46ce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-581fe0c809601c7e856dc98e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4fabfbe5608ffb3d3521b58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f9d6812116ab9dca89620bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf8ea7a779f3003752e9b19d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b7572772e515d8ae97ba001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67ac9282e9a8a8bfb5e90464",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "1ba5644d882bc861c60f74cd070812e95b0de334f984dd92d701c70d76e7121f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Agreement 199087 applies to PC 124 employers and their manual workers (art. 1); the allowance is charged to and paid by Constructiv or the signatory unions, not the employer; valid 1 January 2026 to 31 December 2027.",
+        "blind": true
+      },
+      "notes": "Notice entry, conditions of art. 3, amount (art. 6), payment (art. 7) and term (art. 17) checked against the archived bilingual OCR text. One minor omission (arts. 4-5)."
+    },
+    {
+      "propositionId": "lk-1983b488-67dc-458e-af80-61a4e74a59df",
+      "inputSha256": "3614ec2ff5d596645b72327ee9d139d017773775880ba7b699d707bb1c0d8338",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the current per-km amount under national CAO no. 164 and its indexation were not read, but CAO no. 164 is archived (nar-cao-164-bicycle, p-34540cdb280ebc7f5f541afe): art. 6 sets a base amount of EUR 0.145 per km, indexed yearly under art. 178, § 3, first paragraph, 2° CIR 92, and states EUR 0.27 for 2023. The comparison with the sector EUR 0.32 still needs the indexed amount per year, which is not in the archive.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation with the archived content of CAO 164 art. 6 (base EUR 0.145/km, yearly indexation per art. 178 § 3 CIR 92, EUR 0.27 for 2023) and keep only the indexed amount for 2026 and later as unverified.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "For agreement 198496 the limitation says its binding force for non-signatory employers was not verified. Art. 26 of the Act of 5 December 1968 (archived, collective-agreements-act-1968, p-a697d61c3b1144682431b98f) already answers part of this: the individual normative clauses of a joint-committee agreement bind all employers and workers of the committee within its scope 15 days after the art. 25 Gazette notice, unless the individual contract contains a contrary written clause; only general binding (art. 31) adds enforcement by sanctions. The FOD WASO PC 124 posting sheet (guidance, last adapted 13 October 2026) records that binding force for 198496 has been requested.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that under art. 26 of the 1968 Act the 2026 art. 6 binds non-member PC 124 employers civilly from 15 days after the deposit notice (unless a contrary written individual clause), that no binding royal decree is archived (binding requested per the FOD WASO posting sheet, guidance), and that an employer who opted out in writing remains under the generally binding 2023 wording (CAO 164 rate).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a6f3caa73d093cb06cb5991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0402e8414bda4cacbce3074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b1e1b74edfb9dc667719693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3614ec2ff5d596645b72327ee9d139d017773775880ba7b699d707bb1c0d8338",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The bicycle allowance replaces travel reimbursement and mobility allowance for PC 124 manual workers under the 2019 travel agreement as amended (2023 binding by royal decree of 1 September 2024; 2026 art. 4 in force 1 October 2026, binding requested).",
+        "blind": true
+      },
+      "notes": "2023 and 2026 wording of art. 6, the derogating 1 October 2026 start and the 'higher of' rule checked; CAO 164 art. 6 read."
+    },
+    {
+      "propositionId": "lk-30cb5482-0dde-44c4-8039-0b2ab66c28fa",
+      "inputSha256": "57f6000588f75e1f531fba58aeae86d647eb3a6a3ff75e96da51040aac0d2647",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor excludes students and flexi-job workers, taken from art. 1 of agreement 199088. That scope governs the new meal-voucher regime, but arts. 3 and 17 end the 2023 eco-cheque agreement (181687) as such, and that agreement covered all PC 124 manual workers including students (the limitation says so). Excluding students from the actor can be read as saying students were not owed the last May 2026 grant for the reference period 1 April 2025 to 31 March 2026, which the texts do not decide.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Limit the student and flexi-job exclusion to the meal-voucher part, and state that whether the last eco-cheque grant of art. 18 reaches students covered by the 2023 agreement is not settled by the texts read.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Binding status: 199088 is not archived with a binding royal decree, but art. 26 of the Act of 5 December 1968 (archived) makes its individual normative clauses binding on all PC 124 employers 15 days after the Gazette notice of 23 April 2026 (cao-deposit-notice-2026-04-23), unless a contrary written individual clause. The flexi-job agreements of 16 July 2026 (201194/CO/124) and 15 October 2026 (202768/CO/124, replacing it, in force 1 July 2026 to 30 June 2027), both archived, expressly exclude flexi-job workers from the meal vouchers of 199088 (art. 5), which settles the 'once flexi-jobs are allowed' condition from 1 July 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add art. 26 of the 1968 Act to the binding-status limitation and link the flexi-job agreements 201194 and 202768 (art. 5) as the instruments that make flexi-jobs possible in PC 124 from 1 July 2026 and exclude flexi-job workers from the 199088 meal vouchers.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-52d8dcbaa9b4068ee33f9e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43ea2a4498700484299dfdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab4817b012e34dacb7443158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd02a9367621b1d1f7cb9244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b091c15fbf32185936574f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ff802cbccae0be6559a8738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070263b7ddaf80b02f649dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-647fbb9024f784c915911cd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e80f050e6ad9a880abbbc8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35679c5a8d7c9f05b2ecb99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c98342b93d743b467cc51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ede5a0255c31b9a7998f1d27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b919cb7c294c935b78f4f332",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b5eac86861813ca585da0f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1947da78afec2c870728e14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eec5075ba403689eb191ed54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08c6b750217c7bf3f02bbd94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e7594336ed309f25dd010b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed716953e3c81368f579bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc753975eb51a3289d19163a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28af610c7b3ce185411d1c60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b010d23c7acd569b3a72f127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e0c0932186699d55cc274b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a88e9c550f8ef739d31f61a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60a9023b1c6a9e53ba90be9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cce5f283d164755dde683a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dbb14e86194f571c99da733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e15e6f136771be92bc1f1948",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28cdbb386474b982a4f02e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e269330f656a9aa3a3456a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad9befa4d3d5d6c21d82601c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01269a6685de20e2bb76ca34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97d87831ac965dcc3634b940",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2904324fdd116c37300531ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aef368af39e64e11e8635bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98b78b49996861d63907eb1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f5f1553fec815a47af6ab8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80309bb56400d815c1c068ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28311c79025ee52a5fd76aec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "57f6000588f75e1f531fba58aeae86d647eb3a6a3ff75e96da51040aac0d2647",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2023 eco-cheque agreement was generally binding (royal decree of 12 September 2024) for all PC 124 employers; agreement 199088 ends it on 31 March 2026 with a last grant in May 2026; relevant to every PC 124 employer of manual workers.",
+        "blind": true
+      },
+      "notes": "Termination (arts. 3, 17), last grant and no accrual (art. 18), no continued effect (art. 19, with erratum), conversion offset (art. 20) and the 2023 amounts, pro rata and conversion rules from the Gazette annex checked."
+    },
+    {
+      "propositionId": "lk-5c39045c-33e8-425e-9bf5-6930d5531c70",
+      "inputSha256": "3a95593a0893da3d7a8a3196d4be5c565135849cc08d51b517e96f2bfc543fc7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The gap noted in the limitation (no default regime for a Brussels employer that neither agrees nor decides) is recorded in the open-question register as Q-3da18fd8-1110-4e3f-9ea7-eba0e267d95c (default unknown, company's own value under D-047877e9), which names this proposition, but the proposition does not link it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite Q-3da18fd8-1110-4e3f-9ea7-eba0e267d95c in the limitation and state that, absent a legal instrument, the default is unknown and the company records its own value.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-614668f932fd2b12c3858033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b4db834bf4e76cc18fd38e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88fe8ae9543b0cd815d1dcf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0219c10de99ece440716d7c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-055670c3c6fffe4e4de0a93b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-727c9d178eacf98d951a0113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07eb2cd67a2076f555a9aba0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3a95593a0893da3d7a8a3196d4be5c565135849cc08d51b517e96f2bfc543fc7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Agreement 196413 (art. 2/2 of the 2022 rest-days agreement) applies to PC 124 employers with Brussels establishment units, is generally binding by royal decree of 5 March 2026 (Gazette 17 March 2026, annex checked) and runs to 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Art. 2/2 deadlines (union agreement by 1 December 2025; otherwise employer decision and posting before 15 December 2025; notice to Constructiv) checked in the deposited text and the Gazette annex. The 2027-2028 agreement 200903 (in force 1 November 2026) does not amend the 2026 provisions."
+    },
+    {
+      "propositionId": "lk-626f9514-9255-4ffa-bcc1-726b7479ea6b",
+      "inputSha256": "65aa16e16f978cee45aa5552bf38c5216c8bca809b3410b17d44c5b1ddf41876",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f42b2432d458aa550b1caf99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0c94abef20616faad8ff87c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67358ca5d03f89bd103065c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a6f3caa73d093cb06cb5991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43f9ce0dcb244d3b48eab490",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64e5cffe60d8112a01a355a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-614438400750d4ea88618e54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0402e8414bda4cacbce3074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc1636ff40310e1a9f2150de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4819a2ab68bd4209906f1bc3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "65aa16e16f978cee45aa5552bf38c5216c8bca809b3410b17d44c5b1ddf41876",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2019 travel agreement (binding by royal decree of 6 September 2020) as amended in 2023 (binding by royal decree of 1 September 2024, Gazette annex confirms the table) applies to PC 124 employers and manual workers; the 2026 amendment does not touch art. 5 § 4.",
+        "blind": true
+      },
+      "notes": "Table, 10 km threshold (art. 5 § 1) and multiplication rule (§ 3, from which § 4 derogates only for base amounts) checked; the FOD WASO posting sheet of 13 October 2026 (guidance) shows the same table, and no later agreement amending art. 5 § 4 was found in the archive."
+    },
+    {
+      "propositionId": "lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0",
+      "inputSha256": "436cd49014a9be93a63c09636fe5f28b08e2fff55d5f340700c94aae6c744278",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The context condition cites the original 2005 wording of art. 54 (e11-e13), which the agreement of 8 October 2009 (96322/CO/124) replaced. The 2009 wording in force is archived (pc124-cao-2009-10-08-working-time-amendment, p-185983b95ce1a685f9468f56) and is the text the 2023 paragraph refers to; the limitation explains the difference but the evidence is a superseded version.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "proposedCorrection": "Cite art. 54 as replaced by the 2009 agreement (first to third paragraphs, including the Monday option for compensatory rest) for the context condition instead of the 2005 wording.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The FOD WASO PC 124 posting sheet (guidance, archived as fps-employment-posting-sheet-pc124-nl, last adapted 13 October 2026) records that agreement 181723 of 26 June 2023 amending art. 54 was made generally binding by royal decree of 25 December 2023 (Gazette 23 January 2024). That decree is not archived, so the statement remains unverified, but the limitation could say a binding decree is reported.",
+          "resolution": "OPEN",
+          "missingSource": "Royal decree of 25 December 2023 making agreement 181723/CO/124 generally binding (Gazette 23 January 2024)",
+          "proposedCorrection": "Record that the FOD WASO posting sheet (guidance) reports a binding royal decree of 25 December 2023 (Gazette 23 January 2024) for 181723, not archived and therefore unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5a96c0153c34f6189fde5f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149e2b740d8f833b8d880bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb175964a2c8a4ba378d5e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13b09560f1ab1d8787bbded3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ddbc5d0e4d0221750d8750",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 December 2023 making agreement 181723/CO/124 generally binding (reported by the FOD WASO posting sheet, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "436cd49014a9be93a63c09636fe5f28b08e2fff55d5f340700c94aae6c744278",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2023 paragraph added to art. 54 of the PC 124 working-time agreement applies to PC 124 undertakings delivering building materials on Saturday; it derogates from the Saturday rest on which art. 4, 2° of the Act of 6 April 1960 (archived) bases the construction Saturday ban.",
+        "blind": true
+      },
+      "notes": "2023 paragraph, ready-mixed concrete exclusion and category II minimum checked; 2009 wording of art. 54 read."
+    },
+    {
+      "propositionId": "lk-ed9c1317-4a97-4e9a-b129-df522db1d617",
+      "inputSha256": "a09361e1d647dfa8bb8fd41853e45284ecca9b6af6a3332e704dfd7887293ee7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The proposition states the obligation from 1 April 2026 for all PC 124 employers while the limitation only says the binding status was not verified. Art. 26 of the Act of 5 December 1968 (archived) makes the individual normative clauses of 199088 binding on PC 124 employers who are not members of a signatory organisation only from 15 days after the art. 25 notice (Gazette notice of 23 April 2026; for 200904 the notice of 17 August 2026), unless a contrary written individual clause; a later generally binding decree could act retroactively up to one year (art. 32). Members of signatory organisations are bound from entry into force (art. 19).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the limitations that, without a binding royal decree, non-member employers are bound under art. 26 of the 1968 Act from 15 days after the Gazette deposit notice, so the 1 April and 1 July 2026 dates are certain only for members of signatory employers' organisations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The unconditional flexi-job exclusion rests on e33 (scope of the 2 July 2026 agreement, which only sets the EUR 0.50 increase). For the base EUR 1.50 of 199088 the exclusion applied 'once flexi-jobs are possible in the sector'. The archived flexi-job agreements of 16 July 2026 (201194) and 15 October 2026 (202768, replacing it; in force 1 July 2026 to 30 June 2027) partly allow flexi-jobs in PC 124 and expressly exclude flexi-job workers from the 199088 meal vouchers (art. 5). They are the instruments to cite, and their fixed term to 30 June 2027 matters for the exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e33"],
+          "proposedCorrection": "Cite art. 5 of the flexi-job agreement 202768/CO/124 (replacing 201194) for the exclusion of flexi-job workers from 1 July 2026, and note its term to 30 June 2027.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 10 has two cases: vouchers introduced at company level in 2026 count if the employer share reached at least EUR 1.50 on 1 April 2026 and EUR 2.00 at the ratified date; for vouchers granted before 1 January 2026 and raised in 2026, the increases relative to 31 December 2025 must reach EUR 1.50 and EUR 2.00. The summary merges both into the employer share test.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e23"],
+          "proposedCorrection": "Split the art. 10 exception into its two cases and state that for pre-2026 schemes the test is the increase compared with 31 December 2025.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-52d8dcbaa9b4068ee33f9e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43ea2a4498700484299dfdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab4817b012e34dacb7443158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd02a9367621b1d1f7cb9244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b091c15fbf32185936574f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ff802cbccae0be6559a8738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-070263b7ddaf80b02f649dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-647fbb9024f784c915911cd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e80f050e6ad9a880abbbc8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c35679c5a8d7c9f05b2ecb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45ff0c504ce2c7c6d83d2a66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a9178534f4abdbb81ddb0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4fd1b67dcd01494d04ce7e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-888c7fd5fec87426ba807030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-688f0ea84fb8e0c962d40e59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2b0cecbc9d40bee63c5528b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-608c969f4b856e7de5f3268a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce36ffa24b3a33531f618e3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d719739a1eabff1dd6727d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3cb95d0a434be2114e5edf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-559bf6feb6948fef60e617d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-482492785ca466ae1b2483d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3e370e0832184cbfe16a758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719e6cda28f4b3a2a0b8aba6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c98342b93d743b467cc51a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7292e1c51109f92235094796",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d58f4e682b85b3e007662d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-346290389629cbb40b4c6a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1947da78afec2c870728e14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eec5075ba403689eb191ed54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-393bd09f547d01a2c28b0a3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a09361e1d647dfa8bb8fd41853e45284ecca9b6af6a3332e704dfd7887293ee7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Agreements 199088 and 200904 apply to PC 124 employers and their manual workers (students and flexi-job workers excluded) and are in force for an indefinite period from 1 April and 1 July 2026; no binding royal decree is archived.",
+        "blind": true
+      },
+      "notes": "Amounts (EUR 1.50/1.09/2.59; +EUR 0.50 from 1 July 2026; EUR 3.09), count per day worked, crediting and reconciliation, 19bis cap and cumulation rule checked against the deposited texts and art. 19bis of the RSZ royal decree."
+    },
+    {
+      "propositionId": "lk-f6b5eca5-515e-4c34-9d55-065ee539f3e6",
+      "inputSha256": "52c031f7d89ef88f1b06eacb3b6254ecbddcf918734fb4b4064c23931f8509cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-efab1d46acad19e07d9efa8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad0d0d609ca2e400bb7eab3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-055670c3c6fffe4e4de0a93b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727c9d178eacf98d951a0113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07eb2cd67a2076f555a9aba0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b4db834bf4e76cc18fd38e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fe8ae9543b0cd815d1dcf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0219c10de99ece440716d7c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "52c031f7d89ef88f1b06eacb3b6254ecbddcf918734fb4b4064c23931f8509cd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Agreement 196413 is generally binding by royal decree of 5 March 2026 and applies to PC 124 employers, their manual workers and agency workers placed with them, for 2026.",
+        "blind": true
+      },
+      "notes": "Regime A and B dates read in both language columns; region rules and the Brussels referral checked; the separate royal decree of 19 December 2025 days (2 January, 15 May, 21-24 December 2026) are correctly described as additional. Agreement 200903 (rest days 2027-2028) does not change 2026."
+    },
+    {
+      "propositionId": "lk-fa755712-94ea-4aa6-a70c-e3400a200bcf",
+      "inputSha256": "0faf4f0a073a8350c4bf5199836fe71420ef4008d407e8b004aaa5ee29734b6b",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The proposition grants the Saturday derogation with only 'student-employment rules' and 'a separate CAO sets the procedure' as conditions, and leaves that CAO unread. The separate agreement is archived and in force for an indefinite period: CAO of 11 September 2014 on Saturday student work (123592/CO/124, pc124-cao-2014-09-11-student-saturday-work). It requires cumulatively: prior written notice to the chair of Joint Committee 124 with a copy to the union delegation (art. 4); no activities prohibited for young workers under the royal decree of 3 May 1999 (art. 5); a risk analysis (toolbox meeting) before the first occupation, evidenced by a document signed by the student (art. 6); no Saturday student work when there is effective temporary unemployment for economic reasons in that week or the following week (art. 7). The same 2023 agreement cited here (art. 6) inserts art. 8bis in the 2014 agreement (basic-safety training rules unaffected), and its art. 7 adds art. 8bis to the agreement of 12 May 2022: a student working on Saturday must follow the basic safety training within 5 working days. Without these, the permission reads as unconditional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add the conditions of arts. 4-7 of the 2014 agreement (as amended by art. 6 of the 2023 agreement) and the basic-safety-training rule of art. 8bis of the 2022 agreement (art. 7 of the 2023 agreement), citing the archived passages; or split them into a linked proposition and add a DEPENDS_ON edge.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says art. 4, 2° of the Act of 6 April 1960 was not read, but the act is archived (construction-works-act-1960, p-986609faabbe7913c762783c): the ban covers Saturday, or the part of Saturday, on which rest is granted to construction workers by or under the law or a generally binding joint-committee agreement. The derogation therefore works through the generally binding agreement that grants the Saturday rest. The FOD WASO posting sheet (guidance) reports that 181723 was made binding by royal decree of 25 December 2023 (not archived).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation with the archived wording of art. 4, 2° and record the reported, unarchived binding royal decree of 25 December 2023 for 181723 as unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5a96c0153c34f6189fde5f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ddbc5d0e4d0221750d8750",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 December 2023 making agreement 181723/CO/124 generally binding (reported by the FOD WASO posting sheet, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0faf4f0a073a8350c4bf5199836fe71420ef4008d407e8b004aaa5ee29734b6b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 53bis as replaced in 2023 lets PC 124 undertakings employ students on Saturday, subject to the archived 2014 Saturday-student agreement and the basic-safety training rule; relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 53bis wording and term checked; the archived 2014 Saturday-student agreement and arts. 6-7 of the same 2023 agreement add cumulative conditions the proposition omits."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  },
+  "notes": "Blind initial review of 10 PC 124 propositions from the bundle and archived sources (passage text read through the archive). check --blind exit 0 (no warnings for these propositions); graph exit 0: 0 errors, 2 warnings on unrelated propositions. All input digests matched the current propositions. Fence 339."
+}

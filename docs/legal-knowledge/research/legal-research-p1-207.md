@@ -2,12 +2,37 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-ae06da64ed1faf3ffbbb5c70`
+Batch identity: `rb-a4746cda00eaac2c09be2210`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-cece665635293904dd30687c37f6ed94
+
+- Source: [pc124-cao-2026-02-05-employment-training-extension](../generated/sources/pc124-cao-2026-02-05-employment-training-extension.md)
+- Archived SHA-256: `2c8a13e311fa4728a9ed2815336e407cffd4e541820815c818a05a2e26690fa7`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 3; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bb18aba478f9143a8970f57f`
+- `p-c08cb7c8072a9150eaafbed1`
+- `p-db5303d2d07c0e1513a343c0`
+
+## rq-37ff16ad0cfd6a5b275be74c3e011c75
+
+- Source: [pc124-cao-2026-02-05-social-peace](../generated/sources/pc124-cao-2026-02-05-social-peace.md)
+- Archived SHA-256: `b575085b774dc3b604e96211dc66381418766043a98dae54d0652cb4142edf20`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 2; candidate signals: 8
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-52b0028366bb252bb9a98e3b`
+- `p-3ee5d6944102477192341f1e`
 
 ## rq-e533c2f4e0b72f3b8da132312c9f8ab0
 
@@ -179,27 +204,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-18c4f2daec81123e2e6acfac`
-
-## rq-760ee08e1d7c1234518ad9a1191bb9a1
-
-- Source: [pc124-cao-2026-07-02-meal-vouchers](../generated/sources/pc124-cao-2026-07-02-meal-vouchers.md)
-- Archived SHA-256: `b4c0cad4ecb9c9edfbcddd88b619a674e767f6c3ae67dd7854d2bbbb33ce85a2`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-eec5075ba403689eb191ed54`
-
-## rq-9aa9ab2f90d1068c361ccc150c2e2597
-
-- Source: [pc124-cao-2026-07-16-flexi-jobs](../generated/sources/pc124-cao-2026-07-16-flexi-jobs.md)
-- Archived SHA-256: `41157be2447cd0c2bbd6090d992925ec2b764692e10d4d5b06bc3b812758885a`
-- Authority: CAO; extraction: EXTRACTED_WITH_GAPS
-- Passages: 3; candidate signals: 13
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b0bdb27035f3cbd8b696763c`
-- `p-46efad7be354ad0785ae2117`
-- `p-2a10b911b072169e85af186f`

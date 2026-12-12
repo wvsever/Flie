@@ -145,6 +145,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "ASR-nummer:"
+    },
+    {
+      "id": "e15",
+      "sourceId": "fedris-accident-form-standard",
+      "sourceSha256": "03f719bb9e384eeae1afbd8042919d5d9901951f814eaac2c1f8fb86298ae2ba",
+      "passageId": "p-1aab744dd6cd721fc27fc925",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": " RSZ: "
     }
   ],
   "actor": {
@@ -153,7 +163,7 @@
   },
   "action": {
     "text": "Fills in its enterprise number, NSSO number and, with several establishments, establishment unit number, the insurance policy number, and the accident fields: day, date and time of the accident, date and time the employer was informed, whether it was an accident at work or a commuting accident, the victim's working hours on that day and the place of the accident (company address, telework place, public road or another place, with a site number field).",
-    "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e9", "e10", "e11", "e12"]
+    "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e9", "e10", "e11", "e12", "e15"]
   },
   "conditions": [
     {
@@ -173,7 +183,9 @@
     "Form, not law: Fedris accident-at-work declaration form for the private sector (fedris-accident-form-standard, with the readable 4xA4 version fedris-accident-form-a4). The form model is set by the management committee for accidents at work under art. 62 of the Accidents at Work Act and art. 3 of the royal decree of 12 March 2003; field numbering and content may change with a new model. The PDF text extraction interleaves the form's columns, so the archived text does not show field layout or code lists.",
     "The site number (\"werfnummer\") is not defined on the form; whether it means the declaration-of-works number or the company's own site reference was not verified.",
     "The companion source fedris-accident-declaration-fields-and-codes (field definitions and code lists) was not read in this batch.",
+    "The form's deadline wording is not the full rule. The binding rule is in the royal decree of 12 March 2003 (lk-58583efa-c85d-4eba-8db6-6f0e89729f03, lk-d3e8196d-2f40-428a-9197-6b9b682eced5): art. 2 counts the eight days from the day after the accident (p-944d2b380dbce80696c973cb), exempts a light accident recorded in the register of Codex art. I.5-6, § 3 from declaration, with eight days from being informed of an aggravation, and art. 5 has the medical certificate sent to the insurer as soon as the employer has it (p-75248c1f962d00ee900c1108).",
     "Relevance for Flie: the accident time, the time the employer was told, the planned working hours and the site can be prefilled from Flie records as a draft only; Flie must not file or claim to have filed a declaration.",
+    "LR5 improvement 2026-12-11: the form's 'RSZ:' field quoted for the NSSO number (e15); a limitation now points to arts. 2 and 5 of the royal decree of 12 March 2003 as the binding deadline rule (counting from the day after the accident, light-accident exemption, medical certificate as soon as available).",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -184,14 +196,5 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "7742bf51377ef556df01b1474a06f85bf3d95eeb8662172cda0cb987b8877486",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: both archived Fedris accident declaration forms show the quoted employer, accident time, place and site number fields and the 8-day instruction. It is a form, not law, and applies to an employer declaring a worker's accident."
-  }
+  "review": null
 }

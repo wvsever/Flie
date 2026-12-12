@@ -2,12 +2,42 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-c08c1e54abdb342362d1df66`
+Batch identity: `rb-d87ffb97a5be8eeb5a1de26e`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-5021550d192c7e7c78a826e3115d84f0
+
+- Source: [criminal-code-harmonisation-act-i-2026-03-03](../generated/sources/criminal-code-harmonisation-act-i-2026-03-03.md)
+- Archived SHA-256: `ac14421bbfa717d04f61d9bc77790002e47e1fb7470d6ef7e8ecf775450031bf`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 43
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-cc2f77a49a9e75159d0ada0a`
+- `p-23e7bba46599034a379acc0c`
+- `p-abde3c6a8468fa60afdb4f54`
+- `p-3f7f5b874d634ecd31e70249`
+- `p-5c14fb154e5a0c936bf426d7`
+- `p-7a1ab694be93c2884af0cb89`
+- `p-505414f7d57b529532fadaf5`
+- `p-151cdff52a26d51c838e1b49`
+- `p-b5b5e8163f87de3dfbf2a54b`
+- `p-bc05743b06dd50647daef0d7`
+- `p-a50efb1eec86da54e1e9ec32`
+- `p-90daf623c023742be4d3a314`
+- `p-daf48a31ab3e3ffbf9a28a21`
+- `p-f9f11fbdbc94fb48146dea27`
+- `p-4440d7f03d1879faa868a22e`
+- `p-6c59adfe31277cdc668a4ad9`
+- `p-bbea4cb839efb8f55e68e7b7`
+- `p-6ee8413afbe27a65e28215f2`
+- `p-3abc5f4762571853bafed5ea`
+- `p-fdf21e431f230628ce6f559f`
 
 ## rq-59a60378ea5713c039c8922c895fd93a
 
@@ -263,33 +293,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-72592ac962406bdfd9db9529`
 - `p-7a12df885eafd459f1ce6c14`
 - `p-0910f12037b47561aa2c2785`
-
-## rq-1de4472db45a5ebbf2db7921bea774e3
-
-- Source: [criminal-code-harmonisation-act-ii-2026-03-30](../generated/sources/criminal-code-harmonisation-act-ii-2026-03-30.md)
-- Archived SHA-256: `909496c93337aae110aba5424aaeb94ac41edfb21f47fff825954dae7ca00873`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 46
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f5c8db50359577e081477444`
-- `p-a28b54029d17e0fe6bbccb82`
-- `p-f259004ffb8bbee311b30b4e`
-- `p-2d921d85c4fec14997618d3d`
-- `p-8a81a4db8743b886103d79b9`
-- `p-c0c49ba1d1d224824729bafb`
-- `p-af2fb612deac208bd95344a2`
-- `p-ae143e0b08598b8b5bcab026`
-- `p-53913df8e0c6512f591f2164`
-- `p-633063723ba6d5d5f33aff74`
-- `p-3090683fcb666b4f7e491c75`
-- `p-e0ac523ef9567bea4f9fae83`
-- `p-8bf4eb6b0f487e1f027d802d`
-- `p-111bae0216180d8249596023`
-- `p-2fe7993c880956a062b21220`
-- `p-84254d3e408788d63ab7ab26`
-- `p-7ed33eeea9e744fc0e987f46`
-- `p-09584256d57fff6f98c6b3db`
-- `p-838f7e5e7108db5c862486bc`
-- `p-f613b8a2916ba29590377523`

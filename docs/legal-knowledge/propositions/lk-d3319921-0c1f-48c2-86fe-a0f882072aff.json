@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
   "kind": "financial",
-  "title": "PC 124 fidelity stamps contribution under CLA art. 2 and 4: companies and temporary work agencies pay 9.12% (9% stamps, 0.12% costs) on the gross pay declared in the quarterly DmfA",
+  "title": "PC 124 fidelity stamps contribution under CLA art. 2 and 4: companies and temporary work agencies pay 9.12% (9% stamps, 0.12% costs) on 100% of the gross pay of manual workers and temporary agency workers declared in the quarterly DmfA, excluding student employment contracts",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -55,6 +55,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Art. 10. The collecting body (the non-profit making organisation called Employers’ Office for the"
+    },
+    {
+      "id": "e6",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "sourceSha256": "3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072",
+      "passageId": "p-28515294c67895ae608f94b3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "This CLA is not applicable to people employed with a student employment contract."
+    },
+    {
+      "id": "e7",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "sourceSha256": "34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1",
+      "passageId": "p-dc807e46c9af2adbd467f22a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "contrat d'occupation d'étudiants, visé au Titre VII de la loi du 3 juillet 1978 relative aux contrats de"
+    },
+    {
+      "id": "e8",
+      "sourceId": "fps-employment-posting-sheet-pc124-fr",
+      "sourceSha256": "34ba2e7dbe43143cf1e8c8b64b0189344709892017bf2d92b7bd9a7436b55da1",
+      "passageId": "p-56247a2ebd751fdcb452070c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "100% des ouvriers et intérimaires, figurant sur la déclaration DMFA trimestrielle."
+    },
+    {
+      "id": "e9",
+      "sourceId": "pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps",
+      "sourceSha256": "e1bfac9cab4219345dbd80f78de839e6bea3517a352d8dde96fbc223c9a6bc20",
+      "passageId": "p-4559eda960173cb7f0cdb102",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "arbeidsovereenkomst voor studenten, bedoeld in avec un contrat d'occupation d'étudiants, visé au"
+    },
+    {
+      "id": "e10",
+      "sourceId": "pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps",
+      "sourceSha256": "e1bfac9cab4219345dbd80f78de839e6bea3517a352d8dde96fbc223c9a6bc20",
+      "passageId": "p-5e55bd029939f86d6572bca2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "aan 100% van de arbeiders en uitzendkrachten brutes à 100% des ouvriers et intérimaires, figurant"
+    },
+    {
+      "id": "e11",
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "sourceSha256": "3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072",
+      "passageId": "p-b4947b76065dcd2c8b7536c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2. When the employer and the worker to whom this agreement applies are not subject to the"
+    },
+    {
+      "id": "e12",
+      "sourceId": "pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps",
+      "sourceSha256": "e1bfac9cab4219345dbd80f78de839e6bea3517a352d8dde96fbc223c9a6bc20",
+      "passageId": "p-1fb56fdf832ee502b54b5b18",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een globale bijdrage van 9,12 % verschuldigd,"
     }
   ],
   "actor": {
@@ -63,20 +133,29 @@
   },
   "action": {
     "text": "Must pay the construction workers' welfare fund a global contribution of 9.12%: 9% to finance the fidelity stamps and 0.12% for management costs.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "evidenceIds": ["e1", "e2", "e3", "e12"]
   },
   "conditions": [
     {
-      "text": "Calculated on the total gross salary of workers and temporary staff shown on the quarterly DmfA declaration; OPOC/PDOK issues the stamp documents for which contributions were paid.",
-      "evidenceIds": ["e4", "e5"]
+      "text": "Calculated on 100% of the gross pay of the manual workers and temporary agency workers shown on the quarterly DmfA declaration (EN sheet: 'total gross salary'; FR sheet and deposited agreement: 'à 100%' / 'aan 100%'); OPOC/PDOK issues the stamp documents for which contributions were paid.",
+      "evidenceIds": ["e4", "e5", "e8", "e10"]
+    },
+    {
+      "text": "Applies to an employer and workers subject to the quarterly DmfA. Where the employer and worker are not subject to the DmfA, art. 4 § 2 bases the contribution on a special declaration to OPOC instead; that alternative is recorded in lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3 and not repeated here.",
+      "evidenceIds": ["e4", "e11"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The agreement, and so this contribution, does not apply to employment under a student employment contract (Title VII of the Act of 3 July 1978 on employment contracts). Negative scenario: the pay of a summer student employed by a PC 124 company under a student employment contract is not part of the 9.12% base, even though it is declared in the DmfA.",
+      "evidenceIds": ["e6", "e7", "e9"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
       "text": "9.12% = 9% + 0.12%.",
-      "evidenceIds": ["e2", "e3"]
+      "evidenceIds": ["e2", "e3", "e12"]
     }
   ],
   "limitations": [
@@ -85,18 +164,12 @@
     "Fidelity stamps CLA of 12 September 2013 (117345), amended by CLA of 14 February 2019 (151099), as summarised on the sheet. The collecting body of article 6 is OPOC/PDOK.",
     "Related propositions by batch P1-035 on the French section 5 summary: lk-1de2e5d6-d16b-4247-a0f5-96386f64244c (9.12% contribution owed by foreign employers unless exempted) and lk-75e58ef1-3028-45d7-bb64-027aa2724768 (registration with OPOC through Limosa, EU equivalence exemption); those claims are not repeated here.",
     "FR p-56247a2ebd751fdcb452070c (art. 2), EN p-b226cfbdc65b440951ee4527 (art. 4 § 1) and p-6e51a45a0940e34c0a9c2c08 (art. 10) are context. The rate should be checked against current OPOC/RSZ contribution instructions.",
-    "Current applicability and effective period are unverified unless stated otherwise above. No executable rule; empty collections do not imply absence of conditions or exceptions."
+    "Current applicability and effective period are unverified unless stated otherwise above. No executable rule; empty collections do not imply absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-11: added the student employment contract exclusion of art. 1 § 1 of the fidelity stamps agreement (EN sheet p-28515294c67895ae608f94b3, FR sheet p-dc807e46c9af2adbd467f22a, deposited agreement 117345 p-4559eda960173cb7f0cdb102) as an exception with a negative scenario. Amendment 151099 (pc124-cao-2019-02-14-stamps, arts. 2 and 3, p-09f29ea23ef097b3738792f7 and p-1687a4f55f54c881ed9763ce) replaces only art. 1 § 2 and adds § 3, so § 1 and its exclusion stay unchanged; the 2013 agreement was declared generally binding by royal decree of 28 April 2014 (pc124-stamps-cao-binding-2014-04-28, p-e95e3a7d1f0bdd36b33230ed). Later amendments after the sheet of 13/10/2026 were not searched.",
+    "LR5 improvement 2026-12-11: qualified the base as 100% of gross pay ('à 100%' in the FR sheet art. 4 § 1 and in the deposited agreement art. 4 § 1, p-5e55bd029939f86d6572bca2) and as the DmfA case only, with the art. 4 § 2 special-declaration alternative pointed to lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3. The deposited agreement is extracted as two interleaved Dutch/French columns, so quotes e9 and e10 mix both languages exactly as the archive extracts them.",
+    "LR5 improvement 2026-12-11: after the FINAL_REVIEW findings (run-lr5-opus-spot-fin-a, run-lr5-opus-spot-fin-b), the title now limits the base to the gross pay of manual workers and temporary agency workers (deposited agreement art. 4 § 1, p-5e55bd029939f86d6572bca2), and the 9.12% rate also cites art. 2 of the deposited agreement 117345 (p-1fb56fdf832ee502b54b5b18, evidence e12), not the FPS sheet alone."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "e6c46a655d12b98e68d716fa1305f047d43706884e571b83c5d9633b87ca5bd7",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the claims match the quoted passages of the FPS Employment posting sheet for PC 124, which is official guidance and not law."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

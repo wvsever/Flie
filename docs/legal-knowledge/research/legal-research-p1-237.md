@@ -2,249 +2,264 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1ce317467b2949522edae444`
+Batch identity: `rb-91b8f71438d2c22b96458994`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-185c8c33e8d20d0b9714bd6f6792a6d6
+## rq-1dda007a027141b214f20b803244c498
 
-- Source: [constitutional-court-special-act-1989-01-06](../generated/sources/constitutional-court-special-act-1989-01-06.md)
-- Archived SHA-256: `0ecc516483e82ce2a26a0249cfc2b70543e5c7ce25a3acbd00098d8fa0678c8c`
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 10
+- Passages: 20; candidate signals: 114
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-33027483676ce504ab31c9d9`
-- `p-b0547429842cbaf430b4df48`
+- `p-1d9d84139c68fe5ab7df28ce`
+- `p-f8d5e80a393f59ceb3d1f281`
+- `p-c280ab23bd87ac8af7e955d6`
+- `p-3c2c9b9f787cb357c36ff6b1`
+- `p-b077fd147818089c5ef6f3f8`
+- `p-a8437a19029f4ad46f2ede4b`
+- `p-2f39755dc6221ad164dad268`
+- `p-2c649f366e42f67e9c2be712`
+- `p-887cd05fc3aa0e3973393b0c`
+- `p-5f6049ac66adc343335d5996`
+- `p-61f233ff1da5284a429bb128`
+- `p-0029aca58a0554a487a19c25`
+- `p-09824b6a3809fc3cc53201aa`
+- `p-497681f32da826ef8822bd32`
+- `p-cc3bb1ecc4641107c7b98c63`
+- `p-4864f50d8beb9c4518c2f81b`
+- `p-07febad0be16b396e2692f2f`
+- `p-64441b7eb716104dceae63af`
+- `p-72f1b83a7e4a084fa12bf531`
+- `p-16b3a01d99f50cff3af53a20`
 
-## rq-79267932388608390c05f028d9c9c4ff
+## rq-0be62031fd3d6ce1c5b535a7c5c1bca1
 
-- Source: [council-of-state-judgment-52260-1995-03-16](../generated/sources/council-of-state-judgment-52260-1995-03-16.md)
-- Archived SHA-256: `7eb1951f4625e36c2224d77cfca2073a3d2a7319581ffdab74ac2422526f0fef`
-- Authority: CASE_LAW; extraction: EXTRACTED
-- Passages: 2; candidate signals: 5
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-5ff13ff53beacdd27a830b88`
-- `p-44a6f07fcfad003b772d4dce`
-
-## rq-d2178b1cb9c4fa77c6dca54219223e66
-
-- Source: [flemish-air-quality-decree-2026-10-01](../generated/sources/flemish-air-quality-decree-2026-10-01.md)
-- Archived SHA-256: `858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f`
+- Source: [brussels-permit-architect-exemption-decree-2008-11-13](../generated/sources/brussels-permit-architect-exemption-decree-2008-11-13.md)
+- Archived SHA-256: `a93b1084735e6f427b4a6858e3ee81fe791b5052f022b12cec48b7a2ed33d29b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 110
+- Passages: 18; candidate signals: 108
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-88871d7eb387acae72032095`
-- `p-0bc2ee5f74ff0a13e6ecf3f2`
-- `p-79bfebfca3bc288fbb2902b1`
-- `p-8bb76bc95a2cefb47527b85f`
-- `p-8a3460af859e2362318a8abf`
-- `p-ccd9659b7aa9ff48317db967`
-- `p-2836b7df174765cf067ad10a`
-- `p-72d6659637c06c5fa5db34e8`
-- `p-ff70c1c35a033080e584cca8`
-- `p-a2ebd5616456adf656bd4d13`
-- `p-0c1d4d714921fbf04f2855ec`
-- `p-3b8c9b1ab66197682e0e280e`
-- `p-b82d4a29d061220966a1dae5`
-- `p-bc4cc69ded4a1e3280a5ed36`
-- `p-ad67c7d8081d3c5d67bc8402`
-- `p-72b8086ac8ade79102957a1e`
-- `p-c52dc3fe78db94c3cf511983`
-- `p-f3013a662f46a9d2f198c26e`
-- `p-51165d5bf238b52da11433ad`
-- `p-79193319dfae0bdac751fc91`
+- `p-70f02e7d2715d5206fc80ecf`
+- `p-c8eaa52267b7ce5db28e0f19`
+- `p-56c9f0f2d8d4b2ff7361616b`
+- `p-72fe2d2b34fc6b9c19e4f1bc`
+- `p-0a5eef74c54389a72aff778e`
+- `p-39c0ec3380700756a193701b`
+- `p-b1f5edaeff32e82e8c542f3e`
+- `p-bce08707c8dc713da55927e6`
+- `p-cfbb13d7a632878a837d1814`
+- `p-135af8c3f39abb63469db4e1`
+- `p-5413f05bcff0b01f7390ed2f`
+- `p-475d9e09a9fe50088d1266f2`
+- `p-b865bbe5074968847b7422c4`
+- `p-c1f447b630249e56bb751379`
+- `p-681897e4e488ae2c604dab78`
+- `p-a99076fc2aaaaaf9a6a1c66d`
+- `p-3df6c192e164967f82881f1d`
+- `p-7b5e56f63e72f4eff7e7ad6d`
 
-## rq-2f6e3a5c636978170f6f7e543bdb14f0
+## rq-ed7e9ce7ab4ac2b5192bd03a0c18e98a
 
-- Source: [flemish-air-quality-decree-2026-10-01](../generated/sources/flemish-air-quality-decree-2026-10-01.md)
-- Archived SHA-256: `858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f`
+- Source: [brussels-pesticides-ordinance-2013-06-20](../generated/sources/brussels-pesticides-ordinance-2013-06-20.md)
+- Archived SHA-256: `1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 87
+- Passages: 13; candidate signals: 68
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fde5985e475dddfe278854eb`
-- `p-fad7f98f442079bf6f8d165a`
-- `p-ded6800c90853e1fbdeee061`
-- `p-3c5ffd4b96269f42b652c66f`
-- `p-271bab1487b37c66491ad141`
-- `p-e8032d9f46e7d13f14dd848a`
-- `p-946e6f9165e301779ee1dd87`
-- `p-02cd50c0436e5b677cd67576`
-- `p-aa445967faae757ad27909c5`
-- `p-4c7f89f0f35833a4cc39b328`
-- `p-7b803614bb2c60ff8f9b8e73`
-- `p-d7248d8a7a394681a3a878e2`
-- `p-7f7eb97457077a4e40409034`
-- `p-34f2bc11894141136b6b3147`
-- `p-072793202781f2f8669c1f6b`
-- `p-a43b3756b0598e9eacdb4561`
-- `p-5daf0cc537bf29180263e60b`
-- `p-a3e83a76a8d0ad60ab163975`
-- `p-89c1c5a6882e4869e4f66484`
-- `p-6a9f269ae718f088db360f12`
+- `p-385ff5f152cb361659184870`
+- `p-9df7df5c1615dade78606365`
+- `p-bf2dd94b6642619e7a4bf07d`
+- `p-0a1f19539edb0305a8de14f4`
+- `p-a6209e93d625d5422b09899d`
+- `p-38f9e4b2d42d8eac05223ce0`
+- `p-2a9724fa23b8b82b6541042a`
+- `p-e02b8e1a163ac751fedb2a9c`
+- `p-00b2259bb0e695f92572d6c4`
+- `p-b81bd6728fdef4afde4ea0b3`
+- `p-29747dbceda005b4fced097f`
+- `p-4299080add5173e6187c5818`
+- `p-3ced0e3f30a1d7375d8e15a5`
 
-## rq-022924196b8d652d57c00a47e709e052
+## rq-2a5ef5de8fba6d60bef6a4e839b35a8d
 
-- Source: [flemish-air-quality-decree-2026-10-01](../generated/sources/flemish-air-quality-decree-2026-10-01.md)
-- Archived SHA-256: `858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f`
+- Source: [brussels-phytolicence-training-decree-2017-03-31](../generated/sources/brussels-phytolicence-training-decree-2017-03-31.md)
+- Archived SHA-256: `7aefafd78a51f7c08fdc6587316edffe953f004e4f39daf3ba52317037939d8a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 87
+- Passages: 15; candidate signals: 78
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6e318e44af4b566228998e72`
-- `p-7e1e5ce5d2329446999bb9c3`
-- `p-a8b7430783f716d23ed41fcf`
-- `p-e80f9134562cd72d1fc6ab77`
-- `p-53a49520b8763502ee1c4954`
-- `p-80dcc23779fb92f1065d9258`
-- `p-0e8d90db2383bf014226a200`
-- `p-5e0befa54e1f1b86e6547779`
-- `p-734835d2cb396065f1312727`
-- `p-334c59b86372b05f52b1e864`
-- `p-82b9d0444a720bd81c3dd360`
-- `p-1b2ebee96f5d79f92a200e2f`
-- `p-06e41a6cdcb9c2510bc3fb3c`
-- `p-0a609b193e77fddc9e7882a0`
-- `p-724c3099643eb81990e788c5`
-- `p-8c45232eba2e8044ce30b371`
-- `p-1e79633560ddc4a7a4e2bebb`
-- `p-315a2c3891bace85ff94d488`
-- `p-3fe28e49c375307be332fc6b`
-- `p-3932a7810e97bba55bda3fe9`
+- `p-74f95e1a9f24d254921c6b0d`
+- `p-c69e80e0b357dccf5427faa9`
+- `p-88df21327b582f3c6df7a416`
+- `p-eed7438cc9a2dff968acef61`
+- `p-dbe7f72c56ae4fe7edc08d7b`
+- `p-8eb81eccb9cea10ef83fe3c7`
+- `p-75afc7f5ea0733a8392447ae`
+- `p-7b942d8ef2f499bf175b2c02`
+- `p-d66bb05626f50432bce7a6c6`
+- `p-aaa644c5022af85dfffae3b4`
+- `p-eeb8558ddc399f0550088229`
+- `p-bf5ed010ae66a4ce1091c606`
+- `p-b2f10ad53a278ab49cd256d8`
+- `p-0f8ef8b8f8f1efb1529573a1`
+- `p-40450270baa224038ede532b`
 
-## rq-3adb52c973a087998188379e2e82e61e
+## rq-4b6d07fed23e6b4bf7fed29dccd9e261
 
-- Source: [flemish-air-quality-decree-2026-10-01](../generated/sources/flemish-air-quality-decree-2026-10-01.md)
-- Archived SHA-256: `858513ba4003988290a4206dd54a214e57818ba7515e2e818a4e8ed43723ed0f`
+- Source: [brussels-plant-protection-low-risk-decree-2024-06-06](../generated/sources/brussels-plant-protection-low-risk-decree-2024-06-06.md)
+- Archived SHA-256: `4488f5549bb6663dacfe97afff04761325003f12d5926f7d6d77d52bbd384659`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 191
+- Passages: 5; candidate signals: 31
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9d6cc510d1f589d6908a0e9a`
-- `p-b9121b38ffd4a59dd85ec551`
-- `p-6a9173f1abfc6c773c34e461`
-- `p-2b7ffcd905478f2121923001`
-- `p-afadb4e0752f72c24ce7050d`
-- `p-02a691e97029d00a8de82f3c`
-- `p-c4759b7095cdcacae5a607d0`
-- `p-1343b35e565ca2cfd38df851`
-- `p-39cee8983b6159565bc6cc2b`
-- `p-f3c137aeedd1aaa4ee8d81b7`
-- `p-78c5a6d1af210577eefac0f1`
-- `p-9b7d39724c8f2c04b966a769`
-- `p-1f8778ffc41e8f6327d46730`
-- `p-abe105d090b7a70bbcbf0901`
+- `p-a5c55e3ec9739a6bf12c034b`
+- `p-9f0486a9efbb3b6f222c0044`
+- `p-f8472ad5ad8e3b9464339b53`
+- `p-446ff841f1256994ff843794`
+- `p-15d13d934b36a9bb3671938e`
 
-## rq-fd9fdaae55809a9772009c5994ee8ad1
+## rq-6bef96297482b4fd762d472420311044
 
-- Source: [flemish-architect-exemption-decree-2003-05-23](../generated/sources/flemish-architect-exemption-decree-2003-05-23.md)
-- Archived SHA-256: `7dc6a5a62c62963ab5046dc47be5239563e27d5584ee99a3b5cdd7773b774233`
+- Source: [brussels-roadworks-decree-2019-annexes-ocr](../generated/sources/brussels-roadworks-decree-2019-annexes-ocr.md)
+- Archived SHA-256: `7fcd0094847a48d55535b99e41d3debc497af36d1489bdd674b684aefc09f4ed`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 4
+- Passages: 20; candidate signals: 31
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-989edd536f53c40fc67599d4`
-- `p-f048d38230661e950fb4317b`
+- `p-60a909e21d7113ac78058557`
+- `p-84377c66169514344ed20afc`
+- `p-0636f6f55c5815d4c557fada`
+- `p-de0ae385de630ecb610e634f`
+- `p-ff5593c95824a553eb77da98`
+- `p-dfa01ac8d2b7ce3038e79416`
+- `p-7e058ac9b5a76f8ab0d07db1`
+- `p-36f28d60bc0d0e3aebcf0f22`
+- `p-535b9c3a982e5408d76927d4`
+- `p-b8236bd5d6d0a04bea8edea1`
+- `p-787b071867bf6e216310d0dc`
+- `p-69d8da31ed825fb3396e272b`
+- `p-e3def866b23186767fad89c2`
+- `p-4ee5495d6ba70afa9fbe7327`
+- `p-038be4d6a2504acd0b845a65`
+- `p-2252fb167a89c512e66b4365`
+- `p-266c89c2f306be69fd9efac9`
+- `p-4edee2ea847b346cc9cd0f65`
+- `p-e6b2ba8f5b1afda369b49f1c`
+- `p-6552ddbc0dfde3de2e30210f`
 
-## rq-286a262962f9e8d7a3fac69051d12e4e
+## rq-329ec5c26fb5085df9ed6ddaafbc7869
 
-- Source: [flemish-central-heating-maintenance-decree-2006-12-08](../generated/sources/flemish-central-heating-maintenance-decree-2006-12-08.md)
-- Archived SHA-256: `33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3`
+- Source: [brussels-roadworks-decree-2019-annexes-ocr](../generated/sources/brussels-roadworks-decree-2019-annexes-ocr.md)
+- Archived SHA-256: `7fcd0094847a48d55535b99e41d3debc497af36d1489bdd674b684aefc09f4ed`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 44
+- Passages: 20; candidate signals: 52
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-35c49d14f894695e2e960666`
-- `p-d1fb66f249716995c5a6e950`
-- `p-9b4e6e99557f9364db803fd7`
-- `p-8df553b6628e1e4c7b90be39`
-- `p-178b902654ab8d3bc7127a93`
-- `p-42d23617a98176e931166fb4`
-- `p-67cafe0ca06abf01d37d0bd7`
-- `p-bd6d82b5b2abaa6ede61457e`
-- `p-463db650dad03c9d68dd0a6b`
-- `p-e6ffef65afe34bf40bb222ff`
-- `p-7fb5cf0606b57593ccd2e979`
-- `p-f97201bc525939ec1f3996d3`
-- `p-8242be770578fadc51b2b104`
-- `p-11c3372454555f92d45b2aee`
-- `p-f3107f684d02b6a6b79229d9`
-- `p-87ff4b7e166836627dcbc61f`
-- `p-bfbef63664b2e211133e14a7`
-- `p-a95a4fb7899fb60bfee3a7ec`
-- `p-96ce3ece54e7a130670dbd85`
-- `p-e0ffa08f15a8d1e5fdd40c4f`
+- `p-cb58b8a55b6306f4d2a2dfab`
+- `p-ebef3e973e7576c446529bde`
+- `p-28a5f438b9fe45083f80e96b`
+- `p-925b917503ea06620eff4fad`
+- `p-438c2d1e35c6f03a054a3203`
+- `p-6592621ead254ad5a842505f`
+- `p-b058095cb65afe2c3a79484e`
+- `p-73aee0196af785cbac696dd0`
+- `p-7f7bd6e67191e10e2859cb1a`
+- `p-88ad924ff7cc265a0a78c1de`
+- `p-5bbb928246cce1e03c18b47d`
+- `p-926e4a6692f88ab05eb0f684`
+- `p-9a5403901d05c32b348c4420`
+- `p-d77aefad32b8061fc7212921`
+- `p-653901c425ed55a14a3b7ed1`
+- `p-edf6e3e39da46b248a297548`
+- `p-08f33b8899e02372a72e7287`
+- `p-baa4532cf04b96895c099076`
+- `p-ad407cb272689df9b7b3a2cd`
+- `p-a43aef461a330952174b1727`
 
-## rq-9dedc82a5a5eccaac7ea508d88e2d443
+## rq-56b3f0f6a4649875787b2a3a5a1e6ac9
 
-- Source: [flemish-central-heating-maintenance-decree-2006-12-08](../generated/sources/flemish-central-heating-maintenance-decree-2006-12-08.md)
-- Archived SHA-256: `33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3`
+- Source: [brussels-roadworks-decree-2019-annexes-ocr](../generated/sources/brussels-roadworks-decree-2019-annexes-ocr.md)
+- Archived SHA-256: `7fcd0094847a48d55535b99e41d3debc497af36d1489bdd674b684aefc09f4ed`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
+- Passages: 4; candidate signals: 10
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7a6ce9e8de9e024a216827c0`
-- `p-1586f2dd7645ba5ac21b7a18`
-- `p-149a7c95df6858720309442b`
-- `p-783d36d0165299eb8aad1bc7`
-- `p-70a48941f525a478c4c0c798`
-- `p-e2e0fec7625ad7abbc5b792d`
-- `p-00526488d4926a907a319a47`
-- `p-dff0a7c7fb70f6ad900e563d`
-- `p-438ff8416e5252361bc1ca61`
-- `p-3642298554dd4c81331c71e9`
-- `p-d0da2218c25d2ce23163c9be`
-- `p-c7b79eb9c3017a58b79a22d4`
-- `p-369d5282cb3bdaa8f610fddf`
-- `p-4425f9c3429bf87c102bf150`
-- `p-19ccde2d6279cb71a0fb84b8`
-- `p-613e820b61420953290a7c64`
-- `p-fa551b41682a182ef68991cc`
-- `p-a3d94733eea2e54e9ea2cb23`
-- `p-3574c89d072026b89fddfbe6`
-- `p-710f9ce088fbe0488e3d5d0a`
+- `p-f4349540f8ddc12d1746869c`
+- `p-6be8571cc10c0d25dd90cdab`
+- `p-f64073a69aedde1d432792ad`
+- `p-4484864f04343e31c9400bff`
 
-## rq-aaf1b71e8475f54342f4cdbb4dd73cdb
+## rq-a544d60b295d26474adcb31cc4885a07
 
-- Source: [flemish-central-heating-maintenance-decree-2006-12-08](../generated/sources/flemish-central-heating-maintenance-decree-2006-12-08.md)
-- Archived SHA-256: `33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3`
+- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
+- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 157
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f8765eaa4f2818f1a69373fd`
-- `p-ca79c331d570326f9127dda2`
-- `p-8fd9c3689693bf58dd2cf46b`
-- `p-59e20135c7215adfdd4f05ba`
-- `p-b19cf23e724632c16637e503`
-- `p-216254c2b17d185f574fd3a6`
-- `p-910ae0620e37d8bb5f03dc27`
-- `p-ac4d97d15bd035a72b5d970f`
-- `p-0fecdf90e5ea11102de39a6b`
-- `p-c2c253d8e660cc2b3a493dfd`
-- `p-5b1ebba03d7c0f35c00e493f`
-- `p-7f5340122ad94406b7018ebc`
-- `p-ef8d1be09c7566dd253abf29`
-- `p-106972f6665d7c325021f19f`
-- `p-e0a0c67c4c5a4da5de35f8ea`
-- `p-e3dc7606d4a56c4e966936e9`
-- `p-40be6e32ad6337c525edbb48`
-- `p-ad58c1b1539a112debaa0b2f`
-- `p-cd6a71735b1c71e642d60cd3`
-- `p-0f5ca7d2af33a96900233515`
+- `p-d16942a9e7efd50a3abec695`
+- `p-c7537cbdd2e5ced97c11a19d`
+- `p-f2b6d79c8f2f6e6a63156de6`
+- `p-5a8996a04e36c9b94f014226`
+- `p-a55f1b6bc14de467535f997e`
+- `p-e4f4a9655c4e1fd07fb427c7`
+- `p-662a9382e9ae1be49684d3ac`
+- `p-3cef681fe8b27127cba18d72`
+- `p-158d9f0f8997bcbd93b70cbc`
+- `p-f1fb127195edc6bae23cc5c7`
+- `p-12012c2ffac9e8c32d854d02`
+- `p-45a9ff2ea84553257d72c175`
+- `p-80b449a34a89a21d903cf980`
+- `p-22ddbffbd9ec04dddeef3f91`
+- `p-72939040593f24b631ea9c14`
+- `p-c5c81dced8045646bc017766`
+- `p-1d308a481ed5edc786c69861`
+- `p-a571b596fba8130b2fc7a94c`
+- `p-98f9b335bb94f65fb5bd4819`
+- `p-9f3f4b8d75040d22985fdd4c`
+
+## rq-b3b1d68152ccf1a74981775d1d30ae92
+
+- Source: [brussels-soil-ordinance-2009](../generated/sources/brussels-soil-ordinance-2009.md)
+- Archived SHA-256: `1b6b0dcf576241491a868912bcb04b51cc40dbe87af8b5858f583700c55faea9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 165
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-668d1693459cb866ebadc56e`
+- `p-fed6d43617813f11522a8588`
+- `p-504622c17317ea294be61fe0`
+- `p-bad11c535ef886cdc574a435`
+- `p-030cce938eaa88a378d7d973`
+- `p-c1c1ef0fb43d68a721c92947`
+- `p-519b70f74764034b91de36ec`
+- `p-2b699515357ff66400609e7a`
+- `p-88998e0514851aa74c957afb`
+- `p-9905b497af086adcff3f8ffd`
+- `p-666ec9a325bbbbccc5a46f20`
+- `p-9502d85abcac70b1c8f9f845`
+- `p-cdd14fb61c108dd5aa7cfa76`
+- `p-55430a8452786d5a97a95a9a`
+- `p-f027335078083edef7656916`
+- `p-e18aba7f482f369dc5742633`
+- `p-cc72b7d6d9e907805f5345cf`
+- `p-3daa124c98901d07bfb0726f`
+- `p-6f62294e50d3f84c65b0a25d`
+- `p-ad21e508cd00f05503fa7d36`

@@ -2,295 +2,294 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-e646984f786f8c5f56485294`
+Batch identity: `rb-fde469a512f87879aa34d510`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Other sources not yet mapped to a relevance group.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-5707369aaa510fb94aff212d65a82a62
+## rq-f3ebf671ca21dc43be5e83a53b7f7512
 
-- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
-- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
+- Source: [judicial-code-part-3-competence-1967](../generated/sources/judicial-code-part-3-competence-1967.md)
+- Archived SHA-256: `6e0192aae4cf1df5c73af84a6d3ea69fd37fd02ca24579a3785512d1098306c1`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 24
+- Passages: 5; candidate signals: 5
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cc9ff41dbf5595e9699abbde`
-- `p-f72dd7214ec932c0bf478209`
-- `p-7f325583ce26a69c479c7b7d`
-- `p-99a11f02dae27f1bf53ed577`
-- `p-8d603ce4f2c4df625add7b13`
-- `p-b2199c0e415975d39a794efb`
+- `p-9dbe82cadcf7847666e4a222`
+- `p-ca9be0f55d4928a727764736`
+- `p-1114e36ab5ae06ddb5152978`
+- `p-681dfe44caa9fcb4b6743976`
+- `p-8b7cb47e756047596a00e0cd`
 
-## rq-a44218efa2d397eed480aa3633319ee1
+## rq-e5520ed78160252348b51f99595c81a6
 
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
+- Passages: 20; candidate signals: 27
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7416e41f85aaf4025acb9c23`
-- `p-8440ae7d0fc6254761173e92`
-- `p-692387fc6569f5f6d743a721`
-- `p-ff37d806ab4571c689753383`
-- `p-bb6ddd67549f2ee18f004a1d`
-- `p-40f6d9b507431dab1049576f`
-- `p-ba58591db46dcb8825db4830`
-- `p-536bbe3e02160d105235952e`
-- `p-949997354a2a69f58ec6cf1d`
-- `p-aed29244c2460dd0cb836395`
-- `p-acf848307f4abcc34794ec7d`
-- `p-e933f026c15f5bde4fe6f909`
-- `p-cb61208ca348b578a026ea5d`
-- `p-4e13f7f5c5772af429d0aa9c`
-- `p-4a2ee16e6f5173a5dc3233c2`
-- `p-68b92d7b86af4ea7febe58b8`
-- `p-7cc8f3476a9fb510866050ba`
-- `p-9ff8b0e7369758496953b2e6`
-- `p-6597c1f98c7ce5f31705e9f7`
-- `p-d452046eb01816a718904e3a`
+- `p-9bdf0c6d16cd567e317defe4`
+- `p-acd674a7dd5c3e0e660262e9`
+- `p-c014728a0b90a566864b2348`
+- `p-c4071f885a51da2f849a4f38`
+- `p-8e36577f28606ba76e4eef14`
+- `p-0674993d9c42c9a71f96f650`
+- `p-58feff0af47bb8f174f3fad8`
+- `p-45ca1054b84d52f48726a976`
+- `p-ec996d5215b352cbbe9782f2`
+- `p-dd0d507a2a7258ac9ed427b7`
+- `p-74e4252365cfe4a3c2e86110`
+- `p-00ea2cf6dac901b51a77c2cd`
+- `p-d3a5e3a7801e1b3cef9982db`
+- `p-fcccd6d828580883af7ff64b`
+- `p-bc6a878ae950a4bd3aa324db`
+- `p-82ac1c744c88ae4b474e692d`
+- `p-3529f48f53d36233f4cab5bc`
+- `p-dc22069008327ee6cabc4149`
+- `p-f262d6b23fee093343936c7a`
+- `p-775042f17a22029ca15a5a8d`
 
-## rq-14dfafc4227bb6af1fd554be47b8788b
+## rq-53c4781d6d4e0edfcd9ee00d808a81d2
 
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
+- Passages: 20; candidate signals: 23
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bb2b11cdf30c4349d195af86`
-- `p-a05f35031d5be54d6dd9d1ad`
-- `p-767867e72b880d36abd15042`
-- `p-6430e11f71d6643ddc53ddf7`
-- `p-066599c714f04286e1e58e62`
-- `p-bad5dfb8a8e6f40af0a11a6a`
-- `p-2b46cfd24f4719a116e752c2`
-- `p-5989f4d8805706c16d7a5a0d`
-- `p-059c2a9c95a4a3dad2bbff77`
-- `p-ff8bef8f46596cde9190805a`
-- `p-e690f5975882da5049c50ca5`
-- `p-04ee8c932eb47467f219982e`
-- `p-fd6a5ed597e240626397bf3d`
-- `p-e1386b63482885a0a300b66f`
-- `p-78a188537c493ad509239265`
-- `p-b80da8380a2fdf27c8f2ae98`
-- `p-01ae8a3a97fbf683ae7ce620`
-- `p-1b9eb7c1cde760a947203fd7`
-- `p-6d4b149918046323b2a82c07`
-- `p-c52690827672171abfcd57b7`
+- `p-4c8701b424e5ffb5d2cf6b33`
+- `p-57a59571288b5c3096bd5fc0`
+- `p-baeb48cc6b5ca7b92a0083b9`
+- `p-a44c3d04b1ebbfab6108650c`
+- `p-2028ced3f3d824c6e61ce4dc`
+- `p-75f22dbafa67526bde439fb6`
+- `p-a4b3b760e91aa3718aea40c0`
+- `p-4df518a1b149a990b7fbb0d3`
+- `p-c2439d339f1de888a6abee39`
+- `p-029ccbd89f930498e5ce9efc`
+- `p-2b95b94474c7c10afd2d4f70`
+- `p-e7bd878b84d733e111fd14ea`
+- `p-022853c92ad4be7ff975a69e`
+- `p-18d866e8641c9a39728022ea`
+- `p-979ae6ffa1366edf39dfa518`
+- `p-86a57aa9a4beead0cd3cf7be`
+- `p-6d596d0d3c396d9b4f72e7e9`
+- `p-082bfc9cd6876c9f90e5bbe9`
+- `p-10bc7d267ba0158483f7a457`
+- `p-c4be1f6451a6e56db073dffb`
 
-## rq-5cc4257aa566f39a5434b47731dcc4d5
+## rq-3913c00249b2a472ef78f5605aa981a0
 
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 30
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-efa6bf64127f1f022277419c`
-- `p-27398fd7d5c7159a7482aa17`
-- `p-e9d4c8ace6dd5a1d94752744`
-- `p-0ee8c582a420c272299ff844`
-- `p-824c525d9ec73949be8a2d5f`
-- `p-c68ca1fb1163d131b9e55de7`
-- `p-f6d2275d5a8ca8ecaa4bc158`
-- `p-ba7c728b8e63d7ce3f63bfd9`
-- `p-d28adb16dba772032404d90b`
-- `p-7ba8bd0d87838f5a90b08ea5`
-- `p-2ff9b545aae15a5e22d2ca0b`
-- `p-64f7b94bf1419c7ea2653b6d`
-- `p-8fc68305b8a57019e987a854`
-- `p-2196a9659ebb861633201465`
-- `p-a77a86bc27a2474475273448`
-- `p-e4b7a2806717611cec31ed5e`
-- `p-a36a0fd3c2c24315f8e0c612`
-- `p-cf04790d75f72741edc0b10a`
-- `p-de76e12f0a2a85d60800339d`
-- `p-3fa5e8acfba492a016cd7c20`
+- `p-bc19c90ca8b8855a1d832acb`
+- `p-1eabe8d8ae874b916529c35f`
+- `p-bae45f071f1b8477ee9b3fa6`
+- `p-e4de63e89b6fb4901b354ad1`
+- `p-6af8cc5de6e2089591a77406`
+- `p-aff7d59af697fd656b2135f8`
+- `p-fbe1cfbcff15d0c57bb25b57`
+- `p-31614f1fece682431f954a1c`
+- `p-44eb81433c3ddf5e453fb7a6`
+- `p-4ae507a057fe77f0a740f544`
+- `p-79c2c300536a064cdf57b343`
+- `p-2260bec412f86a5d5f0959dc`
+- `p-e858ceea369c8c9a142e40c0`
+- `p-608bb3bed11fab3a8e8da106`
+- `p-97b694f42758c1691a9b8791`
+- `p-e838d739d1373234b8c06be3`
+- `p-5e836d4fad5d6dce3f1c8f45`
+- `p-155c90522656c470522f5b42`
+- `p-caaa439b33dd79b6e787acf0`
+- `p-52fe378d5a59c6082346379e`
 
-## rq-dcd9c37a7b86a94ac910aa24f4cc24a1
+## rq-97c5dce6c548621e87de90e2d1ea3f4e
 
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
+- Passages: 20; candidate signals: 27
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3c21cebabd090c49813c5d08`
-- `p-ee60e731aaa6ae28a2495e1c`
-- `p-1521f4f12d78d3b5f2669229`
-- `p-df2e1d711db6282f6dabc5b4`
-- `p-d088d69b2f6fd1fd7a5d411c`
-- `p-c0f703c9b8252809ba527106`
-- `p-055bfcdc27f6376b5a0fca4d`
-- `p-6f39bae8bc605dfd121fedd0`
-- `p-12e7247ecf7d59c11819a00e`
-- `p-c2456ea730ebf7a2db0846b1`
-- `p-bf229bf12d48e0feeb2c20a1`
-- `p-924ae2225b71d750c9ddf4cb`
-- `p-0a99a1c2ba9035f790b1fe72`
-- `p-3b3a6a143c42c4f24d9a485e`
-- `p-93e72d82efd1aad9089a0ae5`
-- `p-9e3b20f1d8763b77db74bcb1`
-- `p-7f03a4386517cdb3c1f4086f`
-- `p-92f40e15077165391332ea59`
-- `p-2268beb5eb85ab2d3b8e62c4`
-- `p-9c1cfa1ea9084b44383950e8`
+- `p-db260959f43be39e7be0cdc2`
+- `p-db697dacde4efe2787cd5218`
+- `p-d25667a64c3602c4224bfd9b`
+- `p-1acb6b248a1525031e86d2d3`
+- `p-42f8f935f12155e647319be3`
+- `p-4a992379b1971aae88e20e0e`
+- `p-9cf57ac58453dd685105b4dd`
+- `p-66413014e71ed470a918ff02`
+- `p-26502a24a3874a114ccd11e7`
+- `p-af13c18077429c4e8de2b92e`
+- `p-55866ff141898adac3792e89`
+- `p-6de1a1bab5acaeb6921b3b5e`
+- `p-942998189e37c30017b745ab`
+- `p-5b15fba4d964e935105d3f17`
+- `p-b258fad3a5d1771fab64c33e`
+- `p-8ed45bd23d0fab3e01551f27`
+- `p-fa3dc29648fa49e05422fdb3`
+- `p-741bee9485d5189fe275f3c2`
+- `p-929d344f08ecac42ddcbe819`
+- `p-9b1f0898cfb2c646ef8b7ffe`
 
-## rq-4b33a2243a13288d323a1a1d160208a1
+## rq-a6732623d2abc131e54c0510a485412b
 
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 66
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5bd7d6f69226a0612cdb43da`
-- `p-762117680f56ccb325c21f22`
-- `p-38333ee7d4314cc164b9fed5`
-- `p-6ca122e2c5f2d4c0cb2e6dc7`
-- `p-81779d84b7237e10912f3ac7`
-- `p-13272afd7dde6f944be5ca2a`
-- `p-9d01b5596545ad063aacf05f`
-- `p-334f9a7599f62e4631b5328e`
-- `p-3c134cedf13c68cf5a5b23b0`
-- `p-68589a322d1307d31b5eb4a9`
-- `p-2f3e34b39470a16be182915e`
-- `p-85ce0b4856235aa1afd4b513`
-- `p-90a1fa391a4ec4e07c79277c`
-- `p-10168f6f5caa5ac3f905d6ba`
-- `p-8c1cc1587f3171abb53898cd`
-- `p-af1c38a7a0e4affe6b553302`
-- `p-90ed67703bd2fc37e4c3b6e0`
-- `p-d5956ede1b9ab16c73293625`
-- `p-9ca2370d88dfd974cd233aa9`
-- `p-9732167419e25c6aada6a974`
+- `p-39add91dd2030cd10e59113f`
+- `p-a90a250f6ea0cc3ac28cea63`
+- `p-4bd726b16c4f3dbc12667749`
+- `p-1d2558ae76699ad346bdc527`
+- `p-c2ea7393d04b2133c977c6f4`
+- `p-5e28e4a577c6557075575272`
+- `p-487685132b949e472e727dbe`
+- `p-94f814a658c4f4df516d1842`
+- `p-50e0fa0bd64725d2e80cf2e0`
+- `p-e289b33a3d2157710362f71b`
+- `p-ae43c59ffb51d59e57573a27`
+- `p-d9a71445c52d823cd68dd69b`
+- `p-687db615fe2675213043162b`
+- `p-172e599754ccdf1cddf4dfcf`
+- `p-34eadde472cf500608afb3f6`
+- `p-3ea3569e972962e2f037330d`
+- `p-f204a1329d915e469f2f9fd6`
+- `p-4fd4674361fc96704e695d59`
+- `p-e9785971cbe2a4d6b0f4077d`
+- `p-b6e41a5e311b35485544a4f3`
 
-## rq-4eb936d73565ca3e6362185f4479015c
+## rq-bfc74837b5cdf282d678a2d688899054
 
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 70
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-908aaccd5cd7d7ba4059df3e`
-- `p-ce36cda2a1a8bbb0edf13bee`
-- `p-2b9bbfe69335ff910ef6cf68`
-- `p-44f9290223b034244cfd8a4f`
-- `p-3a62abd71b77a650b5d3d067`
-- `p-1d268ba7fae3457379b634de`
-- `p-65d49a8d197f5830b95ff3c1`
-- `p-b44fc1b94ebdeaf5848ed817`
-- `p-16cf43005d69dc482e09fcbd`
-- `p-a02c1a61b08f514928464f91`
-- `p-1b6dffa8ce00dae282bd4a28`
-- `p-e14a51e77c0be92cd44acefb`
-- `p-9f1edeeaf64774cf3e9b822a`
-- `p-4d2b700636ae1edb6463f3fa`
-- `p-c8a7e12744034f1ec91fbddd`
-- `p-58b4dce8cc2cf85e28d763aa`
-- `p-13b8b9ded7d34668387e1c95`
-- `p-68e44ae4e9f43234fe6e853a`
-- `p-b0a6ba76f957f7892c6a6625`
-- `p-19acc9ab8fd71973abbd74c4`
+- `p-12e1f92e80b38220d6ea8c34`
+- `p-20a39604ccef7961ddbcd6e7`
+- `p-3270f9fa1ed8e14886d51740`
+- `p-b8856bd2f1a53bcc62c0635f`
+- `p-6149d2ff2fb486735b6ede00`
+- `p-dc80abac70e540e6898946e5`
+- `p-dde053f5f13e09863228627c`
+- `p-a746616cc4b06b106965a27a`
+- `p-f8a4498b7bca8b3d441ee766`
+- `p-f77970407ea4fa927b94b508`
+- `p-341cd21b4a2c06fe6aa81cbe`
+- `p-21c861d198262303ded88619`
+- `p-d187c5c1e6a563da3de7ff79`
+- `p-9964a4b207a237e3ebf9a09c`
+- `p-a8a1f241ea4e1eaf65694e5b`
+- `p-d3ae3179ffdec0c3a4e1bc4f`
+- `p-f36273ff1c489b5c5036ddc4`
+- `p-4ce3416b6d09ea3be4a3b326`
+- `p-d4726f103123bd1da793d0b6`
+- `p-240e744ff41079976545a378`
 
-## rq-20acce0ad1b03feb7200028c4c6cf4fd
+## rq-9c26798ab1b2e045690af705ef3b32a9
 
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
+- Passages: 20; candidate signals: 33
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-42b2a7f8bb2db9d4f3b4853d`
-- `p-ec10b6a0f0352aa2999833c8`
-- `p-046afba0c74c321db76607c3`
-- `p-a989da7e4052fc318a12808a`
-- `p-b8b4595c46c4c2fb76c1c45d`
-- `p-eaf68584bc234ec5ed18d85e`
-- `p-af269e5c239c1adb9258de7c`
-- `p-a827a57ce2899edc1159ce29`
-- `p-1bab4674a004290090372192`
-- `p-f45f4ef09d5c497286eba856`
-- `p-6161a1305dba7e163c43d958`
-- `p-a7f2304167577524e2a725f1`
-- `p-148d7029137d85d5a45638b6`
-- `p-2114e9176c77eb839bedd828`
-- `p-fc4c989a3674b24f568e2f62`
-- `p-10e61dc8874fb38c23c71fdc`
-- `p-dd4812f789592d1e852de70e`
-- `p-9f702170cb1695d836503f24`
-- `p-e42f62c7c1a6dc669665b33a`
-- `p-74383eb5ac3cdd93bdb7e630`
+- `p-e4d9bd7e2c655d70ad30c1d7`
+- `p-494aa44ddf699bfbdf91b9bd`
+- `p-b8a1d4595c81f9e5229aa6db`
+- `p-a589aa67e012531236e984ab`
+- `p-0b01cc0926f46c8782f42566`
+- `p-0672967e70c8bfa4f3db636b`
+- `p-bdd21774571fd17ab474da53`
+- `p-415b4264dc66624d3d2c2580`
+- `p-f2a38b7c8911a652b1185af3`
+- `p-e74c3fd4b5348c9c5dedc6e4`
+- `p-556eacb58084f0a07535824c`
+- `p-06ecb33860cd5dff2aa6a0fd`
+- `p-c9556c17a4c50b5e0f3a906f`
+- `p-4ad2dca9d8877db0c8c01974`
+- `p-c44262d395d60ef144206f93`
+- `p-8180936a41879e0fe3bf2a55`
+- `p-3da00edcf13412b7c76d5f12`
+- `p-697a9dddf5ec9b4132bf6658`
+- `p-c06afc614f96b8d43b69b968`
+- `p-112af00335ee1e03b1973741`
 
-## rq-53f09861f2acd4a6407c25cd0f0c6814
+## rq-926a5c857d08df18f220d5ccffc43c99
 
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 59
+- Passages: 20; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8ae4fc171765942d817ac843`
-- `p-b7f777f4a8db626eb89f1312`
-- `p-af45bfbf6d5bbd9f73e6d3b7`
-- `p-504e2dae91004f01e5adddd9`
-- `p-b9635c51e8c27529e65dd761`
-- `p-b0126f03d40d36d40cf8fee6`
-- `p-968ba660e2a39a612753c83a`
-- `p-f0d5de068e50a03e263378a1`
-- `p-524772df39d7b444ce62372b`
-- `p-26407c6e5db0b3595fd06472`
-- `p-e51818d51796b0024ab1e6b2`
-- `p-2307dd07f52adb5862e45ac8`
-- `p-f3694bf9ecf111af2d720373`
-- `p-15ebe0dedb8a1f08f06ed47e`
-- `p-99746c12790fad7c05882a57`
-- `p-47a731505c14a68406a3e7de`
-- `p-89870552a858d8170c41b87f`
-- `p-6eea6c3574b6c44da0704e28`
-- `p-7dc884847b87a54c66312e24`
-- `p-cb159b5acb9a384a5c9e8007`
+- `p-852e213b4320431a2a2c5944`
+- `p-43105324c0c3d02e683aa685`
+- `p-b482741b3596f510b7a076f1`
+- `p-a6fb88557957a66ebcd5b192`
+- `p-19d18b624f06790c5e5334c1`
+- `p-86d7bf2226406e8feff18774`
+- `p-557e916dd3e0383de1ad250e`
+- `p-efc6b6e86579bd571d4d21ea`
+- `p-454c2c71d9015c84d367164f`
+- `p-0159236c57124933ce3c5d94`
+- `p-b205eab323486e0574e55d61`
+- `p-5827df30e507817e7d6a4213`
+- `p-1eb63a98e9e62e2210055438`
+- `p-5f1b8d35fb95a29a7a3c5b52`
+- `p-d941d9e77a45446330edd96f`
+- `p-d47c80ee58af63e8a09ab342`
+- `p-a1908d6371a1663cb4aa520f`
+- `p-ee3d226854b1345773a230f9`
+- `p-a023018d258eeea48c786b18`
+- `p-8a0df3af80a7d63b1285fb5a`
 
-## rq-1a9432260382de5dad2b0842548380e5
+## rq-6978f2f6c4457387fe1fc8ac7abaeed4
 
-- Source: [kb-wib-92-justel-amendments-table](../generated/sources/kb-wib-92-justel-amendments-table.md)
-- Archived SHA-256: `80bdb972939314fab2a28b4a5f56975c14558ef641cc5c28b5032696987acfb4`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Passages: 20; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c8a79fde769f191642c68a27`
-- `p-fa919441fe5c99f96d184417`
-- `p-595b213a5e737fa9fe8d78c0`
-- `p-746803d4258d937c5f0ddf25`
-- `p-876dea09a8d98a04cf496d3b`
-- `p-9f89c1c39cc122e616333d08`
-- `p-fd61131f5be87a839b5d05c2`
-- `p-5f9ff3f24ea306772f062d93`
-- `p-1619eb2763c39ac0a72e6402`
-- `p-71eb5344318ca3e63e7b2dae`
-- `p-30396d8e9d39e6886f97e1e6`
-- `p-a44c98dc9c7d2b72860c573d`
-- `p-b2f752963f4944c0e723deed`
-- `p-004145ccd1d507264cf2e9f5`
-- `p-84b2b9053c75ac8d011ca40b`
-- `p-1a47a6914cf923bc1817dab8`
-- `p-cb6e3b5a013feeef975be606`
-- `p-2d49e406fa290ff129255257`
-- `p-429bac1a63e6bb3077fc6d24`
-- `p-2f9284a0d5a11edea4baa482`
+- `p-2a3690b7d56b175417f7f4c1`
+- `p-138b7e22e7155a32cdb472a1`
+- `p-7cd91519e834039d850210c1`
+- `p-3c6d65b8040fe49c9f8755e1`
+- `p-4d99218a0a9da99147945121`
+- `p-6065825b37178c1bafbb6a91`
+- `p-ec9a2bf62cc174defb7d7ba7`
+- `p-d4d4de27c5f1ed815e41a460`
+- `p-a9868b6a55a93609c886892a`
+- `p-aff746bfeeb61249a36c0757`
+- `p-d3458e4b33b9d2c17f87b301`
+- `p-57d277d165d6177de71b320b`
+- `p-13232ad58f346a03cd5ff5f9`
+- `p-162e6eb933f0e33f29b108e8`
+- `p-d7698fce834dd9cdeffb6fb0`
+- `p-c06f2da37d098c7ede936fe1`
+- `p-bc2110dce209c20b774cdd84`
+- `p-314ed09b0fbfde2283b16a05`
+- `p-31a973c9e72e40d9ca31fcf4`
+- `p-e4e4de651e7377a5162a3857`

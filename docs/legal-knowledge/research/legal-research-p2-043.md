@@ -2,12 +2,58 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-8efd0c5ed9f3872f345a310b`
+Batch identity: `rb-4627f217ddc614f376547ed9`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-a0fda74320aba27214508eba235d1bf6
+
+- Source: [pc124-training-cao-2021-binding-royal-decree-2022-10-07](../generated/sources/pc124-training-cao-2021-binding-royal-decree-2022-10-07.md)
+- Archived SHA-256: `0d195f7886967e61d8bf1fd452b47132a55620f6b4351349479d3dd03138ce22`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 6
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ade1375acb9ca640cdf41fbf`
+- `p-1e267c82eba7f15ff45852ea`
+
+## rq-8e7f7b74b9d301ac09ebaa4fed0ab6d7
+
+- Source: [pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr](../generated/sources/pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr.md)
+- Archived SHA-256: `20196bdb48038f7d9aca90f17327d200f0d6d12f66b0b6a1b6b98a456ebd1335`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4f9ceb7d7b29bcd9e181248b`
+- `p-5e32ad63c8000ce119bdbae5`
+
+## rq-0ffca0db463365cd586de7364b304cdd
+
+- Source: [pc124-travel-cao-binding-2015-04-10](../generated/sources/pc124-travel-cao-binding-2015-04-10.md)
+- Archived SHA-256: `72959300bfb81bbe769dae884f3a07e042effca52713441a4cd4575a57480329`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 5
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-67b327980df3f5b98664e477`
+
+## rq-29cf19e8b738a373e11b90552b56107c
+
+- Source: [pc124-wage-supplements-cao-binding-2015-04-10](../generated/sources/pc124-wage-supplements-cao-binding-2015-04-10.md)
+- Archived SHA-256: `9af05ca8863ffb8a9d5c87dd47455e8e3f894d3dbc41d49217a751df7939465f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 5
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3a06133e552139c674bdb00f`
 
 ## rq-6de8ca637a89583584494c18e67324b9
 
@@ -42,6 +88,17 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-d5a322884fb004722f7e3360`
 
+## rq-e6a2076404fc208ea8ff5fdec162be4c
+
+- Source: [pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25](../generated/sources/pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25.md)
+- Archived SHA-256: `7dd3385bfaa0f2dbb763c94ee2411bbb6fd4252f5bf94580b5297084fd0cdc80`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 6
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-70c34d53e1085a923e1f6011`
+
 ## rq-911a22f8d10c2cbc45acca7b4a06ee7c
 
 - Source: [pc14901-cao-2022-03-30-transport-costs](../generated/sources/pc14901-cao-2022-03-30-transport-costs.md)
@@ -63,60 +120,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-e6761bfc064515644c62aa53`
-
-## rq-6dda92dc158db8489fdcd7559a6db03f
-
-- Source: [pc200-cao-2016-06-09-eco-cheques](../generated/sources/pc200-cao-2016-06-09-eco-cheques.md)
-- Archived SHA-256: `ee0f07e40353c8e95380cd4c4a06d1cb90bbfb1bb0e3841717d067cf986fabfd`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 2; candidate signals: 7
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3b1cdb2f7947869cd0807250`
-- `p-34d9ba5fd49171cf5ff623a9`
-
-## rq-a47217f727e0d3f8b8007a82a5448ab7
-
-- Source: [pc200-cao-2022-12-08-construction-pension-organiser](../generated/sources/pc200-cao-2022-12-08-construction-pension-organiser.md)
-- Archived SHA-256: `c72103d0c61f7917ee40ba624aeab22e6bcfa926bfa2208914ca437b6cb155c6`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-70e34156f21b50fd60842987`
-
-## rq-95237340378fa6d3094f3a97aa13d75f
-
-- Source: [pc200-cao-2022-12-08-construction-white-collar-pension](../generated/sources/pc200-cao-2022-12-08-construction-white-collar-pension.md)
-- Archived SHA-256: `b278db3f7ad5d0c124d64394b7d4f31051d97ee3ff4baf118babd2da1aa0a781`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-29c7e1587deea41870715254`
-
-## rq-6f0c090cdb235e48d12eabb01a1273fc
-
-- Source: [pc200-cao-2023-09-14-construction-white-collar-pension](../generated/sources/pc200-cao-2023-09-14-construction-white-collar-pension.md)
-- Archived SHA-256: `c3aef1bfe2871ee29c8f9d3c89a57d53d386804789ed5cc8cc567035db2f13d2`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4331bbf190dc4d49381f8be6`
-
-## rq-789e52f28344ff4b38a8c59990a5437c
-
-- Source: [pc200-cao-2025-03-13-construction-white-collar-pension](../generated/sources/pc200-cao-2025-03-13-construction-white-collar-pension.md)
-- Archived SHA-256: `bf182809f97efc3bf3edfff83b3e47e80dde1476a41b457d66b747aae6df2c59`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 2; candidate signals: 8
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bf0ba4ea64ecc7ede3788ab2`
-- `p-a5726cb94a35b027fc51e939`

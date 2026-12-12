@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-190a0126672f6a5edaf7f8f1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-190a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "062244c14d93f822b088a5c086abf0211d1f72c5",
+  "startedAt": "2026-12-10T21:04:13Z",
+  "completedAt": "2026-12-10T21:09:00Z",
+  "assigned": [
+    "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95",
+    "lk-142d8f47-64ae-4bfb-ba61-ba39c15c7cc7",
+    "lk-24408323-d8ea-4863-bf50-2b201af34679",
+    "lk-3809a75d-2e02-474e-baf9-ac8efc4d44db"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95",
+      "inputSha256": "6440e997e76bdd6c63bfcdde420fcafbfdeeee7cd6fc0f154ac03fe9f3773534",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[reviewer a, f1] Title III.1 of the Code, which contains arts. III.1-60 and III.1-61, applies to places of work in buildings of the undertaking and other places on its grounds and does not apply to temporary or mobile construction sites (art. III.1-1, second paragraph, 2, p-aa0e03bae59da47b0a11d80b). The title states the duty without that limit, and the actor's 'for its own premises' cites no evidence. On sites a different rule applies: royal decree of 25 January 2001, annex III part A point 15 (rest areas or accommodation where the nature of the work, the number of workers or the remoteness of the site requires it; otherwise other facilities for breaks).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a scope condition citing p-aa0e03bae59da47b0a11d80b: applies to workplaces in the undertaking's buildings and on its grounds, not to temporary or mobile construction sites. Put the same limit in the title. Leave the site rule (royal decree of 25 January 2001, annex III part A point 15) to a separate proposition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived art. III.1-1 (p-aa0e03bae59da47b0a11d80b): Title III.1 applies to workplaces in the buildings of the undertaking and other places on its grounds, and its second paragraph, 2°, excludes 'tijdelijke of mobiele bouwplaatsen'. Added e11 to e13 (verbatim), put the limit in title and actor, added an exception stating the site exclusion, and a DEPENDS_ON edge to the existing scope record lk-b2553af0-3f68-4794-866f-93dfe1c73d4d. The site rest-room rule (royal decree of 25 January 2001, archived as royal-decree-2001-01-25, annex III part A item 15) is already stated in lk-1a51d9e2-a924-4674-b52f-c5aa91d724a1 and is pointed to, not restated; no edge type fits a parallel rule, so none was added.",
+          "resolutionEvidence": [
+            "p-aa0e03bae59da47b0a11d80b",
+            "e11",
+            "e12",
+            "e13",
+            "p-1acbc3dbaac192f185b169d8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[reviewer b, f1] Art. III.1-1 (p-aa0e03bae59da47b0a11d80b) limits Title III.1 to workplaces in the buildings of the undertaking and other places on its premises, and its second paragraph, 2°, excludes temporary or mobile construction sites. The title states the rest-room duty without this limit; the actor 'for its own premises' and the relevance note hint at it but no evidence supports them and the construction-site exclusion is never stated. For a construction company this is the decisive scope point: arts. III.1-60 and III.1-61 cover its offices, depots and workshops, not its sites, whose welfare facilities fall under the royal decree of 25 January 2001.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite art. III.1-1 (both paragraphs) as evidence; state in title and scope that the duty applies to workplaces in the employer's buildings and on its premises and does not apply to temporary or mobile construction sites; point to the construction-sites royal decree for site facilities as unread.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same defect as reviewer a's f1, confirmed against p-aa0e03bae59da47b0a11d80b; resolved by the same edit (title, actor, exception with e11 to e13, DEPENDS_ON lk-b2553af0-3f68-4794-866f-93dfe1c73d4d). The royal decree of 25 January 2001 is archived (royal-decree-2001-01-25), contrary to this review's unread-source note; its annex III part A item 15 is stated in lk-1a51d9e2-a924-4674-b52f-c5aa91d724a1, linked by ID in the exception.",
+          "resolutionEvidence": [
+            "p-aa0e03bae59da47b0a11d80b",
+            "e11",
+            "e12",
+            "e13",
+            "p-1acbc3dbaac192f185b169d8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[reviewer b, f2] The title's list omits the seventh case, where the competent prevention adviser and the Committee consider a rest room necessary (in the conditions as e9).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add 'or the prevention adviser and the Committee consider it necessary' to the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa1f56790a630683192bb86e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baca40cafc8fd46cd00d1c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. III.1-1 scope; now cited as e11 to e13."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "notes": "Added the Title III.1 scope and the temporary or mobile construction site exclusion; linked lk-b2553af0 (DEPENDS_ON) and pointed to lk-1a51d9e2 for site rest rooms. Formal review set to null.",
+      "outputSha256": "1dcfe6f7b9c4715c6a874697d991fb8f5d709e3f23062be1414fddf28c2b93f9",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-142d8f47-64ae-4bfb-ba61-ba39c15c7cc7",
+      "inputSha256": "68bae1da0e199abe6c2b524ecaf7c4190cb8403687b54425070e3a1e7ae9b8e8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[reviewer a, f1] Art. X.2-11 par. 2 first sentence makes the person in charge of reception perform the tasks of art. I.2-11, second paragraph, 9 (p-3fc67eed0a3aa60eeebd906a): organise the reception of the starting worker, designate an experienced worker to accompany him, and sign under his own name a document showing that the information and instructions were given. The proposition only says the workstation sheet or a register may serve as that document and its limitation says art. I.2-11 was not read, although it is in the same archived source.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add to the action: the reception person organises the reception, designates an experienced worker to accompany the agency worker and signs a document under his name that the information and instructions were given (art. I.2-11, second paragraph, 9, cited from p-3fc67eed0a3aa60eeebd906a); keep the workstation sheet or register as the permitted form of that document; drop 'Art. I.2-11 was not read' from the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added with the MAJOR finding of reviewer b: the reception tasks of art. I.2-11, second paragraph, 9° are now in title and action with verbatim evidence e15 to e19 and a DEPENDS_ON link to lk-2ea41258-8fb8-4e69-b647-d80d6cc4888e; the 'I.2-11 not read' limitation was replaced."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[reviewer b, f1] Art. X.2-11 § 2, first paragraph, makes the person charged with the reception perform the tasks of art. I.2-11, second paragraph, 9°. That archived provision (p-3fc67eed0a3aa60eeebd906a) requires organising the reception of each new worker, designating an experienced worker to accompany him, and having the designated line member sign under his name a document showing that the necessary information and instructions were given. The proposition omits this duty, cites only the second paragraph of § 2 (the workstation sheet or register may serve as that document) and states in its limitations that art. I.2-11 was not read although it is archived. A reader, or a Flie onboarding checklist built on it, would miss the mentor designation and the signed reception document, which are the core of the agency-worker reception record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add an evidence quote from X.2-11 § 2 first paragraph ('De persoon belast met het onthaal bedoeld in § 1, oefent de taken uit bedoeld in artikel I.2-11, tweede lid, 9') and from art. I.2-11, second paragraph, 9° (p-3fc67eed0a3aa60eeebd906a); add to the action and title that the reception person organises the reception, designates an experienced worker to accompany the agency worker and signs under his name a document showing the information and instructions were given, for which the workstation sheet or a register with its identification number may serve; drop the 'I.2-11 not read' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. X.2-11 § 2 first paragraph (p-f40b2c7d1a27abe42b5ffefe) makes the reception person perform the tasks of art. I.2-11, second paragraph, 9°, which (p-3fc67eed0a3aa60eeebd906a) are to organise the reception of each starting worker, designate an experienced worker to accompany him, and have the designated line member sign under his name a document that the necessary information and instructions were given. Added quotes e15 and e16 (X.2-11 § 2) and e17 to e19 (I.2-11, 9°), stated the duty in title and action, kept the workstation sheet or register as the permitted form of that document, replaced the 'I.2-11 not read' limitation, and linked the existing I.2-11 record lk-2ea41258-8fb8-4e69-b647-d80d6cc4888e with DEPENDS_ON.",
+          "resolutionEvidence": [
+            "p-f40b2c7d1a27abe42b5ffefe",
+            "p-3fc67eed0a3aa60eeebd906a",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f2] The workstation-sheet clause is an alternative means of meeting the signed-document duty, not a condition of the reception obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move the clause into the action as the permitted form of the reception document once that document duty is stated."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f40b2c7d1a27abe42b5ffefe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04fca2c22aca0347d32e240c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96abc1599e236e48d373ee35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fc67eed0a3aa60eeebd906a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. I.2-11, second paragraph, 9°; now cited as e17 to e19."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "notes": "Added the X.2-11 § 2 / I.2-11 9° reception tasks; DEPENDS_ON lk-2ea41258. Formal review set to null.",
+      "outputSha256": "f37b6a6d619b39180782ac323bbfa770b9279dcd1c2bca13d92da2e5d680312f",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-24408323-d8ea-4863-bf50-2b201af34679",
+      "inputSha256": "8909ecf8f6e22f7b83aa3650054a253cb26b04e161824234d347ff6e1e2f6966",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[reviewer a, f1] The first-paragraph list of art. X.3-8 is introduced by 'zoals' (such as) and is illustrative; the title reads it as the definition of dangerous work ('may not do dangerous work: work beyond ...'). The action text keeps 'such as'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the title write 'may not do work considered dangerous, such as work beyond ...'.",
+          "resolutionNote": "Verified: art. X.3-8 first paragraph introduces the list with 'zoals' (e1). The title now reads 'may not do work considered dangerous, such as ...'."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[reviewer b, f1] The protected class 'jongeren op het werk' is defined in art. X.3-2, 1° (p-71df9f8316b0b7b1d33e37b7): a) persons aged 15 to 18 no longer subject to full-time compulsory schooling, but also, without an age limit, b) apprentices under a learning contract, c) persons in a training pathway, d) pupils or students whose programme includes work in the educational institution and e) student workers under a student employment contract. The proposition never states this definition; its title and the limitation ('a worker flagged as young') read as an age-under-18 test, while the ban applies to apprentices, trainees and student workers of any age unless the X.3-10 or X.3-11 conditions are met. For a construction company employing apprentices and summer student workers this changes who the prohibition covers.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite art. X.3-2, 1°, a) to e) and state in the actor/scope that 'young workers' means those five categories (only category a) is age-bounded, 15 to 18); adjust the Flie limitation so a warning keys on the category (apprentice, training pathway, pupil, student worker, or 15-18) rather than age alone.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived art. X.3-2, 1° (p-71df9f8316b0b7b1d33e37b7): 'jongere op het werk' covers a) persons aged 15 to 18 no longer in full-time compulsory schooling and, without an age bound, b) apprentices, c) persons working under a training-pathway agreement, d) pupils or students whose programme includes work in the educational institution and e) student workers under a student employment contract. Added the definition as a condition with verbatim quotes e17 to e22, cited it in actor and title, and changed the Flie limitation so a warning keys on the category, not age alone. No existing record states art. X.3-2, so nothing was linked.",
+          "resolutionEvidence": [
+            "p-71df9f8316b0b7b1d33e37b7",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[reviewer b, f2] The exception summary omits that X.3-10 § 1 also requires specific training, effective and supervised prevention measures and presence of an experienced worker, and that X.3-11 requires a matching field of study and prior advice of the Committee and the prevention adviser; it says 'under conditions' and defers to a separate proposition, which is acceptable but the cumulative nature (all conditions) should be stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15", "e16"],
+          "proposedCorrection": "State that each derogation requires all conditions of the article cumulatively and link the separate proposition with an EXCEPTION_TO edge."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99eee061294d1ca3cbfbc025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756750023d19028d94712db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62176f84d4d93e814357c1a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c802d3517209b09f3bb7fae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4e8f1464556d357cdbae32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-016aa41f3613553dd0a09e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71df9f8316b0b7b1d33e37b7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. X.3-2, 1° definitions; now cited as e17 to e22."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)",
+        "Codex annex X.3-1 points A, B and C (not in the archived consolidation)"
+      ],
+      "notes": "Added the art. X.3-2, 1° definition of young workers and fixed the title to 'such as'. Formal review set to null.",
+      "outputSha256": "d7c5bc2f4a81f9331b6a3dc70c88655323999186c6a48635c2df08d7bc194b52",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3809a75d-2e02-474e-baf9-ac8efc4d44db",
+      "inputSha256": "5a047026a66d128cf3bc04a58388e8695bfbcac8be8a67f86cb297096b854a07",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[reviewer a, f1] Art. II.7-30 sits in chapter IV of title II.7. Art. II.7-1, second paragraph (p-2b9d7dc4fecae0bc5a4a3273), derogates from art. I.1-3, 14: for chapters IV and V 'Comité' means only the Committee for Prevention and Protection at Work, not the trade-union delegation or the workers themselves. Such a Committee is set up in undertakings that usually employ on average at least 50 workers (Welfare Act art. 49, p-4ebbb5d030129a22cc5405a5). The proposition states no such condition, so the right could be read as extending to union delegates or workers in smaller construction companies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition with evidence from p-2b9d7dc4fecae0bc5a4a3273 and welfare-act-1996 p-4ebbb5d030129a22cc5405a5: applies only where a Committee for Prevention and Protection at Work exists (as a rule from an average of 50 workers); in chapter IV 'Comité' does not include the union delegation or the workers themselves.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. II.7-30 lies between the headings of chapter IV (end of art. II.7-20, p-6e66c3e0b31e0b50a42d6419) and chapter V (end of p-56a7bd86069e25e6b3262b4b); art. II.7-1, second paragraph (p-2b9d7dc4fecae0bc5a4a3273), gives 'Comité' in chapters IV and V the sole meaning of the Committee for Prevention and Protection at Work; Welfare Act art. 49 (p-4ebbb5d030129a22cc5405a5) sets up Committees in undertakings usually employing on average at least 50 workers. Added these as a condition with verbatim quotes e4 to e8, put 'where a Committee exists' in the title, and linked the existing records lk-f3e612b9-b0c5-49b1-858e-e7d5949f7853 (art. II.7-1) and lk-20cffc52-5887-45ff-84c7-ec9fce35f550 (art. 49 and following) with DEPENDS_ON.",
+          "resolutionEvidence": [
+            "p-2b9d7dc4fecae0bc5a4a3273",
+            "p-6e66c3e0b31e0b50a42d6419",
+            "p-56a7bd86069e25e6b3262b4b",
+            "p-4ebbb5d030129a22cc5405a5",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[reviewer a, f2] The text grants worker representatives a right and says the training may not be at their expense; it does not name the employer as the party who provides or pays. 'Employer, towards the worker representatives' and kind 'obligation' are an inference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "State in the actor that the text confers an entitlement on worker representatives and that the employer as provider or payer is the researcher's inference.",
+          "resolutionNote": "Verified: art. II.7-30 says the training 'mag niet te hunnen laste komen' (e3) and names no provider or payer. The actor is now the worker representatives as right-holders, stating that the text does not name who provides or pays; the action no longer names the employer."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56a7bd86069e25e6b3262b4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba6e255f775875324446db50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9fed3271e0d7cd79c67a88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. II.7-1, second paragraph; now cited as e4 and e5."
+        },
+        {
+          "passageId": "p-6e66c3e0b31e0b50a42d6419",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Chapter IV heading at the end of art. II.7-20; cited as e6."
+        },
+        {
+          "passageId": "p-4ebbb5d030129a22cc5405a5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Welfare Act art. 49, first paragraph; cited as e8."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "notes": "Added the Committee-existence condition (II.7-1 second paragraph; Welfare Act art. 49); actor no longer names a payer; DEPENDS_ON lk-f3e612b9 and lk-20cffc52. Formal review set to null.",
+      "outputSha256": "940307c285dff0912a349ccaf32803fef03cfd26671127b56d200f2181730482",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; the four records validate as PROPOSED (formal review set to null); warnings only for other propositions' version status"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6173 records, 67 edges: 0 errors, 0 warnings, 0 dependency cycles, 0 unresolved dependencies"
+    }
+  ],
+  "effort": {
+    "toolCalls": 31
+  }
+}

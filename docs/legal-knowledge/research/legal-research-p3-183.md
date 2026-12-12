@@ -2,12 +2,29 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-39fe87ef019323c151d53bf7`
+Batch identity: `rb-5e6813a054f7e86113b5f726`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-ac64f3db335fb4eabe2cf10714d53ad7
+
+- Source: [income-tax-code-art-275-3-historical](../generated/sources/income-tax-code-art-275-3-historical.md)
+- Archived SHA-256: `e74a138ef45bc16edb355d09072e4621eb7ca29a0a9fb9e547dbf045c546a073`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 10
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bd5b3acc4c8ff980584199e8`
+- `p-bbca1a2e89d666611c38e295`
+- `p-a2a9d75de0fe12fb5cbfd51c`
+- `p-88c44f07f14956b5a69589fc`
+- `p-ad9dd0e5a0a5c39c0f6e7726`
+- `p-69b2ffd77645b75b38b7e76e`
+- `p-8a0c005324efa1dec703d45d`
 
 ## rq-fc641c9e2d65ac5394e546e0db537eb1
 
@@ -164,19 +181,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-1825f06b350bcb309004ab4e`
 - `p-86f3c0c22245b785481e4feb`
 - `p-cb10397b1973297c16bbc7d8`
-
-## rq-38bc0e30b3c5413030e4222de6f6e2c6
-
-- Source: [income-tax-royal-decrees-amendment-2020-12-20](../generated/sources/income-tax-royal-decrees-amendment-2020-12-20.md)
-- Archived SHA-256: `a96b3eb4d59f3f4afd5777a518cd2b2ac73d6d1d04e576792e4f66c7468ae63f`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 25
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a8442c2af9939bc16ff600ff`
-- `p-62342cdc98f35799457a8bbe`
-- `p-bad2f1760b1ed12bca09374e`
-- `p-189e6c4b0ba35e4c2be549d4`
-- `p-3e08ee3fa81fa1af6f04b342`
-- `p-bfea791aea7e03b3575c4850`

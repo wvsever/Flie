@@ -2,12 +2,136 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-d92afbef631456dd183c1e99`
+Batch identity: `rb-6e82847420aecf62e1582b68`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-1148b0e0ae6cf2e1e7ac64912288f775
+
+- Source: [flemish-unnavigable-watercourses-act-1967-12-28](../generated/sources/flemish-unnavigable-watercourses-act-1967-12-28.md)
+- Archived SHA-256: `8fe7bd30128eb0eb74b6ede986e344bfbe832c9939ee6f250810961633d4c1c1`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c856586d945f8ef713e57586`
+
+## rq-d652152ffd4f3c8333f30a5eaea63671
+
+- Source: [flemish-vlarel-2010](../generated/sources/flemish-vlarel-2010.md)
+- Archived SHA-256: `a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 13; candidate signals: 38
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6cfbd1d08c63f1582938dc0e`
+- `p-b763979f8fcf7cadce20c558`
+- `p-89a556d0e142818de4f9f78a`
+- `p-c7d3ac9096b33a0337352352`
+- `p-6d6f679ca0fe8e38da1f7cb5`
+- `p-fad2579fffd694729967a731`
+- `p-18157feefac86414309b0b92`
+- `p-0a2062ec8963e4e0c5626f6e`
+- `p-45f06fc1e092a85c858ed4e5`
+- `p-32af783b4909785f1322ab00`
+- `p-22bcfafe5ee0b32b7c9ec273`
+- `p-10feb13475555b3adcffdb45`
+- `p-cdda0e62ad1fd1fad6b85136`
+
+## rq-a30ed59cdf5ca1d487dfe674442fea47
+
+- Source: [flemish-vlarem-chemical-waste-gas-decree-2025-09-12](../generated/sources/flemish-vlarem-chemical-waste-gas-decree-2025-09-12.md)
+- Archived SHA-256: `294ea5af7ff5a2a87904e07d84c8bc8b6f7b1a59bf75cd4fb97ba974c720ea8d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 68
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6fe9ca3cbfc43a00c4995741`
+- `p-4585b2b86e5d44b89735dc07`
+- `p-2559e887a82d6fbfca58530b`
+- `p-ed818b5841b814453e050f15`
+- `p-f0724e1edd3573ef22d760ae`
+- `p-95b9085aab546a5db5675eb9`
+- `p-1431e32abeed8782920315fc`
+- `p-c1376b6116be7b6dd8c1cda1`
+- `p-101ea126fd9cbccf1d51ee4a`
+- `p-43880df9754efa045be66ea0`
+- `p-1c394fce09f1aa56af7ac8d3`
+- `p-a36d06ca303bf75943011ba9`
+- `p-69bfcbe0bb1c37d826cfa676`
+- `p-1c79304429cd072a641f0a73`
+- `p-1c2c0ad22e8b5faa66fe568d`
+- `p-848843752a2646df6b9da5d8`
+- `p-288d9fcf8985f06ddcf1ac4b`
+- `p-6237d0b3d65d0d49117a53b3`
+- `p-ae429048d3bca958fe81ba4c`
+- `p-64b0547428742a8363f56476`
+
+## rq-ca57cc35be5a9a1a783e9a92ac581806
+
+- Source: [flemish-vlarem-chemical-waste-gas-decree-2025-09-12](../generated/sources/flemish-vlarem-chemical-waste-gas-decree-2025-09-12.md)
+- Archived SHA-256: `294ea5af7ff5a2a87904e07d84c8bc8b6f7b1a59bf75cd4fb97ba974c720ea8d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 62
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5165011ba924e6035be808c5`
+- `p-4ea8c67aed1481154bfb683e`
+- `p-360d579bd8ae173c76910e79`
+- `p-1df2249f3d17c510594942eb`
+- `p-7c4d7607a3a52f036bf98275`
+- `p-708a9e201f086998db30bc10`
+- `p-ed7dfb565f7d4b135e11930f`
+- `p-aa9ad682d81e89d1d6317170`
+- `p-0ec952961e27d1b77d83bdc1`
+- `p-1f74fb2b493e80e08ec05687`
+- `p-7e9a8843393ca93611e97341`
+- `p-ff75358824eb55f5de95854c`
+- `p-c4cb88ca63825f36b7bb0147`
+- `p-b2da8638f042adb1610a6953`
+- `p-dd1f2433d1d4582a749acd0d`
+- `p-63acaa3fa02891697b31a95a`
+- `p-ee2e202e734abad430a398db`
+- `p-c131f40b120a3460ae15be10`
+- `p-d1093c10c192a907aaa32606`
+- `p-cc924c26dbebcc5b73596788`
+
+## rq-cfff3b8bd5630ed72b8b853938dba3d5
+
+- Source: [flemish-vlarem-chemical-waste-gas-decree-2025-09-12](../generated/sources/flemish-vlarem-chemical-waste-gas-decree-2025-09-12.md)
+- Archived SHA-256: `294ea5af7ff5a2a87904e07d84c8bc8b6f7b1a59bf75cd4fb97ba974c720ea8d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-8642372e5388df917d58d1c4`
+- `p-43f22385d3b052db61de7a98`
+- `p-5951bcdf4ffc64506d3ba508`
+- `p-dba754656c836f07d051b4e6`
+- `p-6e7fa3da1f5a7f0288836d91`
+- `p-bef0267aff4dfb02a9340ac9`
+- `p-f015874de95cb852fc3c9c21`
+
+## rq-ada4497534cac300188596f66170c208
+
+- Source: [flemish-vlarem-corrections-amendment-decree-2009-04-24](../generated/sources/flemish-vlarem-corrections-amendment-decree-2009-04-24.md)
+- Archived SHA-256: `0ef7ec044679a3db4bf4543e93d8c968e97c601521d6fc00a84c350823fc8829`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 12
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e0a7433f6f0ef4a948d27d10`
+- `p-5de1a0ddc1dc2cd6c3d5007b`
+- `p-a6cf20bec852bcd4f7a67e6c`
 
 ## rq-c427dce9311b62a7a874bd76b907edde
 
@@ -94,158 +218,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-88af2bf7aeaa651a146eb15e`
 - `p-dc8f769931b7c97a7000ab8f`
-
-## rq-535b74a4a2d3b41adde1c18110110f42
-
-- Source: [flemish-vlarem-ii-art-1-1-2-2026-12-12](../generated/sources/flemish-vlarem-ii-art-1-1-2-2026-12-12.md)
-- Archived SHA-256: `a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-80da04585688284044519090`
-
-## rq-446993dbc87fdd33f726614fd618f556
-
-- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
-- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 42
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-490ff8f12d8072df80f2f079`
-- `p-79df2fb487c3115b01b4bfaa`
-- `p-77509f4462856a6926b09a7b`
-- `p-26ad60d74dbd7ca6ae1e6ca4`
-- `p-931263de3c69b2e211bc2ec8`
-- `p-e81301e0baa3690995a76f84`
-- `p-a1293bd1e30b64383287ea93`
-- `p-dfc7a55b7f62e4801379dea9`
-- `p-23236d40e9d7307961435a62`
-- `p-91f26ceb6923de09659fa5c6`
-- `p-b9fd49e2f053733c4645126a`
-- `p-edb347aec8a079612e272c1e`
-- `p-959066194ef9aa64ddae75d6`
-- `p-3b718d7f06297f85607ac145`
-- `p-5016735d5a47cc43eec4398f`
-- `p-c94c9b6c801978175c64e640`
-- `p-016fe43b563d3d97f4d857f8`
-- `p-7c1c21ec6f0a7810e6bd6128`
-- `p-88433f6ac4b1e287072e317f`
-- `p-c5f92c377e4bce39bac02874`
-
-## rq-f338cbcc9e406933023f50e92c2fe03c
-
-- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
-- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-47dbe4336e45d7bb8e40b1b8`
-- `p-ab9ee6f206905ef8b0064a34`
-- `p-3d26a55d60f10e9513b945de`
-- `p-0546b152178c43fb3a09035d`
-- `p-a63e4037518fbdd6328f33ad`
-- `p-a1aba912240feaf93f90dab4`
-- `p-aa86bfde42c300ab43651de0`
-- `p-c0281490733066b8d55979dd`
-- `p-13a9d5800e489a46eb9449a5`
-- `p-c65609ef57fde502857d5ee8`
-- `p-20060ae41e0cc7efd923a122`
-- `p-db2c9b927caf414ce387b8ec`
-- `p-be209cf65a64444eff5c5265`
-- `p-7ab936f796cafa7a374ef831`
-- `p-89f9a28d56f6ce7457dce19b`
-- `p-dabcdee793d41982e3128541`
-- `p-da1caed00b7c887a76e490b9`
-- `p-2079da207a76ccb78f3fd227`
-- `p-ee25a13651fc4d39febf7331`
-- `p-db87d020ac864ae1477479ab`
-
-## rq-32d1be67e062329693c14835b04f8f16
-
-- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
-- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 66
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2da1c301c01de13497d9303b`
-- `p-400f8fffdb36394fc8ac74e5`
-- `p-78511419a9dbd74ac48d1099`
-- `p-66bc20b68b149a309d290386`
-- `p-cd6abbb9d095887331403a86`
-- `p-c6cb61c3d8a56568f8077923`
-- `p-b15fafe29863e4b7dd39697b`
-- `p-139ec01cea692565a6848a43`
-- `p-3f2f751a4c597e3a22dec7cc`
-- `p-cf2baee73d1a02c77d76566b`
-- `p-ec128b4d1a2a2bf2d9381ca2`
-- `p-ab5fbd19d7a9467d095a41d7`
-- `p-24209958e3dadb4b58ea7aa5`
-- `p-dc05eb2e85a9f2ac1bcb8e7e`
-- `p-d25b0058551da84332f732f0`
-- `p-09dc92dad647882aad95cb1d`
-- `p-5a8f22954ef40a84da48cfbe`
-- `p-e65231baa71ce43740c146a3`
-- `p-e3b3dda2f597c035904684d8`
-- `p-7be0e15e83b0b9be928f1279`
-
-## rq-f92f5f8ceacbf963d3d2b5d2e03cf5d6
-
-- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
-- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 63
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-014f23c786addc7d8d8cacbb`
-- `p-18ab9bdbccd578649e571798`
-- `p-f1906c7a907934b196e4528a`
-- `p-581368d141f475faab77ec04`
-- `p-0e8e6733a91196ac500040e8`
-- `p-0617af40af9c5dd25e29d24b`
-- `p-e6f34617278973af41267b6e`
-- `p-db10996a4e7b4cd5de689427`
-- `p-aa829dcda331e933df5b166d`
-- `p-3abe0b56974e944bc18223ab`
-- `p-40967a9d1a02bd8d28ec82c6`
-- `p-9da2067337226fb943765f80`
-- `p-f2afc80009b1d5515ef908c2`
-- `p-dd965c862c8cd177c9fd5a5c`
-- `p-390e896821a3024f2e51c8ad`
-- `p-d5951033ea66546cdfc503b3`
-- `p-8903d3868dfba397c141cf4b`
-- `p-3d627758f2c413f1b3ece75c`
-- `p-d1829c439975d0eb2ea0e582`
-- `p-034f7bdaf524824c8359d77b`
-
-## rq-7688604dbdba53dfeb96ef871ea1ab27
-
-- Source: [flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01](../generated/sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md)
-- Archived SHA-256: `2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 34
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-beedfee72dbd1deae376dcfc`
-- `p-516a1bcc9248effe18d9de5e`
-- `p-ac28ae0df78bfca7163d4cd1`
-- `p-dddbcca248128e1c23532fbe`
-- `p-a59478ae5af85e992e4151c5`
-- `p-05130386804cfc4eac28da1d`
-- `p-02e49d3263ad2bafba30f754`
-- `p-0bcda4956a1a34d9d80696de`
-- `p-da7e696f35812fab0cf89c68`
-- `p-b0a2bdf692f8a67084be9d1c`
-- `p-41ebb8d8643b5893f6cb1dfe`
-- `p-963b62462f8c6713b9f4aa8b`
-- `p-212f0891d9f937b8b1c0cbd5`
-- `p-59b06e74dbfee9427c9cc544`

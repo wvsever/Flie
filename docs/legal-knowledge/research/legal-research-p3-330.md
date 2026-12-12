@@ -2,172 +2,291 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-469f9c2c878647ed02565fe7`
-Packages: 6. Research priority: Article references.
+Batch identity: `rb-bb7b4164ae675fda103c633a`
+Packages: 10. Research priority: Article references.
 
 Product relevance: Other sources not yet mapped to a relevance group.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-38a1d7083dd48aca80f1e22f39f24746
+## rq-ae7b77fd342dee4ff9152662bc5bb0ea
 
-- Source: [social-criminal-law-amendment-act-2026-03-16](../generated/sources/social-criminal-law-amendment-act-2026-03-16.md)
-- Archived SHA-256: `de75f37210492bbc6b2c91e949aeb5b545bc41e78b700d35f121ea631df7c1ff`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
+- Passages: 20; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8d8d7bd5e6ccbb30f2058246`
-- `p-18a1a727d05ac55d16b1ce48`
-- `p-b2731fff62c8492e0e3f26fc`
-- `p-07b3a762c23c2e7c1a27f6f9`
-- `p-013860e906d2c5eecef3b4ff`
-- `p-49cad5bd26b6948908e6c01d`
-- `p-851083fa9783bc1c01510b87`
-- `p-6af8935ed7e2db9320352f0e`
-- `p-9aceba0565c50523349f1aec`
-- `p-5914a66e502a7134388b09ac`
-- `p-c5d5cfd0758a573963a998bf`
-- `p-2af3c7ea6c46fcd72dd5ed20`
-- `p-e9467e1de1ea85002bd0ece6`
-- `p-753de218e59622f1c776f03d`
-- `p-90a81e360724e63a4962d401`
-- `p-2f17b789d5352c0574d01abe`
-- `p-b831e88e28ad3a34071b6aed`
-- `p-437abbb77f57516af55968ae`
-- `p-b004f3a3fbaf8e39f029f05f`
-- `p-ed98aa5261ec7b0cf8126fc3`
+- `p-3396f45ee768f81ca429df66`
+- `p-db7b6d3620bf2b868de87875`
+- `p-f8c99ed84dbfdf2062e42c2c`
+- `p-97b76e30b812435df78c8a52`
+- `p-469e4add317474875f20e3d4`
+- `p-16ea9c9ac5ac781045a2c3c4`
+- `p-edd4c503327af21c3670e1cc`
+- `p-0ad2cc5aaa99b94813a67e4e`
+- `p-ae560722b11d2499069f98b0`
+- `p-eb953fdf51967e1aa5456b79`
+- `p-0b9692e212f150ba4af75bf4`
+- `p-5f2c52e57f7feb756b92b776`
+- `p-506c647685809d913938adb3`
+- `p-27a66a1097de101abee71a86`
+- `p-464f9b5887ee161d5de3790a`
+- `p-3e5fc2c7a2713bf728c5150f`
+- `p-53622cde9c4d897c47b87676`
+- `p-287f916c0345155b95204d85`
+- `p-45c42ca8d513ec8633eccb8f`
+- `p-d038443aed32c88750f33ed8`
 
-## rq-918bbbc5b0f52efd3f065153c7e99e82
+## rq-73784ee3b2799db169ed770521a03f82
 
-- Source: [social-criminal-law-amendment-act-2026-03-16](../generated/sources/social-criminal-law-amendment-act-2026-03-16.md)
-- Archived SHA-256: `de75f37210492bbc6b2c91e949aeb5b545bc41e78b700d35f121ea631df7c1ff`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 56
+- Passages: 20; candidate signals: 77
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e07f2899cabd1f5e6d61b3d7`
-- `p-afc8e8b815b9bd98eeb315cd`
-- `p-618ece19013b490e5bd98dae`
-- `p-a14dd165bc641f6f352306fe`
-- `p-7c5976018b4c55ba33f633f8`
-- `p-2942266b46c1b8ee239f9f53`
-- `p-5e91d9e9044121b8a18ee3fa`
-- `p-77d9dbf6581a389801c339c1`
-- `p-5ed616d21d3cf9c0e780426d`
-- `p-f4811a4c5cfef356930d93b3`
-- `p-234ba989cb0cc89c608d26d7`
-- `p-3fc68ac9d623483b5cee2606`
-- `p-0daacfaa54145b930de7793d`
-- `p-fa7921c5f455aea268ba0b80`
-- `p-39214f4ce5d3dc2c9d1b6070`
-- `p-46346e63fbd49c562fd91528`
-- `p-5172ece5c09a182672f1c236`
-- `p-d32613949e99a246b2dce5e0`
-- `p-86b955e0403ba989e51f627b`
-- `p-007d0bb93406169d425bc870`
+- `p-f62863e2e6d2c9fda957f9a0`
+- `p-37515e371568a485dff34ef7`
+- `p-546b9659a212d73b3b454f0e`
+- `p-292b1b027c1e807ca50d30d1`
+- `p-f7d415a31da6fd8b03c1d0d8`
+- `p-99eb7933cd323855accffc13`
+- `p-2057563a86368b3a13ea12a8`
+- `p-2d6863d72e1d941097c465ef`
+- `p-ccb631457587f67ad1fabab2`
+- `p-c5b2496b221a81a0c42e5ebc`
+- `p-9baf7da49cd6ad8f167dcaaf`
+- `p-630629a26bcabcb340ff6a40`
+- `p-ae005cf336020f7b4e3c1706`
+- `p-fa3abac18f4bf4c712df0b2d`
+- `p-4c13676d4bf0944a73648f6c`
+- `p-7e7d1ddc4416f6d1d5110933`
+- `p-117c75f73e8b48bbbea5f728`
+- `p-ca4ec24bfeb1192d75373531`
+- `p-b2e972129d8b39e6cb81b332`
+- `p-452f8961112081647be3247f`
 
-## rq-46cdaf591de9389d1ce5529144b9659a
+## rq-867bd5b4b65a0d379df6273b3681ab96
 
-- Source: [social-criminal-law-amendment-act-2026-03-16](../generated/sources/social-criminal-law-amendment-act-2026-03-16.md)
-- Archived SHA-256: `de75f37210492bbc6b2c91e949aeb5b545bc41e78b700d35f121ea631df7c1ff`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
+- Passages: 20; candidate signals: 58
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-160c17ddca99155a98005585`
-- `p-a6c7165a56aea8639121a0f1`
-- `p-3dc249a2725f0d541799a702`
-- `p-16f7053000cdd5533d811b5a`
-- `p-cc6ffa439cfaae183858cf48`
-- `p-ed5bf033f5ebd46be3a66ce1`
-- `p-6adec1885760e98bef09eee3`
-- `p-efcd15cb98867f58d736e70e`
-- `p-2cd7f9297992b866c9fef022`
-- `p-1eca95297f4906c57f661c59`
-- `p-9d1f085b55f2b36ec864f48d`
-- `p-c5d23bf74e6e8925538cf783`
-- `p-8bb1ae68f32497d577089c1f`
-- `p-933a10e8bbcdb4090f8e6f6f`
-- `p-0078c0d8095545cf930bace6`
-- `p-48423ee7dc40c11fc523bd76`
-- `p-eb96e2efd107fd472581d309`
-- `p-30f7408518c075f230eb2b24`
-- `p-7718f8c9c18de88e0b38507e`
-- `p-7dc71b1cc1831547e73bfbe0`
+- `p-872465af983182d954ac9225`
+- `p-2ba088535f1c6ccd39451500`
+- `p-bc43c2976bf02906f30993af`
+- `p-bcdf98316ee4c11bb3a5160f`
+- `p-24b63c0257a769f3638f88ba`
+- `p-c579236f9a4d147490503998`
+- `p-212f9c28a0874552827a7e8c`
+- `p-d84ad06c58054688496c17a6`
+- `p-e07a0697f5d379cd69120fa7`
+- `p-0bfed473ec8199db7d2d52d2`
+- `p-1602818cf4a1483975a8ac4b`
+- `p-54e445d7f7fb25fe7c6fce77`
+- `p-a8f94e331381842eddd6ef03`
+- `p-a632fe23d84769e705f3f8c3`
+- `p-2533ca3ef2f74ffe34cdb85c`
+- `p-93f00c339c7fa0c92bc96f78`
+- `p-21c62f4eeb6798796ffaf790`
+- `p-9c7dbb85a8ba53d385d53669`
+- `p-ad4cdba4a056a6d359eba579`
+- `p-feeb6bf77b3f10c91647ba37`
 
-## rq-390392b6a4970223076d2da5f3c6ed04
+## rq-a795a9558adb442222361a032baad8b5
 
-- Source: [social-criminal-law-amendment-act-2026-03-16](../generated/sources/social-criminal-law-amendment-act-2026-03-16.md)
-- Archived SHA-256: `de75f37210492bbc6b2c91e949aeb5b545bc41e78b700d35f121ea631df7c1ff`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 11
+- Passages: 20; candidate signals: 78
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-44befc4c0baa93133152845c`
-- `p-fe518561b9b366156288bdec`
-- `p-5e7e1850bf7d548cee05140b`
-- `p-b6b3771e06703926feb5c48b`
-- `p-439bc5a4d1330db3b847801d`
+- `p-7fcbeefc3d5df0a13f3c25be`
+- `p-5f39a3072f3eab91d09662c0`
+- `p-6232b448135ccd1b1076b0c2`
+- `p-e261a3ae1f6187f482b61041`
+- `p-11a4853d16c1b6d53ba45036`
+- `p-c327fa8b716eb197dec6cef1`
+- `p-aaa6492f3b6d65ace9b24f6b`
+- `p-4339d636736fd78b81f7c014`
+- `p-8fa6426cc70a1bbd0f00c2e2`
+- `p-f08a5ed6f42fc576527a6a47`
+- `p-587bad36e4621a19daadf287`
+- `p-7d4def9d7ce6d438b45bde3e`
+- `p-3349a783675bf2d847839f61`
+- `p-f4adfccf006a7652861da8d0`
+- `p-31a66c2da453832976343c91`
+- `p-a70e53133ce02a919032504f`
+- `p-84f7560eddcedc601dccd163`
+- `p-ceee5cc8a040157e9614acb8`
+- `p-d0026a054c0ca76ee3271010`
+- `p-c21a604f996881e3be3a185e`
 
-## rq-e4ed875866c6e037e8345f0903551456
+## rq-15b58ac450d38c9f2ccf0f7219f032d1
 
-- Source: [vehicle-registration-ministerial-decree-2001-07-23](../generated/sources/vehicle-registration-ministerial-decree-2001-07-23.md)
-- Archived SHA-256: `8c124ea16939ec1d13e050808acfa8bb20e0aefd21265f96607174521337cb34`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-87081333dacad6b4298a8e6f`
-- `p-313decaf9146cf6dbdc4f948`
-- `p-1a4536880fd93fb0a87e4f2b`
-- `p-1f44e65700c88f59b4942029`
-- `p-182275b97a67c5f41db48815`
-- `p-4054b4924762fbe49bcf2647`
-- `p-b6e49e9a2a101a2c2280f061`
-- `p-58e3ebbbe122b10c34c0057a`
-- `p-cbabd1d39524d535e44d7791`
-- `p-a691d154a845d638197a2f45`
-- `p-5c3a76cd610ced3b675e4393`
-- `p-bce92846822bc90d61e6441b`
-- `p-ff850521e3cdf0fd7a5f1b31`
-- `p-65122be766299d8d40032b10`
-- `p-6efbffebce64c07514e80c94`
-- `p-e403a05eff41d484fe6e7984`
-- `p-38a40aa851c0a930f1e73f41`
-- `p-b8019eda344345fac43655de`
-- `p-d476b03e4533540b7c782666`
-- `p-28c9e4ccc4577356a0df8ba7`
+- `p-ad6c59512e2c277b5d8e5281`
+- `p-015e4d5218f6b3f1e3422744`
+- `p-c0305f5074f0a36bce13b891`
+- `p-4ec428784c415ab19ef4b7ed`
+- `p-a722094162b4315d3865e3d9`
+- `p-1af5dea79017e5ba32d55f4e`
+- `p-493d6caa34d59ef55938890d`
+- `p-cad72cc1a0ffe142f8af31f3`
+- `p-3f2935ac60d70df3f4cbfcfd`
+- `p-91f8e2fd94c2a89a15584533`
+- `p-675671db91359ff8ff4fcecb`
+- `p-a3da0a063df0b579d3e41cce`
+- `p-06ff11085043f8337ef40c41`
+- `p-b35d0da4123cc296f0020471`
+- `p-d672f2bbc5359668fd6c63d6`
+- `p-809baec51b3529171343520d`
+- `p-5faaa7b0679c5fb17af8843e`
+- `p-8caa149ff2cf24b23f67067a`
+- `p-d20c2bba1483944c1a3c0c0e`
+- `p-aaab104e4fe92b62e93a4c22`
 
-## rq-5768511aea8a6f549e538bec281640a7
+## rq-938ff75e4f24693d081ff0aa759aa398
 
-- Source: [vehicle-registration-ministerial-decree-2001-07-23](../generated/sources/vehicle-registration-ministerial-decree-2001-07-23.md)
-- Archived SHA-256: `8c124ea16939ec1d13e050808acfa8bb20e0aefd21265f96607174521337cb34`
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 57
+- Passages: 20; candidate signals: 40
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d48bf3c21632e2e9cfaef7f3`
-- `p-8b74c5e4720c08affaba909a`
-- `p-a2d32a0e9cebabcb7b0f4354`
-- `p-d48b1c80174e92faccb6fc34`
-- `p-5aa5f8fcb5d46312d9753d39`
-- `p-42258fa27030fa1fc8e1aaaf`
-- `p-a23c1fd14d08d00865a79a6c`
-- `p-1c464cef77f883b62e396f21`
-- `p-9f146ac63c46300bb4265477`
-- `p-53f0a8a435222cd4dec0ec32`
-- `p-7ae2260f64d392b56cdc74e8`
-- `p-2427fa77d555cf04eafaf601`
-- `p-26fc8b35d71bde0c480bdbd0`
-- `p-e7269db1666d585337d46097`
-- `p-fc0499affcc6709c7317d18d`
-- `p-54daa83d25df8ef48265634d`
-- `p-3cd7ff9cbd82c74d101aaa73`
-- `p-30f044967f5dbb0f6452e5be`
+- `p-12ce7c5497799afda591a007`
+- `p-270a9832e264739a96e7ed6d`
+- `p-a1e92ced15edf47f65c5b9e7`
+- `p-5e34856661c0f439444ff786`
+- `p-50432b8dd6351fd85cf08153`
+- `p-abd0edf7962991615dc5c674`
+- `p-f9004740b58c3fe747816f4f`
+- `p-5055c585a9cac7be726bf5aa`
+- `p-a629ab1b4d9637185b663a49`
+- `p-030c0dc80ff6e1341a5df526`
+- `p-1b1ad325122d22bef30858ff`
+- `p-cb14bf8ba49aacc1a76f611d`
+- `p-a374c92c5ba2b9aabb988d1d`
+- `p-effa8056906200bf8a6b3891`
+- `p-fb0c8491abad87c2bb94ffb3`
+- `p-afe8ce86eae8cab92c2cf6a5`
+- `p-4ddcf837eab111d366573d8c`
+- `p-e4467908e5af457d119ae0b7`
+- `p-ede8d4dfcb25e8831c64fade`
+- `p-e50f338a0dff3f41fa0bca2d`
+
+## rq-4237fdbea0c5588a4813748706fbbbbb
+
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 42
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-876e78a245fd72b1be6df6a5`
+- `p-d68ed0874091b3dbc74d23de`
+- `p-73fda6186ee3db80a2318a54`
+- `p-f05083a17640179fcb2cf490`
+- `p-f75f000f1731d2144bdf38b5`
+- `p-aba8b88b89251573336e2a0f`
+- `p-ec313472426d93279b8793bd`
+- `p-deb3f66fd3085c148f3391c8`
+- `p-650382d9c8dcdd892f8e90f0`
+- `p-996e6e73c6afcb1c18c1b4c3`
+- `p-f3af61ceb2e9036af203fc84`
+- `p-216a2d55024eb536949cb6d5`
+- `p-92455d35ab4fd34475e5cdae`
+- `p-17b4119259f1307a527ab065`
+- `p-7cad7c1b9119b0afd15bdd14`
+- `p-2f6912e6edefd96d1a776b13`
+- `p-2ee803ea730d7c26438e4254`
+- `p-56b913350e41e3054bebd4a4`
+- `p-6248e1303d4eaa043decf928`
+- `p-cc0500232cd777137d0350cd`
+
+## rq-734cb805c10b551230c73cf7bb2a7495
+
+- Source: [judicial-code-part-4-civil-procedure-1967](../generated/sources/judicial-code-part-4-civil-procedure-1967.md)
+- Archived SHA-256: `db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 8
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5374e24c3fa0fe82b4c445c1`
+- `p-9bbbcdf37faea0b2f8fe5e81`
+
+## rq-f8fc9a01aa56f577e9509f262cd5f1ed
+
+- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
+- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 23
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-935586d18b6cb4795723a3e6`
+- `p-6c191ad621e2e3a4af8b7777`
+- `p-cc0884f0cc5b1c1e903ca993`
+- `p-561f9544aa3644fbae6b46ba`
+- `p-706a7f39dcfa35189f7b97c2`
+- `p-aaf226b98b9fb8efb39aee71`
+- `p-97626df783e932914ebe0120`
+- `p-5740287ca2ae0c2f57b063ee`
+- `p-86e8fceb9d24429a994f4c2d`
+- `p-433593bb8b861e078fde670f`
+- `p-0641cdd5f4b3f05dc081eff4`
+- `p-460970c06c839e5f41e88a60`
+- `p-c6eb673581d6a7a60b65bf11`
+- `p-c345fed4a5ef8a779b406184`
+- `p-ba4c7996949145a09cd04849`
+- `p-a28e952f1e3ff37328a2a6c0`
+- `p-42aed3db899fd1ff9d089305`
+- `p-12658cb229c4f925468aff78`
+- `p-c6e1b91546e5a3bce0cfe73b`
+- `p-657e7fdaf7a84979f4480744`
+
+## rq-bc9fae2518dcd82cf22cfebbfc575565
+
+- Source: [judicial-code-part-5-seizure-1967](../generated/sources/judicial-code-part-5-seizure-1967.md)
+- Archived SHA-256: `cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 36
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-4a952dbfaa5f4bc1445b51e5`
+- `p-d3a9f64096681c3a79e48d0b`
+- `p-f7d27231db0dbcbb9cea32da`
+- `p-3fe93e8b0dc8762e4b3e1d46`
+- `p-a77823636c217456b3e573b0`
+- `p-ba65998b76151ec2abe803ce`
+- `p-93f3d58aac6e942f53c5440e`
+- `p-291ff6a04058a94f0e4e8fb2`
+- `p-eeb2b117f536b40e5117e1ed`
+- `p-749c2950f7737c87c039f75e`
+- `p-ce80d5ad0a9f77ebb2657488`
+- `p-7ed09a9823724909c9ebcc56`
+- `p-cbfa1867805616beb2a96efa`
+- `p-40a79e1845901e71b6450cda`
+- `p-605390bb8f53d459c8e3958b`
+- `p-98659f0eb6f29bdf3ceb7033`
+- `p-17f1d8d06a622ba8331b4061`
+- `p-52dd1b661c59184fe8bec435`
+- `p-5753394154c64085ea330e29`
+- `p-77d9584cfc07a2c36ac92ea2`

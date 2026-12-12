@@ -2,282 +2,250 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-25f6bbe6ea8c51ee63b19cd8`
+Batch identity: `rb-625ba540ccdff2232a6a061b`
 Packages: 10. Research priority: Article references.
 
-Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-c9e18e07521b74fc03bf2fda1eb660b2
+## rq-357b7a00d71d0a9e9b99181e47499973
 
-- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
-- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
+- Source: [flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03](../generated/sources/flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03.md)
+- Archived SHA-256: `ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fb83ed280d4cc1e22b0ae1b3`
-- `p-f820c19794ebb01ccc178252`
-- `p-243c33cb1bc7caa824ecae3d`
-- `p-b08ba91db06ed7ca8ff4dde6`
-- `p-bf87ee69accde40b3e57f26b`
-- `p-c03378cf8917e6ce3e369436`
-- `p-6184df9a64177008fd6c8049`
-- `p-3409beb2741c7bf9630a36a6`
-- `p-7f2a7a76e5ed7133d893d209`
-- `p-7adaebdbe0b6a355c4fc217d`
-- `p-fa92b02c773c2a48f940b025`
-- `p-d9e2ed9f9549278e6b87e8ce`
-- `p-4a0170b3b9d84ede1501c2e7`
-- `p-f08054777ae8aee396970924`
-- `p-8130df6f661a7bad200c621c`
-- `p-7b3457b415b6099ec67e3cbc`
-- `p-125cc47538e353eee8e81425`
-- `p-4fc39529f452b3310afd70bc`
-- `p-89e27e336c00f2e7dd152e9b`
-- `p-96fd3729268330bf234e0f5a`
+- `p-439a3a24bfd78b059fb5da0b`
 
-## rq-c93fad34c011a2c30dee19345fc9a6ac
+## rq-409470f293d40e91e4e29436bd459f89
 
-- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
-- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
+- Source: [flemish-vlarem-ii-art-1-1-2-2026-12-11](../generated/sources/flemish-vlarem-ii-art-1-1-2-2026-12-11.md)
+- Archived SHA-256: `aba42d1b1c19b1c185b6d8a49b3f4c93b778e4799cfd8c8d6742d8bf2a4abcea`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 6; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ae0b346ac87d593b5bed09a1`
-- `p-69e86b0ba40ec909fc6c7a25`
-- `p-25de6585566bc479e4c9ad40`
-- `p-b109110137ceaa97d8fcc163`
-- `p-911ebc053e9835203578c3ec`
-- `p-166a7ed13850f9dfd00ee6d5`
-- `p-527b785d465e4ecd5d6a30d4`
-- `p-4be827b2ccc4c12c22ec3bdf`
-- `p-ffeb6aa33c69696bff9d7d50`
-- `p-052d924cabfa1ee77cc3bf84`
-- `p-c624e92fa93fde15e44afc00`
-- `p-6daca12cd227cf467c76177b`
-- `p-503a5ca83eb2a71323d5d5e3`
-- `p-4cd4513a7279b65830b86143`
-- `p-d235ad78c06232f020225c18`
-- `p-167688dec4cf54dc9a6005cc`
-- `p-d1ec4f87c3602eb376bb3086`
-- `p-d027bc371b4f1550726003f9`
-- `p-60d646ee3922940066ba53a2`
-- `p-b2e7438920f1f1ecdd56e1e3`
+- `p-9777d7acb4a430c291db575d`
+- `p-4e3619dafd4acb891319edc3`
+- `p-f2c4a33c01a6f80d2b773b96`
+- `p-c5736f6055a5a658ba2f1d73`
+- `p-bde5ac01172356648f6ee7ed`
+- `p-bf46f2f46986bda6e0a1089e`
 
-## rq-732bff87134f74481ab1d7934fd2de88
+## rq-f969d3d75f539d6b4a939f83ee76081a
 
-- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
-- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
+- Source: [flemish-vlarem-ii-art-1-1-2-2026-12-12](../generated/sources/flemish-vlarem-ii-art-1-1-2-2026-12-12.md)
+- Archived SHA-256: `a3684942084ca9f5879154a968075dad0494ae2bd07b3a3aa6dda87dc374727a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 4; candidate signals: 16
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a92cafc1060cd78829fdc5f4`
-- `p-316fea90dfb85b2b844155e4`
-- `p-c8a391cccecd7a9bc0b79401`
-- `p-e817ee51fae4da57be4331f2`
-- `p-77599d2412f69bf57193b9d8`
-- `p-59ab8bda7548f40d88a53ffb`
-- `p-8b017ed4022d0e05027c7744`
-- `p-75c98b0cb6dd5eff64486dd6`
-- `p-329cd4586460e70ff016a14e`
-- `p-ee3a47dc373d7610e6a50673`
-- `p-43014be3244c317ed05f42e3`
-- `p-be8800aa1fd7a1d8334de36d`
-- `p-348818ee7510bd431ed2fd27`
-- `p-db42e8d7daf857d2f2a99163`
-- `p-2288dcbe9e5c589361c99365`
-- `p-4179b9b579a553e8db0c32da`
-- `p-1b54e72e50f899d04aa230ad`
-- `p-99fc18e9970e460520cd5ca9`
-- `p-af2b62151ffebd4408050453`
-- `p-213bda79268f534e1cd04c2e`
+- `p-4ca230b1b45025fe312cb2ee`
+- `p-7be03127296c1644f1ffc541`
+- `p-a23d16957d5beab920473c7c`
+- `p-ef6d55702522f2226d2921d8`
 
-## rq-91489206d5bc940767156e9255f86f5c
+## rq-0a24ed2233569acc6ff52c8fc723bcf4
 
-- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
-- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
+- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
+- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 33
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c5a97a7173267172ed34f1db`
-- `p-1ff1696e172fb7d8fb69a9f6`
-- `p-7f974960a06dab7648480592`
-- `p-7baf9a21be5cb75910ebe0c8`
-- `p-cd52cc18811cb0282228db59`
-- `p-7d6bad45946e8555c1d79b03`
-- `p-2e4aa24fca424c3b0869449c`
-- `p-6273a7056d5a6243bc0e5d68`
-- `p-17e4a4d1dee45e02c7aa614a`
-- `p-4879f37a0823acab6b6a819e`
-- `p-e47b39fa815af8cd366a1fbb`
-- `p-525d7e8de94c1e3506f44813`
-- `p-8cba3465fd2c84d2b238a77b`
-- `p-927d40c4dca3586cb1697694`
-- `p-65ff4a309e10455146dc389e`
-- `p-09072d52c518d6c4fc384d82`
-- `p-5c713e89edde6d3acfa1acf6`
-- `p-9c0750050c39dc5e16e0ab76`
-- `p-a57f0e988b2605377c43a77d`
-- `p-f6089c0655568b20cfebf9ca`
+- `p-fde83086caf5302fc2299a5f`
+- `p-7417e85b34afb12231ccb73a`
+- `p-64e466102cc8e50e27bddb4d`
+- `p-8f48f5a34110aca49c0bfc3a`
+- `p-4d020b55eecd27f129427c6e`
+- `p-a1d06cb299c197414baadd82`
+- `p-435db22208bd8b80c6a8ab43`
+- `p-a6cf3c1f365f24011906d8fc`
+- `p-9545c5b1a7f34a94763e75f7`
+- `p-44ad8f148f806722483d4dce`
+- `p-9d2f9403ece63bfc7abe62c6`
+- `p-e13032ff40402c380cd81a38`
+- `p-3d30a4412de9edc3c96dd05e`
+- `p-f155e10447f6e900d491b327`
+- `p-85911101c82289b34649706d`
+- `p-f330424e69c194b8ed9c7d6b`
+- `p-fc1b614e0a6398d116e44ad0`
+- `p-8218b29beb0614f234a0982d`
+- `p-a35107c8686fded7627c7fd4`
+- `p-6dec84c3cf8bef87b07cc2dd`
 
-## rq-3250404f6b31fd49d95a68c4af91e2d0
+## rq-40fe1bd7e849e062f5ba19922211aa04
 
-- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
-- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
+- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
+- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-eeb7ab0bb95daf2f5b615ed8`
-- `p-206f8818e50135f8d244ad39`
-- `p-dc2ce5fe19728cc61cab0769`
-- `p-fcd848b0672fcacf15c0cf3d`
-- `p-591e9bdf06fa691ba2ea47e6`
-- `p-a4076c83943b98fae7cd9dea`
-- `p-5c05e5e2248daa1c8a11e71b`
-- `p-f12d03f968afa066812b12b2`
-- `p-a827d4c134de8d214ab2e984`
-- `p-e1b3a05d8949385087b6e6b0`
-- `p-bb7d63bb24c70374a7e3a0c6`
-- `p-a24d7eebc69543eff0c80615`
-- `p-ce38815dbaaac31bf9b33b5d`
-- `p-e982e8502522d2584f7be9ad`
-- `p-f35bbe36481ca538e7b97c27`
-- `p-51c624eecc58e69506cd2d32`
-- `p-adff79d195b3c78e936acfd8`
-- `p-c049ca7a029c47743c972e24`
-- `p-f11a039a8a58d8773d546b3b`
-- `p-aeeda3d0de9e2533ab0f9c0b`
+- `p-10039a56c938fadb6928d693`
+- `p-e2964be8f6fe3db39c6814f0`
+- `p-f206a98885ed8c9a80838bad`
+- `p-8c39fba6dcbe6a93abf532b4`
+- `p-9063782149e286c72b9fd5cd`
+- `p-299f7ca6f07ebf31f0adc48a`
+- `p-9614a2a8173a7409f6523172`
+- `p-a47fd33a68d923ec046c3c5e`
+- `p-c08e44c271467e34f965e304`
+- `p-5b28397b6a3621b7e88f44a5`
+- `p-2b0e546c8bf33d1e13b3f957`
+- `p-043c3035a76ad068b683823f`
+- `p-3930108cf21cddc9c6fa4ce6`
+- `p-6912afe4fc99c3bbcf189eab`
+- `p-19bd711ddbdc5863451e3e03`
+- `p-b7dc1747d12db9b430ec9d85`
+- `p-a1d3ef167c10ca62ce90ba37`
+- `p-b2f36d193e51ab5e6856889d`
+- `p-130edd360eba1b8b69975f9b`
+- `p-1c1f47f82da0a63c6a68c783`
 
-## rq-c2ed32f4ea0781b8af4539696830551d
+## rq-43ab18cc36d760e05b1be6c98a5a2777
 
-- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
-- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
+- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
+- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-de5cce3b947dc2a524b87ab2`
-- `p-896428f633c258bfe81f4ef7`
-- `p-e85ff26dfa33e045f6652417`
-- `p-1a656b82a6f553e412ee7e20`
-- `p-b0099687e2a5bd73640be4f6`
-- `p-1c81b7fd887c8a0aa1335896`
-- `p-829e342eb26afde99d3e005e`
-- `p-1fea8bd6d67d99bddfc1da31`
-- `p-15de2af36d9939bf6a382743`
-- `p-8ae26389b930f6d1e1f54294`
-- `p-9f459a607a55974ab57996a2`
-- `p-1193146732529e9f6fe874ac`
-- `p-dadbddf59fd3514850a00a5d`
-- `p-dbd1b9bc473847c03ccd4b60`
-- `p-86ef64a0fbb9c6895da0b71d`
-- `p-f09617546406193c48265449`
-- `p-af30dc32d0aefad4c4f1c050`
-- `p-46de86ee11275014f376cec1`
-- `p-b36830997a0cda134770605e`
-- `p-a5ec0ccc5b404a7e33b6d90d`
+- `p-3699a47da003eee9a4c87db1`
+- `p-800bcf683dc74c826a3949a7`
+- `p-2e37b75f0837253682ffd4c3`
+- `p-dfa19f0e33ade448d11e8393`
+- `p-3e1c746c8a6dd9309c077dae`
+- `p-97f85f71631ae3f770680275`
+- `p-1eaf15042bf8c41a81723651`
+- `p-49773c455a054be294435eb2`
+- `p-8c83b0554453a42cb980fa2a`
+- `p-911a76c488840202ee964f15`
+- `p-eca44a7be318ba9878a0c1e2`
+- `p-0e24ddc3f392ca65a66aa80e`
+- `p-805a95ddc584e24d837ccd32`
+- `p-1a3a3f6c70dff39c026a761d`
+- `p-6a3eb2b5e804460dba23761d`
+- `p-9441c1f812416736b1b09247`
+- `p-bcec7a2d87901b6462aeda79`
+- `p-ec430849d76c495ae8712bc2`
+- `p-5097029060a1a3bd1b6bd9be`
+- `p-06e60a72d434f9e3388537a2`
 
-## rq-457f60c829d061af0ccea67a5c0f6447
+## rq-88a75a6e91ad4d489a6d381d54916aa5
 
-- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
-- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
+- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
+- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 9
+- Passages: 20; candidate signals: 42
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0acc1395987ee4292ceab25f`
-- `p-9cd8ebef26c1a1a663f0cc0a`
-- `p-2d5f0d7d090d010f929616e5`
-- `p-ebde03881aacb0380ef60d8c`
-- `p-4f85354a1606dbcd31bdfe0d`
-- `p-c527f03f1e3b5d85ab197c59`
-- `p-c23c7f8168bb4d8bf36bf3b9`
-- `p-ffe1228e7d1c864435ce7251`
-- `p-53e65ab25e1f87367c917b66`
+- `p-2f7fb7bcca4f18731ddd9f85`
+- `p-3172ad226d4d3bb3ec0b6f04`
+- `p-8c54494c6f8ff134562ad770`
+- `p-04153b57d603e4fd73d423fe`
+- `p-6fb842055638742ea3a8b7b1`
+- `p-41d48b416a5e6d171da8683e`
+- `p-db8ea2096e0725099acda484`
+- `p-773644cfac448a4f4a046694`
+- `p-8be822bec9824d047f186a04`
+- `p-ed482c688c3cc8a6248514dd`
+- `p-e375106dfc9b07be3cdf251b`
+- `p-17b9c089c825d42b82bd2805`
+- `p-fb34dd21409a90882ba49ef3`
+- `p-8eee32db4eaf52cda4789830`
+- `p-cdd2a325ffcee4c6e11f8f6c`
+- `p-57d63d3494fd685c8eca7580`
+- `p-88bf44013311cecfe42a31e1`
+- `p-26ae763306d48fef2ddf9e86`
+- `p-013c3a1610b539ebbf5baefe`
+- `p-fcf94a88f1ba9fa9722bf6ec`
 
-## rq-d1b73a144069d8cddecc467b9d875120
+## rq-b1f50e0532e8c7fef38bbb66c6cbbd20
 
-- Source: [eu-fgas-certification-implementing-regulation-2015-2067](../generated/sources/eu-fgas-certification-implementing-regulation-2015-2067.md)
-- Archived SHA-256: `6b3b26198de02fe49ce000aa388ae7c2ee17275cae5b209f2a3f08dc696a30aa`
+- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
+- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 35
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1f5340c894fa76abe077dcaf`
-- `p-6f14b6a963bfe33310ae249f`
-- `p-889f90653e271ae0eb0c671b`
-- `p-8d9b59a3682a82092cb6589d`
-- `p-20cc12fd5cc61d3516a4870e`
-- `p-8fe9341b6a55cfc62ffaec4e`
-- `p-5834f23fce84403cf5c92516`
-- `p-bf9062a702c4fe06e10699e3`
-- `p-ab0e72e011509a5587c4b578`
-- `p-4e8fc407c1cfeb7ee7bf80c6`
-- `p-e3d37b9cbb9c39548537daba`
-- `p-93d1d2e38fa3994fd206289b`
-- `p-478b9fc21ff9daff573cc84c`
-- `p-40076a5b35e3339f742fbec9`
-- `p-9dac3709d28f4b9af0921613`
-- `p-186256c44eccf940a9922fef`
-- `p-f64bb8ba8a917a0edad6baa6`
-- `p-19ada46d815699460fb1c305`
-- `p-01a8ef8ba85fb2134462a133`
-- `p-0f2b7be41ea4b2a09021bc86`
+- `p-c094beacf961a2eb1ac22bda`
+- `p-cf65f4302363b901eeb54723`
+- `p-a2ea37d7ad0eddeb5bd145a0`
+- `p-258207d90041bf62502dcdc5`
+- `p-4970c6223bcd592e0df9f44a`
+- `p-141d95cf4e40c7b7641ae19b`
+- `p-678748f486dee866239c321c`
+- `p-5a900c073bb547203e041204`
+- `p-f8af75fd7fae6f10f0807597`
+- `p-32801d7fc782cb03e9e4eca5`
+- `p-7da414d81bd8f450e59b67c3`
+- `p-713444b03e3f18fb65e15553`
+- `p-c4e69b1ce872c54f91ab34eb`
+- `p-62b620069b11e2ea14519f59`
+- `p-e68ff15512f0512160bba879`
+- `p-1fed19279cf483f2a75ae640`
+- `p-537e6abd7b538f433c4bd721`
+- `p-04f0f393d9a01f7ccb56b371`
+- `p-d68e46eaf2cdac8a0103b923`
+- `p-f0994c86f6bc35ed27755365`
 
-## rq-e859cbb76bdcf9470869b3efb0c3cb88
+## rq-b11b141d102d6e6c66fcd824f9a66d2e
 
-- Source: [eu-fgas-certification-implementing-regulation-2015-2067](../generated/sources/eu-fgas-certification-implementing-regulation-2015-2067.md)
-- Archived SHA-256: `6b3b26198de02fe49ce000aa388ae7c2ee17275cae5b209f2a3f08dc696a30aa`
+- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
+- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 11
+- Passages: 20; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e78a9b1c2521efab47ea99e0`
-- `p-beeca8f9a79487e9b4ae7652`
-- `p-b8efbfb3e7a084632dc39ffb`
-- `p-0f5944002c4929d24c15e475`
-- `p-22f16e7977c1929f3cf81797`
+- `p-0178496f55713bad9bc6c6c6`
+- `p-856c1e54661f5a7828bd22b8`
+- `p-ffeb127309cbd757a166e435`
+- `p-dde14326f7a8e793f41a0c8d`
+- `p-4e420385d909279e84386b2b`
+- `p-9bf9e289c37a03e0ba67f996`
+- `p-c41034a54700507037347253`
+- `p-81a74685361c6418bda4b87e`
+- `p-d80617ceacf4c19aebddbdfb`
+- `p-5e3d0627f6a1cd5348f9597c`
+- `p-d64a11eeacaa635cd866d819`
+- `p-f2c35a1eee0320ad520fbdc2`
+- `p-92d166cfa18c5c2118156ac6`
+- `p-f943f8eade5254ad16f84620`
+- `p-55427d7c54e12095dba08c4f`
+- `p-29fea8b518611160b57cccc5`
+- `p-1b20d5d795e6bd6b244444dc`
+- `p-c3c61f60647a19ac5860b8e6`
+- `p-86e795ec7d980e9bd90af11b`
+- `p-ac4f9c074d407c26af41ffe7`
 
-## rq-cd749e836f96049649596d916a668284
+## rq-7880a4e2f3db956e87e8834d608bd89c
 
-- Source: [eu-fgas-certification-implementing-regulation-2024-2215](../generated/sources/eu-fgas-certification-implementing-regulation-2024-2215.md)
-- Archived SHA-256: `0eede0e3909826714cc529ceee12944288d8142020b32a5bc4d92a9f6c6f2591`
+- Source: [flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12](../generated/sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md)
+- Archived SHA-256: `8875086c53ebab3d19f199d4e91bb51c57ada3be63f6cbfeac1a8a4f5f995c7e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 49
+- Passages: 10; candidate signals: 12
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-af4888d890a7b656ba0382c4`
-- `p-49e856619f4aeff8f9e64d93`
-- `p-5d53050144a174063e791891`
-- `p-d5028209ae685914d424a42b`
-- `p-6ec293cc9b28631d9ff0d24a`
-- `p-fde56b28a1cff9f1f50d0f17`
-- `p-5d04eb0b383c6b31cff47666`
-- `p-d15896f4ac1e169e92e1a7cd`
-- `p-be2384705f42b14d2152c68e`
-- `p-45f54d5a7b59c6f3ec13ccfa`
-- `p-a481ae1342531a65d2da317f`
-- `p-7653f228ca25992a725799f7`
-- `p-545256d6d61e4f9a434d46c6`
-- `p-afbcf259aa1ca8a049a45495`
-- `p-6188a1ae109c93a2b128a138`
-- `p-4b3cc05ab0124a339c404af1`
-- `p-563bcf892a42858661e39ad1`
-- `p-6a75307c7182b52e7f30c0c5`
-- `p-deb42c646deced1713073c83`
+- `p-1faf2032e40f9b8c4b31f1b0`
+- `p-3757f06cc61267253bd5fe78`
+- `p-fdc00a6188ab4b5cfc350b85`
+- `p-4d520bcbabcb817608d08825`
+- `p-471ebe32c4a478a54d01c3ce`
+- `p-1905d5963b19c864f8e51c69`
+- `p-304b21b3944ed3dbfc041287`
+- `p-85d030cca4eb2149643b02cc`
+- `p-1cb360a3eebc0fd57560838b`
+- `p-e70f6dbe3e9a01ab99ab1ec0`

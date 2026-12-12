@@ -2,24 +2,19 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-0e9c39cc3ad8ebd7b3b0b0af`
+Batch identity: `rb-c6748384923ed340e2f46599`
 Packages: 10. Research priority: Structural signals.
-
-**Historical assignment: 9 current packages; 1 retired IDs.**
-Do not research retired IDs using the current source as if it were the old version. See [reconciliation](reconciliation.md) and coordinate new assignments by current package ID. Earlier progress remains historical and is not transferred automatically.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-66a8e50b9540a88150b0fd0756ae6e2b
-
-**Historical package — not in the current queue. Do not assign or treat as completed. See [reconciliation](reconciliation.md).**
+## rq-9a4a507f7ab98814266c0c94775d1c74
 
 - Source: [flemish-vlarema-2012](../generated/sources/flemish-vlarema-2012.md)
 - Archived SHA-256: `b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 26
+- Passages: 14; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
@@ -35,6 +30,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-63640c57194f5432b446727f`
 - `p-90fb79516db7a71ea13fae36`
 - `p-165e7dcbf5bb66cb5e4e376d`
+- `p-cf9c1ccb841057f9c64a31ce`
+- `p-616e0a491cb677d61652304e`
 
 ## rq-311ca41a12e83b6b15f1d524a2239211
 

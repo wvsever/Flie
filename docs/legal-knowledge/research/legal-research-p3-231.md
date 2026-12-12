@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-182e13465c0fa21983dbe7da`
+Batch identity: `rb-d74545e392b42f30b6ab5b26`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-980cc5729ed7cadd7e7994cc3f3a3181
 
@@ -92,6 +92,32 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-ab1d610b1c04b42cc93ad192`
 - `p-499a7195d616f56a08da8aa1`
 
+## rq-7fd5dcd67e11e8f000ef1b5d10aeab17
+
+- Source: [pc124-application-procedures-binding-royal-decree-2024-01-24](../generated/sources/pc124-application-procedures-binding-royal-decree-2024-01-24.md)
+- Archived SHA-256: `0c65c2efc828495bc7ea76f284ef1e04e369757c7ebd0c0a5ad617eda4afae23`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 16; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c7f2bde19d34d9fb98b5cca1`
+- `p-37551fa2f9a84bf847f644e5`
+- `p-a49691d7ce8cc181952aa8a8`
+- `p-39bc7ad4f5920744783becdd`
+- `p-385b4494d0457631564dbecd`
+- `p-c8ccfe5b0b4e74025bfd196d`
+- `p-400a9c1a7a2b5ed81e1323c1`
+- `p-1269611852325819ceea8303`
+- `p-59b357704428e4a709c00e3c`
+- `p-60d9c6b3851a9e6cbe9f204d`
+- `p-58d1ce2ea42dcb4490c3861e`
+- `p-fe8675391cf65cb89e366f20`
+- `p-c3a9014ed8728840f5a4aef8`
+- `p-e92f2bf9a9b5fb996fa30c52`
+- `p-243a79d72a2c0fd4edf1b3ea`
+- `p-ed166ad564f1dd18cb7650d2`
+
 ## rq-4cbae0b4059a15dc12c9ef39a3550a0c
 
 - Source: [pc124-cao-2006-06-22-ready-mixed-work-regimes](../generated/sources/pc124-cao-2006-06-22-ready-mixed-work-regimes.md)
@@ -161,16 +187,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-e1f529b81ee7e1134596d6ac`
 - `p-676c6abd1bf6909b1f5b5326`
 - `p-cf6bacf9d2b81d5c8cbabc7a`
-
-## rq-7b715d2cb804d0bb62e198a7f3a55c99
-
-- Source: [pc124-cao-2009-10-08-working-time-amendment](../generated/sources/pc124-cao-2009-10-08-working-time-amendment.md)
-- Archived SHA-256: `fae5d16ea280e625335bc91667ace22e5282d45619f972bf8ce03272893e54b4`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 3; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bb4eba094f91bcf0b2bbc172`
-- `p-cbb77b635638f7e296100605`
-- `p-7c3d1b2fc7316ae46e927bf6`

@@ -2,12 +2,23 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-a249d30aadeed9044cb32db9`
+Batch identity: `rb-048c87535036f7be7c739fc8`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-2176efc88d24e1ff5074c6a8a2d45a31
+
+- Source: [pc124-cao-binding-2008-05-18-fixed-term-replacement-85650](../generated/sources/pc124-cao-binding-2008-05-18-fixed-term-replacement-85650.md)
+- Archived SHA-256: `8f0ef5c8b7889107467ee4642c3ac3e4cf25c4f6ba22ea25b92a894c167b3cf5`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 3
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b1795aef548165053468b9ae`
 
 ## rq-8b5f62dd8067f3131a6f6cfd60a201d5
 
@@ -56,6 +67,19 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-dc753975eb51a3289d19163a`
 
+## rq-50c64f25b1543bfcaa2d00c5b1d7a5fd
+
+- Source: [pc124-employment-training-amendment-cao-2014-06-12-binding-2015-04-10](../generated/sources/pc124-employment-training-amendment-cao-2014-06-12-binding-2015-04-10.md)
+- Archived SHA-256: `ca22a77b746e8f0b70803df785e2712db3555ab3cc29bd33e0ce0cbe0ecb5c2f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 5
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-58cbe6df9c95b0c1b8304fd1`
+- `p-1a8af8082d5980894538a836`
+- `p-7be36d3aa6662323831702f5`
+
 ## rq-1a99077139f65f5a449db216d13d351a
 
 - Source: [pc124-notice-periods-royal-decree-2013-06-02](../generated/sources/pc124-notice-periods-royal-decree-2013-06-02.md)
@@ -89,37 +113,13 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 
 - `p-a82e3ae114d5c87239a4e63e`
 
-## rq-a0fda74320aba27214508eba235d1bf6
+## rq-e3429f5120c3a70b971e5676ef994b19
 
-- Source: [pc124-training-cao-2021-binding-royal-decree-2022-10-07](../generated/sources/pc124-training-cao-2021-binding-royal-decree-2022-10-07.md)
-- Archived SHA-256: `0d195f7886967e61d8bf1fd452b47132a55620f6b4351349479d3dd03138ce22`
+- Source: [pc124-staffing-cao-2014-06-12-binding-2015-04-10](../generated/sources/pc124-staffing-cao-2014-06-12-binding-2015-04-10.md)
+- Archived SHA-256: `4a237394b2d4595e73396a96c2b45c2df018540560716d9ef07f1a1c4e18a8df`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 6
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ade1375acb9ca640cdf41fbf`
-- `p-1e267c82eba7f15ff45852ea`
-
-## rq-8e7f7b74b9d301ac09ebaa4fed0ab6d7
-
-- Source: [pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr](../generated/sources/pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr.md)
-- Archived SHA-256: `20196bdb48038f7d9aca90f17327d200f0d6d12f66b0b6a1b6b98a456ebd1335`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4f9ceb7d7b29bcd9e181248b`
-- `p-5e32ad63c8000ce119bdbae5`
-
-## rq-0ffca0db463365cd586de7364b304cdd
-
-- Source: [pc124-travel-cao-binding-2015-04-10](../generated/sources/pc124-travel-cao-binding-2015-04-10.md)
-- Archived SHA-256: `72959300bfb81bbe769dae884f3a07e042effca52713441a4cd4575a57480329`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 5
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-67b327980df3f5b98664e477`
+- `p-47397c8c9aaae96450cbe66c`

@@ -2,186 +2,234 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-359290c5c07085a5be89d8f8`
+Batch identity: `rb-4e5b0de7f6961ebb4576136b`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-137c45bdfab13e6fd43da695d7575076
+## rq-dcdeec54a267920d978044c4dbb2d0cb
 
-- Source: [rva-infosheet-e21-construction-economic-causes](../generated/sources/rva-infosheet-e21-construction-economic-causes.md)
-- Archived SHA-256: `36725d15eb0aca7d4cd465134150f137b728e77025e6274e8e17aca3ea5c5971`
+- Source: [rsz-ciao-who](../generated/sources/rsz-ciao-who.md)
+- Archived SHA-256: `8fa165604a80d66cd2a6a30d686f729a64e047c8ce77892175d184c323a605df`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 56
+- Passages: 6; candidate signals: 9
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3ffa6c1028aa300b86c6566b`
-- `p-588cc954eced242c39248424`
-- `p-8589df0f7d7b2e471e1293f0`
-- `p-0666318c007c44526ba8bf92`
-- `p-d2daa0229045fd1d35aa032c`
-- `p-01a6584d7b2c5399bc6bfdbb`
-- `p-8a7bd96d43fa2dc0e29d245f`
-- `p-e778f36fe3ce7089e921f8d5`
-- `p-cb0c03afc1f087715bd40462`
-- `p-bc8ad74bb9e4aec82ffb40ca`
-- `p-a6f199ef465ac7dab5c0c951`
-- `p-329d1fba27b19a8ac985b972`
-- `p-992e5d040aacb64d17a06d67`
-- `p-6e9ff955806ecdf336802a23`
-- `p-ec097bd1139d1a17eab492c8`
-- `p-6daa3fa347e1ded26f95aeea`
-- `p-fe5910d068de22fade52489a`
-- `p-bf9050e53d9e29c369e75b08`
-- `p-5e08a8d522d506e6f7c8df46`
-- `p-2289f22cce027063f78af817`
+- `p-ca7a5fa56c2b3d01fc9fceec`
+- `p-f4204a25ab33f47b40264dd8`
+- `p-487602b358727ca124d4c4dc`
+- `p-1a5c618601d342f94901b74c`
+- `p-bfa84f645166527572e18812`
+- `p-08635fed56c84d45fa371187`
 
-## rq-c48b3678208fea109cc79242bbf63808
+## rq-4d4614cda94a91176eb88fd331d7f732
 
-- Source: [rva-infosheet-e21-construction-economic-causes](../generated/sources/rva-infosheet-e21-construction-economic-causes.md)
-- Archived SHA-256: `36725d15eb0aca7d4cd465134150f137b728e77025e6274e8e17aca3ea5c5971`
+- Source: [rsz-dmfa-check-in-at-work](../generated/sources/rsz-dmfa-check-in-at-work.md)
+- Archived SHA-256: `aee7283c6f5b66670ee36aefd7b75833a5336beda28b9d8833275a78707a1429`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 39
+- Passages: 7; candidate signals: 18
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b9ad939a19f260f75e3edab0`
-- `p-a82def96ebefc4f7e8351280`
-- `p-0ba589460ca30ae79b74abf8`
-- `p-1e522907cbc1419849c9462e`
-- `p-23a0dff2b9d7df4b863f778b`
-- `p-eb26b62dbbc522067ae7b939`
-- `p-3d0b03a3991d1bc442f3c23f`
-- `p-e38df261b1a3e9acf84d46ea`
-- `p-c2ee66f311fac8a7411bf3dd`
-- `p-dae8f1b703eb2cc872e3fdca`
-- `p-4dbb4eea20586f59023f1f6a`
-- `p-15646291b41d4a0fc3a6de8c`
-- `p-db7d292a144e1add7e25e15b`
+- `p-1d3d56a64038cf01689fc926`
+- `p-5814512b56e4a4ab4b0e1708`
+- `p-59a1d8096df31e0512c9e8a9`
+- `p-8720946ac320bb24a33a3ea3`
+- `p-cb0fae80bd5a4319290e8016`
+- `p-55364ca4ce22e913100cbfd6`
+- `p-04e791e223909a40d165830a`
 
-## rq-dbc0d4f627d260b250e14f61800f9b68
+## rq-9778c27659d24c26b36d0cd204e3f244
 
-- Source: [rva-infosheet-t66-temporary-unemployment-benefit-amount](../generated/sources/rva-infosheet-t66-temporary-unemployment-benefit-amount.md)
-- Archived SHA-256: `32927fcac0e18598a1b8e298a7494034efd6bef41520bd879109f0cb83d57eb8`
+- Source: [rsz-dmfa-declaration-method-worker-services](../generated/sources/rsz-dmfa-declaration-method-worker-services.md)
+- Archived SHA-256: `9db42fb048fcd3120741953ec983027da8b750c58300eecde8349124ace09199`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 18
+- Passages: 15; candidate signals: 47
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-96f2fd1f660ca49c6a139648`
-- `p-524144880a6043c368bc9a6a`
-- `p-66f54174e6fbd204d08b33ed`
+- `p-6a4665031cb62b80046860ef`
+- `p-32eb965a1a3836b24100b087`
+- `p-330b7cdd1793e5549bf1ed0e`
+- `p-c0e0359be57d900a86a24103`
+- `p-015e9451c19cb8361180005a`
+- `p-ecb0baeabecfd8b30c8d5531`
+- `p-627a347b349d2ffca769b81d`
+- `p-ae3ee8ae9f93118457099083`
+- `p-5ce85d3b6735a0c5001c4d2f`
+- `p-453fb25f6e1352098676098d`
+- `p-da04d50a4d342a35f339442b`
+- `p-bcc293263721ab70ed8da14f`
+- `p-afc91d7276e6cfc3a617924d`
+- `p-51da90f702e560ff54cafdcb`
+- `p-d9e548a176a6173ba1ae6a38`
 
-## rq-ea3627e97f53497d528268c4ef053385
+## rq-399e8bb7e538059eeaf627b67de6e75c
 
-- Source: [rva-legal-bases](../generated/sources/rva-legal-bases.md)
-- Archived SHA-256: `51b7b573558a3873e7554e9d8e101f95a7f6242b601deda071527a0a77609427`
+- Source: [rsz-dmfa-flexi-scope](../generated/sources/rsz-dmfa-flexi-scope.md)
+- Archived SHA-256: `dd0b99e779eab1574842e67fbe0ae14b8d82e8208fb29ea8bf5d98e25c1782d0`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 9
+- Passages: 11; candidate signals: 28
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ef2646e1ede31b1ea6e8a641`
+- `p-4cbe9890d0f28ef3f511b618`
+- `p-b15f16c249170d40dce0dde5`
+- `p-354e299540eb40a0db055df2`
+- `p-4d7be98feb3c4793500e7ad1`
+- `p-ddd2ddad09f1d8ba6bfa60ba`
+- `p-2e5f018c8b36612dc931cced`
+- `p-360445ae29d66f378a6bf956`
+- `p-db705241c5996aa45b0ad458`
+- `p-b89e5a0d356db49b73c46d42`
+- `p-370723642dec6a3e1d4aba54`
+- `p-911fa25ed8f1c1f0e3be4805`
 
-## rq-761cd399cc330efeed1ac6cecfbb0da7
+## rq-9ff40ed4aedaeb24152e50dec1838109
 
-- Source: [rva-t66-temporary-unemployment-amount-archive-2025-06-13](../generated/sources/rva-t66-temporary-unemployment-amount-archive-2025-06-13.md)
-- Archived SHA-256: `b826c9f2eec98dbabaf62bf24a7fbe79b42660476f6edb67f2188a9ca149ae2c`
+- Source: [rsz-dmfa-remuneration-codes](../generated/sources/rsz-dmfa-remuneration-codes.md)
+- Archived SHA-256: `08bf2db86cd85595582509a843d6b2c15a3e40f9a442c5e51d6cda7ce9be4aa2`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 13
+- Passages: 16; candidate signals: 85
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f43e47e11619447b8acc12d6`
-- `p-6ae2e016edb0232bc65faaac`
-- `p-c59efff5596b80392303bbf3`
+- `p-857fef5799157a2e467f228d`
+- `p-dfd2978339f11a2425df7d9b`
+- `p-f5e499c21d44e082acf1e99b`
+- `p-721a98e9632ee98a7cc54a5a`
+- `p-15eb928555fbc83cb2719aa4`
+- `p-fb2f46166e3029100c50b2b3`
+- `p-6c7b2820f2642e3551c59c9f`
+- `p-1133cba28db277e6e9ff4b29`
+- `p-162a58a110ed60e829515c58`
+- `p-7da4c3e2c7d171bc36a78d68`
+- `p-1dbeed72928d8c3a16c1560b`
+- `p-849d34455e8d184df5941edc`
+- `p-0d5631e9036b550f88d85c24`
+- `p-8258ddd5378262262993c6c9`
+- `p-1e094a06b57f4f3f1171ebcb`
+- `p-80cd058626de23696aed5d22`
 
-## rq-358cef3e8090bdf61d6b2b3b0264d8d6
+## rq-0065e5695f4394ce19a3e6d4f99e65a2
 
-- Source: [rva-temporary-unemployment-amounts](../generated/sources/rva-temporary-unemployment-amounts.md)
-- Archived SHA-256: `2ee23823e79dbf4d7ec1ff98f3e5b376817d0604b7d76d7ea868bf50408858ff`
+- Source: [rsz-dmfa-working-time-codification](../generated/sources/rsz-dmfa-working-time-codification.md)
+- Archived SHA-256: `0e3998b92a112e9a247487eae1a3f82f820aae8f8fed4907aa37c961a8ba7a30`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Passages: 14; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-00019d76a3ae26aff251f2b4`
+- `p-2a693a0da8927d0f907fa28a`
+- `p-4010130f40099a6452d2ef5a`
+- `p-0bfc9abced1515f0dffc2b7f`
+- `p-c1cefe18505c54d4fe093a94`
+- `p-8102951c1d681c72382150f7`
+- `p-a8517e4ad9cdcfdefcaf46ae`
+- `p-d5e68ef60a65925295f74e91`
+- `p-2acf779e02f5e3d7af1e1f17`
+- `p-0d3b82aeb947f93f35941e04`
+- `p-65da66fa58cbab6683f4e04a`
+- `p-a43dfaf5965ebda9f0d42810`
+- `p-5bdb2fb244373b2d498e2086`
+- `p-953515024bae198dda712600`
+- `p-bf5e51f8197cad7508731cfe`
 
-## rq-da61a9e69500de6ac03ce43b49acc897
+## rq-b1b0617ceb4ee5e4861daf8e3f42f722
 
-- Source: [rva-temporary-unemployment-annual-holiday-closure](../generated/sources/rva-temporary-unemployment-annual-holiday-closure.md)
-- Archived SHA-256: `818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c`
+- Source: [rsz-first-recruitment-reduction-2026-12-08](../generated/sources/rsz-first-recruitment-reduction-2026-12-08.md)
+- Archived SHA-256: `eaf71880c5c3762950e764691fb7ba9a098128aa834d2f1a4b2f8bd4a6f0a678`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 44
+- Passages: 20; candidate signals: 92
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fbdb363ed063f879cc3272ed`
-- `p-619370280c6bb4c8d0a2540a`
-- `p-81d347bdc916ae01b68e03d2`
-- `p-e203b9c8b2e6df5f095c6d59`
-- `p-19e5256b50b51aca19071ddd`
-- `p-50b43bb75f5eff6a97d8f47f`
-- `p-d8e692e3522e6aead050ccb4`
-- `p-81593f5a6862b1bc152d0d73`
-- `p-cc8a1178e1c8746116b35f86`
-- `p-c5f5c50c7989ee1a63e2d231`
-- `p-8c9866f17f837450ef09b170`
-- `p-25d3cf04e8f9f5edd5adf10d`
-- `p-d3cda9a589de51baaf1703cb`
+- `p-c6cfc2c069714b6e8169dad4`
+- `p-31efa9678c4076a483f911fa`
+- `p-aeda2ce94a1c56165dc0e924`
+- `p-82192deae17acb75a5b0244d`
+- `p-ffa397024805103565d378ca`
+- `p-e4a4fa6883f568e685619f76`
+- `p-6ad243266aa20779b414a57b`
+- `p-cfb055b5bf1f587a17f64a36`
+- `p-dc7bf87f59c2c960b478754d`
+- `p-e1b597b4ad4417c4209863c4`
+- `p-95930cdaaa036fa2e636cac8`
+- `p-feb7bbdf793e801e90f02848`
+- `p-7d7808f0686efccc15ac81a3`
+- `p-60992f99d68c97d0f98e6ad6`
+- `p-13f425fec6c2e29fc026afc9`
+- `p-938eb93297c8569b10eed781`
+- `p-26ee0d8178c3d226722c4c43`
+- `p-f2917f630077ddcbc4e82f7b`
+- `p-fdbf0520682d5664758774c0`
+- `p-75f1fbc983f5ce803d0189c2`
 
-## rq-35b9a2f6f1a3f18e04f761c61825811e
+## rq-bd6f8bb6432ac6ccfdc053d38e420376
 
-- Source: [rva-temporary-unemployment-electronic-communication](../generated/sources/rva-temporary-unemployment-electronic-communication.md)
-- Archived SHA-256: `86cf098ced1bbd53d44e75eb8e4c6c57052a3c58a0939e799241d1ba3292fe0b`
+- Source: [rsz-first-recruitment-reduction-2026-12-08](../generated/sources/rsz-first-recruitment-reduction-2026-12-08.md)
+- Archived SHA-256: `eaf71880c5c3762950e764691fb7ba9a098128aa834d2f1a4b2f8bd4a6f0a678`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 11
+- Passages: 15; candidate signals: 46
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7a4cc34a52d574f644e79f51`
-- `p-96d91d7f23590f907fd8068e`
-- `p-2aea03c43ccae46db27f9e11`
+- `p-1f6e30a459e09dc2b54cc361`
+- `p-94364dff388b21b2fc244f91`
+- `p-a79fc854257c30c550e364a7`
+- `p-34006225b6a1301f6e57a46a`
+- `p-1c75b41ac056138109a1eb98`
+- `p-6aae04c947112a0d25cc52cd`
+- `p-4988cb4e2c1ba3be62a65321`
+- `p-6172c50c733d31659d1f3712`
+- `p-cb44317884cc484316403820`
+- `p-24d1a54234f232e4ce32116f`
+- `p-b9fd4198166e307c838fa719`
+- `p-bf83bba60092d4496a432a02`
+- `p-9d90a055ab17c48ffafb6043`
+- `p-f261f14b8fda8344741fe3b8`
+- `p-7fba86e09a24e3bf1f692617`
 
-## rq-ea3963f81a1086393e9abfbd12b6c722
+## rq-df2a0341f4ca42ada98aca57769da2e7
 
-- Source: [rva-temporary-unemployment-strike-lockout](../generated/sources/rva-temporary-unemployment-strike-lockout.md)
-- Archived SHA-256: `143b70692ece6cdfe1b21ede781f495487a047d047c1e432dc8c419ee4a00d08`
+- Source: [rsz-restructuring-reduction](../generated/sources/rsz-restructuring-reduction.md)
+- Archived SHA-256: `bc8206fb5f1d06f942a9fef789b25b53af86fd25760174eaf3da76883837eef9`
 - Authority: INSTRUCTION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 39
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0e463d1f5755c8948eca09b9`
-- `p-debe94adbac62ef427ee42f7`
-- `p-dd8aa9c32cf689ecddae214a`
-- `p-9fc2acd90e88095f27b27231`
-- `p-a4802f96af797152fe5174f9`
-- `p-bc19792938b915733a37b917`
-- `p-24822126d46e3a60e76bb320`
-- `p-2b60fa64225da59b4314b0ee`
-- `p-aef2d303c2986f3b6d8a3df4`
-- `p-8f833896f767929f10bcdc33`
-- `p-7654422a8d79e600f33b13de`
-- `p-01cf789ac4a7e79c6332ae59`
-- `p-0e8bbad6179958b48f08e526`
-- `p-4c9a03fa5dff95a454949184`
-- `p-655e6461e778a045b28ed006`
-- `p-15bfff8757bcb4f53afeb0af`
-- `p-e877aca29881678b79a38fd8`
-- `p-158fb7fe3b415fe337d30236`
-- `p-104bd539ef6d24f38d7d4ef6`
+- `p-35d04e901a66577d3daf730a`
+- `p-96d94e8b80ab566befa31f8b`
+- `p-6e549c8d94038b967bd3312e`
+- `p-d9d4949561b8ac33f254d683`
+- `p-f469399d10dc262d47bc5e16`
+- `p-311ddcc7bb72aa6753b0d7a5`
+- `p-49f404dace97a0b7fda7e346`
+- `p-ae055c967966893b4dc808ed`
+- `p-6f5d5700100e5b3564578b51`
+- `p-935a01ef4aa40a3dc7713f82`
+- `p-2cdf8ae73d06d8218154ccb9`
+- `p-e35caf226e9f9d95745dd45b`
+- `p-dececc5242d0ce9356de0198`
+- `p-5a3d54b8069c8e4c7c20043e`
+- `p-725311d82ca6ffbcfdf09e18`
+- `p-fc6236c6dfc5339f11cbed2d`
+- `p-992943a5a91ac33e969f59a7`
+- `p-973057ea69a8f187ded3fbaa`
+- `p-4bafe8ba2c899854c5c24221`
+- `p-58333135a24e92870aeba37c`
 
-## rq-2692fb965a79d72365e23217464884aa
+## rq-df405b9e61233ae9d37bab798ccb784a
 
-- Source: [scriptural-wage-payment-royal-decree-1986-03-05](../generated/sources/scriptural-wage-payment-royal-decree-1986-03-05.md)
-- Archived SHA-256: `35b7266e859852420b3bb6b9f89170971eb1d6e453601e758fcbd6ad50129d62`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Source: [rsz-restructuring-reduction](../generated/sources/rsz-restructuring-reduction.md)
+- Archived SHA-256: `bc8206fb5f1d06f942a9fef789b25b53af86fd25760174eaf3da76883837eef9`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1e9a48923ebfa7014acd9dc0`
+- `p-58be2a4a0319b2dcfcbdbc73`

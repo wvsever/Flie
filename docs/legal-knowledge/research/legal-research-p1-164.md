@@ -2,12 +2,29 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-2a262e75f2833b1a8020fb12`
+Batch identity: `rb-b769c527692bcc53b23e2ca2`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-2316fc4f208899fb63436bfd4e165482
+
+- Source: [kb-wib-92-amendment-royal-decree-2007-03-12](../generated/sources/kb-wib-92-amendment-royal-decree-2007-03-12.md)
+- Archived SHA-256: `ec60a613bf6471893919ac3509a0415f222348a4e0cbc96cd7e4954bf439be3e`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 7; candidate signals: 33
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5529ea169779d1b50c7bd178`
+- `p-a34c140b863be9b979d4692a`
+- `p-e5a65860860e8c9771c64673`
+- `p-ad26db9840f81ff19836a069`
+- `p-4ef072ab08fcb94b083731fb`
+- `p-27171625afb2afe6b819df12`
+- `p-b78fd968d54669b389dea9e9`
 
 ## rq-1e0bed5e8414a3a2a91f00d43a714718
 
@@ -138,17 +155,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-55f322ab5f93bc0494595b75`
 - `p-1e5ecad694676ac0b849ae3d`
 - `p-5b013b117dcc7a4adb8ed5e7`
-
-## rq-743f8eaeef1582790f3a6327a265d09b
-
-- Source: [kb-wib-92-amendment-royal-decree-2026-11-20-correction-factor](../generated/sources/kb-wib-92-amendment-royal-decree-2026-11-20-correction-factor.md)
-- Archived SHA-256: `4762f12c379885d5661dd1e66dd6ea188dcc8f7a24b8b78534e5a9cde0fade84`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 50
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e4f15ab14ec5a8a536df654d`
-- `p-d0d0aaaf4afae404c69d6a0b`
-- `p-fe8924698ab4c302e107ccc0`
-- `p-cea5a76b7eada313a594513a`

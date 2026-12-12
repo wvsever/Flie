@@ -2,300 +2,285 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-13184c2d0e71b5bfe915d4e9`
+Batch identity: `rb-961c2a457945dbd9325edb11`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-## rq-a4a1fd1c08469a751fc2b6546f287a5c
+## rq-be72f970076950e031f2c729e786e027
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-gigabit-infrastructure-act-2024-1309](../generated/sources/eu-gigabit-infrastructure-act-2024-1309.md)
+- Archived SHA-256: `5cbb59a6817a92ee648c2b23649ed482873ccb83d8b48c0ca1b83f2d903a005d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 72
+- Passages: 20; candidate signals: 53
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-32a7d7f47ac1db108841b13b`
-- `p-88938bc5493e6c11dfa3a957`
-- `p-d097df2c03bb6e39cd5611a7`
-- `p-87f9085f68bdded4c78ce020`
-- `p-015943d56e7eb6e51d9b78a0`
-- `p-d70e2c4f3f3d7888cf87067c`
-- `p-26f7a984d3ec4cadad483b9b`
-- `p-d92dfb3f9650b7093e392304`
-- `p-cc8b93609d8f8ffdc2d8f20b`
-- `p-270f8ea4217b0f3605ca364b`
-- `p-31faab088b8cab4afdf789dd`
-- `p-72dd223b6f35b6b9ad135d39`
-- `p-ccfe9bc18d1019f947162e0d`
-- `p-3b9f7bbdb1458bb3af7b1901`
-- `p-29ef0c19b65e3e9b256bc781`
-- `p-5abb4b2a3603395cba2b8fc8`
-- `p-2ad6debf5bcd21b908aa0114`
-- `p-d1690563da67b87e7c55f871`
-- `p-5571df07ee522560804aff40`
-- `p-3849a3f2a114cd21a2e42366`
+- `p-7209be4ad9bee9718b9af1bf`
+- `p-4a53b481662397eeeb6b2652`
+- `p-c435da9ee1b44317f497ef8f`
+- `p-4e01b7171c454337f153bec0`
+- `p-967ce45edfecb8c782fdd0bf`
+- `p-857bc91518e2fae1728cbb27`
+- `p-9472ee5238aea62fb3759186`
+- `p-942ba24b367e6c4a00e29378`
+- `p-71fa60bda4757f95df4efe7c`
+- `p-244a1eb04acca27e4dcf114c`
+- `p-496ba2b31bd3116224cf3925`
+- `p-c1f56fad89b43383085375be`
+- `p-375f6312719767fa294ea58f`
+- `p-e6fcd581c7c840e6502b6c0f`
+- `p-70664529608db321ab582a48`
+- `p-8fe98f558bde9bed173bcf4d`
+- `p-b907b56489fb47d3d93a18d9`
+- `p-bd17a48fb7242b9b6a9e3211`
+- `p-b3cc56ea8fec60f30f916468`
+- `p-56cd9bacd7160628941ec7cd`
 
-## rq-d3c71c4dd0ed22514f520fea34eef854
+## rq-bb024591218a6e1e20b661dc2831d234
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-gigabit-infrastructure-act-2024-1309](../generated/sources/eu-gigabit-infrastructure-act-2024-1309.md)
+- Archived SHA-256: `5cbb59a6817a92ee648c2b23649ed482873ccb83d8b48c0ca1b83f2d903a005d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
+- Passages: 1; candidate signals: 1
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f201ecc152eaffea11dff780`
-- `p-85f8b5a1c6c243d77835434a`
-- `p-4d9c9680aa945c79407d396f`
-- `p-28478ae470cbca4c0df7f06e`
-- `p-ff4645207012149b53018e3f`
-- `p-20de0614df83e6d6cf8e41b5`
-- `p-019a3a8e7ba3d782757e1fb1`
-- `p-491ae62c6d207e06690846e8`
-- `p-a7f9e4b777ec13681b469a7e`
-- `p-44b44eaafc19f6fd93408759`
-- `p-545d8d19f84614bdc404694b`
-- `p-5b6e365e74f5e6fa76891d92`
-- `p-1fc45fb54cad7218667d64e8`
-- `p-322ff0bdb69faae73bfcf838`
-- `p-a8eb926916ec770f76bdb5e2`
-- `p-db861911aab2168755c67aa6`
-- `p-600b21be9e0cde84f35824b2`
-- `p-87a56c9888ec07dd9d6fe180`
-- `p-d6050d20286c58a5e424329e`
-- `p-0f99122a3e4d5cd9012ea5b1`
+- `p-be992037a4d9e0afe7827b8f`
 
-## rq-0e008b78551708658bd95e09246c3c54
+## rq-91074314b27346b04f445ac867179d4b
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-accessibility-act-directive-2019-882](../generated/sources/eu-accessibility-act-directive-2019-882.md)
+- Archived SHA-256: `bd47421380d55776e3cbd5a74f55130522698a5067a0db518749a5be9e04732f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 78
+- Passages: 20; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-78824fd5030b788724c76c5b`
-- `p-fa0b12a5174ba6e9644934b3`
-- `p-112cfdf5acd129f1712e2e93`
-- `p-42a8796a749adb50f1caf78c`
-- `p-718c676cf36246d510e74d7e`
-- `p-1461c6d88e18e399860cdefc`
-- `p-12dc57c09f602c5a1a7241e9`
-- `p-2e10e37a1372418429e5319d`
-- `p-71bd655291a1be27c6859897`
-- `p-2d04e4579fee00877794b469`
-- `p-4861679ca489f6cc9e523c0d`
-- `p-7c6cf0a50820448a83a5076d`
-- `p-e4da61b6b4d3c5959faddbb8`
-- `p-3815300a8a90a45e168ec23e`
-- `p-2dafb1db06755cb0475442da`
-- `p-6c44505aec725d6d3562e149`
-- `p-45776acafec654ab22671498`
-- `p-30fd0d6dea651245226b3d32`
-- `p-fc588cb23c25d8a350063115`
-- `p-6f856272376a1c8dc5cb33d6`
+- `p-b78750001981d2d01a818cc9`
+- `p-6eaf912dc478088a338e8a69`
+- `p-24412305409bc04e046c2b9b`
+- `p-95e9cdf75577645d14a0d9d6`
+- `p-046381d7b61be6defae4db1c`
+- `p-c4c2d3d729bc967de067f5d7`
+- `p-8d8f6d9e951b818857bc86bf`
+- `p-4999b716120f7a506e4589c8`
+- `p-5ad922709f29e8b81ac34d55`
+- `p-f0a619bb5ac794d6cec890b2`
+- `p-763de513811f33733d5f0eb9`
+- `p-bb756f372c007f7cf6cccb2b`
+- `p-bd89189dc756508ae42f1354`
+- `p-c83273a3de53420f5a920219`
+- `p-830d0635b3c772e7e93cdff1`
+- `p-16deb9422e9f31d0af9ce2a9`
+- `p-9224176e40bc433daef938a6`
+- `p-22a63c3eab3e6095883cdc66`
+- `p-f345e32213f6e6052909cb32`
+- `p-e8568b91966afc99a61a947d`
 
-## rq-a921bec61cb1c3f4429ca242c1adecba
+## rq-537c15c374a6e1c88876101df71e260c
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-accessibility-act-directive-2019-882](../generated/sources/eu-accessibility-act-directive-2019-882.md)
+- Archived SHA-256: `bd47421380d55776e3cbd5a74f55130522698a5067a0db518749a5be9e04732f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 70
+- Passages: 11; candidate signals: 18
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1b3bf243f1ae52794c910580`
-- `p-03d9846648525898611c7d87`
-- `p-76eeb6c15751c6ef4842ae7e`
-- `p-6c187545dd93cd5c10cf2df6`
-- `p-16fe55d4bb2d29ca1250f8e6`
-- `p-e34dcfad84d35c29d31a06c9`
-- `p-fa0657952a4ca7b6d035b2db`
-- `p-44c7acdee34f0f7ddfdd71a2`
-- `p-a5e817b4ea849971ca88f2e6`
-- `p-c344be255c1c5a2ea0e05479`
-- `p-0973201136c62e1d83a64401`
-- `p-d877b6b1e7165d0245c1d369`
-- `p-7d2bac8d4670c0ae78ace2a3`
-- `p-016af7c7e082de1abcb486a2`
-- `p-575146017f9e4993246b8ae1`
-- `p-b24408a7b2a40a0dd5e7cc30`
-- `p-bed30d35790b099eb80e82d2`
-- `p-9f20cffa92d4df00ff863f1d`
-- `p-76dddf9ca05656e259ca5330`
-- `p-503d79e39cbbb3b8691a1a39`
+- `p-5bd7072673a81c91a847ce78`
+- `p-05b63641c11a4c89d01537e6`
+- `p-cf9d6a56861abf09385635c6`
+- `p-33241e458cf9cfa248d843a6`
+- `p-9288d3283988d4acd8c4c2b8`
+- `p-3d66c30f9f2a8af7a4785d35`
+- `p-7c46736c99d7bd6cd21825e1`
+- `p-3a88c2287e1bdb9d90eb448b`
+- `p-b3189bb057a910d0f67d706f`
+- `p-cc7b9afdbfffed8eb3224609`
+- `p-b1963ee0544fdb152642c52b`
 
-## rq-61f3c3be04d6f825bef0caf4d2ee97f7
+## rq-c9e18e07521b74fc03bf2fda1eb660b2
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
+- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 59
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6f882a81cfa33825452547d2`
-- `p-a4bc95ceaf3eb18978468ae5`
-- `p-c64628f1143318c09c5258ff`
-- `p-0553a9462b1f203783b175aa`
-- `p-0fd7ee2bfa3d75964dd20bb7`
-- `p-8be76116665c06361e9eb03e`
-- `p-189d5e1f8068f72685d4c5a9`
-- `p-ee8f6d2fef3e86134122d951`
-- `p-5408469b8d888fd42e73b78b`
-- `p-b4344b2d06017caee7315236`
-- `p-e6b811986a7ef9dae11fe591`
-- `p-fa7f96e192437acc6e747460`
-- `p-0a3bfefa94d310cb189db6a6`
-- `p-075b5289e232e15b767274e1`
-- `p-2cd586a4961293379704bc98`
-- `p-2bbf1aea8bb6766bb9b6045b`
-- `p-15556af89a84f64fb00835ff`
-- `p-2d1130a48b4c32b8a172b9b6`
-- `p-e1e995d7006dd268e48fe2e6`
-- `p-31bcff0faeb42b453c0b4e54`
+- `p-fb83ed280d4cc1e22b0ae1b3`
+- `p-f820c19794ebb01ccc178252`
+- `p-243c33cb1bc7caa824ecae3d`
+- `p-b08ba91db06ed7ca8ff4dde6`
+- `p-bf87ee69accde40b3e57f26b`
+- `p-c03378cf8917e6ce3e369436`
+- `p-6184df9a64177008fd6c8049`
+- `p-3409beb2741c7bf9630a36a6`
+- `p-7f2a7a76e5ed7133d893d209`
+- `p-7adaebdbe0b6a355c4fc217d`
+- `p-fa92b02c773c2a48f940b025`
+- `p-d9e2ed9f9549278e6b87e8ce`
+- `p-4a0170b3b9d84ede1501c2e7`
+- `p-f08054777ae8aee396970924`
+- `p-8130df6f661a7bad200c621c`
+- `p-7b3457b415b6099ec67e3cbc`
+- `p-125cc47538e353eee8e81425`
+- `p-4fc39529f452b3310afd70bc`
+- `p-89e27e336c00f2e7dd152e9b`
+- `p-96fd3729268330bf234e0f5a`
 
-## rq-a48b9a5b55ff660c93ca6e2968f92076
+## rq-c93fad34c011a2c30dee19345fc9a6ac
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
+- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 65
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d324e30eca8d37c882366fb5`
-- `p-402deeea1048e238185ee052`
-- `p-1d8c6a5b08c67f1c15425dc0`
-- `p-e2e7ff8c18d05d5b32331080`
-- `p-dcf742a2b77fa5308edac551`
-- `p-79f7e38752aa157462b5eb7d`
-- `p-7569b027a26ac4150102c1ae`
-- `p-0dd463f0120272b1dfe7f1a7`
-- `p-5b27c11f0fb71ca7264c7022`
-- `p-23c0611a2e91eb23781ba793`
-- `p-501ab1bc4fefae65ba4d38ee`
-- `p-e75cc4a0a2b70e17ef927855`
-- `p-4c0750b0d082cb4a275be512`
-- `p-15d594cdfe8d0a392bb682a6`
-- `p-287e47bfcc37d21a2269ffcb`
-- `p-424a0b10f5b4db19f2c02fca`
-- `p-582b13def767a13ff49c6dae`
-- `p-5b41a608324e58026c931495`
-- `p-37872ca373b2be3d79805940`
-- `p-fdd9082aea50a813b9348a49`
+- `p-ae0b346ac87d593b5bed09a1`
+- `p-69e86b0ba40ec909fc6c7a25`
+- `p-25de6585566bc479e4c9ad40`
+- `p-b109110137ceaa97d8fcc163`
+- `p-911ebc053e9835203578c3ec`
+- `p-166a7ed13850f9dfd00ee6d5`
+- `p-527b785d465e4ecd5d6a30d4`
+- `p-4be827b2ccc4c12c22ec3bdf`
+- `p-ffeb6aa33c69696bff9d7d50`
+- `p-052d924cabfa1ee77cc3bf84`
+- `p-c624e92fa93fde15e44afc00`
+- `p-6daca12cd227cf467c76177b`
+- `p-503a5ca83eb2a71323d5d5e3`
+- `p-4cd4513a7279b65830b86143`
+- `p-d235ad78c06232f020225c18`
+- `p-167688dec4cf54dc9a6005cc`
+- `p-d1ec4f87c3602eb376bb3086`
+- `p-d027bc371b4f1550726003f9`
+- `p-60d646ee3922940066ba53a2`
+- `p-b2e7438920f1f1ecdd56e1e3`
 
-## rq-c240bdd364663da0b088a603d7bca9e4
+## rq-732bff87134f74481ab1d7934fd2de88
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
+- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 73
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bf8d395a30c85e103b7761c5`
-- `p-ccb9c2a354bb2abedaedc3ca`
-- `p-bc0c7843985e5bbd4e158b10`
-- `p-efbd4b6b145e2f0ce1ec91c7`
-- `p-a31cc25c5f0e5d4fbe8612c7`
-- `p-338c6dd9db91d733e2eec47f`
-- `p-fe1b30d6895687ab32aabbc9`
-- `p-06baad0c3c6ebea4e2e75deb`
-- `p-f776768141c64d14336323a7`
-- `p-9022fb67456f2b9258820434`
-- `p-50cc97adcd9f053fa79c749d`
-- `p-9aaa181e67a27762b4430ca2`
-- `p-0cf28ebc8889a501e04da68d`
-- `p-fb05d2a6f743b9ea4cb6a703`
-- `p-b89fc7c20c41174f249aaf4c`
-- `p-c883f5df5a4fae34dc3506f4`
-- `p-c358e66028f8353ac93babb7`
-- `p-d78e8a138f4b0df812e52121`
-- `p-c9ec86b770df34ad232068f9`
-- `p-b6e85099b6c0795f533ac277`
+- `p-a92cafc1060cd78829fdc5f4`
+- `p-316fea90dfb85b2b844155e4`
+- `p-c8a391cccecd7a9bc0b79401`
+- `p-e817ee51fae4da57be4331f2`
+- `p-77599d2412f69bf57193b9d8`
+- `p-59ab8bda7548f40d88a53ffb`
+- `p-8b017ed4022d0e05027c7744`
+- `p-75c98b0cb6dd5eff64486dd6`
+- `p-329cd4586460e70ff016a14e`
+- `p-ee3a47dc373d7610e6a50673`
+- `p-43014be3244c317ed05f42e3`
+- `p-be8800aa1fd7a1d8334de36d`
+- `p-348818ee7510bd431ed2fd27`
+- `p-db42e8d7daf857d2f2a99163`
+- `p-2288dcbe9e5c589361c99365`
+- `p-4179b9b579a553e8db0c32da`
+- `p-1b54e72e50f899d04aa230ad`
+- `p-99fc18e9970e460520cd5ca9`
+- `p-af2b62151ffebd4408050453`
+- `p-213bda79268f534e1cd04c2e`
 
-## rq-ddb60c3768480a04537128eba8dd62af
+## rq-91489206d5bc940767156e9255f86f5c
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
+- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a67f8896df281dafbd8b0e6e`
-- `p-615d05c400ff24dcafaba010`
-- `p-80076d0281168aa34cf14a27`
-- `p-54c63e3ded5fb93c69eb2c36`
-- `p-c615fd84e73114a9be278f41`
-- `p-3f13b9468eefb528f3ad6afe`
-- `p-9db52a2e79e2bc4976401f04`
-- `p-70a7440ca5d3c5e321642c35`
-- `p-c812400a81a5dd18583392c3`
-- `p-2b9a21242c67ed3f49f19d9c`
-- `p-07cd0c4fbf4e0f2d08648081`
-- `p-f9b1165dc7278a1909a9f744`
-- `p-e664579534c36761d5be7008`
-- `p-fb1593f177596ba819f4c7ae`
-- `p-9861b1587b7769ee8e379fd1`
-- `p-6d45411ad15462390d997621`
-- `p-e6afef334b895f7caf2a731e`
-- `p-45f099c9eb48ccaf84b91d20`
-- `p-833db918a04cc773fecb2a16`
-- `p-3ee4421ba5fac35245d45e0c`
+- `p-c5a97a7173267172ed34f1db`
+- `p-1ff1696e172fb7d8fb69a9f6`
+- `p-7f974960a06dab7648480592`
+- `p-7baf9a21be5cb75910ebe0c8`
+- `p-cd52cc18811cb0282228db59`
+- `p-7d6bad45946e8555c1d79b03`
+- `p-2e4aa24fca424c3b0869449c`
+- `p-6273a7056d5a6243bc0e5d68`
+- `p-17e4a4d1dee45e02c7aa614a`
+- `p-4879f37a0823acab6b6a819e`
+- `p-e47b39fa815af8cd366a1fbb`
+- `p-525d7e8de94c1e3506f44813`
+- `p-8cba3465fd2c84d2b238a77b`
+- `p-927d40c4dca3586cb1697694`
+- `p-65ff4a309e10455146dc389e`
+- `p-09072d52c518d6c4fc384d82`
+- `p-5c713e89edde6d3acfa1acf6`
+- `p-9c0750050c39dc5e16e0ab76`
+- `p-a57f0e988b2605377c43a77d`
+- `p-f6089c0655568b20cfebf9ca`
 
-## rq-e1e88835252284cd2396ca3d019cbde2
+## rq-3250404f6b31fd49d95a68c4af91e2d0
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
+- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-785984b1895761f3d609b869`
-- `p-d28481d7ccdf1c21730388c4`
-- `p-2c1ba44047710054686c408e`
-- `p-3090c6b2b996156a173080d3`
-- `p-d3f320826640b2cbc4ca73c8`
-- `p-ad973ec6cc4bc85cd2f8cf64`
-- `p-fc37b4cea6c285f258508470`
-- `p-68736da51733f299508467f6`
-- `p-2d1d3a489df37cb7bcde910e`
-- `p-cb2a43e6ef68ac39095b50fd`
-- `p-d249888148f27d26547c1245`
-- `p-1649a9e0a0d01f93ef7e1834`
-- `p-4d8f7d0f650e86f284e9ba9a`
-- `p-ee6cb4e41cd0e050668830d4`
-- `p-7a33fdbb94f22d3e73f3c446`
-- `p-6ebf657ff7ac2c5ad9fdae6e`
-- `p-dafda8f74675beca6863385d`
-- `p-b0485aec56c950cb7afe6405`
-- `p-332fa302f07d33aa1f64e8b8`
-- `p-3aa9177807703f4fdb377be1`
+- `p-eeb7ab0bb95daf2f5b615ed8`
+- `p-206f8818e50135f8d244ad39`
+- `p-dc2ce5fe19728cc61cab0769`
+- `p-fcd848b0672fcacf15c0cf3d`
+- `p-591e9bdf06fa691ba2ea47e6`
+- `p-a4076c83943b98fae7cd9dea`
+- `p-5c05e5e2248daa1c8a11e71b`
+- `p-f12d03f968afa066812b12b2`
+- `p-a827d4c134de8d214ab2e984`
+- `p-e1b3a05d8949385087b6e6b0`
+- `p-bb7d63bb24c70374a7e3a0c6`
+- `p-a24d7eebc69543eff0c80615`
+- `p-ce38815dbaaac31bf9b33b5d`
+- `p-e982e8502522d2584f7be9ad`
+- `p-f35bbe36481ca538e7b97c27`
+- `p-51c624eecc58e69506cd2d32`
+- `p-adff79d195b3c78e936acfd8`
+- `p-c049ca7a029c47743c972e24`
+- `p-f11a039a8a58d8773d546b3b`
+- `p-aeeda3d0de9e2533ab0f9c0b`
 
-## rq-e2bed9072871512c6e1dc1af68605aee
+## rq-c2ed32f4ea0781b8af4539696830551d
 
-- Source: [federal-grid-code-royal-decree-2019-04-22-gazette](../generated/sources/federal-grid-code-royal-decree-2019-04-22-gazette.md)
-- Archived SHA-256: `e5507234d40fb5e57f7c55f4fc6c5e3683f8187b012dbdbfbd8b80d7341aea42`
+- Source: [eu-distance-financial-services-directive-2023-2673](../generated/sources/eu-distance-financial-services-directive-2023-2673.md)
+- Archived SHA-256: `d6dcdfc59d58327a8040810fc07be608c805afcb63494c1e07ace1496b50b3dc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 39
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4a3844732e76b9b670393a1f`
-- `p-4648a5fc3e23c0c487684c6a`
-- `p-f5d265e8dfb6f963c1770f84`
-- `p-3aa2244d3e560068f22fbee6`
-- `p-b39e43c5eb68890b78f47246`
-- `p-8af2e9d6158746222802da18`
-- `p-c5cafa738e3c9c6b0e5ffedd`
-- `p-84a43c00be0b8d36e171048a`
-- `p-971758c8c3bc05089ccbd6b7`
-- `p-6e58f63df91c0c84d6d34c3d`
-- `p-10ae8ffa060078cfd31ac080`
+- `p-de5cce3b947dc2a524b87ab2`
+- `p-896428f633c258bfe81f4ef7`
+- `p-e85ff26dfa33e045f6652417`
+- `p-1a656b82a6f553e412ee7e20`
+- `p-b0099687e2a5bd73640be4f6`
+- `p-1c81b7fd887c8a0aa1335896`
+- `p-829e342eb26afde99d3e005e`
+- `p-1fea8bd6d67d99bddfc1da31`
+- `p-15de2af36d9939bf6a382743`
+- `p-8ae26389b930f6d1e1f54294`
+- `p-9f459a607a55974ab57996a2`
+- `p-1193146732529e9f6fe874ac`
+- `p-dadbddf59fd3514850a00a5d`
+- `p-dbd1b9bc473847c03ccd4b60`
+- `p-86ef64a0fbb9c6895da0b71d`
+- `p-f09617546406193c48265449`
+- `p-af30dc32d0aefad4c4f1c050`
+- `p-46de86ee11275014f376cec1`
+- `p-b36830997a0cda134770605e`
+- `p-a5ec0ccc5b404a7e33b6d90d`

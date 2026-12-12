@@ -2,12 +2,26 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-8eca6f70a6c1bb802d0a44ff`
+Batch identity: `rb-c7ac7b898a744587b9c6d211`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Official attendance, declarations of works, chain liability and payment withholding.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-743f8eaeef1582790f3a6327a265d09b
+
+- Source: [kb-wib-92-amendment-royal-decree-2026-11-20-correction-factor](../generated/sources/kb-wib-92-amendment-royal-decree-2026-11-20-correction-factor.md)
+- Archived SHA-256: `4762f12c379885d5661dd1e66dd6ea188dcc8f7a24b8b78534e5a9cde0fade84`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 4; candidate signals: 50
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e4f15ab14ec5a8a536df654d`
+- `p-d0d0aaaf4afae404c69d6a0b`
+- `p-fe8924698ab4c302e107ccc0`
+- `p-cea5a76b7eada313a594513a`
 
 ## rq-ae0197567d1ceda2a110a061a7c1b4da
 
@@ -63,19 +77,6 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-04f4eae0bc2ba70c50e1eb45`
-
-## rq-d1b10513feb15afff53b0eb2c97b6108
-
-- Source: [overtime-relief-royal-decree-2007-06-03](../generated/sources/overtime-relief-royal-decree-2007-06-03.md)
-- Archived SHA-256: `2d7dd1b5330886a241f6e19051f9df3d031bac7a83b6e440222e3cdb156cf7b4`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 10
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0c1bac979f2179df77bb909f`
-- `p-94a0dd1733abe485aebb82e7`
-- `p-86031c5a47cc1d060c36754c`
 
 ## rq-582efa8b0e94e2656f43d9d88f23ae4c
 

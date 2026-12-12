@@ -2,12 +2,54 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1dd682e733e0a7106d7dbbca`
+Batch identity: `rb-16c9595568292dc100cfdf48`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-f93bd1a9f0b8f6217ac6ef7b28d7e2ae
+
+- Source: [pc124-dredging-binding-royal-decree-2014-02-21-fr](../generated/sources/pc124-dredging-binding-royal-decree-2014-02-21-fr.md)
+- Archived SHA-256: `2e369ee5d5afbd5a3f0f5fdafcb650e2a7326c207765ba22ef8789862da92843`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 24
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d8efb7b43381d0403dd0aff4`
+- `p-77df2446dc12d4b6f9701cff`
+- `p-f1add0623ade89446129103a`
+- `p-f5335060b0bb55e8985d12a0`
+- `p-621c5d5cf70b7768fec23b45`
+- `p-8a7e0cfa6edf5cddeb1b90b1`
+- `p-0aa3cdbaccb660eeaf04e84e`
+- `p-4804bcf12a22fabce57edb5d`
+- `p-35642a520c35713aee8bfe73`
+- `p-223243b5cc091478f53e253b`
+- `p-81915bb320fa47a7124b1462`
+- `p-f9c35b4814a566c35b56c48f`
+- `p-b5175e35d60d0963981fec61`
+- `p-08af639f935e619e44daf3c1`
+- `p-460da6e820ca16d59f48c807`
+- `p-4d3784c5691ab7719a5db3e8`
+- `p-7b57aa28a91cf53e3007d698`
+- `p-6839b5c03ce942bb3a70d288`
+- `p-2f92bafc9775cb1d6094d269`
+- `p-5875407ec8961958e4d122f3`
+
+## rq-69cea232acedd4112be49f65e377e34e
+
+- Source: [pc124-dredging-binding-royal-decree-2014-02-21-fr](../generated/sources/pc124-dredging-binding-royal-decree-2014-02-21-fr.md)
+- Archived SHA-256: `2e369ee5d5afbd5a3f0f5fdafcb650e2a7326c207765ba22ef8789862da92843`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3c7018ee45e42b33a39eb981`
+- `p-30ff3d30b8b0be06fdf32d64`
 
 ## rq-d879d2cac8bb04d3b2a6635459c5aeb6
 
@@ -48,6 +90,49 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-01269a6685de20e2bb76ca34`
 - `p-97d87831ac965dcc3634b940`
 
+## rq-ae633c5ef63fb17300358ac6316a3aa1
+
+- Source: [pc124-employment-training-amendment-cao-2014-06-12-binding-2015-04-10](../generated/sources/pc124-employment-training-amendment-cao-2014-06-12-binding-2015-04-10.md)
+- Archived SHA-256: `ca22a77b746e8f0b70803df785e2712db3555ab3cc29bd33e0ce0cbe0ecb5c2f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 12; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b9170d29e45372cb83acd29a`
+- `p-f6679d20a18287b5300bfb5c`
+- `p-e9ba4f8a52354aeb33b0a574`
+- `p-677b1f0387890a54fb70583e`
+- `p-05b47092436b283c17955b4a`
+- `p-e9565b283360b581e0f3701e`
+- `p-d9bd20efbae394cc4c7c0f40`
+- `p-fbaf31257f04988e53e531ad`
+- `p-93a9f3142b0c614a8cd588e4`
+- `p-0eb270989bf37419cb1c5c35`
+- `p-341efa594e7ea4598f038750`
+- `p-a3a04fd3512730e511529ff4`
+
+## rq-587075771f90189f8a3cc2afbc10ab84
+
+- Source: [pc124-fbz-accident-illness-benefits-cao-2014-06-12-binding-2015-04-10](../generated/sources/pc124-fbz-accident-illness-benefits-cao-2014-06-12-binding-2015-04-10.md)
+- Archived SHA-256: `3d7c787790898a0cf0ba6373796eeb78f5c0e19b91420310d5da3cb416858002`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 11; candidate signals: 19
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-51a59653fe5c94fda8aba55b`
+- `p-b5e1e7d2a9399b344437f62a`
+- `p-52106778bfc8eba1e75bb897`
+- `p-2cdb20875717b161c3160f68`
+- `p-c3aea5429b405736d223d8a4`
+- `p-b59c79d1bf90f7f9845e5bd1`
+- `p-c5d38b57cfe619a4782ad82f`
+- `p-5d276c509ed9c352556adb26`
+- `p-c71e97b2a70de6abc6564607`
+- `p-1e12609940f3ca003b2380bf`
+- `p-b620f2666951028a1d297048`
+
 ## rq-db2ccd09454544571501ac0591402724
 
 - Source: [pc124-frost-allowance-binding-royal-decree-2024-01-25](../generated/sources/pc124-frost-allowance-binding-royal-decree-2024-01-25.md)
@@ -87,6 +172,34 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-ea2515e9b638a86f4b9f995c`
 - `p-481cab4a26ce3119b07c28d0`
 
+## rq-b9e6d6e004bcf57aec42fe296d093085
+
+- Source: [pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10](../generated/sources/pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10.md)
+- Archived SHA-256: `bb2c0c0b02b2bd189f0f2f6caf5b76ebdb610a45d303ffbc1af329c37c6e848c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 18; candidate signals: 30
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-cf7e33d11324c9a35fd44088`
+- `p-5149cec3fcd17412981dd2ce`
+- `p-3550dab3ca1ccd0acbd60be7`
+- `p-f193eaf0f2bf28465df842aa`
+- `p-c67069f03f4c64ca2eed270d`
+- `p-c5fa099f2a7970b464f2ce6b`
+- `p-a036e4cc44a00f6da7e820a4`
+- `p-2152f9d41a99f2823e3b345a`
+- `p-bd0ab8e30e9b7d33f0c5658b`
+- `p-246895c1c5b22ba6f459fa4a`
+- `p-15ffe4beb2ef665d39271e54`
+- `p-78c6857f57648896d8929002`
+- `p-7608da496ba98b97c7b804da`
+- `p-901c244c7e09e0ba09998904`
+- `p-6fe9c5a34fbb1e4494d90fed`
+- `p-68da81f1d9ef4cd8f1593666`
+- `p-e37878c186db862c634b8c46`
+- `p-779fde05b135070eab0093f9`
+
 ## rq-d25e8f348b67e8ec94064275a00298fd
 
 - Source: [pc124-notice-periods-royal-decree-2012-12-10](../generated/sources/pc124-notice-periods-royal-decree-2012-12-10.md)
@@ -105,101 +218,3 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-5d444084f0ff20d78b4bc00c`
 - `p-f06ab04bd63ccfcf82a88f9c`
 - `p-e8d4f85cd8962edc7235f595`
-
-## rq-45ab2f9c57fbb3382c26cda1f8d673de
-
-- Source: [pc124-notice-periods-royal-decree-2013-06-02](../generated/sources/pc124-notice-periods-royal-decree-2013-06-02.md)
-- Archived SHA-256: `242627bb7794f00c5f0accff33b2323605f7f97cec480dae0b5fe19c936a8028`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9e7e2fde940e482270e5d2f1`
-- `p-6feaac0f3c6204287af2d32e`
-- `p-265b2754d00f33b6057249e8`
-- `p-0d867408153d4a9b91aa358d`
-
-## rq-58107f1ede38874b50193e35d9545bb7
-
-- Source: [pc124-public-holidays-replacement-decision-2026-07-02](../generated/sources/pc124-public-holidays-replacement-decision-2026-07-02.md)
-- Archived SHA-256: `3cdaee6e7122225d4fc9e40893e5af4ac476346129c3209e5b9bb40c09aa2f1a`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 4; candidate signals: 4
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d190aba2ec4dd416d4716d96`
-- `p-e09ce623cbe3005f1b1ca3af`
-- `p-10f781d7fc242d0b7dcde548`
-- `p-20005068a2c233dfe540c885`
-
-## rq-9c3c572f4c1e0a7658765fbf16c83aaa
-
-- Source: [pc124-ready-mixed-work-regimes-amendment-cao-binding-2010-06-13](../generated/sources/pc124-ready-mixed-work-regimes-amendment-cao-binding-2010-06-13.md)
-- Archived SHA-256: `c30ef38871a6696cbcfb12a85fa1e126db1ed11e60272d95b49c7d9d3687333a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 36
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4b770df28f2cecafbb0ed788`
-- `p-c4c4a49c2fcce1687a6241e7`
-- `p-2370a287d063c54bcc66f9da`
-- `p-5a701f8e812e1ea890d1b5ef`
-- `p-74c09f268f7c53d9e0439c1f`
-- `p-1871a46469b2d5845039bf58`
-- `p-b5ce04b79083f3ce32b9bb53`
-- `p-3b9debf016b10b94e07b14fe`
-- `p-b5c57316e61ae87e00f7eaf6`
-- `p-5acc2e6829642847142b06f8`
-- `p-9ff901e9d70df7ccfee1d7a4`
-- `p-1743c9b5100401e0b13c9bdd`
-- `p-f30b8d96b89ec6d06c170bda`
-
-## rq-278d2d57fbcfec1784e3c1f4d89f59fa
-
-- Source: [pc124-ready-mixed-work-regimes-cao-binding-2008-05-18](../generated/sources/pc124-ready-mixed-work-regimes-cao-binding-2008-05-18.md)
-- Archived SHA-256: `cf01b67e8e51c7f3f378198437c301fa94d7996f0246eb0057c1d1bf814fca65`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-1e3abba3a25342132e80ac79`
-- `p-d81337a866d241608367767b`
-- `p-666ea0bd8932b84f56b5ad24`
-- `p-1704ad5484a9f18c80b6c444`
-- `p-7106f84ffa33bb2975393248`
-- `p-fe7a0fca80c7dcf63e80acee`
-- `p-038ff6b531e5ca982ad4e0ce`
-- `p-7e8f6c01494fbf27d1a32ba6`
-- `p-a1516090cb1ffaaf7fba0390`
-- `p-be2b5e70fb41320fd14fb64a`
-- `p-f6bdeae27b74bdf25dad3f93`
-- `p-eb98e0001cb741d19c858005`
-- `p-4d5c8eba83559f29ccd78abc`
-- `p-e20d759a4ea58abe5f765a46`
-- `p-bfed1ca2fe44426c717d0937`
-- `p-78732f57abcfe695be19e42f`
-- `p-6780e0cfdd15b51e9c38671c`
-- `p-6b426d513abefead95579bc7`
-- `p-9acae0633fd765ff66e4297d`
-- `p-b18442b51898ad41d60ed09d`
-
-## rq-5900e6d6a8e40e89e593102d80bfa179
-
-- Source: [pc124-ready-mixed-work-regimes-cao-binding-2008-05-18](../generated/sources/pc124-ready-mixed-work-regimes-cao-binding-2008-05-18.md)
-- Archived SHA-256: `cf01b67e8e51c7f3f378198437c301fa94d7996f0246eb0057c1d1bf814fca65`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 16
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e0cfae2024fe9528ccc4df48`
-- `p-b6a8003232284f9638d4c1f6`
-- `p-a93bbef6228a10cf6903ad8f`
-- `p-d7cddc7fb9cd4e9e696565c1`
-- `p-84cfce1d18a81eb6a940bbcb`
-- `p-01f55257de9fd4615a1af3eb`
-- `p-e8cefb007585431282b00c6e`
