@@ -2,7 +2,7 @@
 
 [Back to review index](README.md) · [Tooling](tooling.md) · [ADR 0060](../../adr/0060-remote-factory-execution.md) · [Agent instructions](remote/agent-instructions.md) · [Request schema](remote/request.schema.json) · [Response schema](remote/response.schema.json)
 
-Status: built and tested on 12 December 2026 against a local stand-in for GitHub (a bare repository, a session clone that commits like a connector, and a runner clone that runs the workflow's command), including a pilot on P1-002. The workflow runs on GitHub only after this change is merged, because a push trigger works only once its workflow file is on main.
+Status: built and tested on 12 December 2026 against a local stand-in for GitHub (a bare repository, a session clone that commits like a connector, and a runner clone that runs the workflow's command), including a pilot on P1-002. Merged on 12 December 2026 and checked live on GitHub the same day ([live check](#live-check-on-github)).
 
 ## How it works
 
@@ -78,4 +78,15 @@ Run on 12 December 2026 against the local stand-in, with the real corpus at this
 | Publication of the reviews | `publish.prepare` with both submissions, `fr-3028e3a9-49f2-4546-a67e-b2e135143f67` | Two result files; all checks exit 0; 73 s |
 | Readiness and metrics | `packages.find`, `metrics.report` (`fr-3a976619-fb3c-437c-87d2-517b16444cfa`) | `lk-ad49bad6` is factory-ready on the new digest, and r82-a and r82-b are resolved. Ledger revision 6: 3 packages COMPLETE, none live or stale. 6761 records, 2179 factory-ready; 8 s |
 
-The task named "ADR review consistency findings" for P1-002 too. No open finding of P1-002 records mentions an ADR, so the pilot handled only the VAT effective-date discrepancy; the owner should say which findings were meant. The pilot's commits (the correction and both publications) are on this change's branch; the claims, requests and responses stayed on the stand-in.
+The task named "ADR review consistency findings" for P1-002 too. No open finding of P1-002 records mentions an ADR, so the pilot handled only the VAT effective-date discrepancy; the owner should say which findings were meant. The pilot's commits (the correction and both publications) were merged with this change; the claims, requests and responses stayed on the stand-in.
+
+### Live check on GitHub
+
+After the merge, session `claude-live-check` pushed two read-only requests to `legal-factory/requests/claude-live-check`. The push started [run 48950294158](https://github.com/wvsever/Flie/actions/runs/48950294158), which finished successfully about two minutes later (cold caches, setup included). Both answers were stored on `legal-factory/responses`:
+
+| Request | Operation | Outcome |
+|---|---|---|
+| `fr-4b5a9c6b-b785-4490-8c33-a294cb412292` | `claims.status` | OK in 1 s; the GitHub ledger is empty (revision 0), as expected before the first remote claim |
+| `fr-53d95e67-7f84-463d-9d8f-9f58f37f76b3` | `metrics.report` (`coverage: false`) | OK in 57 s with a cold evidence cache; 6761 records, 2179 factory-ready, 4415 pending, 112 stale, the same as the stand-in after the pilot |
+
+Claims, submissions and publication have not yet been run on GitHub itself.
