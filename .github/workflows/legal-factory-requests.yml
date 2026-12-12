@@ -50,21 +50,31 @@ jobs:
           package-manager-cache: false # only npx prettier runs; restoring the 200 MB npm cache cost more than it saved
 
       - name: Ensure PDF text extractor is available
+        id: pdftotext
         run: |
           if ! command -v pdftotext >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
+          # Extraction cache entries depend on pdftotext and on Python's html.parser.
+          echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')-py$(python3 -c 'import sys; print(sys.version.split()[0])')" >> "$GITHUB_OUTPUT"
 
-      - name: Restore evidence, extraction and context caches
+      # Restore only: CI's legal job keeps this cache current on main. Entries are keyed by the hash of their inputs
+      # (extraction code, pdftotext version, content), so a restored entry can only replace an identical extraction;
+      # without it every request re-extracts the archived sources (about 75 s for publish.prepare's evidence check).
+      - name: Restore the source extraction cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/legal-index
+          key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('scripts/legal-index.py', 'docs/legal-knowledge/generated/sources.jsonl') }}
+          restore-keys: legal-index-${{ steps.pdftotext.outputs.version }}-
+
+      - name: Restore evidence and context caches
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          # .cache/legal-index holds pdftotext output keyed by content hash; without it every run re-extracts each
-          # archived PDF, which made publish.prepare's evidence check take about 75 s instead of about 18 s.
           path: |
             docs/legal-knowledge/review/.cache
             .cache/legal-context
-            .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ github.run_id }}
           restore-keys: |
             legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-

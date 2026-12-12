@@ -71,23 +71,27 @@ jobs:
       - name: Install the locked dependency tree
         run: npm ci
 
-      - name: Audit dependencies
-        run: npm audit --audit-level=high
+      # Prettier's cache is keyed by file content and tsc's build info by file hashes, so a restored cache only
+      # skips work whose inputs are unchanged. ESLint is not cached: its type-aware rules depend on other files.
+      - name: Restore the formatter and type-checker caches
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            node_modules/.cache/prettier
+            node_modules/.cache/tsc
+          key: static-${{ hashFiles('package-lock.json') }}-${{ github.run_id }}
+          restore-keys: static-${{ hashFiles('package-lock.json') }}-
 
-      - name: Format
-        run: npm run format:check
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Type check
-        run: npm run typecheck
-
-      - name: Fast demo quota policy tests
-        run: node --test scripts/demo-quota.spec.ts
-
-      - name: Documentation, secret and licence checks
-        run: npm run check:repo
+      # Independent read-only checks, side by side; each one's log is a group in this step.
+      - name: Audit, format, lint, type check, demo quota tests and repository checks
+        run: >-
+          bash .github/scripts/run-parallel.sh
+          'Audit dependencies::npm audit --audit-level=high'
+          'Format::npm run format:check'
+          'Lint::npm run lint'
+          'Type check::npm run typecheck'
+          'Fast demo quota policy tests::node --test scripts/demo-quota.spec.ts'
+          'Documentation, secret and licence checks::npm run check:repo'
 
   backend:
     needs: scope
@@ -102,6 +106,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -133,6 +144,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -159,6 +177,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -174,14 +199,15 @@ jobs:
       - name: First-download size
         run: npm run check:bundle
 
-      - name: Local smoke test
-        run: npm run smoke
-
-      # REL1: back up a synthetic installation (D1 export and photo objects), restore it into empty storage and compare.
-      - name: Backup and restore rehearsal
-        run: npm run rehearse:backup
-      - name: First-administrator bootstrap rehearsal
-        run: npm run rehearse:bootstrap
+      # Side by side, as in `npm run check`: each uses its own throwaway directory and only the smoke test opens a
+      # port. REL1: the backup rehearsal backs up a synthetic installation (D1 export and photo objects), restores it
+      # into empty storage and compares.
+      - name: Smoke test and operational rehearsals
+        run: >-
+          bash .github/scripts/run-parallel.sh
+          'Local smoke test::npm run smoke'
+          'Backup and restore rehearsal::npm run rehearse:backup'
+          'First-administrator bootstrap rehearsal::npm run rehearse:bootstrap'
 
   browser:
     needs: scope
@@ -201,6 +227,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -213,6 +246,16 @@ jobs:
 
       - name: Build frontend for local Worker
         run: npm run build -w frontend
+
+      - name: Find the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
 
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
@@ -242,12 +285,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # This job never reads the legal archive or the legal knowledge base (about 650 MB of the working tree).
+          sparse-checkout: |
+            /*
+            !/legal-sources/
+            !/docs/legal-knowledge/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run build -w frontend
+      - name: Find the Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e:demo
       - name: Generate and rehearse the hosted demo export
@@ -282,16 +342,18 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
           pdftotext -v
-          echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')" >> "$GITHUB_OUTPUT"
+          # Extraction cache entries depend on pdftotext and on Python's html.parser.
+          echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')-py$(python3 -c 'import sys; print(sys.version.split()[0])')" >> "$GITHUB_OUTPUT"
 
       - name: Restore the pdftotext extraction cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          # Entries are keyed by the hash of pdftotext's version, command line and the PDF bytes, so a restored entry
-          # can only replace an identical extraction; it spares the evidence, index and personal-data checks from
-          # re-extracting every archived PDF.
+          # pdftotext output and extracted sources, each keyed by the hash of its inputs (extraction code, pdftotext
+          # version, content), so a restored entry can only replace an identical extraction. It spares the corpus
+          # checks from re-extracting every archived source. This job saves it on main for legal-json and the
+          # legal factory, which only restore it.
           path: .cache/legal-index
-          key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl') }}
+          key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('scripts/legal-index.py', 'docs/legal-knowledge/generated/sources.jsonl') }}
           restore-keys: legal-index-${{ steps.pdftotext.outputs.version }}-
 
       - name: Test legal source extraction
@@ -345,20 +407,25 @@ jobs:
       - name: Test legal research assignment Markdown
         run: python3 scripts/test-legal-research-markdown.py
 
-      - name: Validate authored propositions against archived evidence
-        run: python3 scripts/legal-review.py check
-
-      - name: Verify the generated navigation index
-        run: python3 scripts/legal-index.py --check
-
       - name: Test the archived-source personal data check
         run: python3 scripts/test-legal-personal-data.py
 
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
-      - name: Reject personal data in archived legal sources
-        run: python3 scripts/legal-personal-data.py --check
+      # The three corpus-wide checks read the archive only; they share the pdftotext cache, whose writes are atomic.
+      - name: Evidence, navigation index and personal data checks over the archive
+        run: >-
+          bash .github/scripts/run-parallel.sh
+          'Validate authored propositions against archived evidence::python3 scripts/legal-review.py check'
+          'Verify the generated navigation index::python3 scripts/legal-index.py --check'
+          'Reject personal data in archived legal sources::python3 scripts/legal-personal-data.py --check'
+
+      # The checks above read every archived source and mark the extracted sources they used; drop the rest before
+      # the cache is saved, so entries for replaced sources or older extraction code do not accumulate. pdftotext
+      # entries are kept: they depend on content only and are read again only when the extraction code changes.
+      - name: Drop extracted sources this run did not use
+        run: find .cache/legal-index -name 'extract-*' -mmin +30 -delete
 
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.

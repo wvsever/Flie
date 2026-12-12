@@ -216,5 +216,21 @@ class LegalIndexTests(unittest.TestCase):
         self.assertEqual(index.load_source(pathlib.Path("."), missing)[2], "NO_COPY")
 
 
+    def test_extraction_cache_returns_the_same_blocks_and_recovers_from_a_bad_entry(self):
+        raw = "ART. 1. Eerste regel.\nTweede regel.\n".encode()
+        digest = index.sha(raw)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(index, "CACHE", pathlib.Path(tmp)):
+            fresh = index.extract(pathlib.Path("s.txt"), raw)
+            self.assertEqual(index.cached_extract(pathlib.Path("s.txt"), raw, digest), fresh)
+            (entry,) = pathlib.Path(tmp).glob("extract-*.json.gz")
+            with patch.object(index, "extract", side_effect=AssertionError("not cached")):
+                self.assertEqual(index.cached_extract(pathlib.Path("s.txt"), raw, digest), fresh)
+            entry.write_bytes(b"not gzip")
+            self.assertEqual(index.cached_extract(pathlib.Path("s.txt"), raw, digest), fresh)
+            with patch.object(index, "extractor_digest", return_value="other code"), \
+                    patch.object(index, "extract", return_value=([], ["recomputed"])):
+                self.assertEqual(index.cached_extract(pathlib.Path("s.txt"), raw, digest), ([], ["recomputed"]))
+
+
 if __name__ == "__main__":
     unittest.main()
