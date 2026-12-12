@@ -25,6 +25,36 @@
       "versionStart": "2023-01-01",
       "versionEnd": "",
       "quote": "2° het verwijderen, vervangen, wijzigen of verstevigen van constructieve elementen;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-c287c84370d725990e92141d",
+      "versionId": "1455974",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "Als voor de handelingen, vermeld in het eerste lid, ook een toelating vereist is omwille van een bescherming als monument, cultuurhistorisch landschap of archeologische site, geldt de meldingsprocedure, vermeld in artikel 6.3.12, niet."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-e4e7c7b945e986d367a33cf4",
+      "versionId": "1455978",
+      "versionStart": "2023-01-01",
+      "versionEnd": "",
+      "quote": "Voor handelingen aan of in beschermde stads- of dorpsgezichten, als vermeld in artikel 6.2.5 of het beschermingsbesluit die zichtbaar zijn vanaf de openbare weg en niet zijn vrijgesteld van toelating of melding in een goedgekeurd beheersplan als vermeld in artikel 8.1.4, § 1, eerste lid, 9° wordt schriftelijk of via het daartoe voorziene digitale platform een melding ingediend bij het college van burgemeester en schepenen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+      "passageId": "p-c8a4a3d264a87226098f1907",
+      "versionId": "1546587",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "Handelingen aan of in beschermde goederen die door de Vlaamse Regering opgelijst zijn of die zijn opgenomen in het beschermingsbesluit waarvoor geen omgevingsvergunning of geen vergunning, geen toelating, geen machtiging, geen ontheffing of geen afwijking is vereist overeenkomstig het Bosdecreet van 13 juni 1990 of het decreet van 21 oktober 1997 betreffende het natuurbehoud en het natuurlijk milieu, kunnen niet worden aangevat:"
     }
   ],
   "actor": {
@@ -32,16 +62,35 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Removal, replacement, alteration or strengthening of structural elements is subject to the Article 6.3.12 procedure.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Apply the Article 6.3.12 notification procedure to the listed structural-element works only where its scope conditions hold.",
+    "evidenceIds": ["e1", "e2", "e4", "e5"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Removal, replacement, alteration or strengthening of structural elements in a protected townscape or village view is visible from the public road.",
+      "evidenceIds": ["e1", "e2", "e4"]
+    },
+    {
+      "text": "No other permit or authorization listed in Heritage Decree Article 6.4.4 paragraph 1 is required.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The works are exempt from authorization or notification under the approved management plan specified in Article 6.3.12.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "The notification procedure does not apply when authorization is also required because of protection as a monument, cultural-historical landscape or archaeological site.",
+      "evidenceIds": ["e3"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Draft reading of archived Article 6.2.5. (Codex version 1455974; publisher start 2023-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
-    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
+    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+    "Consult Article 6.3.12 for the procedure and the separate authorization route for demolition, erection, placement or rebuilding; do not infer a general exemption from other permits."
   ],
   "review": null
 }

@@ -35,23 +35,67 @@
       "versionStart": "2022-07-18",
       "versionEnd": "",
       "quote": "De eigenaar van de risicogrond die een vrijstelling van de bodemonderzoeksplicht, vermeld in artikel 31, § 1, heeft verkregen, is van rechtswege vrijgesteld van de onderzoeksplicht, vermeld in het eerste lid en artikel 29, als sedert de vrijstellingsbeslissing op de risicogrond geen risico-inrichtingen zijn geëxploiteerd."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-92dd74a43c0e9dfe587778da",
+      "versionId": "1451112",
+      "versionStart": "2022-07-18",
+      "versionEnd": "",
+      "quote": "§ 2. Het oriënterend bodemonderzoek wordt uitgevoerd op initiatief en op kosten van de persoon, vermeld in artikel 29 of 30."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-soil-decree-2006",
+      "sourceSha256": "368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc",
+      "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+      "versionId": "1510478",
+      "versionStart": "2024-07-20",
+      "versionEnd": "",
+      "quote": "In het kader van de samenvoeging van gemeenten, ter uitvoering van deel 2, titel 8, van het decreet van 22 december 2017 over het lokaal bestuur, kunnen risicogronden overgedragen worden zonder dat voorafgaandelijk aan de verplichtingen, vermeld in artikel 102 tot en met 115, moet worden voldaan."
     }
   ],
   "actor": {
-    "text": "Transferor of risk land",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Person designated by Soil Decree Article 29 or 30, as applicable",
+    "evidenceIds": ["e4"]
   },
   "action": {
-    "text": "Prior exploratory investigation and OVAM report generally required; article 30 private-unit regime and qualifying existing exemption without later risk installations are exceptions.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Ensure an exploratory soil investigation is conducted and the report delivered to OVAM; the investigation is initiated and paid for by the person designated in Article 29 or 30.",
+    "evidenceIds": ["e1", "e4"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "conditions": [
+    {
+      "text": "A transfer of risk land is planned.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "For a private unit within the specified co-ownership regimes, apply Article 30; if it requires no investigation, Articles 104–115 do not apply to that transfer.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "An owner with an Article 31 paragraph 1 exemption is exempt by operation of law if no risk installations have been operated on the risk land since the exemption decision.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Municipal mergers under Article 102bis may defer the preceding requirements under Articles 102–115; subsequent obligations remain.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Unless an applicable exemption or derogation applies, complete investigation and submit the report before transfer.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Draft reading of archived Article 102. (Codex version 1451112; publisher start 2022-07-18T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
-    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
+    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+    "Determine the exact responsible person under Articles 29 and 30 and check VLAREBO implementing provisions, including when a previous investigation remains usable. Article 102bis subsequent obligations and other special regimes require separate checking."
   ],
   "review": null
 }

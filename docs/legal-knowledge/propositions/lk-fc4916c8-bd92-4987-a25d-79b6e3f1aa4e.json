@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-fc4916c8-bd92-4987-a25d-79b6e3f1aa4e",
   "kind": "prohibition",
-  "title": "Protected monument construction and structural works permission",
+  "title": "Standalone heritage authorization for listed structural works on protected monuments",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": ["REG-7fa5f48d-be81-400a-8c53-247abdcbb326"],
   "evidence": [
@@ -35,6 +35,26 @@
       "versionStart": "2023-01-01",
       "versionEnd": "",
       "quote": "2° het verwijderen, vervangen, wijzigen of verstevigen van constructieve elementen;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-heritage-decree-2013",
+      "sourceSha256": "794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71",
+      "passageId": "p-c8a4a3d264a87226098f1907",
+      "versionId": "1546587",
+      "versionStart": "2026-07-23",
+      "versionEnd": "",
+      "quote": "Handelingen aan of in beschermde goederen die door de Vlaamse Regering opgelijst zijn of die zijn opgenomen in het beschermingsbesluit waarvoor geen omgevingsvergunning of geen vergunning, geen toelating, geen machtiging, geen ontheffing of geen afwijking is vereist overeenkomstig het Bosdecreet van 13 juni 1990 of het decreet van 21 oktober 1997 betreffende het natuurbehoud en het natuurlijk milieu, kunnen niet worden aangevat:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "sourceSha256": "07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1",
+      "passageId": "p-49750c41df18e486690dea3e",
+      "versionId": "1303348",
+      "versionStart": "2017-01-01",
+      "versionEnd": "",
+      "quote": "Er is geen toelating vereist voor de uitvoering van handelingen aan of in beschermde goederen, als die handelingen uitdrukkelijk van toelating zijn vrijgesteld in een daarvoor opgestelde lijst die bij een overeenkomstig artikel 8.1.1 van het Onroerenderfgoeddecreet van 12 juli 2013 goedgekeurd beheersplan hoort."
     }
   ],
   "actor": {
@@ -42,16 +62,36 @@
     "evidenceIds": ["e1", "e2", "e3"]
   },
   "action": {
-    "text": "Do not commence listed construction, demolition, alteration, rebuilding or structural-element removal, replacement, alteration or strengthening without agency or competent recognized municipality permission.",
-    "evidenceIds": ["e1", "e2", "e3"]
+    "text": "Do not commence the listed construction, demolition, alteration, rebuilding or structural-element removal, replacement, alteration or strengthening without authorization from the agency or competent recognized heritage municipality, subject to the conditions and exemption below.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "conditions": [
+    {
+      "text": "The intervention concerns a protected monument and falls within Article 6.2.4, first paragraph, points 1 or 2.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    },
+    {
+      "text": "No environmental permit or separate permit, authorization, consent, exemption or derogation under the cited forest or nature-conservation legislation is required for the intervention.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "No standalone heritage authorization is required where the specific intervention is expressly exempted in the list attached to an approved Article 8.1.1 management plan.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Obtain the applicable authorization before commencing the intervention.",
+      "evidenceIds": ["e1"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Draft reading of archived Article 6.2.4. (Codex version 1455973; publisher start 2023-01-01T00:00:00, end unspecified). The publisher dates are not a verified effective period.",
-    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required."
+    "Read the entire article, cited provisions, implementing measures, authentic publication and later amendments before deciding applicability. Empty claim arrays do not establish absence of conditions, exceptions or thresholds. No executable rule; independent review required.",
+    "If another permit is required, apply the integrated heritage advice procedure under Heritage Decree Article 6.4.4 paragraphs 2–3 and Heritage Government Decree Article 6.3.1; the absence of a standalone authorization requirement does not remove heritage controls. This record covers only points 1 and 2, not the rest of Article 6.2.4."
   ],
   "review": null
 }
