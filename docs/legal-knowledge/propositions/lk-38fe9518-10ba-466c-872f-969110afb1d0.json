@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-38fe9518-10ba-466c-872f-969110afb1d0",
+  "kind": "financial",
+  "title": "Walloon gas connection regulation ≥250 m³(n)/h (CWaPE-approved 26 March 2015), IX.a-IX.c: unless the offer sets other terms, the network user or its agent pays the full amount of the offer before the connection works are carried out; the connection may only be put or kept in service after full payment of the related invoices; other GRD invoices are payable within 15 days of receipt; a cancelled work request still costs the internal and external expenses incurred with a minimum of 5% of the offer",
+  "jurisdiction": "BE-WAL",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-258e6d52c00040df850d076f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "En cas d’annulation d’une demande de travail par l’URD, celui-ci est néanmoins redevable des frais internes et"
+    },
+    {
+      "id": "e2",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-3b2d2205c4e52071a09cedae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "externes engagés par le GRD avec un minimum de 5 % du montant de l’offre."
+    },
+    {
+      "id": "e3",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-3b2d2205c4e52071a09cedae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A défaut de modalités particulières prévues dans l’offre, l’URD ou son mandataire s’engage à verser la totalité du\n21 montant prévu dans l’offre avant réalisation des travaux de raccordement."
+    },
+    {
+      "id": "e4",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-3b2d2205c4e52071a09cedae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sauf lorsque le paiement du raccordement équivaut commande d’un raccordement, le raccordement ne pourra\n24 être mis en service ou maintenu en service qu’après le paiement intégral des factures y afférentes."
+    },
+    {
+      "id": "e5",
+      "sourceId": "cwape-gas-connection-regulation-2015-250m3",
+      "sourceSha256": "4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b",
+      "passageId": "p-3b2d2205c4e52071a09cedae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Toute facture du GRD autre que celle concernant le raccordement doit être payée dans les 15 jours à dater de la\n27 date de sa réception."
+    }
+  ],
+  "actor": {
+    "text": "The network user (URD) or its agent (mandataire).",
+    "evidenceIds": ["e3"]
+  },
+  "action": {
+    "text": "Pays the full amount of the connection offer before the connection works are carried out.",
+    "evidenceIds": ["e3"]
+  },
+  "conditions": [
+    {
+      "text": "Applies unless the offer provides other payment terms.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The connection is put into or kept in service only after full payment of the related invoices, except where payment itself constitutes the order.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Other GRD invoices: within 15 days of receipt.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Cancellation of a work request: internal and external costs incurred, at least 5% of the offer amount.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Package rq-a04b5c905d23ef6b44ff9e70ff3f9bbb (passage p-3b2d2205…) with context passage p-258e6d52… (IX.a, not assigned to this batch). Source: the model connection regulation for gas distribution connections with a capacity of 250 m³(n)/h or more ('Règlement de raccordement Gaz Ind'), document as approved by the CWaPE management committee on 26 March 2015 (archived PDF, SHA-256 4a7b8d7d…). It is a network operator's conditions under the connection contract, not law; The CWaPE register page as archived (cwape-regulations-and-contracts-register, see lk-d61a6a00-e43f-49c9-b43c-213782f37536) lists this 2015 regulation as the latest approved version for all distribution operators; ORES (4 September 2025) and RESA (25 November 2021) also have approved connection contracts for 250 m³(n)/h or more, which were not read.",
+    "Applies only to network users (URD) whose connection capacity is 250 m³(n)/h or more, i.e. large industrial connections, as defined in section I; smaller connections fall under a different operator regulation (for ORES below 250 m³(n)/h see ores-gas-connection-regulation-2014). The R.T. GAZ (Walloon government decree of 12 July 2007) prevails in case of conflict; it is archived as walloon-gas-distribution-technical-regulation-2007 (Wallex web text; whether it includes all later amendments was not verified) and was read for the follow-up of 10 December 2026: no provision on payment before connection works or on cancellation costs was found (searching for 'paiement', 'acompte' and 'annulation' finds only art. 124, § 1, 6, under which the access contract, not the connection contract, contains payment terms and any financial guarantees; an empty search does not prove absence); art. 15, § 1, 4 has the GRD publish its connection tariffs.",
+    "Late-payment interest under the Act of 2 August 2002 and interruption 15 days after a registered formal notice (IX.d-IX.e, passages p-876aba77…, p-2eceb916…) were read and not made into a separate proposition.",
+    "A contractor acting as the customer's agent ('mandataire') for the connection request should plan the connection date after full payment of the offer; Flie could show the payment as a precondition the office confirms, not as a fact it checks.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
+    },
+    {
+      "reviewer": "Claude Opus 5.5",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-101-105-followup.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "propositionSha256": "af29d7bddc21a5b00f323e048c61d07ff6fd7222a515a23b4b513168577a7b78",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): the claims and quotes from the 2015 connection regulation are unchanged; main's limitation on what the R.T. Gaz search found only adds context. Operator conditions approved by CWaPE, not law."
+  }
+}

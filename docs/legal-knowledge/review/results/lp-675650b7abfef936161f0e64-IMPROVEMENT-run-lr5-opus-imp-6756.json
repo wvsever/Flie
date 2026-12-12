@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-675650b7abfef936161f0e64",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-6756",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3e992f64627d48751877e4d1e8a982a6d741e7dd",
+  "startedAt": "2026-12-10T21:32:28Z",
+  "completedAt": "2026-12-10T21:34:58Z",
+  "assigned": ["lk-f1119b6b-4a30-4a2b-8e88-6d476484df42"],
+  "items": [
+    {
+      "propositionId": "lk-f1119b6b-4a30-4a2b-8e88-6d476484df42",
+      "inputSha256": "fdc539f8e8eab6b34d6ef04b752febdae460039b0e321907507b42fbe2a976f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer a, f1] Exceptions are empty, but art. III.1-46 § 1 of the same chapter lets the social facilities of the employer's own dwelling replace those of art. III.1-39 (toilets included) where no more than five workers use them, no specific soiling or contamination risk exists, the dwelling contains or adjoins the workplace, the facilities are really made available, the prevention adviser gave a favourable opinion and has access, and the inspector has access; § 2 lets several employers in one building share facilities. These change whether and how a small employer must provide the counted toilets.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add exceptions citing art. III.1-46 § 1 (employer's dwelling, at most five workers, all six conditions cumulative) and § 2 (shared facilities of several employers in one building), with evidence from that passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived art. III.1-46 (p-75a904cafe8e8d0d928d838d): § 1 lets the social facilities of the employer's dwelling replace the art. III.1-39 facilities under six listed conditions (1° at most five workers, 2° no specific risk of soiling, intoxication or contamination, 3° dwelling contains or immediately adjoins the workplace, 4° facilities actually made available, 5° favourable opinion and access for the competent prevention adviser, 6° access for the inspector); § 2 allows common facilities for several employers using the same building, in a common room, with cooperation on location, equipment, maintenance and use. Art. III.1-39, 1° (p-35d7c8bc2703d7cb0b12bcc9) lists toilets among the replaced facilities. Added e9 to e18 verbatim and two exceptions; the shared-building exception states that how the counts are then calculated is not given (unknown). Title updated; formal review set to null.",
+          "resolutionEvidence": [
+            "p-75a904cafe8e8d0d928d838d",
+            "p-35d7c8bc2703d7cb0b12bcc9",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[reviewer a, f2] Art. III.1-1 limits Book III title 1 to workplaces in the undertaking's buildings and grounds and excludes temporary or mobile construction sites. The limitation says site toilets follow another decree but cites no evidence for the exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the actor or a condition that the rule applies to workplaces in the undertaking's buildings and grounds and not to temporary or mobile construction sites (art. III.1-1, second paragraph, 2°), with evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived art. III.1-1 (p-aa0e03bae59da47b0a11d80b): Title III.1 applies to workplaces in the undertaking's buildings and on its grounds, and its second paragraph, 2°, excludes 'tijdelijke of mobiele bouwplaatsen'. Added e6 to e8 verbatim, a scope condition, the scope in the actor and title, and a DEPENDS_ON edge to the existing scope record lk-b2553af0-3f68-4794-866f-93dfe1c73d4d.",
+          "resolutionEvidence": ["p-aa0e03bae59da47b0a11d80b", "e6", "e7", "e8"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer b, f1] The exceptions are empty, but the same chapter derogates from the toilet requirements. Art. III.1-46 para. 1 (p-75a904cafe8e8d0d928d838d) lets the social facilities in the employer's own home replace those of art. III.1-39, toilets included (p-35d7c8bc2703d7cb0b12bcc9), where at most five workers must use them, no specific risk of soiling, intoxication or contamination is found, the home includes or adjoins the workplace, the facilities are actually made available, the competent prevention adviser has given a favourable opinion and access is given to the adviser and the inspector. Para. 2 lets several employers using the same building share facilities. This matters for small construction firms whose office or workshop is at the owner's home, so the stated thresholds are overgeneralised for them. Art. III.1-49 para. 2 also allows washbasins in the toilets with the Committee's agreement.",
+          "proposedCorrection": "Add exceptions citing p-75a904cafe8e8d0d928d838d: (1) the employer's home facilities may replace the required toilets under the six cumulative conditions of art. III.1-46 para. 1 (at most five workers, among others); (2) employers sharing one building may set up common facilities (para. 2). Cite p-aa0e03bae59da47b0a11d80b (art. III.1-1, 2°: Book III title 1 does not apply to temporary or mobile construction sites) for the existing site-scope limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived art. III.1-46 (p-75a904cafe8e8d0d928d838d): § 1 lets the social facilities of the employer's dwelling replace the art. III.1-39 facilities under six listed conditions (1° at most five workers, 2° no specific risk of soiling, intoxication or contamination, 3° dwelling contains or immediately adjoins the workplace, 4° facilities actually made available, 5° favourable opinion and access for the competent prevention adviser, 6° access for the inspector); § 2 allows common facilities for several employers using the same building, in a common room, with cooperation on location, equipment, maintenance and use. Art. III.1-39, 1° (p-35d7c8bc2703d7cb0b12bcc9) lists toilets among the replaced facilities. Added e9 to e18 verbatim and two exceptions; the shared-building exception states that how the counts are then calculated is not given (unknown). Title updated; formal review set to null. The site-scope citation it proposes is resolved as in f2. Art. III.1-49, second paragraph (p-bd589482bedeace155a5b3ac), mentioned in the explanation, governs where washbasins may be placed, not the counted figures, so it was not added as an exception.",
+          "resolutionEvidence": [
+            "p-75a904cafe8e8d0d928d838d",
+            "p-35d7c8bc2703d7cb0b12bcc9",
+            "p-aa0e03bae59da47b0a11d80b",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b4654d1be7d731c6e4b65c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b675885483b339dec519e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. III.1-46 §§ 1 and 2; now cited as e10 to e18."
+        },
+        {
+          "passageId": "p-35d7c8bc2703d7cb0b12bcc9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. III.1-39, 1°: toilets among the social facilities; cited as e9."
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. III.1-1 scope; cited as e6 to e8."
+        },
+        {
+          "passageId": "p-bd589482bedeace155a5b3ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)",
+        "royal decree of 25 January 2001 annex on construction-site social facilities (named in the limitation for sites; not re-read here)"
+      ],
+      "notes": "Added the Title III.1 site-scope condition and the art. III.1-46 §§ 1 and 2 exceptions with verbatim evidence; linked lk-b2553af0 (DEPENDS_ON); schema 1.2.0 for the relationship. Formal review set to null.",
+      "outputSha256": "390a43b9ac2810f7f31d7e1c3295d197fcb26d16c3a450bef9bef8e89309d3f9",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; lk-f1119b6b validates as PROPOSED (formal review set to null); warnings only for other propositions' version status"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6178 records, 75 edges: 0 errors, 0 warnings, 0 dependency cycles, 0 unresolved dependencies (tree includes the other improver's in-progress files)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 18
+  }
+}

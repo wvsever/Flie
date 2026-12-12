@@ -1,0 +1,1185 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8f70c80444ed7189f7b8eefb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p116-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d3ae8d13720da101ef630f43908a656a9d87c664",
+  "startedAt": "2026-12-11T14:07:25Z",
+  "completedAt": "2026-12-11T14:11:04Z",
+  "assigned": [
+    "lk-1240fad8-feaa-4723-9656-4d4d684df986",
+    "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+    "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248",
+    "lk-37518647-2a52-40ba-ba69-2285aa2341df",
+    "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+    "lk-4c98ce56-4b71-45d3-83a3-6f1f3952be09",
+    "lk-5113d183-3bf4-4a92-9c2b-4339fda0173b",
+    "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+    "lk-94216ba2-5791-4da8-b439-1ebd8c451085",
+    "lk-950fd0bb-72ee-468c-943c-3214c39600db",
+    "lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed",
+    "lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378",
+    "lk-bc2a72d8-bf31-49d3-a12b-5852ac5c8176",
+    "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1240fad8-feaa-4723-9656-4d4d684df986",
+      "inputSha256": "4772bf59616aa75cd3ebb4ebfceceb98a8cddf6e7a052024dce865690caa2a28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Annex VI.3-4, 1.A, 7° continues after the negative-pressure and air-renewal rules with 'Hiervan kan om technische redenen afgeweken worden mits opname in het werkplan van een omstandige motivering, alsook een lijst van de bepalingen waarvan wordt afgeweken'. Whether this deviation covers only the air-renewal rate or also the -10 to -40 Pa negative pressure is not settled by the text; the empty exceptions array does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation (or exception with that uncertainty) noting the technical-reasons deviation of point 1.A, 7°, recorded in the work plan, and that its reach (air renewal only or also negative pressure) is not settled by the text.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The 'grenswaarde' used in annex VI.3-4 is defined for title 3 in art. VI.3-2, 4° and 4/1° as inserted by the same decree (0.01 fibre/cm3 from 21 December 2025 to 20 December 2029, 0.002 fibre/cm3 afterwards); the limitation points to the annex VI.1-1 row instead. The values agree, so no claim changes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Cite art. VI.3-2, 4° and 4/1° (decree art. 59 repeals 4/1° from 21 December 2029) as the definition of the limit value, with annex VI.1-1 as the parallel table.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c3ed0c51279998d85a6ef18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb82931abe665c411d039b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25af44541646766b22ff1769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b95ead42a7c807bed3bb638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c18f7cca440bd9c3c1f554",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369491d43cda0a5e5d451d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f6d3ef237452751611baaf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746fca20efb77037e88be0e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4673e9953f63912e2780462",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4772bf59616aa75cd3ebb4ebfceceb98a8cddf6e7a052024dce865690caa2a28",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian employer, including a construction company, that removes asbestos with the hermetically sealed zone technique; Flie only keeps related records."
+      },
+      "notes": "Thresholds, sampling rules, register and inspector notification match annex VI.3-4 points 1.A, 7° and 11° to 12° and 1.B; in force 22 December 2025. Two minor graph/exception notes only."
+    },
+    {
+      "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+      "inputSha256": "e8a22a9087e67a0ff1979da21083bba00a0c44cd0d6b16f34e2addb5eefb1f41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f804ff9a5094b13174e48b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d623cdda17108103f282c994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f42e4f4d9f717333bb3a32a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0165b02bb7c6bed9d4ee717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc37636bab688fa50722423",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73553fbc96b8253da6ef50e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4b315befbfbf3ab1d7d950a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3956ef9a6ee3c373def1179f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3500358fca9fbd291c14c3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9803644a99f0b72d98f36d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1f62fc8750c3d2fabfd001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27f4d5820fc0684dae017313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e08f862c7f013d3a4d28f6b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1886449b1a9ff22c9d57815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32ca45d6792817d584b0acef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-356e4580729d5ee2b332649f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bb51525fb4f51f4d26767e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc982feb558ca58a88d4608c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab07592bd1dfb3e06c54ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2070678e1514a4aed5aef86c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b162989cfa9a7cfda08c0d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ff2c79b6d0cf4c36ee88291",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-648ac594234e59763a56a371",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbcef822b7fc835adab00540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c67909d3109b9e0494f637",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e8a22a9087e67a0ff1979da21083bba00a0c44cd0d6b16f34e2addb5eefb1f41",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal rule binding the owner of new large works; a contractor is not the obliged person, so it is project context only."
+      },
+      "notes": "Art. 22 as added by art. 265 and amended in 2018 (owner instead of bouwheer), procedure of RD 25 July 2008 arts. 8-9 and criteria of RD 15 December 2013 art. 1 read; the 1 July 2007 date annotation is honestly flagged as unexplained (Programme Act's other articles with 1 July 2007 dates concern other articles)."
+    },
+    {
+      "propositionId": "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248",
+      "inputSha256": "cf24ccdf0d01a53e0d4461a49cd1589db3371806e6308efdf1d87b86b711faa5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. VI.4-21, 9° reads 'indien de op de lijst opgenomen of erkende onderneming een beroep doet op onderaanneming, moeten de onderaannemers eveneens op de lijst opgenomen zijn of erkend zijn': for simple-handling works it expressly names a recognised company and allows listed subcontractors. Art. VI.4-4, 11° requires all subcontractors of a recognised company to be recognised. The record states only the stricter reading in the title and concludes 'A recognised company may therefore not subcontract to a company that is only listed', and describes VI.4-21 9° as a rule for listed companies only. The two provisions of the same decree point different ways for a recognised company subcontracting simple handlings; the text does not settle which prevails.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e10"],
+          "proposedCorrection": "Quote VI.4-21, 9° in full; state that for simple handlings it lets a 'listed or recognised' company use listed or recognised subcontractors, while VI.4-4, 11° requires recognised subcontractors of a recognised company; remove the definite 'therefore may not' conclusion from the condition and title, record both readings as unresolved (open-question register per D-047877e9) and leave the choice to the company and its advisor.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The condition 'Listed simple-handling companies only (art. VI.4-21): a fixed place for the technical installations, equipment and personal protective equipment' is wrong as to 'only': art. VI.4-4, 6° (archived consolidated Codex) imposes the same fixed-place condition on recognised companies; the limitation itself lists it among the unclaimed VI.4-4 conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Move the fixed-place condition out of the 'listed only' item or say it applies to both regimes (VI.4-4, 6° and VI.4-21, 6°); keep only the two-year method validation as listed-only.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a86ffb3338bae3610192deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d8a3673af76c0df7875102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c749dfb267c5c3d5b552c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b87e002cae1eb9a70fd6deaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Law of 24 July 1987 on temporary work and placement of workers: not read for the scope of 'ter beschikking gestelde werknemers' (the record already limits this)."
+      ],
+      "attestation": {
+        "propositionSha256": "cf24ccdf0d01a53e0d4461a49cd1589db3371806e6308efdf1d87b86b711faa5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian companies recognised or listed for asbestos removal, including construction companies that do simple handlings."
+      },
+      "notes": "Training, durable-relationship, no placed workers, multi-company delimitation and two-year validation are correct; the subcontracting rule for a recognised company doing simple handlings is presented as settled although VI.4-21, 9° names recognised companies and allows listed subcontractors."
+    },
+    {
+      "propositionId": "lk-37518647-2a52-40ba-ba69-2285aa2341df",
+      "inputSha256": "0c949ce64b95e1b5f39b8d4257dc413426b2da532ec09e495ec9f4209557c373",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c11a246032ae44f2024424d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9639a5ea357a8d096b707564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a75b974740bac2f52a88dd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e26860c9b4d1293d1d7579e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b4a8341c0e538ea8017548",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0c949ce64b95e1b5f39b8d4257dc413426b2da532ec09e495ec9f4209557c373",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Constructiv guidance for Belgian construction employers on proving basic safety training under the royal decree of 25 January 2001; marked as guidance."
+      },
+      "notes": "Presumptions match art. 50bis § 2; proof by attestation, Constructiv attestations, VCA reading and the 15 April 2023 transition are attributed to the FAQ and labelled guidance."
+    },
+    {
+      "propositionId": "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+      "inputSha256": "e850e37d85ba6e78099f3bbe0200dcca38fbb01d4d237c9f6eb6a86cd4dfaa9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9639a5ea357a8d096b707564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a75b974740bac2f52a88dd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e26860c9b4d1293d1d7579e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1843361b164b8905e8da76f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5493d6dd668d969204b44ab9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1d23ab0625e152f92765f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a46e497f255a8a6d76c7e5d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e850e37d85ba6e78099f3bbe0200dcca38fbb01d4d237c9f6eb6a86cd4dfaa9d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors employing workers on Belgian temporary or mobile sites; the PC 124 refresher applies to PC 124 workers."
+      },
+      "notes": "Art. 50bis § 3 repetition duty and one-month deadline correct; written documentation correctly marked as the FAQ's reading; the 2035 transition correctly limited to exempted workers who entered before 1 April 2026 per art. 11/1 § 3 of the 19 March 2026 agreement, with the agreement prevailing over the FAQ."
+    },
+    {
+      "propositionId": "lk-4c98ce56-4b71-45d3-83a3-6f1f3952be09",
+      "inputSha256": "36590136506095107c772b7413d6456584c69ef1c1882daf520594641b6f0987",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-278a3c125d5fab54a73e6d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c12fe6350050f3917ab0e4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-697e01b08721d73eae09dd0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c24f0ac20720afb871dc5530",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b06ca722c66054e4b4eca98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b87e002cae1eb9a70fd6deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df3773423a3946ad750775fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06773ebbd131cb37189739e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e1ce46b0e0603f66f354f30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-709125ebd270c58bde7f4280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc77f7408d24f10ad4a7288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e1f3f34c95ff810de28a55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-411569aeacdc4f6bc15666f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c984489b05c2b8df2b5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab1e924d89b64a881e5081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "36590136506095107c772b7413d6456584c69ef1c1882daf520594641b6f0987",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal rule that applies to any construction company that would demolish or remove asbestos itself."
+      },
+      "notes": "Arts. VI.3-50 (consolidated), VI.4-2, VI.4-12 and VI.4-20 as amended read; art. 6bis Well-being Act qualifier and the unqualified VI.3-50 tension is disclosed as unresolved."
+    },
+    {
+      "propositionId": "lk-5113d183-3bf4-4a92-9c2b-4339fda0173b",
+      "inputSha256": "7b6e732eb9fd3dc8f13b21a5913517b69ff5bcd3548fa954f05e8f41bf58f9ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-681c50a4a9f7b687ecc81a1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29bb94a4656a6e71b33425b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-027859691d3dfda1f6eec6e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-003b5b8aba936478aae85743",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1f72e7d5fb1b595a39cfb23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa884ea9980ebb2b80c09cff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex 4, title I of the Brussels decree of 4 April 2019 (fence requirements, image in the Gazette); the record gives no fence specification and says so."
+      ],
+      "attestation": {
+        "propositionSha256": "7b6e732eb9fd3dc8f13b21a5913517b69ff5bcd3548fa954f05e8f41bf58f9ba",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the impétrant of a site on the Brussels public road, which can be a construction company."
+      },
+      "notes": "Art. 37 §§ 1-4 match the Justel and Gazette texts; art. 37 is not among the provisions deferred by art. 49 § 2, so in force from 1 October 2019."
+    },
+    {
+      "propositionId": "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+      "inputSha256": "35478d4cf752cad7c16abe20e28e7ec514a786def2fc16add655a5ce26f1c0e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-002ba483f57e70266a91118a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b4a8341c0e538ea8017548",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c11a246032ae44f2024424d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9639a5ea357a8d096b707564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9ec8569322046c04afae798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 January 2001, arts. 2 and 3 (scope): not read, as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "35478d4cf752cad7c16abe20e28e7ec514a786def2fc16add655a5ce26f1c0e0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to contractors, self-employed persons and working employers on Belgian temporary or mobile sites; FAQ scope readings are labelled guidance."
+      },
+      "notes": "Arts. 50bis § 1, 50sexies and 50septies read; the EU-established exception and the delivery-driver uncertainty are stated; FAQ readings are marked."
+    },
+    {
+      "propositionId": "lk-94216ba2-5791-4da8-b439-1ebd8c451085",
+      "inputSha256": "1e3d8cf45b5d546aeda0b6c93d79d5922755403365b53f3a8c94f244e44ab8bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7369491d43cda0a5e5d451d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-315c51ec6cab8ff62f0daab3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94209ac941dae1ea04ef90b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b78326c55fad5a9e8590ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75ff931aeaab6924f4fc05a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ef46826c240355fcbd52d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b71187adbaffdb127bcf4121",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a86ffb3338bae3610192deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d8a3673af76c0df7875102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c749dfb267c5c3d5b552c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94108d9ec4152bfc462a4d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e3d8cf45b5d546aeda0b6c93d79d5922755403365b53f3a8c94f244e44ab8bd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian companies recognised or listed for asbestos removal; Flie could only supply records."
+      },
+      "notes": "Points 2.1.10-11, 2.3.25-27 and notes (1)-(2) of annex VI.4-2 match; register headings complete including the special measures; the 'after the site' start of the 3-year period is hedged in the limitations."
+    },
+    {
+      "propositionId": "lk-950fd0bb-72ee-468c-943c-3214c39600db",
+      "inputSha256": "19ad8fc309d60c795fc48d158b65160746f52e6b4fe39007350ca52b2cc7b384",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-33102513e834497c5da853e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-683abd9cab03a0ea541a5a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30a18bec58b47a40a890d495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89563d8f19be1d7b92ccd5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aff95c19ed09ad0594f69772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b6100b89936ccebd8bdcdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "19ad8fc309d60c795fc48d158b65160746f52e6b4fe39007350ca52b2cc7b384",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to organisers of asbestos-removal training and to the training records of Belgian employers' removal workers."
+      },
+      "notes": "Arts. VI.3-69 to VI.3-72 as replaced by art. 32 match; no transitional rule found in arts. 59-64."
+    },
+    {
+      "propositionId": "lk-a3b1430c-2c21-443d-b9a3-b04f7846c1ed",
+      "inputSha256": "66928376722181da17426c55d7fc39ec59158e00a7c48ba135ee9c7f46c037c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fcf60ad5f67b7a31a5c4e123",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b81bd6728fdef4afde4ea0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9406d15d23043023038ec0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29747dbceda005b4fced097f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74b40278815c609a3ff994c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acaa02186817accef6ca22f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94f415f804cd415240b43158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df7df5c1615dade78606365",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3774fafcbc0b9839e628f5ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e55146f8688f0cda92cdeec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424575264146dd2b902e9266",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels code on environmental offences, art. 31 § 1 (penalty): not read, as the record states."
+      ],
+      "attestation": {
+        "propositionSha256": "66928376722181da17426c55d7fc39ec59158e00a7c48ba135ee9c7f46c037c0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to professional users of plant protection products working in the Brussels-Capital Region, which can include construction or landscaping companies."
+      },
+      "notes": "Arts. 2, 3 9°, 13 to 16 and 22 and art. 20 of the 2017 decree match; currency limits are disclosed."
+    },
+    {
+      "propositionId": "lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378",
+      "inputSha256": "d4fddce6e541ecf3af91725a378043c733780802da7875976019d6cc71368412",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition listing public spaces omits art. 3, 14°, b) (goods under the Forest Code, whatever their size) and d) (banks of public waters, which the title does mention) and the exclusions at the end of 14°, e) (nurseries for public services, agricultural education sites, annex IV places).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "List all five categories of art. 3, 14° and the exclusions of 14°, e) in the condition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fda1fd6b42cd36682f3d954f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e3f72f67a680327647333f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00b2259bb0e695f92572d6c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcf60ad5f67b7a31a5c4e123",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54c6428dcc29edf62d96a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8472ad5ad8e3b9464339b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-446ff841f1256994ff843794",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffefc435d93281376bda9034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92553b65c94b748fa7e75e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c5cb27cd05c03ebf250cdbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Nature-conservation ordinance of 1 March 2012, arts. 27, 38 and 47 (derogations for reserves and Natura 2000): not read, as the record states.",
+        "Annex IV of the ordinance (places A, B, C): not reproduced."
+      ],
+      "attestation": {
+        "propositionSha256": "d4fddce6e541ecf3af91725a378043c733780802da7875976019d6cc71368412",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Brussels-Capital Region to anyone using plant protection products, including a company maintaining plants for a public service."
+      },
+      "notes": "Arts. 6 to 11 and art. 5 of the 2024 decree match; derogation scope (6 §1, 7 §1, 8 §1 a-c), seven cumulative art. 9 § 4 conditions, buffer zones without derogation and art. 10-11 duties are correct."
+    },
+    {
+      "propositionId": "lk-bc2a72d8-bf31-49d3-a12b-5852ac5c8176",
+      "inputSha256": "8106b68f76bc16c0533f8645fa31321b78ae865b167c21a67940d584a80eb16d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a75b974740bac2f52a88dd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e26860c9b4d1293d1d7579e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1843361b164b8905e8da76f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4088651546a9d9667f4643df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aed54635b7f81528392c265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f95c7194d40eae7e49cb27",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Social Criminal Code penalty provisions: not read, as the record states."],
+      "attestation": {
+        "propositionSha256": "8106b68f76bc16c0533f8645fa31321b78ae865b167c21a67940d584a80eb16d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 29 binds execution site management, contractors and subcontractors on Belgian temporary or mobile sites; the FAQ's stricter reading is marked guidance."
+      },
+      "notes": "Art. 29, 1° quoted correctly as the binding duty ('van wie zij kunnen weten'); FAQ request-verify-keep duty kept apart as guidance."
+    },
+    {
+      "propositionId": "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+      "inputSha256": "175ba5a620e975d9083c96b7cc3f3406a5ecd6d5a9605aa18e858216d356332a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ff7f308878bf1748fbdc56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d6e007c77b9d4ce3a49fc49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e88be04237c25be99914dc4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e17037c1a653c7cacf7409",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-521d555cba5c97866f08f22b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76091c9e4c311b278c5bd5b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c033d484843fbeb0de0a350c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a723a8595af7de13e4cb034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-709125ebd270c58bde7f4280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc77f7408d24f10ad4a7288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e4f01eb526b1ad531c43eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e65a4932c593fd34a3007b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02b0afdd69b184871f300396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f41f5821c2721574073d81c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-270648b9b1fac96c59be320f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "175ba5a620e975d9083c96b7cc3f3406a5ecd6d5a9605aa18e858216d356332a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "blind": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers that must have airborne asbestos measured, including construction companies exposed to asbestos."
+      },
+      "notes": "Arts. VI.3-18, VI.3-19 and VI.3-25 as replaced, and repeal dates of arts. 60-62 match the consolidated Codex's future-law versions; FPS electron-microscopy statement correctly marked as guidance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 71.4,
+      "detail": "run once by the orchestrator at d3ae8d13720da101ef630f43908a656a9d87c664 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at d3ae8d13720da101ef630f43908a656a9d87c664 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -2,296 +2,275 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-7282e6dee315eefa40c546c4`
+Batch identity: `rb-b1ed31706f2fdef93b2d3159`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-fa33bb9f01761b9319bc07d52a52e656
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [programme-act-2023-12-22](../generated/sources/programme-act-2023-12-22.md)
-- Archived SHA-256: `b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6`
+## rq-57ffc6d5639050afac283a9382334d4c
+
+- Source: [flemish-materials-decree-2011](../generated/sources/flemish-materials-decree-2011.md)
+- Archived SHA-256: `5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 66
+- Passages: 20; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-70b46f30d4c1c8d5311b4cf1`
-- `p-a5225e5040c9ebb63358f7e2`
-- `p-a0776d2e716f737de9a6183c`
-- `p-d6ff41e87b09d44ec096fa1b`
-- `p-dce2df06e99c690f0a4abd60`
-- `p-562d168cc49779c880cc26d7`
-- `p-c2c71f03094609e3139c0038`
-- `p-432d69114682e8f00504918d`
-- `p-09f27b6612139f9321e1d7d9`
-- `p-a29df886a42957615f6f92b2`
-- `p-999ca5df28dc2887a404d709`
-- `p-2a9cc82027c05a0774ba9bba`
-- `p-01e2d1d30484214701e71ead`
-- `p-d76b4c55b76eadd6620f44e7`
-- `p-3e87f842063c0a26f31464f9`
-- `p-a9c5c4f178512e970ff36937`
-- `p-755d5040c0921925f2967f61`
-- `p-1778cb3cf1f983365945fb65`
-- `p-cb4a910c07d019f563df5c4e`
-- `p-485adeae46e45c14217c075e`
+- `p-1f2c237ccc5937bdbd354e90`
+- `p-1c5547fdbc996fa9645df38a`
+- `p-d02fc1e7d5f5b51d71b52338`
+- `p-f36d50889c68632e4cc5e8f0`
+- `p-faa0be7ac62da43bc2251521`
+- `p-e1eb58adff6de8a4b57d3e5a`
+- `p-1dd1b3f52bb52afa7f31593a`
+- `p-041a4bde82f483f62fa9f1f3`
+- `p-0ec6376ccad694564c0ce34b`
+- `p-1496d40caa27fc9423a72a3e`
+- `p-5ddf5a1cb28da3318118a100`
+- `p-34b476e993da8e10c26da20c`
+- `p-d419326cb3cb5e91b8642758`
+- `p-0f745686fb7deaf2023f8387`
+- `p-89f88e140f2e8b564cb98d25`
+- `p-5d55a1a1eb352249a025090d`
+- `p-5f5e7b408dc185af378eee1d`
+- `p-e6c2fbf8f6c87f65da3a80b4`
+- `p-0488b220de7d87f80ee58b00`
+- `p-bc3269321bde0de6ee7ac866`
 
-## rq-92212b50afcb014e29391968334e7588
+## rq-0475341de5f8f8dc7d4885a7e3f66de8
 
-- Source: [programme-act-2023-12-22](../generated/sources/programme-act-2023-12-22.md)
-- Archived SHA-256: `b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6`
+- Source: [flemish-materials-decree-2011](../generated/sources/flemish-materials-decree-2011.md)
+- Archived SHA-256: `5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
+- Passages: 15; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cf140df561e2b5715bbe819a`
-- `p-4f948c7f47b639e3921a519e`
-- `p-0a667f1188f1628199d5301a`
-- `p-76c5c8307101ad36e45a2d36`
-- `p-b0267e86efd47c119643ec05`
-- `p-fcaf1c3a6b2e633e2945fc02`
-- `p-1e617836893f6b4dc39d53e7`
-- `p-8efe9352fe4f06873190a465`
-- `p-800f2e06ecae1df00dbd280b`
-- `p-71ed42b824a47e7f50dad189`
-- `p-bbf081ba8311c06f1a8403a9`
-- `p-67442359f78855905d063ac3`
-- `p-f27db1600008daab392ab657`
-- `p-dcf058146a13f2725b6c146c`
-- `p-315b4244239aeab7d0a1e871`
-- `p-89869ad8444492b9101eefe2`
-- `p-4f881a95c47e52bae2f5cbab`
-- `p-208acd46ffd21d473da3ab4b`
-- `p-92bfd43962a6ffc6103dbe44`
-- `p-4edbb2d1c613539a59787eae`
+- `p-7c1d8a6dfaddac8315245b23`
+- `p-4e31919d191592a7537d39f6`
+- `p-7cdf43047d8f142bf3ecb46d`
+- `p-b5af3836daafcf25908b20e8`
+- `p-34eb6bb51b6ab55d2b974654`
+- `p-88555b714a033b64421a990a`
+- `p-d406643b06180d0e90053b8f`
+- `p-18c0fe1aa21242ad860fa3cc`
+- `p-9ce7e071c6502e462a059ee9`
+- `p-88298aa322549f288916341e`
+- `p-3b90f1364e25bdc87bb895d4`
+- `p-d8e8a95dbbba338147d70b70`
+- `p-d8bfaa42af3d6895e8bd790d`
+- `p-47e49daa55772bee8a32afbf`
+- `p-6f5bf045fae89160643411c2`
 
-## rq-3fd3c16f10cbb6ad0b3b247d90fe026e
+## rq-e6522dc48d3d96c209cb0cf5397d260d
 
-- Source: [programme-act-2023-12-22](../generated/sources/programme-act-2023-12-22.md)
-- Archived SHA-256: `b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 23
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d260aad90dabe426d8b8aaa5`
-- `p-fe315faefa3700edbf2facb8`
-- `p-0b1e61bf167c22727a770275`
-- `p-4f410e3896c073f5bf881b69`
-- `p-371b5fc77e4a2bd7f7a81aac`
-- `p-8ecce75751d4aefe459ed648`
-- `p-0179f30a17ded9872a0d6217`
-- `p-3fe3dd764b8f832609699053`
-- `p-80f36cd2ea2f1237dc3aaffc`
-- `p-16aab71845c2bb6471a5eab9`
-
-## rq-d740c831aea9e7ea329f8aa941c003ea
-
-- Source: [programme-act-2026](../generated/sources/programme-act-2026.md)
-- Archived SHA-256: `65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd`
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cc6490fd569cae28d88b6b17`
-- `p-622bc44929f5ab10b277a491`
-- `p-e1273cb22cd120f408444359`
-- `p-c13fabc9a36dedbbc3365218`
-- `p-aa847a9efd0796366f89ef41`
-- `p-7ef7aadcbcb4614ec19e4100`
-- `p-99cdf6509facedd31a99e186`
-- `p-5bba4445d45b0a293cf1b1b3`
-- `p-21fb0cec138cbded83411a9a`
-- `p-b6479eb8d31539bcdc64bf09`
-- `p-f0da60499bc4226b088f22e8`
-- `p-96bc444e4e6930224c85fd75`
-- `p-11c658ae193d2cd5cdb7ff30`
-- `p-0daeab06afe116c835d9563b`
-- `p-ef9fc4fd7ab3f2766a228c67`
-- `p-8e53609ea07282767c251616`
-- `p-6533c39a2d5e108f6c18b130`
-- `p-858d891f688e731924095458`
-- `p-ae5787096d2ddf478e987568`
-- `p-4faa57850cccb65d0ea3ffde`
+- `p-90409752e8c5b7dcbd3d63db`
+- `p-484f1b260e5560317f8e864f`
+- `p-1612c51d50ded9e43db124d6`
+- `p-2db01cefd715db7f014a178e`
+- `p-6596791b919d2f539a48e13c`
+- `p-304c3ea640befd5c2a510131`
+- `p-95353c0bafd9ee7174b28f5e`
+- `p-5025356a6ad5a42083dd474c`
+- `p-87ed068f30b168d5e7e67216`
+- `p-4342571eca95653b2204064c`
+- `p-7e683ee6d27b5794cfe9f281`
+- `p-3104bafab950ba06e07fed74`
+- `p-375316d683949ac80d094a7a`
+- `p-b9ff6fd26371f98681115ba3`
+- `p-0bfe68df7d0c10c0429db4d3`
+- `p-d52ebce0bde8a19ea03ac8cf`
+- `p-7c47617d6ec4cedbf6cd674a`
+- `p-1b278a8a3a04906834576deb`
+- `p-3a254a0dc08807f36004184a`
+- `p-874f919be8788cc3b3b36041`
 
-## rq-884896a5f52574731c4421a4a0566bef
+## rq-7ee553c23878f608f83185210ef90206
 
-- Source: [programme-act-2026](../generated/sources/programme-act-2026.md)
-- Archived SHA-256: `65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd`
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 27
+- Passages: 20; candidate signals: 22
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8ef557d5355040557cb349b6`
-- `p-5e05ed4a1ec6de946b415372`
-- `p-913972123d7efec69e9f951e`
-- `p-e9eb4a5a370860f1aed3fc33`
-- `p-e72208927813acada907b2c1`
-- `p-61144d9daa5aaecf2a1ed376`
-- `p-ab7e9cd30ae7bccf904b6f09`
-- `p-d882fcd431a3ba29508b014c`
-- `p-d3c6fbf97b15e3436ddd1915`
-- `p-13f7a720976593f7614da69c`
-- `p-2f1e24288a94093bc0eaef5c`
-- `p-063e7d526aab758a293840a5`
-- `p-fabd6338d0a8071466588136`
-- `p-fffc867723c17ad65d8172f7`
-- `p-a941d9c110acdb98b3069a35`
-- `p-150964e7782293f42cba09bc`
-- `p-1a8cd47cab2aae3dfb988f58`
-- `p-b7eee1abc72327a56e57aa11`
-- `p-85f7604bae4ac9ce9c6faad3`
-- `p-1d64f65af18d92c416a2ddcc`
+- `p-2b93756fc73ba0b2decc2103`
+- `p-001e4a06fcc6b31f413334ff`
+- `p-dea7c93bc162591984e30f05`
+- `p-a7053b6f849d798ce671e3f6`
+- `p-8bb25a63d08a41e3927bb02a`
+- `p-568f79d006be3aaf44949d2e`
+- `p-d2660b1df63e4e04ac2ed7e1`
+- `p-ea39ebc907ccff76ad43dba6`
+- `p-45cbadf68d89f67b25146f1a`
+- `p-b8749ff0e5f6ca8552a7fcab`
+- `p-b18340795e56ad625a163684`
+- `p-b27e7678ad765cd40414439f`
+- `p-01233bf118514cf0908e1b92`
+- `p-6288e5cf7331218aee73f7e0`
+- `p-7d2ae6a57ab0859cc2ef46e6`
+- `p-5a39afa42e8b53e000aecbed`
+- `p-95f394af64b02765374f692c`
+- `p-e20bde37c751de0b997c88d7`
+- `p-48fb8cfa8e0765de102314be`
+- `p-a9cfef29e3913ae28d84e8d2`
 
-## rq-08331c2debe6a4e2a2ed040dbde12156
+## rq-82e730978769affd57a6c68eb40688c8
 
-- Source: [programme-act-2026](../generated/sources/programme-act-2026.md)
-- Archived SHA-256: `65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd`
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
+- Passages: 20; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bc9ec2f571b826745b2b9bfd`
-- `p-c461f6f1e4d03c87cbfccdf9`
-- `p-3d19758088732ac6feb6d275`
-- `p-658d6437f6e94d07b4e381bb`
-- `p-4d23185521b4718978014cff`
-- `p-d6e041b85c3129a7122f07e6`
-- `p-51c35482551d4586b650d912`
-- `p-ca1d4f3353a10c6438d26688`
-- `p-736b77fc32580979e628bdd7`
-- `p-6a0e537f0326ecfb75efa302`
-- `p-e2dc09fd5aae42a061aa7a16`
-- `p-4110bb31910c4ba1c6b86475`
-- `p-d6b8834874c18af9d0d1d3cd`
-- `p-5b6f0e6bc1d078c513e5c6ad`
-- `p-9d021c58b01719a28f67cd5b`
-- `p-8d8981618f73780c04244a73`
-- `p-5c151b4c83209f3770b90e3f`
-- `p-cc8e72c61dabae95b51120d8`
-- `p-a761b80754627de9102c76df`
-- `p-7283973622951e0ce2ed7140`
+- `p-44b80f13faea945b7dd48227`
+- `p-5de30bf068699ea96e66a910`
+- `p-2f3187a5fd66c3e8481d8a15`
+- `p-7ae9de1cefa969227f084f52`
+- `p-4f993e3472222630b8ed7ede`
+- `p-d8bf0926ebde006cfc50e156`
+- `p-62ba3548d1c48b4e2af1d8fe`
+- `p-5834633fdb5bf9fa9639c8f1`
+- `p-27ef0d61aead892a0644391b`
+- `p-a02b8798e0f4eb00b1f09a7b`
+- `p-7b26b23cfda788dd27aeb7d0`
+- `p-fc54f347e9e8a99a10c0c35d`
+- `p-cfb2cfcac74700eddf4558f2`
+- `p-326af731b42c7ae83616bc4c`
+- `p-e7acaf94c8e8950f6194473a`
+- `p-d9ea9a782005994d20d4867a`
+- `p-c09cc3e996c01b1ccd90210a`
+- `p-d9a27a89d059d9b8b235d9f2`
+- `p-e14d393d728c1da79c7abcee`
+- `p-73dcbf7e67f620ae0f67326a`
 
-## rq-71384c06977ad782335711cb049020bd
+## rq-db6fa2a112144da0bdf14feb1ccf8bdc
 
-- Source: [programme-act-2026](../generated/sources/programme-act-2026.md)
-- Archived SHA-256: `65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd`
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9a60d33f14b20d7185d3811f`
-- `p-d88386113721814deeba4020`
-- `p-f213934d6810efc081cd4681`
-- `p-b6ccf84820ed6d103e96b3a9`
-- `p-385d25ca99d1d9232e71ebd3`
-- `p-587d581d25b32660052c249d`
-- `p-7c4e56fc5084585270ae07bf`
-- `p-0508e827558d43cef5ed79b5`
-- `p-4719469082b383c2fdae2f72`
-- `p-bd126c5d4d10c23d5d776219`
-- `p-a34e890bd49b0a755903302c`
-- `p-4806635b673844eb2fb4f39e`
-- `p-ee8f6b1ddcbc60874b6d2328`
-- `p-fc9508bb7ae58df5a07f76a1`
-- `p-c04341b770cb6572fc1aa2aa`
-- `p-36bdd356770ff4e5ddea935e`
-- `p-595e3464712041a185b19276`
-- `p-756bf3313c41b7eec56cfbdd`
-- `p-0566f99407a54a515e986d9c`
-- `p-b40f62db43f03317e479eeb2`
+- `p-352a56c45e1e1eaec7a2184b`
+- `p-b839ee11f8d7ce8f6ec8982e`
+- `p-e2684fd2b48b8e51161e92a3`
+- `p-6bebc8cbad77dc24c7ce1ed8`
+- `p-b2fcc6ba257b2d5cdba2464b`
+- `p-2bdd14294145f744641bfe83`
+- `p-d86d1fd7a3f4fc39145103f6`
+- `p-480a9a176e39d37e4a4d124b`
+- `p-0c3464775b181ade44ac6133`
+- `p-638595a189d93ad5c2c7036a`
+- `p-e14f8ae50152a6d34e012e5b`
+- `p-602b7b54e89056b1af93232d`
+- `p-f5a7cb0647b7bd8840c09023`
+- `p-d6056007d2d050f1f6c6a30b`
+- `p-6d9203121c353d9184c926f8`
+- `p-c3826fe938dee136c102049e`
+- `p-612e2828dbce547499bd7f1e`
+- `p-6e99602299f89c2d29fb47ff`
+- `p-08bda003df28abef065e441f`
+- `p-3a040d23dc243807a0e633e5`
 
-## rq-0814d54afc135c5a9a61f3bf43f01a8c
+## rq-b2c650652afa1097999fea09347af21d
 
-- Source: [programme-act-2026](../generated/sources/programme-act-2026.md)
-- Archived SHA-256: `65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd`
+- Source: [flemish-natural-gas-distribution-safety-decree-2026-05-29](../generated/sources/flemish-natural-gas-distribution-safety-decree-2026-05-29.md)
+- Archived SHA-256: `c9692fa8392962bddc1b25c6e2217867bb6b40c3938a3feef67053d15abb6b53`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 33
+- Passages: 18; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e499fffa8cccc528b8b75957`
-- `p-b61e1a28bf2db3020477e0a4`
-- `p-9e3e36c778ea71a456d56b0a`
-- `p-3186f511d942858128497c09`
-- `p-d96602d3b8d5bc9500bce087`
-- `p-64d37116e2fdb955f726ac15`
-- `p-feacdb5131292960857bab39`
-- `p-efd0712df31ce950ce142a09`
-- `p-bb589928755d6f0ce39f76ad`
-- `p-21819cd582fe07a63cbcd218`
-- `p-7be0b559b1a40b621676ed7c`
-- `p-f611efe3e8c1a54ececd84c8`
-- `p-ee86aeb44c9eb9e31552bd03`
-- `p-f22df4f7e7459a81c7caffbb`
-- `p-827740c8739e22977acf1fae`
-- `p-2e4f8b45a5558ad840c3b83c`
-- `p-3d55dcc8a4346241fd3c2485`
-- `p-b17c1b122e772fb3a2ca20fe`
-- `p-7511aeba68caa1e34022c685`
-- `p-821dbb1eaacf0e73a035722e`
+- `p-d0aca6fc0e4d8c13ee7e9793`
+- `p-bc9662872db8b0d5d5326ca0`
+- `p-8dd0dc32be67a009d9dd1c7c`
+- `p-dba6969528bafca7355a69ae`
+- `p-0e1d40e36a2144cc164a44c4`
+- `p-245fbc14513889bea3e19ae5`
+- `p-d9abc87169d70904c1ef8285`
+- `p-1e57a480a2a1d68ad9a176ad`
+- `p-8e25a1cd1ab91b9219c334c8`
+- `p-90725dad6a3871a9e893b0e3`
+- `p-b13646de338eab8b82ed33c6`
+- `p-6b757d4846db502ea0116646`
+- `p-530b67f6299d50796182d61f`
+- `p-905130748d9c9a41016767c2`
+- `p-f726d48511f040d6cad4a90a`
+- `p-a3bff387588df5961ecfb7b0`
+- `p-966b31c11fef46ab03b7c58d`
+- `p-7bce20b0952eff98def583d0`
 
-## rq-0368c4c64ba4fc490152f7edeb2015e4
+## rq-2b09a173b1bc2ed31f9f0ed8aebad0c7
 
-- Source: [programme-act-2026](../generated/sources/programme-act-2026.md)
-- Archived SHA-256: `65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 46
+- Source: [flemish-nonresidential-renovation-obligation](../generated/sources/flemish-nonresidential-renovation-obligation.md)
+- Archived SHA-256: `0a3d9dbb026f62887f7e9abd369e3acc381bbca8f4809bafe35cb903f51a2ac0`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1dcaaffc59b1487d2d673a1d`
-- `p-b4c9390335fe96c8c31e82a7`
-- `p-0c0236ca621fba1a471d84b1`
-- `p-b485fbe809305ad90009620b`
-- `p-cee52ea1793b1cc34be5cfd7`
-- `p-e04c0f424e46edc771aba694`
-- `p-5c6f053bec85a30b5db47659`
-- `p-cfc52c943835123b853af944`
-- `p-33ce39f99bb9dde99583e5a2`
-- `p-e423e963c47be5726dde16f8`
-- `p-25f371e1113041ed758bc460`
-- `p-6393a50b6bff817441c78085`
-- `p-641cebde95f9dd3aa4ddd8f1`
-- `p-6f45c7903d3e138bf58d2fab`
-- `p-47597634d45b168bbc6e784a`
-- `p-b279b0d240c651b857093dd1`
-- `p-06a50aa47a73d628a4081a40`
-- `p-9d8091907b19bcb1f392e609`
-- `p-71beb1c2844e91e00f40c244`
-- `p-700c78a7856a7ada383925b4`
+- `p-d0c55c26db7aed05cd9b23a3`
 
-## rq-160c55f75b9f552c10afaef4e6ee8b09
+## rq-c68cf0b15fba5fa6ae32c083f65a2d87
 
-- Source: [programme-act-2026](../generated/sources/programme-act-2026.md)
-- Archived SHA-256: `65a95bd3656f46f91abfce2613f8bb760f5a0054c8f7844c0d8403d143dc58cd`
+- Source: [flemish-notification-acts-decree-2010-07-16](../generated/sources/flemish-notification-acts-decree-2010-07-16.md)
+- Archived SHA-256: `4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 45
+- Passages: 20; candidate signals: 41
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fc9013225d2908fd29daaa3b`
-- `p-cc9206e9ddf87872a0a2779d`
-- `p-a4039ab7f1f205448b3d8375`
-- `p-070aa1a2aa85575f08d279ad`
-- `p-e5498a3ba15c46475671d56e`
-- `p-c655f1281ec25f71e7649343`
-- `p-6d3df61857b34ccc5971cbf7`
-- `p-dc87e38539ba4a87762e31f5`
-- `p-68630e150f3dac5bd771768c`
-- `p-318680cd8e87937aa97864ab`
-- `p-d19860bcb43d07a8e62a0925`
-- `p-a680bfd0340e091ff5668cec`
-- `p-032bb91a5808412d50c57da5`
-- `p-afc4509fe6c29e2d602e92b3`
-- `p-5a7ae7031bed8a18712b5b95`
-- `p-44968d6a9d2bfa91158b08df`
-- `p-593abdf53ff1d7a1a723b5b1`
-- `p-66488e5e4bc429f5d4f7e3b0`
-- `p-2dfe8f4a058d4f41877ecbdb`
+- `p-c9b89f04b6eee1ffd0056a26`
+- `p-b952af8c5d0b1d0a3afcee09`
+- `p-e363e26891ddfb18e9248ee1`
+- `p-7972a4ff2e7e3acb3df57d8b`
+- `p-375aaa265ac8cf3039dde335`
+- `p-4a8fa66210f696033504f717`
+- `p-7cc1706f1d623f44e2ba8e86`
+- `p-c9de493660b476f1e0f28881`
+- `p-4e2a308ddba84d3b1e4f77d3`
+- `p-faca9d0c88ea1099bd6b3730`
+- `p-3418c190f7df04916ac1757f`
+- `p-526b0974a6bba5c3a338aafe`
+- `p-0a2c6eff9b36500b0b8491a0`
+- `p-c30044eab3d4c4ed95f5ee4f`
+- `p-182e77bb9ba758ff31d0b55a`
+- `p-0788669a07137ae2e9c9c4c6`
+- `p-07793acf7e50407d7cf18083`
+- `p-708a62c83f50514c785d0c9e`
+- `p-1bbedd8eb09e0228c8e33e59`
+- `p-41ea66e65c81b14daca68b97`
+
+## rq-806306c8b5fabf6f5f6200000bed65c8
+
+- Source: [flemish-notification-acts-decree-2010-07-16](../generated/sources/flemish-notification-acts-decree-2010-07-16.md)
+- Archived SHA-256: `4d3fe1ebea66823568c07efdf2d1af1fe3a1b996a360f6eecdd9b7e0527143b9`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 12; candidate signals: 23
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3fb5bd4665cf8f495056cfd5`
+- `p-3a20ae331a7bbf33d59d26c1`
+- `p-7f9d687f5c3ab4e399864f0e`
+- `p-3c4d06c6f5c7accd9bc0d1bd`
+- `p-86073fe8e3689562f40791d8`
+- `p-1c4f8ad9b329d684021f5a98`
+- `p-28121f47017f1929937c67ed`
+- `p-d20a1328f259d44fccef0aa8`
+- `p-5b905c0fbb309477e42e9962`
+- `p-a8219cb7026ec4a6f73dd4ed`
+- `p-a4e4a1d6200559bdc61c2813`
+- `p-524a4db566aa5813a611e16a`

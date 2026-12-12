@@ -1,0 +1,757 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-43a6e7e6b59a85f284373a0a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Fable",
+    "sessionId": "run-40d0f629-79ea-46d9-a10c-c32a80f3243d",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "722200c400466da4dfb0e74e53050550120808ce",
+  "startedAt": "2026-12-10T14:56:38Z",
+  "completedAt": "2026-12-10T15:01:54Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01",
+      "sourceSha256": "2337a0927b6b183890e4d0abc972b219704770941667dc8a80ec20bc1f5373d0"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    }
+  ],
+  "assigned": [
+    "lk-086af440-e408-4a13-8f52-ca988674ed96",
+    "lk-481aff2f-35b0-4baa-b000-c1a54146f908",
+    "lk-6fdadc6a-677f-4814-8051-e6d010cd6126",
+    "lk-7016b71a-2f4a-42a2-af92-000000000073",
+    "lk-f2da9b6b-f592-4c15-a464-3aa255eb10d4",
+    "lk-35be9e40-1970-4c6e-a3ec-f18ab11a9fde",
+    "lk-470a2ac8-80f7-47d5-8d50-a412f135d245"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-086af440-e408-4a13-8f52-ca988674ed96",
+      "inputSha256": "fbd565eb2afc85d0bc5f515c0acef99d8359c02aa42e0b89f502d39add1f9322",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says the tank is kept compliant with the chapter 'except for the construction and placement rules and the tank-park bund rules' (§ 5). § 3 of the same article separately disapplies to existing tanks the distance and prohibition rules and the rules of the section on construction and installation of tanks, pipes and the filling point. That wider exemption appears only in the limitations as 'read and not claimed', so the action's list of exceptions reads as complete when it is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add § 3 as an exception (with its passage p-7e83b987aeafc0ebd7c0dbaf as evidence) or say in the action that the exception list is that of § 5 only.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "One record combines a status definition (§ 1), two sets of transitional deadlines that expired between 1998 and 2006 (§§ 4, 5, 7) and a live rule for replacement tanks (§ 6) with a different trigger. The meaning of each part matches the text; the replacement rule is the only part with a present-day consequence and would be clearer as its own proposition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Consider a separate proposition for § 6 (replacement tank meets the whole chapter except separation distances); not required for this record to stand.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says it was not verified whether the version 'vanaf 2026-12-06' is in force on 9 December 2026, while review.applicabilityChecked is true. The archived consolidation's table of contents lists art. 5.17.4.3.19 as '06/12/2026 - ...' (no end date) and no entry for it under future versions was seen, so the note is weaker than the archive supports; the instrument that produced the 6 December 2026 version is not identified in the record.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Reword: the archived consolidation lists the version from 6 December 2026 without end date; the amending instrument and the Gazette text were not read.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title's parenthesis '(heating oil: first general inspection before 1 August 2003)' drops gas oil and the rubric limit; § 4, last paragraph covers existing tanks for 'gasolie of stookolie' under rubric 17.3.2.1.1, 1°, a). The timing entry states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Title: '(gas oil or heating oil of rubric 17.3.2.1.1, 1°, a): first general inspection before 1 August 2003)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-baad0e64b29a1faf9b81c653",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 1"
+        },
+        {
+          "passageId": "p-86f57fe74be19f2c7f4a4ee3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 4, table columns inside/outside checked"
+        },
+        {
+          "passageId": "p-ca8ab011699a36bf880a2977",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 5"
+        },
+        {
+          "passageId": "p-7f7ede0f5794009c4d2c16de",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 6"
+        },
+        {
+          "passageId": "p-547f0786e1f04932729c69b5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 7"
+        },
+        {
+          "passageId": "p-c9a210e837452422877c7c3c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2, group 3 tanks"
+        },
+        {
+          "passageId": "p-7e83b987aeafc0ebd7c0dbaf",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 3, exemption not carried into the action (f1)"
+        },
+        {
+          "passageId": "p-03ac897c5555cebbd8f9c2c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 8"
+        },
+        {
+          "passageId": "p-ece2da68bf1a01da4fdce05b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 9"
+        },
+        {
+          "passageId": "p-dc4532a46ae34281904ad981",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article heading with version date"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 5.17.4.3.16-17 (inspection rhythm), 5.17.3.6-5.17.3.8 as applicable before 1 June 2015, and art. 1.1.2 (liquid groups) were not opened; the proposition only refers to them.",
+        "Belgian Official Gazette text and the instrument behind the version of 6 December 2026: not in the archive consulted."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Definitions, dates, the inside/outside split of both tables, 'voorzover technisch mogelijk', the § 5 proviso and the § 7 date match the archived text. Only minor findings."
+    },
+    {
+      "propositionId": "lk-481aff2f-35b0-4baa-b000-c1a54146f908",
+      "inputSha256": "bb195fa6f881a53523b2e2f2674b8373a0cd9acac94cd40b36355bb3921e8db9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/1/text",
+          "explanation": "Art. 76 of the decree sets entry into force on 3 November 2026, while the archived header gives Gazette publication on 20 November 2026. The proposition reports both dates correctly (limitations); the entry into force therefore precedes publication as archived. Nothing in the text read explains this; it is recorded so that nobody reads 3 November 2026 as a publication-based date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Optionally add one sentence to the limitations that the entry-into-force date precedes the archived publication date and that this was not investigated.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4.1.8.2, § 1 fixes only 'the year following the calendar year reported on'; no day or month is in the VLAREM II text read. Any precise filing date would sit elsewhere (for instance the decree of 2 April 2004 introducing the integrated annual environmental report), which is not among the sources read. The limitations do not say that the exact due date within the year is unknown. Art. 4.1.8.1, § 2 (the section keeps applying for three further years after a threshold exceedance under point 2°, unless a permanent remediation measure brought emissions down) also extends who must file and is not mentioned.",
+          "resolution": "OPEN",
+          "missingSource": "Flemish government decree of 2 April 2004 introducing the integrated annual environmental report (not read)",
+          "proposedCorrection": "Add to limitations: the exact filing date within the following year was not found in VLAREM II and the decree of 2 April 2004 was not read; art. 4.1.8.1, § 2 keeps threshold-based reporters in scope for three more years.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-652395a368d8d4b270640c81",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "decree art. 13"
+        },
+        {
+          "passageId": "p-d6bd304a5dc71b13e1501ae1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "consolidated art. 4.1.8.1 § 1; matches the amended points 1° and 4°"
+        },
+        {
+          "passageId": "p-beedfee72dbd1deae376dcfc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "new art. 4.1.8.2 § 1"
+        },
+        {
+          "passageId": "p-9ce7dac0055dd3b12c54a413",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "new art. 4.1.8.2 § 2"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 76 entry into force"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 75; arts. 13-14 are not among the deferred articles"
+        },
+        {
+          "passageId": "p-eb3537e571214dd8a41c2adb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.8.1 § 2, three-year continuation (f2)"
+        },
+        {
+          "passageId": "p-f9d0b6f5515eaa5a645745eb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.1.8.1 § 5 sub-forms"
+        },
+        {
+          "passageId": "p-23a7cb43c440f50a1fb0f521",
+          "outcome": "DUPLICATE",
+          "note": "consolidated art. 4.1.8.2 § 1, same wording as decree art. 14"
+        },
+        {
+          "passageId": "p-e470ba957c0325a64d136143",
+          "outcome": "DUPLICATE",
+          "note": "consolidated art. 4.1.8.2 § 2, same wording as decree art. 14"
+        }
+      ],
+      "unreadSources": [
+        "Flemish government decree of 2 April 2004 introducing the integrated annual environmental report: not read.",
+        "Art. 41 of the amending decree (M2 codes added to rubrics), cited in the limitations: not re-read by me.",
+        "Explanatory report and Council of State opinion in the decree file: not read.",
+        "Previous wording of art. 4.1.8.1 § 1, 1° and 4°: not in the archive consulted."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Scope points 1° and 4°, the yearly filing through the digital application and the first-report rule match both the amending decree and the consolidated text (version from 3 November 2026)."
+    },
+    {
+      "propositionId": "lk-6fdadc6a-677f-4814-8051-e6d010cd6126",
+      "inputSha256": "a1a7e423d018f8d6f3042f563ad6e3fe9113b0e8ebff91a52cd2798453180f16",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record merges four articles and at least three independently amendable duties with different actors: (a) the expert or recognised heating-oil technician issues and signs the certificate and applies the coloured label (arts. 5.6.1.2.9 and 5.6.1.3.15); (b) nobody may fill or have filled a red-labelled or unlabelled tank, and green/orange govern filling and operation (arts. 5.6.1.2.10 and 5.6.1.3.16); (c) the expert reports a red label within fourteen days. A fourth duty in the same paragraphs, the operator's duty to take all measures in line with the certificate to restore the installation, followed by a new check, is not recorded at all. The underground and above-ground regimes are also merged although their wording differs (see f2, f3). Each claim made is supported by the text; the defect is granularity and the flattening it causes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7", "e9", "e13"],
+          "proposedCorrection": "Split into: label and certificate duty of the expert; filling prohibition and transitional period (keeping underground and above-ground wording apart); fourteen-day report of a red label; operator's remedial duty after a red label.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "For above-ground tanks the label is applied 'behalve in het geval van een tankenpark' (art. 5.6.1.3.15), yet art. 5.6.1.3.16 prohibits filling a tank whose fill pipe has no label. The proposition records the tank-park exception for labelling but states the no-label filling ban without qualification. How the ban works for tank-park tanks is not settled by the text read and should be shown as unknown, not as an unqualified ban.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e14"],
+          "proposedCorrection": "Add a limitation: for above-ground tank parks no label is applied; the text read does not say how the ban on filling unlabelled tanks applies to them.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'only green-labelled tanks may be filled and operated' for both regimes. 'Alleen' appears only in art. 5.6.1.3.16 (above-ground); art. 5.6.1.2.10 says green-labelled tanks 'mogen' be filled and operated. Conversely an orange underground tank may be 'gevuld of bijgevuld en geëxploiteerd' during the transition, while the above-ground text says only 'gevuld of bijgevuld'. The practical outcome for filling is the same through the red/no-label bans, but the record presents one wording for two different texts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e12", "e15"],
+          "proposedCorrection": "State the two wordings separately, or note the difference in the limitations.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "The extension of the orange period is given without its consequences in the same paragraph: the expert follows up the measures and decides on more frequent interim checks, and if the defects are not remedied when the period ends the tank and installation get a red label.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the follow-up duty and the red label at the end of an extended period.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0/text",
+          "explanation": "The exclusion in rubric 6.4, 1° is shortened to 'under 5 tonnes of gas oil, diesel or light heating oil serving a dwelling'. The text reads joint storage of less than 5 tonnes of 'gasolie, diesel, lichte stookolie en gelijkaardige brandstoffen' at the residential function of a property used mainly as a dwelling. Thresholds and classes (3, 2, 1) match.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add 'and similar fuels' and 'property used mainly as a dwelling'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.6.1.1.1 § 1 scope"
+        },
+        {
+          "passageId": "p-e785d3dbc855878e30175c6f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.6.1.2.9"
+        },
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.6.1.2.10; operator's remedial duty in it not claimed (f1)"
+        },
+        {
+          "passageId": "p-1bbe4a3d0b85997d8d9927e2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.6.1.3.15"
+        },
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.6.1.3.16"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "annex 1 rubric 6.4, 1° and 2°"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "annex 1 rubric 6.4, 3°"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.6.1.1.1 § 2: short-term storage linked to transport is outside the decree; not mentioned in the proposition"
+        },
+        {
+          "passageId": "p-3b4c56c273ebedf1806dface",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.6.1.2.8 § 4, who carries out periodic inspections"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 5.6.1.2.7, 5.6.1.2.8 (§§ 1-3), 5.6.1.3.4 and 5.6.1.3.14 (checks and intervals): not read in full; not claimed by the proposition.",
+        "Chapter 5.17 label rules and chapter 6.5 (private heating-oil tanks), named in the limitations: not compared.",
+        "lk-1c56c10c (flash-point limit of rubric 6.4) cited in the limitations: not verified by me; the rubric 6.4 row read does not itself state a flash point.",
+        "Belgian Official Gazette texts: not read."
+      ],
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+      ],
+      "notes": "No claim was found to be wrong: colours, the six-month orange period starting the first of the following month, its one-off character, the written extension, the fourteen-day report and its addressees all match arts. 5.6.1.2.9-10 and 5.6.1.3.15-16 (versions from 1 January 2025). SPLIT is proposed on granularity; if the orchestrator's policy keeps article-pair summaries as one record, the remaining findings are all MINOR. Art. 5.6.1.1.1 § 2 (short-term storage linked to transport is not subject to the decree) is a scope exclusion worth adding to the limitations."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000073",
+      "inputSha256": "9ee7c48cbfbc78dbc65fd7e19e8b854ab07799ab408a8d0e30fbab9f3ba15415",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "'Gas filling station' and 'Gas filling station operator' misstate the scope. Art. 5.16.4.3.3 sits in subsection 5.16.4.3, headed in the archived table of contents 'Vulcentra voor verplaatsbare recipiënten die vloeibaar gemaakte petroleumgassen bevatten' (filling centres for mobile LPG containers), within section 5.16.4 on non-household filling of mobile containers and LPG supply of motor vehicles, which applies to installations of subrubric 16.4 and not to the loading and unloading of tank trucks, tank wagons and tank containers (art. 5.16.4.1.1). LPG stations for motor vehicles have their own subsection 5.16.4.4. The proposition gives no rubric, no subsection and no condition, so it can be read as covering vehicle fuel stations or any gas installation. The enclosure also covers the 'andere ruimten bedoeld in artikel 5.16.4.3.1' (degassing places, and places with pumps, compressors and other equipment), which the proposition does not mention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title and actor: operator of a filling centre for mobile LPG containers (VLAREM II subsection 5.16.4.3, subrubric 16.4). Add conditions: section applies to subrubric 16.4 installations, not to loading/unloading of tankers; the enclosure surrounds the filling posts and the other spaces of art. 5.16.4.3.1. Cite the scope article as evidence.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The only number in the provision, an enclosure height of at least 2.50 m ('ten minste 2,50 m hoogte'), is absent from quantities and replaced in the action by 'the specified ... enclosure'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add quantity: enclosure at least 2.50 m high (inclusive minimum).",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The second sentence is a direct prohibition inside the enclosed zone (no smoking, no entering with glowing objects, no fire, no leaving wood, shavings or other easily combustible material including dried grass). The action recasts it as the operator's duty to 'prohibit ignition sources and combustible remnants'. The text names no actor (passive); the operator as addressee is an inference from VLAREM II being operating conditions. The enclosure duty and the zone prohibition are also two separable requirements in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Word the action as: the filling posts and other spaces are enclosed by a sturdy non-combustible enclosure; within it smoking, glowing objects, fire and leaving easily combustible material are prohibited. Mark the operator as inferred addressee.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The title calls the provision 'archived' and the limitation speaks of 'historical versions with missing effective dates'. In the archived consolidation the table of contents lists art. 5.16.4.3.3 once, as '(... - ...)', and the article header reads '(vanaf )': a single version with no recorded start and no end date, which is how this copy shows original, still-listed text. The record should say that, instead of suggesting a historical version; versionStart is empty for the same reason.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Drop 'archived' from the title; limitation: the consolidation lists a single version without start or end date (original 1995 text as far as this copy shows); currency against the Gazette not verified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ed03c5cc9766e97797175b3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.16.4.3.3 § 1"
+        },
+        {
+          "passageId": "p-b284926b546801ce1f27dda8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "article heading 'Omheining'"
+        },
+        {
+          "passageId": "p-141d075708fe6a7a8c356640",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 notices and locked doors; not claimed here"
+        },
+        {
+          "passageId": "p-ba11f56aec238238b457aeb8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.16.4.3.1 heading; §§ 1-9 of that article read in the source file at lines 6367-6394 (definition of the filling post and other spaces)"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.16.4.1.1 scope: subrubric 16.4, not loading/unloading of tankers"
+        }
+      ],
+      "unreadSources": [
+        "Annex 1 rubric 16.4 in full (only its heading line at text line 47691 was read).",
+        "Belgian Official Gazette text and any transitional rules for existing installations in section 5.16.4: not checked."
+      ],
+      "registerLinks": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+      "notes": "The quote is exact and the two norms it contains are real. The record is unreviewed (review null) and needs its scope stated before it can be relied on. Related, not duplicate: lk-7016b71a-2f4a-42a2-af92-000000000051 (smoking ban near the filling installation, art. 5.16.4.3.7)."
+    },
+    {
+      "propositionId": "lk-f2da9b6b-f592-4c15-a464-3aa255eb10d4",
+      "inputSha256": "16fe87160e71213fd64caaa8bd9a6229c964ea92fa73524f9d9682b12c20829d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2/text",
+          "explanation": "Art. 5.9.7.1, § 1, third paragraph has number, siting, design and length set in consultation with the EIA expert in water (geohydrology) 'en, in voorkomend geval, met de exploitant van de te beschermen waterwinning'. The second consulted party is left out of the condition and of quote e10.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add: and, where applicable, with the operator of the water abstraction to be protected.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The action lists four of the construction points of chapter VI, § 1. The same paragraph also sets, among others, a 150 mm borehole, 50 mm PVC pipes and filter, a 1 m filter with 1 m sand trap, filter placement in the saturated zone with about 1.5 m reserve, PVC to NBN T42-111, a cement plug above the gravel pack and a screw cap with cover. The action reads as a selection, which is acceptable, but it does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Say 'among others' in the action or list the remaining specifications in quantities.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "A third route to art. 5.9.7.1 exists in the same chapter: art. 5.28.4.3, § 4 requires monitoring wells or equivalent control arrangements for stores of other liquid fertilisers (rubric 28.4) above 1,000 m3 or in protection zones, unless the permit says otherwise, and applies the conditions of art. 5.9.7.1. Chapter VI, § 3 itself speaks of 'dierlijke mest of vloeibare andere meststoffen'. Not needed for this proposition, but relevant to the scope note.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally mention art. 5.28.4.3, § 4 in the scope note.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-499530a5407015b2aa3b9eca",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "annex 5.28 chapter VI § 1"
+        },
+        {
+          "passageId": "p-00322fb9d9cd9b886511fcb3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "chapter VI § 3; correctly presented as not tied to an article"
+        },
+        {
+          "passageId": "p-fbbbab5b8e4dedd44b2de732",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "chapter VI heading 'Aanbevelingen'"
+        },
+        {
+          "passageId": "p-0d2870ef257f134d0818c805",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.28.2.3 § 5"
+        },
+        {
+          "passageId": "p-b3d7e3fd1a3f532671fc4ed9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 5.9.7.1 § 1"
+        },
+        {
+          "passageId": "p-961ecc5829bd9196476e9e27",
+          "outcome": "CONTEXT_ONLY",
+          "note": "chapter VI § 2 sampling method"
+        },
+        {
+          "passageId": "p-723bea6c22ab9d5223feeb49",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.9.7.1 § 2 equivalent control arrangements; in limitations"
+        },
+        {
+          "passageId": "p-f7180c3fbc6707095fb59794",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.28.2.3 § 6"
+        },
+        {
+          "passageId": "p-20514306119e6b7f7f634f20",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.28.2.3 § 7"
+        },
+        {
+          "passageId": "p-b4ee10c1565793dd75f466db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.28.2.1 § 1 scope exclusion for stores attached to subrubrics 9.3-9.8; confirms the scope note"
+        },
+        {
+          "passageId": "p-0260bd820ca7efaea837f73e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5.28.4.3 § 4 (f3)"
+        }
+      ],
+      "unreadSources": [
+        "Amendment decrees of 12 September 2025 and 1 October 2026 were not searched by me for changes to annex 5.28, art. 5.9.7.1 or art. 5.28.2.3; the limitation's statement that they do not touch them is not verified here.",
+        "NBN T42-111, WAC/I/A/005 and VLAREL art. 6: not read."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "The central interpretive point is right and well bounded: chapter VI is headed recommendations, and it binds for well construction only through art. 5.9.7.1, § 1 ('or another equivalent code of good practice'), applied to manure stores by art. 5.28.2.3, § 5. The alternative triggers (more than 1,000 m3 OR in a protection zone) are kept alternative."
+    },
+    {
+      "propositionId": "lk-35be9e40-1970-4c6e-a3ec-f18ab11a9fde",
+      "inputSha256": "69c2d274acab881b9198c5d5685e1872b00f3f4caa44ad388f005e0af39d4942",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action describes VLAREL art. 6, 3° as 'the environmental coordinator category'. In the archived VLAREL (version in force until 31 December 2026) point 3° reads 'milieucoördinatoren en milieuverificateurs, belast met de validatie van de decretale milieuaudit' with a) coordinators and b) environmental verifiers. Art. 52 repeals the whole point, and art. 64 removes three rows: the heading row and the 50 euro rows for coordinators and for verifiers. What the proposition says about coordinators is correct; it is silent on the verifiers that go with them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Say that point 3° covers environmental coordinators (a) and environmental verifiers (b), that both recognitions end, and that both 50 euro fee rows are removed.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The second limitation says the VLAREL text is not archived and that the meaning of art. 6, 3° was not checked in VLAREL; the last limitation reports a check against the archived consolidated VLAREL (flemish-vlarel-2010). The earlier note is superseded and contradicts the later one.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete or rewrite the second limitation to refer to the archived VLAREL text.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Verified in the source file: the sentence 'Tot 1 januari 2027 is het vereist ...' closes both § 2 (level A) and § 3 (level B) of the new art. 4.1.9.2.2, so the claim holds for both levels. Context not claimed: both paragraphs let a person recognised as coordinator on an application filed before 1 January 2027 be appointed and stay appointed for the level and installations concerned, so existing recognitions keep an effect after the category disappears.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally add the grandfathering paragraph as context in the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2816fb8b96d4590983c61b3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "new art. 4.1.9.2.2 § 2"
+        },
+        {
+          "passageId": "p-ae9c7e6c4331f20c3e1b730c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "new art. 4.1.9.2.2 § 3; ends with the same sentence (checked in the file)"
+        },
+        {
+          "passageId": "p-237647af439dc8d14a0e1e3d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 75"
+        },
+        {
+          "passageId": "p-9c71cff23ff7ea37b50ee366",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 52"
+        },
+        {
+          "passageId": "p-450c9af4a634cdc988605120",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 59"
+        },
+        {
+          "passageId": "p-3e6d1224b7c2e4595cb14930",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 64"
+        },
+        {
+          "passageId": "p-0e8c2a379fa91ff41f199a3a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 51 shows 'hetzelfde besluit' in art. 52 is VLAREL"
+        },
+        {
+          "passageId": "p-2ff4013acf9f2da7caaf1394",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 76"
+        },
+        {
+          "passageId": "p-ffd13984297c0ee266b3748e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 53"
+        },
+        {
+          "passageId": "p-3a03fceab1e064b7456bbe8b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "new art. 4.1.9.2.2 § 1"
+        }
+      ],
+      "unreadSources": [
+        "VLAREL arts. 18, 41 and 55 § 2/1 and annex 18 in the archived flemish-vlarel-2010: not read by me (only art. 6, point 3°, versions until 31 December 2026 and from 1 January 2027).",
+        "DABM art. 3.2.1 § 4 and arts. 54-56, 58 and 60 of the decree: not read.",
+        "lk-d504a903-dbd9-4052-98d0-78575e0a1e94 and lk-7d67a560-96d0-4bf9-847d-2d2765587650, cited in the limitations: not read."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "'Tot 1 januari 2027' is read as exclusive (requirement ends when 1 January 2027 begins), consistent with arts. 52, 59 and 64 taking effect that day. Archived VLAREL art. 6 from 1 January 2027 shows point 3° as '...', confirming the repeal."
+    },
+    {
+      "propositionId": "lk-470a2ac8-80f7-47d5-8d50-a412f135d245",
+      "inputSha256": "01af5640a0728c4f38bbbe79403e7b97f4d5b12c8341d20f317f5dd804beba55",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/2/text",
+          "explanation": "Point 3° prohibits diluting waste 'als vermeld in artikel 4.4.2'. Art. 4.4.2 (version from 1 June 2012, no end date, read in the archive) prohibits mixing a waste or intended raw material with other materials in order, through the lower concentration of substances present, to (1°) make a disposal method available that is not allowed for the undiluted waste, (2°) still usefully apply a waste that must be disposed of, or (3°) still use as or turn into a raw material something that does not qualify. The proposition and its title state a blanket 'dilution is prohibited' and drop the cross-reference, so the prohibition is wider than the text and the purposive element is lost.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Condition and title: 'diluting waste within the meaning of art. 4.4.2 is prohibited (mixing with other materials so that the lower concentration opens a disposal, recovery or raw-material route otherwise not allowed)'; add art. 4.4.2 (p-abd0b71b906a8873a9ef23cb) as evidence.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is given as carriers and producers carrying their own waste with their own vehicles. The chapeau applies the conditions to 'elk vervoer van afvalstoffen, inclusief op het laden en lossen'; only points 2° and 7° name those two actors and point 8° names the carrier alone. Points 1° and 3° to 6° are passive and name no addressee, so they are not limited to those actors (loading and unloading may involve others). The title words each point correctly; the actor field narrows it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e8"],
+          "proposedCorrection": "Actor: whoever transports, loads or unloads waste; points 2° (and 7°) are addressed to carriers and producers carrying their own waste with their own means of transport, point 8° to the carrier.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Seven separately numbered conditions are in one record, with an exception that reaches only points 4° to 6° and a point 8° with a different actor and a distinct digital registration duty. The record is accurate as a list of one article; point 8° at least would be clearer on its own or with point 7° (lk-aaf59c65-3da7-4d54-8bef-a58dee5325be).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Consider moving point 8° to the identification-form proposition; otherwise keep.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/4/text",
+          "explanation": "Point 6° ends 'Ze moeten worden verzameld en verwerkt overeenkomstig de aard van de afvalstoffen' (in a calamity the waste must be collected and processed according to its nature). This affirmative duty is in quote e7 but not in the condition or the title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add: the waste is collected and processed according to its nature.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The conditions are expressed in the text as 'moeten' or prohibitions; the proposition renders them as obligations, which is right. The record is kind 'obligation' while two of its elements are prohibitions (dilution; discharge to groundwater, sewer or surface water); no change needed if the split in f3 is not made.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0228b9e3e01162c7381e1ca2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1.1.1, version from 8 April 2024; the only version of this article in the passage index, no end date"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6.1.1.2 § 1, points 2° to 8° for the exception"
+        },
+        {
+          "passageId": "p-abd0b71b906a8873a9ef23cb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.4.2, definition of the prohibited dilution (f1); not cited by the proposition"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6.1.1.2 § 2 form contents"
+        },
+        {
+          "passageId": "p-cebc472d79ad4a24750f688d",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 6.1.1.4/2, cooperation between collectors; neighbouring passage only"
+        }
+      ],
+      "unreadSources": [
+        "VLAREMA definitions of 'vervoerder' and 'afvalstoffenproducent' and the Materialendecreet: not read.",
+        "lk-aaf59c65-3da7-4d54-8bef-a58dee5325be (point 7°) and the report p1-116-120-review.md: not read.",
+        "ADR rules (REG-dc47db23): not read, as the proposition says."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Points 1°, 2°, 4°, 5°, 6° (first three sentences) and 8°, and the exception for the actors of art. 6.1.1.2 § 1, 2° to 8° limited to points 4° to 6°, match the text. The exception keeps points 1° to 3°, 7° and 8° applicable to those actors, which the proposition conveys. The dilution finding is a plain reading of the cross-reference, not an interpretation dispute; no second reviewer is needed for it."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 -c \"from legalfactory import protocol; protocol.validate_result(...)\" <result file>",
+      "result": "PASS",
+      "detail": "schema and protocol validation of this result file printed valid"
+    }
+  ],
+  "effort": {
+    "wallSeconds": 316.0
+  },
+  "notes": "Single reviewer of this P2 package. Source hashes in sourceSnapshot are those stated in the packets; I did not recompute them. Earlier second-opinion reports were not opened. No item needs escalation for a disputed interpretation: the two MAJOR scope findings rest on a section heading and a cross-referenced article, and the SPLIT is a granularity call the orchestrator may overrule. flemish-vlarel-2010 was consulted for art. 6, point 3° only (hash not recorded in the packets, so not listed in sourceSnapshot)."
+}

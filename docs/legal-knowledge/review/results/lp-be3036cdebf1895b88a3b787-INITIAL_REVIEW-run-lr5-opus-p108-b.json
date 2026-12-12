@@ -1,0 +1,1698 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-be3036cdebf1895b88a3b787",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p108-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bdd160f3579fd151d894bf5e0bf5f43a9226ed44",
+  "startedAt": "2026-12-11T08:21:21Z",
+  "completedAt": "2026-12-11T08:27:18Z",
+  "assigned": [
+    "lk-0bd52087-75a0-4a4d-ae07-ce93a3ee209f",
+    "lk-174f904e-23f4-4a54-a2ab-cbbdb35c0de1",
+    "lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4",
+    "lk-493207d0-2fa9-4b50-a465-0839a5c81473",
+    "lk-56c2b033-175e-4bc8-89f4-5c291d49f29f",
+    "lk-687789ed-2829-454a-8fe8-2083193b1790",
+    "lk-6cdf2ad2-a1eb-4587-8bd7-ea9f9c9930dd",
+    "lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1",
+    "lk-76d5f678-00bd-4e93-8886-5ec0caf0b0f0",
+    "lk-7d4e5829-4f3d-4f5d-8b7b-cf981cb12c37",
+    "lk-7e4cb249-958d-4de6-be58-09be5efd730f",
+    "lk-84486baa-81aa-489d-ac00-1d108aa03a32",
+    "lk-849d1158-9984-49c0-b584-187598d2c415",
+    "lk-ae04f58b-0f71-43f0-b767-22d9a81e4b0a",
+    "lk-b8197c50-63e2-4699-9875-4d3fb60f6e37",
+    "lk-bfb6c8eb-3755-4cd7-9913-2ec18bd6183b",
+    "lk-c495fe5e-5d15-4c6f-be20-ea779e508492",
+    "lk-cdb64af2-6b6b-4f70-aa39-0c73e06f3d7c",
+    "lk-dab51813-7748-4a65-8d75-0f5f42be934a",
+    "lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bd52087-75a0-4a4d-ae07-ce93a3ee209f",
+      "inputSha256": "edc0371ae962c04218de6f3734f8ac5ddab2a1f70e31c0ddab035cbef5779f78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the excess 'can be withheld'; art. 76, § 1, sixth paragraph as replaced by art. 12 of the Act of 10 February 2026 says the excess 'wordt ingehouden' (is withheld) in the three listed cases, whether or not a refund was requested. The exceptions field states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e10"],
+          "proposedCorrection": "Say in the title that the excess is withheld (mandatory) in the listed cases, whether or not a refund was requested.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5424daf1f0344eb3783a22be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cad6861e02310a49256f9c3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a9b6c16c720085d11b7d486",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f65a4ea652866942ff4fd61a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a180a895b1261956e3574b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73004f4e18877244839cbedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bec9bfa82f88c052b0a04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249ef38fefd9ee28450a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b4e65f5c88de141a3c65d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 76 in a consolidated version after 20 February 2026 (not archived)",
+        "Royal decree no. 4, art. 8/1 (not re-read)",
+        "Circular 2025/C/32 (not archived)",
+        "Programme Act of 27 December 2004, art. 334 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "edc0371ae962c04218de6f3734f8ac5ddab2a1f70e31c0ddab035cbef5779f78",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Checked art. 12 and 14 against the archived act; chapter 4 = arts. 11-14 and art. 22 puts it in force on publication (20 February 2026). Consolidated text after 8 December 2026 not verified against the Belgian Official Gazette."
+    },
+    {
+      "propositionId": "lk-174f904e-23f4-4a54-a2ab-cbbdb35c0de1",
+      "inputSha256": "d6cc9b832ee6b5f10e043e3591caf32b87d77eb82b4a98993ec2c79983243ba6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb38ce2692132d9bb30299fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b6bc511c2674667e1628ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dab5515f4c7c015cfce5d5eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baa4f0ff14de2a0a8839623b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c713b72f96eaa5f203062194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9efe8be6e8a6bfdc4ccf3ee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e912e8d0fa4da3269391ad8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1aed449c9bc31e860b2ab8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19bc5b78cc1580e1268b9c4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46b554ce1362e39f0b81d340",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff0f7018208c5f3b19b806e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22d789170ea0077f9d7b079f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a440ab0e625ea0773080fde5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddce498084d7b30ee9e73852",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4095e298a7bb92e2cc499f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953ec1204d4ecdf7921e7116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e2fafca7a694cebcd38b2cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af25bea24218ddd8ffd11c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304b8608875bf5c80f8a75c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5766f9e23530289fb2855fc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abf00cb1ab354bc12599baed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e0b6bc0260ec4a19bde214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4fca6f1cff90b5854bc330c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e56090e44a1729b2f6b7b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c452a7e9bffeeb8ff7462713",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5a977ee176a8d7917607aa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bf8c3d938b52fd6b95215c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee08015bd0c977c1cbbc10f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deedc57912e412b016d69c6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65d9ea9f4a9e9b0604e3ac0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc368d5f7e2b74ee472bef9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c654d3ffdbbf60e230652f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c318aa24268dbe1f5c7a52ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64985c5a5c2d31315070cecf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VAT Code arts. 56 and 56bis in the older versions (not read)"],
+      "attestation": {
+        "propositionSha256": "d6cc9b832ee6b5f10e043e3591caf32b87d77eb82b4a98993ec2c79983243ba6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VAT text that governed operations of Belgian VAT-registered construction companies in the stated period.",
+        "blind": true
+      },
+      "notes": "Each version of art. 53, § 1, second paragraph in the FisconetPlus history (1993, 2004, 2007, 2013, 2014, 2025, 2026) matches the stated history."
+    },
+    {
+      "propositionId": "lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4",
+      "inputSha256": "2dc6e1e218cc57c2833e6b6005d79434c504c93a1c567ed219df1670da826f92",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Since the Act of 10 February 2026 (art. 7) the 25-year period applies to 'de door de Koning bepaalde belasting' on let buildings and to comparable services on them; the title and timing list it only as 'buildings let under art. 44, § 3, 2°, d)', omitting that the King determines the tax concerned (royal decree no. 3, art. 9, § 3) and that comparable services are included.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "State that the 25-year period covers the tax determined by the King on let buildings (and comparable services on them), as for the 15-year period.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1838973958ed2cc477a36142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-174c631a244a1b6753c40969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6123de06cb880d9d1728730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68f005cbd83876636c1297e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6847a81fabcdd4f0a2e89dbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree no. 3 (consolidated; not re-read)"],
+      "attestation": {
+        "propositionSha256": "2dc6e1e218cc57c2833e6b6005d79434c504c93a1c567ed219df1670da826f92",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Art. 48 current text checked; art. 7 of the Act of 10 February 2026 is in chapter 3, in force on publication."
+    },
+    {
+      "propositionId": "lk-493207d0-2fa9-4b50-a465-0839a5c81473",
+      "inputSha256": "daf482d0eb874f9ba3242ae63f5104db0870c4f96d43f56b507b44ed52fab230",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/5",
+          "explanation": "The history omits a second change made on 20 February 2026 by art. 7 of the Act of 10 February 2026: the 25-year period, which from 2019 applied to the tax on let buildings as such, now applies to 'de door de Koning bepaalde belasting' on such buildings (compare p-1266e5da with p-df5d87ea).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e21"],
+          "proposedCorrection": "Add to the 20 February 2026 entry that the 25-year period now concerns the tax on let buildings determined by the King.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1078df9572b69498f48d3a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61afb0bde678bf2a8843dc35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01c67cb227ba47008ae18dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cda63c03bfe2375ba54a808",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d2edd5185d9b9b7da0b87b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3645ad9feba53dcaa845136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c32c57f0f27687e4fc42efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d4d8701b2659e65901eec7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5d78a913efa924933f4389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0653cce1f80ed0be09322dcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-452be6dd09c022eafc3d99bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1266e5da574c32f2947e675f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b0bab974017060da0f6f230",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db2d15bdbfd11dd4d21e295a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df5d87ea9cecd2b999fbafc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b232bdf462d57d2d4becee9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277043ffb56c72e6fd8a8032",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-401c7641bec532f3fecb6477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e0fcf5bfc83911c3585e333",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending acts of 1977, 1992, royal decree of 22 December 1995, 2006 and 2018 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "daf482d0eb874f9ba3242ae63f5104db0870c4f96d43f56b507b44ed52fab230",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VAT text that governed operations of Belgian VAT-registered construction companies in the stated period.",
+        "blind": true
+      },
+      "notes": "Version texts 1978, 1993, 1996, 2007, 2019 and 2026 compared in the FisconetPlus history; the 2026 amending act is archived and confirms the wording."
+    },
+    {
+      "propositionId": "lk-56c2b033-175e-4bc8-89f4-5c291d49f29f",
+      "inputSha256": "a4ac7b3af1a3aa3191d14db342eb7d955d76f22a69ee6e0b3aca2a3e7e302e27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fe67593fad1c912f204d1f6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree no. 1 (invoicing for works for private persons; not cited)"],
+      "attestation": {
+        "propositionSha256": "a4ac7b3af1a3aa3191d14db342eb7d955d76f22a69ee6e0b3aca2a3e7e302e27",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "§ 2 has five paragraphs; the fourth is the acceptance of an electronic invoice, so the § 2bis cross-reference reading is right."
+    },
+    {
+      "propositionId": "lk-687789ed-2829-454a-8fe8-2083193b1790",
+      "inputSha256": "41ee23cf959b0f2223595cf381736c8827233175a3b702d27afd51d306fa5f5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The threshold and commencement are binding law in the archived royal decree of 17 December 2025 (vat-royal-decree-2025-12-17: art. 2 replaces '250 EUR' by '500 euro'; published 31 December 2025, in force 10 January 2026), which matches the circular. The proposition cites only the circular, so the value rests on guidance although the instrument is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Cite art. 2 and the Justel header of vat-royal-decree-2025-12-17 as the source of the EUR 500 threshold and the 10 January 2026 date; keep the circular as explanation.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c236ae48f9366154363e657",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ad560760af4f41ee5c70ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb678aea8b490750331a57d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb3dd034031eaf9961aeaef4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1281c64232d56765f7b5be76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c8fcf096ce8a00621db39d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-017285ab0be381d6a725d583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ca55602f2ddb2e5fa8375c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24ec53ddf59c1b9fb1ea6d14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree no. 1, art. 14, § 2 and art. 15, § 4 in consolidated form (not cited)"
+      ],
+      "attestation": {
+        "propositionSha256": "41ee23cf959b0f2223595cf381736c8827233175a3b702d27afd51d306fa5f5b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Read the archived royal decree of 17 December 2025: art. 2 and the 10 January 2026 commencement confirm the circular."
+    },
+    {
+      "propositionId": "lk-6cdf2ad2-a1eb-4587-8bd7-ea9f9c9930dd",
+      "inputSha256": "85a85751ecd21618723833d19ccad449511f7e1490d1249c8f4cd39dd9e93b7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd75ecab2b482174aef4a08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5424daf1f0344eb3783a22be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cad6861e02310a49256f9c3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73004f4e18877244839cbedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bec9bfa82f88c052b0a04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249ef38fefd9ee28450a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b4e65f5c88de141a3c65d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "85a85751ecd21618723833d19ccad449511f7e1490d1249c8f4cd39dd9e93b7a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Art. 11 wording matches the consolidated art. 53, § 1ter, fourth and sixth paragraphs; chapter 4 in force on 20 February 2026."
+    },
+    {
+      "propositionId": "lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1",
+      "inputSha256": "2544c6a626f137dc1fd87b082b6c30861e40bf037f5145ee698a2c53916af7b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exceptions field holds a guidance statement (circular 2026/C/65) on the recipient's deduction, which is not an exception to the supplier's e-invoicing duty in art. 53, § 2bis; it is labelled as guidance but placed among legal exceptions, and is repeated in the limitations. The second conditions entry (EN-standard reference in the second paragraph) is not a condition of this exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e3", "e9"],
+          "proposedCorrection": "Move the guidance on deduction to the limitations only, and move the EN-standard change out of conditions (limitations or the related proposition).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-949ff5293894432b66514bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba4eeb05295827d8b3a1607b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73004f4e18877244839cbedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bec9bfa82f88c052b0a04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249ef38fefd9ee28450a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b4e65f5c88de141a3c65d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92ff3abffed41989e68a496c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-436e7592a2d5d4f68a68dcee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4fca6f1cff90b5854bc330c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c62b5b71c46ce72f4b59d53e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd6b8695ca8039bd783595e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc238f2657e4633dc80711e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree on structured e-invoicing (agreed alternatives, Peppol capability; not read here)"
+      ],
+      "attestation": {
+        "propositionSha256": "2544c6a626f137dc1fd87b082b6c30861e40bf037f5145ee698a2c53916af7b1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Art. 4, 4° of the Act of 10 February 2026 and the consolidated § 2bis last paragraph confirm the exception; art. 4 in force on publication per art. 22."
+    },
+    {
+      "propositionId": "lk-76d5f678-00bd-4e93-8886-5ec0caf0b0f0",
+      "inputSha256": "02d522c114d09cb77b46a84f4fa262b954005b35c52516f0fa52e0a6b6825b79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bce07e4d4a1e9671870154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-357ac86d2ae359237d293e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2b1ccc557d712b920b4e0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-465c507cea3f90ba25c426cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d95ba32baf843d295a5716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e2fafca7a694cebcd38b2cd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "02d522c114d09cb77b46a84f4fa262b954005b35c52516f0fa52e0a6b6825b79",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Current § 3 and the 2025 version compared; the 2bis references appear from 1 January 2026."
+    },
+    {
+      "propositionId": "lk-7d4e5829-4f3d-4f5d-8b7b-cf981cb12c37",
+      "inputSha256": "1d354d84a9f97e43afb523e222d9dcc173ef90c1738b8a1ac15b14360ad0aeae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9c245460cf6346615356d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea50801f4dcfae94418523ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14d6c6bd6c3f4329281c9309",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cd16e0ada7385754e5a5e1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c0cc2e25f9bca5615527b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-521e3ef2678a2240972ddcb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d9726dbcc47f68a956f7667",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree no. 3 (not re-read)"],
+      "attestation": {
+        "propositionSha256": "1d354d84a9f97e43afb523e222d9dcc173ef90c1738b8a1ac15b14360ad0aeae",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "All four versions of art. 49 checked; delegation provision only."
+    },
+    {
+      "propositionId": "lk-7e4cb249-958d-4de6-be58-09be5efd730f",
+      "inputSha256": "aba03feac27d4047bb3039641f7a3c5c0cd17ef314a17740a4265689a6096fc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The binding rule is archived: royal decree of 17 December 2025, art. 9 (chapter 4, in force 1 January 2026 under art. 33) amends royal decree no. 3, art. 3, § 1, 1° and 7° so that deduction requires an invoice issued under art. 53, § 2 'or § 2bis'; art. 8 extends the corrective-document rule of royal decree no. 1, art. 12, § 1 to § 2bis, and VAT Code art. 53, § 2bis, third paragraph makes a corrective document a structured invoice in the same format. The proposition relies only on the circular; its 'in principle the structured e-invoice' is the administration's reading, while the decree text accepts an invoice under § 2 or § 2bis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Cite vat-royal-decree-2025-12-17 arts. 8, 9 and 33 and vat-code-art-53 § 2bis third paragraph for the binding rules, and mark 'in principle the structured e-invoice' as the circular's reading.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7be29a94454daa8cd93fda1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ad57f798f800d9554a0d429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94f2264294c05130d4eb9c02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-268dcf88499f0600231375dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a58103cbfce9507bb3201488",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2e2703c8f7d06fc535e923f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c62b5b71c46ce72f4b59d53e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd6b8695ca8039bd783595e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc238f2657e4633dc80711e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-017285ab0be381d6a725d583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ca55602f2ddb2e5fa8375c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24ec53ddf59c1b9fb1ea6d14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree no. 3, art. 3 in consolidated form (not re-read)",
+        "Royal decree no. 44 (fines; not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "aba03feac27d4047bb3039641f7a3c5c0cd17ef314a17740a4265689a6096fc4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Framed as guidance throughout; binding decree text read and consistent apart from the 'in principle' nuance."
+    },
+    {
+      "propositionId": "lk-84486baa-81aa-489d-ac00-1d108aa03a32",
+      "inputSha256": "f411957426d19dea5a0e15c6b93d392288c95bcc0e7151eb45b66cac4bee23a9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "CRITICAL",
+          "path": "/exceptions/0",
+          "explanation": "Art. 30 of the archived Act of 18 December 2025 containing various provisions (act-2025-12-18-various-tax, p-544b34955ca80de6070dfbd2) repeals the third paragraph of ITC art. 69/1, § 1 (no increased thematic deduction for assets for which regional aid is requested), and art. 33 (p-626f54d8ec1376615154d5eb) makes art. 30 apply to assets acquired or created from 1 January 2025, the same assets the 2024 regime covers. The title and exceptions still state the regional-aid exclusion as current, which wrongly denies eligibility.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "missingSource": "act-2025-12-18-various-tax p-544b34955ca80de6070dfbd2 and p-626f54d8ec1376615154d5eb (archived, not cited)",
+          "proposedCorrection": "Remove the regional-aid exclusion from the title and exceptions or mark it repealed by art. 30 of the Act of 18 December 2025 with effect for assets acquired or created from 1 January 2025; cite that act and keep only the undertakings-in-difficulty and recovery-order exclusion.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Applies to assets acquired or created from 1 January 2025' is supported by art. 21 of the Act of 12 May 2024 ('De artikelen 3 tot 17 en 20 zijn van toepassing op vanaf 1 januari 2025 verkregen of tot stand gebrachte vaste activa') and art. 20 (new ITC art. 552), not by the Justel header date cited (e13).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Cite art. 21 (and art. 20) of the Act of 12 May 2024 for the application date.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13beed4942e931556e450e3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-195f694d210cc512c4eabe1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd4c1ff28a7aaa8db8471ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80dfc4e7429931ce2672dc1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9de9bc0fd3c9e764f8854db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0a7b7df4409dd9d8e021d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b218c8ac26173a1d41ad8b4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf68cab2f662f9119f7ff798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63cfa357cc38ec4a633e9a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992 consolidated (not archived)",
+        "Royal-decree investment lists and their statutory confirmation (not archived)",
+        "Cooperation agreement on regional certification (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f411957426d19dea5a0e15c6b93d392288c95bcc0e7151eb45b66cac4bee23a9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Stale: the Act of 18 December 2025 (archived) repealed the regional-aid exclusion for assets from 1 January 2025; the 2024 act's Justel text cannot show ITC amendments made by later acts."
+    },
+    {
+      "propositionId": "lk-849d1158-9984-49c0-b584-187598d2c415",
+      "inputSha256": "039394da2da9244b5fa910dd0db46ebeaf8d84895c6bf139cf5da77b782b8920",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-baa4f0ff14de2a0a8839623b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb38ce2692132d9bb30299fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b37a8ae52a92b6d48ac3a7f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9efe8be6e8a6bfdc4ccf3ee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e912e8d0fa4da3269391ad8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde2ef171908719450ebdfc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19bc5b78cc1580e1268b9c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46b554ce1362e39f0b81d340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e9a42f0857a28802ed3380c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22d789170ea0077f9d7b079f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a440ab0e625ea0773080fde5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9507f3e64e63166a4aa19632",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64985c5a5c2d31315070cecf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a18fba841c2947d6d190cd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bf87498501f266ac9f84af1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc368d5f7e2b74ee472bef9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7153417582ebd485263c7434",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e53a6d7d6ad5cfebfe56bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee08015bd0c977c1cbbc10f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f611b0a17a9ca97ea8066aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9850bd2be479f3ee3d72b186",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-304b8608875bf5c80f8a75c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d873b667e1c89a667e4e3ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6336608911c5e064ffa190c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be7bd0c1dabc4167ef974cb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-465c507cea3f90ba25c426cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d95ba32baf843d295a5716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe67593fad1c912f204d1f6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4fca6f1cff90b5854bc330c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e56090e44a1729b2f6b7b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4095e298a7bb92e2cc499f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953ec1204d4ecdf7921e7116",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82ebacf8ad89c6b83d4b2a4e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "039394da2da9244b5fa910dd0db46ebeaf8d84895c6bf139cf5da77b782b8920",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VAT text that governed operations of Belgian VAT-registered construction companies in the stated period.",
+        "blind": true
+      },
+      "notes": "§ 2 wording checked in the 2004, 2007, 2013, 2025 and 2026 versions: the copy wording is present to the 2025 version and gone from 1 January 2026."
+    },
+    {
+      "propositionId": "lk-ae04f58b-0f71-43f0-b767-22d9a81e4b0a",
+      "inputSha256": "e0060c1ca013b2489bbad07cbc1e05725aba44db7580aa9fed162e914a1d8fc1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-883bf4e7b90558fe629fcce1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507318d8cc1f76ad25c4bf8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7002e7077c3644ddf68c8ea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Rubric XXXVII versions from 24 December 2024 and 29 July 2025 (archived in vat-rates-table-a-xxxvii, not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "e0060c1ca013b2489bbad07cbc1e05725aba44db7580aa9fed162e914a1d8fc1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VAT text that governed operations of Belgian VAT-registered construction companies in the stated period.",
+        "blind": true
+      },
+      "notes": "§§ 5 and 6 of the June 2024 rubric checked; FisconetPlus history confirms replacement on 29 July 2025, so the proposition is correctly framed as historical."
+    },
+    {
+      "propositionId": "lk-b8197c50-63e2-4699-9875-4d3fb60f6e37",
+      "inputSha256": "004af28214467fd350e537b8c0ea7be90618c067bb04baf7514da1657195d599",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f65a4ea652866942ff4fd61a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a180a895b1261956e3574b5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bce7ad427c991fd006443ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-000d5f514736cb776de06719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73004f4e18877244839cbedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bec9bfa82f88c052b0a04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249ef38fefd9ee28450a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b4e65f5c88de141a3c65d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-017285ab0be381d6a725d583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ca55602f2ddb2e5fa8375c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24ec53ddf59c1b9fb1ea6d14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VAT Code arts. 56bis and 56ter consolidated (not archived)"],
+      "attestation": {
+        "propositionSha256": "004af28214467fd350e537b8c0ea7be90618c067bb04baf7514da1657195d599",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Arts. 15-16 checked; art. 16, 1° in force on 20 February 2026 and the rest on 2 March 2026 (Justel). Three separate rules in one record; acceptable as a chapter summary."
+    },
+    {
+      "propositionId": "lk-bfb6c8eb-3755-4cd7-9913-2ec18bd6183b",
+      "inputSha256": "d460060d8f18e20bf4a4bf2b18174100e0e18d406cd6defe467beb8c8f036031",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-507318d8cc1f76ad25c4bf8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7002e7077c3644ddf68c8ea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd629b951f50fab694354daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b0a317b49c3e22af6059964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Rubric XXXVII versions from 29 July 2025 and 2 March 2026 (archived, not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "d460060d8f18e20bf4a4bf2b18174100e0e18d406cd6defe467beb8c8f036031",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VAT text that governed operations of Belgian VAT-registered construction companies in the stated period.",
+        "blind": true
+      },
+      "notes": "§ 7 of the June 2024 rubric checked line by line; historical framing correct."
+    },
+    {
+      "propositionId": "lk-c495fe5e-5d15-4c6f-be20-ea779e508492",
+      "inputSha256": "da1a61ca1fb36c7b8fd713741c45e6c0af7206e2f7245cb6b20db545cda13ae2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-883bf4e7b90558fe629fcce1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507318d8cc1f76ad25c4bf8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7002e7077c3644ddf68c8ea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd629b951f50fab694354daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b0a317b49c3e22af6059964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b12107b3bb72318a71a42fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Rubric XXXVII versions from 24 December 2024 and 29 July 2025 (archived, not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "da1a61ca1fb36c7b8fd713741c45e6c0af7206e2f7245cb6b20db545cda13ae2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical VAT text that governed operations of Belgian VAT-registered construction companies in the stated period.",
+        "blind": true
+      },
+      "notes": "§ 4 formalities, art. 115 commencement and § 9 third and fourth paragraphs checked."
+    },
+    {
+      "propositionId": "lk-cdb64af2-6b6b-4f70-aa39-0c73e06f3d7c",
+      "inputSha256": "73453a88baec0a8a4eab450c57bcccc71e895245036d56e9cfd2824d9bc218a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89ad560760af4f41ee5c70ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb678aea8b490750331a57d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb3dd034031eaf9961aeaef4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1281c64232d56765f7b5be76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c8fcf096ce8a00621db39d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1368c077f6c6d7da44e1ddcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb81b596f2204f7dfd26b631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e632bedfde2a64d39a789fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-017285ab0be381d6a725d583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ca55602f2ddb2e5fa8375c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24ec53ddf59c1b9fb1ea6d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-268dcf88499f0600231375dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a58103cbfce9507bb3201488",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a95f95d8c2e9065d30d211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1806d8d4486f191da8e1c44a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 54bis (not archived)",
+        "Royal decree no. 1 arts. 23-27 consolidated (not re-read)"
+      ],
+      "attestation": {
+        "propositionSha256": "73453a88baec0a8a4eab450c57bcccc71e895245036d56e9cfd2824d9bc218a7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Royal decree of 17 December 2025 art. 3 and header confirm the January 2026 date; the circular's 10.06.2026 is a slip and the instrument's date is the default. The moped item (art. 28) is unrelated to the register rule but harmless."
+    },
+    {
+      "propositionId": "lk-dab51813-7748-4a65-8d75-0f5f42be934a",
+      "inputSha256": "e712df9f0ec92596aae186a6c24e13196b28fe58ca99189ce060a6907451e35d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-436e7592a2d5d4f68a68dcee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cb92cf77a1fe016c0779f72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7237647668338b16dbde07e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd75ecab2b482174aef4a08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92ff3abffed41989e68a496c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d431da4db69d7a00969c917a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a38a7d117e5053f09d4720",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9aa43e973bc1b92dada8ad67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5424daf1f0344eb3783a22be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73004f4e18877244839cbedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bec9bfa82f88c052b0a04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249ef38fefd9ee28450a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b4e65f5c88de141a3c65d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Ministerial criteria for small equipment (not archived)"],
+      "attestation": {
+        "propositionSha256": "e712df9f0ec92596aae186a6c24e13196b28fe58ca99189ce060a6907451e35d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      },
+      "notes": "Arts. 8-10 of the Act of 10 February 2026 checked; chapter 3 in force on publication."
+    },
+    {
+      "propositionId": "lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068",
+      "inputSha256": "f393bd90c75eec3db1332362f16d43d9ee89397c89deaec2b14efcf33e951890",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The rule is binding law in the archived royal decree of 17 December 2025: art. 10 adds the fourth paragraph to royal decree no. 8, art. 1, art. 11 repeals art. 4 of the royal decree of 8 July 2025, and art. 33 sets 1 January 2026 for chapter 4 and publication day (31 December 2025) for art. 11. The proposition cites only the circular, though the decree text matches it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7", "e8"],
+          "proposedCorrection": "Cite vat-royal-decree-2025-12-17 arts. 10, 11 and 33 for the rule and dates; keep the circular as explanation.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2e2703c8f7d06fc535e923f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7be29a94454daa8cd93fda1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ad57f798f800d9554a0d429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94f2264294c05130d4eb9c02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd6b8695ca8039bd783595e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc238f2657e4633dc80711e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c43ba119e032874bec3cd2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e8c5acf3ac53e710b00c5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a299ae631c122c80863500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-017285ab0be381d6a725d583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ca55602f2ddb2e5fa8375c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24ec53ddf59c1b9fb1ea6d14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EN 16931 rounding rules (not archived)",
+        "Royal decree no. 8, art. 1 consolidated (not re-read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f393bd90c75eec3db1332362f16d43d9ee89397c89deaec2b14efcf33e951890",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal VAT or income-tax rule binding on a Belgian VAT-registered construction company, its subcontractors or its business customers.",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 0 errors, no message for the assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6256 records, 173 edges: 0 errors, 3 warnings (unresolved references of other propositions)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  },
+  "notes": "Blind initial review, claim fence 496. One CRITICAL currency finding (lk-84486baa: regional-aid exclusion repealed by the Act of 18 December 2025); other findings MINOR."
+}

@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d0eed21de0682fb67dd55f77",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r34-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "098b84af2007cbc9e26b0f6e893a7e7751d8f67d",
+  "startedAt": "2026-12-11T00:52:01Z",
+  "completedAt": "2026-12-11T00:53:43Z",
+  "assigned": ["lk-de295ba2-36d2-4202-ab97-a43c50bc7f52"],
+  "items": [
+    {
+      "propositionId": "lk-de295ba2-36d2-4202-ab97-a43c50bc7f52",
+      "inputSha256": "907d93e909a6bee1db071bb24c7235f03db41a9eb479b7615451071f20fa5a1a",
+      "outputSha256": "e246fba87c3598aa39321c8247cfc8c50c7e0b559f79e13813a86cd13a7986f2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus a f1] The LR5 improvement note states 'The text of art. 35/6/8 does not name art. 30quinquies; whether another social-debt withholding obligation (such as art. 30bis for construction) could meet the condition ... was not determined.' The cited passage p-54e582109b981e4c1ed91ad2 (and the consolidated art. 35/6/8 in p-a5fba820a0b29a2be5a4385d) expressly reads 'verplichting tot inhouding ... voor sociale schulden in de zin van artikel 30quinquies van de wet van 27 juni 1969' in both the 65% and the 50% indents. The link to art. 30quinquies is therefore textual, not an inference, and an art. 30bis obligation cannot meet the condition. Quotes e3 and e4 stop just before these words, so the timing claim and the DEPENDS_ON note present as inference what the text states. The operative claims (65%/50%, only 65% until art. 30quinquies is in force) remain correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Extend e3 and e4 to include 'in de zin van artikel 30quinquies van de wet van 27 juni 1969'; replace the sentence in the LR5 note with: 'Both indents of art. 35/6/8 § 1 refer expressly to a withholding obligation for social debts in the sense of art. 30quinquies of the Act of 27 June 1969; an art. 30bis obligation does not meet the condition.'; reword the timing claim to 'The 50% branch requires a withholding obligation for social debts in the sense of art. 30quinquies (as the text states) ...'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in the archived art. 152 (art. 35/6/8 § 1, second paragraph): both the 65% and the 50% indents read 'voor sociale schulden in de zin van artikel 30quinquies van de wet van 27 juni 1969'; the consolidated Wage Protection Act passage is identical. Quotes e3 and e4 extended to include these words exactly as archived; the wrong sentence in limitation 5 replaced and a dated correction note added; the timing claim, quantity and DEPENDS_ON note now state that only an art. 30quinquies obligation leads to the 50% rate, that an art. 30bis obligation does not, and that until art. 30quinquies is in force (chapter 12, at the latest 1 January 2027, art. 204) no such obligation can exist, so only the 65% rate can apply.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e13",
+            "p-54e582109b981e4c1ed91ad2",
+            "p-a5fba820a0b29a2be5a4385d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus b f1] The LR5 limitation says 'The text of art. 35/6/8 does not name art. 30quinquies; whether another social-debt withholding obligation (such as art. 30bis for construction) could meet the condition for a removals subcontractor was not determined.' The cited passage p-54e582109b981e4c1ed91ad2 (and the consolidated Wage Protection Act p-a5fba820a0b29a2be5a4385d) states both branches expressly as 'verplichting tot inhouding ... voor sociale schulden in de zin van artikel 30quinquies van de wet van 27 juni 1969'. The limitation misreads the text and leaves open that the 50% rate could follow from art. 30bis before art. 30quinquies enters into force, which bears on the withheld percentage (65% vs 50%). The DEPENDS_ON link and the second timing claim are right in substance, but the timing claim's hedge 'only the 65% rate can follow from that provision' is weakened by this limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Replace the sentence with: 'Art. 35/6/8 § 1, second paragraph, names the withholding obligation expressly as one for social debts within the meaning of art. 30quinquies of the Act of 27 June 1969; a withholding obligation under art. 30bis does not meet that condition.' Extend quotes e3 and e4 to include 'in de zin van artikel 30quinquies' and state in the timing claim that until art. 30quinquies is in force (at the latest 1 January 2027) only the 65% rate applies.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in the archived art. 152 (art. 35/6/8 § 1, second paragraph): both the 65% and the 50% indents read 'voor sociale schulden in de zin van artikel 30quinquies van de wet van 27 juni 1969'; the consolidated Wage Protection Act passage is identical. Quotes e3 and e4 extended to include these words exactly as archived; the wrong sentence in limitation 5 replaced and a dated correction note added; the timing claim, quantity and DEPENDS_ON note now state that only an art. 30quinquies obligation leads to the 50% rate, that an art. 30bis obligation does not, and that until art. 30quinquies is in force (chapter 12, at the latest 1 January 2027, art. 204) no such obligation can exist, so only the 65% rate can apply.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e13",
+            "p-54e582109b981e4c1ed91ad2",
+            "p-a5fba820a0b29a2be5a4385d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1": "40383de53ad75748b55ee25933a2a1e872aee9b589ca50facc3f0b144321ef31"
+      },
+      "unreadSources": [
+        "Art. 49/4 of the Social Penal Code (notification) not read for this review",
+        "Royal decrees under art. 30quinquies of the Act of 27 June 1969 (possible earlier start of chapter 12)",
+        "Royal decrees under art. 35/6/8 of the Wage Protection Act on transfer, imputation and refund of withheld sums, not archived",
+        "Royal decrees under the Wage Protection Act on transfer, imputation and refund of the amounts withheld under art. 35/6/8"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-11: art. 35/6/8 read as naming art. 30quinquies expressly; e3/e4 extended; 50% only with an art. 30quinquies obligation; only 65% until art. 30quinquies is in force. lk-db6ec4e3 not edited (its findings stay open)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

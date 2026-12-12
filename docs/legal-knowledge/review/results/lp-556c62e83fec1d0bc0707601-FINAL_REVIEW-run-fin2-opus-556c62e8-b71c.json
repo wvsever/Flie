@@ -1,0 +1,408 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-556c62e83fec1d0bc0707601",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-fin2-opus-556c62e8-b71c",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "db92c40e8f80ec5779b79d8a4b329c8753f51a2b",
+  "startedAt": "2026-12-10T15:16:30Z",
+  "completedAt": "2026-12-10T15:25:50Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    }
+  ],
+  "assigned": [
+    "lk-0f34bbf3-aa94-463e-917d-c49eef4ef87d",
+    "lk-7016b71a-2f4a-42a2-af92-000000000109",
+    "lk-6de98690-ea02-4954-a1c8-38b1cb9ae41f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000109",
+      "inputSha256": "99c6db25f3be6f2e63debc574b6f98d253fde34a6b32862847feb6031de1f550",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "explanation": "Verification of round-1 final finding f1 (MAJOR). Read the archived VLAREBO art. 21 (version 1494946 from 12 February 2024, open-ended, passage p-b564b7b32e629bfb1133cd69). The record now carries the first paragraph 1° (annex I = establishments whose exploitation began before 1 June 2015) and 2° (after 31 May 2015: column 8 of the DABM classification list, stated as not read and no duty claimed) as conditions, and all five exclusions of the second paragraph (closed before 11 February 1946; temporary; mobile or transportable; functional paving with waste; soil-remediation works with conformity certificate) as exceptions. All quotes are verbatim. Title and action are qualified to establishments within art. 21, and the 'not read' sentence on the 1 June 2015 limit is gone. First-paragraph 3° (PFAS fire-fighting exercises) and the last paragraph (column 8 and art. 33bis Soil Decree) concern other establishments and are correctly not claimed. Resolved.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1", "e5"],
+          "explanation": "Round-1 f2: the 1 April 2019 consolidated annex I (version 1356683) is now named in the first limitation as reading the same for rubric 2.4.5, legend and footnotes, though not cited. Combining the 2016 annex fragment with the 2024 art. 21 is consistent: both are open-ended in the archive. Earlier versions of art. 21 were not compared, as the limitation says. Accepted as bounded.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Who must commission the investigation at each trigger is set by the Soil Decree, which is not read; the limitation asks to verify the Soil Decree duties. Unchanged from round 1 and bounded.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Low relevance for a construction company: storage above 50 tonnes awaiting treatment is a waste-treatment activity, storage at the place of production before collection is excluded by the rubric, and temporary or mobile establishments (typical of worksites) are now an explicit exception.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "rubric 2.4.5, threshold and category B (e1)"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "category B legend (e2)"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "footnotes (1) and (4) (e3, e4)"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 21 scope and five exclusions (e5 to e11); 3° PFAS and last paragraph not relevant"
+        },
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3db7343f2b9138aa331d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb8cbd8867e4d5b38d788c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2627fa28e7bc94282fd9996d",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 26, neighbour"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 158 definitions on soil materials"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015 (footnote 4 remarks and exceptions): not archived",
+        "DABM art. 5.1.1 (10°, 11°) and the column 8 classification list of art. 5.2.1 § 1: not read for this item",
+        "Soil Decree (Bodemdecreet) duties for transfer, closure, bankruptcy and periodic investigation: not read"
+      ],
+      "notes": "Formal review: read VLAREBO rubric 2.4.5, the category legend and footnotes (1) to (4) in the archived Codex annex and the whole of VLAREBO art. 21 (version from 12 February 2024), checked every quote verbatim against the cited passages and confirmed the round-1 MAJOR scope finding is resolved; for a construction company the record now shows that temporary and mobile worksite establishments are not risk establishments, so it rarely applies. Applicability checked: yes — within art. 21 scope (exploitation before 1 June 2015, not excluded); establishments started after 31 May 2015 stay explicitly unknown (column 8 not read). Sibling lk-7016b71a-2f4a-42a2-af92-000000000108 remains outside this package."
+    },
+    {
+      "propositionId": "lk-0f34bbf3-aa94-463e-917d-c49eef4ef87d",
+      "inputSha256": "a35d11e6210e2fb8af138d70d154b09be669a372c48ffac3c8e46836dc65fc8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "Verification of round-1 final f1 (MINOR). The third limitation now reads 'under the 2018 wording (repealed from 1 April 2024 ...) ... was a suspension ground. The current rule is unknown here.' Every sentence of the record is now historical: title prefixed HISTORICAL, timing and lifecycle give the repeal by Brugel decision 259 arts. 2 and 3 (e7, e8 verbatim), lifecycle HISTORICAL without successor, and nothing is said about current law beyond stating it is unknown. Only this limitation changed since round 1 (git diff checked). Resolved.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing",
+          "explanation": "Round-1 f2: the start of the period (decision 80 in force 1 January 2019) is in a limitation only and not quoted. Not changed; non-material for a historical record.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind obligation for a DSO power ('peut'); schema has no power kind and the limitation states it is a power. Bounded as in round 1.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e25375e004eb50018665e06d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 173 § 1 grounds 1° to 7° (e1 to e4)"
+        },
+        {
+          "passageId": "p-ce6fea47393e9fe05d9f22bc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "ground 10° and duration (e5)"
+        },
+        {
+          "passageId": "p-826f2faf2eceef8c752e557d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 3 (e6)"
+        },
+        {
+          "passageId": "p-17d2836c3b9426565496717f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "decision 259 art. 2 repeal (e7)"
+        },
+        {
+          "passageId": "p-1b89c597002ad74e646eaa96",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "decision 259 art. 3 entry into force (e8)"
+        },
+        {
+          "passageId": "p-b94dbd7469a0f6a64f3b3e9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b333bc3109d0bc249028e4db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 and § 4, not claimed, stated in limitation"
+        },
+        {
+          "passageId": "p-20fc80c2a4d805fd1a6630a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1a123a1f9b4e10779e453d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "decision 259 art. 1"
+        },
+        {
+          "passageId": "p-3e44f42e476d713c1dc3057e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Successor Brussels electricity distribution technical regulation approved by Brugel decision 259 (in force 1 April 2024): not archived",
+        "Brugel decisions 305/2024 and 380/2026: not archived or not read for this article",
+        "Brussels ordinances on household customer protection: not read"
+      ],
+      "notes": "Formal review: read the changed limitation against Brugel decision 80 annex A art. 173 and Brugel decision 259 arts. 2 and 3 in the archived PDFs, checked all quotes verbatim and the git diff since round 1; the record is consistently historical, claims nothing about the current rules for a construction company's site connection, and the round-1 tense finding is resolved. Applicability checked: no — the provision is repealed from 1 April 2024 and the successor regulation is not archived, so present applicability to a construction company is unknown; historically it applied to any user of the Brussels distribution grid, including site connections."
+    },
+    {
+      "propositionId": "lk-6de98690-ea02-4954-a1c8-38b1cb9ae41f",
+      "inputSha256": "0561df8e4aedcece81daec782c50654ecd620e565cad849d8f31956e7e4ff6ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations/6",
+          "explanation": "Verification of round-1 final f5 (MINOR). The last limitation no longer says 'reviewed by Fable against the saved texts'; it now reads 'Research proposition, not validated, not legal advice and not an executable rule ...'. The secondOpinions entry keeps the earlier Fable review as dated metadata, which is correct. Only this limitation changed since round 1 (git diff checked). Resolved.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Round-1 f4: the limitation still says which work needs these technicians is set by VLAREM II and EU law, 'not read here', although VLAREM II arts. 4.4.8.2 and 6.8.3.1 are archived. The record makes no claim on that scope, so the statement is accurate for this record and not misleading. Bounded; a separate DEPENDS_ON proposition from VLAREM II remains advisable.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e7", "e9"],
+          "explanation": "Round-1 f2: recycling, reclamation or destruction for switchgear and solvent technicians (art. 40/3 § 1, 3°, read in passage p-b0de7ca454ae0497acd691a9) is true in the text but outside the quotes; the second limitation says so. Bounded.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Round-1 f3: three technician categories bundled; recorded in a limitation; no conflicting dates between parts. Bounded for this P2 record.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 6, 2°, f) to h)"
+        },
+        {
+          "passageId": "p-90ed5adcd2b760ecbca9e441",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 17/2"
+        },
+        {
+          "passageId": "p-3a944176a2535dd71eb3528f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 17/3"
+        },
+        {
+          "passageId": "p-8f211c5d52e491c7e34ca322",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 17/4"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 32 § 2, 8° to 10°"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 32 notification and translation"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 32 § 3"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 8"
+        },
+        {
+          "passageId": "p-b0de7ca454ae0497acd691a9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 40/3 § 1, 1° to 4° (applies to g) to i))"
+        },
+        {
+          "passageId": "p-7afd02cc5767da062bf55672",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 40/2, 1°"
+        },
+        {
+          "passageId": "p-2a25f128679f322b5e3df4a2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 40/2, 3° and 4°"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 4, 53°"
+        },
+        {
+          "passageId": "p-9fda19d21d510fa9ec05260a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 40/3 § 2 vehicle AC refresher, as stated in limitation"
+        },
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-418a79f396dce43d026840f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f517ae79632f44ea03a2198b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5411360676eb7e3cdffc8b9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a416a80903a40d303982eaa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cff77ad372bbf0b887db626",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-efaba3f47c17a52d8a6294cc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bcfafe5ee0b32b7c9ec273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43c656f01510132aba3e3a4d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7a638b41063392e22465d023",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f8e0d81f68f9bcd790a21191",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II arts. 4.4.8.1 to 4.4.8.3 and 6.8.2.1 to 6.8.4.1: archived (flemish-vlarem-ii-1995) but not re-read in this round; read in round 1 for switchgear",
+        "Regulations 304/2008, 2015/2066 and 306/2008: not archived/read",
+        "Authentic Belgian Official Gazette text: not checked"
+      ],
+      "notes": "Formal review: re-read the cited VLAREL arts. 6, 2°, f) to h), 8, 17/2 to 17/4, 32 §§ 2 and 3, 40/2 and 40/3 § 1 in the archived Codex text, checked all 22 quotes verbatim and the git diff since round 1; the stale review attribution is gone and the remaining round-1 points are minor and bounded by limitations. Applicability checked: yes — for switchgear technicians (round-1 reading of VLAREM II 4.4.8.2 and 6.8.3.1 reserves fluorinated-gas switchgear work to recognised technicians, relevant to electrical contractors); for fire-protection and solvent equipment the scope stays unknown, as the record says."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "verify packet digest lines equal assigned final digests",
+      "result": "PASS",
+      "detail": "all three match"
+    },
+    {
+      "command": "whitespace-normalised quote containment of every evidence quote in its cited packet passages",
+      "result": "PASS",
+      "detail": "41 of 41 quotes found"
+    },
+    {
+      "command": "sha256sum legal-sources/flemish-vlarebo-2007.json",
+      "result": "PASS",
+      "detail": "matches evidence sourceSha256"
+    },
+    {
+      "command": "git diff db85c5ea..db92c40e on lk-0f34bbf3 and lk-6de98690",
+      "result": "PASS",
+      "detail": "one limitation changed in each, as reported by the improver"
+    }
+  ],
+  "effort": {
+    "wallSeconds": 560.0
+  },
+  "notes": "Single final reviewer (Opus) of the round-2 revisions; initial reviewer Opus, round-1 final reviewer Fable, improver Sonnet; this session did not author or modify any record. All three PASS. The round-1 MAJOR on lk-7016b71a-...0109 (VLAREBO art. 21 scope) is resolved; the round-1 minors on lk-0f34bbf3 (tense) and lk-6de98690 (stale review attribution) are resolved; remaining points are MINOR/INFO and bounded. No open CRITICAL or MAJOR. startedAt is approximate (first tool call of this session, not separately logged)."
+}

@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-9e7c5d619474fb376f25429a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n12-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d76486f4d50ad9271b26a52a87c0111de334dffb",
+  "startedAt": "2026-12-11T01:17:08Z",
+  "completedAt": "2026-12-11T01:19:40Z",
+  "assigned": ["lk-738f8d47-b135-4a65-ba46-42fbef72f6c0"],
+  "items": [
+    {
+      "propositionId": "lk-738f8d47-b135-4a65-ba46-42fbef72f6c0",
+      "inputSha256": "2cf4126870d72a65e1dcb147aa690a5de65d4a7118a8ff8ed1b2cb97f622280d",
+      "outputSha256": "76cd978c2b6ec3030195921cbadc9a6b60992637575fe0db4d631706c682d0db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The condition says three saved implementing decrees of the 1960 Act exist and none changes the art. 1 list, counting 'two royal decrees on the limits of the working day'. The sources pc124-working-day-limits-royal-decree-2002 (Justel, eli 2002/01/17/2002012029) and pc124-working-day-limits-cao-1997-gazette (Gazette of 29 March 2002, numac 2002012029) are two copies of the same royal decree of 17 January 2002. Only two of the three implementing decrees Justel lists are therefore archived; the third is unidentified and unread, so the claim that no implementing decree (e.g. under art. 2) changes the list that defines the art. 11, para. 1, 2 exemption is not supported by the saved texts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e19", "e20", "e21", "e22"],
+          "proposedCorrection": "Say that e20 and e21 are the same royal decree of 17 January 2002 (numac 2002012029) in two copies; that Justel lists three implementing decrees, of which only the decree of 30 May 1960 and the decree of 17 January 2002 are archived; and limit the claim that the art. 1 list is unchanged to the Justel consolidated art. 1 (updated to 1 June 2026), naming the third implementing decree as unread. Correct the same statement in the limitations.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: both saved copies carry numac 2002012029 and the title of the royal decree of 17 January 2002 (e23-e26), so they are one decree. Condition 0 now says two implementing decrees (30 May 1960 and 17 January 2002) were read and neither changes the article 1 list, limits the list to the Justel consolidated article 1 updated to 1 June 2026, and states that the third implementing decree Justel is recorded as listing is unidentified and unarchived, so whether it changes the list is unknown. The earlier limitation wording is kept verbatim and marked superseded; a dated LR5 limitation records the correction. The third decree was not invented.",
+          "resolutionEvidence": [
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "p-0c09ed3cc4216dc70ef6d7d4",
+            "p-e01f2c84a0eebddc60b63564",
+            "p-b38543342d8c65924e6eb849"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 11, para. 1 addresses the employer 'referred to in art. 3, para. 1' (Dimona-liable) and 'in art. 3, para. 2'; the actor omits this qualifier, though in practice it covers both groups.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: an employer referred to in art. 3, para. 1 or 2 of the royal decree that employs workers at several places.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Article 11, paragraph 1 addresses 'De werkgever bedoeld in artikel 3,' paragraph 1 and paragraph 2 in two sentences; article 3, paragraph 1 is the employer bound to the immediate declaration of employment and paragraph 2 the employer not bound to it (e27-e29). Actor now carries the qualifier.",
+          "resolutionEvidence": [
+            "e1",
+            "e27",
+            "e28",
+            "e29",
+            "p-8ec18c7969b3c96608f8d7e6",
+            "p-340cfeac7f1cf70fba35bcbd"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2daae62c908d993830b406c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ec18c7969b3c96608f8d7e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-768a1d2a66f7d93d15ba96b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf998ca07adf6d29e91b4d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429078831b051d27fa3e9ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69dabf6c1f15420fa59e66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a521767c701965a47644925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-676237caa4f6d0aa10833fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65c89598b89d2464a4f3e90a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee80bd5b667f5d08508ac73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a62b6b2f84bd6e310145b4c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2fc8cd3ec8425c0d83c9a21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3295485b8e66d28a2ce270d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b38543342d8c65924e6eb849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e01f2c84a0eebddc60b63564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-331d3ea11772de7d56c75a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-178c283f548861d2fc1c0616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ec6fa2ded1b9f9630fcd8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b8d738afd672004d74faf9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c09ed3cc4216dc70ef6d7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340cfeac7f1cf70fba35bcbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Third implementing decree of the Act of 6 April 1960 listed by Justel (unidentified, not archived); Justel list of implementing decrees (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: condition 0 and limitation corrected (one decree of 17 January 2002 saved twice; third implementing decree unknown); actor gets the art. 3 paras. 1-2 qualifier; 7 evidence items added; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

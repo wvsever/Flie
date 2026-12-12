@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-5cbe0d28-a075-47a9-986c-3bdcf10d06a9",
+  "kind": "obligation",
+  "title": "In the employer's buildings and on its grounds, not on temporary or mobile construction sites, workers must use the social facilities of the chapter made available to them at the end of working time and, where applicable, before eating (Code arts. III.1-1 and III.1-55)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0cc428d46f5d5b6b68f55d2c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werknemers moeten de in dit hoofdstuk bedoelde sociale voorzieningen die hen ter beschikking worden gesteld gebruiken op het einde van de arbeidstijd en, in voorkomend geval, vooraleer de maaltijd te gebruiken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op elke plaats die bestemd is als locatie voor werkplekken in gebouwen van de onderneming of inrichting, met inbegrip van elke andere plaats op het terrein van de onderneming of inrichting waartoe de werknemer in het kader van de uitvoering van zijn werk toegang heeft."
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is niet van toepassing op:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tijdelijke of mobiele bouwplaatsen;"
+    }
+  ],
+  "actor": {
+    "text": "Workers to whom the social facilities of Book III title 1 chapter on social facilities are made available.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Use the social facilities made available to them.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Book III title 1, and so this article, applies to workplaces in the buildings of the undertaking or establishment and other places on its grounds to which workers have access for their work, and does not apply to temporary or mobile construction sites (art. III.1-1, second paragraph, 2°), among the other exclusions stated in lk-b2553af0-3f68-4794-866f-93dfe1c73d4d. Welfare facilities on construction sites follow the royal decree of 25 January 2001, not read for this record.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "At the end of working time and, where applicable, before taking a meal.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 12 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters.",
+    "The duty covers the social facilities of the chapter as made available (art. III.1-39: sanitary installations, refectory, rest room, room for pregnant and breastfeeding workers); the text does not say which facility is used when. Relevance to Flie: none for sites (our inference).",
+    "LR5 improvement 2026-12-12: split from the compound record lk-7d647220-d1c3-4233-95f3-c6326ee716e3, which two independent reviews (run-lr5-opus-w4-fadf-a and -b) found joined independently amendable duties with different triggers or actors; this record is based on the archived consolidated text and the original keeps its text, evidence and history.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-7d647220-d1c3-4233-95f3-c6326ee716e3",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound record."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d",
+      "evidenceIds": ["e2", "e3", "e4"],
+      "note": "This article applies only within the scope of Book III title 1 set by art. III.1-1, which excludes temporary or mobile construction sites."
+    }
+  ],
+  "review": null
+}

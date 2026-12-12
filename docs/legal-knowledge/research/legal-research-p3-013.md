@@ -2,307 +2,262 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-e9d34476c612ac08671f615b`
+Batch identity: `rb-4510335dea10b8b40b3c4b22`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-## rq-7058187ff61628e84e2630664665cf2b
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
-- Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
+## rq-8d136c69215e8af02b5ce40d0de2e97a
+
+- Source: [annual-holidays-laws-1971](../generated/sources/annual-holidays-laws-1971.md)
+- Archived SHA-256: `16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 35
-
-Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+- Passages: 14; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-840a013da7475d6742e9f7e6`
-- `p-722b347ab2bea0755faa7ce6`
-- `p-97b84f2aa50b4cb19e39627d`
-- `p-5d2d09696ce99d60bc677e74`
-- `p-ad17608588f98200dec12b48`
-- `p-a608cd1935b58eeecdf85ab5`
-- `p-5c337a17ec2744acc2a870ba`
-- `p-590cd4b6ab19db68d5fd00f2`
-- `p-ee957b3fdd557d6fbe00279c`
-- `p-1c703115fa52a9af372800f9`
-- `p-096326f5c8f291cf845ae76c`
-- `p-b2c7b3ba44feb0ea47af2905`
-- `p-cb22eddf04782123d78b1640`
-- `p-f9b878520cceecf939adbf42`
-- `p-c1aa7a049455bd4f1e3e1b65`
+- `p-974cbca1a24ddfc7e1646912`
+- `p-b2215c7b403f0ca1da22d807`
+- `p-7f5874ec0673564d8079c281`
+- `p-8df36cc6e3e9aaa477fd22bf`
+- `p-b27a705aff582681e6be60b0`
+- `p-7b18fce3c6985a567a89305c`
+- `p-f938bc45c00800ff32c86966`
+- `p-d60ce5253485b88f0af25999`
+- `p-d9f89cbda9e2494ecb3680bb`
+- `p-7f14c5d5baa6fc13b2b3a98e`
+- `p-94fc9c79cfa02fb86a5d1d0a`
+- `p-193c1b05bce6e7c25327b88c`
+- `p-854a518a695a7dc0d9d63e83`
+- `p-117e1743ebdb58517a591beb`
 
-## rq-07bf5d634c5e4c759b90d846c8273be8
+## rq-1a78bcbcf0bc593715bde1a5e2c1b49d
 
-- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
-- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Source: [annual-holidays-royal-decree-1967](../generated/sources/annual-holidays-royal-decree-1967.md)
+- Archived SHA-256: `738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 34
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+- Passages: 20; candidate signals: 26
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c3e215e1478f228570b09f38`
-- `p-35145607195754f14c1e5fb1`
-- `p-1ff4c4e27d057e3a902cce2a`
-- `p-c5f7b24ea29461ae7e3256d2`
-- `p-e1024103625922c3fb4d01af`
-- `p-7ff5c40f12b7f8d11332ebb5`
-- `p-3e257246b7147a04ba309cef`
-- `p-f45a5b87aa0ab00c9ef0345f`
-- `p-4310d5c2639319709b43ed8f`
-- `p-47e6e1d77918b25b97431806`
-- `p-697df3bf78f09667e468a292`
-- `p-9f07177089185d2791806668`
-- `p-836b594eba9a122b8a64511e`
-- `p-92b2bca4f350292a5a38864c`
-- `p-806e463537f968167a31e8ca`
-- `p-1f1ef1adf3c7141115d6da28`
-- `p-86e4f99234bdaa66cd27d4a9`
-- `p-324dd0838441827f1aae9dc0`
-- `p-163a06ddaba4d282591aa345`
-- `p-63450ecb6765f55257ab2d09`
+- `p-2fb85e0136ceb89c2ea7e1bd`
+- `p-de6376b9626c797c17221ba2`
+- `p-4b1cf61c6f1acbbb3ae2f92a`
+- `p-4250b5ddce08a4874f8f8f34`
+- `p-b849abde33f474a3cef77a54`
+- `p-7df3413dc7d3242aabd81ab8`
+- `p-d71067ca6302bc8180adfa9f`
+- `p-8423d3202a50cbeee2414981`
+- `p-fd69868483406d8722231125`
+- `p-82b8003fa426508607ed455a`
+- `p-e591fcb8a45a92a32c5b09b9`
+- `p-58da82983f25e90cacc25fd6`
+- `p-f11bad91df2adc9027eefe3e`
+- `p-05ccd00b87b38eafb0fe7a68`
+- `p-c59dff45bd97b5f860a0d7be`
+- `p-62a11425ec4cbcc2bc5ca434`
+- `p-c551d1328ca4e91daf6bc66f`
+- `p-6b734a5afb527e2a87a6a18f`
+- `p-70ffec0ebfa6f91a02a44ffc`
+- `p-afacb14be63be95b3e19f682`
 
-## rq-d8230c238167bfcfd0856585b765e718
+## rq-6515697d254a5fce857be92c238ba3cc
 
-- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
-- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Source: [annual-holidays-royal-decree-1967](../generated/sources/annual-holidays-royal-decree-1967.md)
+- Archived SHA-256: `738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d414aed807fbef30afe01c5d`
-- `p-2ac566474cc704aed551ba1b`
-- `p-307739172a53a57185d3fca7`
-- `p-6d64a7cc15090618c9c96fa1`
-- `p-c66387d39377772728690257`
-- `p-92735ec6de46bcc1461e540d`
-- `p-4eef7001e379c85f9b053b74`
-- `p-2bdb07a66bf1b90d456c9c95`
-- `p-114cf5947028e2b353f8e580`
-- `p-fff54f200d0e4f85775a4aa6`
-- `p-8ecb0e49ff2c3f8a6a7ed2a3`
-- `p-525055415388ced2d7287a0e`
-- `p-88cd8afcdd7613f8e84c1178`
-- `p-58d64c041dd1860ebfb678d1`
-- `p-9b572a0b1905c0424615d841`
-- `p-beb7a258752885345fc22268`
-- `p-40530e4421f8192509603dad`
-- `p-f0f30fb6486ba52225e17983`
-- `p-ec6a75251aaf01e4afa79b6b`
-- `p-870b44aef342c9aa901a96a4`
+- `p-3534255761dfaf32a913bf4d`
+- `p-6cd4e6139391e95c7e14a58e`
+- `p-9b5b3a3f2ffee5294af38ca8`
+- `p-135c3e974ac2e183399bf239`
+- `p-8f506f21ea7fc793579fdd96`
+- `p-94524db4d9057a27e37f13bc`
+- `p-0fcfa7d5178edc727a26448f`
+- `p-00e154ee39639e36819cf7c1`
+- `p-5d249961ca05bcc79e07b687`
+- `p-236bba6f16f80f5d251db2a6`
+- `p-60f7b4d5c48c3801887dfc33`
+- `p-8dee4d4e4755a7f6c1fe4d86`
+- `p-b3b345445c098451124d5f48`
+- `p-b1c7894082b53cdb63c9edbd`
+- `p-c896042ce189fc3f784bbadd`
+- `p-e7f62625578fea8ae7a1b4e5`
+- `p-70a7ce9f545d6f1cfdfd9b95`
+- `p-d75249462be063d36f05ae14`
+- `p-17d566fe529cf97f82028892`
+- `p-b02c58ca001b13c9b0d25528`
 
-## rq-e1f45f2e3af8fd05a5b63b70b2ad36fb
+## rq-b3811c195cd9301c22d2bcd3dca61f97
 
-- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
-- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Source: [annual-holidays-royal-decree-1967](../generated/sources/annual-holidays-royal-decree-1967.md)
+- Archived SHA-256: `738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 32
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+- Passages: 20; candidate signals: 57
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d2103d264f43738ba8cfc0d6`
-- `p-903afd050eb66cb167e0772e`
-- `p-cfd997926274c151c4b88521`
-- `p-0857087c0934b46ce54b3494`
-- `p-ab5e13b3cf5ae3693b3f9549`
-- `p-1449cb56cd924d1e39b8f181`
-- `p-89fbf1022c83923fd00df44a`
-- `p-ad3177f226b021df9f48a6ff`
-- `p-2c2a89c0cfaf26f352d9526a`
-- `p-e1a07b34808f709a401ae81c`
-- `p-9cc0af91eefcd6d8a3fe1fff`
-- `p-6c409df30c9265ce3899f84e`
-- `p-1e9302a58c6bdc57f9697608`
-- `p-fc7e8e2227203d67342a8b67`
-- `p-653437b95bd7e0368a502bd9`
-- `p-64a05b61f35f712f41fc4c7b`
-- `p-636a94780f1e57aa28ec3c07`
-- `p-429c0a908a859678a5756b5f`
-- `p-9391601c232c4a7b0592ffa9`
-- `p-c346ea6f00868d0223edb87c`
+- `p-c04d2fc97feba898994a5aa8`
+- `p-1425c37aa7f1dafcc21681a1`
+- `p-772c788fb950debc680f8347`
+- `p-1da86624e55227e8c8f227b7`
+- `p-378e8b4626db794f096daec4`
+- `p-b5e541b622e6949e066ea435`
+- `p-a5987d035575725f53a15fb2`
+- `p-2f19a68b6d080a1efd497222`
+- `p-23da641cab9149f5d3e9fb50`
+- `p-a3947e53321173d3d4dc5a2c`
+- `p-2dea5fa6fff1957683c97cf1`
+- `p-2b332297a42abbda403aa0c3`
+- `p-ac81728172f63823068fcd1c`
+- `p-ce43c2d256dfac7a6f19a66a`
+- `p-2c566286af668f1d5dff945b`
+- `p-4180ee6ebb75fbd9c394d94d`
+- `p-e2cc7a0a071f3a419cbba012`
+- `p-5800bd7dc0bf984dfd2a36c4`
+- `p-e5672cab91f1014977e01cf8`
+- `p-f3f42e3e4a06e79e0f13e73f`
 
-## rq-707b9c7918ac5ee2d6c04bf65850db63
+## rq-6a856be912f1c7d010e6fc6e2cb1312b
 
-- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
-- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Source: [annual-holidays-royal-decree-1967](../generated/sources/annual-holidays-royal-decree-1967.md)
+- Archived SHA-256: `738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+- Passages: 20; candidate signals: 76
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c5c0161bffb97475ff4daa88`
-- `p-96448493b6489d8db891761d`
-- `p-a5b18c29a5f81bec3b4a3fc4`
-- `p-0c54335291e6035c272f19cd`
-- `p-9e5a5ef41b1ea3e4dbbbf471`
-- `p-423a266c8dcbe5e6322d135f`
-- `p-e4e2375d929470792d4d7018`
-- `p-7f50da64a4ce68fc03de65da`
-- `p-42aa173faa968871440d7e45`
-- `p-d14724f9479dd77a26a962e7`
-- `p-bf67fc5bb16dfa0f65ad2868`
-- `p-2bd4d48bb10e25c1086db476`
-- `p-1030ed9c629349ff43197e68`
-- `p-580bf950dcdf018e1f3da8f8`
-- `p-7bebbd456f32f2f615678224`
-- `p-a267b4362b6333b1d367a2c3`
-- `p-75c830a0cd5c1c203cc23f58`
-- `p-7924f883295310a084c6e444`
-- `p-a219c3b1945528a37c6dc6bf`
-- `p-bb84cc4a554a6b08d51e4faa`
+- `p-713efade2b2108166422b111`
+- `p-4be42df2de7fbf5dae671720`
+- `p-03cfc7f53187f9f1dea30a03`
+- `p-43f4dc9d875626f8c4b75e87`
+- `p-1e9a709e494e9fef14afc885`
+- `p-82a74463b703cbd51669b7ef`
+- `p-bb039f14315ec98a8c85c7d1`
+- `p-b7ee548cc312a08296f8ac7e`
+- `p-4eb1c4824bccd0468c942afe`
+- `p-095f7ad0064a182bc2470f9f`
+- `p-e8b1f6e510078f81f183b9a3`
+- `p-0585c1eae9848ea02219035c`
+- `p-70243546053b541dad166d56`
+- `p-f816167213437ed6a7cf6c73`
+- `p-9756cc48fc62e47953e6ebc3`
+- `p-17fc5fc35d3cff89536a4063`
+- `p-5fbec236f0202ac24009c616`
+- `p-801c81d184e8602d0295b1f7`
+- `p-c64b124cd22917ae08ff4cd3`
+- `p-541b39cf94eb7e4f1450a63f`
 
-## rq-e33fa0afc25d914ae95b4c5208e2c5dc
+## rq-611f7f6bcd580ac09ec81d10f085b70d
 
-- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
-- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Source: [annual-holidays-royal-decree-1967](../generated/sources/annual-holidays-royal-decree-1967.md)
+- Archived SHA-256: `738591b53df3008912dc9c5e009c8cc1b65aaab3b22580f7d35feea4a20fec6c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+- Passages: 15; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7eabe0505115ef06a717755c`
-- `p-4abf168ae89e753d7fb1aae8`
-- `p-900af9c7c772191bdd534479`
-- `p-0dce90a12d913fe73466ce63`
-- `p-1c7c946b495d5282b16a725d`
-- `p-810f8e345de1f67fa59ccb72`
-- `p-d341d824c42237927d721245`
-- `p-a8ef7ed8149c8ad43df4fe99`
-- `p-db0e6ca16fe00ed34af04cbe`
-- `p-77749e7d5f3d4adf2b2df87c`
-- `p-01a4b1a17d70190b8e71badc`
-- `p-b65d8c1d1d94dc3f9d149b38`
-- `p-9cc6a8ebbce22728c03df1eb`
-- `p-1fa3d34a6c0cf57977360e8d`
-- `p-096b4426d63c78a1329f4601`
-- `p-4c0c03d4edc3b3291524088a`
-- `p-5e86d27f4c034023abdd221e`
-- `p-cdc8d653ecf3cf1d12536b5c`
-- `p-8fd25ec3267118b87469e61f`
-- `p-a686fc647b28f16490b3203a`
+- `p-66e47600710f8dc80112f348`
+- `p-e1c8a0f79c94a6128df858a2`
+- `p-7d6747837059091324eb5b5f`
+- `p-d8a3df87a90e91d87bb53f14`
+- `p-82f7c1e64840ef32d02ca39b`
+- `p-580ccf2ae5512c0da658a840`
+- `p-58dd5f4cd45ca801a01a3195`
+- `p-dfcfd92d92c59867cd9450c0`
+- `p-9e6e9490249a872a6830db26`
+- `p-2a9119a5c0a42fc353d6778f`
+- `p-34f77c9d099b8444c508206e`
+- `p-97daae31da3ff6e7711cef90`
+- `p-af4d9afad150f47a87f0e097`
+- `p-17b03e38190328368a2bab14`
+- `p-936eab07048eb77022aee2bc`
 
-## rq-be7eca21cd0695f740ec79380d102a6b
+## rq-ff5ace521b482b15d8f8e893c07d8de7
 
-- Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
-- Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
+- Source: [bad-weather-wages-amendment-royal-decree-1999-05-03](../generated/sources/bad-weather-wages-amendment-royal-decree-1999-05-03.md)
+- Archived SHA-256: `77911f1a4e87226fa94540960ca9c94f70b4ac833d1e408a1c176b89efa7ffeb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 20
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+- Passages: 3; candidate signals: 3
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-860d0f44e4a7b755ef08a6ed`
-- `p-c9fe7d488af36c15ebeac228`
-- `p-8adbc43841ce8955c9f547bb`
-- `p-534690cbc1db38baae4e9d1a`
-- `p-17d70a887ea9bba5ba202708`
+- `p-b85ba3edd24c7caf43a950fa`
+- `p-05db68829c315809ede72de0`
+- `p-19786cd9274060ac115f8f8e`
 
-## rq-2760c8a49316e6165d6664dd618d0c3c
+## rq-18638bc50798560f43cc055e7a4ca4f7
 
-- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
-- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+- Source: [cao-deposit-notice-2026-04-23](../generated/sources/cao-deposit-notice-2026-04-23.md)
+- Archived SHA-256: `40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 1; candidate signals: 1
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c5c05ce7d39edc5fe22f2d5b`
-- `p-1099b859f262a6c14cfcc533`
-- `p-36bfc44e79766681980cee3f`
-- `p-74e6c3022b8f27b43d8952fa`
-- `p-4e28be73b65696a86d5a5e2d`
-- `p-b2ef0c3a5e122d66af992b27`
-- `p-94ccdbf64abe7ebae6d8328b`
-- `p-0bf773a100cc2009614549ae`
-- `p-f48d7bfbd8832539c158e7d0`
-- `p-1edf20de482ec51cb9b2e449`
-- `p-fa7930ebf302f7fb387f19dc`
-- `p-b7723abab06467df0af05d09`
-- `p-d81ec370babbdd26b44fffd7`
-- `p-f4e46fad08ddbfb0149f1f16`
-- `p-d2eadeb0dd1e976f9c431d4b`
-- `p-ad3f6a53eb18fc818e2b8b47`
-- `p-ce4c82c1e44c44a0681b315a`
-- `p-0fc5547d711f1453f8babdab`
-- `p-fa21984dc6c6508417b016e7`
-- `p-93df7897ed997cd526e81d51`
+- `p-4264ecc011a50216e8bb3f73`
 
-## rq-13c4dbadeb7957bdcb059860c1235145
+## rq-862e2ea00db96aa2cd236bdb5a65a4ec
 
-- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
-- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
+- Source: [collective-agreements-act-1968](../generated/sources/collective-agreements-act-1968.md)
+- Archived SHA-256: `9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 23
 
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
-
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9a831c89c891acb41cbd7f3b`
-- `p-46f7820c57c054bd45230458`
-- `p-eb8193f5a9a2ae1bac01b0e6`
-- `p-ccb19fba84ba78d61438be83`
-- `p-58bb16a3b116b53da7aa2ff1`
-- `p-e5703d811a39c962fb854435`
-- `p-331e23a9e80f63a3bcf34718`
-- `p-05570b83a0e684bdf134983f`
-- `p-70befbcf8559c7c012f0446c`
-- `p-c54bc78e9a54c38aab6be5a0`
-- `p-577aa63ca67b18ae8dd840d6`
-- `p-33e15855d4f9a46bac018977`
-- `p-03c6e20306599092ae21b19d`
-- `p-34cbd523f767cdbe650ba831`
-- `p-6924a69519a3f6405f68a3d2`
-- `p-884a473598b1d1594ee379f5`
-- `p-6d997401ddb58ba876427767`
-- `p-11985ad1eaec4d36d2ced171`
-- `p-266cd058aa82549dd367dbb6`
-- `p-19d7ec2442b879ab7771f014`
+- `p-0cfb8b030ae1aa25121bae4c`
+- `p-495cdc4f00ec868d9f3ad55a`
+- `p-18b7a5e5d959dc06ef0e8c9a`
+- `p-5d3265401273c22cc7e9da00`
+- `p-4f3355d3a6840bf956a64c68`
+- `p-42e9d301ae8866709718c53f`
+- `p-544c5fca919ce55df0c88b2d`
+- `p-08f95e47ac790e58f45dc3f4`
+- `p-3e9693b5b9187fc0db778971`
+- `p-58946a62efe37729387d3c00`
+- `p-33d4d0687d701e9cd57f85d6`
+- `p-3ba7fafb537128cc1f17a12b`
+- `p-07dd0a3cf9f75e6957e56ae8`
+- `p-c30b3cef2b4ad12ec515138f`
+- `p-773bce9afb1625f27c693bdb`
+- `p-5cca8d4f7dd38725d79fb648`
+- `p-818e7831a91f76d0dc9f9c06`
+- `p-bcb877e0f114af5946e3c430`
+- `p-8b75a0431d13a6a55096730e`
+- `p-bc10252bc45e4d02fd929953`
 
-## rq-d3162673ad95f3a8d6f5df5af2012147
+## rq-07181dfa5ff2a9e93cc3f5bce40f20ce
 
-- Source: [flemish-heritage-government-decree-2014](../generated/sources/flemish-heritage-government-decree-2014.md)
-- Archived SHA-256: `07ee12ebd5053fe18279a290b6c5eb5ca079d82fd2cced6f77eff147be55abf1`
+- Source: [collective-agreements-act-1968](../generated/sources/collective-agreements-act-1968.md)
+- Archived SHA-256: `9bcdab92898a6c477cf8022c6c885244cf3c0e76ce70fc0312b9039ffadacd30`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
-
-Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-67944f0b89377a8acdf76cc7`
-- `p-2b6a3d3bcae6c6f1f09329c6`
-- `p-4e9827cb5ebcde37c255a3e5`
-- `p-50e2d63d4d686348846363f9`
-- `p-7d60ecb77210ce378aed30ad`
-- `p-e5949575d5ad54b6b557a8fb`
-- `p-623a26db0cc3877eb2c83342`
-- `p-dcdface6f7771f99390e0ab1`
-- `p-ec252308d18d9350d59f85e1`
-- `p-c3a6342b6f8acf16e56b82b8`
-- `p-acd3dd52f72ab7a203d0587c`
-- `p-110605e5b02a06f233e81531`
-- `p-33d5f26c76f116381164ccf2`
-- `p-a2d1af4e3f3fe32f6ef37d4c`
-- `p-0148fb46d2a1eb60e6ebf80f`
-- `p-eb69327c05206fd2fe212fd9`
-- `p-3b4f82fa7d8ebd8714cddc12`
-- `p-2237afdd85906be996ede1a7`
-- `p-e551bef9f58ebeefe3bf2c86`
-- `p-0f9c9251e139abd15ccac916`
+- `p-ddafc1f45f920c9184e1b48c`
+- `p-c36b05cdf59172365563849e`
+- `p-6803ed00bf33d81ee6dc7463`
+- `p-f9ba8a118d66262b34b7d3cf`
+- `p-384076158ee5caffb9ca3388`
+- `p-25af1a0f9166f7f0d871dec5`
+- `p-e64f2b303cd1218bcf6c32ec`
+- `p-7e368a41bca44b22b1a24544`
+- `p-37886b99f618efb80ac3e3f7`
+- `p-b10d7b922e4e22a2a1200b1c`
+- `p-9fcc032c697a727b762ac196`
+- `p-a7ce1092ff0d21bb87c13459`
+- `p-577d811dd337a771f8867700`
+- `p-0bdd4ed71d11f396d4bbc92d`
+- `p-6f9801d9ef90a1d85a94b6e4`
+- `p-36a9cc3e736c8903030147ce`
+- `p-d60d016972acbd453bc09adc`
+- `p-ac1e8832f4821c19d3be2d6a`
+- `p-f6a9cdac2809fbc9e2875a18`
+- `p-38cb683633aaf950490c6a30`

@@ -1,0 +1,537 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ec23101a997d334a6589272d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-ec23-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1d69acce052f6e38e4627fe563cc1c7e3ec144aa",
+  "startedAt": "2026-12-12T00:09:02Z",
+  "completedAt": "2026-12-12T00:11:46Z",
+  "assigned": [
+    "lk-4c139294-bcb4-41e8-b824-af79b9646f77",
+    "lk-4c6205c1-bdc3-464b-b49f-d11038bdad71",
+    "lk-4d1422fa-92ac-416a-a0fb-445c7785f71a",
+    "lk-508790c3-7860-4377-9722-3f9153c89885",
+    "lk-53666ff2-4454-418c-b35d-6b8daaec7ab3",
+    "lk-54f4b069-3d78-4469-9102-41972e11137d",
+    "lk-54fc6ccb-432f-4d37-99c2-a732d1907d5c",
+    "lk-596ddd81-42fc-413a-a5eb-8be6d5c9a4a0",
+    "lk-5a54ee82-ea3f-4abd-84bc-c5e91295acef",
+    "lk-5acec25c-a2d7-477d-8250-22e5d80bdad7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4c139294-bcb4-41e8-b824-af79b9646f77",
+      "inputSha256": "9db9bb213c6fd261bb2dff1e5aefd11cbe95908bfe2c9521a834b3bbdf6d07f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. IV.4-18 is the first of three cumulative articles of chapter IV (title 4, book IV). Arts. IV.4-19 and IV.4-20 add requirements for the same exceptional use: the machine plus work basket is treated as a lifting appliance under ARAB art. 267.2.1 with commissioning and periodic inspections covering person transport, total useful load at most half the load rating (80 kg per person plus at least 40 kg equipment), control post permanently manned, communication means and evacuation provisions. Art. IV.4-21 covers crane-suspended baskets. The record states the IV.4-18 conditions correctly but does not flag that these further conditions also apply, and its limitation only cites IV.4-7.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a limitation: 'Arts. IV.4-19 to IV.4-21 (not modelled here) set further cumulative requirements for the same use: inspection as a lifting appliance, half load rating with 80 kg per person plus 40 kg equipment, permanently manned controls, communication and evacuation.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f53c5e648e403ad239fe2bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f010ee0b383dce136786b7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b34e1a24ce046dd0b2da04b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9db9bb213c6fd261bb2dff1e5aefd11cbe95908bfe2c9521a834b3bbdf6d07f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Lifting workers with cranes, telehandlers or forklifts is a recurrent construction-site practice and book IV of the Code applies to construction employers.",
+        "blind": true
+      },
+      "notes": "Quotes, Boolean structure (avoid; exceptional use only with risk analysis; closed list of machines; others forbidden) verified against Art. IV.4-18 and IV.4-7. PASS with a minor coverage note on IV.4-19 to IV.4-21."
+    },
+    {
+      "propositionId": "lk-4c6205c1-bdc3-464b-b49f-d11038bdad71",
+      "inputSha256": "7685062a6b7d1a215cf7d2bddfb9cb4905b003c343df7aee15534458fba2e450",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The art. V.7-36 temporary exceedance is presented as something the employer may do once the listed conditions are met. Arts. V.7-37 to V.7-41 of the same chapter (HOOFDSTUK VIII Afwijkingen) make it a derogation granted by the Minister or delegated official after investigation and advice of the inspection (deemed favourable after two months without advice), on an application to the general directorate HUA with the Committee minutes and the prevention service advice; the authorisation imposes reinforced health surveillance, is time-limited, must be renewed at least one month before expiry and is withdrawn when the justifying circumstances end. Omitting the authorisation step materially misstates when exceedance is lawful.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "For the V.7-36 case add the condition 'only under a derogation granted by the Minister or delegated official (art. V.7-37), applied for under art. V.7-38, with reinforced health surveillance (V.7-39), for a fixed period renewed at least one month before expiry (V.7-40), and withdrawn when the circumstances cease (V.7-41)', citing passage p-2954f39d25da54c43360fa0f and the following articles.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two independent derogations with different triggers, conditions and procedures are combined: V.7-35 (MRI in health care, self-applied after advice of the Committee and occupational physician, five conditions a-e) and V.7-36 (other sectors, ministerial authorisation, four conditions a-d). The conditions array lists only V.7-35 c); conditions a, b, d (and V.7-36 a-c) appear only in the title. Both also remain subject to art. V.7-20, first and second paragraphs (minimise risks at source).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e6"],
+          "proposedCorrection": "Split into one record for art. V.7-35 (MRI, conditions a-e, with V.7-20 reservation) and one for arts. V.7-36 to V.7-41 (ministerial derogation procedure and its conditions a-d), each listing all its cumulative conditions in the conditions array.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f97956f725232fc3d8f65fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90d20c35be80af78a04b91f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2175cde744b6616878dcd56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2954f39d25da54c43360fa0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7685062a6b7d1a215cf7d2bddfb9cb4905b003c343df7aee15534458fba2e450",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "MRI derogation is health-care only and the V.7-36 derogation needs an individual ministerial authorisation, which a construction company would rarely hold.",
+        "blind": true
+      },
+      "notes": "Quotes match. V.7-36 derogation requires ministerial authorisation (V.7-37 to V.7-41), omitted. Split by article."
+    },
+    {
+      "propositionId": "lk-4d1422fa-92ac-416a-a0fb-445c7785f71a",
+      "inputSha256": "73cf795efa1112631d3b75e10ab1cbb196741855ceb0b7a77a695af96003bb25",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record combines the admission prohibitions of arts. V.4-33 and V.4-34 (addressed to the employer, triggered by caisson overpressure and oxygen-decompression equipment) with the general smoking ban of art. V.4-35, which has a different actor (anyone in the caisson, phrased impersonally) and an independently amendable consequence. The record itself needs a split actor text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep arts. V.4-33 and V.4-34 together as the employer's pressure-limit prohibition (4,000 hPa; 2,500 hPa without oxygen decompression) and move the art. V.4-35 smoking ban to its own prohibition record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Compressed-air caisson work is a construction (foundation and tunnelling) activity, and art. V.4-26 applies the chapter without prejudice to the royal decree of 25 January 2001 on temporary or mobile construction sites. 'Not a typical activity of Flie's audience' is fair, but the scope note should not suggest it is outside construction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword: 'Applies to compressed-air caisson work, a specialised construction activity (art. V.4-26, without prejudice to the royal decree of 25 January 2001); uncommon for Flie's audience.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9943f9e33ac142e84b1d08c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd5d9a2408ce51ce39e7fc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f41e77e2e5a06582e4e4022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1591d68ced679aa4a32096de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6831bb8afe0e423d842ef7d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "73cf795efa1112631d3b75e10ab1cbb196741855ceb0b7a77a695af96003bb25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Caisson work is construction work within the scope of art. V.4-26, though rare for small companies.",
+        "blind": true
+      },
+      "notes": "Quotes and thresholds (strictly more than 4,000 / 2,500 hPa relative overpressure) verified. Split the smoking ban."
+    },
+    {
+      "propositionId": "lk-508790c3-7860-4377-9722-3f9153c89885",
+      "inputSha256": "c866aa0f79c025604d041985f89e1f245281cb67b3b8cb8d0cc314d31fb1bc7b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-71613ce231c6d52be6bc8a9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-818c397d8c9ac8c17f1b3bec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5db541d3f0ffbe0da0eb445f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c866aa0f79c025604d041985f89e1f245281cb67b3b8cb8d0cc314d31fb1bc7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Hand-arm and whole-body vibration from tools and site machines is typical in construction.",
+        "blind": true
+      },
+      "notes": "All three paragraphs of art. V.3-10 represented correctly; derogations of V.3-24 ff. concern limit values, not this documentation duty."
+    },
+    {
+      "propositionId": "lk-53666ff2-4454-418c-b35d-6b8daaec7ab3",
+      "inputSha256": "82a0118eb32d28124598abee797213d7b421ed76d221d6187d0505c7a1a89a0c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. VI.1-5, 1° b) requires that a non-CLP agent may present a risk 'door zijn fysisch-chemische, chemische of toxicologische eigenschappen EN door de wijze waarop het op de arbeidsplaats wordt gebruikt of aanwezig is' (cumulative). The action text says 'through their properties or use', turning the cumulative test into an alternative and widening the definition. The title states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Action: 'Treat as hazardous chemical agents (a) any agent meeting the CLP criteria for a physical or health hazard class, whether or not classified, and (b) any other agent that may present a risk to workers' well-being through its physico-chemical, chemical or toxicological properties and the way it is used or present at the workplace, including any agent with an occupational exposure limit under chapter X.'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The definitions of occupational exposure limit and activity involving chemical agents are recorded as 'conditions', although they are not prerequisites of the hazardous-agent definition; the 'activity' definition also covers activities in which chemical agents are produced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move the other definitions to limitations or separate definition records; add 'or in which chemical agents are produced' to the activity definition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ba31352a92026ecc92064bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8278b678beccb208c1450c82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4705cd0108a32262badd82c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "82a0118eb32d28124598abee797213d7b421ed76d221d6187d0505c7a1a89a0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work uses paints, solvents, cement and other hazardous chemical agents, so book VI title 1 applies.",
+        "blind": true
+      },
+      "notes": "Quotes verified; Boolean AND in 1° b) misstated as OR in the action."
+    },
+    {
+      "propositionId": "lk-54f4b069-3d78-4469-9102-41972e11137d",
+      "inputSha256": "9b317e1f6fc51ffefea623c20907bbd82faa8ff78393c341c2f04d37cd144762",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. II.7-1, first paragraph, defines 'Comité' for chapters II and III of title 7 (art. II.7-14 is in chapter III) as the Committee for prevention and protection at work, failing which the union delegation, failing which the workers themselves (art. 53 of the Act). The record speaks only of 'the Committee', which suggests the duty lapses in the many small construction companies without a committee, whereas it then runs to the union delegation or directly to the workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add to actor/action and a limitation: 'Committee means, for this article, the Committee for prevention and protection at work, failing that the union delegation, failing that the workers themselves (art. II.7-1, first paragraph; Act of 4 August 1996, art. 53).'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Keeping the order form, delivery documents and commissioning report available and regularly submitting an overview is a further obligation in the same article, not a condition of the information duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move this text from conditions into the action.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acb2236d09b7a1af657c912a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd2d47ec839356acea57a277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74040975901dc7702be41707",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex II.1-1 of the Code (content of the documentation), not read"],
+      "attestation": {
+        "propositionSha256": "9b317e1f6fc51ffefea623c20907bbd82faa8ff78393c341c2f04d37cd144762",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian employer, including small construction companies without a committee, falls under art. II.7-14 through the II.7-1 fallback.",
+        "blind": true
+      },
+      "notes": "Quotes verified; Comité fallback of art. II.7-1 missing."
+    },
+    {
+      "propositionId": "lk-54fc6ccb-432f-4d37-99c2-a732d1907d5c",
+      "inputSha256": "10688aa2483d2ff2e6076ae3a6674f48b7cbba8cf077f7b38c020d39704776da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-74f98f713ffc024c54ecc825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52b4b70f4b424d40d8ae5f20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ed318a9d5176aa2b5bbddcc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "10688aa2483d2ff2e6076ae3a6674f48b7cbba8cf077f7b38c020d39704776da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General risk-management duty of every employer under book I title 2, including construction employers.",
+        "blind": true
+      },
+      "notes": "Three levels, three-step order, examination of each group and the twelve subject areas reflect art. I.2-7; conditions array is really a scope list but the title gives all twelve items."
+    },
+    {
+      "propositionId": "lk-596ddd81-42fc-413a-a5eb-8be6d5c9a4a0",
+      "inputSha256": "8a1fe6f01f60681579b1cc9cbefae97c97e42b78cb1c84a20104d44d121fac4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-08939359fab45105504963f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aa667c3891ce2f03ff36d5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-586aedd184404671b4ca56d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a1fe6f01f60681579b1cc9cbefae97c97e42b78cb1c84a20104d44d121fac4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. III.1-1 excludes temporary or mobile construction sites, so it applies only to the company's own offices, depots and workshops, as the record says.",
+        "blind": true
+      },
+      "notes": "Values (2.5 m, 10 m3, 2 m2, at least) and the four cumulative derogation conditions (2° as replaced 20 June 2024) verified; site exclusion in III.1-1 confirmed."
+    },
+    {
+      "propositionId": "lk-5a54ee82-ea3f-4abd-84bc-c5e91295acef",
+      "inputSha256": "1564513f4cfceb9fcc2d1a47f52285ffdaf9740c73a3410f8ff69f5c78ed47e9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The signage of stores holding significant quantities (art. III.6-11) is an independent obligation with its own trigger (storage place, significant quantities), its own exception (individual labelling suffices, by reference to annex III.6-2 point 1, 4°) and placement rule. Recording it as a 'condition' of the container-labelling duty of art. III.6-10 misstates the logic: it is neither a prerequisite of nor a limit on that duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e11", "e12"],
+          "proposedCorrection": "Split: one record for art. III.6-10 (labelling of containers and visible pipes, replaceable by signboards; short-duration / changing-contents exception with equivalent alternative measures) and one for art. III.6-11 (signage of stores of significant quantities at the store or its access door, unless individual labelling suffices given annex III.6-2 point 1, 4°).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'fall under the short-duration exception only with training' narrows the text: it requires adequate alternative measures guaranteeing the same protection, 'inzonderheid' (notably) information and training; and whether a decanted bucket is short-duration work is a fact for the company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Reword: 'may fall under the short-duration exception only if adequate alternative measures, notably information and training, give the same protection.'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02f4c17538c6c8b77e1c22bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cfe9c14aabf729fa24e4957",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc56a4678c7a4ddad668b87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d093796284f50da968b942a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex III.6-2 of the Code (signboards; point 1, 4° on dimensions), not read"
+      ],
+      "attestation": {
+        "propositionSha256": "1564513f4cfceb9fcc2d1a47f52285ffdaf9740c73a3410f8ff69f5c78ed47e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III.6 applies to safety signage at all workplaces (art. III.6-1), including construction sites using and storing hazardous products.",
+        "blind": true
+      },
+      "notes": "Quotes verified. Two independent obligations; split."
+    },
+    {
+      "propositionId": "lk-5acec25c-a2d7-477d-8250-22e5d80bdad7",
+      "inputSha256": "8b49f03fcb17b0f2cafb3b5e9261f1b902e04b4108f996ffe1f01a41b474b2f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The last paragraph of art. V.1-1 § 1 (in passage p-8c33ed672907d4facd451a5e: the analysis takes account of the evolution of the factors during working time, frequently changing conditions and seasonal variations) is part of § 1, which the title claims to cover, not outside it; it is directly relevant to outdoor construction work. § 2 (evaluation, measurement if needed, methods after advice and Committee agreement) is correctly left out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the action: 'taking account of the evolution of these factors during working time, frequently changing working conditions and seasonal variations (art. V.1-1, § 1, last paragraph)', and limit the limitation note to § 2.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b108a010cc7267351f2e023",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720d37d457b8b0831c968c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c33ed672907d4facd451a5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8b49f03fcb17b0f2cafb3b5e9261f1b902e04b4108f996ffe1f01a41b474b2f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Outdoor construction work is exposed to climatic heat and cold, so the thermal risk analysis applies.",
+        "blind": true
+      },
+      "notes": "Eight factors and workload bands (W) verified; passage splitter labels the passage Art. IV.5-19 but it contains art. V.1-1 § 1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.8,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 18
+  }
+}

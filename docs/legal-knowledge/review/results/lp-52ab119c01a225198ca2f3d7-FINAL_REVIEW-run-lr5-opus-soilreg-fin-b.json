@@ -1,0 +1,1742 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-52ab119c01a225198ca2f3d7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-soilreg-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "55bae39b4e8acacbc528ef7b2cad6a8165d0ceab",
+  "startedAt": "2026-12-11T18:04:15Z",
+  "completedAt": "2026-12-11T18:06:09Z",
+  "assigned": [
+    "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+    "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+    "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+    "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+    "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+    "lk-69be970e-051f-4b55-9686-10cc7b21b855",
+    "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+    "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+    "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+    "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+    "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+    "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+    "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+    "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23",
+    "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+    "lk-da941e86-a9af-44d6-a9c1-d05515fed7a7",
+    "lk-dc2eae13-080c-4203-b654-dd5ad382d744",
+    "lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16",
+    "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+    "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+      "inputSha256": "9abda434de8771a851ee7478fb0b295a1b985fe5276c1e5c6ccf4bf87f7cbb7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says 'rechtsvoorganger' is not defined in the passages read; art. 2, 27° (version from 22 June 2024, quoted in lk-77a36117) defines it as a legal person linked by legal succession, merger, split or transfer of a universality or branch, which narrows the art. 23, § 3 limit stated in the exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State the art. 2, 27° definition (or refer to lk-77a36117) in the art. 23, § 3 exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "9abda434de8771a851ee7478fb0b295a1b985fe5276c1e5c6ccf4bf87f7cbb7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "f225f781d1ba5c1cc88b326277e5caf5bdf365429dcafb806dd9396a1d396624",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)",
+        "Earlier versions of Soil Decree arts. 154-155 before 20 August 2026",
+        "Implementing rules under Soil Decree art. 4, § 2 (digital route) and art. 154, § 1 (additional documents)"
+      ],
+      "attestation": {
+        "propositionSha256": "f225f781d1ba5c1cc88b326277e5caf5bdf365429dcafb806dd9396a1d396624",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+      "inputSha256": "ea07963414cc8edc13aeefd332954a223086bb98c9f3fb941d4d6edd0bfb5c4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c997bb60f1c5e309e620a24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)",
+        "Earlier versions of Soil Decree arts. 154-155 before 20 August 2026",
+        "Implementing rules under Soil Decree art. 4, § 2 (digital route) and art. 154, § 1 (additional documents)"
+      ],
+      "attestation": {
+        "propositionSha256": "ea07963414cc8edc13aeefd332954a223086bb98c9f3fb941d4d6edd0bfb5c4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+      "inputSha256": "6bb1760c6eb0771b8465c3bfa485baf26fe95bc59207fb7eddfc295e67b2d3ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Art. 22, 3° turns on the operator and user being exempted under art. 23, § 1, recorded in lk-56844d6f and lk-bf4f2fb3, but the record has no DEPENDS_ON edges to them, unlike its new-contamination counterpart lk-638cdfd5.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add DEPENDS_ON edges to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf and lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d with evidence e2.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "6bb1760c6eb0771b8465c3bfa485baf26fe95bc59207fb7eddfc295e67b2d3ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+      "inputSha256": "9e230beb8b511488e7a343b9973a12ea21eb5f38dd1aa9b0a957911b3789a1fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23": "79da283a6685e6c7ec63916fae92d9149dde276821d431e282ef0c314d8476fa"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "9e230beb8b511488e7a343b9973a12ea21eb5f38dd1aa9b0a957911b3789a1fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+      "inputSha256": "89c1e5744dfa920314f65d7bf1bc81cf71f2f24d57f8694509ad8bf5571eecaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "80c7a084d06d633f96d514e24f6b2f4b7348a7761d28ac1fb3661913d159b964",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "b16a30219756cf8150bf8f625b47937d41de8d05cf37b88933461a12300f7aa2"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "89c1e5744dfa920314f65d7bf1bc81cf71f2f24d57f8694509ad8bf5571eecaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-69be970e-051f-4b55-9686-10cc7b21b855",
+      "inputSha256": "8a3f2e553729dc2bd0a509f531f3c1f8321ff810109d823f6e2446ae91120c9c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "8a3f2e553729dc2bd0a509f531f3c1f8321ff810109d823f6e2446ae91120c9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+      "inputSha256": "fcc1eeb3f989e469e9f18b04283a454a71ff9e4d6c86573120dd07d7a448cabd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "80c7a084d06d633f96d514e24f6b2f4b7348a7761d28ac1fb3661913d159b964",
+        "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04": "a302b221a5fe0f30c66ff22fede8898a12049804998eee95e31f342dc98a43e9",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "b16a30219756cf8150bf8f625b47937d41de8d05cf37b88933461a12300f7aa2"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "fcc1eeb3f989e469e9f18b04283a454a71ff9e4d6c86573120dd07d7a448cabd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+      "inputSha256": "0d01070afba87fb21a1ad57a3e68d20c4a42cf7f612ec9d1748cd97b3f517515",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8216975785347a3ad5c7212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-266d10bbe0f0f19cfcd7d3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de7875164d08857e122c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "0d01070afba87fb21a1ad57a3e68d20c4a42cf7f612ec9d1748cd97b3f517515",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Records a pending future text with commencement explicitly unknown, relevant to a Flemish construction company as operator, user or owner of its own premises; not presented as current law.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+      "inputSha256": "8191b291149e4b8cda00bb3ca189a13531139dd27dd1a7907bdb504d709c952b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Art. 22, 2° turns on the operator being exempted under art. 23, § 1 (lk-56844d6f), but the record has no DEPENDS_ON edge to it, unlike its new-contamination counterpart lk-da6c82f9.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf with evidence e2.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "8191b291149e4b8cda00bb3ca189a13531139dd27dd1a7907bdb504d709c952b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+      "inputSha256": "d7f8feb2e13da3d0211dfbc74ab072df59110807646e964f7ec868aa8d7e1df6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92dd74a43c0e9dfe587778da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfc966c107c479403edefab8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d52ebd4676ffa99bbb35f11c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)",
+        "DABM classification list (indelingslijst, VLAREM)"
+      ],
+      "attestation": {
+        "propositionSha256": "d7f8feb2e13da3d0211dfbc74ab072df59110807646e964f7ec868aa8d7e1df6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+      "inputSha256": "7d82f3c564129418cbd803c5f8f399de36b974dc50caedda5ccefd227ba55225",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)",
+        "Earlier versions of Soil Decree arts. 154-155 before 20 August 2026",
+        "Implementing rules under Soil Decree art. 4, § 2 (digital route) and art. 154, § 1 (additional documents)"
+      ],
+      "attestation": {
+        "propositionSha256": "7d82f3c564129418cbd803c5f8f399de36b974dc50caedda5ccefd227ba55225",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+      "inputSha256": "cbcaa76a7a9beedfdc64f4b93a5ad36e4cf0a1690c63e229fe0ca8b9f68b6430",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8bb33908-f61d-4dad-b179-d3ffab6be519": "8191b291149e4b8cda00bb3ca189a13531139dd27dd1a7907bdb504d709c952b"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "cbcaa76a7a9beedfdc64f4b93a5ad36e4cf0a1690c63e229fe0ca8b9f68b6430",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+      "inputSha256": "80c7a084d06d633f96d514e24f6b2f4b7348a7761d28ac1fb3661913d159b964",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3": "d7f8feb2e13da3d0211dfbc74ab072df59110807646e964f7ec868aa8d7e1df6"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "80c7a084d06d633f96d514e24f6b2f4b7348a7761d28ac1fb3661913d159b964",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23",
+      "inputSha256": "79da283a6685e6c7ec63916fae92d9149dde276821d431e282ef0c314d8476fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c997bb60f1c5e309e620a24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa21fcb5abc9e7848961a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b6e341ccf1ce13227159a0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4ae7e49f97483b568cafa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)",
+        "DABM classification list (indelingslijst, VLAREM)"
+      ],
+      "attestation": {
+        "propositionSha256": "79da283a6685e6c7ec63916fae92d9149dde276821d431e282ef0c314d8476fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+      "inputSha256": "563b45f6f2cbb44a2c885f79fd250458e7355f206ab161c4c4ca3beedb00272d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "80c7a084d06d633f96d514e24f6b2f4b7348a7761d28ac1fb3661913d159b964"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "563b45f6f2cbb44a2c885f79fd250458e7355f206ab161c4c4ca3beedb00272d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-da941e86-a9af-44d6-a9c1-d05515fed7a7",
+      "inputSha256": "df09b402c1daa0f26f7db7eea9a8e0339d24bb669fde3d01a4434dbc663161cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Unlike the parallel amendment record lk-7dec08d7, this record does not note that the archive holds later current versions still using the appeal of arts. 153-155 (arts. 154 and 155 from 20 August 2026; art. 132 from 6 December 2026), which makes it uncertain whether the pending removal will be brought into force as archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the lk-7dec08d7 LR5 note on later current versions (arts. 154, 155 from 20 August 2026; art. 132 from 6 December 2026) and that Codex ID order does not prove order of enactment.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcc5634e87353ca68ec8ae67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2934b95aff06195bb0e011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8216975785347a3ad5c7212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-266d10bbe0f0f19cfcd7d3b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93c40f6af05e1eb8a4f2ccb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "df09b402c1daa0f26f7db7eea9a8e0339d24bb669fde3d01a4434dbc663161cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Records a pending future text with commencement explicitly unknown, relevant to a Flemish construction company as operator, user or owner of its own premises; not presented as current law.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-dc2eae13-080c-4203-b654-dd5ad382d744",
+      "inputSha256": "a538d79d82133cde65d4a12d615bef315c7ae3c30cff07abc43cba318987dd0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "a538d79d82133cde65d4a12d615bef315c7ae3c30cff07abc43cba318987dd0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16",
+      "inputSha256": "95d8216ad221a432d6b4714c1b17652cd56c329b2ac15d3e4a3df7de61007798",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Unlike the parallel amendment record lk-7dec08d7, this record does not note that later current versions (arts. 154 and 155 from 20 August 2026; art. 132 from 6 December 2026) still use the appeal of arts. 153-155, so whether the pending removal will commence as archived is uncertain.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the lk-7dec08d7 LR5 note on later current versions and that Codex ID order does not prove order of enactment.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a385de98be01e3602c599bc4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b922d947a552bccd23824377",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1af77cb8f3329521a605975",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "95d8216ad221a432d6b4714c1b17652cd56c329b2ac15d3e4a3df7de61007798",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Records a pending future text with commencement explicitly unknown, relevant to a Flemish construction company as operator, user or owner of its own premises; not presented as current law.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+      "inputSha256": "a302b221a5fe0f30c66ff22fede8898a12049804998eee95e31f342dc98a43e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db81d485ae02e4900589b970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8969f1c5ffec58f557c8391",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-402347c1d482ed3b0251cdc7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8": "89c1e5744dfa920314f65d7bf1bc81cf71f2f24d57f8694509ad8bf5571eecaf"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "a302b221a5fe0f30c66ff22fede8898a12049804998eee95e31f342dc98a43e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    },
+    {
+      "propositionId": "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f",
+      "inputSha256": "b16a30219756cf8150bf8f625b47937d41de8d05cf37b88933461a12300f7aa2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 'Register fit' limitation says the record is linked to REG-1cc2f949 (soil movement) and that no register entry covers soil-remediation duties, but regulatoryIds names REG-13bb05c1 (Flanders soil investigation and remediation duties), whose scope covers arts. 9-23 and 153-155. The register link fits; the note is stale and contradicts the record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Register fit' limitation with: 'Register fit: REG-13bb05c1 (Flanders soil investigation and remediation duties) owns these duties; REG-1cc2f949 owns soil movement.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-da6c82f9-9a21-4419-bb85-14a427d6982b": "563b45f6f2cbb44a2c885f79fd250458e7355f206ab161c4c4ca3beedb00272d"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act(s) behind the future versions (Codex 1429109-1429135)"
+      ],
+      "attestation": {
+        "propositionSha256": "b16a30219756cf8150bf8f625b47937d41de8d05cf37b88933461a12300f7aa2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision in force by archived Codex metadata, applicable to a construction company in Flanders as operator, user or owner of its yard, depot or land, with the contractor-on-client-land question kept unknown.",
+        "blind": true
+      },
+      "notes": "Evidence, actor, conditions, exceptions, timing and versions checked against cited and neighbouring passages; only MINOR findings open."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 45.7,
+      "detail": "run once by the orchestrator at 55bae39b4e8acacbc528ef7b2cad6a8165d0ceab for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.1,
+      "detail": "run once by the orchestrator at 55bae39b4e8acacbc528ef7b2cad6a8165d0ceab for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-b2ea670d-8a72-4d3e-9b01-fc6475a18e32",
+  "kind": "threshold",
+  "title": "Collective renewable main heating: covered energy demand",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-283d6d373497468c1cdc129b",
+      "versionId": "1454217",
+      "versionStart": "2022-09-10",
+      "versionEnd": "",
+      "quote": "§ 3. De volgende hernieuwbare energiesystemen komen in aanmerking als hoofdverwarming, als vermeld in artikel 4.1.16/1 van het Energiedecreet van 8 mei 2009, waarbij minstens 85 % van de bruto-energiebehoefte voor ruimteverwarming van elke woning, niet-residentieel gebouw of gebouweenheid wordt afgedekt:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-283d6d373497468c1cdc129b",
+      "versionId": "1454217",
+      "versionStart": "2022-09-10",
+      "versionEnd": "",
+      "quote": "1° een elektrische warmtepomp die dient voor de collectieve verwarming van meerdere woningen, niet-residentiële gebouwen of gebouweenheden;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-283d6d373497468c1cdc129b",
+      "versionId": "1454217",
+      "versionStart": "2022-09-10",
+      "versionEnd": "",
+      "quote": "2° een aansluiting op een systeem van externe warmtelevering waarvan de warmte minstens voor 45% uit hernieuwbare energiebronnen wordt geproduceerd;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-283d6d373497468c1cdc129b",
+      "versionId": "1454217",
+      "versionStart": "2022-09-10",
+      "versionEnd": "",
+      "quote": "3° een biomassaketel, een biomassakachel of een gebouwgebonden kwalitatieve WKK op biomassa voor verwarming die dienen voor de collectieve verwarming van meerdere woningen, niet-residentiële gebouwen of gebouweenheden."
+    }
+  ],
+  "actor": {
+    "text": "Developer or building client",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "action": {
+    "text": "Use one of the specified renewable systems covering at least 85% of gross space-heating demand for each unit/building",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "For main heating referred to in Energy Decree article 4.1.16/1.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "At least 85% coverage; external heat delivery option requires at least 45% renewable heat.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "limitations": [
+    "Archived article 3.1.62., publisher version 1454217; start metadata 2022-09-10T00:00:00, end metadata unknown. Dates are not a current applicability conclusion.",
+    "Proposed reading only. Independent review, operative dates, cross-references, implementing instruments and authentic publication must be checked before use as a rule.",
+    "Check the underlying decree, complete list of systems, and later amendments."
+  ],
+  "review": null
+}

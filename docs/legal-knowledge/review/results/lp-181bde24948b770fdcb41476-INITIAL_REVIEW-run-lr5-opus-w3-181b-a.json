@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-181bde24948b770fdcb41476",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-181b-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1d69acce052f6e38e4627fe563cc1c7e3ec144aa",
+  "startedAt": "2026-12-12T00:09:02Z",
+  "completedAt": "2026-12-12T00:11:32Z",
+  "assigned": [
+    "lk-35414f01-3fa6-4b7e-bb67-710d2a7fde95",
+    "lk-3541f087-b0df-4427-9c9e-23ee344c0a9c",
+    "lk-36891c3e-f9f7-4650-8d9c-f6363331326d",
+    "lk-38bf1383-40fd-48d2-89ca-ca93822eb336",
+    "lk-3aa330b5-4d8e-4113-8e71-8002a6cde90a",
+    "lk-3c89cc9a-931b-4e70-b92a-2d65bdb4a305",
+    "lk-3e19e1cd-1998-49cd-b88e-35180c95f2a8",
+    "lk-41a89bfb-b8d4-44e9-aaa6-38c0ddaa8ad1",
+    "lk-41f337d8-cbb9-4286-92f1-7dcf31a648d3",
+    "lk-42f4a2af-009f-456c-91d1-776784daf316"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-35414f01-3fa6-4b7e-bb67-710d2a7fde95",
+      "inputSha256": "a4d57ee34219f7920ac877477c06d22707f5d7ff53632b6e5a9bb5160e4403cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Scope limits of title 5 that bear on site use are not stated: art. III.5-2, § 1, 1° defines 'opslag' as keeping liquids in a quantity exceeding the daily (24 h) consumption, art. III.5-1 excludes transport vehicles, vehicle and engine fuel tanks, dispensers and quantities below 50 l / 500 l, art. III.5-3 excludes short-term transport-related storage, and art. III.5-5 allows ministerial derogations. The actor only alludes to the III.5-1 thresholds.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add to conditions/exceptions: storage means more than one day's (24 h) consumption (art. III.5-2, § 1, 1°); exclusions of art. III.5-1 (vehicles, fuel tanks, dispensers, below 50 l extremely/highly flammable or 500 l flammable) and art. III.5-3; possible ministerial derogation under art. III.5-5.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f11c4744fc8a013e256e654",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64660f9f1d31de2401c3984c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd37e80b00af98a8922414a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd59bfd155f475687292246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f458fdfc6a825c0309e84f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5050a705ffa9b1818c9f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6cec0089aedf9f6867cad53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex III.5-1 to the Code (not in the archived consolidation)",
+        "ARAB art. 52"
+      ],
+      "attestation": {
+        "propositionSha256": "a4d57ee34219f7920ac877477c06d22707f5d7ff53632b6e5a9bb5160e4403cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "Requirements match arts. III.5-6 to III.5-9, III.5-11, III.5-12 and III.5-14; door derogation correctly limited. Annex III.5-1 and ARAB art. 52 not archived. Cohesive storage regime for one actor and trigger; non-split justified."
+    },
+    {
+      "propositionId": "lk-3541f087-b0df-4427-9c9e-23ee344c0a9c",
+      "inputSha256": "2df8f6801356783bc18e28ad932a573f1eacd508c34f35fe1470bc9aa8447e61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9bc0a7bc684cb62744262ee8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895cfdfd4bddcf0c4ddbb37",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex to the royal decree of 23 October 2001 (labelling)"],
+      "attestation": {
+        "propositionSha256": "2df8f6801356783bc18e28ad932a573f1eacd508c34f35fe1470bc9aa8447e61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "§§ 1-2 of art. VI.3-38 as amended by RD 19 December 2025 (in force 22 December 2025) correctly rendered; § 3 risk-analysis measures and the 'subject to Book VI title 2' reservation (art. VI.3-3) are outside the record. Limit value itself (art. VI.3-2, 4° and 4/1°) not restated."
+    },
+    {
+      "propositionId": "lk-36891c3e-f9f7-4650-8d9c-f6363331326d",
+      "inputSha256": "ae824a4265cb7a7282cb01aecd46c9e90f7da60d8f1f953cb751047f6651f309",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. IV.4-4 (equipment for lifting or moving persons) is a distinct trigger and independently amendable consequence, recorded as a 'condition' of the load-lifting duties of arts. IV.4-1 to IV.4-3; its own trigger is stated in the text, so it is not misleading, but it would be cleaner as its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8", "e9", "e10", "e11", "e5"],
+          "proposedCorrection": "Optionally split art. IV.4-4 into its own obligation record with trigger 'equipment used to lift or move persons'.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bc6cfc7b20c43fa6aaeb7b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b01dbc72466e0215c7e63b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae824a4265cb7a7282cb01aecd46c9e90f7da60d8f1f953cb751047f6651f309",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "Content matches arts. IV.4-1 to IV.4-4; IV.4-1 and IV.4-3 correctly limited to fixed equipment."
+    },
+    {
+      "propositionId": "lk-38bf1383-40fd-48d2-89ca-ca93822eb336",
+      "inputSha256": "ac2d8c1b0964acc3397dd10b6107b9a40625e4882ae0743716937d51c4739363",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Title and action state that an approved laboratory's report is included, as if an approved laboratory were required. Art. VI.1-57, third paragraph, applies only 'wanneer voor de metingen een beroep wordt gedaan op een erkend laboratorium'; arts. VI.1-51 and VI.1-55 let the employer or prevention adviser sample and the employer's own laboratory analyse.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Make it conditional: where an approved laboratory is used for the measurements, its report forms an integral part of the employer's report; otherwise the employer bears responsibility for the whole report.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two distinct actors with independent duties: the employer's measurement report (art. VI.1-57) and the analysing laboratories' proficiency testing and invalidation regime (art. VI.1-58). The lab regime does not bind a construction employer as such.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Split into (a) employer obligation, art. VI.1-57, and (b) laboratory obligation, art. VI.1-58, with an edge between them.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Omitted: where analysis is outsourced, the external laboratory is responsible for the analysis report (art. VI.1-57, fifth paragraph); repeated measurements only after the laboratory shows it masters the technique, with assessment criteria set before the test (art. VI.1-58). Whether 'when TWW requests' qualifies all alternatives in VI.1-58 first paragraph is ambiguous; the title presents it as settled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add the external laboratory's responsibility for the analysis report and the precondition for repeating measurements; quote the TWW-request clause without resolving its scope.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2e09c14d418589d63bead2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-780769b1e5d947c074a3d446",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex VI.1-1, D to the Code", "NBN EN 689 (standard, not archived)"],
+      "attestation": {
+        "propositionSha256": "ac2d8c1b0964acc3397dd10b6107b9a40625e4882ae0743716937d51c4739363",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "Checked against arts. VI.1-51, VI.1-55 to VI.1-58. Annex VI.1-1 D and NBN EN 689 not read."
+    },
+    {
+      "propositionId": "lk-3aa330b5-4d8e-4113-8e71-8002a6cde90a",
+      "inputSha256": "a4bd6bc49890ecc5fcc66b24899104f79da8297ada73aa0d3a49fa2dbcafa55e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0cfb033a2a943dd25bc65242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f00369fc758545a996fb58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-886f669e1ea3c9ca43a50222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e43d17a8b51a33086212ed44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Optical radiation limit values (annexes to Book V title 6)"],
+      "attestation": {
+        "propositionSha256": "a4bd6bc49890ecc5fcc66b24899104f79da8297ada73aa0d3a49fa2dbcafa55e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "Matches arts. V.6-9 and V.6-10, including the written justification alternative and the action-plan trigger; welding correctly labelled as the researcher's example."
+    },
+    {
+      "propositionId": "lk-3c89cc9a-931b-4e70-b92a-2d65bdb4a305",
+      "inputSha256": "6d776adccb0a54392b4591448839d550aa3101b7ba7a17c6b3cc9d64d7230950",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The training/information duty (art. III.5-65, first paragraph) and the duty to communicate control results to the Committee (second paragraph) are independent obligations in a different chapter, but are recorded as 'conditions' of the maintenance duty of art. III.5-63. Read as prerequisites they invert the logic (maintenance would only apply if training is given). Three independently amendable consequences in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into: (a) art. III.5-63 maintenance and immediate remedy of risky defects; (b) art. III.5-65 first paragraph specific training and information, without prejudice to art. I.2-21; (c) art. III.5-65 second paragraph communication of title 5 control results to the Committee. Each keeps the title 5 scope (art. III.5-1 thresholds).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7438188123880ecdfee8a591",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5a08be3da453993f01f47ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74ec4a586110076767277c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8844868fe344cd7d92deda77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Code art. I.2-21 (not read in context; archived)"],
+      "attestation": {
+        "propositionSha256": "6d776adccb0a54392b4591448839d550aa3101b7ba7a17c6b3cc9d64d7230950",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "Wording of each duty is accurate; structure is the defect."
+    },
+    {
+      "propositionId": "lk-3e19e1cd-1998-49cd-b88e-35180c95f2a8",
+      "inputSha256": "f0ce4a6d86a77da2a9c8a466924a162a74c0840f586211c5d0ac6a6c7f59e087",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-076db34b10e8c097ef805278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207eb195b94268957796db7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380fb9e3f24742e7c2f9308f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2b9e6c44b5df1da858196e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0ce4a6d86a77da2a9c8a466924a162a74c0840f586211c5d0ac6a6c7f59e087",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "Art. VI.1-23 correctly rendered; VI.1-14 exception correctly applied (VI.1-23 sits in chapter V, arts. VI.1-21 ff.). Contest by Committee under VI.1-14 second paragraph (VI.1-18) not mentioned; not material."
+    },
+    {
+      "propositionId": "lk-41a89bfb-b8d4-44e9-aaa6-38c0ddaa8ad1",
+      "inputSha256": "883908e9f49f9fd37fc3036aa71f4fa29b958ef0e41fd15316581a35235788b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6b35d6ba6af79cf7f95cb9e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6df431e940c20909896319dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ARAB art. 453 (incl. 453.1 and 453.12), not archived"],
+      "attestation": {
+        "propositionSha256": "883908e9f49f9fd37fc3036aa71f4fa29b958ef0e41fd15316581a35235788b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "Faithful reference record; the recommendation is correctly kept non-binding. Content of ARAB art. 453 unknown, as stated."
+    },
+    {
+      "propositionId": "lk-41f337d8-cbb9-4286-92f1-7dcf31a648d3",
+      "inputSha256": "09761f4fa3950dd7b7ae6d4eea7743ab4a98f53773df361eb4573f6b29e326c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6df431e940c20909896319dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b34e1a24ce046dd0b2da04b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f53c5e648e403ad239fe2bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ARAB art. 267.2.1 and the inspection rules it triggers, not archived"],
+      "attestation": {
+        "propositionSha256": "09761f4fa3950dd7b7ae6d4eea7743ab4a98f53773df361eb4573f6b29e326c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "Quantities (half payload, 80 kg plus at least 40 kg per person) and IV.4-20 duties match. Prerequisite art. IV.4-18 (exceptional use only, listed equipment, risk analysis; construction machines forbidden) is a separate dependency worth linking."
+    },
+    {
+      "propositionId": "lk-42f4a2af-009f-456c-91d1-776784daf316",
+      "inputSha256": "06bafd9a0eb0a87dd32a10a392cdab3e6b35fee05611a71b9951c5f6e748a6e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0db78344cd48d482675443d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c857e00fa159099fc8fd3f76",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "06bafd9a0eb0a87dd32a10a392cdab3e6b35fee05611a71b9951c5f6e748a6e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III-IX duties of the Code on well-being at work bind every Belgian employer, including construction companies, when the stated trigger occurs.",
+        "blind": true
+      },
+      "notes": "Annex IX.1-2 points 1-4 and 6-8 correctly rendered, made mandatory by art. IX.1-9 last sentence. Point 5 (fixing on the inner side) and the equal-safety requirement for panels omitted; art. IV.5-2, § 4 also allows interruption at stairs access, not compared."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.8,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

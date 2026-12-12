@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7a95c5370c1fafa6fd55b338",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-rF5-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "340d4a77192aad24f09cda60d1ca127d90a1415f",
+  "startedAt": "2026-12-12T00:38:16Z",
+  "completedAt": "2026-12-12T00:41:10Z",
+  "assigned": ["lk-b087a8d6-ddc1-4e99-8dd7-4eb518529d22"],
+  "items": [
+    {
+      "propositionId": "lk-b087a8d6-ddc1-4e99-8dd7-4eb518529d22",
+      "inputSha256": "2981cdd8ce20ba6a6fa5dda227e9ab6e7c5f26cd05f748e954b984d7d478dae5",
+      "outputSha256": "811b741d6a26717bfbdea554dc6a8a198cb73400c90a5689a34fa18c0d1b9e1c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. VIII.2-5 items 1 and 2 have distinct triggers and distinct consequences: (1) an adapted health assessment by the occupational physician when the VIII.2-3 par. 2 survey or instrument shows possible health problems; (2) a special corrective device at the employer's cost when the ophthalmological examination requires it and a normal device does not allow screen work. The record joins them in one action, which is the compound pattern this LR5 split was meant to remove.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11", "e12", "e13", "e14"],
+          "proposedCorrection": "Split into two successors sharing the VIII.2-1 scope and the habitual-user condition: one for the adapted health assessment (trigger e10/e11), one for the special corrective device at the employer's cost (trigger e12, consequences e13/e14).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. VIII.2-5 (p-511390b734f4f1704d5754d1): 1° (survey/instrument of art. VIII.2-3, par. 2 shows possible health problems -> adapted health assessment by the occupational physician) and 2° (ophthalmological examination requires it and a normal device does not allow screen work -> special corrective device at the employer's cost) have different triggers and consequences. Split into lk-2806ae47-9e9f-4b92-9496-76f35b0217ea (1°) and lk-c757a9a7-dd4e-4286-97d0-94d069afc5dc (2°), each with the shared art. VIII.2-1 scope, exclusions and habitual-user condition, its own trigger only, and a SPLIT_FROM edge; original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-511390b734f4f1704d5754d1", "p-89e860f50072edaff5d037cc"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] The flat conditions array lists the survey trigger and the ophthalmological trigger side by side; read as cumulative conditions of the whole action they would wrongly require both triggers for either measure. The texts are self-labelled, so the defect disappears with the split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e12"],
+          "proposedCorrection": "Resolve through the split in f1, giving each successor only its own trigger.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Each successor carries only its own trigger, and its condition states that the other item's trigger does not apply.",
+          "resolutionEvidence": ["p-511390b734f4f1704d5754d1"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. VIII.2-5 1 (adapted health assessment triggered by the VIII.2-3 par. 2 survey) and 2 (special corrective device at employer's cost triggered by the ophthalmological examination) have different triggers and consequences; both are correctly conditioned, so this does not block.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e13"],
+          "proposedCorrection": "Optionally split points 1 and 2 into separate records, or add a limitation justifying the shared chapeau as the reason for keeping them together.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Resolved by the split described in f1.",
+          "resolutionEvidence": ["p-511390b734f4f1704d5754d1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89e860f50072edaff5d037cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-511390b734f4f1704d5754d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-291d6718ae798568b4910b4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be02572c2c98692724073dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-2806ae47-9e9f-4b92-9496-76f35b0217ea",
+        "lk-c757a9a7-dd4e-4286-97d0-94d069afc5dc"
+      ],
+      "notes": "Split into lk-2806ae47-9e9f-4b92-9496-76f35b0217ea (art. VIII.2-5, 1°, adapted health assessment; digest 6262b33abe1fa67ef2624e147f229ceaab38dce92596f3036d9a15b7781853fa) and lk-c757a9a7-dd4e-4286-97d0-94d069afc5dc (art. VIII.2-5, 2°, special corrective device at the employer's cost; digest 725c49b5913b86d3878d503e1d2a3f5a6a68524d98848754701d54e5e131c0d6); no duplicate record of either item exists and no edge elsewhere targets the original; original kept as history with lifecycle SPLIT."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6503 records, 479 edges: 0 error(s), 4 warning(s), 0 dependency cycle(s)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w3/stage-imp/run-lr5-opus-w3-rF5-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-36d12dd0cf726f83bfec7959",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-36d1",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "97ffda54d278627157346473c29b6ef1470b22b0",
+  "startedAt": "2026-12-10T20:13:16Z",
+  "completedAt": "2026-12-10T20:15:34Z",
+  "assigned": [
+    "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+    "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+    "lk-bb4dbc47-cd9d-4de1-9f38-05e5f9cf10f6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+      "inputSha256": "76f25f87153b7ec677dbe27eebb7949e5f5541fab437b89a6b1a142db38f4f7f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a, f1] Art. 35bis (neighbouring passage p-f054f14e2668d904a6111ea0, in force 17 August 2008) also excludes from pay for this Act the non-recurrent result-linked benefits under chapter II of the law of 21 December 2007 (and the 2008 law for autonomous public companies) up to the ceiling of art. 38, § 3novies, of the law of 29 June 1981. The proposition lists the exclusions as if complete and omits this one, which changes the pay on which compensation is computed for workers receiving such bonuses.",
+          "resolution": "RESOLVED",
+          "missingSource": "accidents-at-work-act-1971 p-f054f14e2668d904a6111ea0 (art. 35bis) not cited",
+          "proposedCorrection": "Add to /conditions/0 and the title: 'non-recurrent result-linked benefits (law of 21 December 2007, chapter II) up to the social-security ceiling of art. 38, § 3novies, of the law of 29 June 1981 (art. 35bis)', citing p-f054f14e2668d904a6111ea0; keep the limitation that royal decrees under art. 35 were not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 35bis as an exception with verbatim evidence; the ceiling amount is not in the archived text and is not stated.",
+          "resolutionEvidence": ["e14", "e15", "e16", "p-f054f14e2668d904a6111ea0"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a, f2] The title's list of exclusions omits the sales representative's eviction indemnity and amounts owed for the employer's breach of obligations, which the conditions include.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e13"],
+          "proposedCorrection": "Say 'excluding, among others, ...' or list all exclusions in the title.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b, f1] The next article, art. 35bis (law of 24 July 2008, in force 17 August 2008; passage p-f054f14e2668d904a6111ea0), also excludes from pay for this Act the non-recurring result-linked benefits granted under chapter II of the law of 21 December 2007 (and the public-enterprise scheme of the law of 24 July 2008), up to the ceiling of art. 38, § 3novies, of the law of 29 June 1981. The proposition and its title list the exclusions as if complete and omit this one, which construction employers commonly pay; it lowers the pay on which compensation is calculated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exclusion citing art. 35bis: 'Also not pay: non-recurring result-linked benefits granted under chapter II of the law of 21 December 2007 (or title XIII of the law of 24 July 2008), up to the ceiling of art. 38, § 3novies, of the law of 29 June 1981 (in force 17 August 2008).' Add it to the title or say the title's list is not complete.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 35bis as an exception with verbatim evidence; the ceiling amount is not in the archived text and is not stated.",
+          "resolutionEvidence": ["e14", "e15", "e16", "p-f054f14e2668d904a6111ea0"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b, f2] The title lists 'supplements to social security' as excluded without the carve-back 'met uitzondering van het aanvullend vakantiegeld' and omits the sales representative's eviction indemnity and indemnities for the employer's breach. The exclusions are filed as conditions rather than exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e11", "e13"],
+          "proposedCorrection": "Title: '... supplements to social security other than supplementary holiday pay, and other listed indemnities'. Move the exclusions from conditions to exceptions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e8dcc4b436c41b1f6d5b001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71f15286f7d35ade17e9733c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f054f14e2668d904a6111ea0",
+          "outcome": "BLOCKED",
+          "note": "Contains an exclusion (art. 35bis) the proposition omits; see f1"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "dce189aa17ea44a1a362a4f7c927d9c57a8b5fc41d27ffc80b3787e1db6091c7",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+      "inputSha256": "1fc861a1dbcf384371335ee7ebecf0b68fc11241320637cf7043289cfaa56331",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a, f1] Art. 37, d) (neighbouring passage p-572b3e6d637172146b905062, in force 27 January 2019) provides that art. 37bis does not apply to a victim who draws a Belgian or foreign retirement or survivor's pension at the time of the accident; art. 37 sets that victim's base wage instead. The proposition states the part-time rule without this exception, so for a part-time working pensioner it gives the wrong base wage.",
+          "resolution": "RESOLVED",
+          "missingSource": "accidents-at-work-act-1971 p-572b3e6d637172146b905062 (art. 37, d) not cited",
+          "proposedCorrection": "Add exception: 'Art. 37bis does not apply to a victim who draws a Belgian or foreign retirement or survivor's pension at the time of the accident (art. 37, d)); art. 37 applies instead', citing p-572b3e6d637172146b905062, and link to lk-d771d88f-8d08-40a7-8545-c030ef35749d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 37, d) exception with verbatim evidence. No EXCEPTION_TO relationship added: this record is the general rule; the exception is held in lk-d771d88f.",
+          "resolutionEvidence": ["e6", "e7", "e8", "p-572b3e6d637172146b905062"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a, f2] The limitation calls art. 37ter 'base-wage rules for permanent incapacity of part-time workers'; art. 37ter actually sets the base wage for temporary incapacity of at most thirty days (average daily wage times days of the normal schedule), 'without prejudice to' arts. 37, 37bis and 39. The art. 39 annual pay ceiling also applies and is not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Correct the limitation: 'Art. 37ter (incapacity of at most 30 days, without prejudice to art. 37bis) and the art. 39 ceiling were not assessed here.'",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation corrected: art. 37ter concerns temporary incapacity of at most thirty days."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b, f1] Art. 37, d) (law of 21 December 2018, in force 27 January 2019; passage p-572b3e6d637172146b905062, the preceding article) provides that art. 37bis does not apply when the victim draws a Belgian or foreign retirement or survivor's pension at the time of the accident. The proposition has no exceptions, so a working pensioner employed part-time would wrongly get the part-time base-wage rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add exception: 'Not applicable when the victim draws a Belgian or foreign retirement or survivor's pension at the time of the accident (art. 37, d), in force 27 January 2019); art. 37 then sets the base wage.' Add an EXCEPTION_TO relation from lk-d771d88f-8d08-40a7-8545-c030ef35749d.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 37, d) exception with verbatim evidence. No EXCEPTION_TO relationship added: this record is the general rule; the exception is held in lk-d771d88f.",
+          "resolutionEvidence": ["e6", "e7", "e8", "p-572b3e6d637172146b905062"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b, f2] The limitation calls art. 37ter a permanent-incapacity rule for part-time workers. Art. 37ter (in force 1 January 2003) sets the base wage for temporary incapacity of no more than thirty days from the average daily wage, without prejudice to arts. 37, 37bis and 39; it is relevant to this proposition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Limitation: 'Art. 37ter (temporary incapacity of at most thirty days, average daily wage, without prejudice to art. 37bis) and the art. 39 ceiling interact with this rule; art. 34 was not read.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Limitation corrected: art. 37ter concerns temporary incapacity of at most thirty days."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "BLOCKED",
+          "note": "Contains art. 37, d), an exception the proposition omits; see f1"
+        },
+        {
+          "passageId": "p-10d254e55053d7f9ac289109",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "7310f2568f59d40741493c32d1dc7ae0b1f5991fac79f9413629e8379e049d22",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-bb4dbc47-cd9d-4de1-9f38-05e5f9cf10f6",
+      "inputSha256": "fad09e887702803cabee90bbd4b51b506476d098abc4eee1374262f903b7939b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "[Opus a, f1] The only source is an FPS Employment FAQ answer, yet the proposition is of kind 'obligation', its action states an employer duty ('Treats the rest breaks ... as working time') and the Flie limitation turns it into a product rule ('must not be deducted as unpaid breaks'), while the limitations admit that no legal basis was read. That is guidance stated as an obligation. The binding text read elsewhere (Codex annex VI.3-4, point 3, as replaced by the RD of 19 December 2025: breaks are built in to avoid strain) requires breaks in the hermetic zone but says nothing on whether they are working time; the working-time definition of the Working Time Act was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "Working Time Act of 16 March 1971 (working-time definition) not read; Codex book VI title 3 respiratory-protection provisions not read for this proposition",
+          "proposedCorrection": "Change kind to 'reference'; reword action to 'FPS Employment states that rest breaks while wearing a full-face mask count as working time and that their frequency and length follow from the risk analysis'; reword the Flie limitation to 'Flie should not deduct such breaks as unpaid by default; the FPS position is guidance and its legal basis was not verified'; mention that annex VI.3-4, point 3 (lk-03ea1704-403a-4a01-a5a0-d98df80867da) is the binding break requirement for the hermetic zone.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Kind changed to reference; action reworded as FPS guidance; the Flie 'must' removed; Labour Act art. 19 quoted as context with no conclusion drawn.",
+          "resolutionEvidence": ["e1", "e4", "p-cc64248a0e5facaae025e8a0"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "[Opus b, f1] The only source is the FPS Employment FAQ (guidance). The proposition is typed 'obligation' with an employer action ('Treats the rest breaks ... as working time') and a Flie note that breaks 'must not be deducted as unpaid breaks', which presents the FAQ answer as a legal duty with pay consequences. Binding texts do not say it: annex VI.3-4 point 3 (lk-03ea1704) requires breaks in the hermetic zone but does not classify them; a search of the archived Codex found no provision making respirator breaks working time; working time is defined by art. 19 of the Labour Act of 16 March 1971 (time at the employer's disposal, passage p-cc64248a0e5facaae025e8a0), which the proposition does not cite. Whether such breaks are at the employer's disposal is an interpretation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change kind to 'reference' (guidance). Action: 'FPS Employment guidance states that rest breaks needed while wearing a full-face mask count as working time, with frequency and length set by the risk analysis.' Flie note: 'Per FPS guidance, do not deduct these breaks automatically as unpaid; the company decides with its advisor.' Name Labour Act art. 19 as the binding definition and annex VI.3-4 point 3 as the binding break duty in a hermetic zone.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Kind changed to reference; action reworded as FPS guidance; the Flie 'must' removed; Labour Act art. 19 quoted as context with no conclusion drawn.",
+          "resolutionEvidence": ["e1", "e4", "p-cc64248a0e5facaae025e8a0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Training and removal-technique FAQ answers"
+        },
+        {
+          "passageId": "p-459aa907fe6f9766ab7b8b13",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Contact points"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "outputSha256": "cc260051e095344fe01ee39dea7d234ae9b66c08c8decec201af48a821cadd61",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

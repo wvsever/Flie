@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-2b9a015a6c5f9100476f5c2b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-2b9a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9803062cda7273abc729ae8ee92ec8dc3f26a860",
+  "startedAt": "2026-12-10T20:27:19Z",
+  "completedAt": "2026-12-10T20:33:20Z",
+  "assigned": [
+    "lk-05fa116e-3194-4051-a634-b02ab553cb53",
+    "lk-2551526e-3b3f-4686-8dfe-486144fecdae",
+    "lk-79448326-cb1b-4a88-9693-aeafd60330cd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-05fa116e-3194-4051-a634-b02ab553cb53",
+      "inputSha256": "d015238eb91e50b3ddfaf3746000bf7397e0eea9a158ba6f76ea599186823cb4",
+      "outputSha256": "e24af94c154d379a252ad0423374b48a4831f7df5d8a71601ea8d8ef93f34fad",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a] One proposition bundles at least five independently triggered obligations of annex III part A: item 13 first aid (qualified first-aiders at all times and transport; rooms only where site size or nature of works requires; material where working conditions require), item 14 sanitary facilities (changing rooms only where special work clothing is worn, otherwise lockable storage; showers only where work or health requires, otherwise washbasins; toilets), item 15 rest rooms or accommodation (only where safety or health requires), item 16 rest for pregnant and breastfeeding workers, and items 18 b and c drinking water and meals. The other obligations are recorded under /conditions, which reads them as prerequisites of the first-aid duty in /action; the Boolean structure is therefore wrong and each item's own trigger is lost.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e13", "e14", "e8", "e10", "e11"],
+          "proposedCorrection": "Split into (a) item 13 first aid, actor the employer (item 13 a), with the room and material triggers as conditions, and (b) items 14 to 18 welfare facilities on site, each obligation stated as an action with its own trigger (special work clothing; nature of work or health; safety or health 'met name' because of work, number of workers or remoteness). Keep in both the art. 50 rule that annex III applies to contractors as far as no specific or stricter rules adopted under the Welfare Act exist.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into 11 atomic successors, one per annex III part A item with its own trigger (13 first aid; 14 a changing rooms and lockable storage; 14 b showers and washbasins; 14 c toilets; 15 a-c and e rest rooms; 15 d fixed accommodation; 16 pregnant and breastfeeding workers; 17 disabled workers; 18 a perimeter; 18 b drinking water; 18 c meals), each with SPLIT_FROM, its own quotes from the archived annex and the art. 50 subsidiarity exception. The original has lifecycle SPLIT with successorIds; its stale review is set to null.",
+          "resolutionEvidence": [
+            "p-8c2eb12451fe3457205a30cb",
+            "p-1a299f10fdf08b88d0bd075a",
+            "p-1acbc3dbaac192f185b169d8",
+            "p-4bf56afcac5089d123a6d1d7",
+            "p-6fa04e9e4ef69b239f221ec0",
+            "p-fa36f16447307b86d6f1f33a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a] The title claims items 13 to 18 but the proposition leaves out item 17 (account taken of disabled workers), item 18 a (site surroundings and perimeter marked and fenced so they are clearly visible, passage p-4bf56afcac5089d123a6d1d7), separate or separately used facilities for men and women (14 a 3, 14 b 1, 14 c), 15 d (fixed accommodation) and 15 e (non-smokers). In 15 a the reasons are introduced by 'met name' (in particular); the third condition turns them into a closed list.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Either cover items 17 and 18 a in the welfare-facilities successor or narrow the title to the items actually stated; render 15 a as 'in particular because of'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Items 17 and 18 a, the separation of men and women (14 a 3, 14 b 1, 14 b 3, 14 c), 15 d and 15 e and the meal-preparation facilities are now stated in the successors; 15 a is rendered with 'in particular' and says the reasons are not a closed list.",
+          "resolutionEvidence": [
+            "p-4bf56afcac5089d123a6d1d7",
+            "p-6fa04e9e4ef69b239f221ec0",
+            "p-1acbc3dbaac192f185b169d8"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e6", "e7", "e8", "e10", "e11", "e14"],
+          "explanation": "[Opus b] The record bundles independently amendable annex III part A items with different triggers: item 13 (first aid; site size or nature of works), item 14 (changing rooms where special work clothing is worn, lockers otherwise; showers where the work or health requires, washbasins otherwise; toilets), items 15 and 16 (rest rooms or accommodation where safety or health requires because of the work, number of workers or remoteness; pregnant and breastfeeding workers) and item 18 b and c (drinking water, meals). The action covers only the first-aid duty and the conditions array states the other duties as if they were prerequisites of it, which misstates the logic (they are separate obligations, not conditions).",
+          "proposedCorrection": "Split into at least four propositions: (a) item 13 first aid (13 a to d, including the displayed address and phone number of the local first-aid post); (b) item 14 changing rooms, lockable storage, showers or washbasins and toilets, including separate facilities or separate use for men and women (14 a 3°, 14 b 1° second paragraph, 14 c second paragraph); (c) items 15 and 16 rest rooms, accommodation and rest for pregnant and breastfeeding workers; (d) item 18 b and c drinking water and meal facilities (eating, and preparing where needed). Keep the art. 50 subsidiarity clause in each.",
+          "resolutionNote": "Split into 11 atomic successors, one per annex III part A item with its own trigger (13 first aid; 14 a changing rooms and lockable storage; 14 b showers and washbasins; 14 c toilets; 15 a-c and e rest rooms; 15 d fixed accommodation; 16 pregnant and breastfeeding workers; 17 disabled workers; 18 a perimeter; 18 b drinking water; 18 c meals), each with SPLIT_FROM, its own quotes from the archived annex and the art. 50 subsidiarity exception. The original has lifecycle SPLIT with successorIds; its stale review is set to null.",
+          "resolutionEvidence": [
+            "p-8c2eb12451fe3457205a30cb",
+            "p-1a299f10fdf08b88d0bd075a",
+            "p-1acbc3dbaac192f185b169d8",
+            "p-4bf56afcac5089d123a6d1d7",
+            "p-6fa04e9e4ef69b239f221ec0",
+            "p-fa36f16447307b86d6f1f33a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "explanation": "[Opus b] The title announces items 13 to 18 but item 17 (layout adapted to disabled workers) and item 18 a (marking and fencing of the site surroundings and perimeter) are not covered, and the separation of facilities for men and women and the meal-preparation facilities of 18 c (second dash) are omitted.",
+          "proposedCorrection": "Either cover items 17 and 18 a in the successor propositions or narrow the title to the items actually covered.",
+          "resolutionNote": "Items 17 and 18 a, the separation of men and women (14 a 3, 14 b 1, 14 b 3, 14 c), 15 d and 15 e and the meal-preparation facilities are now stated in the successors; 15 a is rendered with 'in particular' and says the reasons are not a closed list.",
+          "resolutionEvidence": [
+            "p-4bf56afcac5089d123a6d1d7",
+            "p-6fa04e9e4ef69b239f221ec0",
+            "p-1acbc3dbaac192f185b169d8"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16"],
+          "explanation": "[Opus b] Art. 50, last paragraph, makes contractors apply annex III only to the extent no specific or stricter provisions adopted under the Welfare Act exist. This subsidiarity rule is mentioned in the limitations only; the exceptions array is empty.",
+          "proposedCorrection": "Add an exception: annex III applies only where no specific or stricter rules adopted under the Act of 4 August 1996 exist (art. 50, last paragraph, e16); name the Codex first-aid and workplace rules as unread.",
+          "resolutionNote": "Each successor carries an exception stating that annex III applies only where no specific or stricter provisions adopted in execution of the Welfare Act exist (art. 50, last paragraph); the unread Codex rules are named as unknown.",
+          "resolutionEvidence": ["p-fa36f16447307b86d6f1f33a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8056ac40b95752eb359bcd1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c2eb12451fe3457205a30cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a299f10fdf08b88d0bd075a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1acbc3dbaac192f185b169d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bf56afcac5089d123a6d1d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fa04e9e4ef69b239f221ec0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01f5bedfc59dda7a7a2c1483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 Book I title 5 (first aid, number of trained first-aiders) and Book III (workplaces, sanitary facilities): not read for this proposition; they may hold the 'specific or stricter' rules art. 50 defers to",
+        "wellbeing-at-work-code-2017 (Codex rules on first aid and workplaces that may prevail under art. 50, last paragraph; not read)",
+        "Consolidated text of the royal decree of 25 January 2001 after the archived copy of 18 April 2023 (later amendments and force on the review date not checked)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10.",
+      "successorIds": [
+        "lk-4d3f747c-a7b6-46cc-a868-2d5ffe4fedb8",
+        "lk-3932c7a5-d9c7-4c44-833d-94abe386af3b",
+        "lk-efb7fc26-3823-407e-8222-68619dcf73b5",
+        "lk-92450aa4-8507-4947-b844-562054873c27",
+        "lk-1a51d9e2-a924-4674-b52f-c5aa91d724a1",
+        "lk-c5d3d875-4102-4a46-9868-7628e0c4c1b0",
+        "lk-12c0618a-796c-41e1-ab13-be9ff7674e12",
+        "lk-6414e384-75f4-46dc-bf49-b9036741f44e",
+        "lk-bf478044-7b14-4bab-8cff-9b3541f0a269",
+        "lk-4db25594-f48c-46e9-9f8c-860c2d7d34ed",
+        "lk-d9ff6e24-f63a-4850-932c-370ca3669a23"
+      ]
+    },
+    {
+      "propositionId": "lk-2551526e-3b3f-4686-8dfe-486144fecdae",
+      "inputSha256": "f073a7897609f506b0ed98429a12abb519c9ad3494ece71a59df50a8a93cab0a",
+      "outputSha256": "f6c59f64f3061c8febef0d0f370d2485392c259a731afc7ea360051d1cb77d43",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a] The summary says article 31ter 'requires the presence of every natural person on a temporary or mobile construction site to be registered'. Article 31ter refers to the persons of article 31bis § 1, and article 31bis § 2 limits the whole section (arts. 31bis to 31septies) to temporary or mobile sites, defined there as places where works of art. 30bis § 1, 1°, a) of the Act of 27 June 1969 are carried out, whose total amount excluding VAT is equal to or more than EUR 500,000 (consolidated text, amount set by royal decree of 15 February 2016; the King may change it). Items 9° to 11° of art. 132 therefore only bite on sites within that scope, while items 1° to 8° and 12° do not depend on it. As written, a reader would apply the registration duty and its sanction to every site.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e21"],
+          "proposedCorrection": "Add to the first condition, citing passage p-d03fc06e3dd6188a0260f476 (art. 31bis): the registration provisions apply only to the persons listed in art. 31bis § 1 and to sites where art. 30bis works are carried out with a total amount excluding VAT of EUR 500,000 or more (art. 31bis § 2, amount changeable by the King); state that this limit concerns items 9° to 11° only.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Added a scope condition and a quantity with verbatim evidence e40 to e46 from the archived Welfare Act art. 31bis (persons of § 1, EUR 500,000 excluding VAT per site under § 2, site by reference to art. 30bis, the King may change the amount, the contractor making the art. 30bis declaration equated with the execution management); the first condition now refers to the persons of art. 31bis § 1 and the limitation that said the scope was not re-read was updated. Items 1° to 8° and 12° are stated as independent of it.",
+          "resolutionEvidence": [
+            "p-d03fc06e3dd6188a0260f476",
+            "e40",
+            "e41",
+            "e42",
+            "e43",
+            "e44",
+            "e45",
+            "e46"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a] The summary says article 31sexies 'obliges each person to register on arrival'. That is art. 31sexies § 1, which items 9° to 11° do not cite (they cite § 2 and § 3); an individual's failure to register is sanctioned separately at level 1 under art. 132/1. Read as written, the condition suggests art. 132 punishes the individual registration failure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e25"],
+          "proposedCorrection": "State that items 9° to 11° cover art. 31sexies § 2 (supply of the registration means) and § 3, and that the duty of each person in § 1 is sanctioned by art. 132/1 (lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8), not by art. 132.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e21"],
+          "explanation": "[Opus b] The first condition says art. 31ter requires the presence of 'every natural person on a temporary or mobile construction site' to be registered. Art. 31bis (context passage p-d03fc06e3dd6188a0260f476) limits the whole section (arts. 31bis to 31septies) to the persons listed in its § 1 and, by § 2, to temporary or mobile sites where works with a total amount excluding VAT of EUR 500,000 or more are carried out (amount set by the royal decree of 15 February 2016, in force 1 March 2016), with 'site' defined as a place where works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 are performed; art. 31ter itself refers to the persons 'zoals bepaald in artikel 31bis, § 1, eerste lid'. Art. 31bis, § 1, last paragraph, also equates the contractor who must make the art. 30bis declaration with the execution management, which decides who bears item 9°. Without these limits items 9° to 11° read as applying to every site. The Programme Act of 30 May 2026 (arts. 124 to 128) does not amend art. 31bis.",
+          "proposedCorrection": "Add evidence from welfare-act-1996 p-d03fc06e3dd6188a0260f476 and state in the first condition: the registration provisions sanctioned by items 9° to 11° apply only to the persons listed in art. 31bis, § 1 and to sites with works of EUR 500,000 or more excluding VAT (site as defined by reference to art. 30bis, § 1, 1°, a) of the Act of 27 June 1969); the contractor obliged to make the art. 30bis declaration is equated with the execution management for this section. Remove the limitation sentence saying the scope and threshold of art. 31bis were not re-read.",
+          "resolutionNote": "Added a scope condition and a quantity with verbatim evidence e40 to e46 from the archived Welfare Act art. 31bis (persons of § 1, EUR 500,000 excluding VAT per site under § 2, site by reference to art. 30bis, the King may change the amount, the contractor making the art. 30bis declaration equated with the execution management); the first condition now refers to the persons of art. 31bis § 1 and the limitation that said the scope was not re-read was updated. Items 1° to 8° and 12° are stated as independent of it.",
+          "resolutionEvidence": [
+            "p-d03fc06e3dd6188a0260f476",
+            "e40",
+            "e41",
+            "e42",
+            "e43",
+            "e44",
+            "e45",
+            "e46"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e25"],
+          "explanation": "[Opus b] The summary of art. 31sexies leads with each person's duty to register on arrival (§ 1), but items 9° to 11° refer only to § 2 (and § 3); the personal registration duty of § 1 is sanctioned by art. 132/1 (level 1), not by art. 132. The new third paragraph of art. 31quinquies (from 1 January 2027, measures so that each person can register before entering or leaving) is also not mentioned although item 10° covers art. 31quinquies as a whole.",
+          "proposedCorrection": "Say that art. 31sexies, § 1 (personal registration) falls under art. 132/1 and that items 10° and 11° cover § 2 (supply of the registration means) and § 3; add the 2027 third paragraph of art. 31quinquies to the summary."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66c5e3de4728d1292c11773a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621a99075fc591780ef6e9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d77c0e52bdc7abce03cc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c642a0746a68a49f06dbb14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-003709fc1eb89b6a2cc393ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a50aa47a73d628a4081a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7afb3b54ec56f29da1ac85f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce0ffc083ee50d5236494c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47238a5ef17df6a6de24514b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c7af8b7b9eb5b1af06f69c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette originals of the Programme Act of 30 May 2026 and the royal decree of 16 September 2026 (dates taken from Justel and the archived texts)",
+        "Belgian Official Gazette originals of the Programme Act of 30 May 2026 and the royal decree of 16 September 2026 (Justel texts only)",
+        "Text of Welfare Act art. 31sexies, § 3 before its repeal on 1 January 2027 (not shown in the saved consolidation)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10."
+    },
+    {
+      "propositionId": "lk-79448326-cb1b-4a88-9693-aeafd60330cd",
+      "inputSha256": "2b21aca5f8956d383e31fceaa1efd8b3bfb73123d89acc29dc13ae3e8b0eef8e",
+      "outputSha256": "100a1cdd4e32e8d6fcaac4a9312ed3e603e5f19ca51953cbf1cbb1059c1c93db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a] The exceptions array is empty and the title states the duty for every contractor and its workers without qualification. In the same article, art. 50bis § 2 presumes workers have the training if they hold a certificate showing they acquired the § 1 knowledge through another training, or show at least five years' experience on temporary or mobile sites in the last ten years; art. 50quinquies, second paragraph, lets a joint-committee collective agreement set exemptions; art. 50septies lifts the duties of art. 50bis §§ 1 to 3 for EU-established employers and self-employed persons who show comparable conditions; art. 50ter keeps stricter sector or company rules. The record only mentions § 2 in the transitional timing claim and points to other propositions in the limitations, with no EXCEPTION_TO edge (dependencyDigests is empty). For a construction company most experienced workers fall under the presumption, so the unqualified duty is materially overstated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e14"],
+          "proposedCorrection": "Add exceptions citing passage p-919cede66e6cf5a677f21423 (art. 50bis § 2, 1° and 2°), p-b2a40388aa5d26d62593c74e (art. 50quinquies, CAO exemption) and p-7aa60028a47ea8f1f503c0e7 (art. 50septies), or add EXCEPTION_TO edges to lk-37518647-2a52-40ba-ba69-2285aa2341df and lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01; qualify the title with 'unless a presumption of § 2 or an exemption applies'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added three exceptions with verbatim evidence e16 to e24: the presumptions of art. 50bis § 2 (certificate of another training; five years in the last ten), the collective-agreement exemption of art. 50quinquies second paragraph and the EU exemption of art. 50septies; the title is qualified. No relationship edges were added because the related records lk-37518647 and lk-b7ccb7bb are outside this assignment.",
+          "resolutionEvidence": [
+            "p-919cede66e6cf5a677f21423",
+            "p-b2a40388aa5d26d62593c74e",
+            "p-7aa60028a47ea8f1f503c0e7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "explanation": "[Opus b] The exceptions array is empty and the title states an unconditional duty, but the decree itself qualifies it: art. 50bis, § 2 (context passage p-919cede66e6cf5a677f21423) presumes the training held by a worker who has a certificate of another training giving the § 1 knowledge, or can show at least five years' experience on temporary or mobile sites in the last ten years; art. 50quinquies, second paragraph lets a sector collective agreement exempt workers who acquired the knowledge otherwise; art. 50septies disapplies §§ 1 to 3 for employers established in another EU member state who show comparable conditions. These decide whether the duty applies to a given worker; they are only pointed to in the limitations and the record has no EXCEPTION_TO relationships. The transitional claim already cites the § 2 presumption, so the omission is inconsistent within the record.",
+          "proposedCorrection": "Add exceptions with evidence: the § 2 presumptions (p-919cede66e6cf5a677f21423), the collective-agreement exemption of art. 50quinquies, second paragraph (p-b2a40388aa5d26d62593c74e) and the EU-establishment exemption of art. 50septies (p-7aa60028a47ea8f1f503c0e7); or add EXCEPTION_TO relationships from lk-37518647-2a52-40ba-ba69-2285aa2341df and lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01. Qualify the title ('unless a presumption or exemption applies').",
+          "resolutionNote": "Added three exceptions with verbatim evidence e16 to e24: the presumptions of art. 50bis § 2 (certificate of another training; five years in the last ten), the collective-agreement exemption of art. 50quinquies second paragraph and the EU exemption of art. 50septies; the title is qualified. No relationship edges were added because the related records lk-37518647 and lk-b7ccb7bb are outside this assignment.",
+          "resolutionEvidence": [
+            "p-919cede66e6cf5a677f21423",
+            "p-b2a40388aa5d26d62593c74e",
+            "p-7aa60028a47ea8f1f503c0e7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "explanation": "[Opus b] The title cites § 3 but the record does not state its second paragraph: the training is repeated at regular intervals unless the employer shows that knowledge stays current through regular or continuous training, information and practical experience. It is only pointed to (lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9).",
+          "proposedCorrection": "Either state the repetition rule with evidence from p-c991d05c6ff8dd53b9f60246 or write '§ 3, first paragraph' in the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17981b81b30bf843149fd866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e85d29c6509aec8fa7b764b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38bab1a3964dfea31305d6ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5a6c84f64cf9fc0b196f58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1e84b8714e043461d9307fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fe996fac710615354b96193",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070ee5fd3b249d801c1a803e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-basic-safety-cao-binding-2023-02-17 (PC 124 basic safety training CAO): not read; sector rules may be stricter under art. 50ter or set exemptions under art. 50quinquies",
+        "Consolidated text of the royal decree of 25 January 2001 after the archived copy of 18 April 2023 (later amendments and force on the review date not checked)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -2,307 +2,286 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-7e26314dc2f587c06d9db651`
+Batch identity: `rb-7367324d115f14f984a09667`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-816c50d63172dfdece41993e9c3df6d1
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+## rq-c64ee023316c835a277a69c4c138e80a
+
+- Source: [gazette-2025-04-29-codt-r-iv-1-1](../generated/sources/gazette-2025-04-29-codt-r-iv-1-1.md)
+- Archived SHA-256: `fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 39
+- Passages: 20; candidate signals: 63
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c387356c0c7ff835bc958666`
-- `p-4bf3b5a5ab08ff3195a6f141`
-- `p-1dfb05b9d6901aeac6ccbb7a`
-- `p-a97a797ad9b4de18864f3f06`
-- `p-2312b5c4f56211d48d817515`
-- `p-c568ebabe89c7b8a7b5118f0`
-- `p-dbd6932a9b57f52753c0be8d`
-- `p-bc09bf145a0ff2893c8ae968`
-- `p-2676496941b9a3d56160f156`
-- `p-fa95f33a070f380e4ed69e24`
-- `p-fd86fb5c9b83c411f92cdd38`
-- `p-47d3dd8c98a63360e4bba83b`
-- `p-fe7b8d44fa2cfa8344e9b89c`
-- `p-c53bd63185cbf45b6b84b20b`
-- `p-5b47b27ed0d27e5284536f9d`
-- `p-74e9e8b777383a4e838dd80f`
-- `p-86af222ce7e11f271dd68b32`
-- `p-73e8ca17715ece8f9dcb2d79`
-- `p-848f2897e4181d2a08d1fdf3`
-- `p-88ee4109a5e6ee2dfa4e968c`
+- `p-142d9c961aeda352c561e1e6`
+- `p-5ef0d635cdbdda6535a717d4`
+- `p-46643226ec15b688800f5b84`
+- `p-5930d1e484bc8133baf5df3d`
+- `p-dd803737f03d78d0af0eeeac`
+- `p-6e59b491739e009313563c80`
+- `p-73e15079caff83dce74e618e`
+- `p-c45b65ed73fb309da579b3ed`
+- `p-0adc5f23a78a46412ec7af6e`
+- `p-acc82e54e9c04660efec7d87`
+- `p-1bcb06085f1a067f9a812bb0`
+- `p-9520dcad5708acaf472ae539`
+- `p-423f4b404bd79f833b2d933c`
+- `p-e3430c6d292a8ddb88f502c7`
+- `p-7f198dea55d67b69df47368a`
+- `p-dde3a9452c903425fb977d3f`
+- `p-674bf925912c13c21c543d18`
+- `p-f1eadbceac2d15605c9c1edb`
+- `p-abb92ab76987357bc082d344`
+- `p-996fc0acdfbf2500e6cf1649`
 
-## rq-806ec8280f08f6af64ddc58353507f7e
+## rq-a4a55ecfd92f2f537c0b0a41262a27a9
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [gazette-2025-04-29-codt-r-iv-1-1](../generated/sources/gazette-2025-04-29-codt-r-iv-1-1.md)
+- Archived SHA-256: `fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
+- Passages: 20; candidate signals: 33
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-575f2e2bf186050d18f55779`
-- `p-5629f40fe8483e2873bf08fe`
-- `p-c41eab473b5b306f122b4330`
-- `p-ddc2ba709f429483280a72c4`
-- `p-3a1d8154928532a5beff0912`
-- `p-f4655a331c9706d5497f381e`
-- `p-2f3cf7a65a691c3402f999da`
-- `p-23188aa46b3355190fdeb038`
-- `p-caaea58968d0d2195eac1561`
-- `p-4c3749d0c901ed5d8b91f448`
-- `p-7603b4e5474c538a603a57fe`
-- `p-7e913a66285dcf5fe888f538`
-- `p-9b335864a127a6d1fb975b09`
-- `p-fe776ec56f50ae72eb50da53`
-- `p-56d1a4b1bc479fee7993f86e`
-- `p-7dd5aa7f7ed401a3e98a0c3a`
-- `p-f049916b3affe619d23d7586`
-- `p-68057aff10869ef82572f5be`
-- `p-efe4a55e0569a28a7524854c`
-- `p-605ade538bc3eed6f942a3fc`
+- `p-9c76c90a7138731dc3c04d4c`
+- `p-47645441894672bd3475782f`
+- `p-1cd321de39cc58aa39794f5a`
+- `p-2f6f2e98f07ea7f5bcb8ad15`
+- `p-041663364cf4afa9b8eb4438`
+- `p-b7ecb2cde4010d62914cc514`
+- `p-855c0aad0907437aa3e82d77`
+- `p-fc8b31189201c5e73fca93c2`
+- `p-8332a0cf044b5ef7ece50952`
+- `p-5287ebfe0e5956e9e21e59f2`
+- `p-289241936e6e66b82946f55d`
+- `p-35b2d58066ba93641597a03f`
+- `p-1f5b00cd719bcdd9a634378a`
+- `p-dfedf6ca9291f66eac12e14f`
+- `p-b1df4cca3f07deb47cef960a`
+- `p-0306f1517bee3357a2568eb3`
+- `p-eba52da6783fcb9f574f9560`
+- `p-f27cd1a86d64ea8104aefddc`
+- `p-bc21d7d30e29730c4a2d082c`
+- `p-fe1f6f7c74d7d7717486c27d`
 
-## rq-870352dc074fa96cb50d59d4bebb553a
+## rq-ba506b3843f92154c4409312ee082576
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [gazette-2025-04-29-codt-r-iv-1-1](../generated/sources/gazette-2025-04-29-codt-r-iv-1-1.md)
+- Archived SHA-256: `fed08797bf63b2667f85ffed3c828e9c35fc703df7f89aae4c3fba767236cb66`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
+- Passages: 11; candidate signals: 15
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a3c7207096e8ca9547a3a575`
-- `p-d4bc84b976ff379648ca2089`
-- `p-a646f04f471ed2ced14b17fc`
-- `p-599d20c914f9df30933eb094`
-- `p-1ec92e897360889185709ee9`
-- `p-df9e975e44bd4a1140230e90`
-- `p-7c12bc8a9e0ba181431c1522`
-- `p-1b3492813ecc9bd02b233e3f`
-- `p-cf33a8259c29518fefc3b345`
-- `p-a0ad8f5697dd40d4fce2045a`
-- `p-1104989a7cbaa0ceb831b6ef`
-- `p-8deb80c868be9f9e82282569`
-- `p-164d34b2d38ab3bf2a6a414b`
-- `p-741853b34797c5558ea34669`
-- `p-77daddd47e89357eb873fd74`
-- `p-0efffe72059a1fab76b677bd`
-- `p-2936ee077e773ad366f800ef`
-- `p-b490f87c01f58341a0b705a9`
-- `p-d326a45f6c4abde767ea5eb6`
-- `p-587c70592c3ea62f670d768c`
+- `p-57434ab13dda8adebd732259`
+- `p-4dc05278bb7b5a1a8a55273d`
+- `p-e513f1e0bd1203690dd77bb6`
+- `p-3bee66aff778226c5508c8c6`
+- `p-aaf59b1d4d6e648e69968ebb`
+- `p-18054d92e3243909c69d02a1`
+- `p-393401694d5fe613d691faee`
+- `p-a2964bb150d4bdf7c55013b1`
+- `p-1ea257755badb8e1fd0a3b5f`
+- `p-72761f694c9f86a6dc895cad`
+- `p-a8a51bdde61a6d6fa24af617`
 
-## rq-f34df1f5740212a6746eddc2883bd049
+## rq-017e9bff6903dd88063144c2c7e6aba9
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ada0d85bd9c894470f156fe2`
-- `p-9a4c8cafe21d636712f2788c`
-- `p-fc4fb01f29c90319c50935c4`
-- `p-cccf59795aba15c61746129f`
-- `p-934a3d98aa1f0ebe957ccaff`
-- `p-1054aae2b4bd744528831223`
-- `p-57b0d4d4157162c0c3cbbb24`
-- `p-e123974982374c0ea181af8d`
-- `p-8599c7d70421c7d1bef16c01`
-- `p-0b2aadfc2b458a5bd8dbd384`
-- `p-979223ca757177a52820d1d2`
-- `p-814574f54593a52254b3c360`
-- `p-292ce19acd5cd288ddaf1f3b`
-- `p-528d0b2045f79658e519a259`
-- `p-080bfe5d5561dd63a7104d8e`
-- `p-b7ea3f7df8b65fd48581e85b`
-- `p-b26ee2f13237428cbb3bc235`
-- `p-7dcf95969f68b56caaf0f8d0`
-- `p-f83570e48e24519b97fc0c0e`
-- `p-7cefab9a225d3191cdfe4826`
+- `p-cf705c268d660886c8e1485c`
+- `p-9b63a64bd5600c5cd2339fdb`
+- `p-9b2daa8909d0d0206845dcce`
+- `p-59933c3efc0163e0b8d670f9`
+- `p-ce41af3e2b27d8346e58beb7`
+- `p-cb6165c15733c845d4eeba98`
+- `p-ecad2a5858e841e346ce3007`
+- `p-65f6ae42c1a5459a94b24f6d`
+- `p-3a4e44136c9132671d9260ef`
+- `p-8c552c5fa2eee11962b43970`
+- `p-2991e055f042e44cd9ad8b04`
+- `p-2c290953c0896e2cf6b14baa`
+- `p-7345555d9797442e4b49f792`
+- `p-efd06dcc4cbc499efed29d28`
+- `p-5aac058d0cc52f30053260ce`
+- `p-df6bb89243f4a4074e142035`
+- `p-42369a4f8e86a9e020b850ce`
+- `p-b1d0f244996a2d4fedc129fe`
+- `p-1448066f82563e5b2f8ef1e2`
+- `p-7ec4eefc8bf61eca0ce30a7a`
 
-## rq-51479889811444289c8a2d29b6159e12
+## rq-fe9ecb255f80e8a48299152a599ec6b3
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5bb754ac3f4b194bdb74a5a5`
-- `p-40c68aff2b8d81cb2c1407ab`
-- `p-a45f30e899b7009a64b5439f`
-- `p-d4472a81cd6f482bc4426fad`
-- `p-f7db666b9a75993625f1effe`
-- `p-0e9385ab4363c6977d098539`
-- `p-d9da275844901090f24cd27e`
-- `p-73cfadb328ad04b4158041a0`
-- `p-5403b9a6280375c1bd0add74`
-- `p-a54b4040ec457df1acb1a890`
-- `p-fdabb4322c07907406aae1d7`
-- `p-d0e094e88a1bec569745c046`
-- `p-72347a0eba9851dc2c6dab4f`
-- `p-34c47a1ab59806b23be22ab0`
-- `p-fe3df0f321139ba88fdc906c`
-- `p-5536009fbe5b5350da2b157d`
-- `p-0e4fc1e42f22b2f28b393042`
-- `p-7d06fef35e562fdcf0c6711a`
-- `p-975c1e6779594f6d080d55e7`
-- `p-5a0852ff14daf568e63e0c1b`
+- `p-85e806d1275364f7e8b7d7ce`
+- `p-97f3ab9767945c79309f10b0`
+- `p-e959edfc342ccef75b3f1382`
+- `p-e671983a7b128e22c0518938`
+- `p-9b4ae511783cbb80e75f73ce`
+- `p-7982727f9374f1d4b0e5e8e3`
+- `p-60a2d74c9d0f6f53ce9e71c1`
+- `p-1f6f75af2347cef995d9082b`
+- `p-4c66fe7551652431075df8bb`
+- `p-4b8476e41fec178653b3b24c`
+- `p-e96f0d099cdc45552a6b239d`
+- `p-6544acf26ffe03e4c60a8fc1`
+- `p-4bfeb3a466973bbe9eb36e02`
+- `p-7e6951947cef15367720b5ff`
+- `p-a5c8149fab3aff45b9b63fcd`
+- `p-d6154da2c40b8244e3154320`
+- `p-ebd7ed41cd81d9de0cff80b8`
+- `p-ddb16e8103e4ed0eec6402ab`
+- `p-483c55bdecebcea0fcb1d29c`
+- `p-a950535cfbabe151a6a423c6`
 
-## rq-4aaf46e7462074bc3571476862c04e92
+## rq-62801be406437cccb3b6d7235cff6fc8
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4a16b3d7ef432bbf7c5d31f2`
-- `p-7e5e295e69f8604d06978951`
-- `p-e1fdb8648d43005aefa4b8c1`
-- `p-ac363ed9af0e03996bd29793`
-- `p-9ef0043927d3f7c727093a05`
-- `p-af1e4ee61fa5e68faa6b8c3c`
-- `p-7f003f96fa06c91b4fe3b5af`
-- `p-ac115d41304d1968188dac31`
-- `p-3d2df9bee1836c3843f1b949`
-- `p-fd534abc4926ca97eb64c31a`
-- `p-876d8cf0916ef553946f8eb6`
-- `p-ca8ab964f76e25f7b00311ac`
-- `p-7ef1d5d5bb39d0117b6ed12a`
-- `p-5722fff3851f343155f22b92`
-- `p-6e733b3694634c28b98fb2bd`
-- `p-627f2717a35cb5370ad000ef`
-- `p-4898dd6fbeed359cefcafffb`
-- `p-d249711f7092ec75cd704374`
-- `p-3a52cfdce160b41a64ac5616`
-- `p-e8b28a6f87ffb036df0e7b20`
+- `p-9e0121e66b325be4a0ea471e`
+- `p-e28d5b6a2d6643e8788513f6`
+- `p-99e7d36c484ec27996181b23`
+- `p-6a2df26d04fc1799b2275602`
+- `p-77b5348220a146e2ac6885a5`
+- `p-1dc07b5e577ce24f47303ed7`
+- `p-c6474ee513fbb78fba0a7af9`
+- `p-162c7287eb80a91dd9c5aaaa`
+- `p-508ddb724bbcc9c7448b2c05`
+- `p-1dd90917e4ac0935474603ad`
+- `p-892425cdb77a9984c5595ae3`
+- `p-30f281203fb3a418c05f1e94`
+- `p-d4d41062b79cd9a2c591f4fa`
+- `p-43809e67fe5776ede050ccda`
+- `p-473a6d6daf9a2cfb52ca3425`
+- `p-4bee5f17619e8821e3a327f9`
+- `p-704cfed76b389fbe6fc55fd9`
+- `p-720ec78542af8acb1f62353f`
+- `p-1c302378748d81125ab9f8a4`
+- `p-45e06e968e1dc7a3c8bfc293`
 
-## rq-9e9f4f66841a2513610e51a07f737471
+## rq-e5c1f4e9f6e1666b73ecaf9876a27d0d
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 41
+- Passages: 20; candidate signals: 25
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0afd164f6f9752a226ef8122`
-- `p-f1f80f921db01932a359b55e`
-- `p-b4708d9ddd910e788266183e`
-- `p-293b253def8f8c33112d984e`
-- `p-0ced2b99322bda1b3cc40ccb`
-- `p-7d09c397db5ebe574cad87ae`
-- `p-bdb8004974604d819635cf47`
-- `p-8f2ef0337017e094248e8af5`
-- `p-9f81373a0327e74f8ccf3aef`
-- `p-5863d39f16c86494a4c5ca08`
-- `p-6e0fcb27d71ed10873a9810c`
-- `p-03f9f0d26da734463230cc4c`
-- `p-3cd7a266175e7e2bff0a0f5a`
-- `p-111093e27a67579142c6f64b`
-- `p-9bd20638e1131f71d93728ab`
-- `p-57dfae8b132b6650c6bf001a`
-- `p-3dd5c15130a2b7ec567b2d85`
-- `p-4e0eaa9e34643ed8a5c1c1ee`
-- `p-2164adb96927081d8100ecfb`
-- `p-59eff228213d9271d227d23b`
+- `p-e16261bf71954aa7ddb6c349`
+- `p-ed4d582a090ed581de0b4d48`
+- `p-3830529ade3ad8f92c84d913`
+- `p-7c6d51f6c6eb5fe39cdeab49`
+- `p-2a6fce672b182ee7974d935d`
+- `p-f3ee3d442849b0bc62e6eeca`
+- `p-381842a26982b72b614f7963`
+- `p-f1b3d8af4a073086281feb98`
+- `p-e605a55b9c12d7c616a1c5b8`
+- `p-774cc6ef5f58b4b303578892`
+- `p-4ea9edbadbadbd84d0be1c26`
+- `p-af2f6ba40463dfd35af265d6`
+- `p-1674e4b145961627904ea04d`
+- `p-65b3ff26a99451306139a728`
+- `p-d743bf040b1995e8b703db8f`
+- `p-84ec648b770b3087310fb712`
+- `p-eb5de61bbee1406c8c698704`
+- `p-41767f1713abe30556ebe4dd`
+- `p-0a98c1c266e9823b66a6daa0`
+- `p-445fec5f289056746356ddc1`
 
-## rq-307e33be2ac990fb1985b679311aec83
+## rq-8c1a73f5f6a0873b60f5ab91e9f436ed
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cc82ba6160872c22f7d0cfad`
-- `p-8ab48a6e998c88e800f58d3f`
-- `p-346732c8336fff6994593fa5`
-- `p-4d09857199051da327003266`
-- `p-ca5642c1a6369d5de4b04a05`
-- `p-25e584a779fa153a6b3c11b7`
-- `p-0c90a8a2b3ecb256147c4211`
-- `p-a3c57aa7cc11adeb7149a361`
-- `p-cbc16ff3db665d5fdd886329`
-- `p-318b69002d97d3b1905115c5`
-- `p-4a4b399f77aa6d7550bdd7a5`
-- `p-1dd746e2740427afb0b6a910`
-- `p-d6f74268d9ef1ba400729316`
-- `p-083d654a0faf7f82eacbb5b4`
-- `p-8590da0db468a25f3ce8aa11`
-- `p-c5f23f54aa544e1ab16a4cca`
-- `p-e9aa7c2b63f3fa7667c6c4cc`
-- `p-46ef1c1e1b9765e90d26f5c9`
-- `p-76ca651c380bcb124b0ceec2`
-- `p-4f4aaf5d36f75586aae3ae6c`
+- `p-00f6f8c37b460c866586f5d4`
+- `p-111b3a0fdf9df016201d9485`
+- `p-85da86c78ed141e59baf6f88`
+- `p-c8d52e3674027e8ae6009c51`
+- `p-f76a9bcdf6b63d95926d69d0`
+- `p-548792ca6996d5c6362bd068`
+- `p-6a5946ba62e3cd1bf8af7a09`
+- `p-62a490f95b10d816b2de4e54`
+- `p-00b27ffc1e65c2bea9e38b6f`
+- `p-9686ff7dfaaaa365ccb4d8e0`
+- `p-18f1fe42eb45fdce57986341`
+- `p-7d5f3879af7dfd1d60e2cb62`
+- `p-b4b24f13cfd99b433ab47082`
+- `p-0c2e7b89bbd9259900032dbf`
+- `p-5f757b4257dcd2de07dc6453`
+- `p-3e05c363d627b5bdc7cbe6f5`
+- `p-3eb44514aee0ce259a03137e`
+- `p-8e86c0e097e2b8cdcac8be20`
+- `p-87664b8c4d872d35cac4ae19`
+- `p-706c9ad9c6a09b1497361087`
 
-## rq-711322c00aa487186075e9e3c3a74687
+## rq-0e9a4eaaa8e23de8846f11d0c57e2288
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
+- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 40
+- Passages: 9; candidate signals: 18
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-17d53c6297fbb40e06b63c5b`
-- `p-45b78460adf13790589b5532`
-- `p-bfd51b3244a2340e25fa920d`
-- `p-d09310e450ba4290581a0568`
-- `p-e4c41570ac6046f041091d11`
-- `p-3131339ad727fd1b9b81e856`
-- `p-1dd09cd5a8626903d6b1f4d6`
-- `p-7d10bfaca546a753b6bb5e01`
-- `p-08ed2314e63dfc14258a579b`
-- `p-6311613697afc3d73781bb69`
-- `p-95c815264e0fb59f2e4dd6ee`
-- `p-8a9512e7e364e0ca538f77e3`
-- `p-5cdc249e0d93afc57c3041c8`
-- `p-d437d6a8e4d0b8edc2f9dc10`
-- `p-1b43e771fcb0daa52f02e4f5`
-- `p-af4dcb7cb73f44fa1ec4e9a3`
-- `p-9cad5f85ba8b1c68c89cc968`
-- `p-7c6f5f365195e126c46b348d`
-- `p-cd003af1477e4c0cd0438c72`
-- `p-34e8df84680b23d50b38d9f0`
+- `p-26deffcd2207b7c4970d34f8`
+- `p-c58db03dfcea82ce068862cb`
+- `p-50a1562e51e1df4ccb781f83`
+- `p-1ed494c4cc8df002ed6136b2`
+- `p-03a5ae71778dbc05455b06a2`
+- `p-a3ae3105cd9be3a909204f90`
+- `p-3ead016b2bcb47645513c85a`
+- `p-bbbd1e216a4075e4bef151c0`
+- `p-1f15bd5ebbd1be7af7dfe25e`
 
-## rq-2072f1cab54a4646a05779bc2ac2e904
+## rq-c8ee84530f48158cf926dbd66ca36965
 
-- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
-- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
+- Source: [ghent-lez-regulation-2026](../generated/sources/ghent-lez-regulation-2026.md)
+- Archived SHA-256: `9bdd2c43da4dd821f30c8c2d11ece796f5090ccaf8bef434a30dd5e281b0e32d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
+- Passages: 17; candidate signals: 28
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8c72f12bc088407cda5863e6`
-- `p-e2849bf12993a0cbd2207c12`
-- `p-fbe2916c625bca145c0c89cc`
-- `p-6341c551d06b2089d3a4d5d2`
-- `p-7819339e720fba8fc6d5d724`
-- `p-887e44b7f4e326977743904a`
-- `p-b6c5bc5f5845b74e2f296087`
-- `p-195e4d52e6061289fc0e5ce4`
-- `p-c7d236d09e664b4a74ead3d3`
-- `p-bf00e0a2a04e0a7d8212dc63`
-- `p-e16059be218153b206e12822`
-- `p-b6a84540097d7e3680033cd9`
-- `p-1b582f56398771903604a60c`
-- `p-6700f758c8422795975fbdff`
-- `p-550add6057b9b83c315ac0bd`
-- `p-09dab29d8ebfbbd93a7f81fb`
-- `p-075cfbba322c9d3ced2f60ba`
-- `p-b0fd380ac1b7eaa67331477e`
-- `p-d847d5dccbb00d83be9f0bd9`
-- `p-ce1da9a9a20f01a5deb5958c`
+- `p-5bb63064e637cce3d78a92bf`
+- `p-bcac6beacbba1065754c7ee0`
+- `p-4e0a54a52c9c64ec9387949a`
+- `p-67b131de368cb420912c0f39`
+- `p-1d162d6301aa8498c9af76aa`
+- `p-4ae17b418ade66d3c48a7dd1`
+- `p-a4fbce07d86c091b5774225f`
+- `p-1aaefd06f449d86cbf838aa2`
+- `p-c77e6d3a6740ce0c6850b288`
+- `p-f8beee6ec9ab61f9a8c635c7`
+- `p-38f3f0581f323f662a4330c8`
+- `p-e71109fe32c97219fea69c11`
+- `p-ff75d65b2c46d4343b1809e8`
+- `p-1ce130ffeb94d659eb42916d`
+- `p-fd080e9fa467cbcbbe8da822`
+- `p-af5d8bf570f91c4e82604648`
+- `p-61d6c64369202edd54fc51d4`

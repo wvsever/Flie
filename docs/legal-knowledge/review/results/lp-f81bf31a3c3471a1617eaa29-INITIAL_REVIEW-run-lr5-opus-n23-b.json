@@ -1,0 +1,922 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f81bf31a3c3471a1617eaa29",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n23-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6de8c90cc16980849358a2b541e5a29a1a8fcbe7",
+  "startedAt": "2026-12-11T01:57:51Z",
+  "completedAt": "2026-12-11T02:03:16Z",
+  "assigned": [
+    "lk-449a4d14-898d-4750-8797-4e1ee749b6b7",
+    "lk-4d22b522-2a7a-45d4-8a9f-dbdce2109910",
+    "lk-5c6e3d64-05e7-47b7-a494-1af97f74784c",
+    "lk-80446ba7-47fb-4f5b-8dea-d57a375f5a8e",
+    "lk-861765ba-dbb9-4dc0-b7be-3bb51ffb5079",
+    "lk-8c17c6ec-6ecd-452f-be3b-7c299b071967",
+    "lk-9408cb62-ece6-4817-b360-74149f2fa0da",
+    "lk-96069362-7d1c-4c7a-9d15-ae70c24b5855",
+    "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+    "lk-b18f1288-1abf-4994-9411-b8616a268719"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-449a4d14-898d-4750-8797-4e1ee749b6b7",
+      "inputSha256": "ecb04c6a4130abaf42dcf86a53ce43e82b1a9f13a226fc9b190dbc0baa951a10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The claim rests only on the posting sheet (guidance), yet the deposited agreements are archived and carry the same art. 3: pc124-cao-2014-06-12-worker-categories (123570, NL/FR) and pc124-cao-2011-10-13-conditions (106851), both naming the dumping site ('op het stort' / 'a la deverse') and the exclusion. The limitation saying the underlying text must still be checked and that the supplementary agreements were not read is stale for the main text; the dredging agreement pc124-cao-2013-06-13-dredging-conditions is also archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add art. 3 of the archived agreements 123570 and 106851 as evidence and update the limitation; keep the posting sheet as secondary.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-891bdc520601501374b692d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1451bf3bdfa57e2783cc87ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5eb778782f9f6537dd20f24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-595a7b41c5c81f32cfa38146",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dea1eff90987b8f87f8804f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d35665891145d7241389b6c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a40cd4404e0e2c0dcee2f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e32b843d513904262b4b26ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cb2c3db9302475c07b874e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bf62a76edab3db64df4fe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ecb04c6a4130abaf42dcf86a53ce43e82b1a9f13a226fc9b190dbc0baa951a10",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Matches the sheet in EN/FR/NL and the deposited bilingual agreements; condition on art. 2 correct."
+    },
+    {
+      "propositionId": "lk-4d22b522-2a7a-45d4-8a9f-dbdce2109910",
+      "inputSha256": "357b48bca12a16465b1ba711ae00f2fbab9063db407bf5ae0edd803e0d5ca1ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Two independently amendable rules are joined: art. 5 par. 2 (RD 213 art. 7 hours outside the 91/143-hour opt-out quota; 180-hour maximum when combined) and art. 6 (one-year catch-up period 1 April-31 March, 1 July-30 June for HVAC and sanitary firms).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move the catch-up period (art. 6) into its own proposition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Agreement 123050 (pc124-cao-2014-06-12-working-time-organisation) is archived and confirms art. 5 par. 2 (180 uur) and art. 6 (1 april-31 maart; 1 juli-30 juni); it is not cited. e6 quotes only the HVAC indent, not the sanitary one stated in the timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Cite arts. 5 and 6 of the archived agreement 123050 and quote the sanitary-installations indent."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1017e5ec3e182a13291f2a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afc637afbf97262feb9da9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090af73db45f2aab30209eb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c1e7e265e534f349cc5da8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f00053dcf7bc9ceb56b3ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ea19936b25cfbdd08cf810b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "357b48bca12a16465b1ba711ae00f2fbab9063db407bf5ae0edd803e0d5ca1ad",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Values verified against the deposited agreement 123050; Labour Act art. 26bis par. 2bis (91 hours, raisable to 130/143) is consistent."
+    },
+    {
+      "propositionId": "lk-5c6e3d64-05e7-47b7-a494-1af97f74784c",
+      "inputSha256": "0729c7eda01101f73e61de1b2c54071fe4dbda317413f8fd083068758870c796",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The deposited travel agreement 156421 (pc124-cao-2019-09-30-travel), art. 12 par. 4, makes art. 5 par. 5 (EUR 0.1579) take effect only when the royal decree raising the mobility-allowance ceiling of the RD of 28 November 1969 to at least EUR 0.1579 enters into force; until then EUR 0.1316 applied. The sheet omits this. REG-f8914123 records that the ceiling was already EUR 0.1579 before the RD of 18 May 2024, so the rate applies now, but its start date is not in an archived text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a timing entry: EUR 0.1579 applies from the entry into force of the RD raising the ceiling to EUR 0.1579 (date not archived; EUR 0.1316 before), citing art. 12 par. 4 of agreement 156421.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Two drivers if a trip exceeds 2 hours' is a separate organisational requirement, not a condition on which the driver allowance depends; as a condition it reads as if the allowance were due only when two drivers are used.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Move the two-drivers rule out of conditions (separate claim or limitation)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46c8763cc0c3b461962e8f6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ebbe87a3f17046b8c70091a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0ba3728bb8fcf49808664c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f4b942733390d437ec934c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36105d66673461f938e279f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfd84dab69d816a1898a07fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48e27f37cbe03af5d42046f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree (26 March 2020, per register) that raised the mobility ceiling to EUR 0.1579 - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0729c7eda01101f73e61de1b2c54071fe4dbda317413f8fd083068758870c796",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Amount, first-km rule and whole-journey rule verified in the deposited agreement 156421 (not changed by 181686 or 198496)."
+    },
+    {
+      "propositionId": "lk-80446ba7-47fb-4f5b-8dea-d57a375f5a8e",
+      "inputSha256": "b279abb23c29bfcfa0d5445a5bc2ff87231e42ce6f3cbc49835dfb1cfac7e79b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The binding scope decree is archived (joint-committee-pc124-royal-decree-1975, art. 1 b), the occasional-builder paragraph and the dredging-at-sea exclusion) and reads as the proposition; only the posting sheet is cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Cite art. 1 of the archived royal decree establishing PC 124 as primary evidence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-714fdb1e8832d7c4d0ae4e2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3e6aa8505422bb9cbdec621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477c493de4364d36d50e2b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5cc1292d12090ac7c9a2b58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caed7390d27660204b112ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9465024ee3ca76d85f4b172c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b279abb23c29bfcfa0d5445a5bc2ff87231e42ce6f3cbc49835dfb1cfac7e79b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Verified against the consolidated royal decree art. 1."
+    },
+    {
+      "propositionId": "lk-861765ba-dbb9-4dc0-b7be-3bb51ffb5079",
+      "inputSha256": "7c4052b3742f145e876cf30497bc61d90493d705690c5b276ddc174d9f742fac",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The conditions hold (a) an alternative procedure, the joint accession agreement for art. 7 par. 3 firms, which excludes the act-of-accession route rather than conditioning it, and (b) a worker entitlement to send observations to the inspectorate, which is not a condition of the employer's obligation. Read as AND-conditions, the employer duty is misrepresented; two different procedures with different signatories are in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Split into: (1) act of accession for firms without union delegation and with fewer than 50 RSZ-declared workers on 30 June of the preceding year (copy to each worker, 8-day observation register, then sign, date and send act and register in duplicate to the chairman); (2) joint accession agreement for other firms (copy to union delegation; signatures of the employer and the unions; sent in duplicate). Put the worker's right to send observations as a described entitlement, and the 8-day period in timing.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says observations may go to the inspectorate 'anonymously'; the text says the worker's name may not be communicated or divulged, a confidentiality duty, not anonymous filing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e13"],
+          "proposedCorrection": "Replace 'anonymously' by 'the worker's name may not be disclosed'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the form specimens are not archived; the archived agreement 123050 (pc124-cao-2014-06-12-working-time-organisation) contains the 'toetredingsakte' specimen, which states the act is sent for approval to the restricted committee; the approval step (section 2) is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Correct the limitation, cite the deposited agreement and note that the accession takes effect only after approval.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60c430b8dc87572d80e72ae3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db550060d42657aa20adf7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ae3f9f9a390be9435344e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-218ce7c8a39657b788575a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa258ca2f8430313c06eef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14733e0436cc99b12374fb3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468099ae48adba3c5ff7690e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8795f01178adfceef4543460",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9312d0f34d49e3d22f6016d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81c238806e675d1f7dace39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-301c3bbbf3dc6d6510838935",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e822c27d997031aa10b6de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7c4052b3742f145e876cf30497bc61d90493d705690c5b276ddc174d9f742fac",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Wording of arts. 8-9 verified against the deposited agreement 123050 ('kan ... meedelen')."
+    },
+    {
+      "propositionId": "lk-8c17c6ec-6ecd-452f-be3b-7c299b071967",
+      "inputSha256": "df7a386a8b2a707b6fb026f95885115f8972532c78c0bfbd173c69b49c540bf7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e5eb778782f9f6537dd20f24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96761786145ddd590996d53a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a6513328c3023e00887e720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-318f15c2c591bb2944aeaac9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95cd9b9b689649b799717308",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b10caa8321cf65c9dc05d677",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6c651850356167400f464b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7faffa0818c72c16c5b05ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0178bdc94528152dbf02c0da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ec6d27e945fa42b04d9c14e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f56deffafe90406ae35edb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f966896ab3450af27f52254d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aaae3f22063c3e25ab8f03e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b80b0175dcfeb138466ecbfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfae0d117c38193d269bd3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf32a6264ab20ddcd18d31a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7947a0d752725f55200be318",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e003066a128ab2a4de4261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a63ae6a49cbc3c1df1ce297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54423ad7d0d7bd67227941da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13d771029f473ad6c454af37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76bfce169f3edcfbba54941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df7a386a8b2a707b6fb026f95885115f8972532c78c0bfbd173c69b49c540bf7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Verified art. 5 in the 2015 binding decree, art. 3 of 155214 and 157427; the 2022 amendment (172483) changes art. 6 and adds art. 11bis, not art. 5; the art. 32 retroactivity reasoning is correct."
+    },
+    {
+      "propositionId": "lk-9408cb62-ece6-4817-b360-74149f2fa0da",
+      "inputSha256": "0e8f001e6afccc21dde88540d52d6edbc12b9fcba76e565fe3956b55ca6d98d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The deposited agreement 78810 (pc124-cao-2005-12-22-working-time) is archived and confirms arts. 5, 6 and 8; it is not cited. Art. 6 is a separate employer permission rather than a condition, and art. 7 (changes via the work rules, at least 24 hours' notice) qualifies it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Cite arts. 5, 6 and 8 of the deposited agreement; move the art. 6 permission out of conditions or add the art. 7 notice rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0e8a44a011b49a422cf011f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-453e541c5ea228bed0a9d6d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583fee2be53e569af42e5c0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83f5e647cffb7f5041aec3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfd9a2b9f2ed8378dd703d34",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0e8f001e6afccc21dde88540d52d6edbc12b9fcba76e565fe3956b55ca6d98d8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Verified against the deposited agreement 78810."
+    },
+    {
+      "propositionId": "lk-96069362-7d1c-4c7a-9d15-ae70c24b5855",
+      "inputSha256": "a76abefe4064a0aebae4f2d087bcf6c482a46a9f3342f3a58c6d5e8031dc38dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "In the binding decree (joint-committee-pc124-royal-decree-1975, art. 1 a), as amended 1982) real estate companies and sea and river investigation enterprises are listed as enterprise types within scope, not among the 'works'; the action lists real estate companies as a construction work.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e19"],
+          "proposedCorrection": "List real estate companies as an enterprise type within scope, citing the decree.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "'Assembly of steel structures' renders the decree's 'monteren van metalen gebinten' (metal roof trusses/frames); the English is broader.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Use the decree's wording (metal trusses) and cite it.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-04da8b3d83423cf8d15a45d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47c957955013400e8f33dcfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b16c88961bad4436d0d111c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ec4478a6156c0dbeff9c03f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714fdb1e8832d7c4d0ae4e2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3e6aa8505422bb9cbdec621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1a28a8a2ad714e296ad38d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dff8a330b9fe75ac23da43ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc2ebb03757a58b682b095e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-830578ca4e5ccb6833532ecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5cc1292d12090ac7c9a2b58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caed7390d27660204b112ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9465024ee3ca76d85f4b172c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a76abefe4064a0aebae4f2d087bcf6c482a46a9f3342f3a58c6d5e8031dc38dc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "List compared with the consolidated scope decree art. 1."
+    },
+    {
+      "propositionId": "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+      "inputSha256": "f1cf46b99dac57eaad3721e546352483611a1b0fd367568f0769da3b42c792e3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Per-item eligibility conditions are dropped: the factory-chimney allowances (40% building, 50% repair) go only to workers specialised in chimney construction or restoration, excluding those employed on the ground; the painters' 10% requires hooked cornice ladders with cornices at least 15 m above ground; plumbers-zinc workers need over 15 m on suspended equipment. 'Plastering, painting and plumbing at cornices on suspended equipment (10%)' misstates these. A financial claim listing rates without these conditions would over-pay.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e14"],
+          "proposedCorrection": "Add the specialist-only/ground-worker exclusion for the chimney items and state the painter and plumber conditions separately; or limit the proposition to the general rule and move the rate list into separately conditioned records.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Items omitted: work in galleries (10%), rock-rip machine operators in difficult circumstances (10%), 'rock combers' from 15 m (25%), repairs and renewal of spire and dome coverings (50%); art. 4 (aggregation not allowed within the same section and never above 50% of the normal wage) is not referenced.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Complete the list or state it is partial and link a proposition for art. 4 aggregation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The sheet places the list under agreement 123049 of 12 June 2014, which is not archived; only the 2011 agreement 106851 (same rates) was checked.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2d696b6c32661e6a9302ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8658bb3b52b325ce5f9e703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3efeb48d26eea251dd724289",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba26a39cd2bad151751ca144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26408cc76ead80c6c0ca28d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54741bc3473ecff206aaf3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce7cd897d75a9acef860a983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6131614100eced0f8c37f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-603d29b491623098dd2334a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deae41a2d0d4ff9a29aada56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d789a9db4cc7ab79bd51a0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efbf655ea85b73a369b7dbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0865510d3a91bc31d6fbe19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-131ff526bc2f37fdd94c22c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-260fefe7b37975f05dfcb867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdbf67a4dc461a13f79b000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7c493c57440a8a6299238d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "CLA of 12 June 2014 (123049/CO/124) and its binding RD of 10 April 2015 - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f1cf46b99dac57eaad3721e546352483611a1b0fd367568f0769da3b42c792e3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Rates checked against the sheet (EN/FR/NL) and the 2011 deposited agreement; 2014 text unread."
+    },
+    {
+      "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+      "inputSha256": "b0d29eb317a57fa6f4ba9d8bf9c6972a5e22460dfefa78d35a8a41ec3c7e10b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind is 'obligation' but the action is a permission (the employer may raise the week by up to 5 hours).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Classify as a permission/entitlement, keeping the payment rule as the obligation."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 17 par. 2-3 of agreement 78810 decides when rest days (one per 8 extra hours) are granted: on bad-weather or economic lack-of-work days that would justify temporary unemployment, otherwise only when the internal limit is reached or to clear the balance before the end of the 12-month period of art. 48 (default 1 April-31 March). Since the extra hours are paid when the rest days are granted (art. 49), this timing matters and is missing. Art. 16 says 'needs of production', not 'increased production'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Add the art. 17 par. 2-3 and art. 48 timing from the deposited agreement 78810 and use 'needs of production'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f3516436078da9655d7fa8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f994aea36f0b3fb7f786498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3dbf7067a2ca7d7b5ae579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f688e26c6ad8890ce8c5ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44440f33bf8ec0b7fe32e8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dac06528176c6ee3041c7ed8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0d29eb317a57fa6f4ba9d8bf9c6972a5e22460dfefa78d35a8a41ec3c7e10b8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the joint committee for construction manual workers, so this rule applies to a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Arts. 14, 16, 17, 48 and 49 verified against the deposited agreement 78810."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0, no errors; version warnings only for unrelated propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6217 records, 128 edges: 0 errors, 1 unrelated warning"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

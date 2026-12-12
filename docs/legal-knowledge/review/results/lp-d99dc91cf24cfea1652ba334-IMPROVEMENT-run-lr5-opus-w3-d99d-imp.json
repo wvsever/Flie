@@ -1,0 +1,433 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d99dc91cf24cfea1652ba334",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-d99d-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d99298d21577cf4b6b81312dd31f9165aa90a6da",
+  "startedAt": "2026-12-12T00:15:21Z",
+  "completedAt": "2026-12-12T00:22:38Z",
+  "assigned": [
+    "lk-1e7e6dc1-07bc-4a13-a251-6a64cc5006eb",
+    "lk-2c409d65-3142-4f92-b187-385ab3dc5d0c",
+    "lk-2d28cf46-7c9e-4821-ab78-ac0369e68679",
+    "lk-3148539b-3dbb-4a6f-b2f1-e85cfd68ba1d",
+    "lk-321ebc04-5d13-4bb0-95e7-fd783c0a4ffa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e7e6dc1-07bc-4a13-a251-6a64cc5006eb",
+      "inputSha256": "402180098573b67fe273eb5bc851ed9b4ddd75c3aeeb32ed560867b93da30c5a",
+      "outputSha256": "511e968a34f2140e5b89f8464c8c7f5c15e70baf709fcac8a3cac79239581ef0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-4d04814a-a8bf-48f9-89ac-db4e7103ccc1",
+        "lk-de38d7ac-c88b-4ec9-b693-233bdb2b14b3",
+        "lk-12876869-2618-4a65-aa22-7713c85a11f2"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record joins three independently amendable duties with different triggers: the risk analysis of all night and shift work (art. X.1-2, unconditional), safeguards only where that analysis shows special risks or strain (art. X.1-3) and sufficient availability of the prevention service plus first aid for all night and shift workers (art. X.1-6, unconditional). A single record blurs which duty depends on the analysis result.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e8", "e9"],
+          "proposedCorrection": "Split into (a) X.1-2 risk analysis, (b) X.1-3 safeguards triggered by the analysis result with the Committee advice and prevention-plan duty, (c) X.1-6 availability of the internal/external service and first aid; link (b) to (a) as a dependency.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-4d04814a-a8bf-48f9-89ac-db4e7103ccc1 (art. X.1-2 risk analysis), lk-de38d7ac-c88b-4ec9-b693-233bdb2b14b3 (art. X.1-3 safeguards, triggered by the analysis result, with a DEPENDS_ON edge to the X.1-2 record) and lk-12876869-2618-4a65-aa22-7713c85a11f2 (art. X.1-6 availability of the prevention service and first aid). Verified against the archived articles.",
+          "resolutionEvidence": [
+            "p-b01f47a96e0ad132888118b4",
+            "p-ff689fac8d1002b20e3392ab",
+            "p-588799bebcab0eb6f45cbffd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Art. X.1-3 par. 2 imposes a further duty (submit the measures to the Committee beforehand for advice and include them in the global prevention plan of art. I.2-8); it is not a prerequisite of the safeguard duty. Modelled as a condition it reads as if the safeguards apply only once submitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move the Committee advice and prevention-plan inclusion into the action of the X.1-3 record.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "In lk-de38d7ac-c88b-4ec9-b693-233bdb2b14b3 the prior Committee advice and inclusion in the global prevention plan are part of the action; the only condition is the analysis result.",
+          "resolutionEvidence": ["p-ff689fac8d1002b20e3392ab"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f3] Arts. X.1-4, X.1-5 (prior and periodic health assessment, completed by targeted examinations where special risks are found) and X.1-7 (information to night and shift workers) are shown in the bundle and refer to the X.1-2 analysis and X.1-3 measures, but the limitation says X.1-4 and X.1-5 were not read and X.1-7 is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Note X.1-5 and X.1-7 as related duties (or check for existing records and link them) and correct the 'not read' statement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successors note arts. X.1-5 and X.1-7 as read context and separate duties; only art. X.1-4 and annex X.1-1 are stated as not read.",
+          "resolutionEvidence": ["p-4e7c387f5baf555b3ceff307", "p-e3834f1f5f8ceafa92884b1c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b01f47a96e0ad132888118b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff689fac8d1002b20e3392ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-588799bebcab0eb6f45cbffd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e7c387f5baf555b3ceff307",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3834f1f5f8ceafa92884b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: split into lk-4d04814a-a8bf-48f9-89ac-db4e7103ccc1, lk-de38d7ac-c88b-4ec9-b693-233bdb2b14b3, lk-12876869-2618-4a65-aa22-7713c85a11f2; original kept as SPLIT with review set to null."
+    },
+    {
+      "propositionId": "lk-2c409d65-3142-4f92-b187-385ab3dc5d0c",
+      "inputSha256": "25e552dabe1d3fa889b962839e9fef5f48ce07cb4c741cc89e9ca3fa6800a92b",
+      "outputSha256": "5f46bbafe73ff29c235b9326da465567a0326495ef149b75797f7bfea8290ea5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-a7889b67-ee99-4764-a7ea-d0f2c16ff3a3",
+        "lk-b087a8d6-ddc1-4e99-8dd7-4eb518529d22"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record joins the scope and exclusions of the display-screen title (art. VIII.2-1), training and information of every worker (art. VIII.2-4) and, only for habitual users for a significant part of working time, the health assessment and special corrective device at the employer's cost (art. VIII.2-5). These have different triggers and populations and are independently amendable; the single action mixes duties owed to every worker with duties owed only to habitual users.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into a VIII.2-4 training/information record and a VIII.2-5 habitual-user record (assessment, special glasses); keep the VIII.2-1 scope and exclusions as a shared condition or separate scope record linked from both.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-a7889b67-ee99-4764-a7ea-d0f2c16ff3a3 (art. VIII.2-4 training and information of every worker) and lk-b087a8d6-ddc1-4e99-8dd7-4eb518529d22 (art. VIII.2-5 habitual users: adapted health assessment and special corrective device at the employer's cost); the art. VIII.2-1 scope and all six exclusions are a condition and exception of both.",
+          "resolutionEvidence": [
+            "p-89e860f50072edaff5d037cc",
+            "p-8be02572c2c98692724073dd",
+            "p-511390b734f4f1704d5754d1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Art. VIII.2-5 1 deg. triggers the adapted health assessment by the occupational physician only where the survey or other instrument of art. VIII.2-3 par. 2 shows possible health problems; 'where problems appear' loses this link, and art. VIII.2-3 is listed as not read although it is in the bundle.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State the trigger as the result of the art. VIII.2-3 par. 2 survey or instrument and record VIII.2-3 as read context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-b087a8d6-ddc1-4e99-8dd7-4eb518529d22 states the trigger as the result of the art. VIII.2-3, par. 2 survey or other instrument and records art. VIII.2-3 as read context.",
+          "resolutionEvidence": ["p-511390b734f4f1704d5754d1", "p-291d6718ae798568b4910b4a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89e860f50072edaff5d037cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8be02572c2c98692724073dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-511390b734f4f1704d5754d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-291d6718ae798568b4910b4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: split into lk-a7889b67-ee99-4764-a7ea-d0f2c16ff3a3, lk-b087a8d6-ddc1-4e99-8dd7-4eb518529d22; original kept as SPLIT with review set to null."
+    },
+    {
+      "propositionId": "lk-2d28cf46-7c9e-4821-ab78-ac0369e68679",
+      "inputSha256": "f2aa5ed5525dd60782519e7a75acf8a7dd9f90b295bc0b86a5dcc527319dd41a",
+      "outputSha256": "9a2144c8a2524e445a05b89457ae8367eef9d01120d4ac9d7d1003a3100960f8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-a60a41f4-e778-456e-8837-4bd17eaf0deb",
+        "lk-ade7ded6-84b9-4c87-af9b-e1e83815a728"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Two independent prohibitions with their own exceptions are combined: art. VI.3-13 (asbestos extraction, manufacture and processing, subject to REACH annex XVII and the RD of 23 October 2001, with the demolition/removal-waste derogation) and art. VI.3-14 (tool ban with the four cumulative conditions for dust-producing tools). VI.3-14 was amended separately (RD 19 December 2025, art. 11), showing they are independently amendable; the record's exceptions array does not say which prohibition each exception lifts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e9"],
+          "proposedCorrection": "Split into a VI.3-13 prohibition record (with the demolition/removal derogation and the REACH/RD 2001 reservation) and a VI.3-14 tool-ban record (with the four cumulative conditions). The VI.3-14 record is the one relevant to construction removal works.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-a60a41f4-e778-456e-8837-4bd17eaf0deb (art. VI.3-13 prohibition with the REACH annex XVII / royal decree 23 October 2001 reservation and the demolition and removal-waste derogation) and lk-ade7ded6-84b9-4c87-af9b-e1e83815a728 (art. VI.3-14 tool and dry-blasting ban with the four cumulative conditions of the replaced third paragraph).",
+          "resolutionEvidence": [
+            "p-f7374c7f111037c04ec86788",
+            "p-a951546ba7c47a5e220f9a98",
+            "p-2a4aa099f1421c59fd6fd07b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action omits the second limb of art. VI.3-13: manufacture and processing of products containing intentionally added asbestos.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'or making or processing products with intentionally added asbestos'.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "lk-a60a41f4-e778-456e-8837-4bd17eaf0deb quotes and states the second limb (manufacture and processing of products with intentionally added asbestos).",
+          "resolutionEvidence": ["p-f7374c7f111037c04ec86788"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f3] The RD of 19 December 2025 (archived, art. 11) replaced the existing third paragraph of art. VI.3-14 rather than inserting a new derogation; in force 22 December 2025 is confirmed by its art. 64.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Say 'replaced by' instead of 'inserted by'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "lk-ade7ded6-84b9-4c87-af9b-e1e83815a728 says the third paragraph was replaced by art. 11 of the royal decree of 19 December 2025 (archived text: 'wordt het derde lid vervangen'), in force 22 December 2025.",
+          "resolutionEvidence": ["p-2a4aa099f1421c59fd6fd07b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7374c7f111037c04ec86788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a951546ba7c47a5e220f9a98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a4aa099f1421c59fd6fd07b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbd4b7ddd4c0b657838be53b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ea2a874770e9a07610d44a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1907/2006 annex XVII",
+        "royal decree of 23 October 2001"
+      ],
+      "notes": "LR5 improvement 2026-12-12: split into lk-a60a41f4-e778-456e-8837-4bd17eaf0deb, lk-ade7ded6-84b9-4c87-af9b-e1e83815a728; original kept as SPLIT with review set to null."
+    },
+    {
+      "propositionId": "lk-3148539b-3dbb-4a6f-b2f1-e85cfd68ba1d",
+      "inputSha256": "a0b6da2770524b7448679271e88d806a73c9f8cfef48158ad86d9f2586575e38",
+      "outputSha256": "ecf766e00de0b4138d983cfa307a9fec2910a3de34171466152395621629d44b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-01595f6c-06c7-4e49-8c6b-c4f72997d6b9",
+        "lk-2679e699-8ead-471c-9769-47561f12deb1",
+        "lk-43aeb57f-d166-44b0-9f2a-771a1343f0b1"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. V.5-22 sits in title V.5 chapter V, afdeling 2 'Andere inrichtingen dan die bedoeld in afdeling 1' (arts. V.5-20 to V.5-23; verified in the archived table of contents and the heading before art. V.5-20). For class I establishments under art. 3 of the general regulation on ionising radiation, afdeling 1 applies instead: art. V.5-17 has the approved occupational physicians (whose compliance the operator ensures under V.5-13) carry out exceptional surveillance of own and outside workers, and V.5-11 requires the outside company to conclude agreements with the operator. The record presents the V.5-22 procedure (operator informs the outside company, which has an approved physician carry out surveillance) as applying in every controlled zone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Add a condition: the V.5-22 procedure applies only to establishments other than class I (afdeling 2, arts. V.5-20 to V.5-23); for class I establishments arts. V.5-11 and V.5-13 to V.5-19 govern exceptional surveillance. Also add that it is triggered by the decision to subject the worker to exceptional surveillance after over-limit exposure, that the physician's early role applies where urgent 'or necessary', and that the outside company notifies its medical-surveillance department of the worker's identity and the decision.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the heading 'Afdeling 2. - Andere inrichtingen dan die bedoeld in afdeling 1' precedes art. V.5-20 and section 1 covers class I establishments (arts. V.5-13 to V.5-19). Both V.5-22 successors (lk-2679e699-8ead-471c-9769-47561f12deb1, lk-43aeb57f-d166-44b0-9f2a-771a1343f0b1) carry the non-class-I condition with quoted headings, the over-limit exceptional-surveillance trigger, 'urgent or necessary', the outside company's notification duty, and a limitation pointing to arts. V.5-11, V.5-13 and V.5-17 for class I.",
+          "resolutionEvidence": [
+            "p-39c07527e0e725326566b1f3",
+            "p-b89958b19bb5d7b2057a1a5f",
+            "p-410cf574ce683670011c838d",
+            "p-c4cd61d91d4d2b74bb2fc34b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. V.5-22 sits in chapter V, section 2 'Andere inrichtingen dan die bedoeld in afdeling 1' (arts. V.5-20 to V.5-23), i.e. establishments other than class I under the general regulation on ionising radiation. The record presents the over-limit procedure as general; for class I establishments section 1 (arts. V.5-13 to V.5-19) applies instead. Art. V.5-12, in chapter IV, applies to every operator of a controlled zone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the condition that the V.5-22 procedure applies in establishments other than class I, and point to section 1 for class I.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as the other review's f1: the V.5-22 successors are conditioned on an establishment other than class I; art. V.5-12 (chapter IV) is kept unconditioned in its own successor.",
+          "resolutionEvidence": ["p-39c07527e0e725326566b1f3", "p-b89958b19bb5d7b2057a1a5f"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Two actors with different triggers are combined: the controlled-zone operator (V.5-12, before each outside worker works; V.5-22 notify the outside company) and the outside company (V.5-22, have exceptional surveillance done by an approved occupational physician and report name, address and decision to its medical surveillance department).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into an operator record (V.5-12 and the V.5-22 notification) and an outside-company record (V.5-22 par. 1 second and third paragraphs).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by actor and trigger into lk-01595f6c-06c7-4e49-8c6b-c4f72997d6b9 (operator, art. V.5-12, before work), lk-2679e699-8ead-471c-9769-47561f12deb1 (operator notifies the outside company, art. V.5-22 par. 1 first sentence) and lk-43aeb57f-d166-44b0-9f2a-771a1343f0b1 (outside company has surveillance done and reports, with the par. 2 urgent-or-necessary role of the operator's physician as an exception).",
+          "resolutionEvidence": ["p-b89958b19bb5d7b2057a1a5f", "p-410cf574ce683670011c838d"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] Art. V.5-22 par. 2 reads 'dringend of noodzakelijk' (urgent or necessary), not only urgent; the operator's physician also decides on isolation and emergency treatment including decontamination. The outside company's reporting duty is in the title but missing from the action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Say 'where urgent or necessary' and add the reporting duty to the outside-company action.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "lk-43aeb57f-d166-44b0-9f2a-771a1343f0b1 says 'urgent or necessary', adds the physician's decision on isolation and emergency treatment including decontamination, and the outside company's reporting duty.",
+          "resolutionEvidence": ["p-410cf574ce683670011c838d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b89958b19bb5d7b2057a1a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410cf574ce683670011c838d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39c07527e0e725326566b1f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cd61d91d4d2b74bb2fc34b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-271fb3d6c1a8b0032fd68b96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["general regulation on ionising radiation (royal decree of 20 July 2001)"],
+      "notes": "LR5 improvement 2026-12-12: split into lk-01595f6c-06c7-4e49-8c6b-c4f72997d6b9, lk-2679e699-8ead-471c-9769-47561f12deb1, lk-43aeb57f-d166-44b0-9f2a-771a1343f0b1; original kept as SPLIT with review set to null."
+    },
+    {
+      "propositionId": "lk-321ebc04-5d13-4bb0-95e7-fd783c0a4ffa",
+      "inputSha256": "a200149523c0b99f733ff507bdf24db1c89915b29c4183161845509b76bc3671",
+      "outputSha256": "b052085be9ab1752fa369c9f0f41ad3ba17b8ef274ddefec0283c7a2d333d2d6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-e32a62bf-ef09-44b0-8750-5fe8a513cf45",
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f1] Art. IV.2-12 is an independent obligation (work equipment must meet the rules transposing EU directives, otherwise annex IV.2-2, the ARAB and titles 3 and 4 chapter I), not a condition of the art. IV.2-10 exception. As a condition of an exception record it suggests the exemption from attestation and report depends on directive compliance, which the text does not say.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e11"],
+          "proposedCorrection": "Keep this record for art. IV.2-10 only and model art. IV.2-12 as its own obligation record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-e32a62bf-ef09-44b0-8750-5fe8a513cf45 (art. IV.2-10 exception only) and lk-51872c98-8b8b-46a9-9c52-7069f811f4d7 (art. IV.2-12 obligation); art. IV.2-12 is no longer a condition of the exception.",
+          "resolutionEvidence": ["p-4c80cb863ad016ab01ff29bb", "p-9e4c19e5733ef047dccdbf49"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Condition 0 is background (the normal IV.2-7 and IV.2-8 duties), not a prerequisite; it belongs in limitations or as a dependency link to records for arts. IV.2-7 and IV.2-8.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move to limitations or a graph link.",
+          "rootCause": "OTHER",
+          "resolutionNote": "In lk-e32a62bf-ef09-44b0-8750-5fe8a513cf45 the normal arts. IV.2-7 and IV.2-8 duties are background in limitations, not a condition.",
+          "resolutionEvidence": ["p-daf9204ace2a8c65f8562dd3", "p-6baa3f8c70f7ca91d1158a72"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c80cb863ad016ab01ff29bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6baa3f8c70f7ca91d1158a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daf9204ace2a8c65f8562dd3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ARAB", "Code of Economic Law book IX implementing decrees"],
+      "notes": "LR5 improvement 2026-12-12: split into lk-e32a62bf-ef09-44b0-8750-5fe8a513cf45, lk-51872c98-8b8b-46a9-9c52-7069f811f4d7; original kept as SPLIT with review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

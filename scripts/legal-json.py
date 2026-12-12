@@ -200,7 +200,7 @@ def build(root, output, shard=0, shards=1, force=False):
     if len(metadata) != len(metadata_rows) or set(metadata) != {s["id"] for s in sources}:
         raise ValueError("source registry and index differ")
     passage_rows = collections.defaultdict(list)
-    for row in read_lines(generated / "search-index.jsonl"):
+    for row in index.read_passages(generated):
         if row["source"] not in metadata:
             raise ValueError("unknown indexed source")
         passage_rows[row["source"]].append(row)

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b29c0f3f3a9c0151508558a0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6fin-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b3f58a00582843f81856765dedce7b8114e270f2",
+  "startedAt": "2026-12-12T01:03:44Z",
+  "completedAt": "2026-12-12T01:05:46Z",
+  "assigned": ["lk-24ca045a-49c6-4a52-8e8b-182f70caabc7"],
+  "items": [
+    {
+      "propositionId": "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+      "inputSha256": "902869280d3703c53807cccd15e718626e2ee8cdd13ab0251e0f13ccb566a385",
+      "outputSha256": "ddc3309c463e6b766c653e4738206206d4b393514d546ede228f3219b971c823",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[run-lr5-opus-fullctx-w6fin-a] The record states without qualification that an agency contract not in writing by the start falls under the open-ended contract rules (art. 8 § 3) so the art. 5 trial period is not available, and its negative scenario says an agency worker who starts without a written or validly e-signed contract cannot be dismissed in the first three days under art. 5. But art. 8 § 3, second paragraph (same passage p-e04a92885deedab6ceea2b3f) says 'Het vorige lid is evenwel niet van toepassing' when cumulatively (2°) the agency sent an electronic draft contract before the start that the worker did not sign by the start, (3°) the worker began at the user at the time in the draft and (4°) the agency made the Dimona declaration at the latest when work began (item 1° repealed by the Act of 18 May 2026, art. 26, from 11 June 2026). 'Het vorige lid' is the whole first paragraph, including the open-ended consequence, not only the worker's seven-day exit right; the dependency lk-3d5fe835 itself records that 'the open-ended consequence does not apply' in that case. So in that case the text does not take away the art. 5 trial period, and the negative scenario is wrong for it. The limitation's reading that the carve-out concerns only the seven-day exit right is a misreading.",
+          "evidenceIds": ["e10", "e12"],
+          "proposedCorrection": "In conditions and exceptions, add: for agency contracts, the open-ended consequence of art. 8 § 3, first paragraph, does not apply where the cumulative conditions of art. 8 § 3, second paragraph, 2° to 4°, are met (electronic draft sent before the start and not signed, work started at the time in the draft, Dimona made at the latest at the start), so the art. 5 trial period is then not excluded by art. 8 § 3. Narrow the negative scenario to an agency worker without a writing outside that carve-out (for example no electronic draft sent before the start), cite the second-paragraph wording as evidence, and correct the limitation sentence that ties the carve-out only to the seven-day exit right.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-e04a92885deedab6ceea2b3f: art. 8 § 3, second paragraph, 'Het vorige lid is evenwel niet van toepassing wanneer de volgende voorwaarden cumulatief vervuld zijn' switches off the whole first paragraph, including the open-ended consequence; from 11 June 2026 (Act of 18 May 2026, art. 26, c) item 1° is repealed and 2° to 4° remain. Added a carve-out condition (e15-e20): open-ended consequence excluded, so art. 8 § 3 does not exclude the art. 5 trial period (whether the unsigned draft's trial-period terms bind is left open); qualified the writing condition and the first exception, narrowed the negative scenario to an agency worker to whom no electronic draft was sent before the start, extended title and actor, and removed the limitation wording that tied the carve-out to the seven-day exit right. Consistent with lk-3d5fe835's exception.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-e04a92885deedab6ceea2b3f"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[run-lr5-opus-fullctx-w6fin-b] The correction states that, failing a writing by the start, 'exclusively the rules on open-ended employment contracts apply ... (art. 8 § 3), so the art. 5 trial period is not available', and the exception's negative scenario says an agency worker who starts without a written or validly e-signed agency contract 'cannot be dismissed in the first three days without notice or indemnity under art. 5'. Art. 8 § 3, second paragraph (passage p-e04a92885deedab6ceea2b3f, as amended by the Act of 18 May 2026, art. 26, c), from 11 June 2026) provides that 'Het vorige lid is evenwel niet van toepassing' when cumulatively: the agency sent an electronic draft contract for signature before the start, the worker did not sign it by the start, the worker began at the user at the time set in the draft, and the agency made the Dimona declaration at the latest when work began. 'Het vorige lid' is the whole first paragraph, including the open-ended consequence, not only the seven-day exit right; the linked record lk-3d5fe835 itself reads it so ('The open-ended consequence does not apply when, cumulatively, ...'). The record confines the carve-out to the exit right in its limitation and so states an absolute no-trial-period rule that is wrong in the carve-out case.",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "In the writing condition and the first exception, add for agency contracts: the open-ended consequence of art. 8 § 3, first paragraph does not apply where, cumulatively, the agency sent an electronic draft before the start, the worker did not sign it by the start, the worker started at the user at the time in the draft, and the agency filed the Dimona at the latest when work started (art. 8 § 3, second paragraph, 2° to 4°; 1° repealed from 11 June 2026); in that case the texts do not exclude the art. 5 trial period (state as not settled if preferred). Limit the negative scenario to an agency worker without a writing where those cumulative conditions are not met, add a quote of the carve-out, and correct the limitation that treats the carve-out as concerning only the seven-day exit right.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-e04a92885deedab6ceea2b3f: art. 8 § 3, second paragraph, 'Het vorige lid is evenwel niet van toepassing wanneer de volgende voorwaarden cumulatief vervuld zijn' switches off the whole first paragraph, including the open-ended consequence; from 11 June 2026 (Act of 18 May 2026, art. 26, c) item 1° is repealed and 2° to 4° remain. Added a carve-out condition (e15-e20): open-ended consequence excluded, so art. 8 § 3 does not exclude the art. 5 trial period (whether the unsigned draft's trial-period terms bind is left open); qualified the writing condition and the first exception, narrowed the negative scenario to an agency worker to whom no electronic draft was sent before the start, extended title and actor, and removed the limitation wording that tied the carve-out to the seven-day exit right. Consistent with lk-3d5fe835's exception.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-e04a92885deedab6ceea2b3f"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[run-lr5-opus-fullctx-w6fin-b] For a direct contract for temporary work, art. 4 § 2 assimilates a contract signed with an eID electronic signature (or one meeting the same safety guarantees) to a paper contract; the writing condition and negative scenario mention e-signature only for agency contracts.",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Note that an art. 4 § 2 qualifying electronic signature satisfies the writing requirement for a direct temporary-work contract.",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in p-d048651c742be8156407bc54: art. 4 § 2 assimilates a temporary-work contract signed with the eID signature or an electronic signature with the same safety guarantees to a hand-signed paper contract. Added to the writing condition (e21, e22) and to the negative scenario; also stated the art. 8 § 2 electronic-signature conditions for agency contracts (e23).",
+          "resolutionEvidence": ["e21", "e22", "e23", "p-d048651c742be8156407bc54"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1be59d853ac438320f9e79d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62": "9011c593edb070386f6a58be7b7fa47cf740655cd9b9e9d67e69ae5b0fa097ba",
+        "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8"
+      },
+      "unreadSources": [
+        "Earlier Justel version of art. 8 showing the repealed § 3, second paragraph, 1° (before 11 June 2026)",
+        "Act of 30 August 2016 (amending art. 8) and Act of 21 July 2016 (amending art. 4), not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-12 (second round): art. 8 § 3, second-paragraph carve-out now switches off the open-ended consequence (not only the exit right); negative scenario narrowed; art. 4 § 2 and art. 8 § 2 e-signature rules added. Arts. 4-8 re-read; art. 6 and successive-trial-period statements unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

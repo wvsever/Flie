@@ -2,294 +2,258 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1e92787e1bcc53faea23a4e8`
+Batch identity: `rb-a68d8d51cdd96d216afbf7e6`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-## rq-823c1dbb05f1e640a2c0b00937f7327b
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
-- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
+## rq-c21fbaefc42f057f2188020d70cb9778
+
+- Source: [regulation-883-2004](../generated/sources/regulation-883-2004.md)
+- Archived SHA-256: `3c71cc70e4ded87d66c257f1f4aa4ae62fb76d2fe2bc606638e831b623bc5efb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 125
+- Passages: 9; candidate signals: 89
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d8932016a17c90f3c42477ac`
-- `p-18c42f0ca0528422d5005130`
-- `p-5a5648e6224b6649a9b92e94`
-- `p-6694aaf38cb603bbefd8627e`
-- `p-65639372adb3b1e8505b3fe5`
-- `p-449bb07de393b23eb828903f`
-- `p-19bb691d03dad5d8c7a61eb0`
-- `p-91b2bbddf0c10c224debc303`
-- `p-bc113754bdb05b02f928567a`
-- `p-4b89a3b5bd347b5ef765b9ee`
-- `p-6d6ae1fdcf9f148cff21d883`
-- `p-e780a9d4d86a4b540b15b7c0`
-- `p-fb8c28a9f08dd8475c79b37a`
-- `p-8bb4d87fdb39840612f26f22`
-- `p-1f146aae649a7596eb438434`
-- `p-65a3cac73fd2ec0bd930a9d7`
-- `p-3a59a808860c779b6a95d5a6`
-- `p-9a5ccc2f913fe7b48b816855`
-- `p-e2463e9845f8d89938fcf305`
-- `p-f2891ba61409eff354e3fb6d`
+- `p-d8ea6cb2fa823d23f14aa04e`
+- `p-f0e7b2f50a5af39aa41809e6`
+- `p-50c514dcc8d67ae55299552e`
+- `p-83ea16cbd8d143d85934e78c`
+- `p-9a2a7f59311f9e9d909409a7`
+- `p-30880bebfb1f250aa3cfc932`
+- `p-68a2a80cf49fb53181bc2e3c`
+- `p-8170318b09f7a89bbb51cbf3`
+- `p-dba6c11cb4190504848d0ec5`
 
-## rq-bd2f66cd485dea1d50835f8f3dc0bb55
+## rq-4f27bd7e883c740b308cd11bea38a1b8
 
-- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
-- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
+- Source: [regulation-987-2009](../generated/sources/regulation-987-2009.md)
+- Archived SHA-256: `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 183
+- Passages: 20; candidate signals: 123
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6cd7c4fe494b046fb665204e`
-- `p-7777280b50433a5dd41eb87e`
-- `p-9cc7f9f674fc31c3ff39f732`
-- `p-e5f5c2fb689b7fba7dd5f412`
-- `p-6afc8fd670db5e6fa3bd5283`
-- `p-1716ac5cc80dced0f6897aa3`
-- `p-e0f231b138b6626f90d7be4a`
-- `p-422b648b7437bca5b4dde184`
-- `p-807c36568b4babb88056e597`
-- `p-0c134078e3ab195d4a2bb406`
-- `p-ec80f3dd519626048657ef42`
-- `p-4e81cbec5d50a18f3b1fed5a`
-- `p-bd1a99874e2a9f2cc1d0398a`
-- `p-e95499be305d6b854981b69c`
-- `p-76d6e2a6d09d2d34ce2e120a`
-- `p-35c9247ff70d12bc54cceaee`
-- `p-9d40472b9b96f36360e49de3`
-- `p-950edccb088e907eea224821`
-- `p-4180b84f8cee0fc568059eff`
-- `p-4a95339c5069938b355b5c0f`
+- `p-09865cf122d02e3395ece789`
+- `p-ac4cf37463c65a8078dace36`
+- `p-dacbe68833ed1c1e4ade9aa5`
+- `p-a514ee05af752e63649e999e`
+- `p-a27a636823ece7b84e615162`
+- `p-3581fd238b792b7c1d5b6601`
+- `p-715bb64ee0b37e69eef44b58`
+- `p-bb7114633553b51a97f22a24`
+- `p-2ad8daf2ab983ecc0ebeb99a`
+- `p-0e209332f4b4e8df7c590f0b`
+- `p-d9534ee9c23ace980263f84f`
+- `p-7e80022cbe5140351ed85eed`
+- `p-36d2b74a6f81793c8514ba77`
+- `p-4a66efc6ac14c225e90bf9d0`
+- `p-c63741b394c1e1a7504945bb`
+- `p-2f23605b328c347b9a884294`
+- `p-196f70756c302fdc9eecd15f`
+- `p-b2e9995f2b0baebd4a7e4e4e`
+- `p-dbb34c2c2717bf1fd0d62e11`
+- `p-80f95feb08221d9fa39e9f97`
 
-## rq-5dc7a73782f3ba8d97a3ad050ffb189b
+## rq-45c679b51b3f462dfe34cefabcdd1dc7
 
-- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
-- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
+- Source: [regulation-987-2009](../generated/sources/regulation-987-2009.md)
+- Archived SHA-256: `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 137
+- Passages: 20; candidate signals: 104
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e2ba9d12bb622357f1ac3e7c`
-- `p-90f92861a7a75baa96662b6c`
-- `p-7470f92574d7af3feb210fcc`
-- `p-88efa5786c9f65d2975fd4a0`
-- `p-159e6385022f603b137977d7`
-- `p-3bedc0734af81068291505b9`
-- `p-6432c09ffdb7bc931978069f`
-- `p-d854560bee445a1edba72ebf`
-- `p-45fafa9fe3e267bf2f02c934`
-- `p-fc33f06255a50de23ec189fa`
-- `p-80030ff0d0b51d6e637642a9`
-- `p-4335d6410e408a5e4ed0d9b3`
-- `p-81a1b3e07d000963097c155b`
-- `p-d13143edbf86ea94470ccf25`
-- `p-04794c912aa827191ec82123`
-- `p-73f56d95de865b8cb279989b`
-- `p-d2dd36d515ad8d90738ceb9b`
-- `p-7f75dedfbd68c77f17cdee05`
-- `p-bfdcf69f54fdf0b7edeeda44`
-- `p-fc5ea935ff9fdf7e14a44f6a`
+- `p-88fe690cf62a063e44666c4a`
+- `p-f6041d240b6d1a34cd216fba`
+- `p-917c696fd38c278fbc24687b`
+- `p-944fe4c81c3a71e4bb5d233a`
+- `p-957fff61bda4b8bf32500380`
+- `p-f5494838c33a92eb424551da`
+- `p-156528c2c9f02daa4799101c`
+- `p-461c6ae0d4511b57fdaa97ef`
+- `p-359416241903c176bf11e57c`
+- `p-842bd5bd883542800447202e`
+- `p-a87e6b3cd78bd901fa9dd208`
+- `p-e35757b0fb6ba26405814b9d`
+- `p-23de20a923e65877127edbe0`
+- `p-7971286bdb7424bfcd37d329`
+- `p-67cb2a907a41c2d3ef6b9096`
+- `p-79369ddf9c86aa563b57eed8`
+- `p-1d7f34c17ace1329a7b2ee4c`
+- `p-75713173cb09af85cd1c901b`
+- `p-ce63e0831022ce68f65a38e2`
+- `p-32aa21fd6aa20fb137fa5da2`
 
-## rq-91f3b86f5038ed6a76db9c01fc9b2f2d
+## rq-9b7e7fe3ab3445ead0d18b6515227adc
 
-- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
-- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
+- Source: [regulation-987-2009](../generated/sources/regulation-987-2009.md)
+- Archived SHA-256: `92c6308bba4d9fe5c5cc65bc6d234afdbc9a5153da4a90e64ae49d066037f839`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 60
+- Passages: 7; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2815a63eb762e11b567a1cfc`
-- `p-408f4dff9cc086ba98fe6eec`
-- `p-9b38c5966395625c0a15f969`
-- `p-c4e081732cb1019a5445fade`
-- `p-5369be22c8aada4a914f7689`
-- `p-e1c4461cf27ed2ff6dea0f3c`
-- `p-8230b467ff4b6eb6a6b4466e`
+- `p-7cd28e1fe766370b4cec0c3a`
+- `p-ed55c24ffd8e87b862d4f731`
+- `p-98e81908aeb0b5d2cc78e013`
+- `p-028f40dfd592b6be383566e4`
+- `p-889fb20af6095a18bd992948`
+- `p-dfbd17ebe10470192f5cba78`
+- `p-a07c16afa96fc94e96103619`
 
-## rq-88d124b51c94a43640070a9d02c25f2d
+## rq-b09204f5561a570a5615fa43d6654d71
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [royal-decree-1974-04-18](../generated/sources/royal-decree-1974-04-18.md)
+- Archived SHA-256: `98784cc59c8c49039e5fafa07a6aa667d15148b061b1d2cf15da4ecc732b4598`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 89
+- Passages: 5; candidate signals: 16
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4dfcdd07287c93158e825a6c`
-- `p-c1350c47b7ab2ecc45692085`
-- `p-7ab433abc97668e392cfe5ec`
-- `p-9c7ce398cca557a3ad03f919`
-- `p-8d5c30a57414b56fb17ec0c0`
-- `p-7014d11d38f98b9a4337408a`
-- `p-0c57958f912cae5e3441d6a4`
-- `p-9855cc938a84708e66073f74`
-- `p-3d1aff8e368e19fcb750dfea`
-- `p-c1b2878f5d5cd43d1e9545b5`
-- `p-df7fe47e7751657c053fc7f1`
-- `p-afa38d2b76823570915fa4bf`
-- `p-166128545a624c04513ef1a2`
-- `p-9f15bb63a21a2328625d8608`
-- `p-e08979b77fb30d2318d504b1`
-- `p-30fe7f592c425dc42da565d8`
-- `p-6b0aa86e8c4fece0bf102924`
-- `p-b80e27d3c56b0356e5029a37`
-- `p-e5f39b4144a9d2969a22b742`
-- `p-48bbe0ba5fda1f18867b70bb`
+- `p-d8d77d7092eecf5d04fad503`
+- `p-4be8c88b9873a8fc07ccee37`
+- `p-4b3a1692cbb2a2497a896fb9`
+- `p-db7e52db2677454f22c87610`
+- `p-eaa5a941b4d0181223921aff`
 
-## rq-99175cbfdc678a9954a4662161a60d92
+## rq-ba5168e6d5805142c9a3254040e6bf23
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [royal-decree-213-1983](../generated/sources/royal-decree-213-1983.md)
+- Archived SHA-256: `537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 88
+- Passages: 11; candidate signals: 84
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3f5e4240aa74d19044ae7803`
-- `p-e4662429a8943aa4ceaf3f68`
-- `p-8d36fe9cbacadc3776b0d962`
-- `p-54b39d8d40d6abc49bf50bfa`
-- `p-dd906aad3004c01deb10285a`
-- `p-4de8a478e214af33f0b4fab1`
-- `p-2487574cb27f0e5913e08ad7`
-- `p-08fd3f6067e56df769ad8ca4`
-- `p-2a3d5502e353c6a8e3f4d0b6`
-- `p-d053e19d5764c719369389d9`
-- `p-e50e30cbadc796f4e7707316`
-- `p-ea58ddfe8ad96c245a56653e`
-- `p-9f618da71193fd4d41cad159`
-- `p-f695c177f254c8d00a310821`
-- `p-7a063e53130cc36ed72cf58f`
-- `p-0d4d8c0c57a7569489a638a5`
-- `p-48a5b01aeebbae2bae90e66f`
-- `p-b2e7bf6ce6861c880672ded8`
-- `p-6bdb158f188d2aeb454ed01b`
-- `p-f421d719b393c26b10d70750`
+- `p-e6abca1e49b4b060d49b716c`
+- `p-5b92788592abc8874eff035a`
+- `p-edd0ca33977b9492da2d4efb`
+- `p-5ba80df940dd8236e42b830c`
+- `p-6db6d9cfe8a30502780155aa`
+- `p-a6b99715eb9397849c7d7684`
+- `p-ec7a6f5d7af3d6827faa1955`
+- `p-14076ff1293f4eedae72d238`
+- `p-20dca576856104e5d0c74265`
+- `p-34641a70d68edc3abb3499f7`
+- `p-137a14746f031c3beca6b4ec`
 
-## rq-b0aeb34e914a264014ff7861f36b6d80
+## rq-9b3086f45a0bfc94b754bba57be7d3bd
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 62
+- Source: [rsz-first-recruitment-reduction](../generated/sources/rsz-first-recruitment-reduction.md)
+- Archived SHA-256: `3d2333d50f810789b57fffb0eeddc19c401ca6e0fde9ec67650a6e541dffd93c`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 17; candidate signals: 122
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c19b45a194300bac0eea930f`
-- `p-12659eff4d14c02e3245fc7e`
-- `p-980583e815992e6f43620c8a`
-- `p-e63e22bc87e373510930a5ca`
-- `p-0ead107c6e1e3f9d55127dd9`
-- `p-f4c7539265146f3b8ab57126`
-- `p-0fb72fd1430e20494325497b`
-- `p-4e51c147e8afb6a3261a58f5`
-- `p-c6ac40f0cf252e5ac0fb15f7`
-- `p-2431a1842f2b3c7c16829f89`
-- `p-ea01141130e0427b08b7bc7c`
-- `p-0d8894b3dcea281030360687`
-- `p-7ba436140946a99c5711aa27`
-- `p-c0d3273504ea6897b00709f8`
-- `p-2a378ac381bc0c430d52b237`
-- `p-ecdb4148d66d1f930969745c`
-- `p-4cf5b3ba30078b1e516654f1`
-- `p-3be58421c6c74efb7d4d566c`
-- `p-e302bc4ca9b9896e7d099171`
-- `p-9f40b89a48e43d81c71d3eb6`
+- `p-48c21a68a699fcd695096989`
+- `p-5a850e48d5dcf47b7a707de7`
+- `p-c296d8562e725d52906fce08`
+- `p-f3f853a046224e55715f4d22`
+- `p-42094ae3fe9bbe765188d735`
+- `p-7db3218b2ecef5924e28cb03`
+- `p-75fcdde9e0566e50485630a5`
+- `p-9841dcaecd625a5d18945c4a`
+- `p-cc9a65f625a39ac31de4d5a7`
+- `p-bc86ecf9ac0ce8338ea73792`
+- `p-08a05630b6aa10605fe3f154`
+- `p-49aed2f0fe685be000c06c75`
+- `p-2bc021509c7fef497ddff53a`
+- `p-02c4f78611e4566afe337b19`
+- `p-2c8233c2371651663c90b01b`
+- `p-5c6d9c1ef4f168a90d1c2d2b`
+- `p-498e993ec88d8c0ed4af380d`
 
-## rq-97145189063456113a6739a2a92efa2f
+## rq-7f12a7f9624eb6ee9adeaa0cf34ec035
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [rsz-royal-decree-1969](../generated/sources/rsz-royal-decree-1969.md)
+- Archived SHA-256: `8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 71
+- Passages: 20; candidate signals: 246
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-845af12eb278a315391570bf`
-- `p-c9103f3a9ef1593f10f073f2`
-- `p-9f568a5211c52713f2850381`
-- `p-aa8d420cb36047f51d4053ec`
-- `p-1ab092fef8ce91d2938a8ec9`
-- `p-4734d655652fcc4fae0cbe1b`
-- `p-403f44af51ffdb9f7ff26855`
-- `p-8bdc6df1088263019fce81f8`
-- `p-6b51ba7687993a64173090cb`
-- `p-c875d6dc755d0f76a6fa7af6`
-- `p-491c557cdaa47a02309b82c6`
-- `p-e12be1904e689acfce4f75df`
-- `p-4a2d27a13547716f0fdba7a2`
-- `p-4628c905414d75facd6669e6`
-- `p-788b76a234172869df68d717`
-- `p-2243abd7947e152bbab5f553`
-- `p-6d713cbd9561fd5f91e8e088`
-- `p-09108d9157edd0424e38ad56`
-- `p-f6480217b69e525573532d8a`
-- `p-7747ef2999515141f34a33d4`
+- `p-31eb33aa4714c070f7f2c9a4`
+- `p-6185e1d8e3c6196925cadc90`
+- `p-3436fe5c8bfbd526be0c314a`
+- `p-e548801676cac57e73f14dd0`
+- `p-a31b80c8576f1c54205383e2`
+- `p-a4b2e4589ad8434ae82641f6`
+- `p-7114e1b412f2ed6694d087c6`
+- `p-41099c75d9f28e41cdadafcb`
+- `p-6a401e30b3fe9465647da53a`
+- `p-36ff6acc6aa548c7b474658e`
+- `p-942ef6464bd86d36f18ae576`
+- `p-dee9fd1eab471f384e1abc6b`
+- `p-eead89272e228e6c6b0d3644`
+- `p-27ffd6e583844bf4c8371f00`
+- `p-698cba040adab6341618b842`
+- `p-6d5b9224468ec5e488b97b37`
+- `p-1d1c5725a0ccd96a22f7c337`
+- `p-52573a8ddf3aefc1ef19bf42`
+- `p-4df1edfe35f129b667a03ebb`
+- `p-7c6c2126877ad1e46e68d0f9`
 
-## rq-33ae4014314b9538e3c1871fc61d6cbe
+## rq-b1d9200b9f5cc1461b1c30b99479f34b
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [rsz-royal-decree-1969](../generated/sources/rsz-royal-decree-1969.md)
+- Archived SHA-256: `8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 90
+- Passages: 20; candidate signals: 228
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-05e60dcd546793525364c452`
-- `p-27769583c369bfd3b3db73b0`
-- `p-c5a30fa26404ddbd51dc4df9`
-- `p-5756e5e585a3eb8fa9e1a22e`
-- `p-da344e4a8db687faaa2292fa`
-- `p-3e7cb22a324b8c7f6f9c008c`
-- `p-8a8c23d6a792ded19845b76e`
-- `p-538c90e9d124f1e830b476d6`
-- `p-ee4a2acc01ab80436cbd042d`
-- `p-35bb9b56fae6932cff3054c9`
-- `p-6d005efae04b27143ff7d9e0`
-- `p-eb7c29a23be8c83be62a8a67`
-- `p-79a9a2f131b08065666c6324`
-- `p-aa38ffbd7c13443587ea824b`
-- `p-85085383ab87df77afb0cda8`
-- `p-522691f011987df7075f2308`
-- `p-a9f71fb40b36a35c0cec9c75`
-- `p-f49809a4a9935e7b2846ca14`
-- `p-4b6e2b8af912c9aba58a28e1`
-- `p-f3dfa3c53287423101393f33`
+- `p-bc2c13f68cc4a54755c32192`
+- `p-507ce632e278c8bd3e3a9d41`
+- `p-d34f6e5d72c90a30c98b5148`
+- `p-086894168c50d100063a6252`
+- `p-2a2eaf8e54e41145fe7ae473`
+- `p-24bfc322aa12f17f5075c825`
+- `p-a56f975c1ea6717fc77c3f86`
+- `p-6d841aa0e232cf1ca917ff7e`
+- `p-56327097837bd227fe17f9d8`
+- `p-89ccd63258b6fef933823e7d`
+- `p-34489f698b34797ddbda425a`
+- `p-3bee10178b3bcf57effb5c27`
+- `p-30d116977e33e56f5bbf5b2d`
+- `p-c4eb89013d129337cb6b404b`
+- `p-ba18720a9350ae81bfd22f77`
+- `p-55b75322394350bc1f1d946b`
+- `p-4d1d292f7808a5d103e610a2`
+- `p-8995a7bce270b7d6df18d9f5`
+- `p-aa6341f32d1482045762955d`
+- `p-0189465e4133c72be59aba2c`
 
-## rq-f4f8b7b540e8d0a5d8b10facd56f684f
+## rq-a0a87d75cdea664e33f46f193a070972
 
-- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
-- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
+- Source: [rsz-royal-decree-1969](../generated/sources/rsz-royal-decree-1969.md)
+- Archived SHA-256: `8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 97
+- Passages: 20; candidate signals: 163
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8817661db8f6583c9e093963`
-- `p-4d2021114bff9c9e87de34ce`
-- `p-ad5ceb712a1683b7703a21f3`
-- `p-cfa3e4f155fbd605cc588b67`
-- `p-d1a652a2313efcdcbd8f8d7b`
-- `p-cdbe37d970800a0a57257cee`
-- `p-936f35c3a2ff094eeae3480e`
-- `p-9987e5fba7539a327dfe1a01`
-- `p-85e0f09d37b15c4b2fa5a710`
-- `p-c2eade9dd2748c7f88c2024b`
-- `p-bde4df66bc6ad8706cb6bf4a`
-- `p-4ffa1ba8d54dbf34d970cf74`
-- `p-d3deb7c83ab23c5f7427823c`
-- `p-f6447dcaec2f11a3301085d3`
-- `p-697d38be39cffbbb6bc97e51`
-- `p-474a308d3371ca1b6ae84fbd`
-- `p-8ba78ed7ddd2fb5e6a5d5f08`
-- `p-bbe2c8e462e190c4df8cdb62`
-- `p-dfcab7954e9911707f34284a`
-- `p-9920c89d2cd70928fd11a95a`
+- `p-b92b94c3677ea3007097cfe9`
+- `p-8f327d75a41e1d939a376f21`
+- `p-9a4cf5427c1de6606bdf70f0`
+- `p-4d79049d3254b2f748d06979`
+- `p-105cdcc27d1557d8fa0ea296`
+- `p-a038692009c04d63cc8e40c1`
+- `p-5720b86a15fb067dee8a08c5`
+- `p-3f45c0d1f742ca372c00bf3f`
+- `p-1a03987f0fcd1779cbad0fe0`
+- `p-bb6fb816db3882f98639f59a`
+- `p-2a97b94481197ca328fd9bbf`
+- `p-b4d91875e216936a1c543095`
+- `p-06be0faed4bcfc2fcca1bb83`
+- `p-233ab6967f0339fc2baa54af`
+- `p-27938da5b0933beea1eb233c`
+- `p-8181aa5d2aa5abfb566e225c`
+- `p-09e1bf0293aaa68e2626db47`
+- `p-4c36bcf4d60bd3c4e66fb87d`
+- `p-06b84144933b9151e3ec49ff`
+- `p-f18c1c947fd3f764a3caf647`

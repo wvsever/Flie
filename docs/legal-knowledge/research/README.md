@@ -4,378 +4,775 @@
 
 Generated navigation snapshot. Do not edit these assignment pages to track progress.
 
-- Packages: 3498
-- Distinct passages: 56807
-- Candidate signals: 190937
-- Assignment Markdown files: 351
+- Packages: 7206
+- Distinct passages: 112314
+- Candidate signals: 387170
+- Assignment Markdown files: 730
 - Maximum packages per assignment: 10
 
-Process P1 first, then P2 and P3. Priorities are research signals, not legal severity. An assignment is not proof of applicability. Package IDs bind the archived passage versions; batch ordinal names may change when the corpus changes. Claim by package ID, not filename.
+Process P1 first, then P2 and P3. Priorities are research signals, not legal severity. An assignment is not proof of applicability. Package IDs bind the archived passage versions. A published batch keeps its number: new packages go into new batches after the last one. Claim by package ID, not filename.
 
 The orchestrator owns assignment coordination. Researchers must not self-approve; keep results in the proposition files and report completed, blocked and duplicate packages separately.
 
+Batches P1-001 to P1-334, P2-001 to P2-059 and P3-001 to P3-337 are frozen in [the research order](../research-order.json): they keep their number, package membership and order. A package that has left the queue for good is listed on its page as withdrawn.
+
+Batches P1-001 to P1-020 were assigned before relevance ordering. Every other batch follows the relevance order below.
+
+Packages are placed by relevance group: packages from sources in Flie's most needed relevance group come first, then the next group, keeping queue order within a group. Relevance follows the product's ticket priorities, not legal severity or applicability. New packages are ordered among themselves and follow the last frozen batch.
+
+| Rank | Relevance group | Tickets |
+|---:|---|---|
+| 1 | Official attendance, declarations of works, chain liability and payment withholding | BE2, BC2, BC3, BC33, BC34 (P0) |
+| 2 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa | T1-T4, E2, E3, BC4, BC5, BC6, BC11, BC12, BC15, BC22, BC29, BC30, BC35, BC36 |
+| 3 | Privacy, monitoring, retention, records and electronic signatures | REL1, BC18, privacy inventory |
+| 4 | Site safety, basic safety training, coordination, accidents and asbestos at work | BC8, BC23, BC37 |
+| 5 | Structured invoicing, VAT, payment terms and price revision | BC10, BC38 |
+| 6 | Contracts, liability insurance, public procurement and contractor recognition | BC24, BC25, BC31, BC9 |
+| 7 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums | BC9, BC16, BC17, BC21, BC27, BC39 |
+| 8 | Product, chemical, machinery, installation and vehicle technical rules | BC40 and supporting research; Flie does not certify products or vehicles |
+| 9 | Other sources not yet mapped to a relevance group | — |
+
 ## P1 — Actionable signals
 
-| Assignment | Batch identity | Packages | Passages | Signals |
-|---|---|---:|---:|---:|
-| [legal-research-p1-001.md](legal-research-p1-001.md) | `rb-64727ab19958ebd69b668c43` | 10 | 122 | 374 |
-| [legal-research-p1-002.md](legal-research-p1-002.md) | `rb-833045dbc04a277dd789f1d5` | 10 | 169 | 971 |
-| [legal-research-p1-003.md](legal-research-p1-003.md) | `rb-1bb5af18ba5532466c24ad94` | 10 | 185 | 972 |
-| [legal-research-p1-004.md](legal-research-p1-004.md) | `rb-09f1a2804f9e1b06138302bf` | 10 | 166 | 955 |
-| [legal-research-p1-005.md](legal-research-p1-005.md) | `rb-e4d86eeeac25953012193817` | 10 | 188 | 1103 |
-| [legal-research-p1-006.md](legal-research-p1-006.md) | `rb-9deb74fc2ccf66129e9aa5fb` | 10 | 164 | 1147 |
-| [legal-research-p1-007.md](legal-research-p1-007.md) | `rb-379286e56036a42a4b886cd0` | 10 | 200 | 1209 |
-| [legal-research-p1-008.md](legal-research-p1-008.md) | `rb-c9f9de40cea077c707996a02` | 10 | 196 | 803 |
-| [legal-research-p1-009.md](legal-research-p1-009.md) | `rb-9144f3dff5a7e36a69ffab5d` | 10 | 187 | 875 |
-| [legal-research-p1-010.md](legal-research-p1-010.md) | `rb-8ed9a05a3521f67695cb9fe2` | 10 | 187 | 596 |
-| [legal-research-p1-011.md](legal-research-p1-011.md) | `rb-2d0e7ee7061240be7d3e26d0` | 10 | 181 | 536 |
-| [legal-research-p1-012.md](legal-research-p1-012.md) | `rb-e1ae4ffb4a5608cb5e090765` | 10 | 200 | 776 |
-| [legal-research-p1-013.md](legal-research-p1-013.md) | `rb-91dc4b1741a2961fbb715375` | 10 | 200 | 968 |
-| [legal-research-p1-014.md](legal-research-p1-014.md) | `rb-3db3431bd5b09132cc1b6cc2` | 10 | 199 | 1378 |
-| [legal-research-p1-015.md](legal-research-p1-015.md) | `rb-a884e0ee6591f70dcd183432` | 10 | 187 | 476 |
-| [legal-research-p1-016.md](legal-research-p1-016.md) | `rb-9313456512a30097dc2cca19` | 10 | 190 | 641 |
-| [legal-research-p1-017.md](legal-research-p1-017.md) | `rb-ec0a3b90c791026ea3b65b9d` | 10 | 200 | 669 |
-| [legal-research-p1-018.md](legal-research-p1-018.md) | `rb-7016b71a2f4a24a2f92387d1` | 10 | 186 | 718 |
-| [legal-research-p1-019.md](legal-research-p1-019.md) | `rb-de2b898a9efaf56a7e6abac7` | 10 | 200 | 674 |
-| [legal-research-p1-020.md](legal-research-p1-020.md) | `rb-84e6076d09ac1ee845394b8a` | 10 | 200 | 549 |
-| [legal-research-p1-021.md](legal-research-p1-021.md) | `rb-eed3c1418ca050d96ca2caf4` | 10 | 200 | 456 |
-| [legal-research-p1-022.md](legal-research-p1-022.md) | `rb-3f8a410504c16cee28d435e1` | 10 | 200 | 444 |
-| [legal-research-p1-023.md](legal-research-p1-023.md) | `rb-fe117e028b36140849c4bcf9` | 10 | 200 | 433 |
-| [legal-research-p1-024.md](legal-research-p1-024.md) | `rb-1a62cb8be091c3cff2e511f0` | 10 | 200 | 534 |
-| [legal-research-p1-025.md](legal-research-p1-025.md) | `rb-5ad7c76134a341211b02b9b7` | 10 | 200 | 554 |
-| [legal-research-p1-026.md](legal-research-p1-026.md) | `rb-dd14d35872eb39288a81d24a` | 10 | 200 | 553 |
-| [legal-research-p1-027.md](legal-research-p1-027.md) | `rb-b579bdd87136d76b080bcbd3` | 10 | 200 | 682 |
-| [legal-research-p1-028.md](legal-research-p1-028.md) | `rb-a7ac11d334281de2114e0c31` | 10 | 200 | 807 |
-| [legal-research-p1-029.md](legal-research-p1-029.md) | `rb-fa08baa22e64d1befbc53f57` | 10 | 200 | 551 |
-| [legal-research-p1-030.md](legal-research-p1-030.md) | `rb-3f8bc29aad3594d4c544daa0` | 10 | 200 | 507 |
-| [legal-research-p1-031.md](legal-research-p1-031.md) | `rb-f042edbb7ca2858773da9cca` | 10 | 200 | 773 |
-| [legal-research-p1-032.md](legal-research-p1-032.md) | `rb-88ba685edd46f40885c78728` | 10 | 200 | 516 |
-| [legal-research-p1-033.md](legal-research-p1-033.md) | `rb-2233908b32c087723ee1741f` | 10 | 200 | 430 |
-| [legal-research-p1-034.md](legal-research-p1-034.md) | `rb-78e34be9c1a0a1199c9e6379` | 10 | 200 | 663 |
-| [legal-research-p1-035.md](legal-research-p1-035.md) | `rb-96d09f16419e00e81d49bc9b` | 10 | 200 | 626 |
-| [legal-research-p1-036.md](legal-research-p1-036.md) | `rb-d969af5f36ec3af171570fa8` | 10 | 200 | 804 |
-| [legal-research-p1-037.md](legal-research-p1-037.md) | `rb-0a0406c23ba82f0471147e36` | 10 | 183 | 1023 |
-| [legal-research-p1-038.md](legal-research-p1-038.md) | `rb-883af15f4895676dd3c8a387` | 10 | 97 | 362 |
-| [legal-research-p1-039.md](legal-research-p1-039.md) | `rb-22658856e88a0210bd8aa6c3` | 10 | 138 | 533 |
-| [legal-research-p1-040.md](legal-research-p1-040.md) | `rb-929b99af0822cc6b9d1fbddc` | 10 | 127 | 441 |
-| [legal-research-p1-041.md](legal-research-p1-041.md) | `rb-b4bb2f1f303b10cb88c4d4c5` | 10 | 140 | 1059 |
-| [legal-research-p1-042.md](legal-research-p1-042.md) | `rb-e45c45eb77ef10033e9f2b3b` | 10 | 137 | 796 |
-| [legal-research-p1-043.md](legal-research-p1-043.md) | `rb-b0303b3af5a3ceb361ed0936` | 10 | 129 | 386 |
-| [legal-research-p1-044.md](legal-research-p1-044.md) | `rb-8c3df02a76e8b621bad17c8c` | 10 | 195 | 682 |
-| [legal-research-p1-045.md](legal-research-p1-045.md) | `rb-1e92787e1bcc53faea23a4e8` | 10 | 187 | 1002 |
-| [legal-research-p1-046.md](legal-research-p1-046.md) | `rb-9550db35afb4b9fedde24c1b` | 10 | 137 | 842 |
-| [legal-research-p1-047.md](legal-research-p1-047.md) | `rb-14a64fa3fe05a79292cdcc84` | 10 | 190 | 782 |
-| [legal-research-p1-048.md](legal-research-p1-048.md) | `rb-1c2c67f530bcfcf330b60bef` | 10 | 183 | 1075 |
-| [legal-research-p1-049.md](legal-research-p1-049.md) | `rb-ca0d4d7bd9ca741fd97719e2` | 10 | 174 | 655 |
-| [legal-research-p1-050.md](legal-research-p1-050.md) | `rb-ab8d88a8f43ce358a66a2d3c` | 10 | 136 | 648 |
-| [legal-research-p1-051.md](legal-research-p1-051.md) | `rb-66a7233cae4e5e4662550051` | 10 | 200 | 1147 |
-| [legal-research-p1-052.md](legal-research-p1-052.md) | `rb-b6d6201695ec09fdbf1f5df5` | 10 | 200 | 877 |
-| [legal-research-p1-053.md](legal-research-p1-053.md) | `rb-2d8b21defb1339db276ffdd5` | 10 | 137 | 404 |
-| [legal-research-p1-054.md](legal-research-p1-054.md) | `rb-3d5ca4258f3a39a3a5ee89ba` | 10 | 174 | 898 |
-| [legal-research-p1-055.md](legal-research-p1-055.md) | `rb-e436d34da6721707b4119193` | 10 | 173 | 740 |
-| [legal-research-p1-056.md](legal-research-p1-056.md) | `rb-2ddaac911a40c02e8d15cf26` | 10 | 147 | 702 |
-| [legal-research-p1-057.md](legal-research-p1-057.md) | `rb-2c1b9b096240ce18b391e968` | 10 | 188 | 599 |
-| [legal-research-p1-058.md](legal-research-p1-058.md) | `rb-9a5927296e7169c4b3ea1acf` | 10 | 169 | 525 |
-| [legal-research-p1-059.md](legal-research-p1-059.md) | `rb-38ce9a1515e1401209a37aa6` | 10 | 106 | 364 |
-| [legal-research-p1-060.md](legal-research-p1-060.md) | `rb-d0f062aceb70b2f8a4b0f15b` | 10 | 153 | 504 |
-| [legal-research-p1-061.md](legal-research-p1-061.md) | `rb-f24543acad8f0269be9079e8` | 10 | 169 | 1252 |
-| [legal-research-p1-062.md](legal-research-p1-062.md) | `rb-fcce2e9bc3c3a0da92eb1bbb` | 10 | 200 | 1520 |
-| [legal-research-p1-063.md](legal-research-p1-063.md) | `rb-06405a25b8fbb60f32150c46` | 10 | 200 | 1617 |
-| [legal-research-p1-064.md](legal-research-p1-064.md) | `rb-860dd358471ccde9667bc7cb` | 10 | 200 | 1423 |
-| [legal-research-p1-065.md](legal-research-p1-065.md) | `rb-38e9a2a3387f706f1b1e9be8` | 10 | 200 | 1848 |
-| [legal-research-p1-066.md](legal-research-p1-066.md) | `rb-568ddfd7b625a71ecda2389b` | 10 | 172 | 674 |
-| [legal-research-p1-067.md](legal-research-p1-067.md) | `rb-7c52be0e5576dbc49bca3ab4` | 10 | 200 | 712 |
-| [legal-research-p1-068.md](legal-research-p1-068.md) | `rb-8e338adfb2d169bf5bb4922e` | 10 | 197 | 581 |
-| [legal-research-p1-069.md](legal-research-p1-069.md) | `rb-f5502f5b3e4ade1ed6515450` | 10 | 200 | 672 |
-| [legal-research-p1-070.md](legal-research-p1-070.md) | `rb-dbe9e19ef149c1b43026f3ef` | 10 | 200 | 598 |
-| [legal-research-p1-071.md](legal-research-p1-071.md) | `rb-7f7f7ec0d41f187da0e8af26` | 10 | 153 | 1027 |
-| [legal-research-p1-072.md](legal-research-p1-072.md) | `rb-12671c05310c4f3756ebc4d7` | 10 | 156 | 600 |
-| [legal-research-p1-073.md](legal-research-p1-073.md) | `rb-9eaea4467be4efc090f17898` | 10 | 173 | 734 |
-| [legal-research-p1-074.md](legal-research-p1-074.md) | `rb-17e5476a0d85f59e9952de29` | 10 | 119 | 675 |
-| [legal-research-p1-075.md](legal-research-p1-075.md) | `rb-3417c49ac64a0de9fb345c3d` | 10 | 152 | 652 |
-| [legal-research-p1-076.md](legal-research-p1-076.md) | `rb-9e420e2d6d25b21f60619fb1` | 10 | 144 | 650 |
-| [legal-research-p1-077.md](legal-research-p1-077.md) | `rb-9d53e59a281c817ec4de5ea2` | 10 | 122 | 498 |
-| [legal-research-p1-078.md](legal-research-p1-078.md) | `rb-609274cdf672c5f43e4bf229` | 10 | 200 | 936 |
-| [legal-research-p1-079.md](legal-research-p1-079.md) | `rb-d9ce608b9e90f1f15e9bed47` | 10 | 200 | 1181 |
-| [legal-research-p1-080.md](legal-research-p1-080.md) | `rb-c99453ac90b885bb383a2e34` | 10 | 159 | 1044 |
-| [legal-research-p1-081.md](legal-research-p1-081.md) | `rb-44e1dcc88222c478d612c34a` | 10 | 200 | 1543 |
-| [legal-research-p1-082.md](legal-research-p1-082.md) | `rb-dd19d5718666cdb8c5386c78` | 10 | 200 | 899 |
-| [legal-research-p1-083.md](legal-research-p1-083.md) | `rb-93fe688393ceaa0670a1275b` | 10 | 154 | 628 |
-| [legal-research-p1-084.md](legal-research-p1-084.md) | `rb-c16a9efd6b7f55447f17659d` | 10 | 134 | 572 |
-| [legal-research-p1-085.md](legal-research-p1-085.md) | `rb-4896bd38d72f5e7ecd729ac7` | 10 | 187 | 1163 |
-| [legal-research-p1-086.md](legal-research-p1-086.md) | `rb-238a6df3a76107e521acf0d9` | 10 | 200 | 1581 |
-| [legal-research-p1-087.md](legal-research-p1-087.md) | `rb-8bd5b421e70b5231f1332f1c` | 10 | 179 | 666 |
-| [legal-research-p1-088.md](legal-research-p1-088.md) | `rb-3056574900f24cc05c9c6054` | 10 | 148 | 1468 |
-| [legal-research-p1-089.md](legal-research-p1-089.md) | `rb-ab0e25a85cb66619dd5c4420` | 10 | 200 | 873 |
-| [legal-research-p1-090.md](legal-research-p1-090.md) | `rb-e471f9e28fcec7dfbccaff5f` | 10 | 195 | 721 |
-| [legal-research-p1-091.md](legal-research-p1-091.md) | `rb-ce8b5d5cfec0c3f79dcf56fd` | 10 | 56 | 332 |
-| [legal-research-p1-092.md](legal-research-p1-092.md) | `rb-740063dbe7e88f7106fa4d68` | 10 | 129 | 406 |
-| [legal-research-p1-093.md](legal-research-p1-093.md) | `rb-7714516fe3203b2298b4daf5` | 10 | 157 | 654 |
-| [legal-research-p1-094.md](legal-research-p1-094.md) | `rb-f05656805d890847025365e2` | 10 | 200 | 399 |
-| [legal-research-p1-095.md](legal-research-p1-095.md) | `rb-9b1035fbc7f486c1b55f4757` | 10 | 179 | 1046 |
-| [legal-research-p1-096.md](legal-research-p1-096.md) | `rb-4fe0392b143dc33098f9da97` | 10 | 158 | 591 |
-| [legal-research-p1-097.md](legal-research-p1-097.md) | `rb-4b2fb41cbd9a6b6f76a0ba52` | 10 | 77 | 278 |
-| [legal-research-p1-098.md](legal-research-p1-098.md) | `rb-1c587adc7018073ebde02338` | 10 | 35 | 142 |
-| [legal-research-p1-099.md](legal-research-p1-099.md) | `rb-10108bc469b25b8f2767eadf` | 10 | 106 | 602 |
-| [legal-research-p1-100.md](legal-research-p1-100.md) | `rb-fc6407c6abb18ff5c8fee87c` | 10 | 39 | 92 |
-| [legal-research-p1-101.md](legal-research-p1-101.md) | `rb-1183c0f0d1f8629f17591b1b` | 10 | 112 | 324 |
-| [legal-research-p1-102.md](legal-research-p1-102.md) | `rb-eb5eb52230cae00573046819` | 10 | 54 | 204 |
-| [legal-research-p1-103.md](legal-research-p1-103.md) | `rb-e1481a71dc592a71b8b67c86` | 10 | 144 | 466 |
-| [legal-research-p1-104.md](legal-research-p1-104.md) | `rb-5d4e05b01d64923f0fb3fd18` | 10 | 82 | 383 |
-| [legal-research-p1-105.md](legal-research-p1-105.md) | `rb-0ec6399dfd9c8e739c78985e` | 10 | 87 | 490 |
-| [legal-research-p1-106.md](legal-research-p1-106.md) | `rb-ed7e27fe1e595d113fea2c16` | 10 | 89 | 327 |
-| [legal-research-p1-107.md](legal-research-p1-107.md) | `rb-5e479e15195bafc8f3b5b06b` | 10 | 34 | 146 |
-| [legal-research-p1-108.md](legal-research-p1-108.md) | `rb-96b624ab86a3108134e1467e` | 10 | 76 | 307 |
-| [legal-research-p1-109.md](legal-research-p1-109.md) | `rb-2f7ce9f59dd2c7442471fa9b` | 10 | 188 | 1015 |
-| [legal-research-p1-110.md](legal-research-p1-110.md) | `rb-38008528cb069de86fd3df5c` | 10 | 169 | 1115 |
-| [legal-research-p1-111.md](legal-research-p1-111.md) | `rb-f3dc805a7a31227f46d926b8` | 10 | 184 | 1077 |
-| [legal-research-p1-112.md](legal-research-p1-112.md) | `rb-3c0f17ed4d2bd053ed793c0a` | 10 | 193 | 1118 |
-| [legal-research-p1-113.md](legal-research-p1-113.md) | `rb-223dded52d4b71fe625f9181` | 10 | 167 | 922 |
-| [legal-research-p1-114.md](legal-research-p1-114.md) | `rb-08194a822f3a8eb6ce020f1f` | 10 | 194 | 1035 |
-| [legal-research-p1-115.md](legal-research-p1-115.md) | `rb-ea8166a0a5d6bb5c93812365` | 10 | 183 | 1286 |
-| [legal-research-p1-116.md](legal-research-p1-116.md) | `rb-4a06a46d89828149eba09126` | 10 | 105 | 517 |
-| [legal-research-p1-117.md](legal-research-p1-117.md) | `rb-f4f81f42711c0cc70322dd61` | 10 | 187 | 1668 |
-| [legal-research-p1-118.md](legal-research-p1-118.md) | `rb-951e632a1c3cfb63b3401653` | 10 | 167 | 1597 |
-| [legal-research-p1-119.md](legal-research-p1-119.md) | `rb-825f45674cb6b9ec8fa2b0bf` | 10 | 170 | 940 |
-| [legal-research-p1-120.md](legal-research-p1-120.md) | `rb-142c14d55db99ee547cd5670` | 10 | 145 | 699 |
-| [legal-research-p1-121.md](legal-research-p1-121.md) | `rb-e9002748670f22844b06e977` | 10 | 200 | 810 |
-| [legal-research-p1-122.md](legal-research-p1-122.md) | `rb-e130963130828b17a950e926` | 10 | 161 | 674 |
-| [legal-research-p1-123.md](legal-research-p1-123.md) | `rb-4b1dc858e1f16884c5df341e` | 10 | 105 | 913 |
-| [legal-research-p1-124.md](legal-research-p1-124.md) | `rb-ad9635814770794c16b3c615` | 10 | 107 | 236 |
-| [legal-research-p1-125.md](legal-research-p1-125.md) | `rb-3c65682e9fd6345f4c5526f2` | 10 | 177 | 660 |
-| [legal-research-p1-126.md](legal-research-p1-126.md) | `rb-6cfe967b68413c16170d9840` | 10 | 135 | 903 |
-| [legal-research-p1-127.md](legal-research-p1-127.md) | `rb-1349137368ee2ae0a9df6cb0` | 10 | 156 | 1419 |
-| [legal-research-p1-128.md](legal-research-p1-128.md) | `rb-bfc3b7b62d15731ca0e18a27` | 10 | 195 | 2131 |
-| [legal-research-p1-129.md](legal-research-p1-129.md) | `rb-a42e0b59d33f4a41612293c5` | 10 | 119 | 682 |
-| [legal-research-p1-130.md](legal-research-p1-130.md) | `rb-2eff2a17560830b5c4d77f75` | 10 | 151 | 895 |
-| [legal-research-p1-131.md](legal-research-p1-131.md) | `rb-ffb62b208eec9b60ded0c2ec` | 10 | 159 | 1126 |
-| [legal-research-p1-132.md](legal-research-p1-132.md) | `rb-6f3044e3f5a4be2e39475b5b` | 10 | 188 | 946 |
-| [legal-research-p1-133.md](legal-research-p1-133.md) | `rb-0cca7050c7e4bf3bd9d22e59` | 10 | 200 | 713 |
-| [legal-research-p1-134.md](legal-research-p1-134.md) | `rb-882113c1f53dc8b4626567a8` | 10 | 200 | 808 |
-| [legal-research-p1-135.md](legal-research-p1-135.md) | `rb-98a53002a730d571f182aef6` | 10 | 194 | 1330 |
-| [legal-research-p1-136.md](legal-research-p1-136.md) | `rb-56eb44a776c509367354f07a` | 10 | 200 | 2319 |
-| [legal-research-p1-137.md](legal-research-p1-137.md) | `rb-7e7e99f37f3300398b8f19d9` | 10 | 200 | 2473 |
-| [legal-research-p1-138.md](legal-research-p1-138.md) | `rb-71055270bbfb0986a3579f02` | 10 | 155 | 728 |
-| [legal-research-p1-139.md](legal-research-p1-139.md) | `rb-66a3ee7857fc29385bbfecf8` | 10 | 168 | 527 |
-| [legal-research-p1-140.md](legal-research-p1-140.md) | `rb-67c922480cebe6d36cb44b4a` | 10 | 142 | 454 |
-| [legal-research-p1-141.md](legal-research-p1-141.md) | `rb-b50e756a98178187fb316d46` | 10 | 169 | 734 |
-| [legal-research-p1-142.md](legal-research-p1-142.md) | `rb-6283b473ef81df8ee640ca91` | 10 | 200 | 732 |
-| [legal-research-p1-143.md](legal-research-p1-143.md) | `rb-f2c84e1a796a2889a3178c8b` | 10 | 184 | 676 |
-| [legal-research-p1-144.md](legal-research-p1-144.md) | `rb-43274fa55b82e970e5077a6a` | 10 | 173 | 646 |
-| [legal-research-p1-145.md](legal-research-p1-145.md) | `rb-ebcd998bca5a4e9443d609d3` | 10 | 129 | 587 |
-| [legal-research-p1-146.md](legal-research-p1-146.md) | `rb-12fe8643bc2af707102825eb` | 10 | 104 | 400 |
-| [legal-research-p1-147.md](legal-research-p1-147.md) | `rb-e00341cbe21a811b26ab7fe5` | 10 | 162 | 588 |
-| [legal-research-p1-148.md](legal-research-p1-148.md) | `rb-1f2541141a0276907248f2b5` | 10 | 169 | 695 |
-| [legal-research-p1-149.md](legal-research-p1-149.md) | `rb-0717c9f99067491573f65b7a` | 10 | 181 | 858 |
-| [legal-research-p1-150.md](legal-research-p1-150.md) | `rb-96916c5d2195ec878fe2fdc9` | 10 | 200 | 696 |
-| [legal-research-p1-151.md](legal-research-p1-151.md) | `rb-8068cb3dded450bfedb76853` | 10 | 200 | 895 |
-| [legal-research-p1-152.md](legal-research-p1-152.md) | `rb-e659b5ab3bf70b6e2dd267ab` | 7 | 97 | 682 |
+| Assignment | Batch identity | Packages | Passages | Signals | Relevance |
+|---|---|---:|---:|---:|---|
+| [legal-research-p1-001.md](legal-research-p1-001.md) | `rb-64727ab19958ebd69b668c43` | 10 | 122 | 374 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-002.md](legal-research-p1-002.md) | `rb-833045dbc04a277dd789f1d5` | 10 | 169 | 971 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-003.md](legal-research-p1-003.md) | `rb-1bb5af18ba5532466c24ad94` | 10 | 185 | 972 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-004.md](legal-research-p1-004.md) | `rb-09f1a2804f9e1b06138302bf` | 10 | 166 | 955 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-005.md](legal-research-p1-005.md) | `rb-e4d86eeeac25953012193817` | 10 | 188 | 1103 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-006.md](legal-research-p1-006.md) | `rb-9deb74fc2ccf66129e9aa5fb` | 10 | 164 | 1147 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-007.md](legal-research-p1-007.md) | `rb-379286e56036a42a4b886cd0` | 10 | 200 | 1209 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-008.md](legal-research-p1-008.md) | `rb-c9f9de40cea077c707996a02` | 10 | 196 | 803 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-009.md](legal-research-p1-009.md) | `rb-9144f3dff5a7e36a69ffab5d` | 10 | 187 | 875 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-010.md](legal-research-p1-010.md) | `rb-8ed9a05a3521f67695cb9fe2` | 10 | 187 | 596 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-011.md](legal-research-p1-011.md) | `rb-b4a1a8b9215f1eaa9a12fbc5` | 10 | 198 | 629 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-012.md](legal-research-p1-012.md) | `rb-e1ae4ffb4a5608cb5e090765` | 10 | 200 | 776 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-013.md](legal-research-p1-013.md) | `rb-91dc4b1741a2961fbb715375` | 10 | 200 | 968 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-014.md](legal-research-p1-014.md) | `rb-51373afcfa08b48487b1122d` | 10 | 200 | 1396 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-015.md](legal-research-p1-015.md) | `rb-2579e766de522de068369430` | 10 | 190 | 499 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-016.md](legal-research-p1-016.md) | `rb-43752014ab64dbe8fc6571a7` | 10 | 197 | 667 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-017.md](legal-research-p1-017.md) | `rb-ec0a3b90c791026ea3b65b9d` | 10 | 200 | 669 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-018.md](legal-research-p1-018.md) | `rb-b58d1bef2c2823db966f342d` | 10 | 189 | 736 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-019.md](legal-research-p1-019.md) | `rb-de2b898a9efaf56a7e6abac7` | 10 | 200 | 674 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-020.md](legal-research-p1-020.md) | `rb-84e6076d09ac1ee845394b8a` | 10 | 200 | 549 | frozen (assigned before relevance ordering) |
+| [legal-research-p1-021.md](legal-research-p1-021.md) | `rb-376a7ffb2f352d5cba3d3c0c` | 10 | 186 | 993 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-022.md](legal-research-p1-022.md) | `rb-8b03650a8b92819a96a63c44` | 10 | 149 | 725 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-023.md](legal-research-p1-023.md) | `rb-ff55c43391d09b5ae7a9532a` | 10 | 74 | 296 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-024.md](legal-research-p1-024.md) | `rb-4762c7487ff870761d71cafc` | 10 | 187 | 1081 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-025.md](legal-research-p1-025.md) | `rb-420d134e113da5b7a40e8ad4` | 10 | 109 | 520 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-026.md](legal-research-p1-026.md) | `rb-2145af45a2b8913e5f71293d` | 10 | 154 | 797 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-027.md](legal-research-p1-027.md) | `rb-0cae131a22d57976792070ca` | 10 | 109 | 639 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-028.md](legal-research-p1-028.md) | `rb-1f3f8e2596cc2717ff56f3ca` | 10 | 100 | 564 | Official attendance, declarations of works, chain liability and payment withholding; Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-029.md](legal-research-p1-029.md) | `rb-d4342e15f8477ceda2470b5d` | 10 | 120 | 403 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-030.md](legal-research-p1-030.md) | `rb-95940f4ef08a84960415481e` | 10 | 131 | 933 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-031.md](legal-research-p1-031.md) | `rb-d85ac104168f208a04660c53` | 10 | 167 | 742 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-032.md](legal-research-p1-032.md) | `rb-5441ecd71ae14801985ecde4` | 10 | 189 | 908 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-033.md](legal-research-p1-033.md) | `rb-b4e85b3479cd092d6949d55f` | 10 | 98 | 594 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-034.md](legal-research-p1-034.md) | `rb-b978301aea9bb3da7ac78b95` | 10 | 125 | 370 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-035.md](legal-research-p1-035.md) | `rb-c9cffce957cf5264c262cbce` | 10 | 74 | 353 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-036.md](legal-research-p1-036.md) | `rb-9069925aa1ccf332caac4e40` | 10 | 99 | 480 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-037.md](legal-research-p1-037.md) | `rb-80de3f99023873d68aede4a2` | 10 | 91 | 327 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-038.md](legal-research-p1-038.md) | `rb-202158d6e63d10f2c791919b` | 10 | 130 | 446 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-039.md](legal-research-p1-039.md) | `rb-882d989d490136cab2c567aa` | 10 | 104 | 511 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-040.md](legal-research-p1-040.md) | `rb-022880dbd996cb5c08bd9307` | 10 | 47 | 289 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-041.md](legal-research-p1-041.md) | `rb-05d6ed98a372d54ed74c3887` | 10 | 84 | 289 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-042.md](legal-research-p1-042.md) | `rb-965662f86289c512382470a1` | 10 | 57 | 257 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-043.md](legal-research-p1-043.md) | `rb-59bc1bc270b20caf7d385aa5` | 10 | 103 | 450 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-044.md](legal-research-p1-044.md) | `rb-3b298bedbba21ecef4df7803` | 10 | 186 | 969 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-045.md](legal-research-p1-045.md) | `rb-a68d8d51cdd96d216afbf7e6` | 10 | 149 | 1226 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-046.md](legal-research-p1-046.md) | `rb-e54b179d6f6c19ce7a0b33a3` | 10 | 97 | 301 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-047.md](legal-research-p1-047.md) | `rb-09521cbcbe92c73c3a8c03f1` | 10 | 174 | 635 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-048.md](legal-research-p1-048.md) | `rb-aa9026f64136614d7b054b79` | 10 | 161 | 1621 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-049.md](legal-research-p1-049.md) | `rb-78539b0ca5eb8a7c3891df9a` | 10 | 191 | 1925 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-050.md](legal-research-p1-050.md) | `rb-91a3924456a57d62dca22be5` | 10 | 163 | 833 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa; Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p1-051.md](legal-research-p1-051.md) | `rb-61722ca4bca04390ab118b7b` | 10 | 193 | 1275 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p1-052.md](legal-research-p1-052.md) | `rb-e9ed97dc4eeb9d10178b5704` | 10 | 200 | 1481 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p1-053.md](legal-research-p1-053.md) | `rb-14306694b066eb714d3b1dc2` | 10 | 200 | 1744 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p1-054.md](legal-research-p1-054.md) | `rb-ba33cc45c9b5322bacce1112` | 10 | 200 | 1372 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p1-055.md](legal-research-p1-055.md) | `rb-cd7f65889c34df28dfc9dea4` | 10 | 200 | 1773 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p1-056.md](legal-research-p1-056.md) | `rb-011bba02642663e24d059860` | 10 | 168 | 1322 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p1-057.md](legal-research-p1-057.md) | `rb-f290db5a6ca2158bf3fc7daa` | 10 | 111 | 451 | Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p1-058.md](legal-research-p1-058.md) | `rb-ec908ee9fef897acfd375216` | 10 | 81 | 505 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p1-059.md](legal-research-p1-059.md) | `rb-2e675b3f34c7f3261038b648` | 10 | 124 | 653 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p1-060.md](legal-research-p1-060.md) | `rb-69454856771601684ad67072` | 10 | 155 | 762 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p1-061.md](legal-research-p1-061.md) | `rb-52b099d48ab1cbaab7d793d3` | 10 | 200 | 761 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p1-062.md](legal-research-p1-062.md) | `rb-6a45420ef570f3d94f8ccb7c` | 10 | 200 | 830 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p1-063.md](legal-research-p1-063.md) | `rb-f1142f12d730e8788da1dbde` | 10 | 155 | 779 | Site safety, basic safety training, coordination, accidents and asbestos at work; Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p1-064.md](legal-research-p1-064.md) | `rb-7cc6a4e7fd94e3da03f4d69a` | 10 | 133 | 645 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p1-065.md](legal-research-p1-065.md) | `rb-fe31af2657d1e430a03b121c` | 10 | 124 | 792 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p1-066.md](legal-research-p1-066.md) | `rb-7feb57617c30d72e8bc663ea` | 10 | 155 | 675 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p1-067.md](legal-research-p1-067.md) | `rb-8b302db589fd07dd3d1dab67` | 10 | 153 | 1328 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p1-068.md](legal-research-p1-068.md) | `rb-8b75a375ea036cef941ac157` | 10 | 173 | 849 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p1-069.md](legal-research-p1-069.md) | `rb-d043d945fa35756f7d191130` | 10 | 200 | 817 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p1-070.md](legal-research-p1-070.md) | `rb-398fcaeaa80677aa417c08b6` | 10 | 200 | 842 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p1-071.md](legal-research-p1-071.md) | `rb-42623f17f65287ab5f14cb68` | 10 | 141 | 590 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p1-072.md](legal-research-p1-072.md) | `rb-2c1b9b096240ce18b391e968` | 10 | 188 | 599 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p1-073.md](legal-research-p1-073.md) | `rb-8c166be0ab43b82e41cb50e5` | 10 | 144 | 413 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p1-074.md](legal-research-p1-074.md) | `rb-be3366833adde4e02990e919` | 10 | 167 | 960 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p1-075.md](legal-research-p1-075.md) | `rb-95118222870de35fd2176fa7` | 10 | 188 | 1127 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p1-076.md](legal-research-p1-076.md) | `rb-47f6204dbdfb4a51c5670b45` | 10 | 186 | 575 | Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-077.md](legal-research-p1-077.md) | `rb-b40045c2fd9392c3225dc356` | 10 | 200 | 456 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-078.md](legal-research-p1-078.md) | `rb-1707f4d8155d0eb87915c72c` | 10 | 200 | 428 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-079.md](legal-research-p1-079.md) | `rb-7e0ce7e4e7a8e6986e800ceb` | 10 | 200 | 458 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-080.md](legal-research-p1-080.md) | `rb-66a723d1a34f7d6e7d74893b` | 10 | 200 | 618 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-081.md](legal-research-p1-081.md) | `rb-da0d009eda2caa6bd8ec1375` | 10 | 200 | 502 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-082.md](legal-research-p1-082.md) | `rb-b9661e73c63567c14065ef43` | 10 | 200 | 700 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-083.md](legal-research-p1-083.md) | `rb-9d8b13f6aafe383a4d31beca` | 10 | 200 | 754 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-084.md](legal-research-p1-084.md) | `rb-0b3fdc986df993a22950677f` | 10 | 200 | 646 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-085.md](legal-research-p1-085.md) | `rb-f712b7e8241f6f0a422d7480` | 10 | 200 | 497 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-086.md](legal-research-p1-086.md) | `rb-753c8c5d1d7e88522c8b4077` | 10 | 200 | 651 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-087.md](legal-research-p1-087.md) | `rb-85cfd49b9d786ba04fdb9952` | 10 | 200 | 670 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-088.md](legal-research-p1-088.md) | `rb-328d5a253105b30c07452daf` | 10 | 200 | 397 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-089.md](legal-research-p1-089.md) | `rb-25c9e30ac8bbd6d6ac4032bd` | 10 | 200 | 645 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-090.md](legal-research-p1-090.md) | `rb-97e494d56e8411c22594fe85` | 10 | 200 | 642 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-091.md](legal-research-p1-091.md) | `rb-15ca4a30758a38cbb31a7156` | 10 | 200 | 679 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-092.md](legal-research-p1-092.md) | `rb-1da04822b35067b5c396e953` | 10 | 200 | 1007 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-093.md](legal-research-p1-093.md) | `rb-2ed937232b732cb5d048206c` | 10 | 117 | 472 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-094.md](legal-research-p1-094.md) | `rb-63f7d45f66185a334a8e75b9` | 10 | 170 | 405 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-095.md](legal-research-p1-095.md) | `rb-47a8ad21638368aa4f75c1c0` | 10 | 195 | 985 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-096.md](legal-research-p1-096.md) | `rb-84ab50e77448475231df207a` | 10 | 174 | 855 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-097.md](legal-research-p1-097.md) | `rb-5ed40e1ec5200dec9ae71b4e` | 10 | 150 | 764 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-098.md](legal-research-p1-098.md) | `rb-485d50b9fc2a46f0c1b65c69` | 10 | 190 | 955 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-099.md](legal-research-p1-099.md) | `rb-45476cf72daa89c9eb90924e` | 10 | 164 | 801 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-100.md](legal-research-p1-100.md) | `rb-27442cc7ff55beb8ed7f1d03` | 10 | 177 | 707 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-101.md](legal-research-p1-101.md) | `rb-86a76205a3178f7b3b01e94c` | 8 | 100 | 419 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; 5 withdrawn |
+| [legal-research-p1-102.md](legal-research-p1-102.md) | `rb-390bc2860ab45ca8b366c3f9` | 0 | 0 | 0 | 10 withdrawn |
+| [legal-research-p1-103.md](legal-research-p1-103.md) | `rb-6b8adf92505545ad8bf10522` | 1 | 1 | 2 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; 9 withdrawn |
+| [legal-research-p1-104.md](legal-research-p1-104.md) | `rb-b0f5472bc5185c192186da3b` | 10 | 140 | 486 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-105.md](legal-research-p1-105.md) | `rb-d1922aa397069e005ccc68e9` | 10 | 167 | 789 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-106.md](legal-research-p1-106.md) | `rb-fdc72bce67e932a6468c0756` | 10 | 137 | 597 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-107.md](legal-research-p1-107.md) | `rb-0cf56aeb056299e60813ec72` | 10 | 200 | 900 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-108.md](legal-research-p1-108.md) | `rb-df0645bbccb29faeb1aba149` | 10 | 200 | 1180 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-109.md](legal-research-p1-109.md) | `rb-652a202793de270c70800d98` | 10 | 169 | 1081 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-110.md](legal-research-p1-110.md) | `rb-86c8cd3c38c541721c8bff00` | 10 | 200 | 1526 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-111.md](legal-research-p1-111.md) | `rb-ca6222e62472c0c33408fbe6` | 10 | 200 | 965 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-112.md](legal-research-p1-112.md) | `rb-9b4417fb9fd30e9854d2374c` | 10 | 154 | 651 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-113.md](legal-research-p1-113.md) | `rb-9f44a2e8cbea5056d92aa70f` | 10 | 136 | 576 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-114.md](legal-research-p1-114.md) | `rb-eaf86fa62765afe57677cc40` | 10 | 198 | 998 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-115.md](legal-research-p1-115.md) | `rb-520821ba50880d72240f47bb` | 10 | 200 | 1790 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-116.md](legal-research-p1-116.md) | `rb-d20828005ea6cdb87f2752dd` | 10 | 186 | 685 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-117.md](legal-research-p1-117.md) | `rb-f0cf0024bfc047de4c5a54e4` | 10 | 153 | 1460 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-118.md](legal-research-p1-118.md) | `rb-ab0e25a85cb66619dd5c4420` | 10 | 200 | 873 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-119.md](legal-research-p1-119.md) | `rb-faf6dfcfe57d33d68520cd8f` | 10 | 200 | 736 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-120.md](legal-research-p1-120.md) | `rb-b5b3862cc85c03915431e121` | 10 | 171 | 671 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-121.md](legal-research-p1-121.md) | `rb-25dafbc971a4572c83ee9666` | 10 | 189 | 347 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-122.md](legal-research-p1-122.md) | `rb-f69d1c7f19b2e12fdcc54540` | 10 | 190 | 746 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-123.md](legal-research-p1-123.md) | `rb-e383778be658746b8aead23c` | 10 | 86 | 247 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-124.md](legal-research-p1-124.md) | `rb-c4a2d6b74c243aae0f5b3cab` | 10 | 21 | 53 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-125.md](legal-research-p1-125.md) | `rb-02221b35dc1f818a165c18b8` | 10 | 101 | 560 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-126.md](legal-research-p1-126.md) | `rb-9a0999c8d6289d9232eebd0c` | 10 | 169 | 1046 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-127.md](legal-research-p1-127.md) | `rb-d274423d490a327c1c6184fa` | 10 | 189 | 1602 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-128.md](legal-research-p1-128.md) | `rb-661ea974c1560dea262668ef` | 10 | 192 | 1907 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-129.md](legal-research-p1-129.md) | `rb-1b907bb5e853ab3da60e9282` | 10 | 157 | 792 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-130.md](legal-research-p1-130.md) | `rb-7b6b22ae1284945b30d0d2d5` | 10 | 156 | 620 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-131.md](legal-research-p1-131.md) | `rb-ff2964b9eec4b70c5117cb3f` | 10 | 178 | 498 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-132.md](legal-research-p1-132.md) | `rb-79dcbe4bf11d510c713f309f` | 10 | 142 | 611 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-133.md](legal-research-p1-133.md) | `rb-b709f93bd0cd3dcd316b0263` | 10 | 169 | 664 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-134.md](legal-research-p1-134.md) | `rb-72ec100738f3d11f2134f698` | 10 | 192 | 674 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-135.md](legal-research-p1-135.md) | `rb-8e081881a17f66066bda7753` | 10 | 192 | 728 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-136.md](legal-research-p1-136.md) | `rb-4f45c018c73c1f3185824813` | 10 | 173 | 645 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-137.md](legal-research-p1-137.md) | `rb-09bbf8af7a4235cae40f7a64` | 10 | 114 | 519 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-138.md](legal-research-p1-138.md) | `rb-34064c70d3e317dba927ec22` | 10 | 147 | 692 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-139.md](legal-research-p1-139.md) | `rb-c719c9aebd7200ded0ce0949` | 10 | 163 | 370 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-140.md](legal-research-p1-140.md) | `rb-549e9c0c25bd23957e77c967` | 10 | 146 | 472 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-141.md](legal-research-p1-141.md) | `rb-1d4371d2f71cd17766e4e4bd` | 10 | 200 | 691 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-142.md](legal-research-p1-142.md) | `rb-b47b7bd6451f1507f16aca45` | 10 | 200 | 622 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-143.md](legal-research-p1-143.md) | `rb-f94f811d7815faa5bfa54b9e` | 10 | 197 | 627 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-144.md](legal-research-p1-144.md) | `rb-4bace54b19b6405824fa0e57` | 10 | 200 | 645 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-145.md](legal-research-p1-145.md) | `rb-232242c2c52728d0a8039829` | 10 | 163 | 692 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-146.md](legal-research-p1-146.md) | `rb-078648b40620568ba54e25fe` | 10 | 193 | 791 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-147.md](legal-research-p1-147.md) | `rb-187c351c0545d28208242498` | 10 | 128 | 547 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-148.md](legal-research-p1-148.md) | `rb-59409cdcfdd0aefc49a55a53` | 10 | 195 | 1741 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-149.md](legal-research-p1-149.md) | `rb-4fa41948cd0a4ad524b0e858` | 10 | 200 | 2146 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-150.md](legal-research-p1-150.md) | `rb-8a65ea57873aa8fa3a471c9b` | 10 | 193 | 2325 | Product, chemical, machinery, installation and vehicle technical rules; Other sources not yet mapped to a relevance group |
+| [legal-research-p1-151.md](legal-research-p1-151.md) | `rb-747a163713b9f19d6fa981cb` | 1 | 16 | 80 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-152.md](legal-research-p1-152.md) | `rb-0ec276a227255dc1ce5a91b4` | 10 | 165 | 550 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-153.md](legal-research-p1-153.md) | `rb-0753e744820165013468e563` | 10 | 179 | 435 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-154.md](legal-research-p1-154.md) | `rb-c89a5469206668be9150b1bf` | 10 | 130 | 549 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-155.md](legal-research-p1-155.md) | `rb-102d1189f340c2bd309017d6` | 10 | 167 | 699 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-156.md](legal-research-p1-156.md) | `rb-791d10a09543826b0f8c8e56` | 10 | 170 | 813 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-157.md](legal-research-p1-157.md) | `rb-26aa90d5c2df72ba34784394` | 10 | 117 | 539 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-158.md](legal-research-p1-158.md) | `rb-24b29ca87bbc4d9ae96cf700` | 10 | 104 | 578 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-159.md](legal-research-p1-159.md) | `rb-4704bbabf5948e04fe145602` | 10 | 152 | 1362 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-160.md](legal-research-p1-160.md) | `rb-c77ff432e7462855d5947ee8` | 10 | 121 | 1014 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-161.md](legal-research-p1-161.md) | `rb-eaf11636f0650addfe63e2b1` | 10 | 131 | 1504 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-162.md](legal-research-p1-162.md) | `rb-f637e4d82e8b154e68ffcf52` | 10 | 173 | 1447 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-163.md](legal-research-p1-163.md) | `rb-aef97ec2d0a3946aa2cf4691` | 10 | 150 | 1026 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-164.md](legal-research-p1-164.md) | `rb-b769c527692bcc53b23e2ca2` | 10 | 47 | 309 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-165.md](legal-research-p1-165.md) | `rb-c7ac7b898a744587b9c6d211` | 10 | 102 | 639 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-166.md](legal-research-p1-166.md) | `rb-199005bc6a747ae7761619ae` | 10 | 152 | 918 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-167.md](legal-research-p1-167.md) | `rb-4a6e8a24aad70cc23d061d27` | 10 | 52 | 163 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-168.md](legal-research-p1-168.md) | `rb-d04413493ed0a64b4b6d3366` | 10 | 90 | 336 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-169.md](legal-research-p1-169.md) | `rb-47b58db354521875dd5b0c43` | 10 | 136 | 778 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p1-170.md](legal-research-p1-170.md) | `rb-ff367ff7b52ebbd328a4b64a` | 10 | 82 | 597 | Official attendance, declarations of works, chain liability and payment withholding; Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-171.md](legal-research-p1-171.md) | `rb-a3c55bd6dbc87161af525ba8` | 10 | 174 | 790 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-172.md](legal-research-p1-172.md) | `rb-ef4009f1fafdf324dbfbb625` | 10 | 145 | 690 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-173.md](legal-research-p1-173.md) | `rb-79cfd2054c2e810e8c927f84` | 10 | 200 | 824 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-174.md](legal-research-p1-174.md) | `rb-883789e0b04974667607e07b` | 10 | 200 | 1048 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-175.md](legal-research-p1-175.md) | `rb-84101bba00729791a155f19a` | 10 | 173 | 935 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-176.md](legal-research-p1-176.md) | `rb-97655309fea748356165f5ff` | 10 | 185 | 1012 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-177.md](legal-research-p1-177.md) | `rb-1cc6f45d76a59ab0b8e6283d` | 10 | 191 | 922 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-178.md](legal-research-p1-178.md) | `rb-b4d46c81bb894cb2ae95a3db` | 10 | 186 | 725 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-179.md](legal-research-p1-179.md) | `rb-dcf8d46aa144db9981329b79` | 10 | 200 | 641 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-180.md](legal-research-p1-180.md) | `rb-aecf5be476956ece329f4d9b` | 10 | 200 | 1107 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-181.md](legal-research-p1-181.md) | `rb-262c59d15557d2b22c598885` | 10 | 129 | 616 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-182.md](legal-research-p1-182.md) | `rb-ae3aa67a305285d432d110f5` | 10 | 196 | 896 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-183.md](legal-research-p1-183.md) | `rb-bde304737d3d5efcbbba24d0` | 10 | 159 | 674 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-184.md](legal-research-p1-184.md) | `rb-a90a5d15cd1628664bdae7fe` | 10 | 170 | 388 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-185.md](legal-research-p1-185.md) | `rb-6e95cf8b3f75bb138c204509` | 10 | 131 | 578 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-186.md](legal-research-p1-186.md) | `rb-780ce5c2545b5dbf846d03ef` | 10 | 182 | 1445 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-187.md](legal-research-p1-187.md) | `rb-eac95259aaf989f3a47b2e62` | 10 | 169 | 740 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-188.md](legal-research-p1-188.md) | `rb-74c2b64c2c028688b8eb3f40` | 10 | 169 | 1409 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-189.md](legal-research-p1-189.md) | `rb-bebf331f98335030b677b25c` | 10 | 86 | 492 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-190.md](legal-research-p1-190.md) | `rb-0210d3e2a9958c7835cb8352` | 10 | 145 | 464 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-191.md](legal-research-p1-191.md) | `rb-2c349507d7ed197445c4a9f1` | 10 | 200 | 849 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-192.md](legal-research-p1-192.md) | `rb-6d6decb5552c958a85775e69` | 10 | 200 | 750 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-193.md](legal-research-p1-193.md) | `rb-0b82f93673e4034ede312fd9` | 10 | 200 | 717 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-194.md](legal-research-p1-194.md) | `rb-1f2295e76e5b56ab4ff1463d` | 10 | 185 | 474 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-195.md](legal-research-p1-195.md) | `rb-4e044e89cc5084bd94e07eab` | 10 | 83 | 389 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-196.md](legal-research-p1-196.md) | `rb-d3644094cca938a5566e60ee` | 10 | 62 | 184 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-197.md](legal-research-p1-197.md) | `rb-77f4c7991a461160aad98c9e` | 10 | 148 | 494 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-198.md](legal-research-p1-198.md) | `rb-072693b41563988419d41961` | 10 | 200 | 2325 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-199.md](legal-research-p1-199.md) | `rb-9383963a0ef8e6775948c3ca` | 10 | 52 | 375 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-200.md](legal-research-p1-200.md) | `rb-1c1b25e2749f6f7f55cbe62e` | 10 | 62 | 284 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-201.md](legal-research-p1-201.md) | `rb-75ad177c858131b9cc059af7` | 10 | 119 | 520 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-202.md](legal-research-p1-202.md) | `rb-7b5a2d56ce2e2206aa70738e` | 10 | 150 | 610 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-203.md](legal-research-p1-203.md) | `rb-cfbf45bb58afd692fe889657` | 10 | 28 | 86 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-204.md](legal-research-p1-204.md) | `rb-44ed1e506f62c7ff4736512f` | 10 | 62 | 212 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-205.md](legal-research-p1-205.md) | `rb-84729a15c5e644e3279f464e` | 10 | 42 | 197 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-206.md](legal-research-p1-206.md) | `rb-fecdb0d183dce37af03d7f91` | 10 | 95 | 470 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-207.md](legal-research-p1-207.md) | `rb-a4746cda00eaac2c09be2210` | 10 | 96 | 403 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-208.md](legal-research-p1-208.md) | `rb-765d41d1d68af4e9f077a659` | 10 | 38 | 132 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-209.md](legal-research-p1-209.md) | `rb-438055ca752e35f85fed89f3` | 10 | 78 | 321 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-210.md](legal-research-p1-210.md) | `rb-41f53a570e0c9cbb6e9218db` | 10 | 89 | 274 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-211.md](legal-research-p1-211.md) | `rb-10fe4c7a5909b8d774a5b0a9` | 10 | 63 | 218 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-212.md](legal-research-p1-212.md) | `rb-ed0bd6b66e41d746be9b6991` | 10 | 131 | 480 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-213.md](legal-research-p1-213.md) | `rb-2b2a378c8b656fccb0af84d1` | 10 | 196 | 652 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-214.md](legal-research-p1-214.md) | `rb-fc86587fc5a579b1883f2c11` | 10 | 114 | 430 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-215.md](legal-research-p1-215.md) | `rb-043bb78be0483226bc3c4ef1` | 10 | 137 | 662 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-216.md](legal-research-p1-216.md) | `rb-9d74daa3380b5929142fdc4d` | 10 | 170 | 1007 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-217.md](legal-research-p1-217.md) | `rb-54765ff829d0fa2fbe6a84dc` | 10 | 194 | 848 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-218.md](legal-research-p1-218.md) | `rb-d58bba5de0f39dc460b860a4` | 10 | 191 | 1334 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-219.md](legal-research-p1-219.md) | `rb-d216f2fcc917d223671c6e55` | 10 | 110 | 703 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-220.md](legal-research-p1-220.md) | `rb-4e5b0de7f6961ebb4576136b` | 10 | 125 | 421 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-221.md](legal-research-p1-221.md) | `rb-c5112cfddea353c21bba560b` | 10 | 116 | 338 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-222.md](legal-research-p1-222.md) | `rb-53c70603e3e0f2dce8e0afbb` | 10 | 88 | 192 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-223.md](legal-research-p1-223.md) | `rb-3d959d25171788e1dd7bb09f` | 10 | 141 | 1391 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-224.md](legal-research-p1-224.md) | `rb-bc1d57f60fe788803151efa1` | 10 | 130 | 1146 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-225.md](legal-research-p1-225.md) | `rb-9e3b0c2fc1443d2ab562d6c6` | 10 | 171 | 794 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p1-226.md](legal-research-p1-226.md) | `rb-ada18bb900ef0c52e61112f4` | 10 | 134 | 489 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa; Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p1-227.md](legal-research-p1-227.md) | `rb-92045cc992c4f88619e0f3a1` | 10 | 89 | 271 | Site safety, basic safety training, coordination, accidents and asbestos at work; Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p1-228.md](legal-research-p1-228.md) | `rb-2c69e6177c4b19c2da170065` | 10 | 100 | 741 | Structured invoicing, VAT, payment terms and price revision; Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p1-229.md](legal-research-p1-229.md) | `rb-968e2722afc8df8308432a53` | 10 | 176 | 578 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p1-230.md](legal-research-p1-230.md) | `rb-adf337baa9c9fe5bdd76b6dc` | 10 | 52 | 310 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p1-231.md](legal-research-p1-231.md) | `rb-87952bb6c87e09dc61fd64ff` | 10 | 185 | 1144 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p1-232.md](legal-research-p1-232.md) | `rb-33222e73feb2c2c99de4b3d6` | 10 | 167 | 1072 | Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-233.md](legal-research-p1-233.md) | `rb-f77ac4b280ac5d6f432cd618` | 10 | 95 | 690 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-234.md](legal-research-p1-234.md) | `rb-44c943760f974d2fc484b5fb` | 10 | 184 | 601 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-235.md](legal-research-p1-235.md) | `rb-d28a3c8774ac85b426a4e770` | 10 | 190 | 571 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-236.md](legal-research-p1-236.md) | `rb-be2a89e9d08467b57363fb7e` | 10 | 169 | 766 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-237.md](legal-research-p1-237.md) | `rb-91b8f71438d2c22b96458994` | 10 | 155 | 814 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-238.md](legal-research-p1-238.md) | `rb-8847dfec56748d2b881d13bc` | 10 | 182 | 771 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-239.md](legal-research-p1-239.md) | `rb-615a0e745e98d4355db1884c` | 10 | 148 | 784 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-240.md](legal-research-p1-240.md) | `rb-ee4daa787a1dcf697fb75478` | 10 | 169 | 687 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-241.md](legal-research-p1-241.md) | `rb-21a435576737fccb39216d1e` | 10 | 186 | 640 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-242.md](legal-research-p1-242.md) | `rb-ed659aa53bffb5e7a5884398` | 10 | 200 | 1035 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-243.md](legal-research-p1-243.md) | `rb-ae5189d6cb36614735a5ffa1` | 10 | 200 | 790 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-244.md](legal-research-p1-244.md) | `rb-1e34a27b8573e8e8ce19d5e6` | 10 | 186 | 606 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-245.md](legal-research-p1-245.md) | `rb-99ce56cd6ba378eed6aad896` | 10 | 198 | 545 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-246.md](legal-research-p1-246.md) | `rb-2d3df0c8f61c5c5d9a669751` | 10 | 200 | 612 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-247.md](legal-research-p1-247.md) | `rb-2c9a9f2b208e6d556a89791f` | 10 | 196 | 574 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-248.md](legal-research-p1-248.md) | `rb-1b239e0567ae8563d4b667d9` | 10 | 192 | 532 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-249.md](legal-research-p1-249.md) | `rb-90b5a79be70f257287d70ef8` | 10 | 200 | 565 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-250.md](legal-research-p1-250.md) | `rb-fa54ce1619e6e7e2a53b57c2` | 10 | 194 | 567 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-251.md](legal-research-p1-251.md) | `rb-e48b8b6f64627b2ea70a84db` | 10 | 200 | 543 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-252.md](legal-research-p1-252.md) | `rb-5841a6e2091cf4b69cc954d0` | 10 | 170 | 486 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-253.md](legal-research-p1-253.md) | `rb-a93b4686e10d4fe96c615039` | 10 | 200 | 456 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-254.md](legal-research-p1-254.md) | `rb-dc89303657551fc1be01379d` | 10 | 167 | 385 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-255.md](legal-research-p1-255.md) | `rb-f3b17f1e4b6da6e3ad456fd3` | 10 | 200 | 507 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-256.md](legal-research-p1-256.md) | `rb-db991a7754cecb6add66ef5f` | 10 | 200 | 511 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-257.md](legal-research-p1-257.md) | `rb-2adbc75051ad40c7fcdaf391` | 10 | 122 | 518 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-258.md](legal-research-p1-258.md) | `rb-8bac91494b1fbb3331fcf87e` | 10 | 200 | 1098 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-259.md](legal-research-p1-259.md) | `rb-ee39411040f90105c1af3842` | 10 | 183 | 1392 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-260.md](legal-research-p1-260.md) | `rb-50d6bfc472e8485707a2b68a` | 10 | 200 | 1368 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-261.md](legal-research-p1-261.md) | `rb-95f3bd52f41d8c117d53af2c` | 10 | 200 | 748 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-262.md](legal-research-p1-262.md) | `rb-8a1d8e952eb62d2eeb4e9e8e` | 10 | 200 | 1003 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-263.md](legal-research-p1-263.md) | `rb-913c9de70729c355523a5d6f` | 10 | 193 | 1098 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-264.md](legal-research-p1-264.md) | `rb-a3551f1ca7d8192c18cade74` | 10 | 200 | 806 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-265.md](legal-research-p1-265.md) | `rb-40f0c1325001e051a2673ec6` | 10 | 200 | 1036 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-266.md](legal-research-p1-266.md) | `rb-ca1c117a86963669933ac541` | 10 | 200 | 1051 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-267.md](legal-research-p1-267.md) | `rb-5def1989158b818f4ac1fbee` | 10 | 200 | 742 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-268.md](legal-research-p1-268.md) | `rb-2f901c58312e05f41f9c7e8e` | 10 | 200 | 627 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-269.md](legal-research-p1-269.md) | `rb-70b86beda9b209b1e95b8a1d` | 10 | 195 | 801 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-270.md](legal-research-p1-270.md) | `rb-27a9c3eaa9f6cdce731f971f` | 10 | 200 | 1352 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-271.md](legal-research-p1-271.md) | `rb-fd51da7eaf1c295d446fe55b` | 10 | 200 | 668 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-272.md](legal-research-p1-272.md) | `rb-ba623c6c4fcf32a0ba0ed505` | 10 | 186 | 874 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-273.md](legal-research-p1-273.md) | `rb-6074ebb151ce683f6f8572f8` | 10 | 200 | 814 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-274.md](legal-research-p1-274.md) | `rb-4d4cb8c77dee3a7b35df5bca` | 10 | 193 | 573 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-275.md](legal-research-p1-275.md) | `rb-0867843827ec09d445724778` | 10 | 200 | 1871 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-276.md](legal-research-p1-276.md) | `rb-5f47a8f3e73c4a4a94f74d9e` | 10 | 196 | 785 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-277.md](legal-research-p1-277.md) | `rb-e623902a91f8eb43aca84477` | 10 | 174 | 932 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-278.md](legal-research-p1-278.md) | `rb-4ac704abe5968a5828498565` | 10 | 164 | 1053 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-279.md](legal-research-p1-279.md) | `rb-8d387d2c9f5361b730f78ab5` | 10 | 200 | 626 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-280.md](legal-research-p1-280.md) | `rb-c52e96811ba127d11d241a68` | 10 | 148 | 681 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-281.md](legal-research-p1-281.md) | `rb-9758cc65ae54b0d3a1ff5c4b` | 10 | 129 | 606 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-282.md](legal-research-p1-282.md) | `rb-eb7dfb9b941c1a3b2928f30a` | 10 | 144 | 1462 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-283.md](legal-research-p1-283.md) | `rb-085f0e16e82c6d7daaa5176d` | 10 | 174 | 784 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-284.md](legal-research-p1-284.md) | `rb-5c324fd0b2c6570b80382cba` | 10 | 96 | 317 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-285.md](legal-research-p1-285.md) | `rb-799238fb963fa62bbe5801a0` | 10 | 191 | 760 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-286.md](legal-research-p1-286.md) | `rb-18a781fd9c81d100ea2af230` | 10 | 178 | 884 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-287.md](legal-research-p1-287.md) | `rb-d2272c19d2c29750a1d143dd` | 10 | 187 | 552 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-288.md](legal-research-p1-288.md) | `rb-5cadd28267c0915514f5c1a4` | 10 | 200 | 608 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-289.md](legal-research-p1-289.md) | `rb-9f83878cd9fe043b3b953ab4` | 10 | 200 | 543 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-290.md](legal-research-p1-290.md) | `rb-03f001720205b8404ef585db` | 10 | 200 | 451 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-291.md](legal-research-p1-291.md) | `rb-5c588e458263db4209d9d095` | 10 | 200 | 447 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-292.md](legal-research-p1-292.md) | `rb-7eba59f15f0b12fff0e21c26` | 10 | 200 | 430 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-293.md](legal-research-p1-293.md) | `rb-ffc183c99660a9547e5a1d62` | 10 | 200 | 583 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-294.md](legal-research-p1-294.md) | `rb-2367c31830d44dd2eea5533c` | 10 | 200 | 519 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-295.md](legal-research-p1-295.md) | `rb-8ec6a38336e43516e9133564` | 10 | 200 | 546 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-296.md](legal-research-p1-296.md) | `rb-81360082f22f09cf30a06f50` | 10 | 200 | 746 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-297.md](legal-research-p1-297.md) | `rb-627d4b9cb2adfed0ea6b96b3` | 10 | 200 | 752 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-298.md](legal-research-p1-298.md) | `rb-b90074869e4cc9cbf3d1b622` | 10 | 200 | 559 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-299.md](legal-research-p1-299.md) | `rb-e5320094022ef517b78d61ce` | 10 | 200 | 549 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-300.md](legal-research-p1-300.md) | `rb-8b97ed1dd64eb27961e8c118` | 10 | 200 | 771 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-301.md](legal-research-p1-301.md) | `rb-e98da67e44f89a216545d1f2` | 10 | 200 | 451 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-302.md](legal-research-p1-302.md) | `rb-7e54c76c4133864389717d05` | 10 | 200 | 512 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-303.md](legal-research-p1-303.md) | `rb-a520e06a5c6fd155b7fceb19` | 10 | 200 | 620 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-304.md](legal-research-p1-304.md) | `rb-e780d7cf97050323617d63b8` | 10 | 200 | 609 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-305.md](legal-research-p1-305.md) | `rb-c14a5ea651df84546f851020` | 10 | 200 | 812 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-306.md](legal-research-p1-306.md) | `rb-d31b1992a35d23408469f8e2` | 10 | 200 | 1168 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-307.md](legal-research-p1-307.md) | `rb-6648fbdbec832c536b0d8e6d` | 10 | 196 | 809 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-308.md](legal-research-p1-308.md) | `rb-9f6db85348cf08161ae0f85d` | 10 | 111 | 733 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-309.md](legal-research-p1-309.md) | `rb-ba7b791dd05d8bda6a10d996` | 10 | 75 | 346 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-310.md](legal-research-p1-310.md) | `rb-5d368ba4fecf1019aa611608` | 10 | 184 | 670 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-311.md](legal-research-p1-311.md) | `rb-736b4a26c0ae93db58873af0` | 10 | 178 | 1070 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-312.md](legal-research-p1-312.md) | `rb-2e354a1f923e027256283111` | 10 | 197 | 907 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-313.md](legal-research-p1-313.md) | `rb-887d350cbcf7739d2783f62a` | 10 | 172 | 1175 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-314.md](legal-research-p1-314.md) | `rb-b46e7875b683f2ccb00f10c5` | 10 | 151 | 605 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-315.md](legal-research-p1-315.md) | `rb-afed0987128422309d89e431` | 10 | 118 | 388 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-316.md](legal-research-p1-316.md) | `rb-12430703967271973dd1be1e` | 10 | 120 | 804 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-317.md](legal-research-p1-317.md) | `rb-dc2429b05f259be68e5a9b96` | 10 | 82 | 280 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p1-318.md](legal-research-p1-318.md) | `rb-682d5ca7f4e76474c9314e3d` | 10 | 133 | 1283 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-319.md](legal-research-p1-319.md) | `rb-c7ecf04b1a575374575861ae` | 10 | 169 | 1207 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-320.md](legal-research-p1-320.md) | `rb-e841b081b5c87066a3806a7c` | 10 | 175 | 1460 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-321.md](legal-research-p1-321.md) | `rb-f9b3047321fd98cdf42f5c0e` | 10 | 200 | 1161 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p1-322.md](legal-research-p1-322.md) | `rb-5900c8b9a545f33b7c6eebfd` | 10 | 131 | 791 | Product, chemical, machinery, installation and vehicle technical rules; Other sources not yet mapped to a relevance group |
+| [legal-research-p1-323.md](legal-research-p1-323.md) | `rb-4b6412e41dceb1e355eaafa4` | 10 | 127 | 600 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-324.md](legal-research-p1-324.md) | `rb-e40344d680781bf9cb97a1d5` | 10 | 162 | 1015 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-325.md](legal-research-p1-325.md) | `rb-a0a8a8c8786ea63809a92a2b` | 10 | 124 | 515 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-326.md](legal-research-p1-326.md) | `rb-24721240fe23e180f7d8a46d` | 10 | 107 | 781 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-327.md](legal-research-p1-327.md) | `rb-7a9242ce6768e16302304cc9` | 10 | 166 | 1488 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-328.md](legal-research-p1-328.md) | `rb-620da08c3353a5c91d575939` | 10 | 200 | 1135 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-329.md](legal-research-p1-329.md) | `rb-d43d5d70a0fa6733e37506a8` | 10 | 184 | 1253 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-330.md](legal-research-p1-330.md) | `rb-1d2f843418a8e4f16b62d6fd` | 10 | 170 | 1228 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-331.md](legal-research-p1-331.md) | `rb-cc440778685d727261cbf259` | 10 | 135 | 585 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-332.md](legal-research-p1-332.md) | `rb-3db0e6ebb4da55f09dd4bb2b` | 10 | 39 | 137 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-333.md](legal-research-p1-333.md) | `rb-485c332959f2daa086d25f13` | 10 | 171 | 1660 | Other sources not yet mapped to a relevance group |
+| [legal-research-p1-334.md](legal-research-p1-334.md) | `rb-781cdb3fb34bb63d20592cd9` | 2 | 26 | 160 | Other sources not yet mapped to a relevance group |
 
 ## P2 — Structural signals
 
-| Assignment | Batch identity | Packages | Passages | Signals |
-|---|---|---:|---:|---:|
-| [legal-research-p2-001.md](legal-research-p2-001.md) | `rb-8ccddba9c97bb3d67060ebba` | 10 | 30 | 98 |
-| [legal-research-p2-002.md](legal-research-p2-002.md) | `rb-7bac1ec307699947c6ece32e` | 10 | 81 | 234 |
-| [legal-research-p2-003.md](legal-research-p2-003.md) | `rb-6ad7806e02a6513d832ef8ff` | 10 | 59 | 243 |
-| [legal-research-p2-004.md](legal-research-p2-004.md) | `rb-19c02ab4938d3668c30c2ed8` | 10 | 45 | 182 |
-| [legal-research-p2-005.md](legal-research-p2-005.md) | `rb-7b31b567b35e49cf5c23660d` | 10 | 98 | 455 |
-| [legal-research-p2-006.md](legal-research-p2-006.md) | `rb-d7453852bee8b95e995be9e8` | 10 | 139 | 836 |
-| [legal-research-p2-007.md](legal-research-p2-007.md) | `rb-d1708731c9fe47e78e2a9670` | 10 | 79 | 467 |
-| [legal-research-p2-008.md](legal-research-p2-008.md) | `rb-fb005a771d45842bb6e97eff` | 10 | 35 | 110 |
-| [legal-research-p2-009.md](legal-research-p2-009.md) | `rb-b975ad8a58099d556c4b1a56` | 10 | 39 | 98 |
-| [legal-research-p2-010.md](legal-research-p2-010.md) | `rb-3717d31fca05989e2ad01167` | 10 | 72 | 279 |
-| [legal-research-p2-011.md](legal-research-p2-011.md) | `rb-5a7696dc8892e5c36297f7a1` | 10 | 103 | 362 |
-| [legal-research-p2-012.md](legal-research-p2-012.md) | `rb-28ab6792c2a1a31c2dce080b` | 10 | 72 | 216 |
-| [legal-research-p2-013.md](legal-research-p2-013.md) | `rb-1fb1094cc9bb4b0c2452d9b3` | 10 | 58 | 266 |
-| [legal-research-p2-014.md](legal-research-p2-014.md) | `rb-d5f1e813bab41eee7827636a` | 10 | 16 | 41 |
-| [legal-research-p2-015.md](legal-research-p2-015.md) | `rb-ab19c04fff0a5550ec547bbb` | 10 | 11 | 37 |
-| [legal-research-p2-016.md](legal-research-p2-016.md) | `rb-98d57f844cd2e9809b1da6b4` | 10 | 12 | 43 |
-| [legal-research-p2-017.md](legal-research-p2-017.md) | `rb-a8937d3fd7e51b6c65e7034c` | 10 | 51 | 234 |
-| [legal-research-p2-018.md](legal-research-p2-018.md) | `rb-6518a66b9b30f3eab928ff35` | 10 | 54 | 209 |
-| [legal-research-p2-019.md](legal-research-p2-019.md) | `rb-4a76a21271188b09b33253cf` | 10 | 44 | 199 |
-| [legal-research-p2-020.md](legal-research-p2-020.md) | `rb-a910a6228db7a56d01c38420` | 10 | 40 | 179 |
-| [legal-research-p2-021.md](legal-research-p2-021.md) | `rb-74d518166acde6f8301becbb` | 10 | 168 | 677 |
-| [legal-research-p2-022.md](legal-research-p2-022.md) | `rb-737586be7b7e677ecef440db` | 10 | 70 | 298 |
-| [legal-research-p2-023.md](legal-research-p2-023.md) | `rb-a1ec36843a91f2d82b928a22` | 10 | 21 | 69 |
-| [legal-research-p2-024.md](legal-research-p2-024.md) | `rb-97c8e77c1fe5197b36460f2c` | 10 | 16 | 58 |
-| [legal-research-p2-025.md](legal-research-p2-025.md) | `rb-ea943c0a908b39672846acc7` | 10 | 112 | 415 |
-| [legal-research-p2-026.md](legal-research-p2-026.md) | `rb-46c7428a8e32ea475367ebdc` | 2 | 3 | 8 |
+| Assignment | Batch identity | Packages | Passages | Signals | Relevance |
+|---|---|---:|---:|---:|---|
+| [legal-research-p2-001.md](legal-research-p2-001.md) | `rb-00a87cbd5842e98f10965384` | 10 | 152 | 937 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p2-002.md](legal-research-p2-002.md) | `rb-e056690638deb76a92aa252c` | 10 | 47 | 191 | Official attendance, declarations of works, chain liability and payment withholding; Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-003.md](legal-research-p2-003.md) | `rb-ddcfd6124373e11963e09271` | 10 | 26 | 140 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-004.md](legal-research-p2-004.md) | `rb-b754f1a4f3f4608e3bd6b240` | 10 | 61 | 187 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-005.md](legal-research-p2-005.md) | `rb-85decb7faf64d8a19611aeb0` | 10 | 16 | 55 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-006.md](legal-research-p2-006.md) | `rb-82eb2b42c31b5cb55e1610b0` | 10 | 11 | 39 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-007.md](legal-research-p2-007.md) | `rb-0b1a5fc488301c9b2c29bc35` | 10 | 11 | 35 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-008.md](legal-research-p2-008.md) | `rb-d147dac6d8a8bc2a9cee149b` | 10 | 42 | 221 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-009.md](legal-research-p2-009.md) | `rb-f16b5efe60f44863f1518443` | 10 | 50 | 215 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa; Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p2-010.md](legal-research-p2-010.md) | `rb-f182f6deb3cc1dbaecae386b` | 10 | 67 | 250 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p2-011.md](legal-research-p2-011.md) | `rb-75f94ab02e4d4e4983ea7c35` | 10 | 79 | 288 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p2-012.md](legal-research-p2-012.md) | `rb-444d7c10b0fe92d38caf4e6c` | 10 | 130 | 635 | Structured invoicing, VAT, payment terms and price revision; Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p2-013.md](legal-research-p2-013.md) | `rb-ed4b817c035898b74df0b2d1` | 10 | 42 | 154 | Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-014.md](legal-research-p2-014.md) | `rb-bfe65df58aaabd87d4a080f8` | 10 | 77 | 225 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-015.md](legal-research-p2-015.md) | `rb-5402b2c4d3d3f2fa773b522f` | 10 | 97 | 445 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-016.md](legal-research-p2-016.md) | `rb-bd08418ecbad867b9bdeba3b` | 8 | 20 | 66 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; 3 withdrawn |
+| [legal-research-p2-017.md](legal-research-p2-017.md) | `rb-76e17c02853d34024ec22685` | 10 | 106 | 356 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-018.md](legal-research-p2-018.md) | `rb-3b9a4ab500c10d843f027d0e` | 10 | 104 | 391 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-019.md](legal-research-p2-019.md) | `rb-c6748384923ed340e2f46599` | 10 | 58 | 257 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-020.md](legal-research-p2-020.md) | `rb-0fcc56ebb1c313c8032920f4` | 10 | 58 | 210 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-021.md](legal-research-p2-021.md) | `rb-512b92ba0932535d28f5ff47` | 10 | 49 | 200 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-022.md](legal-research-p2-022.md) | `rb-99b84f62ad83cd308362aedd` | 10 | 22 | 76 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-023.md](legal-research-p2-023.md) | `rb-763c4e6c082fb7daf369d73e` | 10 | 69 | 260 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-024.md](legal-research-p2-024.md) | `rb-f7c3464c846218e35f7246c0` | 10 | 46 | 145 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p2-025.md](legal-research-p2-025.md) | `rb-40a8838ec09b5c458a415e8d` | 10 | 35 | 68 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p2-026.md](legal-research-p2-026.md) | `rb-c2a8394954bbad7b483f7693` | 2 | 6 | 32 | Product, chemical, machinery, installation and vehicle technical rules; Other sources not yet mapped to a relevance group |
+| [legal-research-p2-027.md](legal-research-p2-027.md) | `rb-12488cc1b4243caf359a35ac` | 10 | 82 | 260 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p2-028.md](legal-research-p2-028.md) | `rb-c75373609f1914e0a2c1dc87` | 10 | 43 | 189 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p2-029.md](legal-research-p2-029.md) | `rb-568a8b7cbd018c52322e9850` | 10 | 75 | 255 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p2-030.md](legal-research-p2-030.md) | `rb-b5c93696e408cf36d98154c9` | 10 | 38 | 125 | Official attendance, declarations of works, chain liability and payment withholding; Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-031.md](legal-research-p2-031.md) | `rb-dbe051ad99c871c84ac38525` | 10 | 111 | 670 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-032.md](legal-research-p2-032.md) | `rb-9acdef0a76b3b081df31f64b` | 10 | 193 | 1152 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-033.md](legal-research-p2-033.md) | `rb-c9593d3e8bf2b0b9897dc9a6` | 10 | 163 | 883 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-034.md](legal-research-p2-034.md) | `rb-a1e630d25db0fca4dabcde71` | 10 | 144 | 853 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-035.md](legal-research-p2-035.md) | `rb-26b549799dfbe5935eab6d47` | 10 | 74 | 396 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-036.md](legal-research-p2-036.md) | `rb-87b4c008e3716f922e55d100` | 10 | 48 | 178 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-037.md](legal-research-p2-037.md) | `rb-6330a0e12f2235db4c2a86bd` | 10 | 77 | 203 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-038.md](legal-research-p2-038.md) | `rb-607cbe6a0222f264018d7d43` | 10 | 17 | 66 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-039.md](legal-research-p2-039.md) | `rb-27718dafc88929248ee259c8` | 10 | 10 | 23 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-040.md](legal-research-p2-040.md) | `rb-9e3efd21c30508d73537c2ef` | 10 | 11 | 34 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-041.md](legal-research-p2-041.md) | `rb-9144d1df5ee029347e4ff66b` | 10 | 15 | 70 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-042.md](legal-research-p2-042.md) | `rb-048c87535036f7be7c739fc8` | 10 | 15 | 44 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-043.md](legal-research-p2-043.md) | `rb-4627f217ddc614f376547ed9` | 10 | 12 | 47 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-044.md](legal-research-p2-044.md) | `rb-88a86b70e9aea25e11ce44b0` | 10 | 28 | 110 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-045.md](legal-research-p2-045.md) | `rb-b3e94779ed7b8b6441a5b3dd` | 10 | 132 | 576 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-046.md](legal-research-p2-046.md) | `rb-2e6adad1f34387d40b2ed86a` | 10 | 43 | 147 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p2-047.md](legal-research-p2-047.md) | `rb-10dc6a0a29550e7fa9bd93fd` | 10 | 44 | 153 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa; Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work; Structured invoicing, VAT, payment terms and price revision; Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p2-048.md](legal-research-p2-048.md) | `rb-1c877ef891eaa6fdad543e5c` | 10 | 28 | 111 | Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-049.md](legal-research-p2-049.md) | `rb-9f333947fb669311d7eb4582` | 10 | 40 | 152 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-050.md](legal-research-p2-050.md) | `rb-2252656c6cb99a447bd554d0` | 10 | 77 | 303 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-051.md](legal-research-p2-051.md) | `rb-ffebd181ed9f2337e8bea1dc` | 10 | 165 | 601 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-052.md](legal-research-p2-052.md) | `rb-bb0c535dc770a5944f437b06` | 10 | 139 | 437 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-053.md](legal-research-p2-053.md) | `rb-f6e80ea0ca97cc6c6f0db3ca` | 10 | 68 | 418 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-054.md](legal-research-p2-054.md) | `rb-07983dfaef60df71c6bea8e0` | 10 | 26 | 85 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-055.md](legal-research-p2-055.md) | `rb-6e82847420aecf62e1582b68` | 10 | 110 | 325 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-056.md](legal-research-p2-056.md) | `rb-cf90ff12bdce54cc5bfaba2d` | 10 | 118 | 324 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p2-057.md](legal-research-p2-057.md) | `rb-ed87b967609557e2f235cba9` | 10 | 19 | 79 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; Product, chemical, machinery, installation and vehicle technical rules; Other sources not yet mapped to a relevance group |
+| [legal-research-p2-058.md](legal-research-p2-058.md) | `rb-9dd7935d5c01a81d911c39ab` | 10 | 28 | 92 | Other sources not yet mapped to a relevance group |
+| [legal-research-p2-059.md](legal-research-p2-059.md) | `rb-0c37efbff31e7084b1961b2a` | 4 | 7 | 24 | Other sources not yet mapped to a relevance group |
 
 ## P3 — Article references
 
-| Assignment | Batch identity | Packages | Passages | Signals |
-|---|---|---:|---:|---:|
-| [legal-research-p3-001.md](legal-research-p3-001.md) | `rb-5463641f16de214009de72fb` | 10 | 130 | 204 |
-| [legal-research-p3-002.md](legal-research-p3-002.md) | `rb-976fa2199967bc42cb0e2bb6` | 10 | 200 | 232 |
-| [legal-research-p3-003.md](legal-research-p3-003.md) | `rb-d238c0e97c866b4c4231c869` | 10 | 153 | 335 |
-| [legal-research-p3-004.md](legal-research-p3-004.md) | `rb-32863fb1ece0b258f4f21541` | 10 | 191 | 559 |
-| [legal-research-p3-005.md](legal-research-p3-005.md) | `rb-cc6bb2086e09fa3328cdf6f1` | 10 | 200 | 201 |
-| [legal-research-p3-006.md](legal-research-p3-006.md) | `rb-5ee034ed3cecb52e65f42d23` | 10 | 181 | 304 |
-| [legal-research-p3-007.md](legal-research-p3-007.md) | `rb-34b8ef0b18cd59afe21c2088` | 10 | 179 | 266 |
-| [legal-research-p3-008.md](legal-research-p3-008.md) | `rb-53ee6206adf0ae4af161f8ac` | 10 | 191 | 225 |
-| [legal-research-p3-009.md](legal-research-p3-009.md) | `rb-46b4a3edd26e0fd000b0523f` | 10 | 176 | 325 |
-| [legal-research-p3-010.md](legal-research-p3-010.md) | `rb-fcf67c2f89adeb6bd86e26d8` | 10 | 156 | 300 |
-| [legal-research-p3-011.md](legal-research-p3-011.md) | `rb-f3780a19594f305dbeea3839` | 10 | 183 | 356 |
-| [legal-research-p3-012.md](legal-research-p3-012.md) | `rb-d7df6dbcb508a8f41b1a5c66` | 10 | 200 | 373 |
-| [legal-research-p3-013.md](legal-research-p3-013.md) | `rb-e9d34476c612ac08671f615b` | 10 | 180 | 372 |
-| [legal-research-p3-014.md](legal-research-p3-014.md) | `rb-36380ee582684f3fb6f89bfd` | 10 | 189 | 299 |
-| [legal-research-p3-015.md](legal-research-p3-015.md) | `rb-3a0de8c47a26348f0c28d1d1` | 10 | 188 | 338 |
-| [legal-research-p3-016.md](legal-research-p3-016.md) | `rb-5d06610d9a4b1aecd8996fc3` | 10 | 200 | 337 |
-| [legal-research-p3-017.md](legal-research-p3-017.md) | `rb-ae07cd34fe73cb5c1b4e6655` | 10 | 200 | 289 |
-| [legal-research-p3-018.md](legal-research-p3-018.md) | `rb-351b69e4558e96737fdd6976` | 10 | 193 | 315 |
-| [legal-research-p3-019.md](legal-research-p3-019.md) | `rb-c0da8d91e53eecd9b02ecfaf` | 10 | 107 | 233 |
-| [legal-research-p3-020.md](legal-research-p3-020.md) | `rb-203d9fdc63f31ac1842497e5` | 10 | 168 | 233 |
-| [legal-research-p3-021.md](legal-research-p3-021.md) | `rb-00a3b7913f163df213b652eb` | 10 | 149 | 326 |
-| [legal-research-p3-022.md](legal-research-p3-022.md) | `rb-f997c724bb10aa42ca233a6a` | 10 | 152 | 392 |
-| [legal-research-p3-023.md](legal-research-p3-023.md) | `rb-faf9ce2df332ed555eb019f8` | 10 | 163 | 569 |
-| [legal-research-p3-024.md](legal-research-p3-024.md) | `rb-7040cd8b0bbac761c9358eab` | 10 | 182 | 445 |
-| [legal-research-p3-025.md](legal-research-p3-025.md) | `rb-8d9e997842953f0aa578707b` | 10 | 158 | 362 |
-| [legal-research-p3-026.md](legal-research-p3-026.md) | `rb-f6d88de133d0a581341ea69e` | 10 | 150 | 291 |
-| [legal-research-p3-027.md](legal-research-p3-027.md) | `rb-8a554341561e0f40f9b297ab` | 10 | 133 | 173 |
-| [legal-research-p3-028.md](legal-research-p3-028.md) | `rb-0b889d1497a433dbaa6fb399` | 10 | 200 | 268 |
-| [legal-research-p3-029.md](legal-research-p3-029.md) | `rb-ec89546ac7f6a60cb0549959` | 10 | 191 | 235 |
-| [legal-research-p3-030.md](legal-research-p3-030.md) | `rb-de81cf3edacded2e3644936d` | 10 | 200 | 503 |
-| [legal-research-p3-031.md](legal-research-p3-031.md) | `rb-5f520ed780e683f9be769e1f` | 10 | 200 | 288 |
-| [legal-research-p3-032.md](legal-research-p3-032.md) | `rb-19b84cb4b25a7766c3ffb82e` | 10 | 200 | 480 |
-| [legal-research-p3-033.md](legal-research-p3-033.md) | `rb-5414b5cb2061bff39572605d` | 10 | 164 | 408 |
-| [legal-research-p3-034.md](legal-research-p3-034.md) | `rb-32f14bd4c1dc18c9207f434e` | 10 | 200 | 496 |
-| [legal-research-p3-035.md](legal-research-p3-035.md) | `rb-f754f513e7ea80781cf90230` | 10 | 166 | 305 |
-| [legal-research-p3-036.md](legal-research-p3-036.md) | `rb-66a9df8084a5d57bfd2f7800` | 10 | 200 | 329 |
-| [legal-research-p3-037.md](legal-research-p3-037.md) | `rb-645d1ee8ba18ecd886b65f12` | 10 | 200 | 518 |
-| [legal-research-p3-038.md](legal-research-p3-038.md) | `rb-9855454f86f1b679639a4fb5` | 10 | 184 | 277 |
-| [legal-research-p3-039.md](legal-research-p3-039.md) | `rb-0beda12964b981a592b70eeb` | 10 | 200 | 409 |
-| [legal-research-p3-040.md](legal-research-p3-040.md) | `rb-6c886d77a7a13b493153f57f` | 10 | 157 | 346 |
-| [legal-research-p3-041.md](legal-research-p3-041.md) | `rb-888dabc411938af425b08d3d` | 10 | 200 | 738 |
-| [legal-research-p3-042.md](legal-research-p3-042.md) | `rb-b6f65175e0260a4fa14d5866` | 10 | 200 | 609 |
-| [legal-research-p3-043.md](legal-research-p3-043.md) | `rb-901b0ec779a9317cabeae2e2` | 10 | 200 | 446 |
-| [legal-research-p3-044.md](legal-research-p3-044.md) | `rb-320b829409a3b137104fa678` | 10 | 156 | 316 |
-| [legal-research-p3-045.md](legal-research-p3-045.md) | `rb-84d038a29a7e58842fc002b4` | 10 | 175 | 653 |
-| [legal-research-p3-046.md](legal-research-p3-046.md) | `rb-5faddca141cf08e6a0814be6` | 10 | 191 | 579 |
-| [legal-research-p3-047.md](legal-research-p3-047.md) | `rb-e427cd49a3c5817ba95601db` | 10 | 154 | 185 |
-| [legal-research-p3-048.md](legal-research-p3-048.md) | `rb-e457f5797b17647d29f605d8` | 10 | 200 | 298 |
-| [legal-research-p3-049.md](legal-research-p3-049.md) | `rb-c0a192e98a2ae4e17adc6668` | 10 | 181 | 232 |
-| [legal-research-p3-050.md](legal-research-p3-050.md) | `rb-fad4dcde6bc79d317f70691d` | 10 | 189 | 216 |
-| [legal-research-p3-051.md](legal-research-p3-051.md) | `rb-4f33e23433a30446c0846cf4` | 10 | 187 | 242 |
-| [legal-research-p3-052.md](legal-research-p3-052.md) | `rb-81577d800312e6aa869b6e83` | 10 | 183 | 222 |
-| [legal-research-p3-053.md](legal-research-p3-053.md) | `rb-85e407fc82af5c0201ec5750` | 10 | 139 | 290 |
-| [legal-research-p3-054.md](legal-research-p3-054.md) | `rb-3c2797e9960ecda44366fe50` | 10 | 160 | 368 |
-| [legal-research-p3-055.md](legal-research-p3-055.md) | `rb-bd1b42b675425dee84273b3e` | 10 | 149 | 252 |
-| [legal-research-p3-056.md](legal-research-p3-056.md) | `rb-616ea07cb40a2048ec406494` | 10 | 200 | 276 |
-| [legal-research-p3-057.md](legal-research-p3-057.md) | `rb-8c19b0e77195ce3a0bbcf8b1` | 10 | 200 | 275 |
-| [legal-research-p3-058.md](legal-research-p3-058.md) | `rb-bfa10958251858971fdb3fce` | 10 | 200 | 617 |
-| [legal-research-p3-059.md](legal-research-p3-059.md) | `rb-f9804de9483d6bf3cdb7bf4a` | 10 | 200 | 838 |
-| [legal-research-p3-060.md](legal-research-p3-060.md) | `rb-3423b6ae5cbc510c1f8ff3b8` | 10 | 200 | 618 |
-| [legal-research-p3-061.md](legal-research-p3-061.md) | `rb-5d78342517d89039abb27381` | 10 | 200 | 820 |
-| [legal-research-p3-062.md](legal-research-p3-062.md) | `rb-a42981e43cd4bedf6d9fb6df` | 10 | 200 | 904 |
-| [legal-research-p3-063.md](legal-research-p3-063.md) | `rb-4628fdf129b579d8e7c02312` | 10 | 200 | 801 |
-| [legal-research-p3-064.md](legal-research-p3-064.md) | `rb-dbd941746d74aab43801160f` | 10 | 182 | 448 |
-| [legal-research-p3-065.md](legal-research-p3-065.md) | `rb-e5681ecfa7a0a7c044116130` | 10 | 136 | 359 |
-| [legal-research-p3-066.md](legal-research-p3-066.md) | `rb-4fb0d6073472f07fd40aac46` | 10 | 147 | 267 |
-| [legal-research-p3-067.md](legal-research-p3-067.md) | `rb-4c58d86d2e6dd73a0deeab40` | 10 | 158 | 334 |
-| [legal-research-p3-068.md](legal-research-p3-068.md) | `rb-c97f04852a04f0d610aa07c4` | 10 | 154 | 232 |
-| [legal-research-p3-069.md](legal-research-p3-069.md) | `rb-fdd6e9c89ab12d500ad169ef` | 10 | 161 | 391 |
-| [legal-research-p3-070.md](legal-research-p3-070.md) | `rb-c4ff05af50b6a0ed8c431515` | 10 | 153 | 373 |
-| [legal-research-p3-071.md](legal-research-p3-071.md) | `rb-96307650f08abe7cae01e3e4` | 10 | 200 | 445 |
-| [legal-research-p3-072.md](legal-research-p3-072.md) | `rb-ad4da5c953983d2796f12567` | 10 | 173 | 466 |
-| [legal-research-p3-073.md](legal-research-p3-073.md) | `rb-0fa702906f3ed0da89274da5` | 10 | 185 | 856 |
-| [legal-research-p3-074.md](legal-research-p3-074.md) | `rb-205fef954963da9511ef024b` | 10 | 200 | 494 |
-| [legal-research-p3-075.md](legal-research-p3-075.md) | `rb-457b316f76d9d621f8f8e135` | 10 | 200 | 442 |
-| [legal-research-p3-076.md](legal-research-p3-076.md) | `rb-92cd97585478a01971b91e80` | 10 | 158 | 384 |
-| [legal-research-p3-077.md](legal-research-p3-077.md) | `rb-398f27565255750c90adc1b7` | 10 | 173 | 271 |
-| [legal-research-p3-078.md](legal-research-p3-078.md) | `rb-e6ad596aecd7bd7812492d5b` | 10 | 192 | 297 |
-| [legal-research-p3-079.md](legal-research-p3-079.md) | `rb-a7efecaa55b272c28d3c4d33` | 10 | 198 | 404 |
-| [legal-research-p3-080.md](legal-research-p3-080.md) | `rb-623cea4bb19939596bafdd9c` | 10 | 200 | 404 |
-| [legal-research-p3-081.md](legal-research-p3-081.md) | `rb-a35810d1b3a06aa2bbdb361a` | 10 | 200 | 200 |
-| [legal-research-p3-082.md](legal-research-p3-082.md) | `rb-13d4bd65245aa3756c1ea9ec` | 10 | 200 | 237 |
-| [legal-research-p3-083.md](legal-research-p3-083.md) | `rb-f0b8b3a01edd4bf2c7cc20e4` | 10 | 161 | 315 |
-| [legal-research-p3-084.md](legal-research-p3-084.md) | `rb-0a8b5a8204b6789f8b0978d9` | 10 | 187 | 327 |
-| [legal-research-p3-085.md](legal-research-p3-085.md) | `rb-44a309e3b2ff65d0f0939270` | 10 | 150 | 336 |
-| [legal-research-p3-086.md](legal-research-p3-086.md) | `rb-6a69d896dda5aa9019cbdd5d` | 10 | 140 | 285 |
-| [legal-research-p3-087.md](legal-research-p3-087.md) | `rb-8e08312dd6142d45b353d58b` | 10 | 157 | 300 |
-| [legal-research-p3-088.md](legal-research-p3-088.md) | `rb-814351ca24c33ed0dd3700a3` | 10 | 200 | 351 |
-| [legal-research-p3-089.md](legal-research-p3-089.md) | `rb-e4a32bf4d46c50e7771c06b4` | 10 | 200 | 456 |
-| [legal-research-p3-090.md](legal-research-p3-090.md) | `rb-40ee5aafdd5efefe01a85fbc` | 10 | 200 | 395 |
-| [legal-research-p3-091.md](legal-research-p3-091.md) | `rb-d9745f108bd9879fba4a9ccd` | 10 | 200 | 402 |
-| [legal-research-p3-092.md](legal-research-p3-092.md) | `rb-c119e58b5a9db4e746475129` | 10 | 193 | 295 |
-| [legal-research-p3-093.md](legal-research-p3-093.md) | `rb-3337a66ee5ee09622f39125b` | 10 | 200 | 618 |
-| [legal-research-p3-094.md](legal-research-p3-094.md) | `rb-e06ec58f6340387c2b34297d` | 10 | 181 | 400 |
-| [legal-research-p3-095.md](legal-research-p3-095.md) | `rb-7c7bd33835a1afb6ba415704` | 10 | 107 | 146 |
-| [legal-research-p3-096.md](legal-research-p3-096.md) | `rb-979818992034004a407c9e9b` | 10 | 47 | 103 |
-| [legal-research-p3-097.md](legal-research-p3-097.md) | `rb-a77d381bc1bfc36ef707434b` | 10 | 93 | 170 |
-| [legal-research-p3-098.md](legal-research-p3-098.md) | `rb-05e556f676e62062165f6496` | 10 | 95 | 169 |
-| [legal-research-p3-099.md](legal-research-p3-099.md) | `rb-1293dd935252856742a56047` | 10 | 91 | 126 |
-| [legal-research-p3-100.md](legal-research-p3-100.md) | `rb-28607e1d2642d43f570639f1` | 10 | 121 | 281 |
-| [legal-research-p3-101.md](legal-research-p3-101.md) | `rb-361e186da96a3f43ee3af6ea` | 10 | 109 | 306 |
-| [legal-research-p3-102.md](legal-research-p3-102.md) | `rb-e01e5790d78ffd3771647149` | 10 | 93 | 277 |
-| [legal-research-p3-103.md](legal-research-p3-103.md) | `rb-860d9d2bdf2c867b2161ca5d` | 10 | 70 | 155 |
-| [legal-research-p3-104.md](legal-research-p3-104.md) | `rb-9eac095547ba64a164f21f58` | 10 | 90 | 163 |
-| [legal-research-p3-105.md](legal-research-p3-105.md) | `rb-dccb2cc236190dacf8369b73` | 10 | 128 | 301 |
-| [legal-research-p3-106.md](legal-research-p3-106.md) | `rb-26631e4083f1f104696d026e` | 10 | 72 | 116 |
-| [legal-research-p3-107.md](legal-research-p3-107.md) | `rb-12209734f379a500b7e04c0d` | 10 | 121 | 388 |
-| [legal-research-p3-108.md](legal-research-p3-108.md) | `rb-1dac6f150d867908a5a1fee3` | 10 | 165 | 303 |
-| [legal-research-p3-109.md](legal-research-p3-109.md) | `rb-43d87d5921b1cb06be76fbff` | 10 | 200 | 719 |
-| [legal-research-p3-110.md](legal-research-p3-110.md) | `rb-676fe7176f3eb38ada5e27b4` | 10 | 191 | 337 |
-| [legal-research-p3-111.md](legal-research-p3-111.md) | `rb-d2900e294f264b55ebfb3e4d` | 10 | 200 | 420 |
-| [legal-research-p3-112.md](legal-research-p3-112.md) | `rb-f2ef7b628f0bb0df2bd2103f` | 10 | 196 | 260 |
-| [legal-research-p3-113.md](legal-research-p3-113.md) | `rb-5deefb784444c0002c1055a7` | 10 | 200 | 486 |
-| [legal-research-p3-114.md](legal-research-p3-114.md) | `rb-1175fd6c8ebce0e741b640c2` | 10 | 187 | 358 |
-| [legal-research-p3-115.md](legal-research-p3-115.md) | `rb-a1ca3815be09af12ec40a2e2` | 10 | 187 | 396 |
-| [legal-research-p3-116.md](legal-research-p3-116.md) | `rb-7282e6dee315eefa40c546c4` | 10 | 189 | 403 |
-| [legal-research-p3-117.md](legal-research-p3-117.md) | `rb-11bb7aea61d83f275e985651` | 10 | 196 | 212 |
-| [legal-research-p3-118.md](legal-research-p3-118.md) | `rb-95148a90a3f755389b05c232` | 10 | 177 | 341 |
-| [legal-research-p3-119.md](legal-research-p3-119.md) | `rb-ca0258648a81add55e4d0a3a` | 10 | 99 | 165 |
-| [legal-research-p3-120.md](legal-research-p3-120.md) | `rb-70310148ea08e2d1ce144dcc` | 10 | 148 | 356 |
-| [legal-research-p3-121.md](legal-research-p3-121.md) | `rb-b7aa8a688ccf2c790fd12f29` | 10 | 191 | 515 |
-| [legal-research-p3-122.md](legal-research-p3-122.md) | `rb-98377374eeb05a63955fce24` | 10 | 182 | 369 |
-| [legal-research-p3-123.md](legal-research-p3-123.md) | `rb-6b36e592f1cfe64a3f1f9a1f` | 10 | 165 | 454 |
-| [legal-research-p3-124.md](legal-research-p3-124.md) | `rb-0dc649ae11446069080778ee` | 10 | 137 | 357 |
-| [legal-research-p3-125.md](legal-research-p3-125.md) | `rb-eff541d23be502d7c25930ba` | 10 | 200 | 537 |
-| [legal-research-p3-126.md](legal-research-p3-126.md) | `rb-e0ffaeba2b2b81aa0099d18d` | 10 | 185 | 537 |
-| [legal-research-p3-127.md](legal-research-p3-127.md) | `rb-359083d6c9bed1b07fae0cc6` | 10 | 145 | 331 |
-| [legal-research-p3-128.md](legal-research-p3-128.md) | `rb-3288f7a1c0f86f87cdb0e25e` | 10 | 157 | 446 |
-| [legal-research-p3-129.md](legal-research-p3-129.md) | `rb-e336b1e3121cf955db98f8d3` | 10 | 198 | 270 |
-| [legal-research-p3-130.md](legal-research-p3-130.md) | `rb-a0378728b3bac65990b8b5fc` | 10 | 200 | 441 |
-| [legal-research-p3-131.md](legal-research-p3-131.md) | `rb-7e26314dc2f587c06d9db651` | 10 | 200 | 457 |
-| [legal-research-p3-132.md](legal-research-p3-132.md) | `rb-259afe869b6843a235efd289` | 10 | 170 | 347 |
-| [legal-research-p3-133.md](legal-research-p3-133.md) | `rb-7d42cd853fc6682031fe0db9` | 10 | 184 | 516 |
-| [legal-research-p3-134.md](legal-research-p3-134.md) | `rb-59f8f8ef3f4d10fe8cb6c9e9` | 10 | 168 | 286 |
-| [legal-research-p3-135.md](legal-research-p3-135.md) | `rb-9a2ca6e4061ee102d892d7f2` | 10 | 185 | 567 |
-| [legal-research-p3-136.md](legal-research-p3-136.md) | `rb-863576d2d34cac8f162ba79e` | 10 | 157 | 343 |
-| [legal-research-p3-137.md](legal-research-p3-137.md) | `rb-bfa16add9af93e17377248c8` | 10 | 170 | 423 |
-| [legal-research-p3-138.md](legal-research-p3-138.md) | `rb-7d69facabb4066e1df4cfb6d` | 10 | 152 | 341 |
-| [legal-research-p3-139.md](legal-research-p3-139.md) | `rb-7297c94d92f150c788eb655c` | 10 | 200 | 502 |
-| [legal-research-p3-140.md](legal-research-p3-140.md) | `rb-be0fa2f94a1ddf44431bc695` | 10 | 200 | 540 |
-| [legal-research-p3-141.md](legal-research-p3-141.md) | `rb-118339f0f14046ec488a4942` | 10 | 190 | 1526 |
-| [legal-research-p3-142.md](legal-research-p3-142.md) | `rb-68bc7b5b34ef0846323fb463` | 10 | 190 | 545 |
-| [legal-research-p3-143.md](legal-research-p3-143.md) | `rb-79207d04921751cf0008c2ae` | 10 | 162 | 228 |
-| [legal-research-p3-144.md](legal-research-p3-144.md) | `rb-4920a9075d4f82727d364e44` | 10 | 200 | 318 |
-| [legal-research-p3-145.md](legal-research-p3-145.md) | `rb-79d03d15973e216d8bd0e5da` | 10 | 200 | 402 |
-| [legal-research-p3-146.md](legal-research-p3-146.md) | `rb-57db58b16f205f8d9516baad` | 10 | 163 | 247 |
-| [legal-research-p3-147.md](legal-research-p3-147.md) | `rb-979e601a21a7336e1007b738` | 10 | 200 | 200 |
-| [legal-research-p3-148.md](legal-research-p3-148.md) | `rb-006d5fb6caaeea8da2eafb38` | 10 | 200 | 231 |
-| [legal-research-p3-149.md](legal-research-p3-149.md) | `rb-44b11ed2cb2c08be3db5f8a9` | 10 | 172 | 284 |
-| [legal-research-p3-150.md](legal-research-p3-150.md) | `rb-d2a637a748ca9cc1a3e3deb6` | 10 | 151 | 269 |
-| [legal-research-p3-151.md](legal-research-p3-151.md) | `rb-945560357b2fd527fc77a0cd` | 10 | 196 | 360 |
-| [legal-research-p3-152.md](legal-research-p3-152.md) | `rb-1f72a3d7c4fcb02209d010ad` | 10 | 197 | 313 |
-| [legal-research-p3-153.md](legal-research-p3-153.md) | `rb-05dcc5f32a90b94e3bd32e10` | 10 | 200 | 363 |
-| [legal-research-p3-154.md](legal-research-p3-154.md) | `rb-b3b78374f42268d836369007` | 10 | 200 | 346 |
-| [legal-research-p3-155.md](legal-research-p3-155.md) | `rb-e909d7596fb34130d6f6644d` | 10 | 182 | 297 |
-| [legal-research-p3-156.md](legal-research-p3-156.md) | `rb-aaf9c862f211812d70674e16` | 10 | 179 | 296 |
-| [legal-research-p3-157.md](legal-research-p3-157.md) | `rb-89da96642378855aef776da2` | 10 | 142 | 216 |
-| [legal-research-p3-158.md](legal-research-p3-158.md) | `rb-b4d20f03f5b3513e6412e37b` | 10 | 178 | 292 |
-| [legal-research-p3-159.md](legal-research-p3-159.md) | `rb-e63efcd1cd1e24f8eefdce60` | 10 | 172 | 332 |
-| [legal-research-p3-160.md](legal-research-p3-160.md) | `rb-266a71ba286f9935e110c63b` | 10 | 164 | 302 |
-| [legal-research-p3-161.md](legal-research-p3-161.md) | `rb-a7625a1e6c6db45a6a2be3a0` | 10 | 177 | 388 |
-| [legal-research-p3-162.md](legal-research-p3-162.md) | `rb-49a7e59d26a251c9b27a9470` | 10 | 190 | 192 |
-| [legal-research-p3-163.md](legal-research-p3-163.md) | `rb-451f9b999d3255453580928b` | 10 | 200 | 224 |
-| [legal-research-p3-164.md](legal-research-p3-164.md) | `rb-f6a6a1261172f14336eb2b21` | 10 | 200 | 351 |
-| [legal-research-p3-165.md](legal-research-p3-165.md) | `rb-91a35dc034a1f21d9cebfa52` | 10 | 170 | 317 |
-| [legal-research-p3-166.md](legal-research-p3-166.md) | `rb-0292ba9cbaac1e7cc4040fe0` | 10 | 186 | 275 |
-| [legal-research-p3-167.md](legal-research-p3-167.md) | `rb-4915b8eb8c08e219720c2e3c` | 10 | 200 | 201 |
-| [legal-research-p3-168.md](legal-research-p3-168.md) | `rb-761b6f7a1f1ccf8d8c5e94b5` | 10 | 200 | 495 |
-| [legal-research-p3-169.md](legal-research-p3-169.md) | `rb-b3a188736dde563a574087c0` | 10 | 200 | 385 |
-| [legal-research-p3-170.md](legal-research-p3-170.md) | `rb-5b2454fded3a73571083ae1e` | 10 | 200 | 373 |
-| [legal-research-p3-171.md](legal-research-p3-171.md) | `rb-7ceb2b3002ce8b717c0e322c` | 10 | 200 | 422 |
-| [legal-research-p3-172.md](legal-research-p3-172.md) | `rb-60b4c0f4a2c670a83d205da6` | 10 | 181 | 369 |
-| [legal-research-p3-173.md](legal-research-p3-173.md) | `rb-c9fc79161ae9ab888011d533` | 9 | 136 | 243 |
+| Assignment | Batch identity | Packages | Passages | Signals | Relevance |
+|---|---|---:|---:|---:|---|
+| [legal-research-p3-001.md](legal-research-p3-001.md) | `rb-b2251bb8fab9f44050c7dd34` | 10 | 166 | 636 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-002.md](legal-research-p3-002.md) | `rb-283addaab630f667c69fc870` | 10 | 67 | 131 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-003.md](legal-research-p3-003.md) | `rb-d069f7004c6f1b6316fe54da` | 10 | 164 | 271 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-004.md](legal-research-p3-004.md) | `rb-00d2ff869a9abc1efc0a5275` | 10 | 187 | 423 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-005.md](legal-research-p3-005.md) | `rb-ebd47709283271689ca2075c` | 10 | 190 | 401 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-006.md](legal-research-p3-006.md) | `rb-6425568ef7ca13ed96a52e4b` | 10 | 79 | 161 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-007.md](legal-research-p3-007.md) | `rb-72dd478edbe1632c54946a29` | 10 | 167 | 509 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-008.md](legal-research-p3-008.md) | `rb-2d2d041267d1a9ad248cf907` | 10 | 159 | 376 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-009.md](legal-research-p3-009.md) | `rb-64b57808d52efbb6d3374f27` | 10 | 151 | 289 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-010.md](legal-research-p3-010.md) | `rb-f5da886abf8c92ace22dea8a` | 10 | 145 | 405 | Official attendance, declarations of works, chain liability and payment withholding; Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-011.md](legal-research-p3-011.md) | `rb-6184a28e5c3147b54642d0bc` | 10 | 79 | 145 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-012.md](legal-research-p3-012.md) | `rb-f21b57514f63c09daf0b418e` | 10 | 165 | 387 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-013.md](legal-research-p3-013.md) | `rb-4510335dea10b8b40b3c4b22` | 10 | 153 | 318 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-014.md](legal-research-p3-014.md) | `rb-7e80e813bd020768863e8bd7` | 10 | 158 | 368 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-015.md](legal-research-p3-015.md) | `rb-f52a297f048c3c5bb8908c6f` | 10 | 184 | 373 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-016.md](legal-research-p3-016.md) | `rb-c25c62261ca3759a26ec5d0c` | 10 | 145 | 350 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-017.md](legal-research-p3-017.md) | `rb-8f635721fc38b18a6c0c7fdd` | 10 | 171 | 364 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-018.md](legal-research-p3-018.md) | `rb-91dca14aa9e9935c02ec8195` | 10 | 110 | 210 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-019.md](legal-research-p3-019.md) | `rb-55ca1a2bb8d9ecfc846655be` | 10 | 100 | 175 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-020.md](legal-research-p3-020.md) | `rb-25341e4d89fb1ea7ae5fc970` | 10 | 62 | 97 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-021.md](legal-research-p3-021.md) | `rb-efe5a370fca1222122a90a0b` | 10 | 141 | 388 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-022.md](legal-research-p3-022.md) | `rb-b42f15a10f4a841484ffea5e` | 10 | 75 | 198 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-023.md](legal-research-p3-023.md) | `rb-6064ec1fd2756621ad4bfd4c` | 10 | 100 | 290 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-024.md](legal-research-p3-024.md) | `rb-94202c320207d0125fb0fb68` | 10 | 94 | 184 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-025.md](legal-research-p3-025.md) | `rb-83944195cf9d9511d7fb998c` | 10 | 80 | 143 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-026.md](legal-research-p3-026.md) | `rb-15fdc34e659c05ad256a1ec0` | 10 | 124 | 287 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-027.md](legal-research-p3-027.md) | `rb-cc6aaa417b620d71b32ab714` | 10 | 69 | 111 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-028.md](legal-research-p3-028.md) | `rb-9dc9ed666a90614706c65f66` | 10 | 200 | 275 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-029.md](legal-research-p3-029.md) | `rb-713e35c790f0844b506f45fd` | 10 | 187 | 472 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-030.md](legal-research-p3-030.md) | `rb-d19bd431b64d5f89b2b81627` | 10 | 181 | 401 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-031.md](legal-research-p3-031.md) | `rb-19d2464f55619dd6d6d91ff4` | 10 | 155 | 428 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-032.md](legal-research-p3-032.md) | `rb-6cd2454555eabd65bb814f5c` | 10 | 190 | 255 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-033.md](legal-research-p3-033.md) | `rb-fc04f8f9e0dd992b23398885` | 10 | 200 | 433 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-034.md](legal-research-p3-034.md) | `rb-dfce32635ea7cef88603f5a5` | 10 | 200 | 461 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-035.md](legal-research-p3-035.md) | `rb-5822f6638083ac266fe0ae91` | 10 | 165 | 318 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-036.md](legal-research-p3-036.md) | `rb-22b9d4616b481cde0e3dc0db` | 10 | 185 | 539 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-037.md](legal-research-p3-037.md) | `rb-c8259ecbcacec7e6c7ca3c10` | 10 | 163 | 311 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-038.md](legal-research-p3-038.md) | `rb-478bba80fa3d5cb3af78d47f` | 10 | 163 | 283 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-039.md](legal-research-p3-039.md) | `rb-00257463859a6d80719e2f9f` | 10 | 199 | 361 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-040.md](legal-research-p3-040.md) | `rb-ea5255da689635cb495fb141` | 10 | 181 | 411 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-041.md](legal-research-p3-041.md) | `rb-6e608f99e1e7e3dbf908452a` | 10 | 200 | 298 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-042.md](legal-research-p3-042.md) | `rb-4535d7891badd8a4115a036f` | 10 | 200 | 281 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-043.md](legal-research-p3-043.md) | `rb-ded4638c86fa867c9a64ffd1` | 10 | 200 | 268 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-044.md](legal-research-p3-044.md) | `rb-2de2b8ba3afe281c8cf929b6` | 10 | 200 | 761 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-045.md](legal-research-p3-045.md) | `rb-3e7570579080636e70395fef` | 10 | 200 | 791 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-046.md](legal-research-p3-046.md) | `rb-01e8a542f152fd1fda09c09d` | 10 | 200 | 719 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-047.md](legal-research-p3-047.md) | `rb-c17b74705a06f3e0f4a7c8ba` | 10 | 200 | 678 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-048.md](legal-research-p3-048.md) | `rb-01163307544de9d4f790d62a` | 10 | 200 | 1027 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-049.md](legal-research-p3-049.md) | `rb-9d4ca1720c950cf982023ffe` | 10 | 200 | 724 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-050.md](legal-research-p3-050.md) | `rb-2964ec55696c181061a73170` | 10 | 145 | 457 | Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-051.md](legal-research-p3-051.md) | `rb-961882be795470feadd4524d` | 10 | 142 | 225 | Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-052.md](legal-research-p3-052.md) | `rb-321cd44cbb752c69492a6af7` | 10 | 182 | 673 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-053.md](legal-research-p3-053.md) | `rb-7e9521850bb95a0912d733c4` | 10 | 133 | 248 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-054.md](legal-research-p3-054.md) | `rb-f2abd2960ed44695e70cceee` | 10 | 136 | 247 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-055.md](legal-research-p3-055.md) | `rb-ecec216479a15e2530e47b68` | 10 | 186 | 396 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-056.md](legal-research-p3-056.md) | `rb-ba8cdb8582d031262aef4d19` | 10 | 200 | 202 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-057.md](legal-research-p3-057.md) | `rb-bd6390dbbf088f4895058369` | 10 | 200 | 337 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-058.md](legal-research-p3-058.md) | `rb-909ae35a158edcfb1688fed1` | 10 | 200 | 507 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-059.md](legal-research-p3-059.md) | `rb-10c428f185ba4aa3762469b2` | 10 | 200 | 336 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-060.md](legal-research-p3-060.md) | `rb-dd4cd291554ba2e32e8cb3e0` | 10 | 200 | 405 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-061.md](legal-research-p3-061.md) | `rb-4fee6be0cb5963bba11321f6` | 10 | 181 | 354 | Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-062.md](legal-research-p3-062.md) | `rb-4815d8b6c3f0d0ff97f7953d` | 10 | 167 | 386 | Site safety, basic safety training, coordination, accidents and asbestos at work; Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p3-063.md](legal-research-p3-063.md) | `rb-a93f4437f100b288f718ffe4` | 10 | 151 | 320 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p3-064.md](legal-research-p3-064.md) | `rb-5f32b485abdd7f9be4747a9a` | 10 | 155 | 388 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p3-065.md](legal-research-p3-065.md) | `rb-e3f6f4172c7590a579e8165f` | 10 | 140 | 351 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p3-066.md](legal-research-p3-066.md) | `rb-947a2b88f23415a4ded19cce` | 10 | 200 | 462 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p3-067.md](legal-research-p3-067.md) | `rb-a69e90f8140bba835eec0619` | 10 | 200 | 483 | Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p3-068.md](legal-research-p3-068.md) | `rb-e27cc6220eeed8bf95f5eb3d` | 10 | 190 | 401 | Structured invoicing, VAT, payment terms and price revision; Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-069.md](legal-research-p3-069.md) | `rb-ee51559fe73c1ca932e795e4` | 10 | 193 | 333 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-070.md](legal-research-p3-070.md) | `rb-643af66b45954a83ada941fa` | 10 | 166 | 380 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-071.md](legal-research-p3-071.md) | `rb-cf349e08fcabdf5039ce1a14` | 10 | 191 | 432 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-072.md](legal-research-p3-072.md) | `rb-e457f5797b17647d29f605d8` | 10 | 200 | 298 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-073.md](legal-research-p3-073.md) | `rb-c0a192e98a2ae4e17adc6668` | 10 | 181 | 232 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-074.md](legal-research-p3-074.md) | `rb-fad4dcde6bc79d317f70691d` | 10 | 189 | 216 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-075.md](legal-research-p3-075.md) | `rb-4f33e23433a30446c0846cf4` | 10 | 187 | 242 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-076.md](legal-research-p3-076.md) | `rb-d468b0c6133fbec24c045d17` | 10 | 153 | 236 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-077.md](legal-research-p3-077.md) | `rb-98db8e15e873da9eed9b0fd8` | 10 | 188 | 222 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-078.md](legal-research-p3-078.md) | `rb-dc28520c2bde8ac7faaee17e` | 10 | 200 | 743 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-079.md](legal-research-p3-079.md) | `rb-fbd702c1d0fa2ea2aaa37f4a` | 10 | 191 | 240 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-080.md](legal-research-p3-080.md) | `rb-6b99f00bb6fb027d359d69c8` | 10 | 177 | 329 | Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-081.md](legal-research-p3-081.md) | `rb-b93d9d3a80dff86077841561` | 10 | 170 | 291 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-082.md](legal-research-p3-082.md) | `rb-41cc2cce56c37bf1766a1a84` | 10 | 186 | 375 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-083.md](legal-research-p3-083.md) | `rb-dc0c744434548041b1e001a2` | 10 | 200 | 380 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-084.md](legal-research-p3-084.md) | `rb-12b36d45cb6ae38ecfbc983c` | 10 | 188 | 376 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-085.md](legal-research-p3-085.md) | `rb-3efb13d666f66418ba436405` | 10 | 189 | 292 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-086.md](legal-research-p3-086.md) | `rb-d54fe321368351602c03a212` | 10 | 196 | 370 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-087.md](legal-research-p3-087.md) | `rb-b46fd8c896d81596326f925b` | 10 | 200 | 333 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-088.md](legal-research-p3-088.md) | `rb-e5be5af15d0ba143e6babed8` | 10 | 200 | 271 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-089.md](legal-research-p3-089.md) | `rb-a01b850fd9f9383a5225dc0e` | 10 | 144 | 227 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-090.md](legal-research-p3-090.md) | `rb-b8177e67884a21b1163f1b45` | 10 | 125 | 173 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-091.md](legal-research-p3-091.md) | `rb-404d41d570f2333f4abd7b88` | 10 | 200 | 263 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-092.md](legal-research-p3-092.md) | `rb-f0027c08d91023496d2a69ff` | 10 | 200 | 249 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-093.md](legal-research-p3-093.md) | `rb-f56ba8f7bbcaaf082e93ad41` | 10 | 191 | 347 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-094.md](legal-research-p3-094.md) | `rb-864d82295c472627d1469198` | 10 | 200 | 434 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-095.md](legal-research-p3-095.md) | `rb-17c2b9928096ea338577d2f0` | 10 | 200 | 414 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-096.md](legal-research-p3-096.md) | `rb-b3a88ba2effb4a48042643f7` | 10 | 164 | 409 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-097.md](legal-research-p3-097.md) | `rb-1cbc0a7c15dafec61eeedb86` | 10 | 200 | 525 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-098.md](legal-research-p3-098.md) | `rb-59d83d557cf9f537f4b2e961` | 10 | 166 | 350 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-099.md](legal-research-p3-099.md) | `rb-315c1ef87e70c9eacb0410cf` | 10 | 200 | 281 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-100.md](legal-research-p3-100.md) | `rb-dfc2d0edfd8bb1bc44e6213b` | 10 | 200 | 488 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-101.md](legal-research-p3-101.md) | `rb-5b64b8829996d1d2aeca1562` | 10 | 184 | 351 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-102.md](legal-research-p3-102.md) | `rb-2d6be60b0b359c3e56e9fd17` | 10 | 200 | 369 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-103.md](legal-research-p3-103.md) | `rb-361b092331160b79ee1affd1` | 10 | 157 | 297 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-104.md](legal-research-p3-104.md) | `rb-aafbe1de5eebc55b37618df2` | 3 | 50 | 116 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; 10 withdrawn |
+| [legal-research-p3-105.md](legal-research-p3-105.md) | `rb-f346b816730096a2cbe95219` | 0 | 0 | 0 | 10 withdrawn |
+| [legal-research-p3-106.md](legal-research-p3-106.md) | `rb-bd04027de9af96dd189e47e5` | 0 | 0 | 0 | 10 withdrawn |
+| [legal-research-p3-107.md](legal-research-p3-107.md) | `rb-66e81225ae0a1f0ebd61212f` | 5 | 92 | 203 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; 5 withdrawn |
+| [legal-research-p3-108.md](legal-research-p3-108.md) | `rb-43362fe7388e776924493f1e` | 10 | 152 | 294 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-109.md](legal-research-p3-109.md) | `rb-096385799829c6bab97989d3` | 10 | 134 | 332 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-110.md](legal-research-p3-110.md) | `rb-5a65d9825c0f2c8992cbc78d` | 10 | 200 | 460 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-111.md](legal-research-p3-111.md) | `rb-3e286ed771fed940b6fb49c2` | 10 | 168 | 466 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-112.md](legal-research-p3-112.md) | `rb-159609a2ca9976020164cf09` | 10 | 200 | 918 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-113.md](legal-research-p3-113.md) | `rb-b448d1a2ea94aa189e1f974d` | 10 | 200 | 460 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-114.md](legal-research-p3-114.md) | `rb-12dd9c8f85d750621981c81a` | 10 | 200 | 439 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-115.md](legal-research-p3-115.md) | `rb-15e8efbdaf3b08f6a4b2cbda` | 10 | 158 | 393 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-116.md](legal-research-p3-116.md) | `rb-b1ed31706f2fdef93b2d3159` | 10 | 166 | 253 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-117.md](legal-research-p3-117.md) | `rb-fa065669bf386f14dc5dd2c6` | 10 | 200 | 296 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-118.md](legal-research-p3-118.md) | `rb-7a09a59845b9f45c6f580a7d` | 10 | 199 | 499 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-119.md](legal-research-p3-119.md) | `rb-4ef1f9578e0dae7193edc7b9` | 10 | 200 | 311 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-120.md](legal-research-p3-120.md) | `rb-4744ecfa52f3e074f74a86fc` | 10 | 200 | 202 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-121.md](legal-research-p3-121.md) | `rb-2d64bf636234c09b0b01a4c7` | 10 | 200 | 258 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-122.md](legal-research-p3-122.md) | `rb-ce37c93992153e4899404f19` | 10 | 161 | 292 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-123.md](legal-research-p3-123.md) | `rb-2d7e28d73ede905657fc192e` | 10 | 196 | 366 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-124.md](legal-research-p3-124.md) | `rb-ca7ce3d3f49bfb9ffd71b941` | 10 | 187 | 456 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-125.md](legal-research-p3-125.md) | `rb-814351ca24c33ed0dd3700a3` | 10 | 200 | 351 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-126.md](legal-research-p3-126.md) | `rb-e4a32bf4d46c50e7771c06b4` | 10 | 200 | 456 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-127.md](legal-research-p3-127.md) | `rb-40ee5aafdd5efefe01a85fbc` | 10 | 200 | 395 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-128.md](legal-research-p3-128.md) | `rb-d9745f108bd9879fba4a9ccd` | 10 | 200 | 402 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-129.md](legal-research-p3-129.md) | `rb-c119e58b5a9db4e746475129` | 10 | 193 | 295 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-130.md](legal-research-p3-130.md) | `rb-3337a66ee5ee09622f39125b` | 10 | 200 | 618 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-131.md](legal-research-p3-131.md) | `rb-7367324d115f14f984a09667` | 10 | 177 | 272 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-132.md](legal-research-p3-132.md) | `rb-8858248fea5ebb8e8d8ad533` | 10 | 59 | 77 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-133.md](legal-research-p3-133.md) | `rb-7dd0690de84cfca6976adf84` | 10 | 141 | 511 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-134.md](legal-research-p3-134.md) | `rb-0daa81ba1e48b62e243ca0e3` | 10 | 164 | 269 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-135.md](legal-research-p3-135.md) | `rb-73eafabb37a387178a757071` | 10 | 191 | 549 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-136.md](legal-research-p3-136.md) | `rb-d52c4426e9550a4ecc957dbf` | 10 | 182 | 1527 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-137.md](legal-research-p3-137.md) | `rb-3398ca4a90b33f282d0756af` | 10 | 181 | 256 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-138.md](legal-research-p3-138.md) | `rb-4920a9075d4f82727d364e44` | 10 | 200 | 318 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-139.md](legal-research-p3-139.md) | `rb-79d03d15973e216d8bd0e5da` | 10 | 200 | 402 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-140.md](legal-research-p3-140.md) | `rb-57db58b16f205f8d9516baad` | 10 | 163 | 247 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-141.md](legal-research-p3-141.md) | `rb-979e601a21a7336e1007b738` | 10 | 200 | 200 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-142.md](legal-research-p3-142.md) | `rb-006d5fb6caaeea8da2eafb38` | 10 | 200 | 231 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-143.md](legal-research-p3-143.md) | `rb-44b11ed2cb2c08be3db5f8a9` | 10 | 172 | 284 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-144.md](legal-research-p3-144.md) | `rb-d2a637a748ca9cc1a3e3deb6` | 10 | 151 | 269 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-145.md](legal-research-p3-145.md) | `rb-945560357b2fd527fc77a0cd` | 10 | 196 | 360 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-146.md](legal-research-p3-146.md) | `rb-1f72a3d7c4fcb02209d010ad` | 10 | 197 | 313 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-147.md](legal-research-p3-147.md) | `rb-05dcc5f32a90b94e3bd32e10` | 10 | 200 | 363 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-148.md](legal-research-p3-148.md) | `rb-b3b78374f42268d836369007` | 10 | 200 | 346 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-149.md](legal-research-p3-149.md) | `rb-e909d7596fb34130d6f6644d` | 10 | 182 | 297 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-150.md](legal-research-p3-150.md) | `rb-aaf9c862f211812d70674e16` | 10 | 179 | 296 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-151.md](legal-research-p3-151.md) | `rb-89da96642378855aef776da2` | 10 | 142 | 216 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-152.md](legal-research-p3-152.md) | `rb-b4d20f03f5b3513e6412e37b` | 10 | 178 | 292 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-153.md](legal-research-p3-153.md) | `rb-e63efcd1cd1e24f8eefdce60` | 10 | 172 | 332 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-154.md](legal-research-p3-154.md) | `rb-835b178abee671dbff5dfdf7` | 10 | 186 | 379 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-155.md](legal-research-p3-155.md) | `rb-52b0e740c8d8cde6365f9cc8` | 10 | 178 | 273 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-156.md](legal-research-p3-156.md) | `rb-e9137c689060e4793339810f` | 10 | 200 | 203 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-157.md](legal-research-p3-157.md) | `rb-95d3ad2a19fe0079efac6b70` | 10 | 200 | 297 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-158.md](legal-research-p3-158.md) | `rb-f28b9c217f69885c68743793` | 10 | 168 | 267 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-159.md](legal-research-p3-159.md) | `rb-dea3de18e8b1d5a340596632` | 10 | 171 | 422 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-160.md](legal-research-p3-160.md) | `rb-9042cc5fabe2e15d8cb968e2` | 10 | 195 | 354 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-161.md](legal-research-p3-161.md) | `rb-e9f5239fdd91d33e3d560306` | 10 | 193 | 221 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-162.md](legal-research-p3-162.md) | `rb-5315b2ce6dc894581a9a809d` | 10 | 167 | 349 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-163.md](legal-research-p3-163.md) | `rb-e9e9419ad47fcbfb67cc3388` | 10 | 191 | 193 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-164.md](legal-research-p3-164.md) | `rb-e6e5c9a0101ada47469992ba` | 10 | 191 | 316 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-165.md](legal-research-p3-165.md) | `rb-c121a1c16482cae73bac3460` | 10 | 152 | 281 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-166.md](legal-research-p3-166.md) | `rb-8b8ac29383de7fff9395c66a` | 10 | 148 | 263 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-167.md](legal-research-p3-167.md) | `rb-778c40bd0ebf4badd329cada` | 10 | 135 | 318 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-168.md](legal-research-p3-168.md) | `rb-f75fcc571a778449a8b55b7a` | 10 | 152 | 258 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-169.md](legal-research-p3-169.md) | `rb-cd61e1a9fd5e3cbafb47bc56` | 10 | 182 | 550 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-170.md](legal-research-p3-170.md) | `rb-458d39f139e26f301ddd26a7` | 10 | 200 | 335 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-171.md](legal-research-p3-171.md) | `rb-5b596635059dedcdad458c5c` | 9 | 176 | 371 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-172.md](legal-research-p3-172.md) | `rb-69027442986f911451f5fd37` | 10 | 94 | 186 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-173.md](legal-research-p3-173.md) | `rb-12a762862b03751a5a2352a7` | 10 | 87 | 161 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-174.md](legal-research-p3-174.md) | `rb-7e55cb0d90f22a856298d587` | 10 | 194 | 238 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-175.md](legal-research-p3-175.md) | `rb-8fd9cb1b836a19a4626e18a0` | 10 | 200 | 259 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-176.md](legal-research-p3-176.md) | `rb-34237aa0b309aee2699d90f2` | 10 | 200 | 245 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-177.md](legal-research-p3-177.md) | `rb-30d22751a54752f426dd6b0c` | 10 | 200 | 274 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-178.md](legal-research-p3-178.md) | `rb-3129dd814b01b24465879feb` | 10 | 189 | 341 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-179.md](legal-research-p3-179.md) | `rb-097154bbc83c31f1c916102d` | 10 | 190 | 391 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-180.md](legal-research-p3-180.md) | `rb-d87ffb97a5be8eeb5a1de26e` | 10 | 185 | 365 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-181.md](legal-research-p3-181.md) | `rb-b6722df7254102ac76b76d23` | 10 | 154 | 308 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-182.md](legal-research-p3-182.md) | `rb-ff4a3663529e41ee95bb43e1` | 10 | 125 | 276 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-183.md](legal-research-p3-183.md) | `rb-5e6813a054f7e86113b5f726` | 10 | 73 | 137 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-184.md](legal-research-p3-184.md) | `rb-98ea98a8ba650e8f526a96a9` | 10 | 110 | 630 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-185.md](legal-research-p3-185.md) | `rb-2cd6aac9377af36df2f98b2c` | 10 | 80 | 249 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-186.md](legal-research-p3-186.md) | `rb-20a8608aebb89ea93ad64a71` | 10 | 98 | 232 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-187.md](legal-research-p3-187.md) | `rb-3c0dcd97e9d5e50532ed8104` | 10 | 194 | 405 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-188.md](legal-research-p3-188.md) | `rb-98187a1ab4813cd96b06946f` | 10 | 197 | 475 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-189.md](legal-research-p3-189.md) | `rb-1880e509486a585e404f3001` | 10 | 100 | 229 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-190.md](legal-research-p3-190.md) | `rb-69415ee68b82e62588293f65` | 10 | 194 | 429 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-191.md](legal-research-p3-191.md) | `rb-15910a270be2c55687bcb0b6` | 10 | 175 | 373 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-192.md](legal-research-p3-192.md) | `rb-bdef030035cbfb62533b3327` | 10 | 174 | 404 | Official attendance, declarations of works, chain liability and payment withholding |
+| [legal-research-p3-193.md](legal-research-p3-193.md) | `rb-6ea9c608e4b8ac6abdf58228` | 10 | 101 | 157 | Official attendance, declarations of works, chain liability and payment withholding; Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-194.md](legal-research-p3-194.md) | `rb-311b6ae6cd43980330c8fb8e` | 10 | 172 | 366 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-195.md](legal-research-p3-195.md) | `rb-4d1ce421e6e143a6935f6d04` | 10 | 170 | 362 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-196.md](legal-research-p3-196.md) | `rb-f55f8040b3e8e5312b5f075d` | 10 | 132 | 389 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-197.md](legal-research-p3-197.md) | `rb-49c7c41bd3e489f0f97f8871` | 10 | 200 | 625 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-198.md](legal-research-p3-198.md) | `rb-c869b2047a662b5f5a67c8ea` | 10 | 168 | 610 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-199.md](legal-research-p3-199.md) | `rb-665e8f3dcdc5315ba2c72e1a` | 10 | 200 | 626 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-200.md](legal-research-p3-200.md) | `rb-95e76e21633f2e977e5808dc` | 10 | 186 | 699 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-201.md](legal-research-p3-201.md) | `rb-9e975528bb27e1e2bdf4d023` | 10 | 200 | 362 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-202.md](legal-research-p3-202.md) | `rb-b991129c4017b1654e53eb89` | 10 | 183 | 457 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-203.md](legal-research-p3-203.md) | `rb-70d92a6f1ff881e8127a39a1` | 10 | 193 | 561 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-204.md](legal-research-p3-204.md) | `rb-89dee13bd1543da8e06879fe` | 10 | 200 | 594 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-205.md](legal-research-p3-205.md) | `rb-88106860ce2dfa856e71745b` | 10 | 165 | 505 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-206.md](legal-research-p3-206.md) | `rb-1bf7dd21d019b03a9866e863` | 10 | 181 | 655 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-207.md](legal-research-p3-207.md) | `rb-ac654fc2d0dbd618cccf252f` | 10 | 197 | 556 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-208.md](legal-research-p3-208.md) | `rb-ceaa1cc30702a014c387a3c7` | 10 | 181 | 395 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-209.md](legal-research-p3-209.md) | `rb-66821ef2ba889c27df0e755a` | 10 | 109 | 307 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-210.md](legal-research-p3-210.md) | `rb-c014f4f033f2e7e64ef055ee` | 10 | 169 | 471 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-211.md](legal-research-p3-211.md) | `rb-2c0ea77942e321c7e27edfc8` | 10 | 149 | 450 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-212.md](legal-research-p3-212.md) | `rb-8737f10c52bc3a6b1bd99921` | 10 | 190 | 308 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-213.md](legal-research-p3-213.md) | `rb-219f4f8ce7e7bd34b923b7ea` | 10 | 200 | 553 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-214.md](legal-research-p3-214.md) | `rb-766ee1d787336471ad28e21c` | 10 | 126 | 298 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-215.md](legal-research-p3-215.md) | `rb-9b242d6a864f08a69e2b0a13` | 10 | 167 | 303 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-216.md](legal-research-p3-216.md) | `rb-2487b774ba76842ec06677e2` | 10 | 164 | 216 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-217.md](legal-research-p3-217.md) | `rb-9a14882def6b1ab52a800b0f` | 10 | 200 | 335 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-218.md](legal-research-p3-218.md) | `rb-3f9b57ad8c57245098c01b9a` | 10 | 200 | 374 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-219.md](legal-research-p3-219.md) | `rb-fb996335a9259268da05fbc6` | 10 | 184 | 340 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-220.md](legal-research-p3-220.md) | `rb-7a9f19c0a4f6784be6267dd0` | 10 | 179 | 240 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-221.md](legal-research-p3-221.md) | `rb-d64415aba98ab835b2992286` | 10 | 92 | 203 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-222.md](legal-research-p3-222.md) | `rb-6183a8aa0478affbd6fe8c0a` | 10 | 100 | 154 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-223.md](legal-research-p3-223.md) | `rb-ec4e73c5d5bdc5e0cfc41a53` | 10 | 200 | 320 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-224.md](legal-research-p3-224.md) | `rb-0bc5ae56e7676b90fc65bab4` | 10 | 200 | 545 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-225.md](legal-research-p3-225.md) | `rb-9e4194fe967c40ff2af2bd93` | 10 | 154 | 529 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-226.md](legal-research-p3-226.md) | `rb-9f5e1af7d61dabc49712ccf9` | 10 | 45 | 78 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-227.md](legal-research-p3-227.md) | `rb-d005afdc7d872176a914f252` | 10 | 104 | 213 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-228.md](legal-research-p3-228.md) | `rb-99ab6ab8798cc5a0ad7f9c3c` | 10 | 152 | 311 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-229.md](legal-research-p3-229.md) | `rb-12fc3689d13fef0a85b31445` | 10 | 69 | 124 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-230.md](legal-research-p3-230.md) | `rb-24e72b917e01e55d020d925b` | 10 | 33 | 47 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-231.md](legal-research-p3-231.md) | `rb-d74545e392b42f30b6ab5b26` | 10 | 79 | 163 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-232.md](legal-research-p3-232.md) | `rb-c2b86d7acd61f8e8cd6e995e` | 10 | 65 | 160 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-233.md](legal-research-p3-233.md) | `rb-f77f5a60f8e334a0665c5d7d` | 10 | 62 | 174 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-234.md](legal-research-p3-234.md) | `rb-2eee7bf3a0d9001a09c93d4e` | 10 | 176 | 312 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-235.md](legal-research-p3-235.md) | `rb-3da666370787a364cd35b4b1` | 10 | 78 | 148 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-236.md](legal-research-p3-236.md) | `rb-16c9595568292dc100cfdf48` | 10 | 110 | 154 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-237.md](legal-research-p3-237.md) | `rb-63cb8b23bca88d718b97d518` | 10 | 106 | 209 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-238.md](legal-research-p3-238.md) | `rb-c59982cb9eb3be72b2fa10be` | 10 | 115 | 175 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-239.md](legal-research-p3-239.md) | `rb-8eeb7be2903f9444a98577f8` | 10 | 128 | 206 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-240.md](legal-research-p3-240.md) | `rb-c6b9bff8e0f727312b568322` | 10 | 98 | 191 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-241.md](legal-research-p3-241.md) | `rb-fa92b890509141195a654f14` | 10 | 186 | 340 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-242.md](legal-research-p3-242.md) | `rb-43eacac7088a3cfdd7c77e1a` | 10 | 167 | 354 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-243.md](legal-research-p3-243.md) | `rb-810eb179607c515e1aca4db8` | 10 | 169 | 290 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-244.md](legal-research-p3-244.md) | `rb-49a1b0bc210246ce3668ee90` | 10 | 134 | 182 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-245.md](legal-research-p3-245.md) | `rb-6ce73ff5d5c114a1038cfb40` | 10 | 151 | 315 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-246.md](legal-research-p3-246.md) | `rb-ebfa792f589aed49ee8d4dbd` | 10 | 200 | 344 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-247.md](legal-research-p3-247.md) | `rb-0a9fa290f8443f9e67ba1b0c` | 10 | 200 | 523 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-248.md](legal-research-p3-248.md) | `rb-74339fe419882b3a989d7260` | 10 | 182 | 292 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-249.md](legal-research-p3-249.md) | `rb-dce3dc6dc1a5b6d29c7ee525` | 10 | 200 | 438 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-250.md](legal-research-p3-250.md) | `rb-c1514a144413ea50df6b63a4` | 10 | 189 | 504 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-251.md](legal-research-p3-251.md) | `rb-662548b7d4d7104d2f357432` | 10 | 200 | 420 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-252.md](legal-research-p3-252.md) | `rb-0e6cdc85d2e8686f3878fa13` | 10 | 191 | 439 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-253.md](legal-research-p3-253.md) | `rb-ac2817fdec76263f59bf7587` | 10 | 159 | 361 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-254.md](legal-research-p3-254.md) | `rb-cce54d3cb6d5c975987bfb27` | 10 | 200 | 294 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-255.md](legal-research-p3-255.md) | `rb-e4a2907e65f4bae3326ab790` | 10 | 200 | 472 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-256.md](legal-research-p3-256.md) | `rb-2b72a1969af4b38933807eee` | 10 | 157 | 363 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-257.md](legal-research-p3-257.md) | `rb-5cb1d03b516fdd9dc08648b3` | 10 | 19 | 23 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-258.md](legal-research-p3-258.md) | `rb-5fa0639960f67246fced80c3` | 10 | 91 | 178 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-259.md](legal-research-p3-259.md) | `rb-a48c7556c8a09ce75aefbdad` | 10 | 148 | 319 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-260.md](legal-research-p3-260.md) | `rb-a9f69b5e56840c54a4f11af8` | 10 | 181 | 652 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-261.md](legal-research-p3-261.md) | `rb-cb461dd9da0ed72d7db9f2eb` | 10 | 122 | 334 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-262.md](legal-research-p3-262.md) | `rb-fb3653b3c880ac8a42181d94` | 10 | 164 | 362 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-263.md](legal-research-p3-263.md) | `rb-185b2abd6b9e129c482bc241` | 10 | 200 | 377 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa |
+| [legal-research-p3-264.md](legal-research-p3-264.md) | `rb-cbe18f2b69cae88407923ab7` | 10 | 150 | 386 | Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa; Privacy, monitoring, retention, records and electronic signatures |
+| [legal-research-p3-265.md](legal-research-p3-265.md) | `rb-87ddb9dfe597a9197dedb99b` | 10 | 111 | 239 | Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work |
+| [legal-research-p3-266.md](legal-research-p3-266.md) | `rb-53c2adf5135640e7d884c23e` | 10 | 123 | 243 | Site safety, basic safety training, coordination, accidents and asbestos at work; Structured invoicing, VAT, payment terms and price revision |
+| [legal-research-p3-267.md](legal-research-p3-267.md) | `rb-b577482a3d5a45475c004dae` | 10 | 177 | 345 | Structured invoicing, VAT, payment terms and price revision; Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-268.md](legal-research-p3-268.md) | `rb-d5f92005219884d8371aaaa8` | 10 | 174 | 233 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-269.md](legal-research-p3-269.md) | `rb-6e092a533bccacdfa093fb68` | 10 | 197 | 287 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-270.md](legal-research-p3-270.md) | `rb-e7c2ed6943bdc02e52eeb475` | 10 | 178 | 291 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-271.md](legal-research-p3-271.md) | `rb-9937ce4240df6f117a74ccf5` | 10 | 94 | 192 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-272.md](legal-research-p3-272.md) | `rb-bdb199ed5f8f5c56101efe49` | 10 | 195 | 388 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-273.md](legal-research-p3-273.md) | `rb-5b90f882d711411ca4af1b91` | 10 | 193 | 320 | Contracts, liability insurance, public procurement and contractor recognition |
+| [legal-research-p3-274.md](legal-research-p3-274.md) | `rb-0f1ba5d7780412d7b67aa5ea` | 10 | 94 | 148 | Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-275.md](legal-research-p3-275.md) | `rb-257cd09b19cd215145cd47a3` | 10 | 200 | 255 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-276.md](legal-research-p3-276.md) | `rb-ed2bd35ac359e81b65441f32` | 10 | 190 | 255 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-277.md](legal-research-p3-277.md) | `rb-f9e2767951c7e0a3c479f3fd` | 10 | 176 | 662 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-278.md](legal-research-p3-278.md) | `rb-3a5bb2c705cb1224cae829d8` | 10 | 200 | 263 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-279.md](legal-research-p3-279.md) | `rb-ca7fbbaf0feb0763b15c6a9f` | 10 | 200 | 291 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-280.md](legal-research-p3-280.md) | `rb-d2d02c8e8cd395639e5f46cd` | 10 | 158 | 278 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-281.md](legal-research-p3-281.md) | `rb-cefa0419a91082600ba712e1` | 10 | 123 | 153 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-282.md](legal-research-p3-282.md) | `rb-b17525cfea5f23b061abd802` | 10 | 181 | 413 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-283.md](legal-research-p3-283.md) | `rb-ed0ba5a4c1c1c502cb5f8252` | 10 | 127 | 242 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-284.md](legal-research-p3-284.md) | `rb-e148ce17f0ec5103495bd8d0` | 10 | 121 | 197 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-285.md](legal-research-p3-285.md) | `rb-ecfc8eb329c159ef64bf61dd` | 10 | 167 | 389 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-286.md](legal-research-p3-286.md) | `rb-8385254527c77f9398469ec4` | 10 | 146 | 380 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-287.md](legal-research-p3-287.md) | `rb-e375c46e1b0d994bbb74b408` | 10 | 200 | 447 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-288.md](legal-research-p3-288.md) | `rb-584210c2c716e97de2ab6946` | 10 | 182 | 382 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-289.md](legal-research-p3-289.md) | `rb-36018528577ac6666dbff473` | 10 | 200 | 417 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-290.md](legal-research-p3-290.md) | `rb-df4047d3473086f7a1e3fe7b` | 10 | 197 | 378 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-291.md](legal-research-p3-291.md) | `rb-6e7400def35f70a2846070ef` | 10 | 199 | 399 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-292.md](legal-research-p3-292.md) | `rb-ecbbd3fb50a97fbbe9de6b4d` | 10 | 200 | 452 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-293.md](legal-research-p3-293.md) | `rb-70ed58148a560f8edd9b2935` | 10 | 200 | 395 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-294.md](legal-research-p3-294.md) | `rb-649ea3f07140d7c120f90293` | 10 | 200 | 340 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-295.md](legal-research-p3-295.md) | `rb-33055e60fade56d5b917effc` | 10 | 200 | 306 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-296.md](legal-research-p3-296.md) | `rb-dccd95c450d1b099fd3c92b6` | 10 | 188 | 369 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-297.md](legal-research-p3-297.md) | `rb-4abbc39cb6bd0db356c79313` | 10 | 200 | 447 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-298.md](legal-research-p3-298.md) | `rb-6f61181427fddb82446011c7` | 10 | 159 | 457 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-299.md](legal-research-p3-299.md) | `rb-ae5d80fd15303d7f60c8b42f` | 10 | 142 | 1195 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-300.md](legal-research-p3-300.md) | `rb-41621ed7b370501c3389d5d0` | 10 | 172 | 383 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-301.md](legal-research-p3-301.md) | `rb-4d105f98a61e8939b689bc53` | 10 | 191 | 420 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-302.md](legal-research-p3-302.md) | `rb-abdcc72fa1178916c4ea7a03` | 10 | 57 | 178 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-303.md](legal-research-p3-303.md) | `rb-2e485980bc3d53e10687f05a` | 10 | 154 | 307 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-304.md](legal-research-p3-304.md) | `rb-851d7d7e4200f422bede1fd2` | 10 | 76 | 148 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-305.md](legal-research-p3-305.md) | `rb-3590a341e3a8c0baf76d2f7b` | 10 | 188 | 464 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-306.md](legal-research-p3-306.md) | `rb-3523ca710dc585da97f0784c` | 10 | 156 | 304 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-307.md](legal-research-p3-307.md) | `rb-eda3475ae9fbab1868fbcb28` | 10 | 200 | 324 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-308.md](legal-research-p3-308.md) | `rb-f0df4a31645e1eed5871686a` | 10 | 200 | 282 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-309.md](legal-research-p3-309.md) | `rb-1d8cc1f78bec2e0722c0ee0a` | 10 | 171 | 294 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-310.md](legal-research-p3-310.md) | `rb-625ba540ccdff2232a6a061b` | 10 | 141 | 261 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-311.md](legal-research-p3-311.md) | `rb-0dc26130faac48177f202628` | 10 | 155 | 458 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-312.md](legal-research-p3-312.md) | `rb-94d8b6c902703268915b0c2d` | 10 | 128 | 191 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-313.md](legal-research-p3-313.md) | `rb-eb45e91e8495bbd2a838c0c3` | 10 | 107 | 141 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums |
+| [legal-research-p3-314.md](legal-research-p3-314.md) | `rb-eda741f9223df18f14a42735` | 10 | 176 | 389 | Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums; Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-315.md](legal-research-p3-315.md) | `rb-961c2a457945dbd9325edb11` | 10 | 172 | 241 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-316.md](legal-research-p3-316.md) | `rb-9fec1c80b5073616e67003fa` | 10 | 173 | 291 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-317.md](legal-research-p3-317.md) | `rb-679e4dd295dd977d39109a4d` | 10 | 164 | 333 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-318.md](legal-research-p3-318.md) | `rb-1a846ee594f200c4df5d5de3` | 10 | 186 | 541 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-319.md](legal-research-p3-319.md) | `rb-d4d004cae74d41cb6efe82ab` | 10 | 191 | 699 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-320.md](legal-research-p3-320.md) | `rb-13184c2d0e71b5bfe915d4e9` | 10 | 191 | 606 | Product, chemical, machinery, installation and vehicle technical rules |
+| [legal-research-p3-321.md](legal-research-p3-321.md) | `rb-fc30b866db8a50dbf8b9f23d` | 10 | 84 | 206 | Product, chemical, machinery, installation and vehicle technical rules; Other sources not yet mapped to a relevance group |
+| [legal-research-p3-322.md](legal-research-p3-322.md) | `rb-dae37b084f5ccbb7f0a95ea1` | 10 | 179 | 309 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-323.md](legal-research-p3-323.md) | `rb-77a078622ac02091c8787957` | 10 | 184 | 571 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-324.md](legal-research-p3-324.md) | `rb-d93d1104b6c6cca4fd4b0c2a` | 10 | 90 | 170 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-325.md](legal-research-p3-325.md) | `rb-55bf9bd392d1d46f53c0ae36` | 10 | 200 | 1216 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-326.md](legal-research-p3-326.md) | `rb-fde469a512f87879aa34d510` | 10 | 185 | 229 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-327.md](legal-research-p3-327.md) | `rb-f7fe020f138108cbfc04353a` | 10 | 200 | 536 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-328.md](legal-research-p3-328.md) | `rb-940e86b41c432d040c560c20` | 10 | 200 | 354 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-329.md](legal-research-p3-329.md) | `rb-2c88f0eff443b1f5114243cc` | 10 | 200 | 587 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-330.md](legal-research-p3-330.md) | `rb-bb7b4164ae675fda103c633a` | 10 | 182 | 459 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-331.md](legal-research-p3-331.md) | `rb-55f555adbc30c07bfc5aad0d` | 10 | 200 | 508 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-332.md](legal-research-p3-332.md) | `rb-c5f5ff35d6792274998804d5` | 10 | 181 | 434 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-333.md](legal-research-p3-333.md) | `rb-59dd7696e634edc08f341374` | 10 | 200 | 512 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-334.md](legal-research-p3-334.md) | `rb-a07004b8da0647d549d94e65` | 10 | 151 | 327 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-335.md](legal-research-p3-335.md) | `rb-27c1090bbb85d9759678ce7e` | 10 | 83 | 149 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-336.md](legal-research-p3-336.md) | `rb-e1498a182652f60f70ce8eaa` | 10 | 118 | 286 | Other sources not yet mapped to a relevance group |
+| [legal-research-p3-337.md](legal-research-p3-337.md) | `rb-a3f489e5ad123f96a023e14a` | 3 | 43 | 88 | Other sources not yet mapped to a relevance group |

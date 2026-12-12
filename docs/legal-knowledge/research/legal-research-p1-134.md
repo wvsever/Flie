@@ -2,307 +2,301 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-882113c1f53dc8b4626567a8`
+Batch identity: `rb-72ec100738f3d11f2134f698`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-d2274a9d594fac146491c3e36cc6d630
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
-- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
-- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 58
+## rq-c632cd92ddd9f788309ae599d47df159
 
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-71d4ba6d3a73f16698904f18`
-- `p-8d19724ebaa2d8e8670c30cc`
-- `p-cb9f8dfdfa4d32c3c94c432e`
-- `p-5f76aa2b49a488321b7223a0`
-- `p-d7563b07f2fd0ed3dc631f3a`
-- `p-021724b7ca7eff283b2cf676`
-- `p-ecf6ee05f860d238b9a1cfb1`
-- `p-29c210928f98ecef4b95afcb`
-- `p-336e14cd1c27672f9da0a7f6`
-- `p-803816bdec16f120903b421d`
-- `p-a374df273fd7aa9555b38cf2`
-- `p-1334563f216c95a4dc37e062`
-- `p-27495ce1cd8f9cfedce4e55e`
-- `p-23858374abc1962b82b72d7c`
-- `p-aaf329525e79de63276bc217`
-- `p-865fdc76b862ff1e0005fc5a`
-- `p-af90157d5ae36b4dadd0b468`
-- `p-3ca66c467f07833f84434612`
-- `p-594c4b6e8494580bc3d51073`
-- `p-9d24eaf074ed17c650a36c8b`
-
-## rq-2da0f6d4066b1233126a931ae0ecf6e0
-
-- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
-- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
-- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 144
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d3cf3f54692766139fe2abfe`
-- `p-d9b93140ec943aa8beac56ca`
-- `p-7cdd9c6ee2c2d5161f174e44`
-- `p-c3a5102a2d1c1312dbe3513d`
-- `p-530f670d227def930ef31152`
-- `p-d47ae00f62a6f8a1131c2332`
-- `p-90a23f22fcdecac0b10ebba8`
-- `p-ed12560dcd3e153bacf02e94`
-- `p-ec3cbcfc1f40288cc2413464`
-- `p-26ee388669782cd6ed4d2515`
-- `p-5ffcfee1021e5db1cbc6f890`
-- `p-63d1a70edab0ded74ff37c95`
-- `p-2990d085815cc1e81462bd7e`
-- `p-24c049de508d3a75182103dd`
-- `p-32e656862debf523e23948fa`
-- `p-79ca6f4084d6665312ae049f`
-- `p-1fc9f0e855f2e3698dac4988`
-- `p-78097fe51365fb1f03e9af7d`
-- `p-6c2f30f0c9041e7dd694f098`
-- `p-fe48893ee496ea46c3176dc8`
-
-## rq-ca2dc202bfde6c458c43be48a3256bc9
-
-- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
-- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
-- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 94
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-27f907da6d3334161e7fcc71`
-- `p-83fcd03da7d31b812c686c5c`
-- `p-8125f4e2a44d0a01014dac06`
-- `p-25775f69d6b06267ad6974fc`
-- `p-ada7465913c3316a1e6264a8`
-- `p-b87be083c8acb7148608e91c`
-- `p-a0317c6b3596404b3b15f7d2`
-- `p-7e74fd9b424a92b04f8f58d7`
-- `p-b3ff74cec49754392c4dcaf5`
-- `p-86eb78f1f2e1efca02d8f74b`
-- `p-f6f2f5d2f6565dedd3575161`
-- `p-a007a0a3cb01ebc7aea4536c`
-- `p-1efb5682b96ab8fce30f09c7`
-- `p-bbfa543b766fda0d18e984b0`
-- `p-e0c6b83b6eda860ed12731a7`
-- `p-eb4805a50324340a5fbb6dc9`
-- `p-25a253a6a8bd5b1c90d1628e`
-- `p-b79b08b63a8a5f755e82973f`
-- `p-95f5926c67256085fb58fa43`
-- `p-3c37cf60bc322e8ae3789884`
-
-## rq-1c20e9c2290cef6adbe5d9d8ea938e7f
-
-- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
-- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
-- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 87
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e0a9394de44688b5e54af970`
-- `p-ae518e340bdf898f3f0f3dbd`
-- `p-4e60d4bea8cebac988332d34`
-- `p-3c6b91be716ee8207b7ec15a`
-- `p-27f32a3a2e55c8f7745db19e`
-- `p-ffff048305914bb983ee23a3`
-- `p-21c758bb5931c08de56dd67d`
-- `p-2e287027e209e06a254c87ec`
-- `p-8493aae4307a4c51e70634c7`
-- `p-6789f8fae7f1753c8c23eba9`
-- `p-32b9782b0a05c1ee363f0dec`
-- `p-5a3af7527eacb3a4421bbeb7`
-- `p-5b2bb12d8e86325f0b790f87`
-- `p-ba75f8f8a0826653017d3a07`
-- `p-de4d0608141566ae4047e7ca`
-- `p-5dfc2da496184dc9e8da8f8f`
-- `p-9cefcaef587d03a114d76aae`
-- `p-9eba60b0759d8dc53310b9ce`
-- `p-4c4a35d62e9ec004a9a59ea8`
-- `p-d0bc97ae2f99d7c7a745e611`
-
-## rq-7db7a5cb759ddb90b8115a8cc58c5008
-
-- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
-- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
-- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
+- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
+- Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 74
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d9f7c963a0de2ea54fb3d180`
-- `p-e53683b5f569ce10eec2206a`
-- `p-ef7fbf6fbe1d5058932d35ad`
-- `p-df178aa3cc6d02df6466c781`
-- `p-12d6d30b908428003e3b87e6`
-- `p-01853b242ff41ebf18ada3c0`
-- `p-5926104346b8216e3283793b`
-- `p-1c2721b9c9ed53c208817a8d`
-- `p-43b51673a1a4481a1022d554`
-- `p-d7f99c8f753fd9b58d5f402c`
-- `p-14a4985e7d7f0785567dcf36`
-- `p-4e80402ac228262f55762123`
-- `p-2fe66730fd0af7b74db8cb88`
-- `p-b3ac9230727f54d1dca02d7a`
-- `p-fb5d9a3c500dc3aa7044effe`
-- `p-8076a1cd689ad7b462396063`
-- `p-fc93524dbaa2c269d9e173d8`
-- `p-25f9d6a4c3fe79a30a60c6df`
-- `p-0e1e713ae18c852602db19ff`
-- `p-d094a3ac10d0f046cff3caf7`
+- `p-4c0ffd9ac9cac7db63969b79`
+- `p-2c861474d9290a2f7a5375cd`
+- `p-7228a840aa3f916c358b2b7d`
+- `p-dd0942b976170db65acb0575`
+- `p-dd776bd8f8060a00f4997a8f`
+- `p-a646e117c230c24b4722616c`
+- `p-2a560143bf43555647038c8d`
+- `p-2d2e6bafdc5a16a09e618388`
+- `p-bb8f15d82d6a48452eaa81f9`
+- `p-8f95299a6a2bee7ea8577885`
+- `p-36aedfe2d2bcef561675bb72`
+- `p-d90a4d83b1c6b06f887065bf`
+- `p-3b4911348a32565eae2183b1`
+- `p-322d0657d65d87fc164da4c4`
+- `p-0df19ed8abd2ffbe9d21c3db`
+- `p-b89d855b27b49a5735ebca26`
+- `p-92102b05b0ed28bb8699272e`
+- `p-31e1e87f874a87062d8c73f1`
+- `p-6d0fa06a5640d838bc2d5154`
+- `p-a76c5d0e4ac829680b48758e`
 
-## rq-4c1b40e2116243796135092882ab3b83
+## rq-5cecb7dc46214da0d8ae73218c62ea8f
 
-- Source: [vat-royal-decrees-fisconet-collection-2026-02](../generated/sources/vat-royal-decrees-fisconet-collection-2026-02.md)
-- Archived SHA-256: `823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472`
-- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
-- Passages: 20; candidate signals: 83
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-c8e32a80a79684dced04a27d`
-- `p-0790013754586fcf4b86bb58`
-- `p-cf9c6271445966adbba8e4d4`
-- `p-6241d19f301576c71c9fd7eb`
-- `p-c28b3744a040307d98fc3fe7`
-- `p-a6f2a71688c362289a2d4bb3`
-- `p-cccdfc6b24da8f455598ac06`
-- `p-271a49a93dff2de8ca4978d2`
-- `p-1e5493ebaeca8db0c6237d79`
-- `p-192aa5008a2705c31fbe89c2`
-- `p-b77ad03cabaa086d03632f10`
-- `p-1b237d21b45401d30065182e`
-- `p-88a937fa5d8777fdd5d0b382`
-- `p-504156d64944ace471c2c63b`
-- `p-8244b2a5d4b9622ac02ac863`
-- `p-6d70f35fbdf29aa8121cd881`
-- `p-f229080b1d4e31ad0a9e2138`
-- `p-cfcb01c90684b2538ded93b9`
-- `p-6de84a1c242222dfde44361f`
-- `p-5abed600272b21a2fd330ad6`
-
-## rq-87b83135ef3ab0a754c63ca7315d9b74
-
-- Source: [vcro-codex](../generated/sources/vcro-codex.md)
-- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
+- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
+- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 61
+- Passages: 20; candidate signals: 102
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d2b15c4b6ba319dd15d2b9a4`
-- `p-ad246cadfc6013538fc6878a`
-- `p-5675a5aae1bb617138881168`
-- `p-8869434c3705f8efcd0e1b6d`
-- `p-fa85e1d72b37041d8f454248`
-- `p-f804916f13af4d6c6c63538a`
-- `p-c651f0b501c2a99c8302cb50`
-- `p-abe55f52d647a5a33cd98b6f`
-- `p-6e90f5169ac32cdedb0e81f8`
-- `p-cebf161286827ca77f4a66ce`
-- `p-410dd7b63efe2c921bd4734f`
-- `p-d4f53d479766670718efba64`
-- `p-62d9a8617ac1a16f49c6fe7e`
-- `p-4527efc91199ed111461659d`
-- `p-03c003af102e78faa0c2bef0`
-- `p-8d40783770a42742761150ba`
-- `p-20697ffc438f7c984a902d1d`
-- `p-779bfdbb2fa7c0fb498f5e64`
-- `p-9ecf4e18585a07a823be17b3`
-- `p-0aa5f2b4e7bfb5e7ee6ec3a2`
+- `p-2bd16607be077c3894c3ff43`
+- `p-079f4aebef8af35debf45b23`
+- `p-1b083c916b5cd393e3921488`
+- `p-759d5a56c810e7dcc73062eb`
+- `p-39866046d2f6386ee5d853fa`
+- `p-6a729705bfe76e2ecb49509a`
+- `p-36bc148f07be4693e06c333b`
+- `p-7ff9fd9b365c27ed0267700e`
+- `p-fb42c1c7e3b318a155811d2a`
+- `p-566601fb28cf5c80c065d15e`
+- `p-29f3ba7d25904ab2200c7ed5`
+- `p-8b7e5cc399db6ad32923b076`
+- `p-fb64164462ce7159ac1bd921`
+- `p-2fa3bb93b40205c5efd80248`
+- `p-be43692a844a78ed5c8857f7`
+- `p-ae948ffee8f1c691812d4db3`
+- `p-fc7c4267cfa80505696cdc6b`
+- `p-9ce7dea49a937c288acde498`
+- `p-d1c79566be22b6fba5d8c4cc`
+- `p-985268ba0234c04ce00368cb`
 
-## rq-d11b7fa08a6f28e9fb5228b4abadc219
+## rq-0b9f3d1f3b3cf0eaf23b33dadde77bd9
 
-- Source: [vcro-codex](../generated/sources/vcro-codex.md)
-- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
+- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
+- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 70
+- Passages: 20; candidate signals: 66
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-beb8d2f508151fce5603d3dd`
-- `p-f348206a1e5355e8f7296e2c`
-- `p-0d1233b58f4fb733d399372e`
-- `p-9fef07aa33a3cf64a85b180f`
-- `p-296f11a77a9cc52de675cd7a`
-- `p-4a317ca26b8d46de1b2aa422`
-- `p-6582558bebb454ad46a5ec9d`
-- `p-65b40f0a9357fba4459e578f`
-- `p-1b29314881d211b909ced3e2`
-- `p-4d3bd29a9608b0ebd5e73556`
-- `p-10d79b14ddf32c1ad674ce14`
-- `p-1c01df35d7561232e5f5922f`
-- `p-de5f2bbf5f90a3fbd29727d5`
-- `p-516aaf5ef2b7041ee0d9595d`
-- `p-d02cdd52953e349271901293`
-- `p-1d46c2bbdea6b877d9c151ef`
-- `p-2a3c1762918205216f4e82da`
-- `p-47830f3a3ecb4b31350855df`
-- `p-a2fb42ce6adc62ea425f1f5b`
-- `p-ca7a2c35f68718583692d232`
+- `p-bda81b2d5a6dd83f5471cd77`
+- `p-8736d9b17fbf58456d0184ca`
+- `p-8cdaef8ccb5c1d5ad51fdd1f`
+- `p-0f5cec665ebee9cbcbdfdf48`
+- `p-9f7e0d4ced2051f64f24f6de`
+- `p-4fd35269e0093dd3519d5b38`
+- `p-48e907027a317f0696aef9c8`
+- `p-852b0f8ee95293bf2c5baa82`
+- `p-4fa8296bc4289434e93ec674`
+- `p-28eca4355d36fdb566537bc6`
+- `p-9b7916ebd08d79918f6b9e9b`
+- `p-185ddd7cd1dd06eb1cec907b`
+- `p-e11f53549ec9b9ce1cb92273`
+- `p-f50b0ec2814c7374d840fcb8`
+- `p-ec2313c8a352447e6893b7aa`
+- `p-1cdda33c48c1d7d4f8c5bfa7`
+- `p-c1f67e6e546da88d467c4515`
+- `p-7b7657f58d30b8af41b79782`
+- `p-f9658cafdd143cf5e89904f4`
+- `p-c1d4dda6e0b4903c43a4bfeb`
 
-## rq-b0ed5fd9b65e77e33e6a84609c8ec075
+## rq-a9306894b449ea59d20226dbd5a43611
 
-- Source: [vcro-codex](../generated/sources/vcro-codex.md)
-- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
+- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
+- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 62
+- Passages: 20; candidate signals: 65
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0d7d0018d8803f8024c87b4a`
-- `p-f4e18281defb7ff48e4897d8`
-- `p-02f8f016641a287ac9b30442`
-- `p-7d12864e0185669f43171671`
-- `p-54aeb42612142ce45f4afa94`
-- `p-3923d1ce8334a5aa1ba7af91`
-- `p-26da1ef66499245ab83182f5`
-- `p-0baad745129146b1046c5b4d`
-- `p-7d85ce413f7bf4323ca23d27`
-- `p-6cae0633462022b5cfde91b9`
-- `p-7c9746bfe7c7fa2fbc2872b9`
-- `p-cc0d30891da108d186eb8bae`
-- `p-f3804d723beea90db9109be7`
-- `p-9a9d86a2230362a71de5eeb5`
-- `p-09d0e0e0239be09525e3b11f`
-- `p-16e2da26e9d5a18200dfe973`
-- `p-e95bd9ca4e688081aa8ec04e`
-- `p-af6b0ac9c5681507ee47c2e6`
-- `p-e48b1b6a7c7cadc94d40e8ce`
-- `p-a56f3d744a67d53ac8a6eb15`
+- `p-431979ff645873865a7e22c8`
+- `p-f92ee16ab0879bd1fd5a92d5`
+- `p-9e5050be72cc7353c96fd1f8`
+- `p-343c2bbb2d45e37d1d58a813`
+- `p-289fb5440012ec93942c9a33`
+- `p-229206a1b1ae3648d5549fcd`
+- `p-cbb4b3facb047013c1a9277f`
+- `p-777cf0440c8c9d8a012ce448`
+- `p-4346b7aec019684d85437ec1`
+- `p-bb94d636e095e01ddee93470`
+- `p-c5be4438c8ae53ab5056e1ac`
+- `p-4531e2278d3aeb14be585458`
+- `p-04d4444141ab0f51886bece4`
+- `p-e7d0247fa5f86b93bd869921`
+- `p-1f5e5836cf79d047d12d4c66`
+- `p-e3c2639d4a4130879e3c9e3b`
+- `p-98a8d1b080761326c9333ea4`
+- `p-efd6249c616265f0d50e81ae`
+- `p-57088547b6ed9ec76bfb7093`
+- `p-fff0fab6bff5f3be1e1a4176`
 
-## rq-8c96c987545e4ac0e486aa566471dc02
+## rq-f500ca4d6f00da349e55f609b52f06f3
 
-- Source: [vcro-codex](../generated/sources/vcro-codex.md)
-- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
+- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
+- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 75
+- Passages: 20; candidate signals: 80
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-56e48c7aad4f68461fd4c1b5`
-- `p-588d8180b9daf7f92b9bf002`
-- `p-0cdcd0967a844ab7c309358a`
-- `p-a71a13e3042c7bcc2040619f`
-- `p-bff93fb520072cd975c41b59`
-- `p-ab990611ae3df40d93e952ea`
-- `p-aceb65fa0fcefd93993386de`
-- `p-2547236e09b8f9c4b3d026c5`
-- `p-574428e2f4b325393a86e2d9`
-- `p-c803303b139b81db17c3a525`
-- `p-746cd607c17cbc81827eb641`
-- `p-11d49a63d4fdb15149236381`
-- `p-0b1ebeed58d3a71c17d879b1`
-- `p-598982f71e4140d4a06dc4f5`
-- `p-1a504b44b424bd2d70709501`
-- `p-18a76f4d3644c8edb1657efb`
-- `p-f8087f931956c19a01444d79`
-- `p-b933d6380ca781b3061a223b`
-- `p-f7b4cf55418cac7de1b49b71`
-- `p-2309d77a84d1033a58a7263c`
+- `p-f4d20628c9f82ecc32152b19`
+- `p-84bc8caf1d640b33a026633b`
+- `p-53740e50e6d5f400c1b8ba8c`
+- `p-e8af41a682931e713875c4a8`
+- `p-aa5fcbf4ca7d575d785a812e`
+- `p-01087f72a6df946cbdbb2ee0`
+- `p-013ec2d31c20051a37cb8d8e`
+- `p-f666d755bef11fc46ecfb1a3`
+- `p-81d922628c5587a77188b302`
+- `p-fadcfc0843115de78ac9d0b3`
+- `p-a99032d1c32b137ee8fde0f5`
+- `p-c1a61996e1baddf28553a1cc`
+- `p-9ad1894ace753d4db3383866`
+- `p-3d0a90c28cc572b769427f66`
+- `p-c895715495e4b8ff850208b8`
+- `p-d0c2a3b612fb7d669ccda176`
+- `p-d5559157a2fb241276133a67`
+- `p-2cdb402ac7ea9a9bd2effe84`
+- `p-ca1e36369381b5e9542a6073`
+- `p-70a7c2883db824da5fe372d0`
+
+## rq-ce9e3a67c5975d383a8f1cad7d6d44ce
+
+- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
+- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 53
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bfb10e609c7bec6a00f8726d`
+- `p-eb5d2e5f4c0a186e324cdcd1`
+- `p-039d20221016ab310e012726`
+- `p-8af39cf486b1e1f43dc5a61e`
+- `p-61b7a827323ac31bcdb9c772`
+- `p-edfd20e5c7d6577501be80c6`
+- `p-0e8891575f7164296894df8c`
+- `p-0e294ba87c0a7afe1e151424`
+- `p-a276cff5d979207c1f5cdb0e`
+- `p-f656f309c0aaecc2dfa5f83f`
+- `p-4d494526629ad8662e655a46`
+- `p-4a37de92b727e025c1aa3c36`
+- `p-db569fcae724b658d119eb3f`
+- `p-db3037d8818d7116f487c3b9`
+- `p-3f7c5c204952ed04ad45b896`
+- `p-fb8f492f7b126289042a62eb`
+- `p-8585d408bf7806a75cf93f7d`
+- `p-d7c9fd54bfc97741972555f3`
+- `p-ba6f332e39632e819994db70`
+- `p-3c80125c29b538d3544430ea`
+
+## rq-284ad3ec7fc5f379e2a0deb872730ee7
+
+- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
+- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 71
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b2e530c9d153ad2b6757c460`
+- `p-b404208df8de570b4b9f480b`
+- `p-7a2b6cc76ddf7f4e2baa62a3`
+- `p-71c8f8f2342a311b92b3d3dc`
+- `p-4b7f4158c11bb371be4cf466`
+- `p-bead16c1386730d543cd3460`
+- `p-2fe6699fc526839f43a82c93`
+- `p-5f7c8479ebda3307e588056e`
+- `p-fccb92744f224e8d944a788f`
+- `p-cdaff62920c40771ccfdeac0`
+- `p-2acbef8dbf731bd573653f39`
+- `p-e1f0a5dc2bd7f2b4f08fbe8a`
+- `p-683d0ae5ce138bbc9da28a23`
+- `p-efae77062333ce04e12993bc`
+- `p-301cb2c51f163f063ab7e3a0`
+- `p-29021c7fdc10864d5ed6628a`
+- `p-4f3db66a007b550490eaef1c`
+- `p-26d9d2cc594c2e320ae72650`
+- `p-03388463604cd8ecfe2de081`
+- `p-df34881c32d1f6773cd368d7`
+
+## rq-2ce7d8e1d6b11b2f94f5b4357f7d506c
+
+- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
+- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 64
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-da72579bfec25089631d0679`
+- `p-3ec118438f04478fef8740f5`
+- `p-65beba0a3c9cb1e3ce14919c`
+- `p-8dc88783acbc82f39234a602`
+- `p-0a1ca4f8b2da0a4fbdeca845`
+- `p-2cd45714a8c398e7f86bad84`
+- `p-221151cb466253d208c7cf71`
+- `p-8032bc27a21baa6c90849f03`
+- `p-eff524dee6c81284afc3b591`
+- `p-df6f860fb9e80ee9b7ae3474`
+- `p-898b9b236610939bdbb16120`
+- `p-0dccc8a299f813f7822ed5d9`
+- `p-be4320b4e004855866c553ab`
+- `p-998d5b0d2bc2f1cb2ca63bd0`
+- `p-206e6e4d7636a7aeabb3e7b9`
+- `p-b8929d4c94eb43c9fe497b1c`
+- `p-10b6b8c8dcd314bb68bd3a94`
+- `p-c4f28e3d0d9d6cf0d9146f79`
+- `p-bdefeb03188690f7ca68ebbd`
+- `p-4538e3e5c2b0101ad70e5f96`
+
+## rq-5367c31d026ac5f0fb662815b013ace2
+
+- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
+- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 12; candidate signals: 33
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-84f018152cdf01ac7a7fbcc3`
+- `p-c6ee00da9acdd81035d6920a`
+- `p-539b530c21e0f695fc5f3199`
+- `p-b583e9a6831fcf7c4c005ea1`
+- `p-8fc4ec73e52bdfb5742fe881`
+- `p-e374ed983b4d5f1d53fa9232`
+- `p-8772f525ab075efd897ed158`
+- `p-def57a413aa3d51b6b2ea9cc`
+- `p-5467d5afc8081931a8ea69d5`
+- `p-a02999848e677df4e07733d1`
+- `p-a7e864242108b2bfe4b6662e`
+- `p-feed6c07d9f9dc77823c9e56`
+
+## rq-29bce539292157cc033e52e8dc9bac1e
+
+- Source: [walloon-planning-code-codt-2016-fr](../generated/sources/walloon-planning-code-codt-2016-fr.md)
+- Archived SHA-256: `62afdb54aca89726409cf3976fc3e6392816b4bd110270a3a991a27934dc70c4`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 66
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-65948fe87dfa5752391675eb`
+- `p-438ee8c00024aeae04307261`
+- `p-8da1c13e44d7f96b4dba26c5`
+- `p-be41a279fa179a3d430ed07e`
+- `p-19afd07b0a1dc11710f5a693`
+- `p-2aabbb5060203e3bd3b6ab68`
+- `p-0b31ee2192fbdecfc6bba043`
+- `p-3b0b8fc9092853d1b5382f9e`
+- `p-773da746b40d8c83b6999fe7`
+- `p-2cc17daa2e22898a278c0699`
+- `p-61f63f59c424475aa1732585`
+- `p-9a60801fbee387088d71cf90`
+- `p-7463ef3d75f6361cfe6832ba`
+- `p-f5c84c82edfc2002aa96b7c4`
+- `p-afb6475659d5ce794bd94e46`
+- `p-6d680e57125c6ce6101f578a`
+- `p-7fc819932efa940125302cb1`
+- `p-a8c40d49eca14b47fe5313b5`
+- `p-270cd190e7b3d43cafaa074b`
+- `p-2a7ddab1adeccd9ec88affcc`
