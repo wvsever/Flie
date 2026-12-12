@@ -275,12 +275,24 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Ensure PDF text extractor is available
+        id: pdftotext
         run: |
           if ! command -v pdftotext >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
           pdftotext -v
+          echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the pdftotext extraction cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # Entries are keyed by the hash of pdftotext's version, command line and the PDF bytes, so a restored entry
+          # can only replace an identical extraction; it spares the evidence, index and personal-data checks from
+          # re-extracting every archived PDF.
+          path: .cache/legal-index
+          key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('docs/legal-knowledge/generated/sources.jsonl') }}
+          restore-keys: legal-index-${{ steps.pdftotext.outputs.version }}-
 
       - name: Test legal source extraction
         run: python3 scripts/test-legal-index.py
@@ -311,6 +323,9 @@ jobs:
 
       - name: Test legal review shared claim ledger
         run: python3 scripts/test-legal-factory-ledger.py
+
+      - name: Test remote legal factory execution
+        run: python3 scripts/test-legal-factory-remote.py
 
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
