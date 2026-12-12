@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-27344d84d1c9fb6256c180d7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w4p39-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "05393a019ccd677d9c9c274cd55940b9458d484c",
+  "startedAt": "2026-12-12T00:02:23Z",
+  "completedAt": "2026-12-12T00:04:01Z",
+  "assigned": ["lk-fa755712-94ea-4aa6-a70c-e3400a200bcf"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-fa755712-94ea-4aa6-a70c-e3400a200bcf",
+      "inputSha256": "6d7c958273c3e997de7963fe0e14652156476d1746945194bfca4656a01dd6d5",
+      "outputSha256": "a7a19f2895fc6a40dcbeae0ad64e396b83167700c9c212319ca69fca5134c280",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fullctx b f1] The limitations say the royal decree of 25 December 2023 making the 2023 working-time CAO (181723) generally binding 'is not archived and stays unverified' and that 'No binding royal decree for the 2014 agreement (123592) is archived; its binding status is unknown'. Both are archived: pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25 (Gazette 23 January 2024, annex reproduces the new art. 53bis and art. 8bis) and pc124-saturday-student-work-cao-2014-09-11-binding-2015-04-10 (RD of 10 April 2015, Gazette 8 May 2015). The rule itself is unaffected; the notes overstate uncertainty about binding force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e12"],
+          "proposedCorrection": "Replace the two notes with: the 2023 amending CAO was made generally binding by royal decree of 25 December 2023 (archived as pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25, Gazette 23 January 2024) and the 2014 Saturday-student CAO by royal decree of 10 April 2015 (archived as pc124-saturday-student-work-cao-2014-09-11-binding-2015-04-10, Gazette 8 May 2015); optionally cite them as evidence. Drop the statement that binding status is unknown.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified against the archive: royal decree of 25 December 2023, art. 1, declares the agreement of 26 June 2023 (181723/CO/124) generally binding (Gazette 23 January 2024; annex reproduces the new art. 53bis), and royal decree of 10 April 2015, art. 1, declares the agreement of 11 September 2014 (123592/CO/124) generally binding (Gazette 8 May 2015). The stale notes were replaced, both decrees cited as e24 and e25 in the timing, and the previous construction-education restriction of art. 53bis (art. 12 of the agreement of 12 June 2014) noted. Rule unchanged.",
+          "resolutionEvidence": [
+            "e24",
+            "e25",
+            "p-9afaa515fc4c689bd0e3cc7a",
+            "p-e2d5154369938452177b1a6f",
+            "p-119962e3159f3a08032b7d52"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fullctx a f1] The limitations say the binding royal decree for 181723 (2023 working-time CAO) is not archived and that no binding decree for the 2014 Saturday-student agreement (123592) is archived, so binding status is unknown. Both are archived: pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25 (declares the 26 June 2023 agreement generally binding, annex reproduces the new art. 53bis) and pc124-saturday-student-work-cao-2014-09-11-binding-2015-04-10 (royal decree of 10 April 2015 declaring the 11 September 2014 agreement generally binding, annex reproduces arts. 4 to 7). The rule itself is unaffected, but the stated uncertainty about enforceability against non-signatory employers is overstated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the two 'not archived / binding status unknown' statements with references to the archived binding decrees (pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25; pc124-saturday-student-work-cao-2014-09-11-binding-2015-04-10) and, optionally, note that the earlier 2014 wording of art. 53bis limited the derogation to students in construction education.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified against the archive: royal decree of 25 December 2023, art. 1, declares the agreement of 26 June 2023 (181723/CO/124) generally binding (Gazette 23 January 2024; annex reproduces the new art. 53bis), and royal decree of 10 April 2015, art. 1, declares the agreement of 11 September 2014 (123592/CO/124) generally binding (Gazette 8 May 2015). The stale notes were replaced, both decrees cited as e24 and e25 in the timing, and the previous construction-education restriction of art. 53bis (art. 12 of the agreement of 12 June 2014) noted. Rule unchanged.",
+          "resolutionEvidence": [
+            "e24",
+            "e25",
+            "p-9afaa515fc4c689bd0e3cc7a",
+            "p-e2d5154369938452177b1a6f",
+            "p-119962e3159f3a08032b7d52"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cb87b3b8dbfc86ed9efded3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7501ccc4566278d7b99bb676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140dbe4cb05ef28e3466cd5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf18eb95d7fe5f774b8531f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-189c3f2443bd948b13928702",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737caa05983cc18140f14dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ddbc5d0e4d0221750d8750",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3a71b513e730ef08f43759",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3bbac31fd30bbde2ace9ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9afaa515fc4c689bd0e3cc7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2d5154369938452177b1a6f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "changeKind": "STALE_LIMITATION",
+      "notes": "Replaced stale notes on binding royal decrees with the archived decrees of 25 December 2023 and 10 April 2015 (e24, e25 in timing); noted the earlier construction-education restriction of art. 53bis; LR5 limitation added. review stays null."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6379 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6379 records, 323 edges: 0 errors, 4 warnings (unrelated records), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}
