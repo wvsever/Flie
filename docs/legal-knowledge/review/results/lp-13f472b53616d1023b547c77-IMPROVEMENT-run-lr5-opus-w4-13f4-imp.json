@@ -1,0 +1,584 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-13f472b53616d1023b547c77",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-13f4-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa9030330c71e8966f6b1b95f1488229e4437e41",
+  "startedAt": "2026-12-12T01:33:51Z",
+  "completedAt": "2026-12-12T01:40:24Z",
+  "assigned": [
+    "lk-67d634e5-f02a-42ef-8f7d-f57c5966b581",
+    "lk-6d225808-837d-40a6-bcb3-be512f2cbf43",
+    "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493",
+    "lk-70a7d98c-7287-4477-8de0-e80f93daef2c",
+    "lk-7722d802-ac76-4f47-8747-9f9c96c3783b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-67d634e5-f02a-42ef-8f7d-f57c5966b581",
+      "inputSha256": "83d1ac8a54b6cedc29c691b27ad42bd0f120a1c9f93caaca1a746bbc5eb95ef5",
+      "outputSha256": "75a81a9ddc22c7979bbb116a3964f3068703c8d17a038670d329bc3d7f3a94bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. III.1-34 sits in Book III title 1 (workplaces), whose scope article III.1-1 limits it to workplaces in buildings of the undertaking or establishment and their grounds and expressly excludes temporary or mobile construction sites (III.1-1, second paragraph, 2), transport means outside the undertaking, extractive industries, fishing vessels and agricultural fields. The record cites neither the scope nor the exclusion; the title reads as a general duty for work rooms and only a product note says 'none for sites'. For a construction company this exclusion is the decisive applicability fact.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. III.1-1 as evidence (scope: workplaces in buildings and on grounds of the undertaking; not applicable to temporary or mobile construction sites and the other listed exclusions), state it in the title and actor (offices, depots and workshops, not temporary or mobile sites), and add the exclusion as a scope limitation or exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. III.1-1 added as evidence e13-e15; title, actor and a new exception state that title 1 covers workplaces in the undertaking's buildings and grounds and excludes temporary or mobile construction sites (and the other listed exclusions).",
+          "resolutionEvidence": ["p-aa0e03bae59da47b0a11d80b", "e13", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] The last sentence of III.1-34 para. 3 lets the employer take account of the difference when measurements show an outdoor CO2 concentration above 400 ppm; the record only states the 400 ppm assumption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that a measured outdoor concentration above 400 ppm may be taken into account by the difference between 400 ppm and the actual outdoor concentration.",
+          "resolutionNote": "Outdoor-concentration correction added to quantities (e16).",
+          "resolutionEvidence": ["e16"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] The record bundles the risk-analysis duty (para. 2), the CO2/ventilation targets (para. 3) and the action-plan duty for existing rooms (para. 4, second paragraph, drawn up in consultation with the prevention adviser and the Committee). Acceptable as one threshold record if kept, but the action-plan consultation requirement is omitted from the timing claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e11"],
+          "proposedCorrection": "Either split the action-plan duty into its own record or add that the plan is drawn up in consultation with the competent prevention adviser and the Committee.",
+          "resolutionNote": "Kept as one threshold record; the timing claim now states the action plan is drawn up in consultation with the competent prevention adviser and the Committee.",
+          "resolutionEvidence": ["e6"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. III.1-1 limits book III title 1 to workplaces in the buildings and on the grounds of the undertaking and expressly excludes temporary or mobile construction sites (2°). The record limits the actor to 'own premises' and says 'none for sites' but does not cite the scope article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. III.1-1 (title scope; exclusion of temporary or mobile construction sites) in the actor or a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as review a f1: art. III.1-1 cited in actor, title and exceptions.",
+          "resolutionEvidence": ["p-aa0e03bae59da47b0a11d80b", "e15"]
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] Omits the last sentence of § 3: where measurements show the outdoor concentration exceeds 400 ppm, the difference between 400 ppm and the actual outdoor concentration may be taken into account.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the outdoor-concentration correction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Outdoor-concentration correction added.",
+          "resolutionEvidence": ["e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ffee8220e9d3baeaec9a101",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be909e52383b16784785c640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c16c1db26355247edb2865b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: art. III.1-1 scope and construction-site exclusion added; outdoor-concentration correction and action-plan consultation added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6d225808-837d-40a6-bcb3-be512f2cbf43",
+      "inputSha256": "4079e53f8eb4e923b6d784d0fdfcb800f227d1bbdc2e804f6be942e121a1bd1e",
+      "outputSha256": "582abeff5d012d31d8eb6e2628d1a461f25806eb03df90c4624c61c1310f37a5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record combines distinct actors, triggers and independently amendable consequences: the binding biological limit value and its 2029 step, the transitional surveillance and permission regime for workers above the limit value from exposure before 9 April 2026, the three health-surveillance triggers, the employer's duty to take measures for female workers of childbearing age above the 4.5 guidance value, and the occupational physician's power to increase surveillance frequency and duty to inform the worker and ask her consent to pass the information to her treating physician (the consent request is omitted).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e8", "e10", "e14", "e15"],
+          "proposedCorrection": "Split into at least: (a) limit value 30/15 with dates and the transitional surveillance/permission regime; (b) health-surveillance triggers; (c) employer measures for female workers of childbearing age above the 4.5 guidance value; (d) occupational-physician actions (may propose more frequent surveillance; informs the worker and asks consent to inform her treating physician). Keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors: limit value and transitional regime; surveillance triggers; employer measures above 4.5; occupational-physician actions including the consent request.",
+          "resolutionEvidence": ["p-aad7eb694cd48c5cfc8c5ce4"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The annex has effect through art. VI.1-37, third paragraph: where a binding biological limit value is set in annex VI.1-2, health surveillance is mandatory for work with that agent according to the annex procedures, and workers are informed of this before being assigned the task (fourth paragraph). The record does not cite or link this operative article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. VI.1-37 (third and fourth paragraphs) or link the record that models it.",
+          "resolutionNote": "Successor lk-5c2b1ed6 quotes art. VI.1-37 third and fourth paragraphs; successors lk-3fe6fa9d and lk-5c2b1ed6 have DEPENDS_ON edges to lk-1d8c296b (which models VI.1-37).",
+          "resolutionEvidence": ["p-d10af1365064075f10b739fa"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record bundles independently amendable rules with different actors: the binding biological limit value and its 2029 step, the three health-surveillance triggers, the transitional regime for workers above the limit due to pre-9 April 2026 exposure, the employer's measures for women of childbearing age above 4.5 µg, and the occupational physician's options and information duty. The actor field names two actors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e10", "e13", "e8", "e14", "e15"],
+          "proposedCorrection": "Split into (a) limit value 30 then 15 µg Pb/100 ml with the transitional surveillance/permission regime, (b) health-surveillance triggers, (c) employer measures for female workers of childbearing age above the 4.5 guidance value, (d) occupational-physician options and information/consent duty; link them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors as proposed, each with one actor.",
+          "resolutionEvidence": ["p-aad7eb694cd48c5cfc8c5ce4"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The operative link is not recorded: art. VI.1-37, third paragraph, makes health surveillance compulsory for work with an agent that has a binding biological limit value in annex VI.1-2; arts. VI.1-42 and VI.1-43 set the information duty and employer measures when a binding biological limit value is exceeded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Link or cite arts. VI.1-37 (third and fourth paragraphs), VI.1-42 and VI.1-43.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "VI.1-37 quoted and linked; VI.1-42 and VI.1-43 noted in the limit-value successor's limitations (read, not modelled).",
+          "resolutionEvidence": [
+            "p-d10af1365064075f10b739fa",
+            "p-e79a34b46b31611ab3c568ac",
+            "p-fb78cd6c8d3c1521327196c7"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] Point 3° also requires the occupational physician to ask the worker's consent before passing the information, with an explanation of possible consequences, to her treating physician; the record only says the physician informs the worker.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Add the consent request for transmission to the treating physician.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Consent request quoted in full in successor lk-c111fa99.",
+          "resolutionEvidence": ["p-aad7eb694cd48c5cfc8c5ce4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7163b0b86fb5754f16358435",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: split into four successors (limit value and transition; surveillance triggers with VI.1-37; employer measures above 4.5; occupational physician incl. consent request).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-3fe6fa9d-41d1-4871-98b5-92dc52d14673",
+        "lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9",
+        "lk-dfa12874-d14f-4f9a-9191-02b0c828c721",
+        "lk-c111fa99-cc91-4182-b68b-467fee4ad01b"
+      ]
+    },
+    {
+      "propositionId": "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493",
+      "inputSha256": "30f4a329158d7ae6c9ff5872e18c331bf9e0dae9d0d573204d3c9cb2732506dc",
+      "outputSha256": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. III.5-3 (in the bundle as context) also excludes from title 5 short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading, unloading and transfer in ports, quays and rail yards, while stores in those places regularly used for such short-term storage remain covered. The record lists the art. III.5-1 exclusions only. Art. III.5-5 (ministerial derogations from the technical rules) is also unmentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. III.5-3 exclusion and its counter-exception as an exception with evidence, and mention the art. III.5-5 ministerial derogation power in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. III.5-3 exclusion and its counter-exception added as an exception (e15, e16); art. III.5-5 ministerial derogation power stated in a limitation.",
+          "resolutionEvidence": [
+            "p-8c80e0fb8c3669fbb3e15756",
+            "p-a18a43ea1a76253fcfa803f4",
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus a f2] The safety-cabinet definition (III.5-2 11) and the duty that the expert's knowledge and experience be demonstrable to the inspector at all times (III.5-4) are neither quantities nor part of the scope threshold; III.5-4 is a separate duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Move the III.5-4 expert-demonstration duty into its own record (or limitations) and drop the safety-cabinet definition from quantities.",
+          "resolutionNote": "Not changed: removing the entry would leave the III.5-4 passage uncited (no other record covers it); a limitation now says the entry is context, not a threshold, pending a separate III.5-4 record."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record lists the title's exclusions but omits art. III.5-3: short-term storage linked to road, rail, inland-water, sea or air transport, including loading, unloading and transfer in ports, quays or rail yards, is not subject to title 5 (unless stores there are intended to hold such liquids regularly for short periods). The ministerial derogation power of art. III.5-5 is also not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. III.5-3 exclusion with its counter-exception, and note art. III.5-5 (ministerial derogations from technical rules by reasoned decree).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as review a f1.",
+          "resolutionEvidence": [
+            "p-8c80e0fb8c3669fbb3e15756",
+            "p-a18a43ea1a76253fcfa803f4"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus b f2] The second quantities entry bundles a definition (safety cabinet) and a separate duty (art. III.5-4: the expert's knowledge and experience must be demonstrable to the inspector at all times), neither of which is a quantity or part of the applicability threshold.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Move the art. III.5-4 duty to its own record or a limitation and drop it from quantities.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "As review a f2: flagged in limitations, left for a separate III.5-4 record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: art. III.5-3 exclusion and counter-exception added; III.5-5 derogation power noted.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-70a7d98c-7287-4477-8de0-e80f93daef2c",
+      "inputSha256": "7d19fa57567a0e042cefaa899f08a612647934ad5c71cfa6862c44beb9fad36a",
+      "outputSha256": "2d97dfecdc05417b4a3ab4da565c7e45febacc61f21f8f7df88b1646ca26738b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title says 'Every electrical installation', but art. III.2-12 covers installations referred to in art. III.2-6, and title 2 applies only to installations at a nominal frequency not above 10,000 Hz located in the buildings or on the grounds of the employer's undertaking or establishment (art. III.2-1); art. III.2-8 excludes installations outside the AREI scope from III.2-6 and III.2-7. III.2-8 is noted as 'read and not modelled' and III.2-1 is not cited, so title and actor suggest broader scope than the operative text, which matters for temporary site installations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Cite art. III.2-1 and III.2-8, restrict the title and actor to installations of the title's scope (up to 10 kHz, in the employer's buildings or grounds, within AREI scope), and add the III.2-8 exclusion.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Art. III.2-1 (e14) and III.2-8 (e15, e16) added; title and actor restricted to title-2 installations; III.2-8 is an exception. Application to installations on clients' temporary sites stated as not established.",
+          "resolutionEvidence": [
+            "p-2647a1e5eaf6092e2cfcf6f5",
+            "p-fb93acbb30197f540d3f5ed9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The conformity inspection of AREI installations (III.2-12) and the historical first inspection of old installations by an approved body (III.2-13, deadline 1 January 2014) have different triggers and actors (approved body) and are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split the III.2-13 first inspection into its own (historical) record, or explicitly justify the non-split.",
+          "resolutionNote": "Not split; justification recorded in limitations (both inspection duties for the same installations, the first inspection is spent). Left for a later review."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f3] The qualifier 'that do not fall within the AREI scope (section 7.103.1 of book 1)' applies to battery banks, not to the whole list; the record attaches it to all extra-low-voltage sources including photovoltaic cells.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Rephrase: extra-low-voltage DC installations fed exclusively by batteries, accumulators or accumulator batteries outside the scope of AREI section 7.103.1 of book 1, photovoltaic cells or similar sources.",
+          "resolutionNote": "Battery qualifier reworded to attach to the battery group only.",
+          "resolutionEvidence": ["e11", "e17"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] 'Every electrical installation' overstates scope: title 2 applies only to installations in the employer's buildings or grounds with a nominal frequency up to 10 000 Hz (art. III.2-1), and art. III.2-8 disapplies arts. III.2-6 and III.2-7 (and so the inspections tied to them) for installations outside the AREI scope. The limitation notes III.2-8 but the title does not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Qualify the title with art. III.2-1 and add art. III.2-8 as an exception.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same as review a f1.",
+          "resolutionEvidence": [
+            "p-2647a1e5eaf6092e2cfcf6f5",
+            "p-fb93acbb30197f540d3f5ed9"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] In art. III.2-13 § 1, 2°, the clause 'die niet onder het toepassingsgebied ... vallen' qualifies accumulator batteries, not every listed source; the record applies it to batteries, accumulators, photovoltaic cells and similar sources together.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Rephrase: extra-low-voltage DC installations fed only by batteries, accumulators, accumulator batteries outside the scope of AREI book 1 section 7.103.1, photovoltaic cells or similar sources.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as review a f3.",
+          "resolutionEvidence": ["e11", "e17"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3261f0351b344070955596e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d2bf604e46d0a5183fed5d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d849a11ae1c3ab77dd8f23f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-606a5c027b63dc99a9e7fc7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6535816b464c891e6ca3f2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5396b2eb7edf86e8e07e5f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb93acbb30197f540d3f5ed9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["AREI (Book 1, 2 and 3), not archived or not read"],
+      "notes": "LR5 improvement 2026-12-12: scope restricted to art. III.2-1 installations; III.2-8 exception added; battery qualifier corrected.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7722d802-ac76-4f47-8747-9f9c96c3783b",
+      "inputSha256": "b8ad801a1fc711e04201d2cba25092473d4561d736b66dfb4ef497dec67cd138",
+      "outputSha256": "f5828acdfccf58396b8999dd8e08da9180582d7b0ee9421366777585541f9521",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record bundles five articles with distinct triggers and independently amendable consequences: prevention principles in priority order (III.4-3, also to be reviewed regularly and at every significant change, which is omitted), specific risk assessment (III.4-4), the explosion protection document and its revision (III.4-8), and equipment requirements by date of first use (III.4-9). The title also mentions zoning, which is a separate duty in III.4-7 not modelled here.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5", "e7", "e19"],
+          "proposedCorrection": "Split into records for III.4-3 (prevention principles and periodic review), III.4-4 (assessment), III.4-8 (document content and revision) and III.4-9 (equipment by first-use date), each keeping the III.4-1 scope and exclusions; keep successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into successors for III.4-3 (with regular review), III.4-4, III.4-8 and III.4-9, each carrying the III.4-1 scope and exclusions. Zoning remains only as content of the III.4-8 document; III.4-7 is noted as not modelled.",
+          "resolutionEvidence": [
+            "p-82558a313fdcd3c8f2d7f842",
+            "p-4e6df5ff433770b8a199c054",
+            "p-c4c24c56c3800f07a207856e",
+            "p-e14b90b72250d85a6888a348",
+            "p-1780d60f0382527f7596145c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The gas-appliance exclusion (III.4-1 second paragraph, 2) is partial: it applies 'in the sense that these gas appliances themselves are not regarded as emission sources that can cause an explosive atmosphere'. The record presents it as a full exclusion of the use of gas appliances.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "State that gas appliances under Regulation (EU) 2016/426 are not themselves treated as emission sources; the title otherwise still applies to the space.",
+          "resolutionNote": "Each successor states the gas-appliance exclusion with its qualifier.",
+          "resolutionEvidence": ["p-1780d60f0382527f7596145c"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] Art. III.4-6 (second paragraph) requires the employer in whose establishment outside contractors or self-employed persons work to coordinate all well-being measures and to set out the coordination in the explosion protection document. This is directly relevant to a construction company working in a client's ATEX-zoned establishment and should be its own record or link, not only a limitation note.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Create or link a record for art. III.4-6 and III.4-7 (zoning, annex III.4-2, warning signs).",
+          "resolutionNote": "III.4-6 and III.4-7 not created as records here (outside the original's content); noted in each successor's limitations as a coverage gap."
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Five articles with independently amendable duties are combined: prevention principles (III.4-3), overall risk assessment (III.4-4), explosion protection document and its revision (III.4-8) and equipment requirements by first-use date (III.4-9). The intervening duties of arts. III.4-5 to III.4-7 (safe environment and supervision, coordination, zoning, annex III.4-2 minimum requirements, warning signs) are left out, so the composite is also incomplete.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2", "e4", "e5", "e7"],
+          "proposedCorrection": "Split into records for III.4-3, III.4-4, III.4-8 and III.4-9, keep the III.4-1 scope as a shared scope record, and add records for III.4-5 to III.4-7.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split done as proposed (four successors). The incompleteness part (arts. III.4-5 to III.4-7) is not content of the original and is bounded: each successor records those articles as read and not yet modelled; new records for them are left to a research package.",
+          "resolutionEvidence": [
+            "p-82558a313fdcd3c8f2d7f842",
+            "p-4e6df5ff433770b8a199c054",
+            "p-c4c24c56c3800f07a207856e",
+            "p-e14b90b72250d85a6888a348",
+            "p-bd0b91e1c5d26bdff8213c32",
+            "p-c4c25818a648b210bbf6112d",
+            "p-2c68760b66ad2c10ea471714"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] Art. III.4-1, 2° does not exclude the use of gas appliances under Regulation (EU) 2016/426 outright: it excludes them only 'in die zin dat deze gastoestellen zelf niet beschouwd worden als emissiebronnen' (the appliances themselves are not treated as emission sources). The quote e15 stops before this qualifier and the record overstates the exclusion; gas heaters and burners are common on sites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "State that gas appliances under Regulation (EU) 2016/426 are not themselves treated as emission sources; the title otherwise still applies to the space where they are used.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Each successor's exception quotes the qualifier 'in die zin dat deze gastoestellen zelf niet beschouwd worden als emissiebronnen' and says the title otherwise still applies.",
+          "resolutionEvidence": ["p-1780d60f0382527f7596145c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1513416ac67fd75a552969d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1780d60f0382527f7596145c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a906192fe85f20570cf55dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82558a313fdcd3c8f2d7f842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e6df5ff433770b8a199c054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd0b91e1c5d26bdff8213c32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c68760b66ad2c10ea471714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c24c56c3800f07a207856e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 annexes III.4-1, III.4-2 and III.4-3 (not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-12: split into four successors (III.4-3, III.4-4, III.4-8, III.4-9) carrying the III.4-1 scope; gas-appliance exclusion corrected.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-c43e8acc-d050-48c5-b654-1cf3e69d9089",
+        "lk-40946501-1a01-4813-a8a1-cd66bfab86d4",
+        "lk-78ab262c-9537-4bed-9b97-502142641446",
+        "lk-4d4fa73c-51fd-4243-bdd9-9c74b79a8a78"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w4/stage-imp/run-lr5-opus-w4-13f4-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

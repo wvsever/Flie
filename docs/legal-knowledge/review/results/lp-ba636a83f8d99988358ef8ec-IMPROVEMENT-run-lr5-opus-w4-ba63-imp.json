@@ -1,0 +1,745 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ba636a83f8d99988358ef8ec",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-ba63-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa9030330c71e8966f6b1b95f1488229e4437e41",
+  "startedAt": "2026-12-12T01:33:51Z",
+  "completedAt": "2026-12-12T01:42:41Z",
+  "assigned": [
+    "lk-9517b58e-8d7f-4e36-9dbe-9b581faaeb9f",
+    "lk-9600e4d0-c017-47b9-bc73-85f56f15b096",
+    "lk-98823eaa-8a16-4a32-ab63-7aeb727cb343",
+    "lk-98ff9800-02e2-4e61-ae1c-6a61e5e408bd",
+    "lk-9cfb02f4-ad6a-4fe3-9c33-6e2de2a99392",
+    "lk-9db82bad-aa33-483d-8429-5f8ce5d09115"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9517b58e-8d7f-4e36-9dbe-9b581faaeb9f",
+      "inputSha256": "4b1b97deedb5d6a9c907da0ee1b47ed82c6ed97b6d946b925b0bf5794ef88b64",
+      "outputSha256": "15b5a9271bcc6c609649973251c8039280b1ae3a811cd67328a75a50c23841b1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Title and actor say 'every hyperbaric activity'. Book V title 4 applies only to diving work and work in compressed-air caissons that expose workers to a hyperbaric environment (art. V.4-1, first paragraph, passage p-f4bf29715aa989ba4ddc3dac), and excludes diving without breathing apparatus and diving in pressure-resistant bells, suits or clothing without exposure to at least atmospheric pressure + 100 hPa (art. V.4-1, second paragraph). Caisson work is defined as a temporary or mobile construction site (art. V.4-2, 4°). None of this is recorded.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: the title applies only to diving work or compressed-air caisson work exposing workers to a hyperbaric environment (>= local atmospheric pressure + 100 hPa, art. V.4-2, 2°). Add art. V.4-1's two exclusions as exceptions and cite passage p-f4bf29715aa989ba4ddc3dac. Narrow the title accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Each of the five successors now states the title scope of art. V.4-1 (diving or compressed-air caisson work exposing workers to a hyperbaric environment of at least local atmospheric pressure plus 100 hPa, art. V.4-2, 2°) as a condition and both exclusions of art. V.4-1, second paragraph, as an exception, cites p-f4bf29715aa989ba4ddc3dac and links the scope record lk-46822d0a by DEPENDS_ON; titles narrowed. Verified in the archived Codex text (p-75fc2a0e9709ce1183dbda33 is only the table-of-contents heading).",
+          "resolutionEvidence": [
+            "p-f4bf29715aa989ba4ddc3dac",
+            "p-0c04b582ad29de4d07eb17bc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The record bundles the risk-analysis duty of art. V.4-3 (itself done with the prevention adviser and occupational physician under art. V.4-4, not mentioned) with four separately amendable prevention duties of art. V.4-5: specific procedures (whose content is listed in art. V.4-6), safe work equipment, PPE under book IX title 2, and breathing gases meeting annex V.4-1 under permanent control.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) risk analysis per hyperbaric activity (V.4-3, with V.4-4 cooperation and factors) and (b) the V.4-5 prevention measures, or one record per V.4-5 item, linking V.4-6 for the procedure content. Keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into five atomic successors: risk analysis (V.4-3 with the V.4-4 cooperation and factors), specific procedures (V.4-5, 1° with the V.4-6 content), safe work equipment (2°), PPE (3°) and breathing gases (4°); original kept with lifecycle SPLIT and SPLIT_FROM edges.",
+          "resolutionEvidence": [
+            "p-4cedee06916a7047087278aa",
+            "p-9693c674148b7477f0fa5d3c",
+            "p-2d4743ff99c08c778a4e8555",
+            "p-8c236d623672d255703fc6eb"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. V.4-1 limits book V title 4 to activities in which workers are exposed to a hyperbaric environment through diving work or compressed-air caisson work, and excludes (1°) diving without breathing apparatus and (2°) diving with pressure-resistant bells, suits or clothing where the worker is not exposed to at least 100 hPa above atmospheric pressure. The record's actor ('employer of workers in a hyperbaric environment') and empty conditions/exceptions do not carry this scope or the exclusions; the definition in art. V.4-2, 2° alone is broader than the title scope. Verified in the archived Codex text (wellbeing-at-work-code-2017, Art. V.4-1).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies only to diving work or compressed-air caisson work that exposes workers to a hyperbaric environment (art. V.4-1, first paragraph, with the definitions of art. V.4-2), and an exception for the two exclusions of art. V.4-1, second paragraph; cite passage p-75fc2a0e9709ce1183dbda33 and mention the scope record lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As for the first reviewer's scope finding: the V.4-1 scope and its two exclusions are in every successor, with a DEPENDS_ON edge to lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb. The scope text is cited from the article passage p-f4bf29715aa989ba4ddc3dac rather than p-75fc2a0e9709ce1183dbda33, which holds only the heading 'Art. V.4-1-V.4-2'.",
+          "resolutionEvidence": ["p-f4bf29715aa989ba4ddc3dac"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Linked provisions not mentioned: art. V.4-4 (risk analysis made with the competent prevention adviser and the occupational physician, taking account of listed data), art. V.4-6 (minimum content of the art. V.4-5, 1° procedures and their adaptation), art. V.4-22 (minimum diving team regardless of the procedures) and art. V.4-28 (work plan containing the risk analysis and measures for caisson work).",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Name arts. V.4-4, V.4-6, V.4-22 and V.4-28 in limitations as linked requirements not covered by this record, or link existing records for them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. V.4-4 is now part of the risk-analysis successor and art. V.4-6 of the procedures successor; arts. V.4-22 and V.4-28 are named in their limitations.",
+          "resolutionEvidence": [
+            "p-2d4743ff99c08c778a4e8555",
+            "p-8c236d623672d255703fc6eb",
+            "p-8c016916dae6f7c664247640",
+            "p-4f9f4d430f9b852281e4f277"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] The record bundles the risk-analysis duty (V.4-3) with four separately amendable prevention duties (V.4-5, 1° to 4°). Same actor and trigger, so a non-split is defensible, but the breathing-gas duty depends on annex V.4-1, which was not read (the annex is an image in the archived Justel text).",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Either split the V.4-5, 4° breathing-gas duty (annex-dependent) into its own record, or state in limitations why the bundle is kept.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split; the annex-dependent breathing-gas duty is its own successor (lk-66fdcd9c) with annex V.4-1 stated as unread.",
+          "resolutionEvidence": ["p-9693c674148b7477f0fa5d3c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9693c674148b7477f0fa5d3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d4743ff99c08c778a4e8555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c236d623672d255703fc6eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex V.4-1 of the Codex (breathing-gas quality standards; an image in the archived Justel text)"
+      ],
+      "notes": "LR5 improvement 2026-12-12: split into five atomic successors with the V.4-1 scope and exclusions; original's claims unchanged, lifecycle SPLIT and a pointer limitation added. Successor digests: lk-992d658b-5481-4e7d-8a74-050fe966a1ad 362df2fae8c7b4be9d3523fe995fe67c6d9fe7927f597161bdb83f20d5973c47; lk-d8b0ceaf-69e0-4292-8748-8185f897c941 0769038d3f57db8fc273a013a6e235c50318e4e2988164a2e4914f323892b8c1; lk-c7a77374-1a4b-465d-9855-e4edbba66a74 93a64c911d714fc43181de2d29b3b2666a7c200dd1b02b9721e9419245c54b9f; lk-e0200a69-711f-4b64-a8b5-910c50a3e678 bd0d4a2c1894808b2a1990bce1959b181c4221f625bc7e1ca64d28294d0a896e; lk-66fdcd9c-02cc-4a5c-98e3-190083dca113 ff5ce2edd67fc8d8b674942302bcb7468616f7fc4f31cd686f65941b981058d5.",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-992d658b-5481-4e7d-8a74-050fe966a1ad",
+        "lk-d8b0ceaf-69e0-4292-8748-8185f897c941",
+        "lk-c7a77374-1a4b-465d-9855-e4edbba66a74",
+        "lk-e0200a69-711f-4b64-a8b5-910c50a3e678",
+        "lk-66fdcd9c-02cc-4a5c-98e3-190083dca113"
+      ]
+    },
+    {
+      "propositionId": "lk-9600e4d0-c017-47b9-bc73-85f56f15b096",
+      "inputSha256": "c9ddf401b9b731711a9153d2e9e52645bccc211a59a8da75db74e1b18f18bff2",
+      "outputSha256": "669ee1aff30e783bf1c69eca1fc7582cce22099623e5b20e6e09fb46fde73f7a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record combines several duties with different actors and triggers: the scope of a recognition (VI.4-12 §1), the FPS's public list (VI.4-12 §2, an authority act), first-recognition duties for two years (VI.4-13 §1), renewal deadline and lapse (VI.4-13 §2), continued work pending renewal (VI.4-13 §3), and the inspector's power to set a deadline to comply (VI.4-15, an authority power).",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e7", "e8"],
+          "proposedCorrection": "Split into at least: (a) the recognition covers only the listed techniques; (b) first-recognition duties (one notification, two TWW examinations, two certification examinations); (c) renewal at least six months before expiry, else lapse, renewal of up to five years if covered by certificates, and continued work pending a timely renewal unless TWW forbids it; (d) the inspector's power to set a compliance deadline and inform the certifier (VI.4-15). Record the FPS list as an authority fact or a context note.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into five successors with their own actors: scope of a recognition (VI.4-12 § 1), FPS public list (VI.4-12 § 2), first recognition and its duties (VI.4-13 § 1 with VI.4-16, 2°), renewal, lapse and continuation (VI.4-13 §§ 2-3) and the supervising official's power with the HUA information to the certifier (VI.4-15).",
+          "resolutionEvidence": [
+            "p-83e3c7eb5cc3c4b521dabe11",
+            "p-faa609bd6e87ac040d9373a1",
+            "p-57086ee801c6694d84929f27",
+            "p-bfa6bf639d29fe79f662dfb4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Two 'conditions' are not prerequisites of the company's duty. The inspector's power (VI.4-15) is an authority action, and publication on the FPS list (VI.4-12 §2, which excludes employers recognised only for their own company under VI.4-2, second paragraph) is an FPS act.",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Move these to the successor records under the right actor, or to limitations.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The FPS list and the inspector's power are no longer conditions of the company's duty; each is a successor with its own actor, and the own-company exclusion of VI.4-12 § 2 (VI.4-2, second paragraph) is an exception in the list successor.",
+          "resolutionEvidence": [
+            "p-83e3c7eb5cc3c4b521dabe11",
+            "p-4f0a5af4af88f5c5d4aff43c",
+            "p-57086ee801c6694d84929f27"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f3] The related consequences of VI.4-13 §4 (after non-renewal, a new application must show that the causes have been removed) and VI.4-16 (automatic lapse if certification is withdrawn or not renewed, or if no activity was notified and carried out within two years of the recognition) are not mentioned. They bear on the first-recognition duties and on reliance on a subcontractor's recognition.",
+          "evidenceIds": ["e3", "e11"],
+          "proposedCorrection": "Mention VI.4-13 §4 and VI.4-16 in the successor on first-recognition duties and expiry, or link the existing records for them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. VI.4-16, 2° (lapse if no activity notified and carried out within two years) is a timing claim in lk-e3e7bea6; art. VI.4-13 § 4 and art. VI.4-16, 1° are stated in the limitations of lk-053adeb0.",
+          "resolutionEvidence": [
+            "p-bfa6bf639d29fe79f662dfb4",
+            "p-faa609bd6e87ac040d9373a1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record mixes different actors and consequences: the FPS's publication of the recognised-company list (VI.4-12 §2), the inspector's power to set a deadline to comply (VI.4-15), the recognised company's first-period duties (VI.4-13 §1), the renewal deadline and lapse (VI.4-13 §2) and continuation during renewal (VI.4-13 §3). The inspector's power and the public list are recorded as 'conditions' of the company's duty, which they are not.",
+          "evidenceIds": ["e2", "e8", "e3", "e4", "e9", "e7"],
+          "proposedCorrection": "Split into: (a) scope of recognition limited to the techniques in the decision, with publication on the FPS list except for own-company employers (VI.4-12); (b) first-recognition period of two years and its minimum duties (VI.4-13 §1); (c) renewal at the latest six months before expiry, otherwise lapse at expiry, renewal up to five years while fully covered by certificates, and continuation during a timely renewal unless TWW forbids it (VI.4-13 §§2-3); (d) the inspector's power to set a compliance deadline and inform the certification body (VI.4-15).",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split as proposed (four rule groups, with the FPS list as its own record); authority acts are no longer conditions of the company's duty.",
+          "resolutionEvidence": [
+            "p-83e3c7eb5cc3c4b521dabe11",
+            "p-faa609bd6e87ac040d9373a1",
+            "p-57086ee801c6694d84929f27"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Art. VI.4-16 (neighbouring, amended by the same royal decree) makes the recognition lapse ex officio if the certification body withdraws or does not renew the certification, or if within two years of the grant the company has notified and carried out no activity in its domain. It is the direct consequence of the VI.4-13 §1 notification duty and undercuts the record's Flie note that an expiry date with a reminder is enough to track validity. VI.4-13 §4 (new application after non-renewal) is also omitted.",
+          "evidenceIds": ["e3", "e11"],
+          "proposedCorrection": "Add art. VI.4-16 (passage p-bfa6bf639d29fe79f662dfb4) as a linked consequence, or a separate record; state in the Flie limitation that a recognition can lapse before its expiry date (certificate withdrawn, no notified activity within two years), so a stored expiry date does not show validity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VI.4-16, 2° is now a quoted claim in the first-recognition successor; VI.4-16, 1° (certification withdrawn or not renewed) and VI.4-13 § 4 are stated in the renewal successor's limitations, and its Flie note now says a stored expiry date does not show validity because the recognition can lapse earlier. No separate record for VI.4-16, 1° exists; it is reported as a coverage gap.",
+          "resolutionEvidence": [
+            "p-bfa6bf639d29fe79f662dfb4",
+            "p-faa609bd6e87ac040d9373a1"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] 'Work only within the recognised techniques' is inferred from 'De erkenning is beperkt tot de soorten technieken'; the provision limits the scope of the recognition and does not itself state a prohibition. The prohibition follows from VI.4-3 read with VI.4-12 §1.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Phrase as 'the recognition covers only the technique types in the recognition decision' and cite art. VI.4-3 if the prohibition is kept.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The scope successor (kind reference) says the recognition covers only the technique types in the decision and states that the prohibition follows from art. VI.4-3 with VI.4-2, as an inference.",
+          "resolutionEvidence": [
+            "p-83e3c7eb5cc3c4b521dabe11",
+            "p-978a7f39c401646ab7c828c8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83e3c7eb5cc3c4b521dabe11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57086ee801c6694d84929f27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44aa4b666e8c68d2908a265e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-335635e5d58af47e72689924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfa6bf639d29fe79f662dfb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0a5af4af88f5c5d4aff43c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a7f39c401646ab7c828c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: split into five atomic successors by actor and rule; original's claims unchanged, lifecycle SPLIT and a pointer limitation added. Coverage gap: no record states art. VI.4-16, 1° (lapse when certification is withdrawn) as a claim. Successor digests: lk-e4532d12-7060-4a20-a503-872ebfec1abd 030c6c478ee9da002b30bb07b4e392c91dd7d2a4ade1b2975f6af9765bb2a956; lk-722e50a9-c0b0-4d45-b04b-060dada2be8c 8a7ffa8bb0910ba9dfe68ffd522bb5ea6856bad67add815c77b9894a461c6807; lk-e3e7bea6-80c6-41ed-a268-6188c62f2e78 4954c1956d8e861ec066cd1f3278729a967f198d998e7e75a5f928217e2f6c7e; lk-053adeb0-2f6c-441a-a732-d8dfcce23302 5a7e90a62eb69fcae39425c9e0d6bdec4445d4197eb3509206e913266c89b15b; lk-3ba8d371-a402-4492-b8d7-b801d9a5caa0 61da16c0925b12b3fc26b3805364f0f7eb347494374367b2b4163620165ac119.",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-e4532d12-7060-4a20-a503-872ebfec1abd",
+        "lk-722e50a9-c0b0-4d45-b04b-060dada2be8c",
+        "lk-e3e7bea6-80c6-41ed-a268-6188c62f2e78",
+        "lk-053adeb0-2f6c-441a-a732-d8dfcce23302",
+        "lk-3ba8d371-a402-4492-b8d7-b801d9a5caa0"
+      ]
+    },
+    {
+      "propositionId": "lk-98823eaa-8a16-4a32-ab63-7aeb727cb343",
+      "inputSha256": "1fce2714808f5d181c91c7b8ff162d8f27691597171452dab8cabd9c05bd356f",
+      "outputSha256": "3f501cab29bbbc0386a3510f066a85e50ced844e8294a37c798c93f3a777f46b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. III.1-64 is in book III title 1 (workplaces). Under art. III.1-1 (passage p-aa0e03bae59da47b0a11d80b) that title applies only to workplaces in the buildings and on the grounds of the undertaking, and expressly does not apply to temporary or mobile construction sites (2°), transport means and extractive industries, among others. The record presents the duty without this title-wide exclusion. For a construction company it applies only at its own premises (depot, workshop, offices), not on sites.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies only to workplaces in the employer's buildings or on its grounds (art. III.1-1, first paragraph). Add an exception: not on temporary or mobile construction sites, or the other places excluded by art. III.1-1, second paragraph. Cite p-aa0e03bae59da47b0a11d80b and state in the title that construction sites are excluded.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the art. III.1-1 scope (e6) to the actor and the construction-site exclusion (e7, e8) as an exception, a DEPENDS_ON edge to the title-1 scope record lk-b2553af0 and a pointer to the construction-site drinking-water record lk-4db25594; title states that construction sites are excluded.",
+          "resolutionEvidence": ["e6", "e7", "e8", "p-aa0e03bae59da47b0a11d80b"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] The ban on taking cups or drinks before washing hands is a separate prohibition (impersonal, binding on workers in practice). It is not a prerequisite of the employer's duty to provide fountains, but it is recorded as a condition.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Record it as a separate prohibition (or as a second clause under action with its own actor) that applies in the same risk situation.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The hand-washing prohibition is no longer a condition; it is a separate, impersonal clause in the action, binding in practice on the workers. The risk situation is now the condition.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. III.1-64 is in book III title 1 (workplaces). Art. III.1-1 limits that title to places in the buildings of the undertaking or establishment and other places on its grounds, and excludes, among others, temporary or mobile construction sites (2°) and means of transport used outside the undertaking (1°). The record has no condition or exception and reads as applying wherever the risk exists, including on construction sites, which is wrong for the product's main use case. Verified in the archived Codex (Art. III.1-1).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition limiting the duty to workplaces in the employer's buildings and on its grounds, and an exception for the exclusions of art. III.1-1, second paragraph, notably temporary or mobile construction sites; reflect this in title and actor as the sibling records on title 1 do.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As for the first reviewer's scope finding: scope in actor and title, construction-site exclusion as an exception, DEPENDS_ON lk-b2553af0.",
+          "resolutionEvidence": ["e6", "e7", "e8", "p-aa0e03bae59da47b0a11d80b"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] 'In dit geval is het verboden drinkbekertjes en dranken te nemen alvorens de handen te hebben gewassen' is a separate prohibition, in substance addressed to the workers, not a condition of the employer's duty to provide fountains or water points.",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the prohibition out of conditions (to limitations or a separate prohibition record) and name who it binds.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Moved out of the conditions into the action as a separate prohibition, stating that it binds the workers in practice.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] Art. III.1-63 (general drinking-water duty with individual cups) and art. III.1-2 (prior Committee advice and information on title 1 measures) are not referred to.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention arts. III.1-63 and III.1-2 as linked provisions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Arts. III.1-63 and III.1-2 are named in the limitations with their passages.",
+          "resolutionEvidence": [
+            "p-2f23eb317ab6e507670a3812",
+            "p-9a97cb8c4a9b7c252f002552"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a7184aa0d7378e4d2a889de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f23eb317ab6e507670a3812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2647a1e5eaf6092e2cfcf6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: title-1 scope and construction-site exclusion added; prohibition moved out of the conditions.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-98ff9800-02e2-4e61-ae1c-6a61e5e408bd",
+      "inputSha256": "22e602d78f4b7c9a1e52f6a5bb25c75badba171da1bc43f84a9a88418807fdac",
+      "outputSha256": "711f9d5573978756d7cfb558dfebfe415364f8fcaa05f9b8a496af8bb9b6aea4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The title says the employer 'keeps a written documented risk analysis listing measures (or a written justification submitted to the Committee)', presenting the justification as an alternative to the written analysis. Under art. VI.1-7 the written, documented risk analysis listing the measures under VI.1-11 to VI.1-20 is always required. The written justification, submitted for the Committee's prior advice, only replaces a further detailed risk analysis ('verdere uitvoerige risicoanalyse'), and must show that the nature and extent of the chemical risks make it unnecessary. Listing it as a 'condition' also misstates the logic.",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "State that the written risk analysis (per I.2-8 §1, second paragraph, 1° and 2°, listing measures under VI.1-11 to VI.1-20) is always kept. As an exception: if no further detailed analysis is carried out, the employer gives a written justification showing that the nature and extent of the risks make it unnecessary, submitted to the Committee's prior advice.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title and action now say the written, documented risk analysis stating the measures under VI.1-11 to VI.1-20 is always held (e6, e11, e12); the written justification, with its content requirement (e10) and the Committee's prior advice (e7), is an exception that replaces only a further detailed analysis. Verified against art. VI.1-7.",
+          "resolutionEvidence": ["e6", "e7", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. VI.1-8 requires the risk analysis to include special activities such as maintenance where significant exposure is foreseeable even after technical measures, and VI.1-6 adds that the supplementary information includes the specific user risk evaluation where needed. Both are omitted. For construction (maintenance, renovation) VI.1-8 is relevant.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add VI.1-8 (special activities such as maintenance included in the analysis) as a related clause or linked record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. VI.1-8 is named in the limitations with its passage and its relevance to maintenance and renovation; the specific user risk evaluation of VI.1-6 is added to the action (e13).",
+          "resolutionEvidence": ["e13", "p-c4090e8b9a22df166bf1439a"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The written justification for not doing a further detailed analysis must show that the nature and extent of the chemical risks make it unnecessary; the record keeps only the submission to the Committee. The 'specific evaluation of risks for users' that the supplier information must include where the analysis requires it is also omitted.",
+          "evidenceIds": ["e7", "e5"],
+          "proposedCorrection": "State: if no further detailed analysis is made, the employer gives a written justification showing that the nature and extent of the risks make it unnecessary, submitted for the Committee's prior advice.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The justification's content requirement and the specific user risk evaluation are added (e10, e13).",
+          "resolutionEvidence": ["e10", "e13"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Art. VI.1-8 (special activities such as maintenance with foreseeable significant exposure are included in the risk analysis) and art. VI.1-2 (ionising-radiation rules unaffected) are neighbouring provisions not mentioned.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention arts. VI.1-8 and VI.1-2 in limitations or link records for them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Arts. VI.1-8 and VI.1-2 are named in the limitations.",
+          "resolutionEvidence": [
+            "p-c4090e8b9a22df166bf1439a",
+            "p-eb446d9983ddbdc858c89cf8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4705cd0108a32262badd82c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c78bf1ff8a0f8c23780f21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba31352a92026ecc92064bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4090e8b9a22df166bf1439a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb446d9983ddbdc858c89cf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: written risk analysis always required; justification moved to exceptions with its content requirement; user risk evaluation added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9cfb02f4-ad6a-4fe3-9c33-6e2de2a99392",
+      "inputSha256": "b68ab7d677bae2319d9f21499d351f13a81f527158000bc72ee512d09ebef496",
+      "outputSha256": "dd56f0798ccb42f206c2f49d3970172526c3f8dfdcb22a0fb838cfc90c00c9d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The title says another method may be used 'only' for special structures after approval under VI.3-61 §2. Chapter XI of the same title (art. VI.3-73, inserted by the royal decree of 19 December 2025, in force 22 December 2025, passage p-2e13fc2b194c1e38eafd1c97) provides a second route. A derogation from any provision of title 3, including the sealed-zone requirement, can be requested from the TWW head official for a new method that guarantees a better result and equal or better protection. The request needs a detailed description, a list of the provisions derogated from, a justification and a work plan, and possibly a pilot site. The approval is attached to the work plan and the works are notified under VI.3-27.",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Add the VI.3-73 derogation as a second exception (state-of-the-art method approved by the TWW head official, possibly after a pilot site; company- and site-specific unless approval states otherwise), cite p-2e13fc2b194c1e38eafd1c97, and remove 'only' from the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added art. VI.3-73 (in force 22 December 2025) as a second exception with quotations e11 to e16 (new method, list of derogated provisions, pilot site, approval attached and works notified, company- and site-specific unless stated otherwise); 'only' removed from the title.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-2e13fc2b194c1e38eafd1c97"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The VI.3-61 §2 exception omits that, after approval, the approval is attached to the work plan and the works are notified under art. VI.3-27. The title mentions the attachment but the exception does not. The overlap with lk-3aed2585 is noted but not linked as a graph edge.",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add 'approval attached to the work plan; works notified under VI.3-27' and link lk-3aed2585 and lk-9712fb75 as related records.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The special-structures exception now says the approval is attached to the work plan and the works are notified under VI.3-27 (e9). The overlaps with lk-3aed2585 and lk-9712fb75 are named in the limitations; no typed edge fits an overlap, so none was added.",
+          "resolutionEvidence": ["e9"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] §3 applies only 'Indien door de aard van de constructie een beroep moet gedaan worden op medewerkers met bijzondere competenties'; the action states the listing of specialist staff and their training as unconditional. §2 also requires that, after approval, the works are notified under art. VI.3-27; this is omitted.",
+          "evidenceIds": ["e6", "e5"],
+          "proposedCorrection": "Make the specialist-staff listing conditional on the nature of the construction requiring staff with special competences, and add that the approved works are notified under art. VI.3-27.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The specialist-staff listing is now conditional on the nature of the construction requiring staff with special competences (e10), and the VI.3-27 notice is added (e9).",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The record overlaps lk-3aed2585-4d3c-4f77-bf4b-1d5fdc684b18 for §§2-3; the limitation notes it but no merge or supersession is recorded.",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Either narrow this record to §1 and refer to lk-3aed2585 for §§2-3, or record which of the two is the successor.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN",
+          "resolutionNote": "Not changed: narrowing this record to § 1 or recording a merge or supersession with lk-3aed2585-4d3c-4f77-bf4b-1d5fdc684b18 needs that unassigned record; the overlap stays stated in the limitations for the orchestrator."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-296fdba47166381747822a1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff5aa897918b53ab0eca300",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e13fc2b194c1e38eafd1c97",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: art. VI.3-73 derogation added; VI.3-27 notice after approval; § 3 made conditional. Overlap with lk-3aed2585 left for the orchestrator.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9db82bad-aa33-483d-8429-5f8ce5d09115",
+      "inputSha256": "e67b0a56479cb5a2890fe992236a717570d895d8cb4cb4ff11606f2f603c8923",
+      "outputSha256": "2e3ed72d54a5fdeb1824f02c4351ba7909b54b6cffda160009b331ab1dac9df9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The title states that measurements 'must be representative'. Art. VI.1-52, third paragraph, provides that where the two representativeness rules (no manipulation; random spread over enough days) cannot be followed for practical reasons, it must be taken into account that the real situation may differ significantly from the result. This express derogation is omitted, turning a qualified duty into an absolute one.",
+          "evidenceIds": ["e10", "e13"],
+          "proposedCorrection": "Add an exception: if, for practical reasons, the VI.1-52 points 1° and 2° cannot be met, the measurement may still be used but must be interpreted on the basis that the real situation may differ significantly from the result.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "The representativeness successor lk-297f778d has the practical-reasons derogation of art. VI.1-52, last paragraph, as an exception (e5, e6). Verified in the archived text.",
+          "resolutionEvidence": ["p-569cee8213d132de67b56346"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The record bundles independently amendable rules: the breathing-zone definition (VI.1-46), the assessment duty (VI.1-47), remedy and reassessment on exceedance (VI.1-48 §2), control measurements and their frequency including reduction (VI.1-48 §§3-4, the reduction under VI.1-18, second paragraph), and measurement quality requirements (VI.1-52, VI.1-53). These have different triggers. The breathing-zone definition is recorded as a 'condition', though it is a definition.",
+          "evidenceIds": ["e1", "e3", "e5", "e8", "e10", "e11"],
+          "proposedCorrection": "Split into (a) assessment of limit-value compliance and measurements where data are insufficient (VI.1-47, VI.1-48 §1); (b) exceedance: causes found without delay, immediate measures, reassessment (VI.1-48 §2); (c) control measurements, frequency agreed with the Committee and the service, and reduction (VI.1-48 §§3-4); (d) measurement representativeness and sampler qualification (VI.1-52, VI.1-53, with the f1 exception). Record VI.1-46 as a definition.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split into six successors: assessment (VI.1-47, VI.1-48 § 1), exceedance (§ 2), control measurements and reduction (§§ 3-4), representativeness (VI.1-49, VI.1-52), sampler qualification (VI.1-49, VI.1-53) and the breathing-zone definition (VI.1-46, kind definition). Exceedance and control successors DEPENDS_ON the assessment successor.",
+          "resolutionEvidence": [
+            "p-b80729a7a7deca2a6847ffdf",
+            "p-a5fd3ec382825d0f223e9879",
+            "p-2279e403a9e7a055543df986",
+            "p-0ccc508d59411d40ac3c8ec4",
+            "p-569cee8213d132de67b56346",
+            "p-4286c416c1d5d3edde8a8094"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. VI.1-52, last paragraph, allows the two representativeness points to be departed from for practical reasons, provided it is taken into account that the real situation may differ significantly; the record states them as absolute. Art. VI.1-48 §4 also requires that the results keep being checked regularly and that the reduction follows art. VI.1-18, second paragraph.",
+          "evidenceIds": ["e10", "e13", "e12"],
+          "proposedCorrection": "Add the VI.1-52 fallback and the VI.1-48 §4 requirements (regular re-check, reduction under art. VI.1-18, second paragraph).",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "VI.1-52 fallback added as an exception; the VI.1-48 § 4 regular check and the reduction under VI.1-18, second paragraph are in the control-measurement successor's exception.",
+          "resolutionEvidence": [
+            "p-569cee8213d132de67b56346",
+            "p-2279e403a9e7a055543df986"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Requirements on the person taking samples (VI.1-53) and on measurement planning (VI.1-52) are recorded as conditions of the employer's assessment duty; art. VI.1-51 (who takes samples, worker and Committee involvement, recognised laboratory in case of dispute) and art. VI.1-54 (sampling data kept at least five years) are not covered.",
+          "evidenceIds": ["e9", "e11"],
+          "proposedCorrection": "Keep the assessment cycle (VI.1-47/48) here and refer to separate records for measurement requirements (VI.1-49 to VI.1-58), naming VI.1-51 and VI.1-54 as uncovered.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Measurement requirements are separate successors; arts. VI.1-51 and VI.1-54 are named as uncovered in the representativeness successor's limitations.",
+          "resolutionEvidence": [
+            "p-bc0c14ff4db2125512c85eed",
+            "p-5edd7569f3d51fad28102f89"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b80729a7a7deca2a6847ffdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5fd3ec382825d0f223e9879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2279e403a9e7a055543df986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ccc508d59411d40ac3c8ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-569cee8213d132de67b56346",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4286c416c1d5d3edde8a8094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851c9b6bedeeb32014a658dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16157e435ada219dd264b671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc0c14ff4db2125512c85eed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5edd7569f3d51fad28102f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47958023bd3d7e37e64a6fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2400559655e178cf2df27867",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NBN EN 689 (latest edition), referred to by art. VI.1-18, second paragraph"
+      ],
+      "notes": "LR5 improvement 2026-12-12: split into six atomic successors; VI.1-52 practical-reasons derogation added; VI.1-46 recorded as a definition. Successor digests: lk-92ff03ca-5948-4b56-991a-df9ad8c525c9 644ccbdbe999410bb1e302242b82e4d89d78a21d1e0a519193d4abf3686e7571; lk-abfaf23c-446e-45a4-973e-e171f0f89b20 8c50dc9789e3f3b397a3fa754e97ca953f140d2797b799c009f8cdbe2e08004b; lk-100b766f-8a76-4127-8099-a83883f2299d e2ec207f02a024fcd976769f3039127723d3f712dbb1ffd81ac5a5eca37adc63; lk-297f778d-506a-4369-bbd3-c87f4b1f0734 c5b71ecafc8cbb2081609114afe51fa4560dd3ce1841975d81a08c9a28aac4e3; lk-a33bc6c1-e79b-4bbb-a844-8a6f9b1e2967 9ebd3ccc19d637d94e89ff9cec75a6596ff448a6b524220d6749f74df829afde; lk-9f7d6910-cca4-486b-a149-c861c825dd0f e80c5dd101ae0840afed370066d3c077e7c07df9c9edc8c847a02de35ce6d56b.",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-92ff03ca-5948-4b56-991a-df9ad8c525c9",
+        "lk-abfaf23c-446e-45a4-973e-e171f0f89b20",
+        "lk-100b766f-8a76-4127-8099-a83883f2299d",
+        "lk-297f778d-506a-4369-bbd3-c87f4b1f0734",
+        "lk-a33bc6c1-e79b-4bbb-a844-8a6f9b1e2967",
+        "lk-9f7d6910-cca4-486b-a149-c861c825dd0f"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 58.0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.8
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}
