@@ -12,8 +12,9 @@ Status: in progress, one PR per wave. The two spot-checks of already-passed reco
 | 2 | 12 (Employment Contracts Act, joint-committee scope decrees, PC 124 conditions, health-insurance decree, Labour Act, wage seizure) | 113 | 9 (8.0%) | 3 (lk-4a87503f, lk-5a9b2e15, lk-970173de, lk-66bbbcdc: 4 records) | all 9 pass two blind re-reviews; 113 of 113 factory-ready |
 | 3 | 12 (Labour Act, agency-work agreements, cross-sector agreements 98 and 164, PC 124 working-time, travel, worker-category and student agreements) | 114 | 10 (8.8%) | 3 (lk-cec56ed6, lk-5faf7137, lk-2b2dca7a) | all 10 pass two blind re-reviews, one after a second correction; 114 of 114 factory-ready |
 | 4 | 11 (PC 124 rest days, travel, training and risk-group agreements, 2009–2011 working-conditions agreements, wage scales) | 95 | 4 (4.2%) | 0 | all 4 pass two blind re-reviews; 95 of 95 factory-ready |
+| 5 | 12 (PC 124 worker categories, PC 200 eco-cheques, part-time rules of the 1989 Programme Act, Programme Act 2026, public holidays, social security contributions, social documents, Social Penal Code) | 102 | 9 (8.8%) | 4 (lk-138d7efb, lk-2e2aca63, lk-f7c2908a, lk-62f2468a) | all 9 pass two blind re-reviews, two after a second correction; 102 of 102 factory-ready |
 
-Running total after four waves: 28 of 435 records (6.4%, 95% Wilson interval 4.5% to 9.1%).
+Running total after five waves: 37 of 537 records (6.9%, 95% Wilson interval 5.0% to 9.4%).
 
 ## Wave 1 defects
 
@@ -68,4 +69,17 @@ Six of the ten miss another provision of the same or a linked instrument. Three 
 | lk-a5ed4a2c (training advance and top-up, 2021 agreement art. 31) | CONDITIONS | Left out the art. 32 §§ 1 and 3 centre-recognition condition that governs all support under arts. 30 and 31 | Condition added with a link to lk-2d23fe78, plus art. 31 §§ 5–7 and art. 55 § 3 |
 
 Two of the four miss another provision of the same agreement; two misapply the time limits on general binding force in arts. 32 and 33 of the Act of 5 December 1968. One more record (lk-fa755712) lost readiness because a reviewer marked it CORRECT for a stale "decree not archived" note (MINOR). The note was corrected and both blind re-reviews passed.
+
+## Wave 5 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-138d7efb, lk-20da07c3, lk-2e2aca63 (PC 200 eco-cheque agreement 134425) | CURRENCY | Presented the 2016 text as current; an archived deposit notice lists amending agreement 198967 from 1 June 2026 (printed under the PC 126 heading) | Confirmed up to 31 May 2026; content after that date unknown, as in lk-d1a0d09a |
+| lk-361c2a69, lk-f7c2908a (part-time substitutes and publication, Programme Act 1989 arts. 157–164) | SCOPE | Read the art. 164 presence-registration substitute as any registration; it is only the maintenance and cleaning system of the Programme Act of 26 December 2022, and it lifts only the keeping duties | Scope narrowed; after that fix a re-reviewer found that art. 19 of the Temporary Work Act makes the user company responsible for agency workers, and a second correction added it |
+| lk-6ce41995 (part-time deviation document, art. 160) | EXCEPTIONS | Missed art. 11 of the Flexi-job Act (arts. 160–169 do not apply to variable-schedule flexi-jobs), and later the user-company rule above | Two corrections |
+| lk-62f2468a (public-holiday work, Public Holidays Act arts. 10–12) | SCOPE | Allowed holiday work wherever Sunday work is allowed; art. 4, 4° of the Act of 6 April 1960 bans construction works on public holidays except under art. 5 | Construction-works condition and links added |
+| lk-22741d4b (social documents, royal decree no. 5 art. 4) | EXCEPTIONS | Listed the general and special registers as documents to keep; the 1980 decree exempts Dimona employers and construction works | Exceptions added with links to lk-511c9f9b and lk-738f8d47 |
+| lk-cbb0edbb (scope of the Social Security Act 1969) | EXCEPTIONS | Missed art. 2 § 1 and the 1969 decree's withdrawals (students up to 650 hours, apprentices, other groups) | Exceptions added |
+
+Five of the nine miss another provision of the same or a linked instrument, three miss a later amendment listed in an archived deposit notice, and one stated a scope too broadly. Three more records (lk-5e8a94ca, lk-6d162466, lk-bd81063a) were marked CORRECT for MINOR points only; they were fixed and re-reviewed. Changing lk-6ce41995 made two dependent records (lk-361c2a69, lk-649cc03b) stale, so they had a third pair of blind re-reviews and passed.
 

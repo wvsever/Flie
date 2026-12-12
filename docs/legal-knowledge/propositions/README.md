@@ -201,10 +201,10 @@ Propositions: 6446. P0: 1338, P1: 1674, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-f3301f6f-5024-499a-a2ca-7d4023749638](lk-f3301f6f-5024-499a-a2ca-7d4023749638.json) | A contract between an employer and a student is presumed to be an employment contract | RESEARCH_REVIEWED | ACTIVE |
 | [lk-73b1e560-7bba-4836-b040-ffed7e2669cb](lk-73b1e560-7bba-4836-b040-ffed7e2669cb.json) | A Dimona declaration can be cancelled until the end of the calendar day it concerns | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6d26adcd-7273-442d-bf65-888b24636383](lk-6d26adcd-7273-442d-bf65-888b24636383.json) | A judicial reorganisation plan may not reduce or waive suspended claims arising from work… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107](lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107.json) | A time-tracking system, a presence registration system with data in the RSZ database, or… | PROPOSED | ACTIVE |
+| [lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107](lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107.json) | A time-tracking system, the electronic presence registration for maintenance and/or… | PROPOSED | ACTIVE |
 | [lk-da8edebf-af44-46a8-a617-c79fa71e159c](lk-da8edebf-af44-46a8-a617-c79fa71e159c.json) | Accession to a collective agreement requires consent of all parties and must be written | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ee01f5c4-25f6-466a-92ef-217dbb546a3b](lk-ee01f5c4-25f6-466a-92ef-217dbb546a3b.json) | Act of 18 May 2026 on various labour provisions (arts. 6, 12, 14, 16, 24 and 27)… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-cbb0edbb-19cd-4d64-be28-8eca53a05867](lk-cbb0edbb-19cd-4d64-be28-8eca53a05867.json) | Act of 27 June 1969 applies to employees and employers bound by an employment contract… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-cbb0edbb-19cd-4d64-be28-8eca53a05867](lk-cbb0edbb-19cd-4d64-be28-8eca53a05867.json) | Act of 27 June 1969 applies to employees and employers bound by an employment contract… | PROPOSED | ACTIVE |
 | [lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b](lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b.json) | Act of 3 July 1978 on employment contracts: publication, entry into force and… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e50ef0a4-f890-4ad1-9203-0b23a7e5f669](lk-e50ef0a4-f890-4ad1-9203-0b23a7e5f669.json) | Act of 5 December 1968 on collective labour agreements: publication, entry into force and… | REJECTED | ACTIVE |
 | [lk-cd745702-9340-4061-a658-1e3cbeecacec](lk-cd745702-9340-4061-a658-1e3cbeecacec.json) | Adapted or other work during incapacity does not suspend the contract; an annex may set… | RESEARCH_REVIEWED | ACTIVE |
@@ -302,11 +302,11 @@ Propositions: 6446. P0: 1338, P1: 1674, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-1d9942e7-e8bf-459f-b5a8-f3039adccf37](lk-1d9942e7-e8bf-459f-b5a8-f3039adccf37.json) | Employer owes normal wage when it invokes temporary unemployment without valid ground… | PROPOSED | ACTIVE |
 | [lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde](lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde.json) | Employer posts a dated and signed notice at least seven days before replacing the normal… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-267d0d16-dedc-4950-9b47-60cf7e3e4257](lk-267d0d16-dedc-4950-9b47-60cf7e3e4257.json) | Employer releasing a worker from work during notice must inform him in writing to… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68](lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68.json) | Employer that stops employing insured staff for at least a calendar quarter must notify… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68](lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68.json) | Employer that stops employing insured staff for at least a calendar quarter must notify… | PROPOSED | ACTIVE |
 | [lk-c262bc5d-131c-4f9a-beb4-cc456398b539](lk-c262bc5d-131c-4f9a-beb4-cc456398b539.json) | Employer withholds the employee contribution at each wage payment and pays it to RSZ… | PROPOSED | ACTIVE |
+| [lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5](lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5.json) | Employers (and, for part-time agency workers during the placement, the user company) must… | PROPOSED | ACTIVE |
 | [lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a](lk-93aca0fd-b91d-4ec7-8e90-f3302597f91a.json) | Employers must keep the part-time control documents from the last mandatory entry until… | PROPOSED | ACTIVE |
-| [lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5](lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5.json) | Employers must publish part-time work schedules: keep a copy or extract of the part-time… | PROPOSED | ACTIVE |
-| [lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab](lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab.json) | Employers of part-time workers must keep a document recording every deviation from the… | PROPOSED | ACTIVE |
+| [lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab](lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab.json) | Employers of part-time workers (and, for part-time agency workers during the placement… | PROPOSED | ACTIVE |
 | [lk-36cf8ff6-4247-4299-a506-3d23fee72fc5](lk-36cf8ff6-4247-4299-a506-3d23fee72fc5.json) | Employment contract signed with eID-level electronic signature equals a handwritten paper… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1](lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1.json) | Employment Contracts Act art. 39ter (replaced): EUR 1,800 (base amount, indexed yearly)… | PROPOSED | ACTIVE |
 | [lk-b3824891-1ad6-4824-9c25-b5c417771008](lk-b3824891-1ad6-4824-9c25-b5c417771008.json) | End-of-contract and other art. 21 documents may be sent and stored electronically by… | RESEARCH_REVIEWED | ACTIVE |
@@ -697,12 +697,12 @@ Propositions: 6446. P0: 1338, P1: 1674, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a](lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a.json) | PC 124: one-year recovery period for overtime runs 1 April-31 March, or 1 July-30 June… | PROPOSED | ACTIVE |
 | [lk-88086299-df3e-4dad-bac4-7b5dd048826b](lk-88086299-df3e-4dad-bac4-7b5dd048826b.json) | PC 124: sectoral weekday-training and paid-educational-leave benefits not cumulable with… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9](lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9.json) | PC 124: works carried out by construction undertakings or assimilated to them | RESEARCH_REVIEWED | ACTIVE |
-| [lk-2e2aca63-c412-4f4c-877f-2a95b418d83a](lk-2e2aca63-c412-4f4c-877f-2a95b418d83a.json) | PC 200 (auxiliary joint committee for white-collar workers, including construction office… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2e2aca63-c412-4f4c-877f-2a95b418d83a](lk-2e2aca63-c412-4f4c-877f-2a95b418d83a.json) | PC 200 (auxiliary joint committee for white-collar workers, including construction office… | PROPOSED | ACTIVE |
 | [lk-54f4d192-62c0-4e64-9e57-b16bf1cc398d](lk-54f4d192-62c0-4e64-9e57-b16bf1cc398d.json) | PC 200 construction white-collar sector pension (historical, 2024-2025): from 1 January… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89](lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89.json) | PC 200 construction white-collar sector pension in 2026 (CAO 13 March 2025, 192922, art.… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4](lk-25e0b00a-01a3-4001-b60d-e2f51e5399d4.json) | PC 200 construction white-collar sector pension: the CAO of 8 October 2026 (202739)… | PROPOSED | ACTIVE |
-| [lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14](lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14.json) | PC 200 eco-cheque agreement of 9 June 2016 (134425/CO/200): in force 1 July 2016 for an… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f](lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f.json) | PC 200 eco-cheques (agreement of 9 June 2016, 134425/CO/200): a company may convert them… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14](lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14.json) | PC 200 eco-cheque agreement of 9 June 2016 (134425/CO/200): in force 1 July 2016 for an… | PROPOSED | ACTIVE |
+| [lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f](lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f.json) | PC 200 eco-cheques (agreement of 9 June 2016, 134425/CO/200): a company may convert them… | PROPOSED | ACTIVE |
 | [lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628](lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628.json) | PC 200 eco-cheques (agreement of 9 June 2016, 134425/CO/200): unless the company… | PROPOSED | ACTIVE |
 | [lk-f890a0ca-8581-4808-9127-ba506aff45c4](lk-f890a0ca-8581-4808-9127-ba506aff45c4.json) | Personal scope of the collective agreements act: employees, employers, organisations… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bac26262-b3dd-434a-90a2-6e4653da3fd2](lk-bac26262-b3dd-434a-90a2-6e4653da3fd2.json) | Posting sheet PC 124: ten public holidays (royal decree of 18 April 1974) with… | RESEARCH_REVIEWED | ACTIVE |

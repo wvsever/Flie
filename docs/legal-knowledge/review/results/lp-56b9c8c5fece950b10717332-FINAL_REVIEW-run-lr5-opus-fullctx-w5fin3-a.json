@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-56b9c8c5fece950b10717332",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5fin3-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bc8bff43fdd525078556c1fb5d5fb80cec850e38",
+  "startedAt": "2026-12-12T00:38:57Z",
+  "completedAt": "2026-12-12T00:40:40Z",
+  "assigned": [
+    "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107",
+    "lk-649cc03b-ba49-4e3e-b390-8510ea22bab8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107",
+      "inputSha256": "c0884cd7836f1a1f461f6aa94f3d39935fb081ab7ae252cc0f0823c93cf5b23b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Art. 14bis of the royal decree of 17 June 1994 on the attendance register (attendance-register-royal-decree-1994-06-17, p-35007805349a4f5305501076, inserted by RD of 17 July 1996, in force 1 September 1996) provides that that attendance register can be used as the suitable register of art. 165 of the Programme Act of 22 December 1989 if the employer, by derogation from its art. 12, second paragraph, also enters the start and end of rest periods for part-time workers. The art. 165 condition is correct but does not mention this implementing rule. Not material: the record's condition already requires the breaks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add a limitation or condition note citing art. 14bis of the royal decree of 17 June 1994: the attendance register under that decree can serve as the art. 165 register only if the start and end of rest periods of part-time workers are also entered."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1386ec570b0bed86431693ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0d4c05eddcce966b496d2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16afc7718a07d68bc23f3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c02768f2ab12827b89b4a7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c7c33fffcafa04ef7ab1a00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11de424793a96c35d55ab9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e0a5dd658c4e4aac7e97b76",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a7d96bbf0b5867d464604d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        { "passageId": "p-6c7148898fa1096b613572df", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {
+        "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d": "b53537ba1936df6cae34461ad7f723ccced7c21068118a3a6aed0b875bef3275",
+        "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab": "c15dffe02332123812c8b1822f778650f3ec2e771511cc26ceb203f0f8ed2639"
+      },
+      "unreadSources": [
+        "Act of 5 March 2017 (arts. 61-64, wording of arts. 160, 164, 169 and 171 since 1 October 2017): not archived; Justel annotations relied on",
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989 (special control measures for workers not employed on premises or a fixed site): not archived",
+        "Consolidated Programme Act of 22 December 1989 after 30 December 2022: archive only recorded as updated to that date (annotations show 2024 amendments)"
+      ],
+      "attestation": {
+        "propositionSha256": "c0884cd7836f1a1f461f6aa94f3d39935fb081ab7ae252cc0f0823c93cf5b23b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing part-time workers must keep the art. 160 deviation document unless it uses one of these substitutes; the art. 164, second paragraph, route is limited to the maintenance/cleaning registration of arts. 22-24 of the Programme Act of 26 December 2022, as the corrected record now says.",
+        "blind": true
+      },
+      "notes": "Correction verified: art. 164, second paragraph, is now limited to the art. 24, § 1, first paragraph, maintenance/cleaning presence registration (arts. 22-23 scope and definition checked; art. 48 entry into force by 1 January 2024; art. 47 disapplies the welfare-act construction registration section to those activities), and Checkinatwork is expressly excluded. Flexi-job disapplication checked against art. 11 of the Act of 16 November 2015 (onderafdeling 2 = arts. 160-169, variable schedule, as amended 10 November 2022); no 2025-2026 amendment of arts. 160-171 found in archived programme or flexi-job acts. Quotes match the archived text. One MINOR coverage note."
+    },
+    {
+      "propositionId": "lk-649cc03b-ba49-4e3e-b390-8510ea22bab8",
+      "inputSha256": "b594ba3609a5d46c7e3b5032b90d325624081c9f2e93fe0a4fc1579e03d14820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The first trigger is the absence of entries in the control documents ('Bij ontstentenis van inschrijving in de documenten bedoeld bij de artikelen 160, 162, 163 en 165'). The art. 160 document records deviations from the published schedules (arts. 160-161), so the trigger is a failure to record a deviation (as the FOD WASO restatement also says: 'inschrijving in de controledocumenten van de afwijkingen'), or not using the art. 164 time-tracking system. The title and condition say 'the work is not entered', which could be read as requiring every hour worked under the normal schedule to be entered in the art. 160 document.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Reword the title and first condition: 'deviations from the published schedules are not entered in the documents of arts. 160, 162, 163 and 165, or the art. 164 time-tracking system is not used'."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 11 of the Act of 16 November 2015 (flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df) disapplies onderafdeling 2 (arts. 160-169) of the Programme Act of 22 December 1989 for flexi-job contracts with a variable schedule, so the first trigger's documents are not required for those workers; the publication duties (onderafdeling 1) and the second trigger remain. The record leaves this to its dependency lk-6ce41995 but does not say so itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a limitation: for a flexi-job contract with a variable schedule, arts. 160-169 do not apply (art. 11 of the Act of 16 November 2015), so the first trigger is not established by the absence of an art. 160 document; the second trigger is unaffected. Whether flexi-jobs are allowed in the company's joint committee is not established."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d97cb2941bb2f5199c4cefb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-95ae83724ad7d7243f275b1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d297c1dd06f51a184825ca",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1e0a5dd658c4e4aac7e97b76",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-82d72bc070af6961511bbc8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0715ae2ea2eb8027baabf75",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-112feb6ac0e21ce7c5382e95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b11f553a101f4edecc6b58d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6137ad9309fb4185da7f536e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107": "c0884cd7836f1a1f461f6aa94f3d39935fb081ab7ae252cc0f0823c93cf5b23b",
+        "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab": "c15dffe02332123812c8b1822f778650f3ec2e771511cc26ceb203f0f8ed2639",
+        "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5": "09fa22948dacf17af9793c33ac493c42e0fe8c6743dcd1f6b488950176a31057"
+      },
+      "unreadSources": [
+        "Act of 29 March 2012 (arts. 79-80) and Act of 5 March 2017 (art. 64): not archived; Justel annotations relied on",
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989: not archived",
+        "Consolidated Programme Act of 22 December 1989 after 30 December 2022: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b594ba3609a5d46c7e3b5032b90d325624081c9f2e93fe0a4fc1579e03d14820",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 22ter of the Act of 27 June 1969 and 171 of the Programme Act of 22 December 1989 apply to any Belgian employer of part-time workers, including a construction company.",
+        "blind": true
+      },
+      "notes": "Both alternative triggers, the rebuttal and the in-force annotations (16 April 2012; 1 October 2017) match the archived texts; guidance is labelled as such. No scope, derogation or amendment in the full context reverses the presumption. Two MINOR wording/coverage notes."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.5,
+      "detail": "run once by the orchestrator at bc8bff43fdd525078556c1fb5d5fb80cec850e38 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at bc8bff43fdd525078556c1fb5d5fb80cec850e38 for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 24 }
+}
