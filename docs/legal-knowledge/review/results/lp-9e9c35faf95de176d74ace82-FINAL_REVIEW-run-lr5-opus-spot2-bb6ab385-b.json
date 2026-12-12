@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e9c35faf95de176d74ace82",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-bb6ab385-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:03:42Z",
+  "completedAt": "2026-12-11T22:05:57Z",
+  "assigned": [
+    "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+    "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
+    "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+    "lk-2ea600c0-942b-45ed-8db8-b2770dcc9c5e",
+    "lk-31d9f301-4c14-4917-a7f6-a0544345db0b",
+    "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+    "lk-63cca143-8f82-4f71-9fe3-bd3a731f6dc3",
+    "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+    "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+    "lk-c53a394b-c673-48db-abbd-352eef4d81d3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+      "inputSha256": "da2a96003c4dc1e5a49527cb2e8bbb2eac962c8026fca2481303a258f7f904d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304f2149250b39257009546a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da2a96003c4dc1e5a49527cb2e8bbb2eac962c8026fca2481303a258f7f904d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) agreement limited to ready-mix concrete producers/deliverers; relevant only to PC 124 employers in that activity, as the record states.",
+        "blind": true
+      },
+      "notes": "Every field matches the cited notice entry (199091, amends 080435 of 22/06/2006, scope ready-mix concrete, from 1/4/2026). Art. 26 of the 1968 Act checked in the archive: 15 days after the art. 25 notice. Negative scenario: a PC 124 general contractor not producing or delivering ready-mix concrete is outside scope."
+    },
+    {
+      "propositionId": "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
+      "inputSha256": "673eeb965fd06cee4ecffb47f97d9637a3e023c7984bfa6cc68d1e6865db57a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action also identifies agreement 199078 (amendment of the 2017 purchasing-power annual premium agreement 142983, from 1/1/2026), but the title names only 199077 and the timing only covers 199077. A reader of the title alone would not know the record carries a second, independently amendable agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Either name 199078 in the title and add its timing (indefinite from 1 January 2026), or move 199078 to its own reference record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97c22ac8b0fdcb6374cbc68c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ca40bb0667cdf436a7123d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-693ed3ac2732522e6efd4ae0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "673eeb965fd06cee4ecffb47f97d9637a3e023c7984bfa6cc68d1e6865db57a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 100 residual committee; relevant only to a field-service employer whose manual workers fall under PC 100, not a PC 124 construction employer, as the record states.",
+        "blind": true
+      },
+      "notes": "199077 dates, replacement of 175235, family-undertaking exclusion and validity match the notice; the exclusion is correctly attributed to 199077 only. Negative scenario: PC 124 construction workers are not covered."
+    },
+    {
+      "propositionId": "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+      "inputSha256": "c0af71becf3092de4d28cbc2d17195e826d9693b1d2cff0d0fdaab2524e7f7b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record notes arts. 2.3.24 and 2.3.26 but not art. 2.3.27 (the company must update its transport plan in line with arts. 2.3.23-2.3.26) or art. 2.3.28-2.3.29 (a company that does not send the plan, implement the mandatory actions or send the update within the prescribed term is in default; Brussels Environment sends a registered warning with a term). The deadlines themselves are set by the Government and are not in the archived code. These are part of the same obligation cycle a company would act on.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation: 'Art. 2.3.27 requires the company to update its plan; under art. 2.3.28 failure to send the plan or its update, or to implement the mandatory actions, within the prescribed term is a default, followed by a registered warning (art. 2.3.29). The deadlines are set by Government decree, not archived.' Optionally cite those passages (p-a84a16fd341ad869869cc193, p-e01d3959e834020ceb104eb0, p-e02da8cb6a497d043e2cfaa5)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-268e4e7c606331d718fdd231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1588274c9dfc7eaff091b962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab55cdd9b7b09caa372ba17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39805c3a99a35483090cead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e31cb2e473c6167c8e9559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d37d51281f983ec1ccac5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Government implementing decree fixing the company transport plan forms and deadlines (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c0af71becf3092de4d28cbc2d17195e826d9693b1d2cff0d0fdaab2524e7f7b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels-Region obligation for any legal-person employer with more than 100 workers on one Brussels site; a Belgian construction company with a Brussels office/depot of that size is covered, and its workers can be counted in a client's diagnosis.",
+        "blind": true
+      },
+      "notes": "Arts. 2.3.22-2.3.25 checked against the archived Dutch consolidation; quotes, thresholds (>100 on one site; >10 days a month for third-party workers), joint-plan options, school exemption (ORD 2018-07-23, in force 1/11/2018), advice step (ORD 2024-03-07, in force 1/4/2024) and contact-person duties are correct. Art. 2.3.1 definitions (bedrijf = legal person; site) checked. Negative scenario: a company with 80 workers on its only Brussels site is outside the section."
+    },
+    {
+      "propositionId": "lk-2ea600c0-942b-45ed-8db8-b2770dcc9c5e",
+      "inputSha256": "121b5adbaf94507a3da6699b9394d5ddebddbc7e6cdedadd32e4ff947bb75e18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84e7a997708db3c0f5b5373e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "121b5adbaf94507a3da6699b9394d5ddebddbc7e6cdedadd32e4ff947bb75e18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction agreement on meal vouchers and the end of sector eco-cheques; directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Notice entry matches (199088, repeals 181687 of 26/06/2023, from 1/4/2026, students and flexi-job excluded). Limitation claims checked against the archived agreement pc124-cao-2026-03-19-meal-vouchers: 181687 ends 31 March 2026 with a last grant in May 2026 for 1/4/2025-31/3/2026. Observation: the agreement text excludes flexi-job workers only once flexi-jobs become possible in the sector; immaterial to this notice-level record."
+    },
+    {
+      "propositionId": "lk-31d9f301-4c14-4917-a7f6-a0544345db0b",
+      "inputSha256": "dbbcd270d98a54d11b510eedeef3c1e31a58bc2dc3633b2f067e5b24631d75c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1c2cef976fdd4e8592bfae4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9826725a4a6b2df2609045f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3684be46b33186f3665cc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dbbcd270d98a54d11b510eedeef3c1e31a58bc2dc3633b2f067e5b24631d75c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cross-sector National Labour Council agreement on the guaranteed minimum monthly income; applies to all private-sector employers including construction, subject to its scope.",
+        "blind": true
+      },
+      "notes": "Scope (18+, normal full-time, employment contract), exclusion (18-20-year-old students), subject, amended 020666 of 2/5/1988, validity from 1/4/2026 and registration 198963 match the notice. The boilerplate says 'joint-committee agreement'; the National Labour Council is a paritair orgaan under art. 26, so the 15-day rule still applies. Negative scenario: a 19-year-old on a student contract is excluded."
+    },
+    {
+      "propositionId": "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+      "inputSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-122d9885c548002599a6d196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75072585d51f96525ed93e55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d86f2bfe2c0534cf8c4a1f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PSC 149.01 electricians; relevant only to electrical installation companies under that subcommittee, not PC 124, as the record states.",
+        "blind": true
+      },
+      "notes": "183589 (replaces 173806, indefinite from 1/1/2024) and 183590 (national agreement 2023-2024, 1/1/2023-31/12/2024) match the notice; the 2026 notice entry 199074 replacing 183589 from 1/1/2026 was confirmed in the 2026 source. Negative scenario: a PC 124 general builder is not covered."
+    },
+    {
+      "propositionId": "lk-63cca143-8f82-4f71-9fe3-bd3a731f6dc3",
+      "inputSha256": "3755df95f27f28310c5e85c09a29cb5ff3f904bb616b5e05c05c0edb21913b9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8926815dfd205cebb2487f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b17eb49c051ff9c4e90c8d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ad0e7a32104a9e91a4502c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3755df95f27f28310c5e85c09a29cb5ff3f904bb616b5e05c05c0edb21913b9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Describes the format and publisher of the deposit notice used as a source for construction agreements; no obligation, so applicability is limited to source provenance.",
+        "blind": true
+      },
+      "notes": "Deposit at the FPS Employment registry and availability of texts on the FPS website match the notice header; consistent with art. 25 of the 1968 Act (archived). No actionable obligation."
+    },
+    {
+      "propositionId": "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+      "inputSha256": "59327e5d20e6997933fd51b564d84749289179129dfac34a3b4b9f5396836664",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a7470766299776fe83ff3631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "59327e5d20e6997933fd51b564d84749289179129dfac34a3b4b9f5396836664",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction agreement; relevant to construction employers with workers in unemployment-with-company-supplement schemes.",
+        "blind": true
+      },
+      "notes": "Entry matches (12/10/2023, replaces 181693, 1/1/2025-31/12/2026, 183494). Validity ends within weeks of this review (31/12/2026); the record already flags a successor check. No successor found in the archived 2026 notices."
+    },
+    {
+      "propositionId": "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+      "inputSha256": "bf15e3c906fba65aa198256a730caef96672650353066316b916257efa93015c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception 'Scope excludes undertakings of the metal-processing sector' cites e1, but e1's quote stops before the 'niet van toepassing op' line; likewise the action's 'extending 173795 and 174554' is not in any quoted text (the 'verlenging' lines are in p-10de4f8baeabfc96ab093ef3 but not quoted). The claims are true per the passages, but they are not entailed by the quotations cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Extend e1's quote to include '- niet van toepassing op :\\n- Ondernemingen die tot de sector van de metaalverwerking behoren', and extend e3's quote to start at '- verlenging van overeenkomst nummer 173795 van 21/02/2022\\n- verlenging van overeenkomst nummer 174554 van 16/05/2022'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10de4f8baeabfc96ab093ef3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a374b4baa71645bd9ce41de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bf15e3c906fba65aa198256a730caef96672650353066316b916257efa93015c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 111 bridge and metal-frame assembly; construction-adjacent, relevant only to steel-erection companies under PC 111, as the record states.",
+        "blind": true
+      },
+      "notes": "Agreement facts (183497 national agreement 2023-2024 extending 173795 and 174554, 1/7/2023-31/12/2024; 183498 purchasing-power premium 31/8-31/12/2023; metal-processing excluded) are correct per the passages. Both expired."
+    },
+    {
+      "propositionId": "lk-c53a394b-c673-48db-abbd-352eef4d81d3",
+      "inputSha256": "e7730fc0a339d3f2fe5e3bccc0f64a37c8d371f9ea89114e17e03c6d339092e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10de4f8baeabfc96ab093ef3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e7730fc0a339d3f2fe5e3bccc0f64a37c8d371f9ea89114e17e03c6d339092e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction agreements on the promotion allowance and basic safety training; directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "183495 (implements 072150, replaces 155203, from 1/1/2023) and 183496 (amends 174204 of 12/5/2022, from 15/4/2023) match the notice; the 2026 amendment 199090 of 174204 from 1/4/2026 confirmed in the 2026 notice."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.0,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -27,6 +27,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 1; candidate signals: 5
 
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-7ba42d4895f00703105b50d7`

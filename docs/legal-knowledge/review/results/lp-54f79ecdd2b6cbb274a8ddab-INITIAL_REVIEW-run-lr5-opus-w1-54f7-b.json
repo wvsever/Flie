@@ -1,0 +1,924 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-54f79ecdd2b6cbb274a8ddab",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-54f7-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:06:56Z",
+  "completedAt": "2026-12-11T22:11:05Z",
+  "assigned": [
+    "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+    "lk-0b610e80-943b-4a63-99c8-f0cfd95cb4c8",
+    "lk-0bc81173-def5-421b-a095-a279504447f4",
+    "lk-4f776419-81c0-4918-bfe4-8fea15da2a5e",
+    "lk-884cd71a-91c8-4413-bd5b-62d845624f71",
+    "lk-9414c3b6-9096-44a9-bbfe-e0fe263f151c",
+    "lk-d4d29b2f-406c-4b2e-ba9a-bf93a8af3761",
+    "lk-d8b8d156-fe8d-408f-8d33-b7554df10b6c",
+    "lk-d9e145c3-914c-4fe8-ab90-b2ea4dc446ad",
+    "lk-f616dfe7-51f6-4e5a-a33f-733641d88e9b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+      "inputSha256": "84386da71198c99b170f18c9fe7bfe7e95c28131a580accb0693c91eae34ddd2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record treats the refresher as a one-off condition of art. 13/1, 3° (certificate older than five years after the exam date). It omits VLAREL art. 39/1 (version from 1 January 2026, passage p-75218895d2230b033e383519, text lines 3757-3766), which in 6° obliges the recognised airco-energy expert to follow the refresher with exam every five years, and in its last paragraph makes the refresher a condition for using the recognition by right when the certificate is older than five years after the issue date stated on the certificate (afgiftedatum), a different reference date from the exam date in art. 13/1, 3°. The title 'with a refresher if it is older than five years' therefore understates a recurring condition that decides whether the recognition by right may be used, which is what Flie would track.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add a condition citing art. 39/1, 6°, and its last paragraph: the refresher with exam (at least 6 hours, annex 12, 2°) is due every five years, and the recognition by right may not be used while a certificate older than five years after its issue date lacks a passed refresher. Record both reference dates (exam date in art. 13/1, 3°; issue date on the certificate in art. 39/1) without choosing between them, and either mention or link the other art. 39/1 duties (inspection report to the building operator, data kept at least three years).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The yearly supervision fee (art. 54/1, § 2, 1°, annex 18, B) is an independently amended consequence bundled into a recognition-conditions record; acceptable for the same actor but better linked to a separate fee record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "Keep the fee as a short cross-reference or move it to a separate VLAREL supervision-fee proposition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c68374504d9888f251e54f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ecd8b3f86c39cf703d3649",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24c2252bf52bf39e24ac122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a232e8b40c2c14e9d3dc819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4928544dceeba0615a6167bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966d1b0d196c38925b00da98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02ef6a2b8a220e11af2219d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7f08c3ed3758e785c6f3f9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743f7c4bdc979e7b19b4cbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2368ed913f4ad41ded6ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25a282975625d7921b7f5234",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a50d54d2fddfcefb4c8a905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22dbcad7970e3eeb73072530",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-895d00158733ce28b7a9a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67247f086065dca14690e3ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43c656f01510132aba3e3a4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II art. 5.16.3.3, § 3 (inspection duty and 70 kW threshold) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "84386da71198c99b170f18c9fe7bfe7e95c28131a580accb0693c91eae34ddd2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An HVAC installer employed by a Flemish construction or installation company may act as airco-energy expert; the record is limited to the recognition conditions and does not claim any company is covered.",
+        "blind": true
+      },
+      "notes": "Wording and versions of arts. 6, 13/1, 32 and annex 13 checked against the archived text, including 2027 successors; art. 8 and 39/1 read."
+    },
+    {
+      "propositionId": "lk-0b610e80-943b-4a63-99c8-f0cfd95cb4c8",
+      "inputSha256": "b8728204112366bd44dd091d1ffeda95b3b6c5048fa15a90a3fae1f511b33855",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 56, § 1 says data 'kunnen ... niet gepubliceerd worden' at the holder's request (they may be withheld); the title states flatly that the data 'are not published'. The limitation already draws the right consequence, so this is wording only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'at the holder's request the competent division may leave a recognised person's data off the website'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e94edd49a4a8fa500f0f6fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6610a94e53cb2832426130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c76831eca22b2d101bb75219",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112460de9129c6bb3c5fad0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de2d4314ea4e844ae97d4496",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4039eafd2c4dd2bc7214ccc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ac68192c4242feb91982df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32af783b4909785f1322ab00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b8728204112366bd44dd091d1ffeda95b3b6c5048fa15a90a3fae1f511b33855",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference on where a construction company can look up laboratories and experts it hires; it places no duty on the company.",
+        "blind": true
+      },
+      "notes": "Art. 4, § 1, 43° categories checked against art. 6 (current 11-31 December 2026 version) and the 2027 art. 4 version."
+    },
+    {
+      "propositionId": "lk-0bc81173-def5-421b-a095-a279504447f4",
+      "inputSha256": "fdb636e17a718d1596d5f68de7ade12e1add0ce67f39bf8bc64ab966c683a069",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 6, 7°, a) excludes from the drilling disciplines borings under the Soil Decree, foundation borings (funderingsboringen), drainage, hand borings and horizontal borings that need no permit. This is the main negative scenario for a construction company and is not stated, so a reader could think any foundation drilling needs a recognised drilling company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add a limitation or exception quoting the art. 6, 7°, a) exclusion and listing the disciplines (dewatering, other groundwater abstraction, stability/geotechnical borings, vertical borings, other borings)."
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Quote e7 stops before 'met toepassing van artikel 54, §1, 2°, wegens de schending van een of meer van de algemene of bijzondere gebruikseisen', so 'for breach of use requirements' in the condition is not entailed by the quote.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Extend e7 to the end of art. 8, 2°."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The continuing duties of a recognised drilling company in art. 53/6 (each rig operated or supervised by an experienced person or a trained worker, five-yearly training of staff, reporting to the Databank Ondergrond Vlaanderen) and the yearly supervision fee in annex 18, B (100 euro and 25 euro per additional discipline) are not linked; empty arrays already say this is not exhaustive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Link or create the art. 53/6 proposition and mention the supervision fee."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb9d5afd132f42d06c5b07af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06cb8a8db25aa51358e0f49c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97f81b3139c4262e6cef0788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02ef6a2b8a220e11af2219d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7f08c3ed3758e785c6f3f9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee93d5869b05ba42c4aeac54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a638b41063392e22465d023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8e0d81f68f9bcd790a21191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1e53c1fb8f6c3a9f603c17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff4906aba0bcfe29f3f59ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac782eee8cc7e6de59027777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743f7c4bdc979e7b19b4cbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2368ed913f4ad41ded6ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22dbcad7970e3eeb73072530",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-895d00158733ce28b7a9a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67247f086065dca14690e3ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fdb636e17a718d1596d5f68de7ade12e1add0ce67f39bf8bc64ab966c683a069",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Drilling and dewatering firms are part of construction; the record is limited to recognition conditions of an applicant drilling company.",
+        "blind": true
+      },
+      "notes": "Arts. 25/3, 8, 29 § 4, annex 16 and annex 18 checked; no later version of art. 25/3 or 29 in the archive."
+    },
+    {
+      "propositionId": "lk-4f776419-81c0-4918-bfe4-8fea15da2a5e",
+      "inputSha256": "2c9ef09ae44e75348878aa8c37c007b50f15dc8d12e0f046ada3f0bd984d5631",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says art. 8.5.1, § 7 of the Energy Order was not read, but it is archived (flemish-energy-decree-2010, passage p-8c2cdcb4d7ca3ae3c2a7a52d, version from 8 January 2026): the certificate is valid seven years and is extended by seven years when the refresher is followed at the earliest 24 months before expiry and completed before expiry, with the refresher exam passed. The same version of art. 8.5.1, § 1 also adds category 1°/1 (PV with storage and charge points); whether 'categories 1° to 7°' in art. 50/1 covers 1°/1 is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace the 'not read' limitation with the § 7 timing and note category 1°/1 as an open point.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c0ad90f9c6bf221344a0bca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f989bb8f4641c0d2aa75c63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5a28813f070a88dd137bfbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2c9ef09ae44e75348878aa8c37c007b50f15dc8d12e0f046ada3f0bd984d5631",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers of PV, solar thermal, heat pumps and interior insulation in construction firms may hold this voluntary certificate; the record correctly says it is not a duty on every installer.",
+        "blind": true
+      },
+      "notes": "Art. 50/1 text matches the archived ministerial decree; voluntary basis confirmed in Energy Order art. 8.5.1, § 1."
+    },
+    {
+      "propositionId": "lk-884cd71a-91c8-4413-bd5b-62d845624f71",
+      "inputSha256": "2cecfd78cedd5247c8bcddebe6c96b4c3234b66774c4a40d6bafbd4b0306c5a1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record bundles art. 49 (designation of the certification bodies RESCert and, for category 8°, the VEKA; version from 1 January 2024) with art. 50 (version from 1 January 2019) rules addressed to candidates: training-certificate modules, the category 3° prerequisite, the basic professions for category 6° and the accepted professional experience per category. These are different actors and independently amended provisions; the actor field already names two parties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 49 certification bodies; (b) art. 50, first and second paragraphs, training-certificate modules (with the category 8° derogation); (c) art. 50, third to fifth paragraphs, category prerequisites, basic professions and accepted experience per category, quoting the full experience list. Keep successor edges from this record."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The Energy Order art. 8.5.1, § 1 version from 8 January 2026 adds category 1°/1 (PV with storage and charge points); art. 50's experience list (version from 2019) names no experience for 1°/1 or 4°. The record does not say whether the ministerial decree covers 1°/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a limitation that the experience list has no row for categories 1°/1 and 4° in the archived text, as an open point."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456d5c676ff61eda832eaa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6360c7f32d5c28681fcadee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de27433c1db64ca22208715d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26fb8f571955b6a483e69d28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0ad90f9c6bf221344a0bca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2cecfd78cedd5247c8bcddebe6c96b4c3234b66774c4a40d6bafbd4b0306c5a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction and installation workers seeking the voluntary installer certificate are the addressees of the candidate rules.",
+        "blind": true
+      },
+      "notes": "Arts. 49 and 50 match the archived ministerial decree."
+    },
+    {
+      "propositionId": "lk-9414c3b6-9096-44a9-bbfe-e0fe263f151c",
+      "inputSha256": "531c020037d8d122972f7feee1bf83f5948fec4757c47214de1d81beb149d3bf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "explanation": "Art. 7 is bilingual and both versions are authentic. The Dutch text says the initial-training certificate is issued 'binnen de 20 dagen na voltooiing van de opleiding' (also in the Justel copy), but the French text says 'dans les 20 jours ouvrables de la fin de la formation' (20 working days). The record gives only '20 days' in the title and timing, and the other deadlines of the decree are all working days. A deadline record must not present one reading as the deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "State both readings (Dutch: 20 days; French: 20 working days) with their quotes, mark the deadline as an unresolved language discrepancy, and do not compute a calendar-day deadline from it.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record bundles deadlines and conditions of different actors from five articles: the Institute (exam at least yearly, registration certificate within 10 working days, certificate of success within 20 working days, arts. 3 § 2 and 4), recognised training bodies (initial-training certificate attendance rules, issue deadline and 3-year validity, art. 7; continuing-training certificate, art. 9 § 1) and the content requirement for a continuing-training activity (art. 8 § 1). The actor field names the candidate although most deadlines bind the Institute or the training body.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e7", "e11", "e12"],
+          "proposedCorrection": "Split into: (a) Institute exam organisation and certificate deadlines (arts. 3 § 2, 4); (b) initial-training certificate: attendance, issue deadline (both language readings), 3-year validity and two exam attempts (art. 7); (c) continuing-training activity: minimum 3 hours and certificate on full attendance within 20 working days (arts. 8 § 1, 9 § 1). Name the bound party in each."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "e1 quotes part of the definition of the 2013 ordinance and does not support who the candidate is; several quotes are column-extraction fragments ending mid-word ('betref-').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Cite art. 3 § 1 (persons admitted to the basic exam) for the candidate and quote whole clauses."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-316963e752eb448308563db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f76b1bbfb0d604231478e79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dfc3fd51946eaa1f8a8c9c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cdc3ef80e723c1b20dc955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac447c49f46d5cd9ecf1655d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0460f71c1d11f072990569d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31293cb56a0fcef6f956d237",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c09771de859b43a1d18bf4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-905cd498eaf74c25dfce5462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43211bad58fa1485541da46b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3774d72b41d857155048db51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-722f4645b7e18f86b191fe31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels ordinance of 20 June 2013, arts. 13-16 (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "531c020037d8d122972f7feee1bf83f5948fec4757c47214de1d81beb149d3bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Only relevant to a construction or field-service company whose workers professionally use plant protection products in Brussels; not checked here.",
+        "blind": true
+      },
+      "notes": "French text of art. 7 checked in the Gazette extract; Justel Dutch copy checked for the same wording."
+    },
+    {
+      "propositionId": "lk-d4d29b2f-406c-4b2e-ba9a-bf93a8af3761",
+      "inputSha256": "50a7c5ce231d695c1476fc5db750affe373ef2cc8ea51a9eeaf4707b95d3291e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The decree applies only to central heating appliances mainly used to heat buildings (art. 1) and defines a central heating appliance in art. 2, 9° (current art. 2 version from 11 December 2026). The record does not state this scope, so 'central heating appliance' could be read as any heater.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 1 and art. 2, 9° (boiler with distribution to several rooms), giving a local stove as a non-triggering example."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-613e820b61420953290a7c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3d94733eea2e54e9ea2cb23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "50a7c5ce231d695c1476fc5db750affe373ef2cc8ea51a9eeaf4707b95d3291e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates buildings or site offices with a central heating appliance can be its user; for an installer these are the customer's duties, as the record says.",
+        "blind": true
+      },
+      "notes": "Art. 8 wording checked; no later version in the archive."
+    },
+    {
+      "propositionId": "lk-d8b8d156-fe8d-408f-8d33-b7554df10b6c",
+      "inputSha256": "53dd8451e44fc64883a33bd0b9d890e653d9bde8329f40f2dec3181fa81c0f8a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Three limitations hold detailed field lists of the annex III models read from rendered Gazette images that neither the record nor a reviewer can check against machine-readable text. They are labelled as not claims, but their length invites use as a template.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Shorten them to a pointer to Gazette pp. 88847-88850 with the human-confirmation note, or move them to a separate unvalidated working note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-580a01628236dcd6d98cab42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e40ab377b094355e4707b9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72740ff5281789f63cbe6e3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1ebba03d7c0f35c00e493f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f5340122ad94406b7018ebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8d1be09c7566dd253abf29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4db5ba1e0c0dba5fe9fc1e62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24437e1e456317a01ab919d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f5ca7d2af33a96900233515",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4349d07046d77e070535bf8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd2cbba26142f6e3d57ac11d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d425f682fe97968b7d4c097c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113afdcd2effdedd77c017b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce37a4693381fc86d91078ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e00737f0ee41d8d0d82c3071",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37207c3a7881024fc8f5b439",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex III model forms (Gazette 26 September 2019, pp. 88847-88850): image only, not machine-readable"
+      ],
+      "attestation": {
+        "propositionSha256": "53dd8451e44fc64883a33bd0b9d890e653d9bde8329f40f2dec3181fa81c0f8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers in construction firms who issue cleaning or combustion certificates or inspection reports are bound by the validity rule of art. 15, § 5.",
+        "blind": true
+      },
+      "notes": "Art. 15 §§ 5-7 version from 1 July 2024 checked; no later version in the archive. Explanatory note correctly labelled as not law."
+    },
+    {
+      "propositionId": "lk-d9e145c3-914c-4fe8-ab90-b2ea4dc446ad",
+      "inputSha256": "b773627ad8ab1eacb7a1e93d2d7c0e2293bb2ce4d6e9208efe662e14afff48a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Annex I, chapter II says in the passive that electronic measuring equipment 'wordt ... door de fabrikant of invoerder nagekeken en geijkt'; it does not say the technician must have it checked. The action attributes this to the technician ('has electronic equipment checked'), while the limitation says the calibration duty falls on the manufacturer or importer. Similarly the design requirements ('worden zo ontworpen') bind the devices, not the technician.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Rephrase: the technician uses only devices meeting the specifications, keeps them in good order, checks and zeroes them before each measurement and shows devices and certificate on request; electronic equipment is checked and calibrated at least every two years by the manufacturer or importer (passive in the text, obliged party not named)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce8d7856126ffff1431b59b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c253d8e660cc2b3a493dfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b1ebba03d7c0f35c00e493f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1768a981f56d7b4162ca6d6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4d97d15bd035a72b5d970f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fecdf90e5ea11102de39a6b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["NBN EN 50379-1 (standard, not archived)"],
+      "attestation": {
+        "propositionSha256": "b773627ad8ab1eacb7a1e93d2d7c0e2293bb2ce4d6e9208efe662e14afff48a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognised heating technicians employed by installation companies use these analysers during maintenance.",
+        "blind": true
+      },
+      "notes": "Annex I version from 1 October 2019; no later version in the archive."
+    },
+    {
+      "propositionId": "lk-f616dfe7-51f6-4e5a-a33f-733641d88e9b",
+      "inputSha256": "27117ab2af61a4d1e63ed8097b843ebc1d68d5c6fa3293ad95035d8d660e1c00",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 4, § 2, 1° requires 'steeds voldoende lage druk ... voor een vlotte afvoer' and, for natural draught, 'een druk van minstens -5 Pa'. The record renders this as 'draught of at least -5 Pa' / 'draught min. -5 Pa'. Read as a number, 'at least -5 Pa' includes 0 Pa or positive pressure, which contradicts the required low pressure; the purpose of the sentence indicates an underpressure of at least 5 Pa (a flue pressure of -5 Pa or lower). This is a threshold record and the limitations invite a Flie form to compare entered values with it, so the comparison direction matters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Quote the literal wording 'een druk van minstens -5 Pa', state that in context it means an underpressure (draught) of at least 5 Pa, that is a measured flue pressure of -5 Pa or lower, flag this as the reading of the text rather than its literal arithmetic, and do not implement a '>= -5 Pa' comparison.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 4 is a deeming definition ('wordt geacht') addressed to no one; presenting the technician as actor is an inference from the maintenance and certificate provisions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Make the actor 'none (definition of good and safe working order)' and name the technician and user only as users of the definition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3d94733eea2e54e9ea2cb23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3574c89d072026b89fddfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-710f9ce088fbe0488e3d5d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-270d7e5e132af13c62853f59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8765eaa4f2818f1a69373fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c253d8e660cc2b3a493dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1ebba03d7c0f35c00e493f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f5340122ad94406b7018ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Code of good practice standards referred to by art. 2, 25° (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "27117ab2af61a4d1e63ed8097b843ebc1d68d5c6fa3293ad95035d8d660e1c00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating technicians in installation companies assess liquid-fuel appliances against these values during maintenance.",
+        "blind": true
+      },
+      "notes": "Table values, ventilation values and annex II reference checked against art. 4 (version from 1 October 2019)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

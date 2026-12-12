@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ad694e91167fe799d097b828",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p00-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:40:52Z",
+  "completedAt": "2026-12-11T22:43:01Z",
+  "assigned": [
+    "lk-2aac1156-e69c-45af-b1bc-4f62f3c7cfce",
+    "lk-c51b2965-6a0b-4883-a8c7-72f4e4777864",
+    "lk-17304a14-eb60-4553-a00a-3ab63deb3822",
+    "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+    "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+    "lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5",
+    "lk-7935ebef-444b-4410-8d6b-f4875e9213c6",
+    "lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2",
+    "lk-94810186-055a-4d8a-a7c7-746f658d6a32",
+    "lk-cf94bf78-dc99-4186-9dc2-42884293a717"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2aac1156-e69c-45af-b1bc-4f62f3c7cfce",
+      "inputSha256": "919b4fbce1355d9bc198b05d3ff44e80e9c751495b3b0e54c674c5a7c16165c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the royal decree designating light work was not found in the repository and that whether construction work can qualify is doubtful. The decree is archived (light-work-royal-decree-2026-04-19, RD of 19 April 2026, published 4 May 2026, Justel 'Inwerkingtreding: 14 mei 2026'). Its art. 1 § 1 defines light work as 'niet-industriele arbeid van lichte aard' limited to a closed list (reception/cloakroom help, shelf stocking, retail sales assistant, logistics activities, light cleaning, light organisational tasks in care) that need no specific training and are not performed with or on mechanical work equipment; § 2 adds that they may not harm safety, health, development or schooling. Site construction work is therefore outside the derogation; only listed tasks such as logistics or light cleaning without machines could qualify. Before 14 May 2026 no work was designated, so the derogation could not be used. The consolidated Labour Act is also archived (labour-act-1971, art. 7.15 with annotation 'Ingevoegd bij W 2025-12-18/06, art. 122; Inwerkingtreding: 09-01-2026'), which confirms the wording and the 9 January 2026 date the record calls unverified. The operative claims stay correct, so this is an edit, not a material error.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing light-work-royal-decree-2026-04-19 art. 1 (closed list of non-industrial light tasks, no mechanical work equipment, no harm to safety, health, development or schooling; in force 14 May 2026). Replace the 'royal decree not found' and 'construction doubtful' limitations by: construction site work is not on the list. Cite labour-act-1971 art. 7.15 for the consolidated wording and the 9 January 2026 entry into force.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-061a7dba723a7892c0049455",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61e3ead0b2b9e15a5ae5469e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a75b24105c572df84faf1043",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0b89f0149efe48f6ae5f0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5e3e915cc623baad2d5f707",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-accc52ffb5293a03bfac7c3a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Codex welfare at work book X title 3 (young workers)"],
+      "attestation": {
+        "propositionSha256": "919b4fbce1355d9bc198b05d3ff44e80e9c751495b3b0e54c674c5a7c16165c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal Labour Act rule binding on any employer, including a construction company, that has a 15-year-old in full-time compulsory education do light work.",
+        "blind": true
+      },
+      "notes": "Art. 7.15 wording matches the archived Act and the consolidated Labour Act. The light-work royal decree is archived and excludes construction site work (MINOR)."
+    },
+    {
+      "propositionId": "lk-c51b2965-6a0b-4883-a8c7-72f4e4777864",
+      "inputSha256": "310272f75f1269c93252cdbb38b0bad0b7a5331ee7dd7196c7d23736f015464b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the social-security side (royal decree of 28 November 1969, art. 19bis) was not read. It is archived (rsz-royal-decree-1969), and art. 19bis § 2, 5° already reads that the employer contribution 'mag ten hoogste 8,91 euro per maaltijdcheque bedragen', footnote KB 2025-11-10/01 in force 1 January 2026. So the parallel change was made. Also, the Justel page of the Income Tax Code (income-tax-code-1992) lists a later 'Wet van 23-09-2026 gepubliceerd op 07-10-2026' that amends art. 53 again. That act is not archived, so whether art. 53, 14° changed again is unknown and should be recorded as a limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Replace the 'not read' limitation by: RD 28 November 1969 art. 19bis § 2, 5° (rsz-royal-decree-1969) sets the same EUR 8.91 ceiling from 1 January 2026 (KB 10 November 2025). Add: an Act of 23 September 2026 (published 7 October 2026) amends ITC art. 53; not archived, so the current art. 53, 14° wording is unverified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc710fa268707803f4dfccf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51997a248d0a861b387b1e58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9728c7f5af28da2cfdb1fac9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424762d470c076fd307c328c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ad9cad82aa1a2a3da7b084",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992 arts. 38/1 and 53 consolidated text",
+        "Act of 23 September 2026 amending ITC art. 53"
+      ],
+      "attestation": {
+        "propositionSha256": "310272f75f1269c93252cdbb38b0bad0b7a5331ee7dd7196c7d23736f015464b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal income-tax amendment applying to any employer, including a construction company, that grants electronic meal vouchers from 1 January 2026.",
+        "blind": true
+      },
+      "notes": "Arts. 111-113 verified. ITC arts. 38/1 and 53 are not archived; the record limits its claims correctly. The social-security side is archived (MINOR)."
+    },
+    {
+      "propositionId": "lk-17304a14-eb60-4553-a00a-3ab63deb3822",
+      "inputSha256": "9228e605d84b482f6a814c90e51857f209be88a2e35defe35113e35b3bfd3bbf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor reads 'employers of workers other than white-collar workers ..., e.g. employers of manual workers'. Art. 2ter (same instrument, passage p-f1fa640e9528b2542b5f049e) treats a flexi-job worker as a hoofdarbeider for the whole Act, so a manual flexi-job worker falls in the art. 18 § 1 exclusion and art. 21. Art. 23 also lets the King grant some industries derogations from art. 18 on a joint committee's proposal. Neither is mentioned. The core financing rule for ordinary manual workers is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to exceptions: flexi-job workers are treated as hoofdarbeiders (art. 2ter) and so are excluded from art. 18 § 1. Add to limitations: art. 23 allows royal-decree derogations from art. 18 for some industries; whether any covers construction was not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fbf832bc071a218a617506dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee590dbec949f5451d6fd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74582756d59661f5b26cf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d156190044495989f6b7546f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cdeada9c0b69d8bc7c95f07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9228e605d84b482f6a814c90e51857f209be88a2e35defe35113e35b3bfd3bbf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal coordinated annual holidays laws apply to employees and employers under the employee social security scheme, including construction companies and their manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 18 § 1 and art. 21 verified, as is the § 3 10% rate (W 2026-02-11). The flexi-job art. 2ter exclusion is not stated (MINOR)."
+    },
+    {
+      "propositionId": "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+      "inputSha256": "9b350e4fc18e24587098254a5e4a1c2b8629df8c84a277867f73214a4b435179",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c283cdc0063b1fcf42f9577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d221035e1c5fdc54647b372",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79149387101701d4544feb11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9b350e4fc18e24587098254a5e4a1c2b8629df8c84a277867f73214a4b435179",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal coordinated annual holidays laws apply to employees and employers under the employee social security scheme, including construction companies and their manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 2 verified. Art. 1 scope (in context) excludes only manual workers taken out under the 1969 Act and categories with another legal holiday scheme; this does not affect a construction company."
+    },
+    {
+      "propositionId": "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+      "inputSha256": "42980f46c2c97217940418d83de8149f1a0d690cba6538e63a02423b2082370c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-936e0c5bb5e3dd7f9fde7d2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "42980f46c2c97217940418d83de8149f1a0d690cba6538e63a02423b2082370c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal coordinated annual holidays laws apply to employees and employers under the employee social security scheme, including construction companies and their manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 9 § 1 verified. RD 1967 art. 14 checked: 15.38%."
+    },
+    {
+      "propositionId": "lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5",
+      "inputSha256": "737fd7bc749d55d09c60b541d7281b5f5da0642e882c236cdd5f51790a81b63b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f74582756d59661f5b26cf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d156190044495989f6b7546f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cdeada9c0b69d8bc7c95f07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "737fd7bc749d55d09c60b541d7281b5f5da0642e882c236cdd5f51790a81b63b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal coordinated annual holidays laws apply to employees and employers under the employee social security scheme, including construction companies and their manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 21 verified. Art. 2ter also brings flexi-job workers under it (INFO only)."
+    },
+    {
+      "propositionId": "lk-7935ebef-444b-4410-8d6b-f4875e9213c6",
+      "inputSha256": "11bd0e8dafdf87de0420f4dc13d37ad39add873314222389ec2a29db477c0356",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1fa640e9528b2542b5f049e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb49f6570902d07fba1f17bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d71eed1e0a64c3d695d67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd340a8e769e47b16d5a57e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bfdf5154124abaf07759d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a22b2add1fc955db05fc77f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "11bd0e8dafdf87de0420f4dc13d37ad39add873314222389ec2a29db477c0356",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal coordinated annual holidays laws apply to employees and employers under the employee social security scheme, including construction companies and their manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 3 verified. Guidance is labelled as guidance, and the RD 1967 art. 35 conversion is recorded."
+    },
+    {
+      "propositionId": "lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2",
+      "inputSha256": "44e45483d2a1820d7260f7c91db2d985796128956bf22b22a22660c2953c02f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f8ecbcefe86d33fed61fba10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5ba60d7d03478dd87bfd251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "44e45483d2a1820d7260f7c91db2d985796128956bf22b22a22660c2953c02f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal coordinated annual holidays laws apply to employees and employers under the employee social security scheme, including construction companies and their manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 46bis first paragraph and its interruption rule verified. The 2008 substitution annotation is in force from 1 January 2010."
+    },
+    {
+      "propositionId": "lk-94810186-055a-4d8a-a7c7-746f658d6a32",
+      "inputSha256": "97922d05eccac0dddc60fa67b4f1383500ace90b6df29bc715037f7725e9428d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-854a518a695a7dc0d9d63e83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-236b7dc551bd03967a8ef356",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-117e1743ebdb58517a591beb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b2555e2867fd05ad9698a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf85679bcf39073977dd561e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ab24d4b209466e0e18d27b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree exercising art. 65 § 2 for the construction subsistence fund"
+      ],
+      "attestation": {
+        "propositionSha256": "97922d05eccac0dddc60fa67b4f1383500ace90b6df29bc715037f7725e9428d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal coordinated annual holidays laws apply to employees and employers under the employee social security scheme, including construction companies and their manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 65 § 2 and decree-law 1944 art. 3 § 2 c) verified. The § 2 d) general reductions and the § 3 power to reduce do not alter the claims."
+    },
+    {
+      "propositionId": "lk-cf94bf78-dc99-4186-9dc2-42884293a717",
+      "inputSha256": "860166cd936122a4803342cff8f54cd5a0ade8c59f818fb5af7d6cd5a797281f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The binding conditions are in the archived royal decree of 30 March 1967, art. 3bis § 1 (annual-holidays-royal-decree-1967). They are cumulative: (1) a start or resumption of activity, where a start lasts until the worker has had 4 weeks of holiday and a start or resumption runs to the end of the following year; (2) at least three months of work or assimilated interruption, continuous or not, in the same calendar year; (3) the ordinary holiday days of art. 3 must be used up. The record states the three-month period and the 4-week result only as FOD WASO guidance, and does not state condition (3). It refers instead to a separate art. 3bis proposition. Because the action reads 'may claim one week per three months', a payroll user could grant supplementary days before ordinary days are exhausted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Add a condition citing RD 30 March 1967 art. 3bis § 1, 1° to 3° (cumulative), including the exhaustion of the art. 3 holiday days, or link the art. 3bis proposition as a DEPENDS_ON edge and bind its digest.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-579c11f2245f20510339a5fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbf832bc071a218a617506dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43dfaf5965ebda9f0d42810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd340a8e769e47b16d5a57e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bfdf5154124abaf07759d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a22b2add1fc955db05fc77f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "860166cd936122a4803342cff8f54cd5a0ade8c59f818fb5af7d6cd5a797281f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal coordinated annual holidays laws apply to employees and employers under the employee social security scheme, including construction companies and their manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 17bis verified. RD art. 3bis § 1 cumulative conditions, including exhaustion of ordinary days, are not stated (MINOR)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

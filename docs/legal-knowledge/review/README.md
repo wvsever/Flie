@@ -14,6 +14,7 @@ Turn the authored propositions into consistent, versioned, independently reviewe
 | LR2 | [Schema and graph](schema-and-graph.md) | Compatible schema migration, version-bound attestations and typed relationships |
 | LR3 | [Orchestration](orchestration.md) | Deterministic packages, exclusive claims, results and quality dashboard |
 | LR4 | [Implementation plan](implementation-plan.md) | Stratified 100-proposition pilot, measurable gates and backlog rollout |
+| LR6 | [Remote execution](remote-execution.md) | Factory operations for sessions that only have GitHub access, through request files and GitHub Actions ([agent instructions](remote/agent-instructions.md), [ADR 0060](../../adr/0060-remote-factory-execution.md)) |
 
 Follow the ordered tickets in the implementation plan. **Owner-directed stabilization priority (11 December 2026):** prioritize factory readiness of existing propositions over proposition growth. Suspend routine expansion; create a new proposition only to close a verified legal coverage gap, including an independently verified missing atomic claim that cannot be represented correctly by an existing record. Preserve historical records and any necessary successor chains. Read [AGENTS.md](../../../AGENTS.md), the [existing research workflow](../README.md#from-candidate-signals-to-reviewed-research-propositions), [schema](../proposition.schema.json) and [compliance engine ADR](../../adr/0025-compliance-engine.md) before implementation.
 
@@ -34,6 +35,12 @@ Follow the ordered tickets in the implementation plan. **Owner-directed stabiliz
 - Do not claim completion from JSON counts alone. Record exact commit, source snapshot, checks, evidence coverage, known gaps and review findings.
 
 ## Follow-up findings
+
+- [Full-context re-review of factory-ready P0 records](fullctx-rereview-2026-12-11.md): all 738 PC 124 and withholding P0 records in seven waves; 56 (7.6%) had a MAJOR, all corrected and re-reviewed. The other 503 factory-ready P0 records follow from wave 8.
+
+- [Second spot-check of already-passed packages, 11 December 2026](passed-spot-check-2-2026-12-11.md): 3 of 184 more factory-ready records had a MAJOR defect (7 of 249, 2.8%, over both rounds, all P0); corrected and re-reviewed.
+
+- [Spot-check of already-passed packages, 11 December 2026](passed-spot-check-2026-12-11.md): 4 of 65 factory-ready records had a MAJOR defect; corrected and re-reviewed.
 
 - [Seven-record independent follow-up](independent-followup-2026-12-11.md): five additional corrections and two reconciled with the more recent main versions; final review pending.
 

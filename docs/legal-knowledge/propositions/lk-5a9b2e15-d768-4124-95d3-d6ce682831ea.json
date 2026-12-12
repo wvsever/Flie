@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
   "kind": "deadline",
-  "title": "Incapacity: inform the employer immediately and submit a medical certificate within two working days if required; two certificate-free first days a year",
+  "title": "Incapacity: inform the employer immediately and submit a medical certificate within two working days if required; two certificate-free first days a year, but not during annual holiday",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -115,6 +115,76 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(3)<W 2025-12-19/20, art. 33, 118; Inwerkingtreding : 01-01-2026>"
+    },
+    {
+      "id": "e12",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Behoudens in geval van overmacht zendt de werknemer het geneeskundig getuigschrift op of geeft hij het af op de onderneming"
+    },
+    {
+      "id": "e13",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2400fd446a6de41f5c360b48",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In voorkomend geval deelt hij de werkgever onmiddellijk mee op welk adres hij zal verblijven tijdens deze eerste dag van arbeidsongeschiktheid, tenzij dit adres overeenstemt met zijn gewoonlijke verblijfplaats die bij de werkgever gekend is."
+    },
+    {
+      "id": "e14",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d9f49dd33ecdedb93741bc29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer een arbeidsongeschiktheid wegens ziekte of ongeval zich voordoet tijdens een periode van jaarlijkse vakantie, brengt de werknemer zijn werkgever onmiddellijk op de hoogte van zijn verblijfsadres indien hij zich niet op zijn thuisadres bevindt"
+    },
+    {
+      "id": "e15",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d9f49dd33ecdedb93741bc29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "steeds een geneeskundig getuigschrift voor aan de werkgever"
+    },
+    {
+      "id": "e16",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d9f49dd33ecdedb93741bc29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval van overmacht maakt de werknemer het geneeskundig getuigschrift over binnen een redelijke termijn."
+    },
+    {
+      "id": "e17",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d9f49dd33ecdedb93741bc29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij W 2023-07-17/08, art. 2, 114; Inwerkingtreding : 01-01-2024>"
+    },
+    {
+      "id": "e18",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-8def1398d6ac545da0060126",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet de huisarbeider, bij arbeidsongeschiktheid ingevolge ziekte of ongeval en behoudens geval van overmacht"
     }
   ],
   "actor": {
@@ -133,14 +203,22 @@
   ],
   "exceptions": [
     {
-      "text": "Twice per calendar year no certificate for the first day of incapacity (undertakings under 50 workers may derogate by agreement or work rules).",
-      "evidenceIds": ["e3", "e4", "e8"]
+      "text": "Twice per calendar year no certificate for the first day of incapacity (undertakings under 50 workers may derogate by agreement or work rules); when using it, the worker immediately tells the employer the address where he stays that day unless it is his usual residence known to the employer.",
+      "evidenceIds": ["e3", "e4", "e8", "e13"]
+    },
+    {
+      "text": "Not during annual holiday (art. 31/2, from 1 January 2024): when incapacity occurs during a period of annual holiday, the worker always presents a medical certificate, whether or not an agreement, work rules or the employer require it, and the first-day exemption does not apply; he immediately reports his stay address if not at home; under force majeure the certificate follows within a reasonable time. Pay and the request to keep holiday days are covered by lk-743f70c5-4d32-4360-8d6f-678420f71758.",
+      "evidenceIds": ["e14", "e15", "e16", "e17"]
+    },
+    {
+      "text": "Homeworkers follow art. 119.9 instead (certificate always due within two working days; covered by lk-41b4413e-b2e0-4eb6-988c-dd250bb86702).",
+      "evidenceIds": ["e18"]
     }
   ],
   "timing": [
     {
-      "text": "Certificate within two working days from the incapacity or the request, unless an agreement or work rules set another term.",
-      "evidenceIds": ["e2"]
+      "text": "Save force majeure, certificate within two working days from the incapacity or the request, unless an agreement or work rules set another term.",
+      "evidenceIds": ["e2", "e12"]
     },
     {
       "text": "The word 'tweemaal' (twice) in § 2/1 carries amendment marker 3: Act of 19 December 2025, art. 33, in force 1 January 2026 per the archived footnote.",
@@ -158,18 +236,11 @@
     "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
     "For Flie: record the fact and dates of a certificate only; never medical content.",
     "No executable rule; empty collections do not imply absence.",
-    "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (the number 'twice', the four-hour window between 7:00 and 20:00, the duty to receive the control doctor) and added the entry-into-force date of the 'twice' wording from the footnote in neighbouring passage p-9f8478b4d71842e23bc0c19b. The number that applied before 1 January 2026 is not in the archive."
+    "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (the number 'twice', the four-hour window between 7:00 and 20:00, the duty to receive the control doctor) and added the entry-into-force date of the 'twice' wording from the footnote in neighbouring passage p-9f8478b4d71842e23bc0c19b. The number that applied before 1 January 2026 is not in the archive.",
+    "LR5 improvement 2026-12-11: added the art. 31/2 derogation for incapacity during annual holiday (passage p-d9f49dd33ecdedb93741bc29, in force 1 January 2024) and the art. 119.9 homeworker rule as exceptions, and the title now says the first-day exemption does not apply during holiday. The matching EXCEPTION_TO edges belong on lk-743f70c5-4d32-4360-8d6f-678420f71758 and lk-41b4413e-b2e0-4eb6-988c-dd250bb86702, which this session may not edit; no edge was added here because its direction would be wrong.",
+    "LR5 improvement 2026-12-11: added the address notice that goes with the first-day exemption (§ 2/1) and the force-majeure qualifier on the two-working-day term."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "823749dae936819714ee6e76d5fa73d5ef02775a92b31f924b83c403b479c5b8",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 31 (both passages) was read and supports the immediate notice, the two working days for the certificate, the two certificate-free first days from 1 January 2026 with the derogation for undertakings under 50 workers, the control doctor and the loss of guaranteed wage. It applies to any employer recording sickness absences; not legal advice."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

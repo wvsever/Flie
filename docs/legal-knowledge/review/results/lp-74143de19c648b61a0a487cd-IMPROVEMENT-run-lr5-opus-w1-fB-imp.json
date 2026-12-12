@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-74143de19c648b61a0a487cd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-fB-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a0b53ad1b1cd56c04dd5e0d404d22db508132099",
+  "startedAt": "2026-12-11T22:33:45Z",
+  "completedAt": "2026-12-11T22:36:13Z",
+  "assigned": ["lk-941b97a1-6e39-4b4c-9230-c37c1956ac07"],
+  "items": [
+    {
+      "propositionId": "lk-941b97a1-6e39-4b4c-9230-c37c1956ac07",
+      "inputSha256": "eef0669fd4c9ecb0da1346d58b9e7fd35e58f5af855187b4d45595ad7de60480",
+      "outputSha256": "091d64df3d90c603dba3cb513de6f96ea40f72b2c07f8e7c31c18f51cc6d14ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w1-finB-a] Art. 33, § 2 VLAREL (wording from 1 January 2011, passage p-1f4fd8383f69e5caead85efd, in the same chapter 8 on use requirements) provides that the requirements on the use of equipment and material do not apply to service providers established in another EEA member state or in another Belgian region, if the good quality of the tasks is not endangered. Art. 40, first subparagraph, 1° and 2° and annex 6 are precisely such equipment/material requirements. The record has an empty exceptions array and its title states the equipment duty without this derogation, so it overstates scope for Walloon, Brussels or other EEA technicians working in Flanders, a realistic case for construction companies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add an exception citing art. 33, § 2 (p-1f4fd8383f69e5caead85efd): the equipment and material requirements (here art. 40, 1° and 2°, and annex 6) do not apply to service providers established in another EEA member state or another Belgian region, provided the good quality of the tasks is not endangered; note that who judges that proviso is not stated. Add a matching not-triggered scenario and qualify the title ('subject to art. 33, § 2').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against the archived text: art. 33, § 2 (only wording, from 1 January 2011, line 616) exempts service providers established in another EEA member state or another Belgian region from the requirements on the use of equipment and material, if the good quality of the tasks is not compromised. Quoted as e9 and added as an exception covering art. 40, 1° and 2°, and annex 6; title qualified; excluded scenario added to the negative-scenario limitation; who judges the proviso is stated as not said.",
+          "resolutionEvidence": ["p-1f4fd8383f69e5caead85efd", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w1-finB-b] VLAREL art. 33, § 2 (in force from 1 January 2011, Chapter 8 'Gebruikseisen', general provisions; passage p-1f4fd8383f69e5caead85efd, source line 617) provides that 'De eisen die gesteld worden aan het gebruik van uitrusting en materiaal zijn niet van toepassing op dienstverrichters die gevestigd zijn in een andere lidstaat van de Europese Economische Ruimte of in een ander gewest in België, als de goede kwaliteit van de uit te voeren taken daardoor niet in het gedrang wordt gebracht.' Art. 40, first subparagraph, 1° and 2° and annex 6 are special use requirements on equipment and material, so this derogation applies directly to them. The record has an empty exceptions array, an unqualified title and a negative scenario that does not mention it, so it overstates the duty for a recognised technician established in Wallonia, Brussels or another EEA state.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add an exception citing art. 33, § 2 (passage p-1f4fd8383f69e5caead85efd): the equipment and material requirements of art. 40, 1° and 2° and annex 6 do not apply to a service provider established in another EEA member state or another Belgian region, provided the good quality of the tasks is not compromised; state that who judges that proviso is not said. Qualify the title ('subject to art. 33, § 2') and add the excluded scenario to the negative-scenario limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against the archived text: art. 33, § 2 (only wording, from 1 January 2011, line 616) exempts service providers established in another EEA member state or another Belgian region from the requirements on the use of equipment and material, if the good quality of the tasks is not compromised. Quoted as e9 and added as an exception covering art. 40, 1° and 2°, and annex 6; title qualified; excluded scenario added to the negative-scenario limitation; who judges the proviso is stated as not said.",
+          "resolutionEvidence": ["p-1f4fd8383f69e5caead85efd", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46b3e575b85bf330373e3693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af7dd40d0e5faf6aaef94a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed0c7883cb3b61c89f0314b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c806afa56d0711e6caf0ebb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8d06b1064da24d23e6db8b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-555a01a92d9021555760ea19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0349e7e666dd78e636e4e654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1c217b5235e790957a9802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c0fe062280f40d25a164fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f4fd8383f69e5caead85efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb4a33de1209b7572b17229a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of VLAREL (only the archived Codex consolidation was read)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: art. 33, § 2 derogation quoted (e9) as an exception, title qualified, excluded scenario added; review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 12
+  }
+}

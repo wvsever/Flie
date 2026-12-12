@@ -2,7 +2,7 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1ad2ed651a98649ae31baa15`
+Batch identity: `rb-3e286ed771fed940b6fb49c2`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
@@ -219,12 +219,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-95235df0600ea4e27abc3a82`
 - `p-104114bcdde7882455f16206`
 
-## rq-56288d8dc20db8bd82a412e32b2dd14b
+## rq-c7a1f25017aca80773d1f2ff0bd4432f
 
 - Source: [flemish-housing-code-government-decree-2021](../generated/sources/flemish-housing-code-government-decree-2021.md)
 - Archived SHA-256: `01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 10
+- Passages: 17; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
@@ -235,6 +235,16 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-3931100bbdfe51becc98bb97`
 - `p-3d6b0d509f8696a2e42d3185`
 - `p-8541a0f9732c46842ada4b44`
+- `p-0fbb666eb519ff3babbdb954`
+- `p-26c3ef94385289e95e43cd1d`
+- `p-7bb16b247849344b3313b855`
+- `p-a4cc9dfdafaf527f16895857`
+- `p-afa87ac9fe2f430409735839`
+- `p-e8334ffdc94415d5068a1ee6`
+- `p-e15a3167a8a4cf03a8d08903`
+- `p-c1c756dc3833c0b2ff730980`
+- `p-1e25b1dde91b75dbd69b598d`
+- `p-d51c740e39bf3bcd35f926e7`
 
 ## rq-b3242c6e8a873577f38d3caecd8b18dd
 

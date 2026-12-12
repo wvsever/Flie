@@ -1,0 +1,586 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5500814662baeb4136f54336",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p07-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:44:20Z",
+  "completedAt": "2026-12-11T22:46:19Z",
+  "assigned": [
+    "lk-e9e2edd6-2348-40be-80e8-20c20f4fed19",
+    "lk-f4103216-c5dc-43c5-94a2-ad609f9d6423",
+    "lk-f890a0ca-8581-4808-9127-ba506aff45c4",
+    "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd",
+    "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73",
+    "lk-738f8d47-b135-4a65-ba46-42fbef72f6c0",
+    "lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e9e2edd6-2348-40be-80e8-20c20f4fed19",
+      "inputSha256": "a16bbe47a14c7028263a8ee75c327b98f55a58c45652d18987328ec85c7299d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfc5ba70d9236c2d317a7fe8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70eb1d9c62e2200d41a2baf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3db4a46db79635f21cedba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0515610c7e946541a576bd85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a16bbe47a14c7028263a8ee75c327b98f55a58c45652d18987328ec85c7299d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 5 December 1968 applies to private-sector employers and employees, which includes a Belgian construction company and its workers (art. 2), so the rule reaches PC 124 employers.",
+        "blind": true
+      },
+      "notes": "Art. 15 read whole with arts. 13, 14, 16, 17, 18 and 19; modality (may terminate unless the agreement provides otherwise), partial-termination limit, written form on pain of nullity and deposit under art. 18 all match. No other provision of the Act found that changes the rule; consolidation date limit disclosed."
+    },
+    {
+      "propositionId": "lk-f4103216-c5dc-43c5-94a2-ad609f9d6423",
+      "inputSha256": "6247c9acc73f58a13d6faa1e9aa284496d22f297c37ed186595f9abc8c024c7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c6444b488166fbcc6140a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-920f95048c6992602c4a3b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f84901b25f47bcff4ec264d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6247c9acc73f58a13d6faa1e9aa284496d22f297c37ed186595f9abc8c024c7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 5 December 1968 applies to private-sector employers and employees, which includes a Belgian construction company and its workers (art. 2), so the rule reaches PC 124 employers.",
+        "blind": true
+      },
+      "notes": "Art. 51 read whole; the nine ranks and the sub-order of 2 and 3 are reproduced correctly, including rank 5 below the written individual agreement. No amending marker on art. 51; art. 51/1 (2023) concerns joint-committee changes and does not alter the hierarchy."
+    },
+    {
+      "propositionId": "lk-f890a0ca-8581-4808-9127-ba506aff45c4",
+      "inputSha256": "fa083ee15b67ed58e16355c25f2385acef3ad8bbe29450287358183cefdd7179",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2, para. 3, 5° does not exclude the persons employed under art. 17 of the royal decree of 28 November 1969 from the Act as a whole: it applies only 'in zoverre het overeenkomsten betreft die het recht op opleiding regelen of loontoeslagen voorzien voor avond-, nacht- en zondagsarbeid'. The record's 'certain persons employed under art. 17' reads as a full exclusion. Also, the King's power to extend the Act to excluded public-sector staff lapses under the paragraph quoted in p-eeac7a0af724ca73ebcc1af7 once the regime of the Act of 19 December 1974 is declared applicable to them; the record states the power without that limit. Neither point affects a private construction employer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Reword the first exception: '... and, only for agreements on the right to training or on wage supplements for evening, night and Sunday work, persons employed under art. 17, para. 1, first sub-para., 1° and 3° to 7° of the royal decree of 28 November 1969 who meet all conditions of that art. 17'. Add to the second exception: 'this power lapses once the regime of the Act of 19 December 1974 is declared applicable to the persons concerned'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8462a02d0ef836167a2befdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd2d9e3842ad989d3b7346ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeac7a0af724ca73ebcc1af7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-773bce9afb1625f27c693bdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969, art. 17 (amending acts of 1973, 1984, 1999, 2012, 2018-07-18, 2022-02-21 and 2022-03-17 are not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fa083ee15b67ed58e16355c25f2385acef3ad8bbe29450287358183cefdd7179",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 5 December 1968 applies to private-sector employers and employees, which includes a Belgian construction company and its workers (art. 2), so the rule reaches PC 124 employers.",
+        "blind": true
+      },
+      "notes": "Art. 2 read whole with arts. 1, 3, 18, 26 and 47 and the Justel amendment notes. The deleted words '[7 ...]7' were the associative-work exclusion inserted by art. 48 of the Act of 24 December 2020 (read in association-work-act-2020-12-24) and deleted from 1 January 2022, so the record's 2018 Act wording is the current text. One MINOR on the partial 5° exclusion and the lapse of the King's extension power."
+    },
+    {
+      "propositionId": "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd",
+      "inputSha256": "217c083b0ef12ff723af545adeeae0b4b741592f617bcee152b2297e40756f44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66615fc5718399624c7d620f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-975d7e2cb4a7c33ccbc7c28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e2672651bd0c1030ac0dcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3bbac31fd30bbde2ace9ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e756603e1922d816b60b99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1716dd217ba265e7c67b0859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-133366f3c17fbe7a268d210a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fbc7e78e4b43d985f8c49e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee2ac9d30f1dd5f007cf45eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0babd7ba82737b2e2054fbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76ba830dd18525c1bbaad57c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Social Penal Code sanction provisions for the Act of 6 April 1960 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "217c083b0ef12ff723af545adeeae0b4b741592f617bcee152b2297e40756f44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 6 April 1960 covers the construction works listed in its art. 1, which a Belgian construction company carries out, subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Art. 4 read with arts. 3, 5, 6 and 7 and arts. 18-27 of the Act of 18 May 2026 (section headings confirm arts. 19-20 sit in section 4, in force 1 June 2026 under art. 27). Prohibition wording, repeal of 4° 1° and 4bis, and the art. 5 derogation reference are correct. The art. 5, third para. work-rules condition is covered by the linked notice record lk-c03b8859; PC 124 Saturday derogations (RD 213 art. 7, CAO art. 53bis) are flagged in limitations."
+    },
+    {
+      "propositionId": "lk-640a0db1-87e2-4e0e-9acc-d52f1c5a9b73",
+      "inputSha256": "aae4fd14e3bdf4633d71ee98b59e4136fca397ffb621430159be2e9d7d013752",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-676237caa4f6d0aa10833fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65c89598b89d2464a4f3e90a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee80bd5b667f5d08508ac73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf998ca07adf6d29e91b4d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429078831b051d27fa3e9ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69dabf6c1f15420fa59e66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a521767c701965a47644925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d45b8b46753ec4f7c5cbf22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f5d2994b4b36454c4b1b754",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c57da9b23a6f8e43487692d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aae4fd14e3bdf4633d71ee98b59e4136fca397ffb621430159be2e9d7d013752",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 6 April 1960 covers the construction works listed in its art. 1, which a Belgian construction company carries out, subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 2 and 3 of the Act and art. 1 of the royal decree of 30 May 1960 read whole; the 25 works, the King's power under art. 2 and the five art. 3 exclusions (including the 1978 wording on works for third parties and the four-day household maximum) match. Art. 1bis of the decree repealed in 2026 does not concern scope."
+    },
+    {
+      "propositionId": "lk-738f8d47-b135-4a65-ba46-42fbef72f6c0",
+      "inputSha256": "76cd978c2b6ec3030195921cbadc9a6b60992637575fe0db4d631706c682d0db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2daae62c908d993830b406c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ec18c7969b3c96608f8d7e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-768a1d2a66f7d93d15ba96b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf998ca07adf6d29e91b4d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429078831b051d27fa3e9ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c69dabf6c1f15420fa59e66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a521767c701965a47644925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-676237caa4f6d0aa10833fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65c89598b89d2464a4f3e90a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee80bd5b667f5d08508ac73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a62b6b2f84bd6e310145b4c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2fc8cd3ec8425c0d83c9a21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3295485b8e66d28a2ce270d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b38543342d8c65924e6eb849",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01f2c84a0eebddc60b63564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-331d3ea11772de7d56c75a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-178c283f548861d2fc1c0616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ec6fa2ded1b9f9630fcd8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b8d738afd672004d74faf9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d338714c0ddc637255cc1753",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c09ed3cc4216dc70ef6d7d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ab1a4089066698b124aa1e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-388e6db5c1e7c363f5c8f432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340cfeac7f1cf70fba35bcbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8631a1a65a67b0d5fd88dff9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Third implementing decree of the Act of 6 April 1960 listed by Justel (not identified or archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "76cd978c2b6ec3030195921cbadc9a6b60992637575fe0db4d631706c682d0db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer whose workers carry out works listed in art. 1 of the Act of 6 April 1960 falls in the art. 11, para. 1, 2° exemption of the royal decree of 8 August 1980.",
+        "blind": true
+      },
+      "notes": "Art. 11 read whole with arts. 2, 3 and 3bis and art. 1 of the Act of 6 April 1960. Actor (art. 3 paras. 1 and 2 employers at several places), the three exemptions and the register entries match. Art. 3bis (2001, Dimona exemption from 'het personeelsregister' under the repealed 1998 decree) does not change the construction exemption. The unidentified third implementing decree is disclosed as unknown."
+    },
+    {
+      "propositionId": "lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb",
+      "inputSha256": "44fdc5d655353d8393252729d35c52aac1166cc975de0716f08c4ee3d70fcf11",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66615fc5718399624c7d620f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c474b06adb60ed23f2a2ad83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a53ac31fc13dec29f4f3b1f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35ed04b5c8416c6b4d1eb87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c57da9b23a6f8e43487692d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-786add300069e82447109033",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df5fbebc44bc66b44d5a9b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e2672651bd0c1030ac0dcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3bbac31fd30bbde2ace9ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e756603e1922d816b60b99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76ba830dd18525c1bbaad57c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fbc7e78e4b43d985f8c49e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f5d2994b4b36454c4b1b754",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8ec6fa2ded1b9f9630fcd8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b8d738afd672004d74faf9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00683501716cb6211dd8b5f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Labour Act of 16 March 1971, arts. 24 and 25 (referred to by art. 2 of the royal decree; not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "44fdc5d655353d8393252729d35c52aac1166cc975de0716f08c4ee3d70fcf11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 6 April 1960 covers the construction works listed in its art. 1, which a Belgian construction company carries out, subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Art. 5 of the Act and art. 2 of the royal decree of 30 May 1960 read whole with arts. 1bis and 3 of the decree and arts. 19, 21 and 27 of the Act of 18 May 2026. Trigger, addressee (letter to the district social inspector), deadlines (day before; 24 hours after start when not possible), work-rules exemption and the no-work-rules bar all match; the 2026 repeal only narrows art. 4 to points 2° to 4°."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
