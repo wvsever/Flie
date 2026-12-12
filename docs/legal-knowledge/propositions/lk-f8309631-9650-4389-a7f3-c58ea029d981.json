@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-f8309631-9650-4389-a7f3-c58ea029d981",
   "kind": "prohibition",
   "title": "Flemish Energy Decree private distribution network prohibition and exceptions",
@@ -35,6 +35,26 @@
       "versionStart": "2026-03-21",
       "versionEnd": "",
       "quote": "laadpunten voor voertuigen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-73c4159b553688da0b29791b",
+      "versionId": "1540846",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "Een privédistributienet kan een openbare weg, waterloop, treinspoor of ander openbaar domein alleen kruisen als hiertoe toestemming van de distributienetbeheerder verkregen is."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-73c4159b553688da0b29791b",
+      "versionId": "1540846",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "Als door de aanleg van een privédistributienet het openbaar domein of een gemeenteweg moet worden doorkruist, zijn de procedure en de voorwaarden, vermeld in artikel 4.1.27 en artikel 4.1.28, van overeenkomstige toepassing. De procedure kan door de beheerder van het privédistributienet pas worden aangevat als de toelating van de distributienetbeheerder, vermeld in het tweede lid, verworven is."
     }
   ],
   "actor": {
@@ -45,11 +65,16 @@
     "text": "Article 4.7.1 prohibits private distribution network construction and operation in principle; exceptions cover networks where distribution is inherent and subordinate to the operator's total services, and vehicle charging points.",
     "evidenceIds": ["e1", "e2", "e3"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "If a permitted private distribution network crosses a public road, waterway, railway or other public domain, obtain distribution-network-operator consent. Where the public domain or a municipal road is crossed by its construction, follow the procedures and conditions of arts. 4.1.27 and 4.1.28 only after obtaining that consent.",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "The subordinate-service network and vehicle charging exceptions are subject to the actual statutory scope.",
-      "evidenceIds": ["e2", "e3"]
+      "text": "Article 4.7.1 §2 permits construction and operation of private distribution networks where distribution is inherent and subordinate to the operator's total services to the downstream customer, and vehicle charging points. The permitted categories do not waive crossing conditions.",
+      "evidenceIds": ["e2", "e3", "e4"]
     }
   ],
   "timing": [],
@@ -57,7 +82,8 @@
   "limitations": [
     "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026, as indexed. Verify authentic, current version and special implementing provisions.",
     "Do not equate every shared temporary construction-site supply with a permitted private distribution network. Establish network classification and check current implementing requirements.",
-    "Independent review required. No executable rule; empty collections do not imply absence."
+    "Independent review required. No executable rule; empty collections do not imply absence.",
+    "Scope: a construction or electrical-installation company only where it actually undertakes construction or operation of a legally classified private distribution network. A temporary site connection, direct line, closed distribution network or ordinary customer installation is not classified by this proposition. The crossing consent record lk-b2e1f7af-e92b-4290-9cac-ddca7e07993f remains rejected as a standalone construction-relevance claim; this amendment states the prerequisite of the permitted-network exception, not an independent authorization procedure. Check network classification, related articles 4.7.2–4.7.3 and the full applicable crossing procedures before relying on the exception. No general contractor duty inferred."
   ],
   "review": null
 }
