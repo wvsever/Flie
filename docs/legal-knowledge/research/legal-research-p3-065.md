@@ -44,6 +44,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 37
 
+Topic hints: REG-019a5498-2f02-43db-8529-6529811af2ee.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-c290b6ac0cc17078375a1b35`
@@ -74,6 +76,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 50
 
+Topic hints: REG-019a5498-2f02-43db-8529-6529811af2ee.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-6e264d97a46f2db4f2470e36`
@@ -103,6 +107,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Archived SHA-256: `84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 10; candidate signals: 17
+
+Topic hints: REG-019a5498-2f02-43db-8529-6529811af2ee.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 

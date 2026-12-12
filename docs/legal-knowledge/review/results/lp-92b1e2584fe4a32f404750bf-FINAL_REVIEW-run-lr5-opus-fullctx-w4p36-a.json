@@ -1,0 +1,662 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-92b1e2584fe4a32f404750bf",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w4p36-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "40d2a9621b3593f594e6bd67d9a93f218571c4d6",
+  "startedAt": "2026-12-11T23:48:12Z",
+  "completedAt": "2026-12-11T23:50:21Z",
+  "assigned": [
+    "lk-ce83c28d-5293-42c2-acc3-f4278fcfb23c",
+    "lk-dc69134c-7ddd-4499-a07d-0bf5ae5fcc5e",
+    "lk-26e23584-94ec-4cf6-a04c-af585374b4ab",
+    "lk-b7fcb44c-2bfe-42f8-92e6-85f94377c19b",
+    "lk-c0b84be1-b3ef-4655-a6e8-f338ff45fb2d",
+    "lk-ef4f5403-e1af-454e-9e3e-3148464036c2",
+    "lk-737b051b-8de5-4804-84c8-c66cc06bf473",
+    "lk-e5e17a16-fb69-4a32-9547-d3ce53bc262a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ce83c28d-5293-42c2-acc3-f4278fcfb23c",
+      "inputSha256": "495325c56ec628093bd63859b09eae66c10c77bed7269a636198330ad2d870ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c2ba45ddbf2eeb0f0158a3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ee22c1f441bc55334569a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-222b8229f807b0af64a20df2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["pc124-travel-cao-2019-binding-2020-09-06"],
+      "attestation": {
+        "propositionSha256": "495325c56ec628093bd63859b09eae66c10c77bed7269a636198330ad2d870ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the 2019 travel agreement applies to employers in PC 124 and their blue-collar workers, which covers a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 3 checked against the archived PDF; the amending agreements of 26 June 2023 (arts. 5 § 4, 6, 10) and 5 February 2026 (arts. 1, 6, 10) do not touch art. 3; art. 9 last paragraph preserves existing company arrangements, consistent with the record."
+    },
+    {
+      "propositionId": "lk-dc69134c-7ddd-4499-a07d-0bf5ae5fcc5e",
+      "inputSha256": "b1e7d76961cf9ed6ec42e8b8b02aec811e8f3569092595faf6f0ca846fa6b555",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "'Art. 10 applies from 1 January 2019 (art. 12 § 3)' is the agreement's own effect date. The royal decree of 6 September 2020 making it generally binding was published in the Gazette of 7 October 2020 (pc124-travel-cao-2019-binding-2020-09-06, 'Inhoudstafel van 7 oktober 2020'); under art. 32 of the Act of 5 December 1968 it cannot reach back more than one year before publication, so for employers not bound through a signatory organisation (art. 19) the 2019 entitlement rests on art. 26 or on the decree only from about 7 October 2019. Historical only (calendar year 2019), so not material for current use.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add to the timing entry or limitations: generally binding effect of the royal decree of 6 September 2020 (Gazette 7 October 2020) is capped by art. 32 of the 1968 Act at one year before publication; for non-member employers the 1 January 2019 start rests on arts. 19/26 of that Act, not on the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b58ae6a35eb29b7e06bee24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1afff080f2d15a104b222dca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c88d93ec392b712f2f892b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0402e8414bda4cacbce3074",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-cao-2014-06-12-travel-costs (whether it already had a mobility day; not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "b1e7d76961cf9ed6ec42e8b8b02aec811e8f3569092595faf6f0ca846fa6b555",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the 2019 travel agreement applies to PC 124 employers and blue-collar workers; the record is historical for 2019 to August 2023.",
+        "blind": true
+      },
+      "notes": "Art. 10 original text, art. 12 § 3 retroactive effect and the 2023/2026 replacements of art. 10 first paragraph verified; the second to fourth paragraphs are unchanged."
+    },
+    {
+      "propositionId": "lk-26e23584-94ec-4cf6-a04c-af585374b4ab",
+      "inputSha256": "07ebef536c34a47c2c3dfbec20d0969a57c7ddbe9e4509e25184e4af6df72906",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd5aae6591be0008cf22eafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b681dc62ee6d4de741d1815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdfa9a81c3ca9ce69f90e45b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33516a311fb5fc5763025bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3abb538ec35981f5437222c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b9e124ac837140486b62231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040cca4c52c98578a77ea196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-975c09c8986947738398f133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231dfe8a48c62a2a560c95d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bce7ab4ee4b5f48ba717d3d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-790fd65d65861e4d6c11b67f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3d0cbb4f3121e966ef1f69e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc15dd9001cfcc88ad9f7d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81de14b4343547a1d5163fa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410a1f8e4460fff1ea4b5e0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d64f5e0a3db32280761db97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0d59ff182cf08b5e3cfd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bfb6d98de4a02b9f4b16762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8220d9e19788b00445e04ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f270dfdf7203208cea3a5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a77e2baf103be1ce379f10a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fad9b5dc70a699a64b67a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ecfac934007872177af1199",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "07ebef536c34a47c2c3dfbec20d0969a57c7ddbe9e4509e25184e4af6df72906",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the 2021 risk-groups agreement applies to PC 124 employers and workers; historical for contracts concluded in 2021-2022.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 12, 13, 19, 27, 28, 29 and 34 of the 2021 agreement and arts. 1, 27, 28 of the binding decree annex checked; no derogation or amendment changes the definition; the art. 29 language difference is correctly bounded."
+    },
+    {
+      "propositionId": "lk-b7fcb44c-2bfe-42f8-92e6-85f94377c19b",
+      "inputSha256": "ee1ac3f688eb94b2bced25bf1af8a78c1b5d6e060fe51dfb97c8446abdc5ee8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-25b99353b854ec237609eab0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7352adf1053ac28ec40082b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd14893b35b332ad0ec5171a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["pc124-rest-days-royal-decree-2025-12-19"],
+      "attestation": {
+        "propositionSha256": "ee1ac3f688eb94b2bced25bf1af8a78c1b5d6e060fe51dfb97c8446abdc5ee8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the 10 February 2022 agreement applies to PC 124 employers and workers and to agency workers placed with them.",
+        "blind": true
+      },
+      "notes": "Art. 8 periods verified; the agreement of 28 October 2025 amends only art. 2 last paragraph and inserts arts. 2/1, 2/2 and 5 § 5, so art. 8 and its 2026 period are unchanged; the April 2026 gap is correctly left unverified."
+    },
+    {
+      "propositionId": "lk-c0b84be1-b3ef-4655-a6e8-f338ff45fb2d",
+      "inputSha256": "0250a06f6e8318985be9875cd8bb0a114e45f85027eea209259ce3bebbe0c12f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c89af1ce21c86c717ef93d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b148db204f41c7b1443fd94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d704fe8263ff675637d7fb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd68af8a082ff3d07fece8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f393ad6fdbfe1edc9a604d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac57612adb7813d35421d999",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0250a06f6e8318985be9875cd8bb0a114e45f85027eea209259ce3bebbe0c12f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the 10 February 2022 agreement applies to PC 124 employers and workers and to agency workers placed with them.",
+        "blind": true
+      },
+      "notes": "Art. 3 prohibition and its three exceptions verified, including the Labour Act art. 12 reference; art. 3 was not amended by the 2025 agreement; agency-worker scope from art. 1 third paragraph correctly bounded."
+    },
+    {
+      "propositionId": "lk-ef4f5403-e1af-454e-9e3e-3148464036c2",
+      "inputSha256": "a4ec352525ceb517652225a3eb6ea03e01345c055bc20d62161f0a2428020f1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd68af8a082ff3d07fece8fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f393ad6fdbfe1edc9a604d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac57612adb7813d35421d999",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89af1ce21c86c717ef93d59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30b534b88d30c600c4ab9a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fa9430cf8d5eb6e09a6ade9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad0d0d609ca2e400bb7eab3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055670c3c6fffe4e4de0a93b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727c9d178eacf98d951a0113",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a4ec352525ceb517652225a3eb6ea03e01345c055bc20d62161f0a2428020f1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the 10 February 2022 agreement applies to PC 124 employers and workers and to agency workers placed with them.",
+        "blind": true
+      },
+      "notes": "Arts. 1-2 and 15 verified; 2026 dates replaced by regimes A/B by the agreement of 28 October 2025 (in force 1 January 2026), with company-level choice in arts. 2/1-2/2 correctly flagged as not covered."
+    },
+    {
+      "propositionId": "lk-737b051b-8de5-4804-84c8-c66cc06bf473",
+      "inputSha256": "9f3542959acf9f3d01d523cd77a2a9dd71f54bded702bbad167ac2f274536980",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7d4bc7190bf0c91070f635d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3eed337f04bd3aa4ff9d02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89fee623eeb0e1e808d5d714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-283e85980cab99394e63c678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5548ed66abf404f0b8428dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ad716e96479a11d93bdd36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bf6ce8ecb5e36c7e7c84d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bb3fc7e19ea5a678ab2894b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f75e7dcc79f7413bc9d9f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b22febeb043c218a2e1546",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24b23a8c81657e7e781024c6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["constructiv-annual-report-2025-growth-jobs"],
+      "attestation": {
+        "propositionSha256": "9f3542959acf9f3d01d523cd77a2a9dd71f54bded702bbad167ac2f274536980",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The training and risk-groups agreements apply to PC 124 employers and workers; the premium is paid by Constructiv to the young worker.",
+        "blind": true
+      },
+      "notes": "Training CAO arts. 11-15 and risk-groups CAO arts. 27-29 and 34 verified; extensions 194542 and 195667 change only validity; art. 32 of the 1968 Act quoted correctly; identification of art. 28 as the complementary premium is labelled a reading."
+    },
+    {
+      "propositionId": "lk-e5e17a16-fb69-4a32-9547-d3ce53bc262a",
+      "inputSha256": "9186f2238f21ea06e983d20d8d2c8fa14d4f55fbe25d56b0966dd49fc52ac978",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa46cbee50d2ae885929526b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf39f09ed427c49b601cdcd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dde4b794acaa9f932734d747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c56e65ae6cf9d2cbfbdb2c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30926d0d57a846bf15aa443",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b7e2af6ff3ae44ea396e65a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d4bc7190bf0c91070f635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3eed337f04bd3aa4ff9d02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89fee623eeb0e1e808d5d714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-283e85980cab99394e63c678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-111b0a2835a309c10601b91a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d443e34da35e0c67f7cf9ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a14d2850dd43e079fe9cd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4646ed262f868bd208eb6a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-822cbb11aab28b48b6016b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b22febeb043c218a2e1546",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24b23a8c81657e7e781024c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-348d93cc279a971b078d3810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d52b6dec0c4696a11a3c567a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acc77c030c96fadb81cc4ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e13060f2a3238e254e3f4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7895989651c844a32b896aa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54cf18bd56f48578d23a0006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65c1d07edcbe73d640c3d66d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c7805e72dcf562ed0f384d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-510004ed0c6a21c0c2078ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-716b5626e4992c22b9b423c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b214824d56bee09f12edd1bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a2f984b91859ddad67bdafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d53eb93eaaca4b4d8f34df91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16b4a3361fcc2a71681672f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caa7f428c03d0b47c716371a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6631ec8f40c1d033e4fe3c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3d68839f36f579d443862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a474c81f35e3a57cc450f0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e96fa22b6ab8798c2662104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ce2cba87c5ff006130c095f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68804330f526c7afae3fcf4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498ad707767bf5c378b9f4f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5ee6f54185391632d41e809",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "constructiv-bib-growth-jobs-page (not re-read)",
+        "research-risk-groups-royal-decree-2013-02-19-art-189-4 (not re-read)",
+        "risk-groups-royal-decree-2013-11-26-art-191-3 (not re-read)"
+      ],
+      "attestation": {
+        "propositionSha256": "9186f2238f21ea06e983d20d8d2c8fa14d4f55fbe25d56b0966dd49fc52ac978",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The training and risk-groups agreements apply to PC 124 employers and workers; the premium is paid by Constructiv to the young worker hired on a BIB.",
+        "blind": true
+      },
+      "notes": "Arts. 11, 12 § 2, 13 § 3 and 15 of the training CAO and arts. 12-13 of the risk-groups CAO verified; the age reading by Constructiv and the sector report is correctly labelled guidance; the under-26 project limit is correctly kept out of the premium's conditions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

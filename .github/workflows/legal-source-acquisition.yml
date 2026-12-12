@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - docs/legal-acquisition-2026-12-07.json
+      - docs/legal-acquisition-retry-2026-12-07.json
       - .github/scripts/acquire-legal-sources.py
       - .github/workflows/legal-source-acquisition.yml
   workflow_dispatch:
@@ -25,6 +26,18 @@ jobs:
 
       - name: Acquire candidate documents
         run: python3 .github/scripts/acquire-legal-sources.py "${RUNNER_TEMP}/legal-source-candidates"
+
+      - name: Acquire targeted retry candidates
+        run: python3 .github/scripts/acquire-legal-sources.py "${RUNNER_TEMP}/legal-source-retry" docs/legal-acquisition-retry-2026-12-07.json
+
+      - name: Keep targeted retry candidates
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: legal-source-retry
+          path: ${{ runner.temp }}/legal-source-retry/
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Keep candidate documents and acquisition report
         if: always()

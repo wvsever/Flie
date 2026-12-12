@@ -1,0 +1,1087 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-81d8dc068db206b73fb5248f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7cca3e45f231448627336d0cd52282156866addf",
+  "startedAt": "2026-12-12T01:30:47Z",
+  "completedAt": "2026-12-12T01:35:26Z",
+  "assigned": [
+    "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+    "lk-11c370e7-2006-40c7-83fa-e2c76c81b333",
+    "lk-219f41cb-f037-4619-a0e1-71faa4b464fc",
+    "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+    "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+    "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+    "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+    "lk-61327fd3-8758-4ff7-8109-343267a227fe",
+    "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+    "lk-796e26dc-ad63-4c51-9d4f-ec46791d4a38",
+    "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+    "lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f",
+    "lk-f838fc1a-9be7-4798-aa47-1a8415c9ec61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+      "inputSha256": "fa07553e593a9a4e8a37f9230cecee6575132e5d906cc486b0fe4db48b4fa5d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says 'verhuissector' is defined by reference to art. 4/2 of the royal decree of 22 January 2010. That definition is in art. 180 (chapter 12 of the Act of 15 May 2024, 'voor de toepassing van dit hoofdstuk') and in art. 30quinquies, § 1; section 1/2 of the Wage Protection Act (arts. 35/6/7 to 35/6/11) has no definition of its own. Not material to the duties stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Say that section 1/2 of the Wage Protection Act does not define 'werkzaamheden in de verhuissector'; the art. 4/2 reference is the definition used for chapter 12 (art. 180, 2°) and art. 30quinquies, and applying it here is an inference.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92fc923b77cb9205ac6074e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429d90def1eff0312735332b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals scope)",
+        "Royal decrees implementing Wage Protection Act art. 35/15 (definition of 'recente inbreuk', database operation)"
+      ],
+      "attestation": {
+        "propositionSha256": "fa07553e593a9a4e8a37f9230cecee6575132e5d906cc486b0fe4db48b4fa5d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Removals activities only (Act of 15 May 2024); the record correctly scopes it as not construction and relevant to a Belgian construction company only if it also performs removals.",
+        "blind": true
+      },
+      "notes": "Correction verified: art. 35/6/8, § 7 exclusion (whole section 1/2) is quoted from both the amending act and the Justel consolidation, its effect on the contractor's § 1 duty is correctly marked as inference and on § 2 as unknown. Entry into force 1 July 2025 checked against art. 179, the Justel footnote and the archived royal decree of 7 January 2025 (concerns only chapter 11 sections 2-4 and art. 178). Art. 35/8 derogation concerns illegally staying third-country nationals only. RSZ suspension notice correctly kept out of this wage-debt duty."
+    },
+    {
+      "propositionId": "lk-11c370e7-2006-40c7-83fa-e2c76c81b333",
+      "inputSha256": "c7ee8a543212d9d9bcfea6eccecbb64b09ed8620713ddc530ec193a244dabe9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-433d4c863fb9dd2bd1537b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477ee77ee1ebe7f5952ea077",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cfdeda32c2e168b23f75e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d547d9837a930b09b7cb8436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca5808de5888934ed7d9daf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e701ad5c57d198f3e831a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daf4d9b19afc56b01a79c150",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-777fb6514578df9cc50e45a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Wording of art. 35/8 before 1 July 2025 (noted by the record)"],
+      "attestation": {
+        "propositionSha256": "c7ee8a543212d9d9bcfea6eccecbb64b09ed8620713ddc530ec193a244dabe9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-sector rule of Belgian federal law (art. 30bis works / PC 124 or art. 53 Recovery Code works) that applies to a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Correction verified against the whole of arts. 35/6/1 to 35/6/4, 35/7, 35/8 (current wording, in force 1 July 2025), 35/9, 35/10, 35/11 and 35/12. Art. 35/8 derogation from sections 1, 1/1 and 1/2 for illegally staying third-country nationals is correct; summary of arts. 35/9 and 35/11 is accurate and points to the owning record. § 3 equation with the employer (incl. art. 10) quoted correctly; 14-working-day rule, private-principal exclusion limited to § 1, and definition of construction activities (immovable-works test only for the other committees) are right. No later amendment of section 1/1 in the Justel markers."
+    },
+    {
+      "propositionId": "lk-219f41cb-f037-4619-a0e1-71faa4b464fc",
+      "inputSha256": "30d6fb79c2826f67fc3182d078b6b659dd21fd7d7964bebdf12c38aa7b5d1330",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees implementing art. 30quinquies (modalities of the § 8 registration); none archived",
+        "Belgian Official Gazette after the archive date (possible instrument postponing chapter 12)"
+      ],
+      "attestation": {
+        "propositionSha256": "30d6fb79c2826f67fc3182d078b6b659dd21fd7d7964bebdf12c38aa7b5d1330",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Removals activities only (Act of 15 May 2024); the record correctly scopes it as not construction and relevant to a Belgian construction company only if it also performs removals.",
+        "blind": true
+      },
+      "notes": "Correction verified: § 10 exclusion quoted and its effect on the § 8/§ 9 duty kept as unknown; RSZ notice of 23 October 2026 shown as guidance only, default kept at the statutory date (art. 204, 1 January 2027 at the latest) per D-047877e9. Searched the archive for any act or decree amending art. 204 or postponing chapter 12 (Programme Act 30 May 2026, Act of 16 March 2026, voluntary-overtime act): none. §§ 9-11 match both the Dutch amending text and the French consolidation."
+    },
+    {
+      "propositionId": "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+      "inputSha256": "8922441b663e3b85057830144fc31a1b9a12b56f30d31cfd19407159d6e5bf1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-50b3ddc74eb1764916032b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ee4bffe381d021be804e4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1110af1bbcfa3b670675303f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15102e6e1a637ccfb9a85a4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437": "dc9e292bd2db01b652b089a32a808c2ee74abca415825f43cadec54ddaafb657",
+        "lk-9631fe56-5fad-4ded-a28e-4db3142ba139": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3"
+      },
+      "unreadSources": [
+        "Royal decree of 28 November 1969, art. 34bis (PC 124 provisions)",
+        "Royal decree listing the laws for which the art. 12 databases have evidential force"
+      ],
+      "attestation": {
+        "propositionSha256": "8922441b663e3b85057830144fc31a1b9a12b56f30d31cfd19407159d6e5bf1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-sector rule of Belgian federal law (art. 30bis works / PC 124 or art. 53 Recovery Code works) that applies to a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Default reading checked against art. 30bis, § 3 seventh/eighth paragraphs and § 3/1 (current text) and the future-law version: the future version changes only § 7 b) footnoting, § 9 and inserts § 7/1, not § 3/1. Art. 12, § 3, second paragraph payment-plan exclusion (current and future versions identical on this point) correctly scoped to the databases with the joint-liability question kept unknown. Guidance 'and/or' wording kept as a non-default reading; correct under D-047877e9."
+    },
+    {
+      "propositionId": "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+      "inputSha256": "be534043c900f7a81cb6eaf72f61ae0bd1b7c929efd71f196a900a918086f322",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "As in lk-0509c83b: the art. 4/2 royal-decree definition of removals belongs to art. 180 (chapter 12) and art. 30quinquies, § 1, not to section 1/2 of the Wage Protection Act, which has no definition. Also, § 4 does not restate the 65%/50% rates; it refers to the Fund 'voorzien in § 3', so 'applied by § 4' for the rate is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Mark the art. 4/2 definition as borrowed from chapter 12/art. 30quinquies (inference), and say that § 4 refers back to § 3 for the withholding without restating the rates.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees on transfer, imputation and refund of sums withheld under art. 35/6/8",
+        "Royal decrees implementing art. 30quinquies"
+      ],
+      "attestation": {
+        "propositionSha256": "be534043c900f7a81cb6eaf72f61ae0bd1b7c929efd71f196a900a918086f322",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Removals activities only (Act of 15 May 2024); the record correctly scopes it as not construction and relevant to a Belgian construction company only if it also performs removals.",
+        "blind": true
+      },
+      "notes": "Correction verified against the whole of art. 35/6/8 (§§ 1-7). The 'within the meaning of art. 30quinquies' qualifier of the 50% rate is now quoted and the 65% default until art. 30quinquies applies is a correctly labelled inference; § 7 exclusion is limited to the principal with chain effect unknown; RSZ notice kept as guidance. Entry into force 1 July 2025 confirmed."
+    },
+    {
+      "propositionId": "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+      "inputSha256": "dc9e292bd2db01b652b089a32a808c2ee74abca415825f43cadec54ddaafb657",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9631fe56-5fad-4ded-a28e-4db3142ba139": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3"
+      },
+      "unreadSources": ["Royal decree of 28 November 1969, art. 34bis"],
+      "attestation": {
+        "propositionSha256": "dc9e292bd2db01b652b089a32a808c2ee74abca415825f43cadec54ddaafb657",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-sector rule of Belgian federal law (art. 30bis works / PC 124 or art. 53 Recovery Code works) that applies to a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "§ 3/1 three indents and fund test (PC 124, PDOK data, EUR 70) read in the current and future versions; the future version leaves § 3/1 unchanged. Payment-plan exclusion of art. 12, § 3 correctly added with its database-only scope and the joint-liability use kept unknown. Eighth-paragraph limit correct."
+    },
+    {
+      "propositionId": "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+      "inputSha256": "8f7c71639853f83e7e92be9563daf637fca03dfc17383c24ab9e7b908241e2c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9631fe56-5fad-4ded-a28e-4db3142ba139": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3"
+      },
+      "unreadSources": [
+        "Royal decrees under art. 12 (certificate amounts, list of laws, consultation conditions)",
+        "RSZ database usage policy"
+      ],
+      "attestation": {
+        "propositionSha256": "8f7c71639853f83e7e92be9563daf637fca03dfc17383c24ab9e7b908241e2c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-sector rule of Belgian federal law (art. 30bis works / PC 124 or art. 53 Recovery Code works) that applies to a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Correction verified: future art. 12, § 4 (Act of 15 May 2024, art. 202, chapter 12, art. 204; Justel 1 January 2027) restricts consultation, makes the consulting undertaking controller, logs connections five years and excludes private natural persons; all claims match the passage. Payment-plan condition correctly quoted. No other amendment of art. 12 found."
+    },
+    {
+      "propositionId": "lk-61327fd3-8758-4ff7-8109-343267a227fe",
+      "inputSha256": "52c9f34ea9c2f2ae60e2f4577c8f38a0243cb6e9b9cf91852cb3b2f8241cd2b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23e31f71639bc88e6a595464",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd5947d41e9a1da4ce445b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ded16eb03950c166f3d38f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic French text of art. 201 of the Act of 15 May 2024 in the Belgian Official Gazette (only the Justel consolidation archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "52c9f34ea9c2f2ae60e2f4577c8f38a0243cb6e9b9cf91852cb3b2f8241cd2b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Removals activities only (Act of 15 May 2024); the record correctly scopes it as not construction and relevant to a Belgian construction company only if it also performs removals.",
+        "blind": true
+      },
+      "notes": "Language conflict verified: Dutch art. 201 § 3 names 'de opdrachtgever, de aannemer bedoeld in § 8, alsook iedere tussenkomende onderaannemer'; the French consolidation names only 'l'entrepreneur visé au § 8, ainsi que chaque sous-traitant intervenant'. Neither version extends the cascade to the principal (unlike art. 30bis, § 3/2). Principal's liability kept unknown per D-047877e9; § 10 exclusion and RSZ notice (expressly naming joint liability for social debts) handled as guidance."
+    },
+    {
+      "propositionId": "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+      "inputSha256": "fbd09e1a9cff3bea091a91c8c1dfb2a09206aa72879ebc713293cfe8b4c4b582",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9631fe56-5fad-4ded-a28e-4db3142ba139": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3"
+      },
+      "unreadSources": [
+        "Royal decree listing debts under art. 30bis, § 3, seventh paragraph (if other than art. 26, § 3 of the royal decree of 27 December 2007)"
+      ],
+      "attestation": {
+        "propositionSha256": "fbd09e1a9cff3bea091a91c8c1dfb2a09206aa72879ebc713293cfe8b4c4b582",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-sector rule of Belgian federal law (art. 30bis works / PC 124 or art. 53 Recovery Code works) that applies to a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Checked against art. 30bis, § 3 fifth to eighth paragraphs and § 3/1 (current and future), and against royal-decree-2007-12-27 art. 26 (§§ 1, 2, 2/1 repealed by the Act of 21 December 2018, art. 47, from 1 April 2019; only § 3 remains), which confirms the corrected limitation. 'Niet meer dan' boundary correct; payment-plan exclusion correctly scoped."
+    },
+    {
+      "propositionId": "lk-796e26dc-ad63-4c51-9d4f-ec46791d4a38",
+      "inputSha256": "ad840ca1fc8f1c015674c3e71b5573ff18b2cc33b8732912de76c1af7fc0f3a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees implementing art. 30quinquies, § 5 (payment modalities, certificate validity)"
+      ],
+      "attestation": {
+        "propositionSha256": "ad840ca1fc8f1c015674c3e71b5573ff18b2cc33b8732912de76c1af7fc0f3a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Removals activities only (Act of 15 May 2024); the record correctly scopes it as not construction and relevant to a Belgian construction company only if it also performs removals.",
+        "blind": true
+      },
+      "notes": "§ 5 read in the Dutch amending text and French consolidation: 35%, cap at debts, EUR 7,143 certificate route, posting-certificate exception and removal of § 2 liability all match. § 10 exclusion correctly applied to the private principal; RSZ notice expressly names invoice withholding and is kept as guidance; default 1 January 2027 at the latest."
+    },
+    {
+      "propositionId": "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+      "inputSha256": "2a4b32d5c6d14b7acd27f2a5a98ee47799eae1d9583e1117e3dad42192d48d9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df7f2d54dac646ea892253a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees setting the modalities of the art. 30quinquies, § 8 registration ('volgens de door de Koning bepaalde modaliteiten')"
+      ],
+      "attestation": {
+        "propositionSha256": "2a4b32d5c6d14b7acd27f2a5a98ee47799eae1d9583e1117e3dad42192d48d9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Removals activities only (Act of 15 May 2024); the record correctly scopes it as not construction and relevant to a Belgian construction company only if it also performs removals.",
+        "blind": true
+      },
+      "notes": "§ 8 read in the Dutch future-law consolidation and French consolidation; data lists (EU-only foreign identifier, private person numbers, GPS fallbacks), prior notice of further subcontractors and cancellations, and the subcontractor's written notice match. § 10 effect on the § 8 duty correctly left as inference; the 'ketenaangifte' link to § 8 is labelled inference; default date kept under D-047877e9."
+    },
+    {
+      "propositionId": "lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f",
+      "inputSha256": "3644ae8dee77b589bb6a499ecf90f8027105c69641743d995a13630c86ba945c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6e0acba46cb3ad2b05c47d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-bf226084-6a40-4352-97fa-36af425ea03b": "793fb472f421682837f270f462436dc4cab7fcc675cd2ed0dd2868534e8ad42b"
+      },
+      "unreadSources": [
+        "Act of 20 December 2021 amending art. 53 (noted by the record)",
+        "French text of the Recovery Code"
+      ],
+      "attestation": {
+        "propositionSha256": "3644ae8dee77b589bb6a499ecf90f8027105c69641743d995a13630c86ba945c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-sector rule of Belgian federal law (art. 30bis works / PC 124 or art. 53 Recovery Code works) that applies to a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Art. 55 §§ 1-5, art. 53 (definitions incl. 5° and the payment-plan/judicial-reorganisation carve-out) and art. 58 read in the archived FisconetPlus texts. Correction adding the art. 53, 5° definition and the art. 58 private-principal exclusion (with the contractor-to-subcontractor duty remaining) is right; 15% excl. VAT and debt cap correct."
+    },
+    {
+      "propositionId": "lk-f838fc1a-9be7-4798-aa47-1a8415c9ec61",
+      "inputSha256": "ba479e5ef88643cf27aaf82c6b61ad0f43ea923c6b8ad250a15891ac298777c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The royal decree of 27 December 2007 is titled as implementing arts. 12, 30bis and 30ter of the Act of 27 June 1969, and art. 30bis, § 3, seventh paragraph says of own social debts 'De Koning stelt hiervan een lijst op'. Art. 26, § 3 may therefore still be that King's list (it sits beside arts. 23-25 on imputation of withheld sums). The record calls it a residual list that is 'not the art. 30bis definition' and says not to use it to decide whether a (sub)contractor has own social debts. The core points (§§ 1, 2, 2/1 repealed from 1 April 2019; the statute also counts subsistence-fund debts, which the list omits; art. 29bis spent) are correct, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that art. 26, § 3 may be the list the King must draw up under art. 30bis, § 3, seventh paragraph (decree implements arts. 12, 30bis and 30ter), so it may still specify the RSZ components of own social debts; keep that the statutory definition also includes subsistence-fund debts and that the RSZ database status governs.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-145561728582102427be2593",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efce68638d8b2517ee5cf7e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ba479e5ef88643cf27aaf82c6b61ad0f43ea923c6b8ad250a15891ac298777c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction-sector rule of Belgian federal law (art. 30bis works / PC 124 or art. 53 Recovery Code works) that applies to a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Art. 26 read in the archived consolidation: §§ 1, 2 and 2/1 repealed by W 2018-12-21/49, art. 47, in force 1 April 2019; § 3 list unchanged. Art. 29bis of the 1969 Act repealed from 1 September 2015 (French consolidation p-5a18c123b674269dd345d29d) confirmed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.9,
+      "detail": "run once by the orchestrator at 7cca3e45f231448627336d0cd52282156866addf for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 7cca3e45f231448627336d0cd52282156866addf for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

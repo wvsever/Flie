@@ -95,6 +95,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 2; candidate signals: 6
 
+Topic hints: REG-019a5498-2f02-43db-8529-6529811af2ee.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-1818cdd815e78e481c157441`

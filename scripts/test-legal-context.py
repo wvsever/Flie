@@ -124,6 +124,32 @@ class LegalContextTests(unittest.TestCase):
         self.assertEqual([(e["source"], e["article"]) for e in bundle["cited"]],
                          [("example-act-1990", "Art. 5"), ("example-act-1990-gazette", "Art. 5")])
 
+    def test_concordance_labels_do_not_shadow_operative_articles(self):
+        sid = "example-act-1990"
+        _, units = unit_rows(sid, [
+            ("Art. 22", "Artikel 22 De fabrikant verstrekt veiligheidsinformatie."),
+            ("Art. 25", "Artikel 25 De distributeur controleert artikel 22."),
+            ("Art. 30", "Artikel 30 De fabrikant bewaart de stukken."),
+            ("Art. 22", "Artikel 22"),
+            ("Art. 14", "Artikel 14 Artikelen 20 en 25"),
+            ("Art. 23", "Artikel 23"),
+        ])
+        bundle = context.gather({sid: units[1].passages}, SOURCES, lambda _: ([], units), {})
+        self.assertEqual([e["text"] for e in bundle["outbound"]], [units[0].text])
+        self.assertFalse(any(e["text"] == units[4].text for e in bundle["inbound"]))
+        self.assertTrue(context.navigation_only(units[3]))
+        self.assertFalse(context.navigation_only(units[0]))
+
+    def test_distinct_substantive_article_occurrences_are_retained(self):
+        sid = "example-act-1990"
+        _, units = unit_rows(sid, [
+            ("Art. 2", "Artikel 2 De werkgever betaalt 80 euro."),
+            ("Art. 5", "Artikel 5 Zie artikel 2."),
+            ("Art. 2", "Artikel 2 De werkgever betaalt 90 euro."),
+        ])
+        bundle = context.gather({sid: units[1].passages}, SOURCES, lambda _: ([], units), {})
+        self.assertEqual([e["text"] for e in bundle["outbound"]], [units[0].text, units[2].text])
+
     def test_missing_source_and_passage_are_reported(self):
         bundle = context.gather({"example-act-1990": ["p-" + "f" * 24], "absent": ["p-" + "e" * 24]},
                                 {**SOURCES, "absent": {"id": "absent", "title": "Absent"}}, load, mentions())

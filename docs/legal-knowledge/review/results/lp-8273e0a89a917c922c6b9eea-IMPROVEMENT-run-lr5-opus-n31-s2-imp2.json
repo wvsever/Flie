@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8273e0a89a917c922c6b9eea",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-s2-imp2",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e5c0204a8acdd35877499faf65b3b91d2f067d44",
+  "startedAt": "2026-12-11T16:52:01Z",
+  "completedAt": "2026-12-11T16:55:12Z",
+  "assigned": [
+    "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+    "lk-942e4985-7993-482d-bbd0-b412ae9d27d1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+      "inputSha256": "7be50fad5719865d85c90c4902f5365b7a5ffc9705e26f40cc48d72e50854b59",
+      "outputSha256": "757aacf7279d09cbb5de5e5b89cbed12ae829fb16665eff56fac603676c6988f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus fin-s2-a f1] The exception cites only art. 23, § 1 (operator, applied to the user); the summoned person may be the owner (art. 23, § 2), and art. 23, § 3 keeps the summoned person liable where OVAM shows a legal predecessor caused the contamination or it arose while a predecessor operated, used or owned the land.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Name art. 23, § 2 for an owner and add the art. 23, § 3 limit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Quoted art. 23, § 1, last paragraph (user), § 2 opening (owner) and § 3 (version 1248590 from 1 January 2015); the exception now names operator, user and owner and a second exception states the § 3 legal-predecessor limit. Dated limitation added.",
+          "resolutionEvidence": [
+            "p-f39aeb08677712aacede904c",
+            "p-7dbe95c7eaeb0dff7894f8cc",
+            "p-f3ecca7de2875d3d2b33a305"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus fin-s2-b f1] The exception cites only art. 23, § 1 as e3, although the summoned person may be the owner (art. 23, § 2); art. 23, § 3 (legal predecessor) is not mentioned. The general 'without prejudice to art. 23' wording keeps the claim correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Cite art. 23, § 2 alongside § 1 and add the § 3 limit.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved by the same edit as f1.",
+          "resolutionEvidence": ["p-7dbe95c7eaeb0dff7894f8cc", "p-f3ecca7de2875d3d2b33a305"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "LR5 improvement 2; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+      "inputSha256": "01126fad5e874cd4cd8d97bd49652f928dcd6274e27362fd17f82f8b2f28b0bf",
+      "outputSha256": "cc09b424c93d4da5264cade6d57b70d478e37f650b4931e570beacace7299d08",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[imp2 follow-up, own finding] Improver follow-up (same defect as fin-s1-a f1 on lk-1a606400 and lk-4d4ab8b5): the thirty-day appeal term of art. 154, § 1 was stated as 'within thirty days after notification' without art. 4, § 1 (p-9be3b495b3658523159c337e, version 1329939), which sets the start day per mode of notification and the rollover to the next working day; the negative scenario counted thirty days from the notification itself.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Apply art. 4, § 1 in timing, quantity, negative scenario and title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 4, § 1 (version 1329939 from 1 April 2019, the only archived version): it sets the start of every term in the decree unless a provision says otherwise, and art. 154, § 1 sets no other start rule. Quoted § 1 (opening, 1°, 2°, 3° and the expiry paragraph) as evidence; timing now states the start day per mode of notification, expiry at midnight and the rollover to the next working day; quantity and negative scenario no longer count thirty days from the notification itself; title points to art. 4, § 1. Digital notification start and 'werkdag' left unknown. Dated limitation added.",
+          "resolutionEvidence": ["p-9be3b495b3658523159c337e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "LR5 improvement 2 (own follow-up from the s1 finding); review stays null until re-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 24
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

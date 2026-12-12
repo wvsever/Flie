@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-84cae946-c9b8-42c1-9ded-911c2b0151e8",
   "kind": "prohibition",
-  "title": "Public contracts, exclusion for unpaid taxes or social security contributions (Public Procurement Act of 17 June 2016, art. 68): save overriding reasons of public interest, the contracting authority excludes at any stage a candidate or tenderer that does not meet its obligations to pay taxes or social security contributions, unless the unpaid amount does not exceed an amount set by the King, or the candidate shows certain, payable claims free of third-party commitments on public authorities or public enterprises at least equal to the arrears less that threshold; the authority gives each operator once the chance to regularise within five working days of its notification; the article ceases to apply if the debts, interest or fines were paid or a binding payment arrangement was made before the request to participate or the tender deadline",
+  "title": "Public contracts of EUR 30,000 or more, exclusion for unpaid taxes or social security contributions (Public Procurement Act of 17 June 2016, art. 68; art. 92 leaves it out for contracts with an estimated value below EUR 30,000): in a public contract of the classic sectors, save overriding reasons of public interest, the contracting authority excludes at any stage a candidate or tenderer that does not meet its obligations to pay taxes or social security contributions, unless the unpaid amount does not exceed an amount set by the King, or the candidate shows certain, payable claims free of third-party commitments on public authorities or public enterprises at least equal to the arrears less that threshold; the authority gives each operator once the chance to regularise within five working days of its notification; the article ceases to apply if the debts, interest or fines were paid or a binding payment arrangement was made before the request to participate or the tender deadline",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -95,17 +95,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De Koning bepaalt de in aanmerking te nemen fiscale dan wel sociale schulden, alsook de ter zake geldende nadere regels."
+    },
+    {
+      "id": "e10",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De overheidsopdrachten waarvan de geraamde waarde lager is dan 30.000 euro zijn uitsluitend onderworpen aan :"
+    },
+    {
+      "id": "e11",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de bepalingen inzake het personeel en materieel toepassingsgebied bedoeld in hoofdstuk 1 van titel 2;"
     }
   ],
   "actor": {
-    "text": "The contracting authority, towards candidates and tenderers with tax or social security arrears.",
-    "evidenceIds": ["e1"]
+    "text": "The contracting authority, in a public contract of the classic sectors with an estimated value of EUR 30,000 or more, towards candidates and tenderers with tax or social security arrears.",
+    "evidenceIds": ["e1", "e10"]
   },
   "action": {
     "text": "Exclude a candidate or tenderer that does not meet its obligations to pay taxes or social security contributions, after once giving it the chance to regularise.",
     "evidenceIds": ["e1", "e4"]
   },
   "conditions": [
+    {
+      "text": "The public contract has an estimated value of EUR 30,000 or more. Art. 92 subjects contracts with an estimated value below EUR 30,000 only to title 1 (except arts. 12 to 12/8 and 14), the scope rules of title 2, chapter 1, and art. 165, § 2; art. 68 is in title 2 but outside chapter 1, so it does not apply to them (see lk-c10cd665-85bb-40c7-8577-7a3355503ccb). Example: a EUR 12,000 repair job concluded by accepted invoice involves no art. 68 debt check or exclusion.",
+      "evidenceIds": ["e10", "e11"]
+    },
     {
       "text": "The King determines which tax and social debts are taken into account and the detailed rules.",
       "evidenceIds": ["e9"]
@@ -133,8 +157,10 @@
     "Source: Justel consolidated Dutch text of the Public Procurement Act of 17 June 2016 (Justel note: text updated to 16 February 2026). Force on 9 December 2026 and later amendments were not verified; the implementing royal decrees (thresholds and detailed rules) were not read.",
     "The Act governs the award (and some execution aspects) of public contracts by contracting authorities; private construction contracts are outside it.",
     "The threshold amount and the debts considered are set by the royal decree of 18 April 2017 (arts. 62 and 63: no exclusion for a social security or tax debt of at most EUR 3,000 or with a respected payment deferral), stated in lk-446a819f-a18d-4bb3-9e3a-96a5c38989ef and lk-d8754177-9107-4a75-923f-1a5f9580bb7b; this proposition holds the Act's text only. Joint-liability withholding for social and tax debts of contractors is a related but separate regime (REG-d2071c64).",
-    "For Flie: Flie does not track a company's tax or social security account; at most an office reminder to check the company's own status before a tender.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "For Flie: Flie does not track a company's tax or social security account; at most an office reminder to check the company's own status before a tender for a public contract of EUR 30,000 or more.",
+    "Special sectors (title 3) were not analysed in this record: art. 151, § 1 (passage p-ac4296f2065c28338a35f51c) makes the art. 67 to 69 exclusion grounds part of the exclusion rules where the contracting entity is a contracting authority, art. 124, § 2 keeps arts. 67 and 68 in some negotiated procedures without prior call, and art. 162 sets the same EUR 30,000 limited-value rule for title 3. Art. 18 extends title 2, chapters 1 to 5, to certain subsidised contracts at or above the European threshold; not analysed here.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-12: both blind reviews (SCOPE, MAJOR): limited the title, actor and conditions to contracts with an estimated value of EUR 30,000 or more, because art. 92 leaves art. 68 out below that value; added evidence e10 and e11, the special-sectors note and a DEPENDS_ON edge to the art. 92 record; schema 1.2.0."
   ],
   "secondOpinions": [
     {
@@ -144,14 +170,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "7f4313b0fd0ff9c31c31cb3023fa5f3a1693598922752c9f1f4955e19a062f84",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 68 §§ 1 to 3 was read in full, with arts. 62 and 63 of the royal decree of 18 April 2017 for the amount; exclusion, the two exceptions, the single five-working-day regularisation and § 3 are each quoted. It applies to a construction company that tenders for public contracts and has social security or tax debts."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-c10cd665-85bb-40c7-8577-7a3355503ccb",
+      "evidenceIds": ["e10", "e11"],
+      "note": "Art. 92 decides whether art. 68 applies: contracts with an estimated value below EUR 30,000 are 'uitsluitend onderworpen aan' title 1, the title 2 chapter 1 scope rules and art. 165, § 2, which do not include art. 68."
+    }
+  ]
 }

@@ -1,0 +1,589 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-96e7a55074d53056f6a0a6ec",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p08-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:44:22Z",
+  "completedAt": "2026-12-11T22:46:47Z",
+  "assigned": [
+    "lk-0168b515-024a-48a5-bad9-49993df9b7bd",
+    "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+    "lk-45a68c5e-4e1d-496e-8dfa-7b1d806a03eb",
+    "lk-a152829a-8c45-46fc-bb89-cc7000f202b0",
+    "lk-a737f6c1-ce47-48ab-839e-67a4e89d8b45",
+    "lk-debdbbd9-636a-471e-990f-5332f03f8214",
+    "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+    "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+    "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+    "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0168b515-024a-48a5-bad9-49993df9b7bd",
+      "inputSha256": "ed22a4c1e3cb67508ba42367b0448d73613bb8b8793163d7e3a7d654918bf301",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a884dec443fa955b5c98bfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca3e5c94aee5faaab252d0cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82448328046340b73b44212b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca31ac57a38cf7239689a153",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76b3c22be7aa27aa9a3d613d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c1fc1ba24df1527eab8839e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9038edb5d8182f1d4d83f28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fdfba92833b0ebbe21c9624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f97826d90cc980fe9736584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa00074e7e0cff7ed9e1fa51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7467ca990aaca1a3720079df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-893b9d2789021a34fb3265f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree making the 30 June 2016 statutes agreement generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ed22a4c1e3cb67508ba42367b0448d73613bb8b8793163d7e3a7d654918bf301",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 applies the agreement to PC 124 employers and their manual workers, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 3, 5 of the agreement and statutes art. 1 checked against the PDF. The 19 March 2026 amendment (constructiv-statutes-cao-2026, read from PDF) only adds a benefit (art. 4 § 1, 16°) from 1 January 2026; it does not touch the name or art. 3."
+    },
+    {
+      "propositionId": "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+      "inputSha256": "fd3de3402f307a15bb74f72d9fbda6ad2c2a5df50858079da81a252e14c81cd6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The condition of art. 12 of the 1987 Act (a collective agreement of the user's joint committee has extended the fund to agency workers) is left unverified, but archived generally binding texts satisfy it for at least two contribution types: the PC 124 agreement of 12 September 2013 on fidelity and bad-weather stamps (made binding by royal decree of 28 April 2014, pc124-stamps-cao-binding-2014-04-28), art. 1 § 1 and arts. 2-3, expressly applies to agency workers placed with PC 124 undertakings and their agency 'in overeenstemming met de bepaling van artikel 12 van de wet van 24 juli 1987'; and agreement 200169/CO/124, art. 1, applies the flat-rate contribution to agencies for workers placed with PC 124 employers. The rule stated is correct; the record only misses evidence that resolves part of its own open condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Add art. 1 § 1 (third and fourth paragraphs) and arts. 2-3 of the binding stamps agreement (pc124-stamps-cao-binding-2014-04-28) and art. 1 of 200169/CO/124 as evidence that the art. 12 condition is met for the stamps contributions and the flat-rate contribution; keep the condition open for any other contribution.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffd5b64ded0b67d5c52ca873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b23c9f0177075da41d696ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294988411f1501e59beb78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-323d5df780bff8dff53baf94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-684fa00386efa7d123d2bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aca5d929bebbade52331efd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree making the 30 June 2016 statutes agreement generally binding (not archived)",
+        "agency-sector subsistence fund rules (benefits already granted, art. 12 second paragraph)"
+      ],
+      "attestation": {
+        "propositionSha256": "fd3de3402f307a15bb74f72d9fbda6ad2c2a5df50858079da81a252e14c81cd6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies using agency workers are users under art. 27 § 2 and art. 12 of the 1987 Act.",
+        "blind": true
+      },
+      "notes": "Art. 27 § 2 and art. 12 of the 1987 Act match. Condition and exception correctly bounded; binding stamps CAO and 200169 art. 1 confirm the extension to agencies (MINOR)."
+    },
+    {
+      "propositionId": "lk-45a68c5e-4e1d-496e-8dfa-7b1d806a03eb",
+      "inputSha256": "ce5b6835d25fd515caf0e106959e11870624213260770fd55c7499075e78992b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record rests only on the deposited statutes agreement, whose generally binding status it leaves unverified. The separate generally binding agreement that art. 33 refers to for the art. 29, 1° contributions is archived: the PC 124 agreement of 12 September 2013 on fidelity and bad-weather stamps, made binding by royal decree of 28 April 2014 (pc124-stamps-cao-binding-2014-04-28). Its art. 8 lays down the same consequence (10 pct. surcharge on the amount due and late-payment interest at the social-security rate of the Act of 27 June 1969, from expiry of the art. 7 term until payment), collected by PDOK for the fund (art. 6). The rule is therefore confirmed by a binding instrument; the record should cite it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add arts. 6-8 of the binding stamps agreement (pc124-stamps-cao-binding-2014-04-28) as primary evidence of the 10% surcharge and interest, keeping the statutes arts. 33-35 as the framework.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad198b86d5ec869709fced76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af848962cc9e76066b951561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8710bd1bcf1b30a33ebc6605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a63f2ab013b8268ceac5ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a147b874f611703a4082a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "current social-security late-payment interest rate (Act of 27 June 1969 implementing rules)"
+      ],
+      "attestation": {
+        "propositionSha256": "ce5b6835d25fd515caf0e106959e11870624213260770fd55c7499075e78992b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers owe the art. 29, 1° stamps contributions and the late-payment consequences.",
+        "blind": true
+      },
+      "notes": "Arts. 29-35 re-read from the PDF: art. 33 covers only art. 29, 1°; art. 30 sends 2°-6° to RSZ. Binding stamps CAO art. 8 confirms the 10% surcharge and interest."
+    },
+    {
+      "propositionId": "lk-a152829a-8c45-46fc-bb89-cc7000f202b0",
+      "inputSha256": "403b264cedfbeff8e9041bb87ef2e5529c0efd774b1ae5c5e7ff1fe5b0678b89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f0ac010e995acf3a9139700e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffd5b64ded0b67d5c52ca873",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b23c9f0177075da41d696ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5294988411f1501e59beb78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f08b538c951fd7ea03bb2605",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree making the 30 June 2016 statutes agreement generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "403b264cedfbeff8e9041bb87ef2e5529c0efd774b1ae5c5e7ff1fe5b0678b89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 27 § 1 covers employers under PC 124, i.e. Belgian construction companies employing manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 27 § 1 and art. 28 § 1 match the PDF. Art. 28 is an anti-avoidance rule rather than an exception, but the wording is accurate."
+    },
+    {
+      "propositionId": "lk-a737f6c1-ce47-48ab-839e-67a4e89d8b45",
+      "inputSha256": "2df359d5a6f6b76e2f2e245e973763401198422e8c471509234023fab1ae7c4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb8c96eaf2c2fdf5a73fa4d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd789a0d37a62ef7fddcb624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a871ff6d1e2bc50489419c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87b4e59f736235def3aa39f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6e71ea3892b096e1166bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fd283ef72a6d1286e832cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6e090a2fe34a6d408c84186",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18c4f2daec81123e2e6acfac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ed627d52f6cd5d0651970d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-684397030b681d19795b0ccb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a147b874f611703a4082a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a63f2ab013b8268ceac5ef5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 agreement of 3 June 2004 (72150/CO/124) on the flat-rate contribution",
+        "flat-rate contribution agreements for quarters other than Q3 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "2df359d5a6f6b76e2f2e245e973763401198422e8c471509234023fab1ae7c4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 29 and 200169/CO/124 art. 1 apply to PC 124 employers.",
+        "blind": true
+      },
+      "notes": "Art. 29 read from PDF (Dutch says employers of art. 27, French says art. 14; not material). 200169/CO/124 figures, scope and term verified against its PDF; correctly limited to Q3 2026 as an example."
+    },
+    {
+      "propositionId": "lk-debdbbd9-636a-471e-990f-5332f03f8214",
+      "inputSha256": "946b6f8136cc99e680332f32dab5d91f8bec874a471dcecb62b0744c661c0167",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the separate generally binding agreement for the art. 29, 1° contributions 'is not saved'. It is archived: the PC 124 agreement of 12 September 2013 on fidelity and bad-weather stamps, binding by royal decree of 28 April 2014 (pc124-stamps-cao-binding-2014-04-28). Its art. 7 confirms the deadline ('driemaandelijks en uiterlijk op de laatste dag van de maand die volgt op het kwartaal') and adds that the date of crediting to the collecting body's account counts as the payment date and that payment is by transfer with the form the body sends in the third month of the quarter; art. 9 gives recognised social secretariats 20 working days after that term to pass on contributions received in time from their members. None of this changes the employer's deadline, but the note is stale and the payment-date rule is worth stating.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Replace 'not saved' with a reference to pc124-stamps-cao-binding-2014-04-28, cite its art. 7 for the deadline and the credit-date rule, and mention the art. 9 window for social secretariats.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a63f2ab013b8268ceac5ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad198b86d5ec869709fced76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af848962cc9e76066b951561",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a147b874f611703a4082a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "946b6f8136cc99e680332f32dab5d91f8bec874a471dcecb62b0744c661c0167",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers owe the art. 29, 1° contributions collected under art. 33.",
+        "blind": true
+      },
+      "notes": "Art. 34 deadline confirmed by art. 7 of the binding stamps CAO; stale 'not saved' note (MINOR)."
+    },
+    {
+      "propositionId": "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+      "inputSha256": "fe1524d72fefc7d7eb8540548bff57f15c4abf3cbbbff44596abf9f45734728e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d2c80bb76d8701858e8d451f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-637d76a352a16fd09b16a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85480e90dbf748cb10295dcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-207bd2b3a680052df7190ed8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cd62201e494caf667eca4e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dimona royal decree amendments after 31 March 2022 (Justel consolidation stops there)"
+      ],
+      "attestation": {
+        "propositionSha256": "fe1524d72fefc7d7eb8540548bff57f15c4abf3cbbbff44596abf9f45734728e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 applies the decree to all employers, including Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 4 items 1-7 match. Scope exclusions of art. 3 and the special regimes of arts. 5-7/2 do not change the basic data. The 2002 report sentence sits under conditions but is labelled as report."
+    },
+    {
+      "propositionId": "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+      "inputSha256": "26c08968200bb7c840117fa6de35e49a4c9c55cd2a5a2e0b49bb3cdb9d83b7e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64104650f21c35c487e74712",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab1b07d6d360e4e5b819fcb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cd62201e494caf667eca4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98327094f52e4ba9f19b720b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32343b9ac5a45ae8f23be148",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dimona royal decree amendments after 31 March 2022 (Justel consolidation stops there)"
+      ],
+      "attestation": {
+        "propositionSha256": "26c08968200bb7c840117fa6de35e49a4c9c55cd2a5a2e0b49bb3cdb9d83b7e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to agencies supplying workers to construction companies; the user company is affected indirectly.",
+        "blind": true
+      },
+      "notes": "Art. 6 § 1 and § 2 match; the 6° occasional-worker data concern hotel, agriculture and horticulture users only."
+    },
+    {
+      "propositionId": "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+      "inputSha256": "49d1ebb063fadfdc389bf00679f18516335ed26f081839857e951e7db98ab93c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c1e111815a9cc647d72a4f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a7c4230f3c9646a2f203401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e239e6e98f296aad5dfaad76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dimona royal decree amendments after 31 March 2022 (Justel consolidation stops there)"
+      ],
+      "attestation": {
+        "propositionSha256": "49d1ebb063fadfdc389bf00679f18516335ed26f081839857e951e7db98ab93c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Dimona filed by a construction employer receives the art. 11 notice.",
+        "blind": true
+      },
+      "notes": "Art. 11 three paragraphs match; working days and the material-error reservation kept."
+    },
+    {
+      "propositionId": "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6",
+      "inputSha256": "713d3c28db6685f1bd5855611a25332e6667a6c831a4bd2638ae9ea49f0286b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Limitation 4 still says operative art. 7 'not in the package and not read', which contradicts limitation 6 and the conditions, where art. 7 (passage p-ab1b07d6d360e4e5b819fcb8) is cited and read. The stale sentence could make a reader discount the operative evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Delete or reword limitation 4 to say that art. 7 as consolidated to 31 March 2022 was read and that later changes to student declarations are not verified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8cd62201e494caf667eca4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98327094f52e4ba9f19b720b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32343b9ac5a45ae8f23be148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64104650f21c35c487e74712",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1b07d6d360e4e5b819fcb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb209e0e3006eae1a6e01b1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Dimona royal decree amendments after 31 March 2022 (Justel consolidation stops there)",
+        "current student-work rules in art. 17bis of the royal decree of 28 November 1969"
+      ],
+      "attestation": {
+        "propositionSha256": "713d3c28db6685f1bd5855611a25332e6667a6c831a4bd2638ae9ea49f0286b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that hire students under art. 120 of the 1978 Act declare them with art. 7 data.",
+        "blind": true
+      },
+      "notes": "Art. 7 1°-4° match; report statement on inspection copy is labelled report-only. Stale contradictory limitation (MINOR)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
