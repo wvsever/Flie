@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-09cb3e22-78db-480e-9f33-f036186dc344",
   "kind": "financial",
-  "title": "RSZ royal decree 1969 art. 54ter: EUR 50 plus EUR 4 per missing or changed line when RSZ drafts or corrects the declaration ex officio; a late quarterly declaration costs EUR 495.79 plus EUR 247.89 per EUR 24,789.35 of contributions above EUR 49,578.70; incomplete or incorrect means at least 5% missing six months after the quarter",
+  "title": "RSZ royal decree 1969 art. 54ter: EUR 50 plus EUR 4 per missing or changed line when RSZ drafts or corrects the declaration ex officio; a late quarterly declaration costs EUR 495.79 plus EUR 247.89 per EUR 24,789.35 of contributions above EUR 49,578.70; incomplete or incorrect means at least 5% missing six months after the quarter; the same late-filing amounts apply, after a registered-letter warning, when RSZ finds that the employer or its agent habitually files incomplete or incorrect declarations and the fault recurs",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -85,6 +85,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "ten minste 5 % vertegenwoordigt van het totaal aantal natuurlijke personen vermeld in de aangifte;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+      "passageId": "p-06b84144933b9151e3ec49ff",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dezelfde bedragen zijn van toepassing als de Rijksdienst voor sociale zekerheid vaststelt dat de werkgever of zijn mandataris"
+    },
+    {
+      "id": "e10",
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+      "passageId": "p-06b84144933b9151e3ec49ff",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gewoonlijk een onvolledige of onjuiste aangifte overmaakt."
+    },
+    {
+      "id": "e11",
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+      "passageId": "p-06b84144933b9151e3ec49ff",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "per aangetekende brief verwittigen en zal vervolgens de forfaitaire vergoeding toepassen voor het of de volgende kwartalen als de werkgever of zijn mandataris"
     }
   ],
   "actor": {
@@ -92,13 +122,17 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Owes flat-rate indemnities for ex officio drafting or correction of the declaration and for a late declaration.",
-    "evidenceIds": ["e1", "e2", "e5", "e6"]
+    "text": "Owes flat-rate indemnities for ex officio drafting or correction of the declaration, for a late declaration and, after a warning, for habitually incomplete or incorrect declarations.",
+    "evidenceIds": ["e1", "e2", "e5", "e6", "e9"]
   },
   "conditions": [
     {
       "text": "Incomplete: six months after the quarter, employment lines are missing for at least 5% of the persons declared. Incorrect: six months after the quarter, wage elements of at least 5% of the declared wage mass are missing.",
       "evidenceIds": ["e3", "e4", "e8"]
+    },
+    {
+      "text": "The art. 54ter § 2 amounts (EUR 495.79 plus EUR 247.89 per bracket) also apply when RSZ finds that the employer or its agent (or the receiver continuing the business as employer) habitually files an incomplete or incorrect declaration; RSZ warns by registered letter and then applies the indemnity for the following quarter or quarters in which the same fault recurs.",
+      "evidenceIds": ["e9", "e10", "e11"]
     }
   ],
   "exceptions": [],
@@ -119,16 +153,8 @@
     "Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security for employees (Belgian Official Gazette 5 December 1969, in force 1 January 1970), archived Justel consolidated Dutch text with updates to 17 July 2026 (title passage p-31eb33aa4714c070f7f2c9a4). It is legislation (royal decree) and binding; amounts cited are those in the consolidated text and may since have been indexed or changed by later royal decrees not checked here.",
     "The archived HTML renders the degree and paragraph signs and some accented letters as U+FFFD, and keeps Justel amendment markers such as [9 ... ]9 inline; quotes avoid those characters or keep them exactly as extracted.",
     "For Flie: shows why complete and timely payroll data matter; no rule built.",
+    "LR5 improvement 2026-12-11: the second trigger of art. 54ter § 2, last paragraph (habitually incomplete or incorrect declarations, after a registered-letter warning) added to the title, action and conditions.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "720096268f00088d855e0f73c75511a619426948bdce72e8ce6fbfcf937ba7d1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: it matches the royal decree of 28 November 1969."
-  }
+  "review": null
 }

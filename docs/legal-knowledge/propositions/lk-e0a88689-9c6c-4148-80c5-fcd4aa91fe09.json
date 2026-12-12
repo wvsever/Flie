@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09",
   "kind": "obligation",
-  "title": "Peppol BIS Billing 3.0 (not law): a correction may be a credit note (type 381) or a negative invoice (type 380 with negative amounts, prices stay positive); receivers must support both; a credit note or negative invoice may refer to the preceding invoice number, with its issue date when the number is not unique",
+  "title": "Peppol BIS Billing 3.0 (not law): a correction may be a credit note (type 381) or a negative invoice (type 380 with negative amounts, prices stay positive); receivers must support both; in the specification a credit note or negative invoice may refer to the preceding invoice number, with its issue date when the number is not unique; under Belgian VAT law (royal decree no. 1, art. 12, §§ 1 and 3, extended to structured electronic invoices from 1 January 2026) a correcting document must refer to the invoice it corrects",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -105,6 +105,106 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Each Preceding Invoice reference (BG-3) shall contain a Preceding Invoice reference (BT-25)."
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-99401f32a346887e0af4c0a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Er wordt een verbeterend stuk in de zin van artikel 53, "
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-99401f32a346887e0af4c0a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uitgereikt of opgesteld wanneer de factuur of "
+    },
+    {
+      "id": "e13",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-99401f32a346887e0af4c0a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "na de uitreiking of het opstellen ervan, moeten worden verbeterd."
+    },
+    {
+      "id": "e14",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-99401f32a346887e0af4c0a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bedoeld verbeterend stuk bevat een verwijzing naar de te verbeteren factuur of naar het te verbeteren stuk."
+    },
+    {
+      "id": "e15",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-706534472942a08b3606bbbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2bis, derde lid,\" ingevoegd tussen de woorden \"53, "
+    },
+    {
+      "id": "e16",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-e2e461d262c23b930a855970",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "HOOFDSTUK 4. - Gestructureerde elektronische facturen"
+    },
+    {
+      "id": "e17",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-5d92e9d8e6bb36917069d1f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hoofdstuk 4 van dit besluit treedt in werking op 1 januari 2026."
+    },
+    {
+      "id": "e18",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ieder document dat wijzigingen aanbrengt in en specifiek en ondubbelzinnig verwijst naar de oorspronkelijke in het eerste en het tweede lid bedoelde factuur geldt als gestructureerde elektronische factuur en wordt uitgereikt in hetzelfde formaat als de oorspronkelijke factuur."
+    },
+    {
+      "id": "e19",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-e4fca6f1cff90b5854bc330c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 2bis wordt ingevoegd en § 3 wordt vervangen (Art. 3, W 06.02.2024, B.S. 20.02.2024, pg. 24025, Numac: 2024001635) met ingang van 01.01.2026 (Art. 6, eerste lid, W 06.02.2024)."
+    },
+    {
+      "id": "e20",
+      "sourceId": "vat-royal-decree-1-1992",
+      "sourceSha256": "d267135958110ccdce60ce8586404a88c221cb15c97d7902dfa4ec49aa8e8474",
+      "passageId": "p-99401f32a346887e0af4c0a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "mag dit stuk worden vervangen door een door de medecontractant opgestelde verbeterende afrekening."
     }
   ],
   "actor": {
@@ -121,8 +221,12 @@
       "evidenceIds": ["e6", "e7"]
     },
     {
-      "text": "Reference to the corrected invoice: invoice number (mandatory in each reference) and its issue date where the number is not unique; for corrections of many invoices, the invoicing period with an explanatory note may be given instead.",
+      "text": "Specification: a credit note or negative invoice can refer to the corrected invoice(s) in BG-3 Preceding invoice reference, giving the invoice number (mandatory in each reference) and its issue date where the number is not unique; for corrections of many invoices, the invoicing period with an explanatory note may be given instead.",
       "evidenceIds": ["e8", "e9", "e10"]
+    },
+    {
+      "text": "Belgian VAT law: when an invoice must be corrected after it was issued, a correcting document is issued or drawn up (royal decree no. 1, art. 12, § 1), and that correcting document contains a reference to the invoice or document it corrects (art. 12, § 3). Art. 8 of the royal decree of 17 December 2025, in its chapter 4 on structured electronic invoices in force from 1 January 2026, inserts VAT Code art. 53, § 2bis, third paragraph, into art. 12, § 1, so the rule covers corrections of structured electronic invoices. For a Belgian taxable person the reference to the corrected invoice is therefore required by law, not optional as the specification's wording alone suggests. At statutory level, VAT Code art. 53, § 2bis, third paragraph (inserted by the Act of 6 February 2024 with effect from 1 January 2026) provides that any document that amends and specifically and unambiguously refers to the original structured electronic invoice counts as a structured electronic invoice and is issued in the same format as the original invoice. Under art. 12, § 1, second paragraph, of royal decree no. 1 the correcting document may, under the conditions of VAT Code art. 53, § 2, second paragraph, be replaced by a correcting statement drawn up by the co-contractor. Whether the specification's alternative for many invoices (invoicing period with a note instead of invoice references) satisfies art. 12, § 3 was not established by the texts read and stays unknown.",
+      "evidenceIds": ["e11", "e12", "e13", "e14", "e15", "e16", "e17", "e18", "e19", "e20"]
     }
   ],
   "exceptions": [
@@ -139,8 +243,10 @@
     "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
     "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
     "Passages from package rq-d93148dbf4fbba63885d28e17a2c3088 and rq-3c37fff0eedea319c2092e0e078245f1 and context sections 5.6 and 5.6.1 are also cited.",
-    "Belgian VAT rules on correcting documents (royal decree no. 1, art. 12, amended by the royal decree of 17 December 2025) were not read for this proposition. Both texts are archived (vat-royal-decree-1-1992 and vat-royal-decree-2025-12-17) and REG-019a5498 records the 2025 amendment. Whether a negative invoice is acceptable for Belgian VAT purposes was not established.",
+    "Belgian VAT rules on correcting documents: royal decree no. 1, art. 12, §§ 1 and 3 (vat-royal-decree-1-1992, Justel consolidated text updated to 31 December 2025, which still lacks the words inserted by the 2025 decree) and arts. 8 and 33 of the royal decree of 17 December 2025 (vat-royal-decree-2025-12-17) are now read and cited (e11-e17); the full statement of art. 12 is lk-7eb9ae45-e540-4716-8705-ad7411eaf88f. The Justel copies replace section signs and accented letters with U+FFFD, so quotes stop before them. The Minister of Finance's rules on how the correcting document is issued (art. 12, § 3, second sentence) were not read. Whether a negative invoice (type 380) is acceptable as a correcting document for Belgian VAT purposes was not established.",
     "For Flie: a final invoice after advance invoices, or a credit note, should keep a link to the earlier invoice numbers and dates so the reference can be filled.",
+    "LR5 improvement 2026-12-11: after review lp-cd067dce60502866e1be7bf7 (Opus p106-a, MAJOR SCOPE), the archived royal decree no. 1 art. 12, §§ 1 and 3 and art. 8 of the royal decree of 17 December 2025 were added as evidence; the title and a new condition state that under Belgian VAT law the correcting document must refer to the invoice it corrects, while the reference stays optional at the level of the specification. The record now mixes the specification with Belgian law; the specification statements are unchanged.",
+    "LR5 improvement 2026-12-11: after review B of lp-ed403b57026f1b55e15cc9a8 (Opus r86-b, MINOR COVERAGE), VAT Code art. 53, § 2bis, third paragraph (vat-code-art-53, text in force from 20 February 2026 on the archived page, passage p-72f5aef3b5b710f5b8d1cbdc; insertion from 1 January 2026 per its history, p-e4fca6f1cff90b5854bc330c) is quoted for the reference and same-format rule, and the co-contractor's correcting statement of royal decree no. 1, art. 12, § 1, second paragraph is added. Whether that second paragraph now also refers to § 2bis (as amended by the royal decree of 17 December 2025) was not verified; whether a negative invoice satisfies the same-format rule for a credit-note correction stays unknown.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -151,14 +257,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "5557605fccfb0c33b258fbc43616c9850a13c74589840602eead952cb3b64f4f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the credit note and negative invoice sections and rule BR-55 of Peppol BIS Billing 3.0.22 support both ways of correcting; whether a negative invoice is acceptable under Belgian VAT rules stays open, as the proposition says. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
-  }
+  "review": null
 }

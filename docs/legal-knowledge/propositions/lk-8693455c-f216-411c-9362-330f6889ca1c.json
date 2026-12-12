@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8693455c-f216-411c-9362-330f6889ca1c",
+  "kind": "prohibition",
+  "title": "Judicial Code art. 1385bis, first and second paragraphs: at a party's request a judge may order the other party to pay a penalty payment (dwangsom) if the main order is not complied with, without prejudice to damages; no penalty payment may be imposed for an order to pay a sum of money or for claims on the performance of employment contracts; it may be requested for the first time on opposition or appeal",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-650382d9c8dcdd892f8e90f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De rechter kan op vordering van een der partijen de wederpartij veroordelen tot betaling van een geldsom, dwangsom genaamd, voor het geval dat aan de hoofdveroordeling niet wordt voldaan [1 of als de bepalingen betreffende de vertrouwelijkheid van bedrijfsgeheimen, bedoeld in artikel 871bis, niet worden nageleefd]1, onverminderd het recht op schadevergoeding indien daartoe gronden zijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-650382d9c8dcdd892f8e90f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een dwangsom kan echter niet worden opgelegd in geval van een veroordeling tot betaling van een geldsom, noch ten aanzien van de vorderingen ter zake van de nakoming van arbeidsovereenkomsten."
+    },
+    {
+      "id": "e3",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-650382d9c8dcdd892f8e90f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De dwangsom kan ook voor het eerst in verzet of in hoger beroep worden gevorderd."
+    }
+  ],
+  "actor": {
+    "text": "A judge, the party that obtains a main order, and the party ordered to comply with it.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "A penalty payment may be imposed only on a party's claim, to secure compliance with a main order (or with the confidentiality rules of art. 871bis); it must not be imposed for an order to pay money or for employment-contract performance claims.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "A party must claim the penalty payment; the article does not provide for one of the judge's own motion.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The penalty attaches to non-compliance with the main order (or, since 2018, with the trade-secret confidentiality rules of art. 871bis).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Excluded: an order to pay a sum of money, and claims on the performance of employment contracts.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The claim may first be made on opposition or on appeal.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: Judicial Code Part IV, Justel consolidated text (Dutch), copy saved on 5 December 2026 (`judicial-code-part-4-civil-procedure-1967`); the copy's latest amendment annotations take effect on 1 September 2026. Amendments published after the copy was taken were not checked.",
+    "Consequence for payment disputes: an order to pay an invoice cannot carry a penalty payment under this article; enforcement of a money judgment follows Part V (attachment), not art. 1385bis. Whether a mixed order (for example to complete works or else pay) can carry one is a question of case law not read here.",
+    "Unverified background, not read: art. 1385bis is understood to implement the Benelux Uniform Law on penalty payments, whose interpretation by the Benelux Court of Justice is authoritative. Neither the Benelux Convention nor that case law is saved. No case law was read. How courts apply this article to construction disputes (for example neighbour nuisance or a stop of works) is a jurisprudence question for DSP-L11 and is not answered here.",
+    "For Flie (proposed DSP-P4, not built): a penalty payment is recorded only as the court ordered it, as a conditional exposure; Flie never infers one from a money claim and never adds one the order does not contain (scenario DSP-S16).",
+    "LR5 improvement 2026-12-10: Benelux statement marked as unverified background, and the art. 871bis ground added to the action (reviews run-dsp-opus-58bf-a f1, f2, run-dsp-opus-58bf-b f1).",
+    "Research proposition authored on 10 December 2026 by an Opus session of the DSP workstream, not reviewed and not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/dsp-l02-review-2026-12-10.md#run-dsp-opus-58bf-d",
+      "propositionSha256": "0771cdd8d469236d8c0b854fc08b83a97b27cd2a027d6040a24cb382ac7ef2e4",
+      "digestVersion": "2",
+      "sessionId": "run-dsp-opus-58bf-d",
+      "reviewedAt": "2026-12-10T22:24:15Z",
+      "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-d.json"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9",
+    "propositionSha256": "0771cdd8d469236d8c0b854fc08b83a97b27cd2a027d6040a24cb382ac7ef2e4",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "871bis ground (in force 24 August 2018) and party-claim requirement correctly stated; Benelux statement bounded.",
+    "digestVersion": "2",
+    "sessionId": "run-dsp-opus-58bf-c",
+    "reviewedAt": "2026-12-10T22:24:51Z",
+    "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-c.json"
+  }
+}

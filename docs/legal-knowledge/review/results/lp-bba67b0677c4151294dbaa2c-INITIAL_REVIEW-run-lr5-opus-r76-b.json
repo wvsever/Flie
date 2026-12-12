@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-bba67b0677c4151294dbaa2c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r76-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1729d326557a3d96ba859bca928b49c1d7530a93",
+  "startedAt": "2026-12-11T07:20:30Z",
+  "completedAt": "2026-12-11T07:24:37Z",
+  "assigned": [
+    "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+    "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+    "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+    "lk-7809be0b-4986-464f-ac4a-bcc279b400ca",
+    "lk-83dfe980-c30e-483e-b95a-086a252d2f25",
+    "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+    "lk-ffd0e074-058b-4a32-af04-7b59c8050628"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+      "inputSha256": "20ebc98a36efb8a644d2d8e0ae6c7cc628383ddd9319a10783d25c1aef807bbe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The art. 14 conditions and exceptions rest on the archived Justel text of the royal decree of 18 April 1974, whose header reads 'tekstbijwerking tot 14-02-2008'; the limitations record the consolidation date of the 2001 decree but not of the 1974 decree, so a later amendment of art. 14 is not excluded and the record does not say so. Art. 14 as archived (amended 1989 and 1999) is read correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Add a limitation: the archived royal decree of 18 April 1974 (royal-decree-1974-04-18) is Justel's consolidation updated to 14 February 2008; amendments after that date were not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-552098d552bba887c88bed4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58507b0d92d4972d5cb7cae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe47cd5b70a99de4907cc79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa5a941b4d0181223921aff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a909060b424871d0979ccf92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a3a0aea0b02f5cc1199aad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d34726c0c99748eabbf6b6f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "public-holidays-act-1974 (Public Holidays Act of 4 January 1974; not needed for the definitions, the wage amount is not claimed)"
+      ],
+      "attestation": {
+        "propositionSha256": "20ebc98a36efb8a644d2d8e0ae6c7cc628383ddd9319a10783d25c1aef807bbe",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social-security and labour law that binds every private-sector employer of employees, including a construction company under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 20, 1° and 2°, art. 22 and art. 14 of the 1974 decree are restated correctly, including uninterrupted service, the days usually not worked, the urgent-reason and new-employer exceptions; the Report is labelled as explanatory. One MINOR currency limitation."
+    },
+    {
+      "propositionId": "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+      "inputSha256": "78acaaba38fd9378adae6b0dc057646ab378cfc34826a33358c6fa0ee9da17f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-05cd652aaa4b3a4292c36500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab7cc90974acad637eb8c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-332ed8e7de355e7016f93c8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba2aad478cc481ede5624fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02c9c0178dd6473ace0dd9b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d14446d5496aa26a5d2f123",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf6620a77a44ab2732e4f4b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "78acaaba38fd9378adae6b0dc057646ab378cfc34826a33358c6fa0ee9da17f6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social-security and labour law that binds every private-sector employer of employees, including a construction company under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 2 is stated as permissive with its hour, day and period definitions; arts. 3 and 9 are quoted from the operative text and the Report statements are attributed to the Report. No findings."
+    },
+    {
+      "propositionId": "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+      "inputSha256": "79e2625692f979251a4047cdfb1c0ff85032545d4a8a6e61dc783b3a08f345ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f8c9cd6ff9171d075425776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02c9c0178dd6473ace0dd9b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-847b83319552133cb977c80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f3e7f1003edaec5652d066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b994f21f1c9887cb802b504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7969b13e5276744cd56138c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21c7c44e016d185fa760d358",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "79e2625692f979251a4047cdfb1c0ff85032545d4a8a6e61dc783b3a08f345ba",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social-security and labour law that binds every private-sector employer of employees, including a construction company under PC 124.",
+        "blind": true
+      },
+      "notes": "Scope (art. 1), art. 69 and the entry into force (art. 70, royal decree of 5 November 2002) match the archive, which Justel updated to 9 March 2022; RSZ codification is explicitly marked as guidance, not a condition of the decree. No findings."
+    },
+    {
+      "propositionId": "lk-7809be0b-4986-464f-ac4a-bcc279b400ca",
+      "inputSha256": "1ffb200abb82bf8e507cc36c15bd2f6f4cdcdba89c4da46ec1fa40f17b8d7f29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f6401a0afbb1fb4270d4e06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c3f8bee1a54d24470a2503d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-515e720f7f4f9fc6d97859a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63533aee132916a8fcc78d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a65b2d00d68638a4ec1e2ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-286f2589d495be5efabfd6a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "health-insurance-royal-decree-1996-07-03 (art. 239, § 1, referred to by art. 30; not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "1ffb200abb82bf8e507cc36c15bd2f6f4cdcdba89c4da46ec1fa40f17b8d7f29",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social-security and labour law that binds every private-sector employer of employees, including a construction company under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 30 and its exclusions, the 2016 repeal of art. 24 and the corrected attribution of the 'do not ask the employer for the cause' remark to art. 28 are right. The cost-allocation statements are the 2001 Report's own words and labelled as such; whether they still describe the guaranteed-wage rules after later Employment Contracts Act amendments was not checked against an archived text (unverified, not a finding)."
+    },
+    {
+      "propositionId": "lk-83dfe980-c30e-483e-b95a-086a252d2f25",
+      "inputSha256": "cd0d6938b3865da2a3e5c1d5202d1deb4e726da469c28f4a71003c17fa2b7a5d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The royal decree no. 213 art. 7 condition says the limits 'may be exceeded per calendar year in the summer period or a period of intense activity' but drops the bounds and prerequisites of the same paragraph: at most 180 hours a year, at most 1 hour 30 minutes a day, prior agreement of the majority of the union delegation for the first 130 hours (or informing the joint-committee chair where there is none), and the § 2 procedure for the next 50 hours. The limitation only says the hours and daily maximum are not repeated. In addition the archived royal decree no. 213 is Justel's text updated to 10 January 2022, which the limitations do not record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "State in the condition 'by at most 180 hours a calendar year, at most 1 h 30 a day, the first 130 hours with prior majority union-delegation agreement (or informing the PC chair) and the next 50 under art. 7, § 2, paragraphs 4 to 6', citing p-20dca576856104e5d0c74265, and add that the archived royal decree no. 213 is updated to 10 January 2022.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The art. 25bis exception omits § 4 of the same passage (not applicable to workers reducing their working time under chapter IV, section 5 of the Recovery Act of 22 January 1985; part-time workers only on a temporary increase of work and after three years of part-time work, unless they had an agreement on the publication date of the Act of 18 May 2026) and the transitional rule of art. 8 of that Act (voluntary-overtime-social-penal-code-act-2026-05-18: it has effect from 1 April 2026 and an agreement given before 1 April 2026 for a period running past that date stays valid). 'In force 1 April 2026' is retroactive effect of an Act published 1 June 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e19"],
+          "proposedCorrection": "Add the art. 25bis, § 4 scope limits and say that art. 2 of the Act of 18 May 2026 has retroactive effect from 1 April 2026, with earlier agreements staying valid (art. 8 of that Act).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78fab3dd20fbb2c9120fbab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e51c226f33daf4fc40a64a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13c143207afd57d27809decd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1cad0f7818ebb8c9a53a793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca7d7ddde11eee40b17c6e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed6f064a130d2550d5d5ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cd0d6938b3865da2a3e5c1d5202d1deb4e726da469c28f4a71003c17fa2b7a5d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social-security and labour law that binds every private-sector employer of employees, including a construction company under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 12 and arts. 13 to 15 are correct; art. 29 §§ 1, 2 and 4 and art. 25bis §§ 1 to 3 (360 h, 240 h without overtime pay, employer's wish, written yearly agreement) match the Labour Act consolidated to 1 June 2026; the unknown classification of voluntary overtime under arts. 12 to 15 is stated. Two MINOR completeness findings."
+    },
+    {
+      "propositionId": "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+      "inputSha256": "a8e89a7b2f86b4b18424bd8b9fcc22b7abf70b469b91c58e548a614968cde9c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a8e89a7b2f86b4b18424bd8b9fcc22b7abf70b469b91c58e548a614968cde9c0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social-security and labour law that binds every private-sector employer of employees, including a construction company under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 13 (date, signature, works-council signatures under art. 11, consultation attestation) and the three art. 14 exceptions, including 3° in force 1 January 2024, match the Work Rules Act consolidated to 1 June 2026; the Act of 18 May 2026 changed arts. 6, 11 and 12, not arts. 13 and 14. No findings."
+    },
+    {
+      "propositionId": "lk-ffd0e074-058b-4a32-af04-7b59c8050628",
+      "inputSha256": "54a7ec84ff144495b3b1ad94bf5ffc72bc51e3c92d5d0bbe7b5d4fecbf335e8c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ab15153e444c56e1c751bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54a7ec84ff144495b3b1ad94bf5ffc72bc51e3c92d5d0bbe7b5d4fecbf335e8c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal social-security and labour law that binds every private-sector employer of employees, including a construction company under PC 124.",
+        "blind": true
+      },
+      "notes": "Arts. 12bis, 12ter §§ 1, 3 and 4, 12ter/1 and 6/1 § 3 are restated with their conditions; the 'fourth paragraph' reference still points to the art. 20bis entries after the Act of 18 May 2026 replaced only the first paragraph of art. 6, § 1, 1°. Parallel Labour Act routes are named as not covered. No findings."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

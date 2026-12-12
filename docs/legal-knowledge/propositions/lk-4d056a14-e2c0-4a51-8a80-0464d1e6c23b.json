@@ -125,6 +125,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "U kan dus nooit een bepaalde dag onder meer dan één code plaatsen."
+    },
+    {
+      "id": "e13",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432",
+      "passageId": "p-1b994f21f1c9887cb802b504",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De definities inzake arbeidstijdgegevens die voorkomen in de regelingen opgesomd in artikel 1 en niet overeenstemmen met de in dit besluit opgenomen definities, worden met ingang van de inwerkingtreding van dit besluit van rechtswege vervangen door deze definities."
+    },
+    {
+      "id": "e14",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432",
+      "passageId": "p-1b994f21f1c9887cb802b504",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan afwijkingen bepalen op de in dit besluit genomen definities."
+    },
+    {
+      "id": "e15",
+      "sourceId": "working-time-definitions-royal-decree-2001",
+      "sourceSha256": "75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432",
+      "passageId": "p-1b994f21f1c9887cb802b504",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Afwijkingen op de in dit besluit genomen definities zijn slechts toegelaten na het met redenen omkleed advies van het Algemeen Co�rdinatiecomit� bij de Kruispuntbank van de sociale zekerheid en van de Nationale Arbeidsraad."
     }
   ],
   "actor": {
@@ -137,7 +167,7 @@
   },
   "conditions": [
     {
-      "text": "RSZ guidance (DmfA instructions 2026/4, not law): for the quarterly declaration the working-time data are grouped into codes, the components of a code are added together, and a given day or period is declared under one code only.",
+      "text": "Not a condition of the decree: RSZ guidance (DmfA instructions 2026/4, not law) states that for the quarterly declaration the working-time data are grouped into codes, the components of a code are added together, and a given day or period is declared under one code only.",
       "evidenceIds": ["e11", "e12"]
     }
   ],
@@ -145,6 +175,10 @@
     {
       "text": "According to the Report to the King, the self-employed scheme (and overseas social security and social assistance) are outside the uniform definitions.",
       "evidenceIds": ["e7", "e8"]
+    },
+    {
+      "text": "Art. 69: definitions of working-time data in the schemes listed in art. 1 that do not match the decree's are replaced by operation of law from its entry into force; the King may set derogations from the decree's definitions, only after the reasoned advice of the General Coordination Committee at the Crossroads Bank for Social Security and of the National Labour Council. Whether any such derogation exists was not checked.",
+      "evidenceIds": ["e13", "e14", "e15"]
     }
   ],
   "timing": [
@@ -161,6 +195,7 @@
     "The Report to the King (Verslag aan de Koning) is published with the decree on the Justel page; it explains the 2001 text and is not itself a normative provision. Its article references follow the original 2001 numbering (for example art. 24, the waiting day, repealed in 2016, and paternity leave cited as art. 34).",
     "9 December 2026 follow-up: the RSZ instructions on the codification of working-time data are archived as rsz-dmfa-working-time-codification (instructions 2026/4, guidance, not law) and were read. For Flie: absence and time categories exported to a payroll provider could be labelled with these definitions, but the DmfA codes group several definitions (code 1 alone covers normal work, guaranteed-wage absences, public holidays and paid technical breakdown), so a one-to-one mapping from a Flie category to a code does not exist and the payroll provider decides the declaration.",
     "9 December 2026, archived texts: according to docs/texts-to-download.md, Justel's page of the royal decree of 10 June 2001 was retrieved again on 9 December 2026 and is still updated only to 9 March 2022, so the archived copy is Justel's latest consolidated version; an amendment that Justel has not yet consolidated cannot be excluded.",
+    "LR5 improvement 2026-12-11: art. 69 (p-1b994f21f1c9887cb802b504, outside the research package, cited as context) was added as an exception. The RSZ codification statement is guidance and now says it is not a condition of the decree; it stays in the conditions array only because its evidence must stay attached to a claim.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -177,14 +212,5 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "a429da59363e401bc55a803bbcb1a60c2ee36d2b74325b1c5def0b342d28b814",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: royal decree of 10 June 2001 title, arts. 1 and 70 and the Report on art. 1, and the RSZ DmfA codification page (guidance, labelled as such). The decree's scope covers employers and workers under the 1969 Act, which includes construction employers declaring DmfA, so it fits the Dimona/DmfA part of the entry."
-  }
+  "review": null
 }

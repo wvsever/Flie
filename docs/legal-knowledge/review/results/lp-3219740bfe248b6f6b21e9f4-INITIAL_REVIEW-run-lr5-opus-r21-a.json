@@ -1,0 +1,653 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3219740bfe248b6f6b21e9f4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r21-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0309d534c109434f55d77dba671919c9a5d4946f",
+  "startedAt": "2026-12-10T23:25:12Z",
+  "completedAt": "2026-12-10T23:27:47Z",
+  "assigned": [
+    "lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe",
+    "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+    "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+    "lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd",
+    "lk-6a377af1-d058-43f9-8374-2a4ef986cce7",
+    "lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad",
+    "lk-68d5aa35-5731-4370-89f9-3b42b02fc886",
+    "lk-1699270a-7498-40c3-bcd9-64fe2b2e174f",
+    "lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe",
+      "inputSha256": "0e98e8ef4af51db8d6b9500083e06a5609976d758e5fee5e2ddbb53ecc8247a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty although royal decree no. 38 art. 15/1, § 7 (p-d12402609870d65fa559f543, in the bundle) excludes a natural-person principal having the works done exclusively for private purposes. Not material for a construction company paying its subcontractors, but the obligation's scope is incomplete without it.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing art. 15/1, § 7: the article does not apply to the natural-person principal who has the works done exclusively for private purposes.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40ecd8888463131791df2e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76fa335e298d15b4d7d190f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80441ba2c5f1825b1d9f9567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d029fc6cad0cc67570d7b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 July 2024 implementing royal decree no. 38 art. 15/1 (not archived)",
+        "rsvz-withholding-start-2026-10-30 (NO_COPY, existence unconfirmed)"
+      ],
+      "attestation": {
+        "propositionSha256": "0e98e8ef4af51db8d6b9500083e06a5609976d758e5fee5e2ddbb53ecc8247a4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that pays (sub)contractors for works under art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 is a principal or contractor under royal decree no. 38 art. 15/1, § 1.",
+        "blind": true
+      },
+      "notes": "Law/guidance split now correct: § 5 is a check possibility, § 6 the withholding duty at payment; 15% excl. VAT, actor chain and status-validity guidance match the texts. Only a minor omission of the § 7 private-principal exclusion."
+    },
+    {
+      "propositionId": "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+      "inputSha256": "79fab740d7d7c9185413e4b0baf857925fb8452d22a1a0254557b26fd919efba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title says 'threshold ... below which no withholding obligation arises', but art. 15/1, § 1, 5° excludes debts whose sum 'niet meer bedraagt dan 558,55 euro' (does not exceed), so a sum exactly equal to the threshold is also excluded. The exceptions text states the boundary correctly; only the title is loose.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Reword the title to 'at or below which' / 'not exceeding which' no social debt is counted.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5e4c61d79903ff517799f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e23bfd63f92386f806b21ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ecd8888463131791df2e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80441ba2c5f1825b1d9f9567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d029fc6cad0cc67570d7b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76fa335e298d15b4d7d190f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 July 2024 implementing royal decree no. 38 art. 15/1 (not archived)",
+        "rsvz-withholding-start-2026-10-30 (NO_COPY, existence unconfirmed)"
+      ],
+      "attestation": {
+        "propositionSha256": "79fab740d7d7c9185413e4b0baf857925fb8452d22a1a0254557b26fd919efba",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that pays (sub)contractors for works under art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 is a principal or contractor under royal decree no. 38 art. 15/1, § 1.",
+        "blind": true
+      },
+      "notes": "Counted debts, four statutory exclusions (incl. cumulative 30bis/30ter AND art. 55 debt), EUR 558.55 base, EUR 5,000 royal-decree ceiling and the 2026 guidance figure EUR 2,647 all match the texts; guidance phasing correctly labelled."
+    },
+    {
+      "propositionId": "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+      "inputSha256": "6eafd3aa1a4fab25bb210c2f4f282da50d97f2daeda8fe3d430f357df6ec0c8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-58507b0d92d4972d5cb7cae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a65b2d00d68638a4ec1e2ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-515e720f7f4f9fc6d97859a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d34726c0c99748eabbf6b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd427fcd0d3fead26eb1c77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c3f8bee1a54d24470a2503d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9dcd3047ed98ece95fd9a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f2e3f52dbab2158457bad7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6eafd3aa1a4fab25bb210c2f4f282da50d97f2daeda8fe3d430f357df6ec0c8d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 23, 3° and the royal decree of 16 December 1981 apply to employers and workers under joint committee 124 (construction), which is Flie's audience.",
+        "blind": true
+      },
+      "notes": "Art. 23 definitions, art. 1bis full-wage right, art. 2 half wage conditional on the Fund's complement, art. 3 employer decision, art. 4 release, RSZ code 4 guidance and PC 124 stamp clauses all match the quoted texts; report-to-the-King material is correctly marked non-normative."
+    },
+    {
+      "propositionId": "lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd",
+      "inputSha256": "7fff3d5c860c492d2f9bf616855cff1d23512bf3bc3b2453a52ce0a3b9932a63",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "All evidence quotes are from the bill DOC 55 3697/016 (preparatory work). I checked the archived consolidated royal decree no. 38 art. 17ter (royal-decree-38-1967, PDF page 19, footnote 5: W 2023-12-22/06 art. 67, in force 1 July 2024): the enacted fourth paragraph and the third-paragraph insertion are identical to the bill, so the claims are correct, but the in-force text is cited only in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add evidence quotes from royal-decree-38-1967 art. 17ter (p-18a048a20d4381df95883dd1): 'De kennisgeving van de mogelijkheid tot het opleggen van de administratieve geldboete dient te gebeuren uiterlijk binnen een termijn van twaalf maanden na:' and '- de vaststelling van de inbreuk, voor wat betreft de gevallen bedoeld in artikel 17bis, §§ 1ter, 1quater of 1quinquies.'; then drop 'Bill text' from the title.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5aed112199a6f254074afecd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86fb809d0f1a774d4ebb634e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc4c6a532405d6598604e796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9465484800cce4112ffbed9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7fff3d5c860c492d2f9bf616855cff1d23512bf3bc3b2453a52ce0a3b9932a63",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company as principal or contractor can incur the art. 17bis, § 1quinquies fine for failing to pay the RSVZ withholding, and the twelve-month notice limit governs that procedure.",
+        "blind": true
+      },
+      "notes": "Twelve months from finding of the infringement for §§ 1ter, 1quater, 1quinquies confirmed against the enacted text; the registered-letter insertion correctly attached to the decision (paragraph 3), not the notice."
+    },
+    {
+      "propositionId": "lk-6a377af1-d058-43f9-8374-2a4ef986cce7",
+      "inputSha256": "534572c4e6c3389639c1ff32b285872e9101c0b026b10276f316171b9c8f6d72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf30d417bb184a66a5246af7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "534572c4e6c3389639c1ff32b285872e9101c0b026b10276f316171b9c8f6d72",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 28, 1° of the Employment Contracts Act applies to every employment contract, including construction workers' contracts.",
+        "blind": true
+      },
+      "notes": "Verbatim art. 28, 1°; atomic after split; limitations correctly state it creates no pay rule."
+    },
+    {
+      "propositionId": "lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad",
+      "inputSha256": "a54e8d58051d04ab54af0537a4d8d050486f5a60e44941205577401ae54479c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The guidance limits which workers can be put on temporary unemployment for collective closure (p-ed908655d01d6d4bd3554eff, cited as e8): blue- and white-collar workers, temporary agency workers only with continuous successive weekly contracts continuing at the same user after the closure, and certain apprentices; full-time students cannot. The actor says simply 'their workers'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a guidance condition listing the eligible worker categories (workers and employees; agency workers only with continuous successive weekly contracts continuing at the same user; alternating-training apprentices) and that full-time students cannot be put on temporary unemployment.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed908655d01d6d4bd3554eff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-276d8474ec61b96a24ae4d86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-619370280c6bb4c8d0a2540a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410303c5200cf3330bac4bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 on unemployment (provisions not identified)"
+      ],
+      "attestation": {
+        "propositionSha256": "a54e8d58051d04ab54af0537a4d8d050486f5a60e44941205577401ae54479c4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers (including PC 124 construction firms) that close for collective annual holiday and to their workers; source is RVA guidance only.",
+        "blind": true
+      },
+      "notes": "Benefit for uncovered closure days, holiday-first rule, previous-employer carve-out and closure definition (4 weeks + art. 6 royal-decree days, not CAO-only days) faithfully reflect the RVA page; labelled guidance."
+    },
+    {
+      "propositionId": "lk-68d5aa35-5731-4370-89f9-3b42b02fc886",
+      "inputSha256": "ee7540f0b41cfd28be33c47a15fbd6a8c5006e52abcf742989b2753bcf9e49b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-410303c5200cf3330bac4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10f4029fe0d10da2fd3bf459",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f749ec8d3009f420a5eaefd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 on unemployment (provisions not identified)"
+      ],
+      "attestation": {
+        "propositionSha256": "ee7540f0b41cfd28be33c47a15fbd6a8c5006e52abcf742989b2753bcf9e49b7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers that group working-time-reduction rest days into a closure; the limitation correctly flags that construction rest days set under decree no. 213 may follow their own suspension rule.",
+        "blind": true
+      },
+      "notes": "Faithful to p-10f4029fe0d10da2fd3bf459, including 'in principe' and the single recent-hiring exception; guidance labelled."
+    },
+    {
+      "propositionId": "lk-1699270a-7498-40c3-bcd9-64fe2b2e174f",
+      "inputSha256": "099562f27ce3bf0d3ef8b17e8bf8fb3e793f0a49fec972a44564e1d79a137a2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "ASR scenario 5 is the 'Maandelijkse aangifte uren tijdelijke werkloosheid' (p-a056a3625dab386ba561878f), filed per worker put on temporary unemployment; read alone, the action can suggest an ASR 5 for every worker of a closed company. The guidance also says that for agency workers the agency, not the user employer, files scenarios 2 and 5 (p-e203b9c8b2e6df5f095c6d59).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that the ASR 5 is filed for each worker put on temporary unemployment for the closure (in principle one per month per worker), and add the guidance exception that for agency workers the temporary-work agency files scenarios 2 and 5.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81d347bdc916ae01b68e03d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e203b9c8b2e6df5f095c6d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df07fb666ec144eed12e56c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a056a3625dab386ba561878f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69e86da8970e8d12f5a62c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c11159230ddf7429be2a07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81593f5a6862b1bc152d0d73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 on unemployment (provisions not identified)"
+      ],
+      "attestation": {
+        "propositionSha256": "099562f27ce3bf0d3ef8b17e8bf8fb3e793f0a49fec972a44564e1d79a137a2f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers (including PC 124 construction firms) that close for collective annual holiday and to their workers; source is RVA guidance only.",
+        "blind": true
+      },
+      "notes": "Code 5.6 for all closure days that are normal working days even if covered by holiday pay, end-of-month filing and no prior notice match the page."
+    },
+    {
+      "propositionId": "lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe",
+      "inputSha256": "3f1700d7070e4a10c211b542d6f5d276798368eaa0c7486c4a3a2fa094a1ba65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The eC3.2 is the temporary-unemployment control card; the duty to mark 'V' falls on workers who use it because they are put on temporary unemployment during the closure, not on every worker of a closed company. The actor 'Worker of a company closed for annual holiday' overstates the scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: worker put on temporary unemployment during a collective annual-holiday closure (who therefore keeps the eC3.2).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df07fb666ec144eed12e56c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17888de10873ab030c9676ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 on unemployment (provisions not identified)"
+      ],
+      "attestation": {
+        "propositionSha256": "3f1700d7070e4a10c211b542d6f5d276798368eaa0c7486c4a3a2fa094a1ba65",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers (including PC 124 construction firms) that close for collective annual holiday and to their workers; source is RVA guidance only.",
+        "blind": true
+      },
+      "notes": "Quote is verbatim; PC 327 paper-card exception is not relevant to construction."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

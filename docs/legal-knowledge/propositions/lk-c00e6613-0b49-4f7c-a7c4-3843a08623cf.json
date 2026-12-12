@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c00e6613-0b49-4f7c-a7c4-3843a08623cf",
   "kind": "obligation",
   "title": "Codex on well-being at work art. VI.3-10: before maintenance, repair, removal or demolition works for an employer, self-employed person or private individual, an outside contractor takes all measures to identify materials suspected to contain asbestos; working for an employer it asks for the relevant parts of the asbestos inventory and may not start until they are provided; at the slightest doubt it applies the asbestos rules; if unlisted suspected asbestos is found during works, it informs the client at once, stops work in all possibly affected or contaminated zones, marks them off, and may not resume until the material is analysed, the inventory and management programme are updated, the work plan is adapted if needed and protective measures are taken",
@@ -162,7 +162,8 @@
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "Text as replaced by the royal decree of 12 February 2023 (in force 9 March 2023) and amended by the royal decree of 19 December 2025 (in force 22 December 2025). Overlaps in subject with the FPS asbestos FAQ propositions of batch P1-059 (guidance), which this proposition does not repeat.",
     "For Flie: a work-order field 'asbestos inventory received' and a 'suspected asbestos found - work stopped' site event with office notification are plausible features. They must stay company records, never block a worker's check-in and never claim the site is asbestos-free.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-12: split into lk-3ac4ddab-6cb0-4530-a293-6bb1638af75d (§ 1, before the works) and lk-c540342e-c816-474f-8acf-6721fad9dec0 (§ 2, discovery during the works); this record is kept unchanged as history. Records that point here (lk-a585201b-fd68-4e71-9a52-7bec74379e87 DEPENDS_ON) should point to the § 1 successor."
   ],
   "secondOpinions": [
     {
@@ -172,14 +173,13 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
-    "propositionSha256": "b5e9dc3a72dd30e8c74464edd877315690377224203817b88f1fad73d61c7ea2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. VI.3-10 of the Codex was read in full; the duties of the outside contractor before and during works are quoted, and that contractor is the company running Flie."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the pre-start duties of art. VI.3-10 § 1 (identification, inventory request, no-start rule) with the duties of § 2 on discovering uninventoried suspected asbestos during the works (notification, work stoppage, demarcation, no-resumption rule), different triggers amended separately; two blind Opus initial reviews (run-lr5-opus-w4-57b4-a and -b, 12 December 2026). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-3ac4ddab-6cb0-4530-a293-6bb1638af75d",
+      "lk-c540342e-c816-474f-8acf-6721fad9dec0"
+    ]
   }
 }

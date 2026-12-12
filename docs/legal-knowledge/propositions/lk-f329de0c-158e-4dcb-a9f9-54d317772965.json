@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-f329de0c-158e-4dcb-a9f9-54d317772965",
   "kind": "definition",
-  "title": "The occupational physician's health-assessment form states one of fixed outcomes: fit; a temporary or definitive ban on keeping the worker at the post (safety, vigilance or ionising-radiation functions) or a recommendation of adapted or other work (other examinations); or unable to work for medical reasons; with measures to reduce risk where the worker stays (Code arts. I.4-45, I.4-48 to I.4-50 and I.4-54)",
+  "title": "The occupational physician's health-assessment form states one of fixed outcomes: for a prior assessment, fit or unfit definitively or for a period; otherwise fit, a temporary or definitive ban on keeping the worker at the post (safety, vigilance or ionising-radiation functions) or a recommendation of adapted or other work (other examinations), or unable to work for medical reasons; for young workers and trainees, sufficiently fit or fit for a job on conditions the physician sets; with no indication of the diagnosis and with measures to reduce risk where the worker stays (Code arts. I.4-45 to I.4-51 and I.4-54)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
@@ -158,6 +158,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "motiveert elke verklaring tot arbeidsongeschiktheid die resulteert uit een voorafgaande gezondheidsbeoordeling."
+    },
+    {
+      "id": "e16",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-524c59adb6dade4e373aa1a5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vermeldt de [1 preventieadviseur-arbeidsarts]1 op het formulier voor de gezondheidsbeoordeling ofwel dat de jongere of de stagiair voldoende geschikt is, ofwel dat de jongere of de stagiair geschikt is voor een betrekking waarvan hij de tewerkstellingsvoorwaarden bepaalt."
+    },
+    {
+      "id": "e17",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-611c88be207cac9a57b46af5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het formulier voor de gezondheidsbeoordeling mag geen enkele aanwijzing over de diagnose bevatten, noch enige andere formulering die de eerbiediging van de persoonlijke levenssfeer in het gedrang zou kunnen brengen."
+    },
+    {
+      "id": "e18",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-611c88be207cac9a57b46af5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Elke beperking inzake de arbeidsgeschiktheid vermeld op het formulier voor de gezondheidsbeoordeling gaat vergezeld van preventieve maatregelen zoals bedoeld in artikel I.4-33."
     }
   ],
   "actor": {
@@ -184,6 +214,14 @@
     {
       "text": "For a prior health assessment of a candidate or worker the form states either sufficiently fit, or unfit definitively or for a period the physician sets (art. I.4-47); the physician gives reasons for every finding of unfitness.",
       "evidenceIds": ["e14", "e15"]
+    },
+    {
+      "text": "For the medical examination of a young worker (art. X.3-12) or of a trainee under health surveillance (book X, title 4), the form states either that he is sufficiently fit or that he is fit for a job whose employment conditions the physician sets (art. I.4-51).",
+      "evidenceIds": ["e16"]
+    },
+    {
+      "text": "The form must not contain any indication of the diagnosis or any other wording that could compromise respect for privacy, and every restriction of fitness stated on it comes with preventive measures under art. I.4-33 (art. I.4-46).",
+      "evidenceIds": ["e17", "e18"]
     }
   ],
   "exceptions": [],
@@ -196,7 +234,8 @@
   "quantities": [],
   "limitations": [
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
-    "Art. I.4-47 (prior assessment outcomes) was read in a second reading and added as a condition; the title lists the outcomes of arts. I.4-48 and I.4-49 only. Relevance to Flie: if the company records the outcome category and validity dates (not the medical grounds), these are the categories; whether such recording is proportionate is a privacy decision for the owner.",
+    "Art. I.4-47 (prior assessment outcomes, including unfit definitively or for a period) was read in a second reading and added as a condition, and art. I.4-51 (young workers and trainees) and art. I.4-46 (no diagnosis on the form; restrictions with preventive measures) were added in the LR5 improvement; the title now lists all these outcomes. Relevance to Flie: if the company records the outcome category and validity dates (not the medical grounds), these are the categories; art. I.4-46 keeps the diagnosis off the form, so Flie must not ask for it; whether such recording is proportionate is a privacy decision for the owner.",
+    "LR5 improvement 2026-12-10: the title presented a closed set of outcomes but omitted the prior-assessment 'unfit' outcome of art. I.4-47 and the young-worker and trainee outcomes of art. I.4-51; both are now in the title, art. I.4-51 is a condition (e16) and art. I.4-46 (no diagnosis on the form; each fitness restriction with art. I.4-33 measures) is a condition (e17-e18).",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -213,14 +252,5 @@
       "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "4edfbe32af95deb261b64df64bba7ddb1367401bc7760b7170577e92776f30ed",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Code arts. I.4-45, I.4-47 to I.4-50 and I.4-54 read in full; the closed sets of outcomes on the health-assessment form match, and a quote was added for the duty to give reasons for unfitness at a prior assessment. These are the categories an employer receives."
-  }
+  "review": null
 }

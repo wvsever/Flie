@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0439d12591725f445042337e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-0439-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1d69acce052f6e38e4627fe563cc1c7e3ec144aa",
+  "startedAt": "2026-12-12T00:04:37Z",
+  "completedAt": "2026-12-12T00:07:22Z",
+  "assigned": [
+    "lk-024a0c6e-c1b1-40a7-8ee8-b4d2b1b50048",
+    "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+    "lk-0b3eabc5-2d86-477b-baf5-c404c5b473dc",
+    "lk-0daa8481-855d-4867-9969-d36a7ff18f1a",
+    "lk-0dbc7783-02c6-4846-bfad-b80cf9c92f29",
+    "lk-13632503-244f-46d4-846c-91f7e6b62084",
+    "lk-14d182b3-c92d-45ad-b839-e1b1bdba664a",
+    "lk-1906088e-04a8-4773-b054-afee42c51fbc",
+    "lk-1ccd8903-5cc9-4851-a16f-f2c5abd5341e",
+    "lk-1d075024-997d-4a1b-986f-230a3877436c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-024a0c6e-c1b1-40a7-8ee8-b4d2b1b50048",
+      "inputSha256": "55fc231e7ede218931771d9f4cc0dae97a67ccc46117f94a741083eaae97121d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. V.7-11 (same title, passage p-f2445406ef3fbd9791c8d3ed) applies 'niettegenstaande' arts. V.7-9 and V.7-10: exposure may exceed the low AN for electric fields (annex V.7-2 table B1) or for magnetic fields (table B2) where justified by practice or process, provided the listed conditions are met (sensory GWB not exceeded, or health GWB not exceeded plus spark/contact-current prevention under V.7-24 and information under V.7-28, 6°; for magnetic fields also temporary-only sensory GWB excess and V.7-27 handling of transient symptoms). The record lists only the V.7-10/V.7-20 exception and presents AN exceedance as triggering the action-plan duty without this derogation; no other record covers V.7-11. The GWB derogations of arts. V.7-35/V.7-36 are covered by lk-4c6205c1 and could be linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. V.7-11 (p-f2445406ef3fbd9791c8d3ed): exceeding the low AN for electric or magnetic fields is allowed when justified by practice or process and its cumulative conditions are met; add a graph link to the GWB derogation record lk-4c6205c1 (arts. V.7-35, V.7-36).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. V.7-19, third paragraph, requires a written justification when no further detailed risk analysis is carried out; the risk analysis must also state which measures are to be taken under chapter IV. Neither is in the action. Art. V.7-21 (separate action plan for workers at particular risk and indirect effects) is a neighbouring duty not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the action: the analysis states the prevention measures to be taken, and where no further detailed analysis is made the employer gives a written justification; mention art. V.7-21 in limitations or a separate record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0619b67c61e66e2e50f0698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94f6f878ec65ab770f276ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04d8173bdcbadd26d7046fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2445406ef3fbd9791c8d3ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-551b075bcb2575433cd37959",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8c8f96397a1a15afac43e10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea156a212c9bcf9ff0575b06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "55fc231e7ede218931771d9f4cc0dae97a67ccc46117f94a741083eaae97121d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book V title 7 applies to any employer whose workers are exposed to electromagnetic fields at work (art. V.7-1), including construction near transmitters, transformers or induction equipment.",
+        "blind": true
+      },
+      "notes": "Quotes match; risk-analysis, minimisation and action-plan duties correct; missing V.7-11 derogation."
+    },
+    {
+      "propositionId": "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+      "inputSha256": "74224477867cf0c30fb34b695869d316271ff96f7552ff92e79e29afa264d0d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. III.3-22 §1 first sentence makes the employer apply art. IX.1-19 (archived in the same instrument, record lk-01cf4b2d) to fire-protection means even if they are not CBM: checks by competent persons, results recorded in writing and kept for an appropriate period, special checks after exceptional events. The record says IX.1-19 was not read and omits this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the action that art. IX.1-19 applies to the check and maintenance of fire-protection means and link lk-01cf4b2d-a259-4075-b9c4-f04be5839b7c; drop the 'not read' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-082933e7ebb4fdaa8e9b285f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f68de5942d339b433fff89bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96a612ce246aa0b04e9a7d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "74224477867cf0c30fb34b695869d316271ff96f7552ff92e79e29afa264d0d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III.3 applies to workplaces of art. III.1-1 (art. III.3-1), which excludes temporary or mobile construction sites; it applies to a construction company's depot, yard and offices.",
+        "blind": true
+      },
+      "notes": "Accurate; yearly minimum, maintenance, installation checks and record keeping match the text."
+    },
+    {
+      "propositionId": "lk-0b3eabc5-2d86-477b-baf5-c404c5b473dc",
+      "inputSha256": "023a23a1c4c5987ff6ffccfcc6ac75ea212ec5812036baf02e1e9673426d9331",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bcac5af17f6e4d21acf4396b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afafa6cbbc22e933a9517959",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a265891010b9db39986dbd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "023a23a1c4c5987ff6ffccfcc6ac75ea212ec5812036baf02e1e9673426d9331",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer under the Code whose workers hold safety or vigilance functions (e.g. machine and crane operators) or pregnant/breastfeeding workers at risk posts.",
+        "blind": true
+      },
+      "notes": "Both prohibitions and the pregnancy condition reproduce art. I.4-69 correctly; art. I.4-70 is subordinate ('onder voorbehoud van I.4-69')."
+    },
+    {
+      "propositionId": "lk-0daa8481-855d-4867-9969-d36a7ff18f1a",
+      "inputSha256": "744fbe8e13539e778782e362016fa44ba92c8342ac80a6fd731ea9b16d0897db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The title lists all eight means of art. VI.1-12, but the action and evidence omit 1° design and organisation of work methods, 2° suitable equipment and maintenance methods and 5° hygiene.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add points 1°, 2° and 5° to the action with quotes from p-b334909cb01b78bd2a65eecc.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b334909cb01b78bd2a65eecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5237659cd77ea1af41319a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2b9e6c44b5df1da858196e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "744fbe8e13539e778782e362016fa44ba92c8342ac80a6fd731ea9b16d0897db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer with work involving hazardous chemical agents (paints, solvents, cement, sealants), common on construction sites.",
+        "blind": true
+      },
+      "notes": "Correct; art. VI.1-14 low-risk relief concerns chapters IV, V and IX, not art. VI.1-12, so no missed exception."
+    },
+    {
+      "propositionId": "lk-0dbc7783-02c6-4846-bfad-b80cf9c92f29",
+      "inputSha256": "80f05751048100b2328b539f847e3a287044a926c8aba78a91b3477f12cbe664",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. VI.3-55 §2 allows the glove-bag method in closed spaces 'indien aan volgende bijkomende voorwaarden is voldaan' - the two indoor conditions are additional to the §1 conditions 1° to 8° (diameter, single pipe, 30 °C, damage, no hard casing, no incompatible structures, bag fits, at most one tenth of the limit value). The title ('outdoors only for ... ; indoors only if ...') and conditions[0] present the indoor case as governed only by the two extra conditions and quantities are framed as outdoor-only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "State that the §1 conditions 1° to 8° apply in all cases and that indoor use additionally requires the risk analysis (arts. VI.3-15, VI.3-16) to show better protection than any other method and the derogation plus incident measures to be stated and justified in the art. VI.3-27 notification; reword the title accordingly.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. VI.3-56 refers to annex VI.3-3 for the conditions and detailed rules of the method, and art. VI.3-59 requires at least one personal and one ambient measurement per eight-hour day by the approved laboratory, measures predetermined for results above one tenth of the limit value and notification of the inspector; these verify condition 8° and are not mentioned. Conditions 6° and 7° appear in the title but not in conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add conditions 6° and 7° with quotes, mention annex VI.3-3 as unread and link or note art. VI.3-59 measurement duties.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-575b3a7fbd7b03203d831793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-296fdba47166381747822a1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f0271b5b732de0792dfc63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d2f33ec5602d6707e47a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 annex VI.3-3 (glove-bag conditions and rules): not found in the archived text"
+      ],
+      "attestation": {
+        "propositionSha256": "80f05751048100b2328b539f847e3a287044a926c8aba78a91b3477f12cbe664",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers (asbestos removal contractors) removing non-bonded asbestos pipe insulation, a construction and demolition activity.",
+        "blind": true
+      },
+      "notes": "Quantities and the 2025 amendment (KB 2025-12-19/29, in force 22-12-2025) are correct; indoor conditions misstated."
+    },
+    {
+      "propositionId": "lk-13632503-244f-46d4-846c-91f7e6b62084",
+      "inputSha256": "e21563bf96917f57fe70cae8fb9db0aece4b50f861efb56a066e8bcf7c1287f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b9e774e43d89ba667ad7072",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f85f68f60d2f08fb32ee66f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ac4f286a8ff537d8479658c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e21563bf96917f57fe70cae8fb9db0aece4b50f861efb56a066e8bcf7c1287f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Definitions of book V title 7, which applies to all employers whose workers are exposed to electromagnetic fields (art. V.7-1).",
+        "blind": true
+      },
+      "notes": "Definitions reproduced accurately; low/high AN interpretation and art. V.7-1 exclusions (long-term effects, contact with live conductors) could be added but are not needed."
+    },
+    {
+      "propositionId": "lk-14d182b3-c92d-45ad-b839-e1b1bdba664a",
+      "inputSha256": "ccf83b35719041215ada52e63a983196bd9f571278e7d1444d0308fdff800cff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f005dd1eaa9f075c3f7122f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c63e3c5f622af9d8e2a68c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54df528c1111d16f17dede2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6aa183d06e5759b3f9b39a39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a395e37401a2ce947ff25af1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a65a2654c29e2b921a89f6a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ccf83b35719041215ada52e63a983196bd9f571278e7d1444d0308fdff800cff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction (bouwnijverheid) is in art. II.1-2 §1 third paragraph 2°, so a 50-200 worker construction employer is group B and needs a level II head of service (art. II.1-21), making these admission rules relevant.",
+        "blind": true
+      },
+      "notes": "Admission rules, derogations and hours match arts. II.4-4 and II.4-8; group-B note verified against arts. II.1-2 and II.1-21."
+    },
+    {
+      "propositionId": "lk-1906088e-04a8-4773-b054-afee42c51fbc",
+      "inputSha256": "c293a22af087db30903e47cf9a69a0c64e00212af61b2935bb36f4c6f9b842d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Posting first-aid instructions (art. III.2-20) is an independent duty, not a condition of the art. III.2-19 knowledge duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the first-aid posting into the action (or a separate record) and leave conditions empty.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. III.2-1 covers installations in the buildings or on the grounds of the undertaking or 'inrichting', and art. III.2-2 §1 1° assimilates installations operated by an employer to an inrichting; the limitation that for sites only the royal decree of 25 January 2001 and the AREI apply is not supported as stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the scope of art. III.2-1 with the art. III.2-2 §1 1° assimilation of installations operated by the employer, and mark site applicability as to be checked rather than excluded.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15a797a15f72cd0a1a52e74a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1568eb887b01a06a8323000f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cde729da6aebed291ce2b22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643bc074ef6a1d9757888c7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c293a22af087db30903e47cf9a69a0c64e00212af61b2935bb36f4c6f9b842d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers with electrical installations in their buildings or grounds or operated by them (arts. III.2-1, III.2-2), e.g. a contractor's depot.",
+        "blind": true
+      },
+      "notes": "Core duties match the text."
+    },
+    {
+      "propositionId": "lk-1ccd8903-5cc9-4851-a16f-f2c5abd5341e",
+      "inputSha256": "b934a47f6975ff7624b3c11142a79dab2a6a8131cc540016e69e88aa07f4363b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record combines two distinct actors and independently amendable duties: the worker's duty to use PPE and follow instructions (art. IX.2-22) and the employer's duty to provide written information and instruction notes (art. IX.2-23). Per the LR5 atomicity probe a distinct actor gets its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) worker obligation, art. IX.2-22 (e1), and (b) employer obligation, art. IX.2-23 (e2-e16), with successor edges; link art. IX.2-17 (employer ensures correct use with reference to the IX.2-23 instructions) and art. IX.2-5 record lk-5ee40a18.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9680a75755740e732a5689ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8953d75623f46481b32edbc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32d10fe06f9681ab3c36156f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-144a236f295e33301f87ab61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-470e9596c02fe07d0ae70c60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b934a47f6975ff7624b3c11142a79dab2a6a8131cc540016e69e88aa07f4363b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer providing PPE and its workers, central on construction sites.",
+        "blind": true
+      },
+      "notes": "Content of both notes and the §3 sign-off are accurate; only the compound structure needs a split."
+    },
+    {
+      "propositionId": "lk-1d075024-997d-4a1b-986f-230a3877436c",
+      "inputSha256": "c4239ecbac3d46559e4c4668606a9a234a7931978ff030bb56e4c0882d93644d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. III.1-25 (p-9e37be81a31e17c94be1dbb8) lets workplaces in use before 1 January 1993 and not substantially rebuilt after 31 December 1992 ensure route safety by other measures giving equivalent guarantees to arts. III.1-21 to III.1-24. This transitional derogation covers both cited articles and is missing; no other record covers it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add an exception: for workplaces in use before 1 January 1993 and not substantially rebuilt after 31 December 1992, other measures offering equivalent guarantees may be used instead of arts. III.1-22 and III.1-24.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a58812c330946ee9a334802e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-348deda893cd1391dbfb2ab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e7fc895190e3ea8fc2cab6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72766371f04de827581595e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e37be81a31e17c94be1dbb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c4239ecbac3d46559e4c4668606a9a234a7931978ff030bb56e4c0882d93644d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III.1 applies to workplaces in the employer's buildings and grounds and excludes temporary or mobile construction sites (art. III.1-1), so it covers a construction company's depot or yard only.",
+        "blind": true
+      },
+      "notes": "Duties and marking exception correct; transitional art. III.1-25 missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.8,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9",
   "kind": "obligation",
-  "title": "Peppol BIS Billing 3.0 syntax rules (technical specification, not law): supporting-document references and attachments: an additional document reference may not point to both an invoiced-object identifier and a description or attachment; the scheme identifier is only for invoiced objects (document type 130 or 50); originator, invoiced-object and document references occur at most once",
+  "title": "Peppol BIS Billing 3.0 syntax rules (technical specification, not law): supporting-document references and attachments: an additional document reference may not point to both an invoiced-object identifier and a description or attachment; the scheme identifier is only for invoiced objects (document type 130 or 50); the originator document reference, the invoiced-object identifier and the supporting document description occur at most once, and 'Document reference shall occur maximum once' (UBL-SR-52; the archived text does not say which UBL element it limits, and several additional supporting documents remain possible)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -85,6 +85,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "UBL-DT-07 (fatal)\nBinary object elements shall contain the file name attribute"
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-680287a8c616d06abb9ab089",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-CR-666 (fatal)\nA UBL invoice shall not include an AdditionalDocumentReference simultaneously referring an Invoice Object Identifier and an Attachment"
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-020dd48171abe2c1f7c5691e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "BR-52 (fatal)\nEach Additional supporting document (BG-24) shall contain a Supporting document reference (BT-122)."
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-DT-06 (fatal)\nBinary object elements shall contain the mime code attribute"
     }
   ],
   "actor": {
@@ -92,8 +122,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Uses separate additional document references for an invoiced-object identifier and for a described supporting document or attachment, and keeps the listed references to one occurrence each.",
-    "evidenceIds": ["e2", "e4", "e5", "e6", "e7"]
+    "text": "Uses separate additional document references for an invoiced-object identifier and for a described supporting document or attachment, and keeps the originator document reference, the invoiced-object identifier and the supporting document description to one occurrence each.",
+    "evidenceIds": ["e2", "e9", "e4", "e6", "e7"]
   },
   "conditions": [
     {
@@ -101,8 +131,12 @@
       "evidenceIds": ["e3"]
     },
     {
-      "text": "Embedded attachments carry a file name attribute.",
-      "evidenceIds": ["e8"]
+      "text": "Embedded attachments carry a MIME code attribute and a file name attribute (UBL-DT-06 and UBL-DT-07, fatal).",
+      "evidenceIds": ["e11", "e8"]
+    },
+    {
+      "text": "UBL-SR-52 says only 'Document reference shall occur maximum once'; the archived specification does not identify the UBL element it limits (the Schematron is not archived), and the specification presupposes several additional supporting documents (BR-52: each additional supporting document, BG-24, contains a supporting document reference), so the rule is not read as allowing only one supporting document per invoice.",
+      "evidenceIds": ["e5", "e10"]
     }
   ],
   "exceptions": [],
@@ -112,8 +146,10 @@
     "Research package rq-fad6286388f758c12ccecf8b964df5b7.",
     "Peppol BIS Billing 3.0 version 3.0.22 is a technical specification, not law. Appendix D lists EN 16931 UBL syntax rules flagged fatal or warning; the archived text does not define the effect of each flag, and whether a given access point or receiver rejects a document is not stated here. The version in force on the Peppol network on the research date was not verified.",
     "Belgian law makes Peppol BIS the default format for structured e-invoices (see the e-invoicing royal decree propositions); this proposition only restates the specification's rules and does not establish a legal duty by itself.",
-    "Block 3963 of the same table (UBL-CR-666, outside this package) also forbids combining an invoiced-object identifier with an attachment in one reference; it was read but not cited. The meaning of document type codes 130 and 50 comes from the UNTDID 1001 code list, which is not archived.",
+    "UBL-CR-666 (block 3963 of the same table, passage p-680287a8c616d06abb9ab089, outside the original package) forbids combining an invoiced-object identifier with an attachment in one reference; it is now cited (e9) for the attachment part of the title. The meaning of document type codes 130 and 50 comes from the UNTDID 1001 code list, which is not archived.",
     "For Flie: site reports, time sheets or photos attached to an exported invoice need one supporting-document reference each, with a file name and MIME code; Flie does not issue invoices in its current scope.",
+    "LR5 improvement 2026-12-11: after reviews of lp-cd067dce60502866e1be7bf7 (Opus p106-a MINOR EVIDENCE, p106-b MINOR LOGIC), UBL-CR-666 is cited for the attachment part, and UBL-SR-52 is quoted as worded with its unidentified scope and BR-52 (passage p-020dd48171abe2c1f7c5691e) as context showing that several supporting documents are allowed.",
+    "LR5 improvement 2026-12-11: after review B of lp-ed403b57026f1b55e15cc9a8 (Opus r86-b, MINOR EVIDENCE), the fatal rule UBL-DT-06 (MIME code attribute, passage p-4493c71b4f197abccc955524) is quoted and added to the attachment condition, which supports the MIME code mentioned in the Flie limitation.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -124,14 +160,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "9f869a0ed9f616581279cef314c164f7b7c29f1c15ae5fd0bbdc01e12e47834d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the cited Appendix D rows of Peppol BIS Billing 3.0 on document references and attachments were read and match; a technical specification, not law, relevant to a company attaching site documents to structured invoices."
-  }
+  "review": null
 }

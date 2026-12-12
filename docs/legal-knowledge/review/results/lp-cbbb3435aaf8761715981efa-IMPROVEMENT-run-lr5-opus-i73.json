@@ -1,0 +1,811 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-cbbb3435aaf8761715981efa",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i73",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d741fca2679e17ab75161efd8e5c76a682c0d59b",
+  "startedAt": "2026-12-11T07:13:16Z",
+  "completedAt": "2026-12-11T07:19:48Z",
+  "assigned": [
+    "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+    "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+    "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+    "lk-66714027-7f80-4cd2-945d-b04826de9e10",
+    "lk-7809be0b-4986-464f-ac4a-bcc279b400ca",
+    "lk-83dfe980-c30e-483e-b95a-086a252d2f25",
+    "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+    "lk-e8be9cca-d83c-4476-98b8-65ad54e11fde",
+    "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde",
+    "lk-ffd0e074-058b-4a32-af04-7b59c8050628"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-25faa330-b355-4bd4-ba1d-5d5eaacee39b",
+      "inputSha256": "b59f0f2301e707efa89f6685a623cd8ee3ef243580aa9e874b5e98098843ab7d",
+      "outputSha256": "20ebc98a36efb8a644d2d8e0ae6c7cc628383ddd9319a10783d25c1aef807bbe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] Art. 14, first paragraph, of the royal decree of 18 April 1974 requires that the service period be completed 'zonder onderbreking die aan hem is toe te schrijven', and its second paragraph counts days usually not worked as part of that period; the condition and the quantity omit both.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add: the service of fifteen days to one month, or of more than one month, must be without interruption attributable to the worker; days usually not worked do not interrupt it and count towards it.",
+          "evidenceIds": ["e6", "e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition on art. 14 of the RD of 18 April 1974 now states service without interruption attributable to the worker and that days usually not worked do not interrupt and count towards the period.",
+          "resolutionEvidence": ["p-eaa5a941b4d0181223921aff"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Art. 22 of the 2001 decree covers holidays in temporary unemployment for which wage is due under art. 13, § 2 of the royal decree of 18 April 1974 only. Art. 20, 1° itself names art. 13, § 1, so a holiday falling on a partial-unemployment day with wage under § 1 stays a holiday during the contract. The exception text says 'art. 13', which blurs this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Write 'wage under art. 13, § 2 of the royal decree of 18 April 1974' and add that art. 20, 1° covers wage under arts. 9, 11, 12 and 13, § 1.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Exception now names art. 13, § 2 for art. 22 and states that art. 20, 1° covers wage under arts. 9, 11, 12 and 13, § 1.",
+          "resolutionEvidence": ["p-58507b0d92d4972d5cb7cae8", "p-552098d552bba887c88bed4a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ca659de096cfdfe95754c5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-552098d552bba887c88bed4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a909060b424871d0979ccf92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58507b0d92d4972d5cb7cae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a65b2d00d68638a4ec1e2ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbe47cd5b70a99de4907cc79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d34726c0c99748eabbf6b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a3a0aea0b02f5cc1199aad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa5a941b4d0181223921aff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8644b7f4f5d8ce5d4fd1e20e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "public-holidays-act-1974 (archived, Justel text updated only to 31 December 2020): not re-read; the proposition states no claim on the holiday wage amount."
+      ],
+      "notes": "LR5 improvement 2026-12-11: Art. 14 uninterrupted-service condition and art. 13, § 2 precision added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-486ae3d4-ff65-45b0-969e-d76bc17de046",
+      "inputSha256": "e537d7c53bcc18675141b7e590da341230a49402ebae3ebabd93f509374595f6",
+      "outputSha256": "78acaaba38fd9378adae6b0dc057646ab378cfc34826a33358c6fa0ee9da17f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] Art. 2, first paragraph, says the working-time data 'kunnen' (can) be established in hours and/or days and/or periods; the action is phrased as an instruction ('Express ...'). The binding content of art. 2 is the definitions of hour, day and period.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Rephrase: working-time data can be established in hours, days and/or periods; for that purpose a day is the calendar day or, for a continuous shift over two calendar days, the adjoining parts of both days. Optionally add the hour definition (one twenty-fourth of a day and/or the comparable unit used in the company or sector).",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Action rephrased: art. 2 permits (\"kunnen\") hours, days and/or periods; hour, day and period definitions quoted.",
+          "resolutionEvidence": ["p-05cd652aaa4b3a4292c36500"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The full-time definition is taken from the Report only. Operative art. 9 of the archived decree has three alternatives: 1° normal contractual working time equal to the legal maximum in the company; 2° a worker under a new work regime (royal decree no. 179, Act of 17 March 1987, CAO no. 42) with wage equal to the reference person's; 3° certain teachers. Stated alone, the Report sentence reads as exhaustive. The start-date sentence is also the Report's paraphrase; operative art. 3 says the date the contract takes effect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e6"],
+          "proposedCorrection": "Cite operative arts. 3 and 9 (passages of arts. 3 and 9) and state art. 9, 2° and 3°, or drop these side definitions from this art. 2 proposition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Full-time condition now cites operative art. 9 with its three alternatives; start-date condition cites operative art. 3 and keeps the Report gloss as the Report's.",
+          "resolutionEvidence": ["p-332ed8e7de355e7016f93c8a", "p-ba2aad478cc481ede5624fe7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02c9c0178dd6473ace0dd9b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05cd652aaa4b3a4292c36500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba2aad478cc481ede5624fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-847b83319552133cb977c80f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab7cc90974acad637eb8c05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbe47cd5b70a99de4907cc79",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Art. 2 stated as permissive; operative arts. 3 and 9 cited.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4d056a14-e2c0-4a51-8a80-0464d1e6c23b",
+      "inputSha256": "a429da59363e401bc55a803bbcb1a60c2ee36d2b74325b1c5def0b342d28b814",
+      "outputSha256": "79e2625692f979251a4047cdfb1c0ff85032545d4a8a6e61dc783b3a08f345ba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 69 of the decree (context passage p-1b994f21f1c9887cb802b504) states that the definitions replace by operation of law the non-conforming definitions in the art. 1 schemes, and that the King may set derogations only after reasoned advice of the General Coordination Committee of the Crossroads Bank and the National Labour Council. This normative derogation power is not mentioned; the only exception given is the Report's exclusion of the self-employed scheme.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception citing art. 69: the King may derogate from the definitions after the advice of the Crossroads Bank's General Coordination Committee and the National Labour Council; whether any such derogation applies was not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 69 added as an exception: replacement by operation of law and the King's derogation power after reasoned advice of the Crossroads Bank General Coordination Committee and the National Labour Council; existence of derogations not checked.",
+          "resolutionEvidence": ["p-1b994f21f1c9887cb802b504"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The RSZ DmfA instructions are guidance and are labelled as such, but they sit in the conditions array of a proposition about the decree's scope, where a reader may take them as a legal condition. Art. 69 of the decree (definitions in the art. 1 schemes are replaced by operation of law; the King may derogate after advice of the National Labour Council and the Crossroads Bank committee) is a relevant scope edge that is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Move the RSZ codification statement to limitations as guidance, and add art. 69 (p-1b994f21f1c9887cb802b504) as context on how the definitions replace sector definitions and how derogations are made.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 69 added. The RSZ codification statement now says it is guidance and not a condition of the decree; it stays in conditions because the editing rules keep its evidence, which must be attached to a claim (limitations carry no evidence).",
+          "resolutionEvidence": ["p-1b994f21f1c9887cb802b504", "p-d5e68ef60a65925295f74e91"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7075ec7f0a738456d2069621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f8c9cd6ff9171d075425776",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e66122979d603b3a634418c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2141e9ee0b1ee7942b44545",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02c9c0178dd6473ace0dd9b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05cd652aaa4b3a4292c36500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7969b13e5276744cd56138c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-847b83319552133cb977c80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ab7cc90974acad637eb8c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b994f21f1c9887cb802b504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f3e7f1003edaec5652d066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21c7c44e016d185fa760d358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd695a8eae795d1f432dd1c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 29 June 1981 on the general principles of employee social security, art. 21 (list of schemes referenced by art. 1, 1): not read."
+      ],
+      "notes": "LR5 improvement 2026-12-11: Art. 69 exception added; RSZ guidance explicitly marked as not a legal condition.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-66714027-7f80-4cd2-945d-b04826de9e10",
+      "inputSha256": "098f1043cb4630b40766d1d3c27143abe0c6ca1dd087084f4aa813f1e6cda8f0",
+      "outputSha256": "098f1043cb4630b40766d1d3c27143abe0c6ca1dd087084f4aa813f1e6cda8f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e925640ef313e8be8dd1c430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896712f6a138c9561dd43683",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7af09818e4893fb8faa9155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9300d3f67fbf3c5461be9250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44ecc03c887f0a7defe74706",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No finding; unchanged."
+    },
+    {
+      "propositionId": "lk-7809be0b-4986-464f-ac4a-bcc279b400ca",
+      "inputSha256": "e5cb5f97c19f51f89b68ec84491d1f0680ec126e244e79bac21cd65e948abd3b",
+      "outputSha256": "1ffb200abb82bf8e507cc36c15bd2f6f4cdcdba89c4da46ec1fa40f17b8d7f29",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The Report's remark that the legal cause should not be asked of the employer appears in its discussion of art. 28 (incapacity with supplement or advance under CAO no. 12bis or 13bis), not of art. 30; the proposition presents it as a general statement attached to art. 30.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say that the Report makes this remark about the art. 28 declaration (CAO 12bis/13bis), or drop it from this proposition.",
+          "evidenceIds": ["e5"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The Report remark is now attributed to its discussion of art. 28 (CAO 12bis/13bis) and phrased as \"not advisable\", not as a remark on art. 30.",
+          "resolutionEvidence": ["p-8c3f8bee1a54d24470a2503d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63533aee132916a8fcc78d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6401a0afbb1fb4270d4e06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d55ee9a89590e3a251763476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd427fcd0d3fead26eb1c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c3f8bee1a54d24470a2503d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9300d3f67fbf3c5461be9250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a65b2d00d68638a4ec1e2ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-515e720f7f4f9fc6d97859a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-286f2589d495be5efabfd6a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 3 July 1996 on compulsory health insurance, art. 239, 1 (archived as health-insurance-royal-decree-1996-07-03): not read; the definition of incapacity and prophylactic leave depends on it."
+      ],
+      "notes": "LR5 improvement 2026-12-11: Report remark on the cause of incapacity attributed to art. 28.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-83dfe980-c30e-483e-b95a-086a252d2f25",
+      "inputSha256": "55700f6280caf771db014c87d9c5f3c515b0221439db25707064064d970c78ad",
+      "outputSha256": "cd0d6938b3865da2a3e5c1d5202d1deb4e726da469c28f4a71003c17fa2b7a5d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus a f1] Art. 7, 1 of royal decree no. 213 also provides that, failing the worker's choice before the end of the pay period, catch-up rest days are granted; and the extra hours are capped at 180 a calendar year at most one and a half hours a day. The condition gives the choice without the default, which matters for an export that has to classify the hours.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add: failing a choice before the end of the pay period, catch-up rest days are granted (one per eight extra hours, within twelve months). Optionally state the 180-hour and 1.5-hour-a-day limits.",
+          "evidenceIds": ["e13", "e14"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "RD 213 art. 7 default added: failing the worker's choice before the end of the pay period catch-up rest days are granted, within twelve months, one per eight extra hours. The 180-hour and 1h30 limits stay outside the claims as the existing limitation says.",
+          "resolutionEvidence": ["p-20dca576856104e5d0c74265"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f1] The proposition states as the current rule that overtime is paid at least 50 pct. above the ordinary wage under art. 29 of the Labour Act. The same archived consolidated Labour Act (text updated to 1 June 2026) contains art. 25bis, as replaced by the Act of 18 May 2026 (W 2026-05-18/09, art. 2, in force 1 April 2026): up to 360 voluntary overtime hours a year at the worker's initiative and written agreement, and by § 3 the overtime pay of art. 29, § 1 does not apply to 240 of those 360 hours. Art. 29, § 4 also lets a CAO convert the supplement into extra catch-up rest, and art. 29, § 2 now also excludes regimes under arts. 20bis/1, 20ter and 20quater, which art. 15 of the 2001 decree does not list. Arts. 13 to 15 of the 2001 decree do not mention art. 25bis, so how voluntary overtime fits the three extra-work definitions is not stated in the decree. Omitting this can mislead a payroll or export mapping on an amount.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12", "e15"],
+          "proposedCorrection": "Add as exceptions: Labour Act art. 25bis, § 3 (240 of 360 voluntary overtime hours carry no art. 29, § 1 supplement, from 1 April 2026) and art. 29, § 4 (CAO conversion into catch-up rest), citing the archived labour-act-1971 passages; record that the 2001 decree's arts. 13 to 15 were not updated for art. 25bis or for arts. 20bis/1, 20ter and 20quater, so their classification for the declaration is unknown and for the payroll provider.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Labour Act (text updated to 1 June 2026): art. 25bis as replaced by W 2026-05-18/09, art. 2 (in force 1 April 2026) allows up to 360 voluntary overtime hours a year on the worker's initiative with express prior written agreement, and § 3 disapplies the art. 29, § 1 overtime pay for 240 of them; art. 29, § 4 lets a CAO convert the supplement into catch-up rest. Both added as exceptions with verbatim quotes. Arts. 13 to 15 of the 2001 decree were checked and do not list art. 25bis, nor arts. 20bis/1, 20ter and 20quater (art. 15); the classification of those hours for the declaration is recorded as unknown in a limitation.",
+          "resolutionEvidence": [
+            "p-51ce779de9f4a93954cf8def",
+            "p-1457fc4996abf1e76d9c1b92",
+            "p-e51c226f33daf4fc40a64a83",
+            "p-13c143207afd57d27809decd",
+            "p-b1cad0f7818ebb8c9a53a793"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a331e187f5534daea7832beb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78fab3dd20fbb2c9120fbab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e51c226f33daf4fc40a64a83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab7cc90974acad637eb8c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe47cd5b70a99de4907cc79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13c143207afd57d27809decd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1cad0f7818ebb8c9a53a793",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca7d7ddde11eee40b17c6e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdb0b025ce4eb15762f41169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 collective agreements on working time and overtime: not read; the proposition itself states this limit."
+      ],
+      "notes": "LR5 improvement 2026-12-11: Disagreement settled for B: art. 25bis § 3 (from 1 April 2026) and art. 29 § 4 added as exceptions; RD 213 art. 7 default added; decree classification of voluntary overtime left unknown.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+      "inputSha256": "5e114235fdbb0f2f5acb32b5feb3095b8b1d4ab307582086aa0183ad580d08b8",
+      "outputSha256": "a8e89a7b2f86b4b18424bd8b9fcc22b7abf70b469b91c58e548a614968cde9c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 14 of the Work Rules Act (passage p-14934ed1853f7af5150a274c, right after art. 13) provides that the rules of arts. 11, 12 and 13 are not binding (1) for a temporary change of the start and end of the working day and rest periods following a derogation from the general working-time rules (replaced by a dated and signed posted notice at least 24 hours in advance), (2) for changes to the listed items a) to v) (among them the replacement days for public holidays, annual holiday dates, names of works council, safety committee and union delegation members, insurer and fund addresses), and (3) for inserting or changing the art. 6, 1, 10, c) entry. The proposition presents the dating, signing and consultation-attestation duty as applying to every amendment with an empty exceptions array. For a PC 124 company the yearly change of public-holiday replacement days is a common amendment that art. 14 exempts.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception citing art. 14 (p-14934ed1853f7af5150a274c): the art. 13 formalities do not bind for the temporary schedule changes of art. 14, 1 (which instead require a dated and signed notice posted at least 24 hours before), the amendments listed in art. 14, 2, a) to v), and the art. 6, 1, 10, c) entry (art. 14, 3). Also consider noting that CAO provisions inserted under arts. 6/1, 3, 12bis, 12ter and 12ter/1 bypass arts. 11 and 12.",
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Three exceptions added from art. 14 with verbatim quotes: 1° temporary start/end and rest-period changes under a working-time derogation (dated, signed notice posted at least 24 hours before), 2° changes to items a) to v) incl. o) public-holiday replacement days and p) annual and collective holidays, 3° art. 6, § 1, 10°, c) entry (in force 1 January 2024). The CAO insertion routes are pointed to lk-ffd0e074 in a limitation.",
+          "resolutionEvidence": [
+            "p-14934ed1853f7af5150a274c",
+            "p-0397a79e945492870dc25f2a",
+            "p-b02ac756b6b83d0db22bbfa4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The exceptions array is empty, but art. 14 of the Work Rules Act, the provision immediately after art. 13 (p-14934ed1853f7af5150a274c), says the rules of arts. 11, 12 and 13 are not binding (1°) for a temporary change of the start and end of the working day and rest periods following a derogation from the general working-time regime, where a dated and signed notice posted at least 24 hours before suffices, and (2°) for changes to the listed entries, among them o) the days replacing public holidays and p) annual holidays and collective holiday dates. For a construction company these are routine changes, so stating art. 13 without art. 14 overstates the signing and attestation duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add art. 14 as an exception (cite p-14934ed1853f7af5150a274c): arts. 11 to 13 do not bind for the 1° temporary schedule changes (24-hour dated and signed posted notice instead) and for changes to the entries listed under 2°; link the proposition on the 24-hour notice regime (lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb) if it covers this.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same art. 14 exceptions added; lk-a0505f3f (art. 14 24-hour notice regime) is linked in a limitation.",
+          "resolutionEvidence": ["p-14934ed1853f7af5150a274c", "p-0397a79e945492870dc25f2a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 14: exception to arts. 11 to 13 omitted by the proposition (finding f1)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Art. 14 exceptions 1° to 3° added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e8be9cca-d83c-4476-98b8-65ad54e11fde",
+      "inputSha256": "96e0b7e9cdb1c0094b80c3cc6aca3ca72d1276b22ebadb8cfcb30c33d9e6f427",
+      "outputSha256": "96e0b7e9cdb1c0094b80c3cc6aca3ca72d1276b22ebadb8cfcb30c33d9e6f427",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ab9259e574e50e6d29c546af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3544c67f2f558086927ae262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b870cd2065df1fdddc351c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a7a4f978232dbe7be3e3bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1bcc3a4e4236332f1665a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86bb215dad2be0dd37caae26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ff3396d430c1d2b7d62871b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ad2e9a4d83318daac06f839",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No finding; unchanged."
+    },
+    {
+      "propositionId": "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde",
+      "inputSha256": "13351941f3a9bc1cb2284bb746153018229e0c42f17289adf6cf1580a615af83",
+      "outputSha256": "13351941f3a9bc1cb2284bb746153018229e0c42f17289adf6cf1580a615af83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-920ef5bdbb166703e504bb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 collective agreements on flexible schedules: not read (stated in the proposition)."
+      ],
+      "notes": "No finding; unchanged."
+    },
+    {
+      "propositionId": "lk-ffd0e074-058b-4a32-af04-7b59c8050628",
+      "inputSha256": "7d7443e9e02ea528e8d004063739d537d486bf2d20afe2820dd1af554fe54162",
+      "outputSha256": "54a7ec84ff144495b3b1ad94bf5ffc72bc51e3c92d5d0bbe7b5d4fecbf335e8c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The Labour Act contains parallel derogations from Work Rules Act arts. 11 and 12 that insert CAO provisions into the work rules on deposit or registration: art. 20bis/1, 4 (four-day week, from 20 November 2022) and arts. 36 and 38, 1 and 2 as replaced by the Act of 18 May 2026 (night work and work between 20h and 6h, in force 1 June 2026). The title's reference to 'night work' covers only art. 12bis (CAO no. 46). Also, art. 12ter, 3 lets the employer adapt the work rules 'ten vroegste' (at the earliest) from the deposit, not automatically from the deposit.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation naming Labour Act arts. 20bis/1, 4, 36 and 38 (as in force from 1 June 2026) as further CAO-insertion routes outside this proposition, and say 'at the earliest from the deposit' for the art. 12ter, 3 route.",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception now says \"at the earliest from the deposit\" (art. 12ter, § 3); limitation names Labour Act arts. 20bis/1, § 4 (from registration, in force 20 November 2022), 36, third paragraph and 38, §§ 1 and 2 (from deposit, as replaced by W 2026-05-18/10, in force 1 June 2026) as parallel routes not covered.",
+          "resolutionEvidence": [
+            "p-b02893c9d9d5bcbbfb842842",
+            "p-66070b577cdd04f21eae9bf8",
+            "p-68390c1a6cd21b2ae1e8f0d2",
+            "p-a6d7aa774c8c5d647972f888"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Similar derogations from arts. 11 and 12 of the Work Rules Act sit in the Labour Act itself: art. 20bis/1, § 4 (four-day week CAO inserted from its registration) and arts. 36 and 38 (night work CAOs inserted from deposit). The proposition is limited by its title to Work Rules Act articles but could be read as the complete list.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that Labour Act arts. 20bis/1, § 4, 36 and 38 contain parallel insertion rules not covered here.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same limitation added for Labour Act arts. 20bis/1, § 4, 36 and 38.",
+          "resolutionEvidence": [
+            "p-66070b577cdd04f21eae9bf8",
+            "p-68390c1a6cd21b2ae1e8f0d2",
+            "p-a6d7aa774c8c5d647972f888"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ab15153e444c56e1c751bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["National Labour Council CAO no. 46 (night work): not read."],
+      "notes": "LR5 improvement 2026-12-11: \"At the earliest\" wording and Labour Act parallel routes added.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}

@@ -257,6 +257,57 @@ def cmd_runs(args):
     return 1 if errors else 0
 
 
+def cmd_run_log(args):
+    """Append one run to the run log from the usage report the platform produced (input, output, cache read and cache
+    write tokens are copied from it, never typed or estimated)."""
+    text = sys.stdin.read() if args.usage == "-" else pathlib.Path(args.usage).read_text(encoding="utf-8")
+    record = runs.record_from_usage(text, runId=args.run_id, packageId=args.package, role=args.role,
+                                    family=args.family, model=args.model, slot=args.slot, sessionId=args.session,
+                                    variant=args.variant, records=args.records, startedAt=args.started_at,
+                                    completedAt=args.completed_at)
+    log = pathlib.Path(args.log) if args.log else ROOT / runs.RUNS_DIR / f"lr5-{time.strftime('%Y-%m-%d', time.gmtime())}.jsonl"
+    if args.dry_run:
+        print(json.dumps(record, separators=(",", ":")))
+        return 0
+    runs.append_run(log, record)
+    split = ", ".join(f"{k} {record[k]}" for k in ("inputTokens", "outputTokens", "cacheReadTokens", "cacheWriteTokens")
+                      if k in record) or "split unknown (the report carries only a total)"
+    print(f"logged {record['runId']} in {log.name}: totalTokens {record.get('totalTokens', 'unknown')}; {split}")
+    return 0
+
+
+PRECHECKS = (("EVIDENCE", ["scripts/legal-review.py", "check", "--blind"]),
+             ("GRAPH", ["scripts/legal-factory.py", "graph"]))
+
+
+def precheck_entries(run=None, commit=None):
+    """Run the two corpus checks a reviewer result records (kinds EVIDENCE and GRAPH) once, and return the check
+    entries to copy into each result of the wave. Each entry holds what the command actually returned: PASS on exit
+    status 0, FAIL otherwise. `run(argv) -> exit status` is injectable for tests."""
+    import subprocess
+    run = run or (lambda argv: subprocess.run([sys.executable] + argv, cwd=ROOT, stdout=subprocess.DEVNULL,
+                                              stderr=subprocess.DEVNULL).returncode)
+    if commit is None:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    entries = []
+    for kind, argv in PRECHECKS:
+        started = time.monotonic()
+        status = run(argv)
+        entries.append({"command": "python3 " + " ".join(argv), "result": "PASS" if status == 0 else "FAIL",
+                        "kind": kind, "seconds": round(time.monotonic() - started, 1),
+                        "detail": f"run once by the orchestrator at {commit or 'an unknown commit'} for the wave"})
+    return entries
+
+
+def cmd_precheck(args):
+    entries = precheck_entries()
+    raw = json.dumps(entries, ensure_ascii=False, indent=1) + "\n"
+    if args.output:
+        pathlib.Path(args.output).write_text(raw, encoding="utf-8")
+    print(raw, end="")
+    return 0 if all(e["result"] == "PASS" for e in entries) else 1
+
+
 def cmd_navindex(args):
     files = navindex.build(ROOT)
     if args.check:
@@ -310,6 +361,19 @@ def cmd_record(args):
     return 0
 
 
+def cmd_improvement_plan(args):
+    from legalfactory import improvement
+    package = load_package(args.queue, args.package)
+    snap = snapshot_for(args)[0]
+    plan = improvement.plan(snap, package, args.follow_up)
+    data = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
+    if args.output:
+        pathlib.Path(args.output).write_text(data, encoding="utf-8")
+    else:
+        print(data, end="")
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
@@ -339,6 +403,11 @@ def main(argv=None):
     s.add_argument("--protocol-version", default=protocol.CURRENT_PROTOCOL_VERSION, choices=protocol.SUPPORTED_VERSIONS)
     s.add_argument("--skip-evidence-validation", action="store_true",
                    help="do not run the per-proposition validator; records are then NOT_VALIDATED and none is ready")
+    s = add("improvement-plan", cmd_improvement_plan, help="route a pinned review package without editing clean records")
+    s.add_argument("--queue", required=True, help="queue or package file")
+    s.add_argument("--package", required=True)
+    s.add_argument("--follow-up", nargs="*", default=[], metavar="ID", help="explicit follow-up IDs in the package")
+    s.add_argument("--output")
     s = add("claim", cmd_claim)
     claim_args(s)
     s.add_argument("--queue", required=True, help="queue file")
@@ -398,6 +467,25 @@ def main(argv=None):
     s.add_argument("--as-of")
     s = add("runs", cmd_runs, help="validate the orchestration run log")
     s.add_argument("--dir")
+    s = add("run-log", cmd_run_log, help="append one agent run to the run log from its usage report")
+    s.add_argument("--usage", required=True, help="usage report file, or - for stdin: a <usage> block, a Claude Code "
+                                                  "--output-format json result, an API message or a transcript")
+    s.add_argument("--run-id", required=True)
+    s.add_argument("--package", required=True, help="lp-... package ID")
+    s.add_argument("--role", required=True, choices=runs.ROLES)
+    s.add_argument("--family", required=True, choices=protocol.FAMILIES)
+    s.add_argument("--model", help="model ID; taken from the report when it names exactly one")
+    s.add_argument("--slot", help="place in the wave, such as A, B, FIX or FIN-A")
+    s.add_argument("--session", help="session ID of the result file the run produced")
+    s.add_argument("--variant")
+    s.add_argument("--records", type=int, help="propositions handed to the run")
+    s.add_argument("--started-at")
+    s.add_argument("--completed-at")
+    s.add_argument("--log", help="run log file (default: review/runs/lr5-<UTC date>.jsonl)")
+    s.add_argument("--dry-run", action="store_true", help="print the record instead of appending it")
+    s = add("precheck", cmd_precheck, help="run the evidence and graph checks once for a review wave and write the "
+                                          "check entries reviewers copy (LR5 cost trial)")
+    s.add_argument("--output")
     s = add("navindex", cmd_navindex, help="regenerate the proposition navigation index; --check fails if stale")
     s.add_argument("--check", action="store_true")
     args = p.parse_args(argv)

@@ -1,0 +1,376 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0439d12591725f445042337e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-0439-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d99298d21577cf4b6b81312dd31f9165aa90a6da",
+  "startedAt": "2026-12-12T00:15:22Z",
+  "completedAt": "2026-12-12T00:20:00Z",
+  "assigned": [
+    "lk-024a0c6e-c1b1-40a7-8ee8-b4d2b1b50048",
+    "lk-0dbc7783-02c6-4846-bfad-b80cf9c92f29",
+    "lk-1ccd8903-5cc9-4851-a16f-f2c5abd5341e",
+    "lk-1d075024-997d-4a1b-986f-230a3877436c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-024a0c6e-c1b1-40a7-8ee8-b4d2b1b50048",
+      "inputSha256": "55fc231e7ede218931771d9f4cc0dae97a67ccc46117f94a741083eaae97121d",
+      "outputSha256": "61a9ee768e4d9ec7dd9d58b98b5735efdf2a12fdf28bfcd7a7b40fce48159a11",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. V.7-11 (same title, passage p-f2445406ef3fbd9791c8d3ed) applies 'niettegenstaande' arts. V.7-9 and V.7-10: exposure may exceed the low AN for electric fields (annex V.7-2 table B1) or for magnetic fields (table B2) where justified by practice or process, provided the listed conditions are met (sensory GWB not exceeded, or health GWB not exceeded plus spark/contact-current prevention under V.7-24 and information under V.7-28, 6°; for magnetic fields also temporary-only sensory GWB excess and V.7-27 handling of transient symptoms). The record lists only the V.7-10/V.7-20 exception and presents AN exceedance as triggering the action-plan duty without this derogation; no other record covers V.7-11. The GWB derogations of arts. V.7-35/V.7-36 are covered by lk-4c6205c1 and could be linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. V.7-11 (p-f2445406ef3fbd9791c8d3ed): exceeding the low AN for electric or magnetic fields is allowed when justified by practice or process and its cumulative conditions are met; add a graph link to the GWB derogation record lk-4c6205c1 (arts. V.7-35, V.7-36).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. V.7-11 (p-f2445406ef3fbd9791c8d3ed). Added an exception quoting its opening ('Niettegenstaande ... V.7-9 en V.7-10') and both limbs with their alternative conditions (e8-e16). Arts. V.7-35/V.7-36 derogate from the chapter II limit values, not from this duty, so they are named in limitations (record lk-4c6205c1) rather than linked by an edge.",
+          "resolutionEvidence": [
+            "p-f2445406ef3fbd9791c8d3ed",
+            "p-6f97956f725232fc3d8f65fe",
+            "p-90d20c35be80af78a04b91f9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. V.7-19, third paragraph, requires a written justification when no further detailed risk analysis is carried out; the risk analysis must also state which measures are to be taken under chapter IV. Neither is in the action. Art. V.7-21 (separate action plan for workers at particular risk and indirect effects) is a neighbouring duty not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the action: the analysis states the prevention measures to be taken, and where no further detailed analysis is made the employer gives a written justification; mention art. V.7-21 in limitations or a separate record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Action now states the measures to be named in the analysis and the written justification of art. V.7-19 (e17, e18); art. V.7-21 named in limitations.",
+          "resolutionEvidence": ["p-94f6f878ec65ab770f276ed9", "p-ea156a212c9bcf9ff0575b06"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. V.7-11 (passage p-f2445406ef3fbd9791c8d3ed), 'niettegenstaande het bepaalde in de artikelen V.7-9 en V.7-10', allows exposure above the low AN for electric fields and for magnetic fields where justified by practice or process, subject to its own alternative conditions (sensory GWB not exceeded, or health GWB not exceeded plus spark/contact-current measures under V.7-24 or V.7-27 handling, and worker information under V.7-28, 6°). The record lists only the V.7-10/V.7-20 third-paragraph assessment exception, so it overstates when exceeding an action level triggers the action plan.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception citing art. V.7-11: exceeding the low AN for electric or magnetic fields is allowed where practice or process justifies it and the conditions of V.7-11, 1° or 2° are met; link the MRI and justified-case derogations of arts. V.7-35/V.7-36 (existing record lk-4c6205c1-bdc3-464b-b49f-d11038bdad71) as related, noting they leave V.7-20 first and second paragraphs intact.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1: art. V.7-11 exception added with quotes e8-e16; V.7-35/V.7-36 and record lk-4c6205c1 named in limitations as related, noting they leave V.7-20 first and second paragraphs intact.",
+          "resolutionEvidence": [
+            "p-f2445406ef3fbd9791c8d3ed",
+            "p-6f97956f725232fc3d8f65fe",
+            "p-90d20c35be80af78a04b91f9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Art. V.7-19 third paragraph: where no further detailed risk analysis is carried out, the employer gives a written justification showing that the nature and extent of the EMF risks make it unnecessary. Not captured.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the written-justification duty of art. V.7-19, third paragraph, to the action or as a condition.",
+          "resolutionNote": "Written-justification duty of art. V.7-19, third paragraph, added to the action (e18).",
+          "resolutionEvidence": ["p-94f6f878ec65ab770f276ed9"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f3] The record joins the risk-analysis duty (V.7-19), the general minimisation duty (V.7-20, first paragraph) and the conditional action-plan duty (V.7-10, V.7-20 third paragraph), which have different triggers.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Consider splitting into a risk-analysis record and a conditional action-plan record, or explain the non-split in limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split: the three duties rest on the same chapter III assessment; the non-split and the different triggers are explained in a limitation so a later review may split them.",
+          "resolutionEvidence": ["p-94f6f878ec65ab770f276ed9", "p-a04d8173bdcbadd26d7046fc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0619b67c61e66e2e50f0698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94f6f878ec65ab770f276ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04d8173bdcbadd26d7046fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2445406ef3fbd9791c8d3ed",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added art. V.7-11 derogation and art. V.7-19 measures/written-justification duties; review set to null."
+    },
+    {
+      "propositionId": "lk-0dbc7783-02c6-4846-bfad-b80cf9c92f29",
+      "inputSha256": "80f05751048100b2328b539f847e3a287044a926c8aba78a91b3477f12cbe664",
+      "outputSha256": "d1ec2a778a187dc8b5560e4d65d49b5b2d5e8d945e2bc96c61870926c60a0f60",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. VI.3-55 §2 allows the glove-bag method in closed spaces 'indien aan volgende bijkomende voorwaarden is voldaan' - the two indoor conditions are additional to the §1 conditions 1° to 8° (diameter, single pipe, 30 °C, damage, no hard casing, no incompatible structures, bag fits, at most one tenth of the limit value). The title ('outdoors only for ... ; indoors only if ...') and conditions[0] present the indoor case as governed only by the two extra conditions and quantities are framed as outdoor-only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "State that the §1 conditions 1° to 8° apply in all cases and that indoor use additionally requires the risk analysis (arts. VI.3-15, VI.3-16) to show better protection than any other method and the derogation plus incident measures to be stated and justified in the art. VI.3-27 notification; reword the title accordingly.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: § 2 derogates 'In afwijking van het bepaalde in § 1' and calls its conditions 'bijkomende'. Title, action, conditions and quantities now state the eight § 1 conditions apply in all cases and the § 2 conditions are additional for closed spaces (new quote e16); marked as a reading in limitations.",
+          "resolutionEvidence": ["p-575b3a7fbd7b03203d831793", "p-296fdba47166381747822a1e"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. VI.3-56 refers to annex VI.3-3 for the conditions and detailed rules of the method, and art. VI.3-59 requires at least one personal and one ambient measurement per eight-hour day by the approved laboratory, measures predetermined for results above one tenth of the limit value and notification of the inspector; these verify condition 8° and are not mentioned. Conditions 6° and 7° appear in the title but not in conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add conditions 6° and 7° with quotes, mention annex VI.3-3 as unread and link or note art. VI.3-59 measurement duties.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions 6° and 7° added with quotes (e14, e15); art. VI.3-56 and unread annex VI.3-3 (image not included in the archive) and art. VI.3-59 measurement duties stated in limitations.",
+          "resolutionEvidence": [
+            "p-575b3a7fbd7b03203d831793",
+            "p-83f0271b5b732de0792dfc63",
+            "p-35d2f33ec5602d6707e47a30",
+            "p-4b7bbc387644019d4d3ea1e5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. VI.3-55 §2 allows indoor use 'indien aan volgende bijkomende voorwaarden is voldaan': the two indoor conditions are additional, and the derogation is only from the open-air restriction, so the eight §1 conditions (diameter, single pipe, temperature, damage, no hard casing, compatible structures, bag fits, one tenth of the limit value) still apply indoors. The record calls them 'the outdoor conditions' (title) and states indoor use only with the two §2 conditions, which reads as if indoor use needs only the risk analysis and notification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e10"],
+          "proposedCorrection": "State that indoor use requires all § 1 conditions plus the two additional § 2 conditions, and rephrase the VI.3-60 prohibition as applying whenever the § 1 conditions are not met, indoors or outdoors.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as reviewer a f1; the timing entry already ties the art. VI.3-60 prohibition to the § 1 conditions without an outdoor limit, and a limitation now says so.",
+          "resolutionEvidence": ["p-575b3a7fbd7b03203d831793", "p-296fdba47166381747822a1e"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] Conditions 6° (no structures incompatible with the bag), 7° (bag fits around the pipe without problems) and the second limb of 4° (small damage sealable with tape) appear in the title but not in the conditions array or evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add § 1, 4° (second limb), 6° and 7° with quotes.",
+          "resolutionNote": "Added § 1, 4° second limb (e13), 6° (e14) and 7° (e15) to the conditions.",
+          "resolutionEvidence": ["p-575b3a7fbd7b03203d831793"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] Related provisions not mentioned: art. VI.3-56 (conditions and rules in annex VI.3-3, not archived as text) and art. VI.3-59 (laboratory measurements per eight-hour day, measures fixed in advance for results above one tenth of the limit value, notifying the inspector of any exceedance).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming annex VI.3-3 as unread and link or mention art. VI.3-59.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation names art. VI.3-56 with annex VI.3-3 unread and summarises art. VI.3-59.",
+          "resolutionEvidence": ["p-83f0271b5b732de0792dfc63", "p-35d2f33ec5602d6707e47a30"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-575b3a7fbd7b03203d831793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-296fdba47166381747822a1e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "§ 1 conditions now apply in all cases with § 2 additional indoors; conditions 4° second limb, 6°, 7° added; review set to null."
+    },
+    {
+      "propositionId": "lk-1ccd8903-5cc9-4851-a16f-f2c5abd5341e",
+      "inputSha256": "b934a47f6975ff7624b3c11142a79dab2a6a8131cc540016e69e88aa07f4363b",
+      "outputSha256": "c460760f9a1eec8b9c0119da5f6a860fd96a0d7e16e2b6cbaf535e3704e08989",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The record combines two distinct actors and independently amendable duties: the worker's duty to use PPE and follow instructions (art. IX.2-22) and the employer's duty to provide written information and instruction notes (art. IX.2-23). Per the LR5 atomicity probe a distinct actor gets its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) worker obligation, art. IX.2-22 (e1), and (b) employer obligation, art. IX.2-23 (e2-e16), with successor edges; link art. IX.2-17 (employer ensures correct use with reference to the IX.2-23 instructions) and art. IX.2-5 record lk-5ee40a18.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. IX.2-22 binds workers and art. IX.2-23 the employer. Split into lk-63876a5e-1f82-4f57-9383-e00f6c771c15 (worker, e1) and lk-d8846aa0-8bd9-40f5-adb9-3a48f40073f3 (employer, e2-e16), each with SPLIT_FROM; art. IX.2-17 and the IX.2-5 record lk-5ee40a18 named in both successors' limitations.",
+          "resolutionEvidence": [
+            "p-9680a75755740e732a5689ff",
+            "p-8953d75623f46481b32edbc2",
+            "p-470e9596c02fe07d0ae70c60"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record combines the workers' duty to use PPE and follow instructions (art. IX.2-22) with the employer's information and instruction-note duty (art. IX.2-23): two distinct actors with separately amendable consequences, and a single actor field mixing both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) a worker obligation under art. IX.2-22 and (b) an employer obligation under art. IX.2-23, linking art. IX.2-17 (employer ensures actual and correct use, considering the IX.2-23 instructions) as related.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as reviewer a f1: split into lk-63876a5e-1f82-4f57-9383-e00f6c771c15 and lk-d8846aa0-8bd9-40f5-adb9-3a48f40073f3.",
+          "resolutionEvidence": [
+            "p-9680a75755740e732a5689ff",
+            "p-8953d75623f46481b32edbc2",
+            "p-470e9596c02fe07d0ae70c60"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] Arts. I.2-21 and IX.2-5 are stated as not read but are archived in the context bundle.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Read arts. I.2-21 and IX.2-5 and update the limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Arts. I.2-21 and IX.2-5 read in the archive; the employer successor lk-d8846aa0-8bd9-40f5-adb9-3a48f40073f3 describes them and drops the 'not read' statement. The original is kept as history.",
+          "resolutionEvidence": ["p-1f85bf077645efb1a5210a7c", "p-548874e8b8f10a1e24050a74"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9680a75755740e732a5689ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8953d75623f46481b32edbc2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-63876a5e-1f82-4f57-9383-e00f6c771c15",
+        "lk-d8846aa0-8bd9-40f5-adb9-3a48f40073f3"
+      ],
+      "notes": "Split into lk-63876a5e-1f82-4f57-9383-e00f6c771c15 (workers, art. IX.2-22) and lk-d8846aa0-8bd9-40f5-adb9-3a48f40073f3 (employer, art. IX.2-23); original kept as history with lifecycle SPLIT."
+    },
+    {
+      "propositionId": "lk-1d075024-997d-4a1b-986f-230a3877436c",
+      "inputSha256": "c4239ecbac3d46559e4c4668606a9a234a7931978ff030bb56e4c0882d93644d",
+      "outputSha256": "c327d116d7c58dbc647cdd0320ced37a574724889f5286c82271aa938801f814",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. III.1-25 (p-9e37be81a31e17c94be1dbb8) lets workplaces in use before 1 January 1993 and not substantially rebuilt after 31 December 1992 ensure route safety by other measures giving equivalent guarantees to arts. III.1-21 to III.1-24. This transitional derogation covers both cited articles and is missing; no other record covers it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add an exception: for workplaces in use before 1 January 1993 and not substantially rebuilt after 31 December 1992, other measures offering equivalent guarantees may be used instead of arts. III.1-22 and III.1-24.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. III.1-25 (p-9e37be81a31e17c94be1dbb8). Exception added with quote e6.",
+          "resolutionEvidence": ["p-9e37be81a31e17c94be1dbb8"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. III.1-25 (p-9e37be81a31e17c94be1dbb8) allows workplaces already in use before 1 January 1993 and not substantially rebuilt after 31 December 1992 to ensure route safety by other measures with equivalent guarantees instead of arts. III.1-21 to III.1-24. This transitional exception to both cited articles is missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add an exception citing art. III.1-25 for pre-1993 workplaces not substantially rebuilt after 31 December 1992.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1: art. III.1-25 exception added (e6).",
+          "resolutionEvidence": ["p-9e37be81a31e17c94be1dbb8"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Art. III.1-1 expressly excludes temporary or mobile construction sites; the actor implies depot scope but does not say construction sites are excluded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. III.1-1, 2° excludes temporary or mobile construction sites.",
+          "resolutionNote": "Actor now states that art. III.1-1, second paragraph, 2° excludes temporary or mobile construction sites (e7, e8).",
+          "resolutionEvidence": ["p-aa0e03bae59da47b0a11d80b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a58812c330946ee9a334802e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-348deda893cd1391dbfb2ab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e37be81a31e17c94be1dbb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added art. III.1-25 transitional exception and art. III.1-1 construction-site exclusion; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6448 records, 410 edges: 0 error(s), 4 warning(s), 0 dependency cycle(s)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w3/stage-imp/run-lr5-opus-w3-0439-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

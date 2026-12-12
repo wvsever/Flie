@@ -1,0 +1,637 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-830c134b183acdbaf8a10cbe",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-finF2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2083614e8b80ac263553a05a9a6ad876e07152b5",
+  "startedAt": "2026-12-11T23:23:10Z",
+  "completedAt": "2026-12-11T23:26:24Z",
+  "assigned": [
+    "lk-07e85093-fcf1-4d76-a40d-89dca013610e",
+    "lk-0be9b39d-674b-415a-b72e-474885f7e037",
+    "lk-43dce3bf-977b-4631-8f50-42727891c458",
+    "lk-5bef1205-50f6-460c-bd8b-165c627945cf",
+    "lk-82a5feaa-b63f-4c3a-83a9-e346446c93e9",
+    "lk-9677e5d8-b1e2-4856-bcd3-2777ec136f2e",
+    "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+    "lk-c287f070-7a7e-4a7d-9013-24f6ed77944c",
+    "lk-f0c31c35-c34d-4ff5-b559-e647bb1abc12"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-07e85093-fcf1-4d76-a40d-89dca013610e",
+      "inputSha256": "167d4fe174bdd7e2a2f6fd6c241fcb2bb89bb9064dbd126ce3198d85f6452a7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 2 § 2 of the decree excludes from the whole decree (1°) drilling and extraction work in the extractive industries and (2°) assembly of installations (production, transformation, transport and treatment installations, and interventions on them), except § 1, 6° works and works on foundations, concrete, masonry and load-bearing structures; only the § 2, 3° exclusion (single contractor in an establishment where the principal employs workers) is overridden for section VI. The record does not state this scope boundary, which matters for field-service companies doing installation work.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add a limitation: 'Temporary or mobile site' is the art. 2 § 1 list; art. 2 § 2, 1° and 2° exclude extraction drilling and the assembly of installations (with the stated carve-backs), while section VI still applies to the § 2, 3° single-contractor-in-client-establishment case. Give one negative scenario: assembling a production installation outside the carve-backs.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13934a10d437cce0182d8590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7996d6411f0e7e7d78bcc1bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81393696afd9cdaa8ab3ff8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e364380466709d3a8f8caf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c382cb9ff13a4bfe59dbd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb79ae6eddbc42fb278404ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8ea87726c4f20cd0f5d49b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "167d4fe174bdd7e2a2f6fd6c241fcb2bb89bb9064dbd126ce3198d85f6452a7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree on temporary or mobile construction sites, directly applicable to construction contractors and principals; currency after the April 2023 consolidation is stated as unverified in the record.",
+        "blind": true
+      },
+      "notes": "Art. 52 §§ 1-2 read in full in the PDF; actor confirmed by Welfare Act art. 2 § 1, 11° (aannemer includes self-employed); section VI scope via art. 44. Split from the art. 51 record is correct."
+    },
+    {
+      "propositionId": "lk-0be9b39d-674b-415a-b72e-474885f7e037",
+      "inputSha256": "a844b72e465531042c71c14c78bc42d674015b00a9b17dbd66eb2ad98d3db56e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The employers' duty to inform their workers and representatives (third paragraph of art. 51) is placed in conditions, where it reads as a prerequisite for the cooperation duty; it is a separate consequence with a narrower actor (contractors that are employers). The non-split itself is justified in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the information duty into the action text (or an explicit second duty in the action) and keep conditions for the trigger (at least two contractors, simultaneously or successively).",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 2 § 2 of the decree excludes from the whole decree (1°) drilling and extraction work in the extractive industries and (2°) assembly of installations (production, transformation, transport and treatment installations, and interventions on them), except § 1, 6° works and works on foundations, concrete, masonry and load-bearing structures; only the § 2, 3° exclusion (single contractor in an establishment where the principal employs workers) is overridden for section VI. The record does not state this scope boundary, which matters for field-service companies doing installation work.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: 'Temporary or mobile site' is the art. 2 § 1 list; art. 2 § 2, 1° and 2° exclude extraction drilling and the assembly of installations (with the stated carve-backs), while section VI still applies to the § 2, 3° single-contractor-in-client-establishment case. Give one negative scenario: assembling a production installation outside the carve-backs.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13934a10d437cce0182d8590",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a844b72e465531042c71c14c78bc42d674015b00a9b17dbd66eb2ad98d3db56e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree on temporary or mobile construction sites, directly applicable to construction contractors and principals; currency after the April 2023 consolidation is stated as unverified in the record.",
+        "blind": true
+      },
+      "notes": "Art. 51 accurately stated; negative scenario present."
+    },
+    {
+      "propositionId": "lk-43dce3bf-977b-4631-8f50-42727891c458",
+      "inputSha256": "d06f5dcae42770a6de5f13952ee600cc79de278860675e341dd8dcfa1b46d23c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says the Codex was not read, yet wellbeing-at-work-code-2017 is archived and Book IV title 5 (temporary work at height, arts. IV.5-1 ff., collective protection against falls) is a specific provision in execution of the Welfare Act that bears directly on roof work; the art. 50 reservation can therefore be pointed at a concrete text rather than left generic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name Codex Book IV title 5 (work at height) as the archived specific provisions to check under art. 50, last paragraph, and keep the outcome (which prevails or applies cumulatively) as unknown until read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54fa26480bc66b50e7469755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a604ce46ec271b73e270238",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["ARAB arts. 462, 434.7.1 and 434.9.1 (not archived)"],
+      "attestation": {
+        "propositionSha256": "d06f5dcae42770a6de5f13952ee600cc79de278860675e341dd8dcfa1b46d23c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree on temporary or mobile construction sites, directly applicable to construction contractors and principals; currency after the April 2023 consolidation is stated as unverified in the record.",
+        "blind": true
+      },
+      "notes": "Item 14.a/b read in the PDF; alternative triggers correctly OR; ARAB values kept unknown."
+    },
+    {
+      "propositionId": "lk-5bef1205-50f6-460c-bd8b-165c627945cf",
+      "inputSha256": "e84b46a55ab403ef75e922aa964449b89a332275959d3aa069f179527da7396b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the number of adjuncts item applies 'for a section III realisation coordinator' (art. 21 § 3, 1°); art. 10 § 3, 1° has the same item for a section III design coordinator employed by a principal. The same paragraphs (§ 2 first paragraph of each article) also require the agreement or document to set the rules for performing the tasks and the means made available, which the record does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Read: 'for a section III design or realisation coordinator, where applicable the number of adjuncts and how they are appointed (arts. 10 § 3, 1° and 21 § 3, 1°)'; add that the agreement or document sets the rules for performing the coordinator's tasks and the means made available (arts. 4quinquies § 2, 4quaterdecies § 2, 10 § 1, 21 § 1).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0102eba4f9d7fe3dbc01bd11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8493796faffcaae0e8f763a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2123fc282e3a900100481a2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efa76d54780fc12191356bef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c102da4addf8965aeeecc3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2201e6977a23f43f07854e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-553046f311c35a134f0e642f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a260e41219a0e34fb0d1b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6ed46ec60bf4617e7304fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eaf550efa0bcad7d1a9c70b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d4945510b937926acd899c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54b92f14938a5472b095cb5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c7495e63ffd951cda64e124",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05a42618471562fa5f10d74c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-471abab28fdb1cc188d0a930",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f9e4f0e979d8de52f1c6fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63c7c0348ca4aa4489acd35d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d9deb5d2b9167ced6f4fabe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e84b46a55ab403ef75e922aa964449b89a332275959d3aa069f179527da7396b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree on temporary or mobile construction sites, directly applicable to construction contractors and principals; currency after the April 2023 consolidation is stated as unverified in the record.",
+        "blind": true
+      },
+      "notes": "Arts. 4quinquies, 4quaterdecies, 9, 10, 20, 21 read in full; multi-principal rule correct."
+    },
+    {
+      "propositionId": "lk-82a5feaa-b63f-4c3a-83a9-e346446c93e9",
+      "inputSha256": "ec23a8e1b73dc140ff028a8f1ca1ce925441defb7800846d6e164ba3369a7931",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54fa26480bc66b50e7469755",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec23a8e1b73dc140ff028a8f1ca1ce925441defb7800846d6e164ba3369a7931",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree on temporary or mobile construction sites, directly applicable to construction contractors and principals; currency after the April 2023 consolidation is stated as unverified in the record.",
+        "blind": true
+      },
+      "notes": "Item 12.a-c read in the PDF; faithful."
+    },
+    {
+      "propositionId": "lk-9677e5d8-b1e2-4856-bcd3-2777ec136f2e",
+      "inputSha256": "cc95366bc2eb0390613fd27f456060568dac4ca5fd858094fc7f263f81450445",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The archived Codex has chapter V.4 on work in compressed-air caissons (art. V.4-26: 'Onverminderd de bepalingen van het koninklijk besluit van 25 januari 2001, is dit hoofdstuk van toepassing op de werkzaamheden die verricht worden in persluchtcaissons'), a specific rule that applies cumulatively to caisson work; the exception leaves the Codex generically unread.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation pointing to Codex Book V title 4 chapter on compressed-air caissons (art. V.4-26 ff.), which applies without prejudice to the decree, and keep its content unstated unless read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54fa26480bc66b50e7469755",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc95366bc2eb0390613fd27f456060568dac4ca5fd858094fc7f263f81450445",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree on temporary or mobile construction sites, directly applicable to construction contractors and principals; currency after the April 2023 consolidation is stated as unverified in the record.",
+        "blind": true
+      },
+      "notes": "Item 13.a-c read in the PDF; faithful."
+    },
+    {
+      "propositionId": "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+      "inputSha256": "41136fba6c1b2f31e2c4063c100aa2486c44797b632415537a59f4078c38588c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Art. 62 § 1 opens 'In afwijking van de bepalingen van de artikelen 8, tweede lid en 19, tweede lid' (adjuncts are subject to the same provisions as the coordinator); the record does not say what § 1 derogates from, so a reader cannot see that it relaxes the adjunct qualification rather than creating a free-standing permission. Separately, extending § 1 (the adjunct permission) to smaller architect-required sites through art. 65ter § 1 is an inference: art. 65ter § 1 governs who exercises the coordinator function, and the record states the extension as settled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e12", "e13"],
+          "proposedCorrection": "State that § 1 derogates from arts. 8 and 19, second paragraph, and mark the application of § 1 on art. 65ter § 1 sites as a reading (the § 2 route to the coordinator function follows more directly from art. 65ter § 1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26bab6f7ae781f263688144a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e1b8eddbbce43ae1fb570d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d2aebdffb36deb7682291fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3229828eb06091a7070d25c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dc5a8e266dad7e6fb41da6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b91f0492a224ec7ee81bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36c7df92215318a0b2340204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-913872b327d5a9814302c3ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f4606835126f87e9d3f74f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092f955a5290a0809fe068b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "41136fba6c1b2f31e2c4063c100aa2486c44797b632415537a59f4078c38588c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree on temporary or mobile construction sites, directly applicable to construction contractors and principals; currency after the April 2023 consolidation is stated as unverified in the record.",
+        "blind": true
+      },
+      "notes": "Arts. 55, 56, 62, 65, 65ter read; § 2 derogation from art. 56 § 1 only is correct."
+    },
+    {
+      "propositionId": "lk-c287f070-7a7e-4a7d-9013-24f6ed77944c",
+      "inputSha256": "5c6444e5f372b2d6f3acfa32d8c0a3ae165b4a23efa466befc71055386a18416",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f3175e5f543a43c55c290c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d373101465cbb81e6d192977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b9f45ce052e83bdbb972fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30cb54e8f99c90d521a8185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac8fda2df48d5831f9ca8471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea095dfc416ed0905b5a8a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e092bcd5a8b9b7e89490e66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-781bba62f5b59b4d5e0842c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69a981be0443adcdc99245c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab875aa13c34c85a6763737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e6afc9f2d309c35ccf3c8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12054195befbcb4ab8dd20e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b12989051b9871e14a1cd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-342aad87f9d2493660fbeae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda5297d4e5befc15e6e61c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5c6444e5f372b2d6f3acfa32d8c0a3ae165b4a23efa466befc71055386a18416",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree on temporary or mobile construction sites, directly applicable to construction contractors and principals; currency after the April 2023 consolidation is stated as unverified in the record.",
+        "blind": true
+      },
+      "notes": "Arts. 4septiesdecies, 5, 13-16 and annex V read; art. 16 § 1 kept as permission; art. 14 trigger correct."
+    },
+    {
+      "propositionId": "lk-f0c31c35-c34d-4ff5-b559-e647bb1abc12",
+      "inputSha256": "4ee599ca2e50fe5538552e818cb5f28fc132afcac2559d20d87ba28bec0b1866",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Demolition commonly triggers the asbestos rules of the Codex (Book VI title 3, amended by the archived royal decree of 19 December 2025), which impose their own pre-demolition duties; unlike the item 14 record, this record does not point to them. They are separate obligations, not exceptions to item 11.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that asbestos duties before and during demolition are in Codex Book VI title 3 and separate asbestos propositions, not in this item.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54fa26480bc66b50e7469755",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4ee599ca2e50fe5538552e818cb5f28fc132afcac2559d20d87ba28bec0b1866",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree on temporary or mobile construction sites, directly applicable to construction contractors and principals; currency after the April 2023 consolidation is stated as unverified in the record.",
+        "blind": true
+      },
+      "notes": "Item 11 read in the PDF; faithful."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

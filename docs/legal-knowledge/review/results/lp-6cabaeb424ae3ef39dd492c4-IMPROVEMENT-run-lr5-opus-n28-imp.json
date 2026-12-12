@@ -1,0 +1,293 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-6cabaeb424ae3ef39dd492c4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n28-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9bf688a404b4c89237c0ebf463d1d5b460c2d355",
+  "startedAt": "2026-12-11T02:42:24Z",
+  "completedAt": "2026-12-11T02:45:14Z",
+  "assigned": [
+    "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+    "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+      "inputSha256": "87d4cfcd03f0b5c93f6fb222c0a0fb34956942a92576c6c51da1e0c4ca6bf1b1",
+      "outputSha256": "20e9e280506f819c8df2ff6f69069b5225e9fb96db72f1d0cd566f757026ff47",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus a f1] The title says the white-collar committees 'mirror the manual-worker scopes' and the action says the white-collar metal committee has the 'same definition and example list as the manual-worker metal committee'. The archived text differs materially: art. 1, § 1, 1 (p-c4853f5050fa1c3503282af3) adds logistics undertakings (KB 2003-01-10, KB 2007-05-07) and an express exclusion of port undertakings, undertakings whose main activity is metal trade and chemical-distribution undertakings, none of which appears in § 2, 1; § 2, 1 alone excludes persons under the committee for approved inspection bodies; and the lifting-work clause excludes, for manual workers, undertakings 'die ressorteren onder' PC 124 but, for white-collar staff, undertakings 'waarvan de arbeiders ressorteren onder' PC 124. The white-collar chemical committee (p-2d256f3b52ab01cb9aee596a) excludes medicines for humans or animals and excludes undertakings under the large-retail, department-store and multiple-food-branch committees, whereas the manual chemical committee includes medicine production and excludes pharmacies and medicine wholesalers.",
+          "proposedCorrection": "Drop 'mirror' and 'same definition and example list'. State that the white-collar metal committee uses a similar definition and example list but without the § 1 logistics extension and exclusion paragraph, with its own exclusion of persons under the committee for approved inspection bodies and with the lifting-work exclusion tied to whose manual workers fall under PC 124; state that the white-collar chemical committee excludes medicines and the retail committees listed.",
+          "resolutionNote": "Verified against the archive: § 1, 1 alone has the logistics extension and the port/metal-trade/chemical-distribution exclusion (p-c4853f5050fa1c3503282af3); § 2, 1 alone excludes the approved inspection bodies committee (p-33c70f62a610c81af3733292); the lifting-work clause reads 'met uitzondering van deze die ressorteren onder' PC bouwbedrijf for manual workers (p-cd252bf94ee90b30bcd5f586) and 'met uitzondering van die waarvan de arbeiders ressorteren onder' for white-collar staff (p-2d256f3b52ab01cb9aee596a); the white-collar chemical definition excludes medicines and the three retail committees, the manual one the pharmacy and medicine-wholesaler committees. Title and action rewritten to drop 'mirror'/'same definition' and state these differences; evidence e5-e11 added; review set to null. An internal tension (white-collar chemical example list still names medicine production, p-7261c85e9c68e6560900f98c) is recorded as a limitation, not resolved.",
+          "resolutionEvidence": [
+            "e2",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-c4853f5050fa1c3503282af3",
+            "p-33c70f62a610c81af3733292",
+            "p-2d256f3b52ab01cb9aee596a",
+            "p-cd252bf94ee90b30bcd5f586"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The title ('mirror the manual-worker scopes') and action ('same definition and example list as the manual-worker metal committee') overstate the parallel. The manual-worker metal definition (p-c4853f50) also covers storage/distribution undertakings working for metal-sector firms and expressly excludes port undertakings, metal-trade undertakings and chemical distributors; the white-collar definition (p-33c70f62) has none of these and instead excludes persons under the committee for approved inspection bodies. The hoisting addition also differs: manual text excludes undertakings 'die ressorteren onder het Paritair Comité voor het bouwbedrijf', the white-collar text excludes undertakings 'waarvan de arbeiders ressorteren onder' that committee (p-2d256f3b). The white-collar chemical definition likewise differs from the manual one (excludes medicines and the large-retail, department-store and multiple-branch food committees, where the manual text excludes the pharmacy and pharmaceutical wholesale committees).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Drop 'mirror'/'same definition'; state that the white-collar metal and chemical definitions follow similar wording and example lists but differ: no logistics extension and no port/metal-trade/chemical-distribution exclusions for white-collar metal, exclusion of approved inspection bodies, hoisting firms excluded when their manual workers fall under the construction committee, and the white-collar chemical committee's own exclusions (medicines; retail committees). Cite p-c4853f50 for the manual comparison.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified against the archive: § 1, 1 alone has the logistics extension and the port/metal-trade/chemical-distribution exclusion (p-c4853f5050fa1c3503282af3); § 2, 1 alone excludes the approved inspection bodies committee (p-33c70f62a610c81af3733292); the lifting-work clause reads 'met uitzondering van deze die ressorteren onder' PC bouwbedrijf for manual workers (p-cd252bf94ee90b30bcd5f586) and 'met uitzondering van die waarvan de arbeiders ressorteren onder' for white-collar staff (p-2d256f3b52ab01cb9aee596a); the white-collar chemical definition excludes medicines and the three retail committees, the manual one the pharmacy and medicine-wholesaler committees. Title and action rewritten to drop 'mirror'/'same definition' and state these differences; evidence e5-e11 added; review set to null. An internal tension (white-collar chemical example list still names medicine production, p-7261c85e9c68e6560900f98c) is recorded as a limitation, not resolved.",
+          "resolutionEvidence": [
+            "e2",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-c4853f5050fa1c3503282af3",
+            "p-33c70f62a610c81af3733292",
+            "p-2d256f3b52ab01cb9aee596a",
+            "p-cd252bf94ee90b30bcd5f586"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "explanation": "[Opus a f2] Title says 'each committee has 22 members'; art. 2 sets twenty-two full and twenty-two substitute members.",
+          "proposedCorrection": "Say 'twenty-two full and twenty-two substitute members' in the title.",
+          "resolutionNote": "Title now says twenty-two full and twenty-two substitute members, as art. 2 reads (p-64d886f52bb30a8074e1d8a5).",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Combines two committee scope definitions with the membership counts of four committees (art. 2), which are independently amendable (art. 2, 1 was itself replaced in 2005).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Split the art. 2 membership counts into a separate proposition, or limit this one to the scopes.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split in this pass: splitting would retire this record and create two unreviewed successors, a larger change than the brief's 'fix if cheap'. The bundling is now stated in a dated limitation (including the 2005 replacement of art. 2, 1); a split remains open for a later package."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ff9f68555b0c56ba9b7fc67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 5 July 1978 after 17 March 2015 (not archived; later amendments unverified)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-11: overgeneralised 'mirror'/'same definition' replaced by the differences found in the archived text; membership counts stated as full and substitute members; art. 2 bundling left open."
+    },
+    {
+      "propositionId": "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+      "inputSha256": "6651311c792e7af5d38b60a494fa14aa16496f567176cad3d6a7505d04f8cd13",
+      "outputSha256": "fef08fea4cb89d1f84fc04cee640397853e9d52988435beb6fee56fb58a69c3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus a f1] Exceptions are empty, but art. 1, § 1, 1 (p-c4853f5050fa1c3503282af3, KB 2003-01-10 and KB 2007-05-07, in force 10 June 2007) expressly states that, contrary to the definition, undertakings under the port committee, undertakings whose main activity is metal trade, and chemical-committee undertakings distributing chemical products do not belong to this committee. No other proposition in the package or the corpus captures this exclusion, so the definition as stated overstates the committee's scope (for example for a metal trader that also works metal).",
+          "proposedCorrection": "Add the exclusion paragraph as an exception (port committee undertakings; undertakings whose main activity is metal trade; chemical-committee undertakings distributing chemical products), citing p-c4853f5050fa1c3503282af3.",
+          "resolutionNote": "Verified in p-c4853f5050fa1c3503282af3: the paragraph 'In tegenstelling tot vorig lid, behoren niet tot het bevoegdheidsgebied ...' excludes port-committee undertakings, undertakings whose main activity is metal trade and chemical-committee undertakings distributing chemical products; added as exception with verbatim evidence e10. Logistics extension (e8, e9) added to the action; amendment markers KB 2003-01-10/33 art. 1 (in force 01-02-2003) and KB 2007-05-07/38 art. 1, 1° and 2° (in force 10-06-2007) added to timing (e11-e13) without assigning words to each decree, which the consolidation does not show. Later amendments after the 17 March 2015 consolidation remain unverified; review set to null.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-c4853f5050fa1c3503282af3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "explanation": "[Opus a f2] The definition also covers undertakings whose main activity is storage or distribution for metal-committee undertakings (or foreign metal manufacturers) when that logistics is an inseparable part of a production activity; omitted. The timing entry gives only the 1978 entry into force although the current definition wording dates from amendments in force 1 February 2003 and 10 June 2007.",
+          "proposedCorrection": "Mention the logistics extension and note that the definition paragraph was amended (in force 1 February 2003 and 10 June 2007).",
+          "resolutionNote": "Verified in p-c4853f5050fa1c3503282af3: the paragraph 'In tegenstelling tot vorig lid, behoren niet tot het bevoegdheidsgebied ...' excludes port-committee undertakings, undertakings whose main activity is metal trade and chemical-committee undertakings distributing chemical products; added as exception with verbatim evidence e10. Logistics extension (e8, e9) added to the action; amendment markers KB 2003-01-10/33 art. 1 (in force 01-02-2003) and KB 2007-05-07/38 art. 1, 1° and 2° (in force 10-06-2007) added to timing (e11-e13) without assigning words to each decree, which the consolidation does not show. Later amendments after the 17 March 2015 consolidation remain unverified; review set to null.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-c4853f5050fa1c3503282af3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The cited passage p-c4853f50 contains an express exclusion paragraph (port undertakings, metal-trade undertakings, chemical-industry distributors) and the logistics extension (2003/2007 amendments); neither is mentioned, and the timing gives only the 1978 entry into force although the current wording dates from later amendments.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the exclusion paragraph as an exception and note the storage/distribution extension, or state in limitations that they were omitted as not construction-relevant.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in p-c4853f5050fa1c3503282af3: the paragraph 'In tegenstelling tot vorig lid, behoren niet tot het bevoegdheidsgebied ...' excludes port-committee undertakings, undertakings whose main activity is metal trade and chemical-committee undertakings distributing chemical products; added as exception with verbatim evidence e10. Logistics extension (e8, e9) added to the action; amendment markers KB 2003-01-10/33 art. 1 (in force 01-02-2003) and KB 2007-05-07/38 art. 1, 1° and 2° (in force 10-06-2007) added to timing (e11-e13) without assigning words to each decree, which the consolidation does not show. Later amendments after the 17 March 2015 consolidation remain unverified; review set to null.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-c4853f5050fa1c3503282af3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4fce7332db1b891ec9638fa3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-099029947e73c2df4240957d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-330d24306aef1e574e5d64db",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 5 July 1978 after 17 March 2015 (not archived; later amendments unverified)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-11: express exclusion paragraph added as exception, logistics extension added to the action, 2003 and 2007 amendment dates added to timing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

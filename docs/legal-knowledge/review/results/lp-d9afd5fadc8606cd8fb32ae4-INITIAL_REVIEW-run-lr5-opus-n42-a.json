@@ -1,0 +1,682 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d9afd5fadc8606cd8fb32ae4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n42-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f30095e30c1732f96989515ae57b9e2b80ae4e6c",
+  "startedAt": "2026-12-11T03:58:33Z",
+  "completedAt": "2026-12-11T04:03:42Z",
+  "assigned": [
+    "lk-0a960278-e03e-40bf-b1be-f538ef987416",
+    "lk-41d7f90f-e68a-42f6-949e-f2c8878c3fb6",
+    "lk-47f4b3e0-0e76-43ca-babb-bc2290a1078e",
+    "lk-61a7956c-991d-45d2-91b6-ec2778742ca5",
+    "lk-6c05e5c3-b61b-4f1a-b156-03d38f59fb8d",
+    "lk-9e97f20c-5644-46dd-b312-06e58f04057b",
+    "lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a",
+    "lk-bdef07ad-8a87-4a47-bb51-ecf6dd554edd",
+    "lk-caec6365-8166-4c80-b551-83772d65952b",
+    "lk-cda80e0d-c449-44a2-8530-05d4cb8c3912"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0a960278-e03e-40bf-b1be-f538ef987416",
+      "inputSha256": "bf93feac0e83806b09ea678deccb5d157830866d79f338c34283d36b9bdbdbec",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Title, action and quantities state as a current rule that the art. 26bis § 1bis internal limit is 91 hours and can be raised to 143 only through the PC 124 adhesion procedure (CAO art. 4 and art. 3.1 of the agreement/forms). The archived consolidated Labour Act art. 26bis § 1bis (as replaced by the Act of 5 March 2017, art. 5, in force 1 February 2017) itself sets the internal limit at 143 hours and lets only a generally binding CAO raise it further. The CAO wording on the internal limit therefore describes the 2014-2017 position only; the adhesion procedure remains relevant to the § 2bis non-recovery quota (91 h per calendar year, raisable to 130 or 143 h by procedures set by the King). The limitation recognises this, but the main claim is not bounded, so a reader or rule builder would apply a 91-hour internal limit that the law in force no longer has.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7", "e8", "e9"],
+          "proposedCorrection": "Split or re-scope: keep as the current claim only the § 2bis quota (number of art. 25 / art. 26 § 1, 3° overtime hours the worker may choose not to recover raised from 91 to at most 143 a year through the adhesion procedure); record the § 1bis internal-limit increase as historical (1 January 2014 to 31 January 2017), superseded by Labour Act art. 26bis § 1bis as amended by the Act of 5 March 2017 (statutory internal limit 143 h, raisable only by a generally binding CAO), citing labour-act-1971 passage p-121770d601780853e9c32a7a; drop 'only' for the internal limit.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls the § 2bis quota a 'voluntary-overtime quota'. Voluntary overtime is the separate art. 25bis regime (worker's initiative, now 360 h per calendar year); the § 2bis quota is the number of art. 25 / art. 26 § 1, 3° hours the worker may choose not to recover.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Rename to 'non-recovery quota (art. 26bis § 2bis)' and avoid 'voluntary overtime'.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The archived PC 124 CAO of 30 September 2019 (155213/CO/124, in force 1 July 2019) raises the art. 26bis § 1bis internal limit to 280 hours for blue-collar workers of companies mainly doing road works (excluding underground pipes and cables) that the authorities require to work at weekends, on public holidays or at night. The proposition's 'only through the adhesion procedure' ignores this later sector rule; its binding status is not archived.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-cao-2019-09-30-overtime p-cc7f4071dd1e6ed5a2da3d6e (archived, not cited)",
+          "proposedCorrection": "Mention the 2019 road-works agreement as a separate, later internal-limit rule (or link a proposition on it) with its scope clause.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0bcdb909fd2de118d0e473e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b41ac51315f844bc06b6c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1182da4cc16037ac6cd8124c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee793ac7622b9a3c29ff5127",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2688698f0d5fae4f0416e78b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a5624df4e32b292b0ce1e56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12060ed289e63dd6dec66a61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df649aa6ff5733ce7b86891",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c39ab18ded84cc6680f0c087",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f9a966615213d70d76ebe81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "labour-act-1971 (Justel consolidated) art. 26bis: § 1bis internal limit 143 h (Act 5 March 2017, in force 1 Feb 2017); § 2bis quota 91 h per calendar year raisable to 130 or 143 h by procedures set by the King"
+        },
+        {
+          "passageId": "p-cc7f4071dd1e6ed5a2da3d6e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "pc124-cao-2019-09-30-overtime art. 3: internal limit 280 h for specified road works"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 11 September 2013 on the negotiation procedures for raising the art. 26bis internal limit and overtime quota (not archived)",
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "bf93feac0e83806b09ea678deccb5d157830866d79f338c34283d36b9bdbdbec",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CAO art. 1 applies to employers under PC 124 and the blue-collar workers they employ, so the rule reaches a Belgian construction company in PC 124; general binding force rests only on the FPS sheet's mention of RD 10/04/2015, which is not archived.",
+        "blind": true
+      },
+      "notes": "Quotes and the 2014 text are accurate; the internal-limit half is stale against Labour Act art. 26bis § 1bis in force since 1 February 2017."
+    },
+    {
+      "propositionId": "lk-41d7f90f-e68a-42f6-949e-f2c8878c3fb6",
+      "inputSha256": "53ac9a43bfd30cdf71dc23c9b9e3de13138201821298e6e08e01530f2ae02a4e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-acc7bbf57f64b7e2fda1c1e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e531cf2d67ec3bc7c84428b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4e6bb684fc0f9040f26060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df649aa6ff5733ce7b86891",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71a18cc05c3e7fcdd88258d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45152e490aad215039e3c6a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 7 § 1 form choice"
+        },
+        {
+          "passageId": "p-202bad0f8f3bc0762923070d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 7 § 3 other companies"
+        },
+        {
+          "passageId": "p-d8adf89176f884dcb1eed993",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 8 dispatch in duplicate to the chair"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "labour-act-1971 (Justel consolidated) art. 26bis: § 1bis internal limit 143 h (Act 5 March 2017, in force 1 Feb 2017); § 2bis quota 91 h per calendar year raisable to 130 or 143 h by procedures set by the King"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 11 September 2013 on the negotiation procedures for raising the art. 26bis internal limit and overtime quota (not archived)",
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "53ac9a43bfd30cdf71dc23c9b9e3de13138201821298e6e08e01530f2ae02a4e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CAO art. 1 applies to employers under PC 124 and the blue-collar workers they employ, so the rule reaches a Belgian construction company in PC 124; general binding force rests only on the FPS sheet's mention of RD 10/04/2015, which is not archived.",
+        "blind": true
+      },
+      "notes": "Art. 7 § 2 (cumulative: no union delegation and fewer than 50 RSZ-declared workers at 30 June of the previous year) and art. 8 steps match the bilingual text; the procedure still serves the § 2bis quota under the Labour Act in force. 2023 amending CAO does not touch arts. 7-11."
+    },
+    {
+      "propositionId": "lk-47f4b3e0-0e76-43ca-babb-bc2290a1078e",
+      "inputSha256": "7d819224316b9cecdd215419cee852af43cfd19bc049daefe04dcd0460cd1659",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The only condition says the accession procedure is required to raise the internal limit from 91 to at most 143 hours under art. 26bis § 1bis. Under the archived consolidated Labour Act, § 1bis sets the internal limit at 143 hours since 1 February 2017 (Act of 5 March 2017), so no accession is needed for that; the procedure's current function is raising the § 2bis non-recovery quota (91 h, raisable to 130/143 h by procedures set by the King), which the condition omits. The limitation asks for this check but it was not made, so the trigger of the obligation is misstated as current law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State the condition as: the employer seeks to raise the number of art. 25 / art. 26 § 1, 3° overtime hours the worker may choose not to recover (art. 26bis § 2bis) from 91 to at most 143 a year; note that the § 1bis internal-limit increase in the 2014 text was overtaken on 1 February 2017 by the statutory 143-hour limit (labour-act-1971 p-121770d601780853e9c32a7a).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b504ace78b675cc9a7849805",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2b6d503811a773a397f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e6e5878da28573cb26b6a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a7cc5943fd7a93f7153881a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0bcdb909fd2de118d0e473e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bff2fb6029b164e38a19ea",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9 § 1 signatories"
+        },
+        {
+          "passageId": "p-947f30e4948809623f756d17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "model agreement art. 1"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "labour-act-1971 (Justel consolidated) art. 26bis: § 1bis internal limit 143 h (Act 5 March 2017, in force 1 Feb 2017); § 2bis quota 91 h per calendar year raisable to 130 or 143 h by procedures set by the King"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 11 September 2013 on the negotiation procedures for raising the art. 26bis internal limit and overtime quota (not archived)",
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7d819224316b9cecdd215419cee852af43cfd19bc049daefe04dcd0460cd1659",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CAO art. 1 applies to employers under PC 124 and the blue-collar workers they employ, so the rule reaches a Belgian construction company in PC 124; general binding force rests only on the FPS sheet's mention of RD 10/04/2015, which is not archived.",
+        "blind": true
+      },
+      "notes": "Action (duplicate dispatch to the chair for Restricted Committee approval, art. 9 § 2 and form header) and the art. 10-11 timing are accurate; only the stated purpose is stale."
+    },
+    {
+      "propositionId": "lk-61a7956c-991d-45d2-91b6-ec2778742ca5",
+      "inputSha256": "530ab8e1e8d5283b3bfbb858e2f9666ae3043128afc923dd37e5df34f9181f14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 9 § 1, second and third paragraphs, require signature by the employer and the union representative(s); the action names only the union signatories. The actor also describes the agreement as being 'on the internal overtime limit', whose § 1bis increase is obsolete since 1 February 2017; its live use is the § 2bis non-recovery quota.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Write 'signed by the employer and by a representative of each union ...' and describe the agreement as raising the art. 26bis § 2bis non-recovery quota (historically also the § 1bis internal limit).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-947f30e4948809623f756d17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f625b53adbfc599f8cf51b9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bff2fb6029b164e38a19ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2b6d503811a773a397f8c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9 § 2 dispatch"
+        },
+        {
+          "passageId": "p-a72fc973e826775bfaeb421e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "model agreement art. 2"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "530ab8e1e8d5283b3bfbb858e2f9666ae3043128afc923dd37e5df34f9181f14",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CAO art. 1 applies to employers under PC 124 and the blue-collar workers they employ, so the rule reaches a Belgian construction company in PC 124; general binding force rests only on the FPS sheet's mention of RD 10/04/2015, which is not archived.",
+        "blind": true
+      },
+      "notes": "Signatory rule and the no-delegation alternative (at least two most representative unions sitting in PC 124) match art. 9 § 1 and the form footnote."
+    },
+    {
+      "propositionId": "lk-6c05e5c3-b61b-4f1a-b156-03d38f59fb8d",
+      "inputSha256": "aff55f7e38f9657bfb601af256a5b50b5995223234a767226c301ba8236054d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5bedb022b48629b69219fe68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba6f49fd6a07bba27b9ac7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b41ac51315f844bc06b6c5e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 5 § 1"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "labour-act-1971 (Justel consolidated) art. 26bis: § 1bis internal limit 143 h (Act 5 March 2017, in force 1 Feb 2017); § 2bis quota 91 h per calendar year raisable to 130 or 143 h by procedures set by the King"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "aff55f7e38f9657bfb601af256a5b50b5995223234a767226c301ba8236054d6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CAO art. 1 applies to employers under PC 124 and the blue-collar workers they employ, so the rule reaches a Belgian construction company in PC 124; general binding force rests only on the FPS sheet's mention of RD 10/04/2015, which is not archived.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 2 read in full; the 91/143 figures concern the § 2bis quota, which the Labour Act in force still sets at 91 h raisable to 143 h. RD no. 213 art. 7 (archived royal-decree-213-1983, 180 h per calendar year) is in force."
+    },
+    {
+      "propositionId": "lk-9e97f20c-5644-46dd-b312-06e58f04057b",
+      "inputSha256": "f76994dcfc0e407d01958dba77ca3720060ccf2f84b9283d4eec23e1d47343d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor describes the form as used to raise 'the internal overtime limit and the non-recovery quota from 91 to 143 hours'; since 1 February 2017 the statutory internal limit is already 143 hours (Labour Act art. 26bis § 1bis), so only the quota part is live. The claim itself (duration options and the 6-month notice) is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'historically' before the internal-limit purpose or restrict it to the § 2bis quota.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d0f09fb799fd522602b151b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5490ae22f26347893dd3c8ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d447cf6b7daa9813f1402742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-806bca6eb584aedca571d9e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b444c0684f87b10b1e0ac6e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "model art. 6 entry into force subject to approval"
+        },
+        {
+          "passageId": "p-7acec496d7aa41efda7be3c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "FR model art. 6"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f76994dcfc0e407d01958dba77ca3720060ccf2f84b9283d4eec23e1d47343d8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CAO art. 1 applies to employers under PC 124 and the blue-collar workers they employ, so the rule reaches a Belgian construction company in PC 124; general binding force rests only on the FPS sheet's mention of RD 10/04/2015, which is not archived.",
+        "blind": true
+      },
+      "notes": "Three duration options, registered letter to the employer at the latest 6 months before the end of each art. 6 reference period, and the two art. 6 periods match the NL and FR text; the limitation correctly marks it as model-form text."
+    },
+    {
+      "propositionId": "lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a",
+      "inputSha256": "496ccc9e1e6809f0ebf14aa7af4f81fcd0c2505cbda81826c2491b46bee9ce6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d447cf6b7daa9813f1402742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-806bca6eb584aedca571d9e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "labour-act-1971 (Justel consolidated) art. 26bis: § 1bis internal limit 143 h (Act 5 March 2017, in force 1 Feb 2017); § 2bis quota 91 h per calendar year raisable to 130 or 143 h by procedures set by the King"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "496ccc9e1e6809f0ebf14aa7af4f81fcd0c2505cbda81826c2491b46bee9ce6c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CAO art. 1 applies to employers under PC 124 and the blue-collar workers they employ, so the rule reaches a Belgian construction company in PC 124; general binding force rests only on the FPS sheet's mention of RD 10/04/2015, which is not archived.",
+        "blind": true
+      },
+      "notes": "Art. 6 §§ 1-2 match; Labour Act art. 26bis § 1 still allows a CAO to extend the reference period to at most one year (night workers: only the King or a generally binding CAO, not relevant to the claim). The 2023 amending CAO does not touch art. 6."
+    },
+    {
+      "propositionId": "lk-bdef07ad-8a87-4a47-bb51-ecf6dd554edd",
+      "inputSha256": "10635e676a2bda91aa7843075467c9dec35a3f96584df87ade94586d499bba2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f9a966615213d70d76ebe81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b05771bdf817d336a54d6a31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119962e3159f3a08032b7d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-049878b4abf79434a42911b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737caa05983cc18140f14dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "pc124-cao-2023-06-26-working-time-organisation art. 8: in force 1 July 2023"
+        },
+        {
+          "passageId": "p-407dd81b2ebc530863509887",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2023 CAO art. 2: amends the 2005, 11 Sept 2014 and 12 May 2022 CAOs, not arts. 4-11 of the 2014 CAO"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "10635e676a2bda91aa7843075467c9dec35a3f96584df87ade94586d499bba2b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CAO art. 1 applies to employers under PC 124 and the blue-collar workers they employ, so the rule reaches a Belgian construction company in PC 124; general binding force rests only on the FPS sheet's mention of RD 10/04/2015, which is not archived.",
+        "blind": true
+      },
+      "notes": "Entry into force, repeal of 77062/CO/124, art. 12 timing and the 2023 replacement of art. 53bis (construction-education condition dropped; 2023 CAO in force 1 July 2023 per its art. 8) all verified in the archived texts."
+    },
+    {
+      "propositionId": "lk-caec6365-8166-4c80-b551-83772d65952b",
+      "inputSha256": "045ed971de205623f871dedfda54e385ffb36ba2abe899024a4dca0bae211c66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39e6e5878da28573cb26b6a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a7cc5943fd7a93f7153881a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df649aa6ff5733ce7b86891",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8b8171120786a44943da725",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 10 § 2 complete file"
+        },
+        {
+          "passageId": "p-d2ca8b9298e38a1feaddaa38",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 10 § 3 limited competence"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "045ed971de205623f871dedfda54e385ffb36ba2abe899024a4dca0bae211c66",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The committee's decision governs whether a PC 124 employer's adhesion takes effect; CAO art. 1 applies to employers under PC 124 and their blue-collar workers, so a Belgian construction company in PC 124 is affected.",
+        "blind": true
+      },
+      "notes": "Arts. 10-11 match in NL and FR: unanimity of members present, 6 weeks from receipt of the complete file, +2 weeks on a member's motivated request, 8-day notice, tacit approval, refusal effect."
+    },
+    {
+      "propositionId": "lk-cda80e0d-c449-44a2-8530-05d4cb8c3912",
+      "inputSha256": "2df24e545a1002003bcf68ea69182e5163204aed6e4bb732b6483b27d52aa678",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The claim (art. 10 § 1-2: unanimity, six weeks, two-week extension, complete file) is wholly contained in lk-caec6365-8166-4c80-b551-83772d65952b, which cites the same CAO passages; the limitations link lk-f6ddf51a but not lk-caec6365. The FPS sheet (its own source) also names the binding royal decree of 10 April 2015 (Gazette 6 May 2015), which the limitation says is not in the copy without mentioning that reference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Record the overlap with lk-caec6365 (duplicate or merge) and mention that the sheet cites RD 10/04/2015 as the binding decree, still unverified.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95ab9ea4877946adec962547",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb38b130da36579074e2a84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e6e5878da28573cb26b6a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8b8171120786a44943da725",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14733e0436cc99b12374fb3f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "sheet: art. 9 § 3 commitments"
+        },
+        {
+          "passageId": "p-ef5f9b810ff069bcd23d08fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "sheet: art. 10 § 3"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 April 2015 making the PC 124 CAO of 12 June 2014 (123050/CO/124) generally binding, cited only by the FPS posting sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2df24e545a1002003bcf68ea69182e5163204aed6e4bb732b6483b27d52aa678",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The committee's decision governs whether a PC 124 employer's adhesion takes effect; CAO art. 1 applies to employers under PC 124 and their blue-collar workers, so a Belgian construction company in PC 124 is affected.",
+        "blind": true
+      },
+      "notes": "Rule rests on the CAO text (binding source), with the FPS sheet as guidance only; 'unanimity' correctly preferred over the English sheet's 'consensus'."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0, no errors; warnings only on unrelated propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6233 records, 151 edges: 0 errors, 2 warnings (unrelated)"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "pc124-cao-2014-06-12-working-time-organisation",
+      "sourceSha256": "d41a5f620ac91d267487a59ff53eb8682034182e8d8cf758b7bb03256ff75c51"
+    },
+    {
+      "sourceId": "pc124-cao-2023-06-26-working-time-organisation",
+      "sourceSha256": "f1c249e2604b10a84b2b43a38c0c4c4ccbb23239ebc1b899b98749da3f5765d6"
+    },
+    {
+      "sourceId": "pc124-cao-2014-09-11-student-saturday-work",
+      "sourceSha256": "87f6bde821c6c67fed01e6b33cf749dfe3b7256b0b18b931f096149f101444d7"
+    },
+    {
+      "sourceId": "fps-employment-posting-sheet-pc124-en",
+      "sourceSha256": "3cb1a18853271e7c8eb3dca7ebb9bfe5e18c764a129c9542bbe2c857886b0072"
+    },
+    {
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee"
+    },
+    {
+      "sourceId": "pc124-cao-2019-09-30-overtime",
+      "sourceSha256": "45038105b6210464ea1d384ee1b49318ddf8306831196d7cf0e960d4ea744a37"
+    },
+    {
+      "sourceId": "royal-decree-213-1983",
+      "sourceSha256": "537ae5bdb8e84191d3ece2259dab552ed635f9b78ea57e3302867e020e349813"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "notes": "Claim fence 317. Blind: results, research-results and pilot folders not opened; no git history commands."
+}

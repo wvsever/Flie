@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1.0",
   "id": "lk-7548eb83-1237-4b98-8181-7bcba7a31fc5",
-  "kind": "obligation",
-  "title": "Fedris guidance: a worker reports an accident at work or on the way to or from work to the employer as soon as possible, and the employer first classifies it as a light accident (recorded in the first-aid register), an accident to be declared, or a serious accident; the insurer decides on recognition (guidance, not law)",
+  "kind": "reference",
+  "title": "Fedris guidance (reference, not an obligation): a worker reports an accident at work or on the way to or from work to the employer as soon as possible, and the employer first classifies it as a light accident (recorded in the first-aid register), an accident to be declared, or a serious accident; the insurer decides on recognition (guidance, not law)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
   "evidence": [
@@ -135,6 +135,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het gaat om een voorlopige kwalificatie op basis van de beschikbare informatie."
+    },
+    {
+      "id": "e14",
+      "sourceId": "accident-declaration-royal-decree-2003",
+      "sourceSha256": "b1a64dc5afb9335955591f642a9119e5c2383f8a47fe5d1ebb6eb31784afa3f3",
+      "passageId": "p-ddb37ea9a1cf3bd9f36fdb26",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het licht ongeval : het ongeval dat noch tot een loonverlies, noch tot een arbeidsongeschiktheid heeft geleid voor het slachtoffer, maar enkel zorgen heeft vereist waarvoor de tussenkomst van een [3 arts]3 niet nodig was en die pas na het ongeval werden toegediend enkel op de plaats van uitvoering van de arbeidsovereenkomst."
     }
   ],
   "actor": {
@@ -147,7 +157,11 @@
   },
   "conditions": [
     {
-      "text": "Per Fedris, an accident is light only if first aid within the company sufficed, no doctor was needed and it caused no incapacity or wage loss; it is then recorded in the first-aid register as soon as the employer knows of it and is not declared to the insurer immediately.",
+      "text": "Legal definition (royal decree of 12 March 2003, art. 1, 4°; see lk-d3e8196d-2f40-428a-9197-6b9b682eced5): a light accident is one that caused neither wage loss nor incapacity for work and required only care for which no doctor was needed and which was given, after the accident, only at the place where the employment contract is performed.",
+      "evidenceIds": ["e14"]
+    },
+    {
+      "text": "Fedris' summary of the same criteria: first aid within the company sufficed, no doctor was needed and the accident caused no incapacity or wage loss; the accident is then recorded in the first-aid register as soon as the employer knows of it and is not declared to the insurer immediately.",
       "evidenceIds": ["e8", "e9", "e10", "e11", "e12"]
     }
   ],
@@ -161,9 +175,10 @@
   "quantities": [],
   "limitations": [
     "Guidance, not law: Fedris web page on declaring an accident at work in the private sector (fedris-accident-declaration-procedure-private-sector, authority INSTRUCTION). It explains the legal duties but is not a legal instrument; where it adds detail not found in the archived statute or royal decree, treat that detail as the authority's reading only. The page date and later changes were not verified.",
-    "The statute and royal decree read in this batch do not themselves impose a deadline on the worker to report; \"as soon as possible\" is Fedris' wording. The legal light-accident definition is in art. 1, 4°, of the royal decree of 12 March 2003 (see concurrent proposition lk-d3e8196d-2f40-428a-9197-6b9b682eced5), which also requires that the care was given only at the place of work.",
+    "The statute and royal decree read in this batch do not themselves impose a deadline on the worker to report; \"as soon as possible\" is Fedris' wording. The legal light-accident definition of art. 1, 4°, of the royal decree of 12 March 2003 is now the first condition; Fedris' wording leaves out that the care must have been given only at the place of work.",
     "The first-aid register (art. I.5-6 § 3) and the serious-accident criteria (art. I.6-2) are set by the Codex on well-being at work, archived as wellbeing-at-work-code-2017; they are not quoted or claimed here.",
     "For Flie, a worker-facing accident report must stay optional and off by default under the simple worker-screen rule; this proposition does not decide product design.",
+    "LR5 improvement 2026-12-11: kind changed from obligation to reference: all claims rest on the Fedris page, and guidance does not create the worker's or employer's duties; the legal light-accident definition of the royal decree of 12 March 2003, art. 1, 4° (e14), is now the first condition, with Fedris' wording kept as the authority's summary.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -174,14 +189,5 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "a3533b02c41410075ee68f1d4b83345f59068fd091b508934ec84bbf72b69018",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the archived Fedris procedure page states the worker's report, the employer's provisional classification, the light-accident conditions and the insurer's decision as described; it is marked as guidance, not law. It applies to workers and their employer after an accident."
-  }
+  "review": null
 }

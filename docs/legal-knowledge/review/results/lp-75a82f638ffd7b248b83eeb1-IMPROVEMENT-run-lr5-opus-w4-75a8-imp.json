@@ -1,0 +1,766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-75a82f638ffd7b248b83eeb1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-75a8-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa9030330c71e8966f6b1b95f1488229e4437e41",
+  "startedAt": "2026-12-12T01:33:51Z",
+  "completedAt": "2026-12-12T01:42:44Z",
+  "assigned": [
+    "lk-862b7494-d1c1-426b-b8e9-6d1e009601c4",
+    "lk-87cfa06f-4b83-4b23-93ee-2f7f4147b0a5",
+    "lk-8817f5f1-3bf9-4afc-a8e5-af47650dd90f",
+    "lk-8cc57292-fc76-4d9d-89c9-bf9725ac3c0d",
+    "lk-8f90fa8b-745e-47a8-a8ee-78694e0360b7",
+    "lk-934b4772-f81f-496c-a2c5-25036f1733ab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-862b7494-d1c1-426b-b8e9-6d1e009601c4",
+      "inputSha256": "71f456edbc7bf115d85172adf35671a50c4bb33f4c8f909396fb37a27b70aec8",
+      "outputSha256": "39ed0880c0fd6b8e740dc10caf0c4399967aad48ad77fe870d2d7eebe0b3e618",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f1] The record bundles four independently triggered tasks from art. II.1-6 § 1, 1°: (c) a thorough examination at least once a year (periodic), (b) a workstation examination whenever a worker is exposed to increased or new risks (event-triggered), (d) investigations after work accidents and incidents (event-triggered) and (i) taking the necessary measures themselves in urgent cases when management cannot be reached (a conditional power/duty with a different consequence). The title even omits (i). Each has its own trigger and is independently amendable and allocated differently between internal and external service (arts. II.1-8, II.1-9, II.1-10).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into at least: (1) yearly thorough examination of workplaces and workstations (II.1-6 § 1, 1°, c); (2) workstation examination on increased or new risks (b); (3) investigation of work accidents and incidents (d); (4) urgent measures where management cannot be reached (i), each with its own trigger in conditions/timing.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: tasks b), c), d) and i) of art. II.1-6, § 1, 1° have different triggers and allocations. Split into lk-22a5d8f2-33ad-42bd-96c0-7a2b3e96cadf, lk-e33a316d-51fc-481c-b73c-ff489872a91e, lk-ae309fee-f635-44a0-b061-72ebe1b64454, lk-b9525f6d-0fc7-43ac-af6b-99df08c42f81 (c yearly; b increased or new risks; d accidents and incidents; i urgent measures), each with its trigger in conditions or timing.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e5", "p-e565e9368486a9b48ada731b"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f2] 'Carry out at least:' followed by four selected items reads as the statutory minimum, but the minimum in § 1 also includes a), e) to h), j), k) and points 2° to 6° (reports, accident record cards, documents, notifications, Committee secretariat).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the record covers only selected tasks of art. II.1-6 § 1, 1° and that the full minimum list is broader.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Each successor's limitations now say that it states one of the minimum tasks of § 1, 1° and that a), e) to h), j), k) and points 2° to 6° are not stated.",
+          "resolutionEvidence": ["p-e565e9368486a9b48ada731b"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f3] Art. II.1-10 § 2 and § 3 require that, for group C employers without a level I/II adviser and for all group D employers (typical small construction firms), the investigation after a work accident with four or more days' incapacity is always done by the external service; arts. II.1-8 and II.1-9 reserve listed tasks to the internal service for groups A-C. The limitation only refers generally to II.1-7 and II.1-2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation citing arts. II.1-8, II.1-9 and II.1-10 §§ 2-3 for the allocation of tasks b), c), d) and i).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Allocation added from the archived text: arts. II.1-8, 2° (groups A and B: a, b, c, e-i internal), II.1-9 (group C: a, c, h, i internal), II.1-10, §§ 2-3 (group C without level I/II adviser and group D: investigation after an accident with four or more days' incapacity always external) and the group D definition of art. II.1-2.",
+          "resolutionEvidence": [
+            "p-b7535a3328916ade87a34162",
+            "p-db5cf05cee75a39215fbbfed",
+            "p-d63b63cf62881737c1d618f2",
+            "p-42c791a6c365cf8cddaeafe4"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f1] The action bundles tasks with different triggers from art. II.1-6 § 1, 1° (b: increased or new risk at a workstation; c: yearly; d: after an accident or incident; i: urgent necessity when management cannot be reached). Point i (taking measures themselves) is in the action but not in the title, so title and action disagree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Either add point i to the title or move it to its own record; state that the selection from the 'at least' list (points a to k) is partial.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Task i) now has its own successor (lk-b9525f6d-0fc7-43ac-af6b-99df08c42f81); the others are split as well (lk-22a5d8f2-33ad-42bd-96c0-7a2b3e96cadf, lk-e33a316d-51fc-481c-b73c-ff489872a91e, lk-ae309fee-f635-44a0-b061-72ebe1b64454, lk-b9525f6d-0fc7-43ac-af6b-99df08c42f81).",
+          "resolutionEvidence": ["e5", "p-e565e9368486a9b48ada731b"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f2] Art. II.1-6 § 1, 1° also lists frequent and systematic workplace examinations (a), keeping the documentation of annex II.1-1 (h) and tasks after serious accidents (j); art. II.1-8 reserves several of these tasks to the internal service for group A and B employers. Not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the list is a selection of the minimum tasks and that art. II.1-8 assigns some of them to the internal service for groups A and B.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Partial-selection limitation added to each successor and the art. II.1-8 / II.1-9 reservations stated as allocation conditions.",
+          "resolutionEvidence": [
+            "p-e565e9368486a9b48ada731b",
+            "p-b7535a3328916ade87a34162",
+            "p-db5cf05cee75a39215fbbfed"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7535a3328916ade87a34162",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db5cf05cee75a39215fbbfed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d63b63cf62881737c1d618f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42c791a6c365cf8cddaeafe4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: split into lk-22a5d8f2-33ad-42bd-96c0-7a2b3e96cadf, lk-e33a316d-51fc-481c-b73c-ff489872a91e, lk-ae309fee-f635-44a0-b061-72ebe1b64454, lk-b9525f6d-0fc7-43ac-af6b-99df08c42f81 (tasks c, b, d, i) with allocation rules of arts. II.1-8 to II.1-10.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-22a5d8f2-33ad-42bd-96c0-7a2b3e96cadf",
+        "lk-e33a316d-51fc-481c-b73c-ff489872a91e",
+        "lk-ae309fee-f635-44a0-b061-72ebe1b64454",
+        "lk-b9525f6d-0fc7-43ac-af6b-99df08c42f81"
+      ]
+    },
+    {
+      "propositionId": "lk-87cfa06f-4b83-4b23-93ee-2f7f4147b0a5",
+      "inputSha256": "67c0c04d2cca8042a27964b8f40dd433ef7baed9b70b7951499705dba1f12134",
+      "outputSha256": "4271b529907f1c3c9340c00f0d64a24d0861d11ff8aaed5299a5f709e13bad2d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f1] Two distinct obligations with different triggers are bundled: art. VII.1-15 (where the risk analysis under VII.1-3/VII.1-4 shows a risk to well-being, exposure must be prevented by suitable physical control measures, without prejudice to VII.1-14 substitution) and art. VII.1-18 (where the activity involves no deliberate use but may cause unintended exposure, apply arts. VII.1-10 to 13, 15 to 17 and 33 to 81 unless the risk assessment shows this unnecessary). The 'unless unnecessary' exception belongs only to VII.1-18 but the record's exceptions array reads as if it qualified the whole action, including the VII.1-15 duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into (1) VII.1-15 prevention of exposure by physical control measures when the risk analysis shows a risk (condition in conditions, link VII.1-14 and VII.1-16 fallback); (2) VII.1-18 unintended exposure with its indicative list and its own 'unless the risk assessment shows it unnecessary' exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against arts. VII.1-15 and VII.1-18. Split into lk-27fc025c-3f20-47b0-b262-afa682b9886c, lk-04bd344e-be10-4605-959a-2175a960d902; the 'unless the risk assessment shows this is unnecessary' exception is attached only to the VII.1-18 successor.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "p-c0f71926c8244c0b6a4797e2",
+            "p-edf28d32bf0df7f72e2dab72"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f2] The VII.1-15 trigger (results of the risk analysis show a risk to the workers' well-being) is only in the title, not in conditions; the fallback of art. VII.1-16 (when prevention is technically not possible, reduce the risk) and VII.1-17 (group 1 agents: good hygiene only) are not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the VII.1-15 trigger as a condition and link VII.1-16 and VII.1-17 as related provisions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The VII.1-15 successor states the risk-analysis trigger as a condition, art. VII.1-14 as a condition, art. VII.1-16 as an exception (reduce risk where prevention is technically impossible) and art. VII.1-17 as a condition.",
+          "resolutionEvidence": [
+            "p-c0f71926c8244c0b6a4797e2",
+            "p-a99bb415220e37cd4ae44c34",
+            "p-011467923f2af6a51e246fa4",
+            "p-ee077b1b70ee34f7e9520e45"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f1] Two independent rules with different triggers and consequences are combined: art. VII.1-15 (where the risk analysis of arts. VII.1-3 and VII.1-4 shows a risk, prevent exposure by suitable physical control measures, without prejudice to substitution under VII.1-14) and art. VII.1-18 (where the risk analysis shows only unintended exposure, apply the listed group of articles unless the risk assessment shows it unnecessary). The VII.1-18 exception does not apply to VII.1-15, but the record's single exceptions array suggests it does.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into one record for art. VII.1-15 and one for art. VII.1-18; attach the 'unless the risk assessment shows this is unnecessary' exception only to the VII.1-18 record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-27fc025c-3f20-47b0-b262-afa682b9886c, lk-04bd344e-be10-4605-959a-2175a960d902; the exception sits only in the VII.1-18 record, which DEPENDS_ON the VII.1-15 record because it makes art. VII.1-15 applicable.",
+          "resolutionEvidence": ["e1", "e3", "p-edf28d32bf0df7f72e2dab72"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f2] Art. VII.1-16 (where preventing exposure is technically impossible, reduce risk to an adequately low level with listed measures) and art. VII.1-17 (group 1 agents without identifiable risk: only good occupational safety and hygiene principles) qualify the VII.1-15 duty and are omitted; VII.1-15 also starts 'without prejudice to art. VII.1-14' (substitution).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the VII.1-15 record, link VII.1-14, VII.1-16 and VII.1-17 as related qualifications.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Arts. VII.1-14, VII.1-16 and VII.1-17 added with quotes to the VII.1-15 successor.",
+          "resolutionEvidence": [
+            "p-a99bb415220e37cd4ae44c34",
+            "p-011467923f2af6a51e246fa4",
+            "p-ee077b1b70ee34f7e9520e45"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f3] The trigger of art. VII.1-18 is that the results of the risk analysis show the activity does not involve deliberate work with a biological agent but may cause unintended exposure; the action text ('apply the listed measures for unintended exposure') drops the risk-analysis trigger, and 'physical containment' narrows 'passende fysieke beheersingsmaatregelen' (suitable physical control measures).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the risk-analysis trigger as a condition and translate as 'suitable physical control measures'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "The VII.1-18 successor states the risk-analysis trigger as a condition; 'passende fysieke beheersingsmaatregelen' is translated as suitable physical control measures.",
+          "resolutionEvidence": ["p-edf28d32bf0df7f72e2dab72", "p-c0f71926c8244c0b6a4797e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0f71926c8244c0b6a4797e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a99bb415220e37cd4ae44c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: split into lk-27fc025c-3f20-47b0-b262-afa682b9886c, lk-04bd344e-be10-4605-959a-2175a960d902 (art. VII.1-15 with VII.1-14/16/17; art. VII.1-18).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-27fc025c-3f20-47b0-b262-afa682b9886c",
+        "lk-04bd344e-be10-4605-959a-2175a960d902"
+      ]
+    },
+    {
+      "propositionId": "lk-8817f5f1-3bf9-4afc-a8e5-af47650dd90f",
+      "inputSha256": "85a614349f69f57a4749517da935f9f7c7d5c26a21a9796b26f19c4c43ae5ddd",
+      "outputSha256": "fab3c2e38f748686db6c92d997abc1a70dc789be434833b4ee9fbae6dbab7fad",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f1] Three provisions with different actors and triggers are bundled: II.5-11 (EDTC: content of each report), II.5-12 (EDTC: notify the employer within the ten days before the deadline if it cannot inspect on time; employer: inform the Committee without delay) and II.5-13 § 3 (EDTC: inform the employer of any subcontracting, which must be acceptable to the employer). The employer's own duty to inform the Committee is hidden in timing, and the subcontracting duty is mislabelled as a condition of the report duty although it is unrelated to it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (1) EDTC report content (II.5-11); (2) EDTC notice of inability to inspect on time and the employer's duty to inform the Committee without delay (II.5-12), possibly two records by actor; (3) EDTC subcontracting: only exceptionally or for partial tasks needing special skill (§ 1), information to the employer and employer acceptability (§ 3).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed. Split into lk-b6283a65-1440-4807-82db-09b37edc8e7f, lk-5259132f-2fe5-4381-9605-122d946cc741, lk-73a46aa8-a9cb-45d9-b134-4978f8d49fd1, lk-3744d36d-8034-47f3-b71a-3f8bcd95965e, lk-a8f22151-3ff3-4651-8fae-dde48bebb87f: II.5-11 report content (EDTC); II.5-12 notice to the employer (EDTC); II.5-12 information of the Committee (employer, its own record); II.5-13, § 1 own performance (EDTC); II.5-13, § 3 information of the employer and acceptability (EDTC).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "p-a532e54f307203f8c2ff7537",
+            "p-52682db42f0d3c8b54006529",
+            "p-4d27a86a043db8ab1f34df0e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f2] For employers without a Committee, the Committee's role passes to the union delegation or the workers (art. II.7-1 / Welfare Act); the record does not say so, which matters for small construction firms.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation on who receives the employer's notice where there is no Committee.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The employer's record defines 'Comité' with art. I.1-3, 14° (Committee, failing that the union delegation, failing that the workers themselves). Art. II.7-1, first paragraph, which the reviewer cited, applies only to chapters II and III of Title II.7; the Code-wide definition is art. I.1-3, 14°.",
+          "resolutionEvidence": ["p-0701321eb9b851f63a8831d9", "p-2b9d7dc4fecae0bc5a4a3273"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f1] The record combines three articles with two actors and three triggers: report content (EDTC, art. II.5-11), inability to inspect on time (EDTC informs the employer, then the employer informs the Committee without delay, art. II.5-12) and subcontracting (art. II.5-13). The only duty on the employer, informing the Committee, is placed in a timing claim of an EDTC record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split: (a) EDTC report content (II.5-11); (b) EDTC late-inspection notice and the employer's duty to inform the Committee without delay (II.5-12), with the employer as actor of its own claim; (c) EDTC subcontracting (II.5-13).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by actor and trigger; the employer is the actor of its own record (lk-73a46aa8-a9cb-45d9-b134-4978f8d49fd1), which depends on the EDTC notice record.",
+          "resolutionEvidence": ["e2", "p-52682db42f0d3c8b54006529"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f2] The subcontracting rule is not a condition of the report duty; it is a separate duty, and art. II.5-13 § 1 (the EDTC must perform the inspections itself; subcontracting only in exceptional cases or for sub-tasks needing special skills) is omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move II.5-13 into its own record including § 1 and § 3.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Art. II.5-13, § 1 is a new successor (prohibition with its exception) and § 3 a separate successor; neither is a condition of the report duty.",
+          "resolutionEvidence": ["e3", "p-4d27a86a043db8ab1f34df0e"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f3] 'Committee' should be read with art. II.7-1 (failing a Committee, the union delegation, failing that the workers themselves); not stated. Applicability is limited: only the employer's information duty in II.5-12 falls on a construction company.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the II.7-1 reading and state that the EDTC duties bind the inspection body, not the company.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. I.1-3, 14° (not II.7-1, which is limited to chapters II and III of Title II.7) defines the Committee in the employer's record; each EDTC successor states that its duty binds the EDTC, not the company.",
+          "resolutionEvidence": ["p-0701321eb9b851f63a8831d9", "p-2b9d7dc4fecae0bc5a4a3273"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a532e54f307203f8c2ff7537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52682db42f0d3c8b54006529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d27a86a043db8ab1f34df0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5687512baa82e8e41236f398",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f896527baf211fd80253e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-074154ba2b0e41c58a02261e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: split into lk-b6283a65-1440-4807-82db-09b37edc8e7f, lk-5259132f-2fe5-4381-9605-122d946cc741, lk-73a46aa8-a9cb-45d9-b134-4978f8d49fd1, lk-3744d36d-8034-47f3-b71a-3f8bcd95965e, lk-a8f22151-3ff3-4651-8fae-dde48bebb87f. Committee defined by art. I.1-3, 14°, not art. II.7-1.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-b6283a65-1440-4807-82db-09b37edc8e7f",
+        "lk-5259132f-2fe5-4381-9605-122d946cc741",
+        "lk-73a46aa8-a9cb-45d9-b134-4978f8d49fd1",
+        "lk-3744d36d-8034-47f3-b71a-3f8bcd95965e",
+        "lk-a8f22151-3ff3-4651-8fae-dde48bebb87f"
+      ]
+    },
+    {
+      "propositionId": "lk-8cc57292-fc76-4d9d-89c9-bf9725ac3c0d",
+      "inputSha256": "388c3bf29adf3a8454d0a7741b11524d4597ed3921993872d46d7302ef17aaf3",
+      "outputSha256": "8cab9760bcb97aaeea23405011e8f24908ec95a1e98daa8f0feff0675ea26419",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f1] Point 9° excludes from the flat-rate services 'the services in the context of the formal psychosocial intervention that follow the communication of the requester's identity to the employer'. The action states the psychosocial tasks arising from informal or formal requests are included without this exclusion, overstating what the flat-rate contribution covers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add an exception: formal psychosocial intervention services following the communication of the requester's identity to the employer are not covered (art. II.3-16 § 1, 9°, final words).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in art. II.3-16, § 1, 9°. Exception added with quote e14; title updated.",
+          "resolutionEvidence": ["e14", "p-cc07b1aa3c3ff5bdbab54d35"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f2] 'The health-surveillance acts' includes 3° g) re-integration assessment, which is covered only if it led to offering a re-integration plan (art. I.4-74 §§ 2-3); the assistance under 8° starts as soon as the external service knows of the serious accident. Items 2°, 5°, 6° and 7° (prevention measures proposals, screen work, food hygiene, attending Committee meetings) are not listed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "State the condition on 3° g), the 8° trigger, and that the action lists only part of the twelve services.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the 3° g) condition (e15), the 8° trigger (e16), points 2° and 7° (e17, e18) and a note that 5° and 6° are not restated.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f3] The text grants the employer a right ('heeft ... recht op') to services in return for the contribution; recorded as an obligation of the external service. Acceptable as the correlative duty, but the title frames it as coverage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note in limitations that the provision is framed as an employer entitlement.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Limitation added: the text frames the list as an employer entitlement, recorded as the external service's correlative obligation.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f1] Exceptions in the list are missing: 9° excludes the services in a formal psychosocial intervention that follow the communication of the requester's identity to the employer, and 3° g) covers the re-integration assessment only if it led to a re-integration plan under art. I.4-74 §§ 2 and 3. Title ('psychosocial requests') and action present these services as covered without limit, which misstates what the flat-rate contribution includes (the rest is charged separately).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e3"],
+          "proposedCorrection": "Add both as exceptions/conditions: psychosocial services after the identity of the requester is communicated to the employer are not included; the re-integration assessment is included only if it led to a re-integration plan.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "9° exclusion added as an exception (e14) and 3° g) re-integration condition as a condition (e15); the charging limitation now names both as outside the flat rate.",
+          "resolutionEvidence": ["e14", "e15", "p-cc07b1aa3c3ff5bdbab54d35"]
+        },
+        {
+          "id": "f5",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f2] The five hours of assistance under 8° start 'as soon as the external service knows' of the serious accident; 'bewarende maatregelen' (art. 94septies § 2 of the Act) are conservatory measures rather than 'protective measures'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e13"],
+          "proposedCorrection": "Add the trigger and translate as 'conservatory (precautionary) measures'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Trigger 'as soon as the external service knows' (e16) added and 'bewarende maatregelen' translated as conservatory (precautionary) measures.",
+          "resolutionEvidence": ["e16", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec362a9d4585dd73c37f8ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39f217fa064c235d8866e495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8906b79cd40dccb2f7fa1b2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: 9° exclusion, 3° g) condition, 8° trigger, points 2° and 7°, entitlement framing.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8f90fa8b-745e-47a8-a8ee-78694e0360b7",
+      "inputSha256": "0d6bee846dd4ea4ccd03e4253531658a4f539d6f3ed09f26d6a6e498b1bda862",
+      "outputSha256": "d45056a43cb13153caf47e3c92b448567cf1b643cff96ce949afb5fa1c4a99b2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f1] Chapter IX of the same title (art. VI.3-41 ff.) sets a separate regime for work such as repair and maintenance where exceedance of the limit value is expected despite all possible technical measures: the employer sets and applies the protective measures of that chapter, submitted to the Committee before work starts, with a work plan (VI.3-43); removal work follows chapter X (VI.3-42). Read literally, VI.3-39 ('work stops on exceedance') would conflict with that regime, which is central to construction asbestos work. The record has empty exceptions and no link, so it suggests every exceedance halts any asbestos work.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation/related-provision entry: for work where exceedance is foreseeable (VI.3-41 to VI.3-4x) and removal work (chapter X), the specific measures of those chapters apply; how they interact with the stop rule of VI.3-39 is not resolved by this record. Keep VI.3-39 as stated for unforeseen exceedance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in arts. VI.3-41 to VI.3-43 (chapter IX, amended by the royal decree of 19 December 2025) and VI.3-42 (removal under chapter X). Limitation added naming both regimes and stating that their interaction with the art. VI.3-39 stop rule is not settled by the text read; the stop rule stays as written for unforeseen exceedance.",
+          "resolutionEvidence": [
+            "p-313c70db84f1b5c0babc80f6",
+            "p-3d318244f777fa2aef748ae0",
+            "p-8dd9b31d16f11672b1396068"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f2] The limitation correctly gives 0.01 f/cm3 (8-hour TWA) for 21 December 2025 to 20 December 2029 under art. VI.3-2, 4/1° b), but does not say that the limit falls to 0.002 f/cm3 from 21 December 2029 (VI.3-2, 4°) or that it is an 8-hour time-weighted average.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add: 'from 21 December 2029 the limit value is 0.002 f/cm3, 8-hour TWA (art. VI.3-2, 4°)'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Limitation now gives the 8-hour TWA basis, the end of the 0.01 f/cm3 transitional value on 20 December 2029 and the 0.002 f/cm3 value of art. VI.3-2, 4° from 21 December 2029 (Justel note: royal decree of 19 December 2025, art. 59).",
+          "resolutionEvidence": ["p-6fac31ca15e05925591276a7", "p-6342c91d40bd3aaa9f4d9369"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f1] The record states an unconditional stop on exceedance but omits the specific regimes of the same title: chapter IX (art. VI.3-41: repair or maintenance where the limit value is expected to be exceeded despite all possible technical measures; the employer sets and applies the protective measures of that chapter after the Committee's advice) and chapter X (demolition and removal of asbestos). For construction these are the main asbestos situations, and how art. VI.3-39 interacts with them is not settled in the text read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation linking arts. VI.3-41 ff. and VI.3-50 ff., state that work planned under those chapters follows their protective-measure regime, and mark the interaction with the stop rule as unresolved rather than modelling the stop rule as universal.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as reviewer a f1: chapter IX (art. VI.3-41 ff.) and chapter X regimes linked in limitations; interaction with the stop rule marked unresolved.",
+          "resolutionEvidence": ["p-313c70db84f1b5c0babc80f6", "p-3d318244f777fa2aef748ae0"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f2] The 0.01 f/cm3 value is correct for 21 December 2025 to 20 December 2029 (art. VI.3-2, 4/1° b, RD 19 December 2025); from 21 December 2029 the limit becomes 0.002 f/cm3 (4° and the future version). Only the current value is mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the end date of the transitional value and the 0.002 f/cm3 value from 21 December 2029.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "End date of the transitional value and the 0.002 f/cm3 value from 21 December 2029 added.",
+          "resolutionEvidence": ["p-6fac31ca15e05925591276a7", "p-6342c91d40bd3aaa9f4d9369"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cb23d4c0184f4d73c072cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895cfdfd4bddcf0c4ddbb37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fac31ca15e05925591276a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6342c91d40bd3aaa9f4d9369",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: limitations on the chapter IX/X regimes and the limit value from 2029.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-934b4772-f81f-496c-a2c5-25036f1733ab",
+      "inputSha256": "6dbc39bcce72c8ff063de2e3bee6c4b19e9fa0b34ad5e0717ae134531f9c8262",
+      "outputSha256": "5044475cd6dc8da2d87b3d234a4843737651deb281536393ab02fa4af5dcf731",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f1] Art. IX.1-1 limits Title IX.1 to CPE that are not part of work equipment; CPE forming part of work equipment are treated as work equipment (Book IV rules). The actor 'every employer providing collective protective equipment' and the title omit this scope exclusion, which matters on construction sites (e.g. guard rails integrated in scaffolds or machines).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the IX.1-1 scope: only CPE that are not part of work equipment; integrated CPE fall under the work-equipment rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. IX.1-1 scope (only CPE that is not part of work equipment; integrated CPE treated as work equipment) added with quotes as actor evidence and a scope condition in every successor.",
+          "resolutionEvidence": ["p-4039a4927d22f4fc193f76a9"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-a f2] Five articles with independent consequences are bundled: conformity of CPE made available (IX.1-2, IX.1-3), use of the risk analysis to choose measures and set characteristics and check conformity (IX.1-6, IX.1-7), setting conditions of use after advice (IX.1-9 paras 1-3) and the unconditional duty to provide the CPE of annex IX.1-2 for the listed activities (IX.1-9 para 4). The annex duty is independently actionable and depends on an annex the record states was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e7", "e9"],
+          "proposedCorrection": "Split at least into (1) CPE conformity (IX.1-2/IX.1-3); (2) risk analysis, characteristics and conditions of use (IX.1-6, IX.1-7, IX.1-9 paras 1-3, with the criteria of para 3 and the IX.1-8 review/advice); (3) provision of the annex IX.1-2 CPE, limited until the annex is read.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-f1d961aa-6011-4639-94f6-3e13f2edbbb0, lk-5f004ff9-e12f-4402-ab2f-265a0b64201e, lk-9b9bb22e-7ea9-4698-a4e6-203e63a77b93, lk-54ba422d-6590-42e7-b4c6-009279011c73: arts. IX.1-2/IX.1-3; arts. IX.1-6/IX.1-7; art. IX.1-9 paras 1-3; art. IX.1-9 para 4 with annex IX.1-2. The annex is archived (p-c857e00fa159099fc8fd3f76) and was read; its content is in lk-42f4a2af-009f-456c-91d1-776784daf316, on which the annex successor depends.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "e7",
+            "e9",
+            "p-067210be088dba152e3f0ed1",
+            "p-c857e00fa159099fc8fd3f76"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f1] Art. IX.1-1 limits title 1 of book IX to CPE that is not part of work equipment; CPE that forms part of work equipment is treated as work equipment (book IV). The actor 'every employer providing collective protective equipment' and the title omit this scope exclusion (e.g. guardrails integrated in a scaffold or machine fall under book IV).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. IX.1-1 scope as a condition and exclusion.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. IX.1-1 scope added to every successor.",
+          "resolutionEvidence": ["p-4039a4927d22f4fc193f76a9"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f2] Five articles with distinct, independently amendable duties are combined: design/construction compliance (IX.1-2), suitability (IX.1-3), risk analysis and characteristics (IX.1-6, IX.1-7), conditions of use with advice (IX.1-9) and mandatory provision of annex IX.1-2 CPE. The last is a separate unconditional duty triggered by listed activities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e7", "e9"],
+          "proposedCorrection": "Split into at least: (a) CPE conformity and suitability (IX.1-2, IX.1-3); (b) risk analysis and characteristics (IX.1-4 to IX.1-8, incl. revision on significant change and advice under IX.1-8 § 2); (c) conditions of use and annex IX.1-2 provision (IX.1-9, with its criteria of severity, frequency, duration, workstation and effectiveness).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-f1d961aa-6011-4639-94f6-3e13f2edbbb0, lk-5f004ff9-e12f-4402-ab2f-265a0b64201e, lk-9b9bb22e-7ea9-4698-a4e6-203e63a77b93, lk-54ba422d-6590-42e7-b4c6-009279011c73; art. IX.1-8 (review and advice) is noted in the IX.1-7 successor's limitations rather than bundled, to keep each successor to one duty.",
+          "resolutionEvidence": [
+            "p-067210be088dba152e3f0ed1",
+            "p-59f7612f4a586cb149759b07",
+            "p-3e8ce3b4d9e38173d9ee318d"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w4-75a8-b f3] Annex IX.1-2 (activities and the CPE required) is not in the archived consolidation, so the record cannot say which construction activities trigger mandatory CPE.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Record annex IX.1-2 as unread and keep that claim limited.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Annex IX.1-2 is in the archived consolidation (passage p-c857e00fa159099fc8fd3f76, mislabelled 'Art. NIX.1-2' by the passage index): fall prevention where workers are exposed to a fall of more than 2 m. The annex successor quotes it and depends on lk-42f4a2af-009f-456c-91d1-776784daf316, which records its content; the original's 'not read' limitation is marked stale in its split note.",
+          "resolutionEvidence": ["p-c857e00fa159099fc8fd3f76"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b55bdb7e748d1ebb429bd2de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c64a1748e8a4a4bc976246e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8128cc1429cbc0828ef6303f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f7612f4a586cb149759b07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-067210be088dba152e3f0ed1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4039a4927d22f4fc193f76a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f985fece975de7db3314d70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff18f2940a18285ccbda77de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e8ce3b4d9e38173d9ee318d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cd1d9b65aaf064bd42e028c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c857e00fa159099fc8fd3f76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: split into lk-f1d961aa-6011-4639-94f6-3e13f2edbbb0, lk-5f004ff9-e12f-4402-ab2f-265a0b64201e, lk-9b9bb22e-7ea9-4698-a4e6-203e63a77b93, lk-54ba422d-6590-42e7-b4c6-009279011c73 with the art. IX.1-1 scope; annex IX.1-2 found archived.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-f1d961aa-6011-4639-94f6-3e13f2edbbb0",
+        "lk-5f004ff9-e12f-4402-ab2f-265a0b64201e",
+        "lk-9b9bb22e-7ea9-4698-a4e6-203e63a77b93",
+        "lk-54ba422d-6590-42e7-b4c6-009279011c73"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w4/stage-imp/run-lr5-opus-w4-75a8-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 46
+  }
+}

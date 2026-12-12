@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-ef54e252dc58e1d95d27355f`
+Batch identity: `rb-12b36d45cb6ae38ecfbc983c`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-d8230c238167bfcfd0856585b765e718
 
@@ -137,12 +137,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-8fd25ec3267118b87469e61f`
 - `p-a686fc647b28f16490b3203a`
 
-## rq-be7eca21cd0695f740ec79380d102a6b
+## rq-234dec3b21529cccd6690bea27ed7ca7
 
 - Source: [flemish-heritage-decree-2013](../generated/sources/flemish-heritage-decree-2013.md)
 - Archived SHA-256: `794a9a95bc7fca22fd1d866acda8e8471def3e27a2454be1c5aec0f2ec1acc71`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 20
+- Passages: 8; candidate signals: 25
 
 Topic hints: REG-7fa5f48d-be81-400a-8c53-247abdcbb326.
 
@@ -153,6 +153,9 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-8adbc43841ce8955c9f547bb`
 - `p-534690cbc1db38baae4e9d1a`
 - `p-17d70a887ea9bba5ba202708`
+- `p-f42677b1622f9fd40545a7c3`
+- `p-f4c6929ca011b4ef39afadf6`
+- `p-58bf64f399030bf743c535d0`
 
 ## rq-2760c8a49316e6165d6664dd618d0c3c
 

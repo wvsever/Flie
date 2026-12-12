@@ -1,0 +1,928 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5d0cfd4ede6265a482e08f58",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-5d0c-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d69372d74b0d34ab942b1ec72ab95c143ba6241a",
+  "startedAt": "2026-12-11T22:54:36Z",
+  "completedAt": "2026-12-11T22:58:49Z",
+  "assigned": [
+    "lk-1c82894b-607d-4eca-9b8f-1aeb4f4e8b82",
+    "lk-2c12b9ae-0464-4b59-bd08-49ec45af3685",
+    "lk-59644f39-16ff-456e-b9ff-b6c1fc3d78bd",
+    "lk-5fb021f9-2239-4d6c-897d-850123e16692",
+    "lk-820cceae-2f48-4df0-bfb1-f9e0c72dcddb",
+    "lk-9ade937a-2bd6-4335-a24d-b09763fd62d7",
+    "lk-a5644624-215d-4807-9741-623cc4e49322",
+    "lk-b4e693d7-776c-47ca-8ad7-83c9ce334b1b",
+    "lk-d0278d7f-ec86-4ae7-81fa-023b721c4d63",
+    "lk-fd695579-0189-4666-8376-8c2a5619dc12"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c82894b-607d-4eca-9b8f-1aeb4f4e8b82",
+      "inputSha256": "b2e58d6ae77f722738fe13d211fe93dce11a39211a044b4bb0f96e9a866fadef",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The record bundles three things. First, the employer's and prevention service's duty to inform and to close the room. Second, the workers' protection when they leave in serious and immediate danger (Codex art. I.2-26, a different actor and a different article). Third, the update of the management programme and removal (art. VI.3-11). The workers' right to leave is filed as a 'condition' of the employer's duty, which it is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) inform and close the room (employer), (b) protection of a worker who leaves the zone under art. I.2-26 (worker; he must also inform line management and the internal service at once), and (c) management-programme update with priority to removal.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Codex art. VI.3-11 § 2 (version from 22 December 2025, inserted by the royal decree of 19 December 2025, art. 10) gives priority to removal. It also allows other measures (fixing, encapsulating, maintaining, repairing) temporarily, if the risk analysis of art. VI.3-15 shows that they protect better while removal is pending and they do not make later removal harder. The FAQ's 'removed as soon as possible' leaves out this binding derogation and reads as stricter than the law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that the Codex requires priority to removal, and that temporary fixing or encapsulation is allowed under the conditions of art. VI.3-11 § 2; keep 'as soon as possible' as FAQ wording only.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. I.2-26 protects a worker who leaves his post or a dangerous zone 'in geval van een niet te vermijden, ernstig en onmiddellijk gevaar' against prejudice. It also requires him to inform the competent member of line management and the internal service at once. The record omits both elements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the 'unavoidable serious and immediate danger' condition and the worker's duty to inform; cite Codex art. I.2-26 (wellbeing-at-work-code-2017).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the Codex titles were not read. The Codex is archived (wellbeing-at-work-code-2017, consolidated to KB 2025-12-19/29), and arts. VI.3-11 and I.2-26 can be checked there.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the not-read note with the checked Codex references.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b2e58d6ae77f722738fe13d211fe93dce11a39211a044b4bb0f96e9a866fadef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex book VI title 3 binds every Belgian employer, including construction companies, whose premises or sites contain asbestos.",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled, but the record bundles three duties and leaves out the Codex exception that allows temporary encapsulation."
+    },
+    {
+      "propositionId": "lk-2c12b9ae-0464-4b59-bd08-49ec45af3685",
+      "inputSha256": "5a9fb5ff07a49d41473a99d19a063016940ed4483b8c943f84a1b4ec4a460a54",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The title and actor present an unconditional duty for any employer whose workers may be exposed. Under Codex art. VI.3-17 the employer has the airborne fibre concentration measured 'afhankelijk van de resultaten van de risicoanalyse', to ensure the limit value is respected. The measurements are planned in advance and made regularly during each specific operational phase (version from 22 December 2025). Art. VI.3-21 also requires the Committee's prior advice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the trigger (as the risk analysis requires, to check the limit value) and the planning and frequency rule of art. VI.3-17, and the Committee's advice of art. VI.3-21; drop the limitation that says the trigger was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Access to the results is a separate duty, owed to the workers and to the Committee (art. VI.3-22, which also requires full information of the Committee on the sampling strategy, samples, analyses and results). It is not a condition of the measuring duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move it to its own record or into the action, and name the Committee too.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Codex art. VI.3-18 (as amended on 22 December 2025) requires the approved laboratories to be accredited to NBN EN ISO/IEC 17025 'uiterlijk op 20 december 2029'. From 21 December 2029 (art. 60 of the decree) that deadline wording drops out. The FAQ's 'from 21 December 2029' matches in substance. The same article also requires the laboratory to draw up a sampling strategy before the works.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. VI.3-18 for the accreditation deadline (by 20 December 2029) and mention the laboratory's sampling strategy.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5a9fb5ff07a49d41473a99d19a063016940ed4483b8c943f84a1b4ec4a460a54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos air measurements under Codex book VI title 3 concern construction employers whose workers may be exposed.",
+        "blind": true
+      },
+      "notes": "FAQ content matches Codex arts. VI.3-2 7° and VI.3-18, but the trigger for measuring is missing."
+    },
+    {
+      "propositionId": "lk-59644f39-16ff-456e-b9ff-b6c1fc3d78bd",
+      "inputSha256": "2727e682378781139698cb3812576516d623f13eb86b80013f1afcddf84db167",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines the inventory duty (Codex arts. VI.3-4 to VI.3-6), the management programme (art. VI.3-11, a different trigger: only when the inventory shows asbestos) and a note on samplers (a different actor). These are independently amendable duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8", "e9", "e10"],
+          "proposedCorrection": "Split into an inventory record and a management-programme record. Move the sampler note to its own context record or to the limitations.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The hard-to-reach exclusion has a counter-exception that matters to construction. Under art. VI.3-4 § 2, before asbestos removal, demolition or other works that may expose workers, the employer-client extends the inventory to those hard-to-reach parts. Art. VI.3-4 § 1 also requires a yearly update of the inventory, and an update after any change in the state of the material, after removal, after encapsulation and after finding material not on the inventory. The record omits both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the § 2 extension before works as a limit on the exclusion, and the yearly and event-driven update as timing.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Under art. VI.3-6 the employer engages the expert after the Committee's prior advice. It must use an approved laboratory when the inspector thinks it necessary or the Committee disputes the inventory.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add these two conditions from art. VI.3-6.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The 'built after 2001' simplification exists only in the FAQ ('doorgaans'); art. VI.3-4 contains no such exception. The management programme's temporary alternatives (art. VI.3-11 § 2) are also not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Label the post-2001 point as FAQ practice, not a legal exception, and add the art. VI.3-11 § 2 temporary measures to the management-programme record.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15775ccd20faffdcf69643af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2727e682378781139698cb3812576516d623f13eb86b80013f1afcddf84db167",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The inventory and management programme duties of Codex arts. VI.3-4 to VI.3-11 bind every employer, including construction companies for their own buildings and depots.",
+        "blind": true
+      },
+      "notes": "The record bundles the inventory and management-programme duties and leaves out the Codex counter-exception and the update duties."
+    },
+    {
+      "propositionId": "lk-5fb021f9-2239-4d6c-897d-850123e16692",
+      "inputSha256": "ea2e89bbc63e6130c2884c31a51fa16cd50a923b38e80ac17ebcb0cc32c67566",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Codex art. VI.3-10 § 1 ends with 'Indien er ook maar de geringste twijfel bestaat ... past hij de bepalingen van deze titel toe'. Its § 2 requires the contractor who finds possibly asbestos-containing material not on the inventory during the works to report it to the client at once and to stop work in the affected zones until the material is analysed and the inventory updated. Neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add the 'slightest doubt' rule from the binding text, and link or create a record for the § 2 stop-and-report duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15775ccd20faffdcf69643af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a17b2c439684ba793cd5277",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ea2e89bbc63e6130c2884c31a51fa16cd50a923b38e80ac17ebcb0cc32c67566",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex art. VI.3-10 binds the employer of an outside undertaking doing maintenance, repair, removal or demolition works at a private person's home, which is typical construction work.",
+        "blind": true
+      },
+      "notes": "Consistent with Codex art. VI.3-10 § 1 as read; minor completeness points only."
+    },
+    {
+      "propositionId": "lk-820cceae-2f48-4df0-bfb1-f9e0c72dcddb",
+      "inputSha256": "9bb2f64660091b5a18eae6fa1b65bb34aee9b9b3e4fa3cb6a83582351deaac88",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The operator's duties (draw up a zoning plan, build the electrical installation under the AREI, provide all-pole switches, put up safety signs) are listed as 'conditions' of the zone prohibitions. They are not prerequisites: they are separate operator obligations, and the prohibitions bind anyone present in the zone. The title bundles five independently amendable rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e6"],
+          "proposedCorrection": "Split into (a) the prohibitions within a zoned area with the temporary-work exception for devices, and (b) the operator's zoning, electrical, switch and signage duties.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 5.16.8.1 (version from 23 February 2017) limits the section to installations of rubrics 16.9.d and 16.9.e for distributing compressed natural gas or upgraded biogas. It also covers installations not open to the public, unless the environmental permit says otherwise. The limitation says the scope was not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State the scope from art. 5.16.8.1, including the permit derogation for non-public installations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c277a5d3b6437fbc31e032ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b3b020f55841c39f8fa13a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dbac0c75e6a275cde83c1a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e2766e4020066660b1e11c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6183aba89794165e9f2b944f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a16eb178b88f5a202741afe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ATEX 137 rules (Directive 1999/92/EC and Codex book III title 4) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "9bb2f64660091b5a18eae6fa1b65bb34aee9b9b3e4fa3cb6a83582351deaac88",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "The rule binds operators of CNG refuelling installations (rubrics 16.9.d/e) in Flanders; a construction company is concerned only as a contractor working in the zoned area or as the operator of its own CNG station.",
+        "blind": true
+      },
+      "notes": "Quotes match the 2026-12-10 copy (same 2025 version); the record bundles the operator's design duties with the zone prohibitions."
+    },
+    {
+      "propositionId": "lk-9ade937a-2bd6-4335-a24d-b09763fd62d7",
+      "inputSha256": "c0571872f1b432bbdfb339f7879ea84ef2bdba63e99de973d681ce12d849d37b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three articles (5.17.4.3.16 to 5.17.4.3.18) and three actors (operator, expert or technician, anyone filling). It mixes inspection intervals, certificate and label content, filling prohibitions and the expert's reporting deadline, and each is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e9", "e16", "e18"],
+          "proposedCorrection": "Split at least into: inspection intervals (operator), certificate and label (expert), filling rules by label colour (operator and filler), and the red-label report (expert).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The title says orange-labelled tanks may be filled 'for at most six months'. Art. 5.17.4.3.18, third paragraph, lets the expert or technician exceptionally extend that period, in writing, for measures that cannot be done within six months. The orange label is also one-off, and the period runs from the first of the month after the month on the label. Separately, art. 5.17.4.3.16 § 2, last paragraph, allows equivalent inspections without internal cleaning, at a shorter interval set by a risk analysis. The record omits both derogations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e3"],
+          "proposedCorrection": "Add the possible written extension of the orange period, its start date and one-off nature, and the equivalent-inspection alternative to internal cleaning.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. 5.17.4.1.1 limits section 5.17.4 to rubric 17 installations for dangerous solids or liquids, counting only GHS02 for liquid fuels (art. 5.17.4.1.2). Under art. 5.17.4.3.19 § 3 (version from 6 December 2026), existing tanks are exempt from the construction and installation rules, but not from the inspections.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State the rubric 17 scope and the existing-tank rule briefly in the conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23cc1964ce7ca265c4f43d87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be96e555d611d86abacb6723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdf2f458aafa87dcaea3e79f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d55efc8f71bb158899e025b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-837a57ce0e23f7f1ee4e63f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-449944df12f8b99fdcd314f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69c9171ee3be925de3a9e07f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ee4d8bf7903dc8d94b6c228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46f5e9aff12824bf6d02c9a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c0571872f1b432bbdfb339f7879ea84ef2bdba63e99de973d681ce12d849d37b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders storing GHS02 fuels or other dangerous liquids above ground under rubric 17 (for example a depot diesel tank) is the operator concerned.",
+        "blind": true
+      },
+      "notes": "The 2025 article versions are identical in the 2026-12-10 copy; the record bundles three articles and three actors and drops the derogations of the orange period."
+    },
+    {
+      "propositionId": "lk-a5644624-215d-4807-9741-623cc4e49322",
+      "inputSha256": "f8567ab9fea14f15b135a93d0046a2dbcb1c61baaad564d7f89dd1d6e5817a51",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record joins the coordinator's tasks (quarterly check, annual report, investment advice) with the operator's DABM duties (art. 3.2.4: do what is needed; art. 3.2.5: no disadvantage to the coordinator) and the DABM's statement of purposes, all filed as 'conditions'. These are different actors and different instruments, and they are not prerequisites of the coordinator's tasks. The limitations also note that lk-5ac71299 and lk-8af59d96 already cover the tasks and the annual report.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e9", "e15", "e17", "e18"],
+          "proposedCorrection": "Split out the operator's DABM duties and protection into their own record. Keep the quarterly check, the annual report and the investment advice as separate records, or merge them with lk-5ac71299 and lk-8af59d96 so they are not duplicated.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 4.1.9.2.3 § 2 also requires the advice on investments to be sought in time and submitted to the body that takes the decision; the coordinator is heard on request. The report goes to the works council and the committee only 'in voorkomend geval', meaning where those bodies exist.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e6"],
+          "proposedCorrection": "Add the § 2 procedure and the 'where applicable' wording.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e470ba957c0325a64d136143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0fc41042f289e9b6cc62c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19c33a7693cedd7fb89de47d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045e57febad1369a0b37196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7f34f85cb4f973eccddc3b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-787889894b7e882c81664931",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e10d44fe97ae6b4ad961648",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-208db21550fbfa9cd702403b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8606cc602f2f0afa86f486e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57fe4a568ff839b6a1c4fa61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-214a1397736e9100e7a523e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d73abee04813caf6198ec99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49d53191dccdae7fa7027151",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d236574b34ed7305239333dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8a7618044f530a947146eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95dd417bfc112566aac2abbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b38ace441c1329b577b77a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4570b75ce20a367b3bf6f4f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c7498fd8f9f15c46b534e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7fe0b220ca5fa2b96dcfd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a58609721e4671e319b608aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2aeab44d362956af6b767e0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-723e563840c82edfcbc68c3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56aa42b25869311391ff474b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5660294d95f21fc58fe34cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e61df1bab9a97b678c2c249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b56c7a9d9ec2c19527654f9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d406cff1cdef8f3bbb9c89b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5d33457c8a4da5b98b54c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b8541450932728292c2c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1617ea96699932cd15cd39db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbcb75faf86b2fb50ec5da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b622b2ab110673c3513fff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fa11bc8dae3ce2778ed97b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d8f21de685001205e680053",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f8567ab9fea14f15b135a93d0046a2dbcb1c61baaad564d7f89dd1d6e5817a51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company operating a first- or second-class installation marked A or B in column 5 (for example a large fuel store or a crushing installation) must appoint a coordinator.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 4.1.9.2.3 in the 2026-12-10 copy (version from 3 November 2026); the record bundles coordinator and operator duties and overlaps existing records."
+    },
+    {
+      "propositionId": "lk-b4e693d7-776c-47ca-8ad7-83c9ce334b1b",
+      "inputSha256": "6843c8eea255cc0b985b686e32fdb4ea3733da3b6b0a8ed8db4e3dcd1bc194c3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The rubric 29 heading of annex 1 (in both flemish-vlarem-ii-1995-codex-2026-12-10 and the 2026-11-03 rubric extract) states: 'Het mechanisch, thermisch of fysisch bewerken van metaal, alsook het stralen met zand of andere producten, gekoppeld aan de uitvoering van eigenlijke bouw- of sloopwerken, is niet in deze rubriek ingedeeld.' This exclusion decides whether a construction company is concerned at all, and the record does not mention it. Only the narrower 29.5.4 exclusion for fixed structures is cited. Sandblasting on construction sites falls under chapter 6.12 (arts. 6.12.3 and 6.12.7).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add the rubric 29 exclusion of blasting linked to construction or demolition works, and point to chapter 6.12 for site work.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action joins the silica-blasting prohibition, the dust-capture duty, the opening rule and the discharge duty, each with its own exceptions (4° a-c apply only to the prohibition; 5° applies only to 1° and 2°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6", "e2", "e9"],
+          "proposedCorrection": "Split the silica prohibition from the capture, opening and discharge rules, or map each exception explicitly to its point.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e62faee8f472998d649e62a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-745114409d2ecd4e1fb57ce3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-759fe6654df888d87923f1b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4c71208efb69baa6507bc67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd3534fa18b591974dfbb630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e1ca4313060913858131773",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b5e1c6d4727b069f4cd3e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bde80c0e7226c93bd608509",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f04ebe11bd1d134fa6e7733",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6843c8eea255cc0b985b686e32fdb4ea3733da3b6b0a8ed8db4e3dcd1bc194c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Blasting linked to actual construction or demolition works is excluded from rubric 29, so the article reaches a construction company only for a fixed blasting installation it operates.",
+        "blind": true
+      },
+      "notes": "Article text matches; the record misses the rubric 29 exclusion for construction works."
+    },
+    {
+      "propositionId": "lk-d0278d7f-ec86-4ae7-81fa-023b721c4d63",
+      "inputSha256": "3d513ef7c530e5a33b602c6972423bee83bd2e37ea4f98ccf261fc1b4eb356be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation describes art. 6.5.4.3 as 'notification within one month of installation'. In fact art. 6.5.4.3 requires the technician or expert to fix a green plate on the tank within one month of installation, showing his approval number, the installation date and, for underground tanks, the date of the next inspection.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Correct the description of art. 6.5.4.3, and check that the linked record lk-a4721de7 matches.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Under art. 6.5.7.1, tanks first filled before 1 August 1995 are existing tanks, to which the construction and installation rules do not apply; a replacement tank must comply.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a short note on existing tanks and replacement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-236d1a6e0ea211886920556c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c947bf759a4d40ece351b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57f9242f2f2c88889da5e59f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6afd0505d69ba0ef67324c24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a415c60624b0f3d74a573ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9133059840163eac5e6d5a88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e73f6c3f5f174fa8148992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f774482b41e248fe316019b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28bbdbf39532d9e4451d2714",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d513ef7c530e5a33b602c6972423bee83bd2e37ea4f98ccf261fc1b4eb356be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heating installers and renovation contractors in Flanders place private heating-oil installations under chapter 6.5.",
+        "blind": true
+      },
+      "notes": "Matches arts. 6.5.1.1, 6.5.4.1 and 6.5.4.4 (2025 versions, unchanged in the 2026-12-10 copy)."
+    },
+    {
+      "propositionId": "lk-fd695579-0189-4666-8376-8c2a5619dc12",
+      "inputSha256": "a5aff330dc9a1189b25ea1653e460aff5e0b01d2135615317204ba3dbad56b7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.6.1.1.1 § 2 excludes short-term storage linked to transport, including loading and unloading, except for stores in ports, along quays or in rail yards meant for regular short-term storage.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the transport-storage exclusion of art. 5.6.1.1.1 § 2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2299fb3f49a03d011abafa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0757740560e4a7619726e12c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80de41d10af3293dd2dcbae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fa0e166a226a0e54c523dab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a5aff330dc9a1189b25ea1653e460aff5e0b01d2135615317204ba3dbad56b7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction company with its own store of rubric 6.4 flammable liquids (for example non-GHS02 diesel) from 200 l is the operator concerned.",
+        "blind": true
+      },
+      "notes": "Matches art. 5.6.1.1.8 (version from 1 June 2015) and the scope of art. 5.6.1.1.1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22.1,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-884cd71a-91c8-4413-bd5b-62d845624f71",
   "kind": "reference",
   "title": "Flemish ministerial decree of 28 December 2018, arts. 49 (version from 1 January 2024) and 50 (version from 1 January 2019): the temporary association RESCert manages and issues the certificate of competence and the aspirant certificate for the installer categories of art. 8.5.1, § 1 of the Energy Order of 19 November 2010, except category 8° (interior wall insulation), for which the VEKA does; a candidate must have followed all modules of the training for the category (for 8° at least the one-hour module on the legal framework, subsidies and essential placement aspects, but all modules in at least 7 teaching hours where the candidate must follow the training before retaking the exam); category 3° requires the category 2° exam certificate; category 6° is open to the basic professions of electrotechnical activities, central heating/air conditioning/gas/sanitary installation and refrigeration installer, and art. 50 lists the professional experience accepted per category",
@@ -140,7 +140,8 @@
     "Package rq-5b6733f0ca5da640500377b16f408b09 (passages p-6360c7f3…, p-26fb8f57…). Source: Flemish ministerial decree of 28 December 2018 on energy performance, certificates, contractor and installer certification and renovation, Codex Vlaanderen consolidation (archived HTML, SHA-256 c6b1c52a…; linked annex files not acquired). The article version date shown in the Codex header is quoted; whether a later version exists after the archive date was not verified.",
     "The categories of art. 8.5.1, § 1, 1° to 8° and the certification conditions of § 3 are defined in the Energy Order of 19 November 2010 (source flemish-energy-decree-2010), which was not read for this proposition; only 8° (interior wall insulation) is named here. Related readings elsewhere show 1° is cited for photovoltaic installations and 8° for interior wall insulation premiums.",
     "Several Flemish renovation premiums require work by, or validation by, a holder of such a certificate; Flie could store a worker's certificate category, number and validity as company data and warn when a premium-related job is planned without a recorded holder; it cannot verify the certificate with RESCert or the VEKA.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist.",
+    "LR5 improvement 2026-12-11: split into lk-1c0b2a14-f17b-46d5-8303-fb047a976144 (art. 49 certification bodies), lk-a564c093-0230-4da9-9a30-0441a5b38d3b (art. 50 module requirements) and lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e (art. 50 category prerequisites, basic professions and professional experience, with art. 8.5.1, §§ 1 and 3 of the Energy Order now read); this record is kept as the historical composite."
   ],
   "secondOpinions": [
     {
@@ -150,14 +151,14 @@
       "report": "docs/legal-knowledge/research-results/p1-101-105-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "2cecfd78cedd5247c8bcddebe6c96b4c3234b66774c4a40d6bafbd4b0306c5a1",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Re-checked by Opus after merging later corrections (first decided by Opus): arts. 49 and 50 still support the certification bodies, module rule, category 3° prerequisite, basic professions and experience; the added category 8° rule (all modules, at least 7 teaching hours, before retaking the exam) is quoted exactly. It concerns installers who seek the voluntary certificate of competence."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 49 (designation of the certification bodies, version from 1 January 2024) with the separate candidate rules of art. 50 (version from 1 January 2019); two blind Opus initial reviews (run-lr5-opus-w1-54f7-a and -b, 11 December 2026) found different actors, triggers and independently amended provisions. Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-1c0b2a14-f17b-46d5-8303-fb047a976144",
+      "lk-a564c093-0230-4da9-9a30-0441a5b38d3b",
+      "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e"
+    ]
   }
 }
