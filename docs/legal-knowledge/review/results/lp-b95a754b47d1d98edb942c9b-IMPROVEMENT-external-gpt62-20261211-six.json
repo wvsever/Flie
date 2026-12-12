@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b95a754b47d1d98edb942c9b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "external-gpt62-20261211-six"
+  },
+  "baseCommit": "d3ae8d13720da101ef630f43908a656a9d87c664",
+  "startedAt": "2026-12-11T14:28:50.460Z",
+  "completedAt": "2026-12-11T14:28:53.327Z",
+  "assigned": [
+    "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
+    "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+    "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+    "lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378",
+    "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+    "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-62a7f441-f130-46d8-b255-b67d4586673e",
+      "inputSha256": "35478d4cf752cad7c16abe20e28e7ec514a786def2fc16add655a5ce26f1c0e0",
+      "outputSha256": "3a3ebb9595ddd3b1f802c59016e0174dc6183378aeb0e585200b12658f63b183",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "path": "/title",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "explanation": "Delivery-only driver coverage should not be read as a direct statutory statement.",
+          "evidenceIds": ["e4", "e5", "e11"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Explicitly identified this claim as Constructiv's interpretation.",
+          "resolutionEvidence": ["e4", "e5", "e11"]
+        },
+        {
+          "id": "f2",
+          "path": "/limitations",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "explanation": "Missing training evidence must not imply a failed legal condition.",
+          "evidenceIds": ["e15", "e16", "e17", "e18"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Recorded the distinction between an unknown evidence state and a failed condition.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18"]
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Full scope and presumption provisions of the royal decree, including arts. 2, 3 and 50bis"
+      ],
+      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
+    },
+    {
+      "propositionId": "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+      "inputSha256": "175ba5a620e975d9083c96b7cc3f3406a5ecd6d5a9605aa18e858216d356332a",
+      "outputSha256": "ea5af8d9244704e4741989415f97b8e3ce9029025edf4b9a4f1a31369732f88c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "path": "/title",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "explanation": "Title and action state the normal four-hour minimum without its exception.",
+          "evidenceIds": ["e2", "e3"],
+          "resolution": "RESOLVED",
+          "resolutionNote": "Included the short-work exception in both title and action.",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [],
+      "unreadSources": [
+        "Referenced NBN ISO standards, full laboratory recognition provisions and later amendments"
+      ],
+      "notes": "Targeted correction from external GPT-6.2 review; exact existing archive quotations retained, not an independent legal PASS. Full corpus and source context checks pending."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248",
+      "inputSha256": "cf24ccdf0d01a53e0d4461a49cd1589db3371806e6308efdf1d87b86b711faa5",
+      "reason": "Concurrent PR #223 superseded the reviewed input digest; preserve the newer, independently reviewed main record. External split design is advisory only and must be reconciled with the latest sources."
+    },
+    {
+      "propositionId": "lk-f9a7bb47-5767-4911-9086-b86a998a8fc4",
+      "inputSha256": "bce169f9ecca36d8d4510f622fba8c9617c6ddb47f958b15f3933c43ef8d70e3",
+      "reason": "Main acquired a newer revision in PR #222 and/or subsequent changes. Preserve that revision; do not reinstate stale external edits or reopen already resolved findings."
+    },
+    {
+      "propositionId": "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+      "inputSha256": "e850e37d85ba6e78099f3bbe0200dcca38fbb01d4d237c9f6eb6a86cd4dfaa9d",
+      "reason": "Main acquired a newer revision in PR #222 and/or subsequent changes. Preserve that revision; do not reinstate stale external edits or reopen already resolved findings."
+    },
+    {
+      "propositionId": "lk-b42ab5b7-d2bf-41c8-bf02-657494ee9378",
+      "inputSha256": "d4fddce6e541ecf3af91725a378043c733780802da7875976019d6cc71368412",
+      "reason": "Main acquired a newer revision in PR #222 and/or subsequent changes. Preserve that revision; do not reinstate stale external edits or reopen already resolved findings."
+    }
+  ],
+  "checks": [
+    {
+      "kind": "OTHER",
+      "command": "Canonical digest comparison with existing LR5 improvement results; verify referenced evidence IDs and unchanged generated short titles",
+      "result": "PASS",
+      "detail": "All six original input digests matched prior results. The two retained edits preserve exact evidence, pass local evidence-ID reference checks and keep their generated short titles unchanged. Four stale edits withdrawn."
+    },
+    {
+      "kind": "EVIDENCE",
+      "command": "python3 scripts/legal-review.py check",
+      "result": "NOT_RUN",
+      "detail": "No local repository checkout available."
+    },
+    {
+      "kind": "GRAPH",
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "NOT_RUN"
+    },
+    {
+      "kind": "SCHEMA",
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "NOT_RUN"
+    }
+  ],
+  "notes": "External GPT-6.2 targeted improvement; no qualifying review claimed. Open material findings remain. No shared claim lease obtained (ledger branch unavailable); isolated PR, never merge over concurrent edits. Token use not measured. During PR reconciliation, the sixth record was withdrawn in favour of the newer PR #223 correction; only five records are changed. Second reconciliation: main has newer corrections to three additional propositions, including the pesticide split, the accident trigger and the verified binding decree for PC 124. Preserve all newer records. Two remaining edits only; existing policy 2.1.0 now permits GPT-6.2 in eligible independent reviews, but these edits are not review passes."
+}

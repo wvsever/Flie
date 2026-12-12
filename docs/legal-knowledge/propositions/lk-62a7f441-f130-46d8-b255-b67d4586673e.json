@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-62a7f441-f130-46d8-b255-b67d4586673e",
   "kind": "obligation",
-  "title": "Constructiv FAQ: the basic safety training duty of the royal decree on temporary or mobile sites applies to everyone working on such a site, including self-employed persons, foreign workers (subject to the royal decree's exception for employers and self-employed persons established in another EU member state who show comparable training conditions, art. 50septies), trainees, workers outside PC 124, drivers delivering to sites, working employers and pensioners, on every site whatever its size or client and even without a declaration of works, but not to workshop or plant staff while they do not work on a site (guidance, not law)",
+  "title": "Constructiv FAQ: the basic safety training duty of the royal decree on temporary or mobile sites applies to everyone working on such a site, including self-employed persons, foreign workers (subject to the royal decree's exception for employers and self-employed persons established in another EU member state who show comparable training conditions, art. 50septies), trainees, workers outside PC 124, drivers delivering to sites (Constructiv's interpretation, not independently established by the decree), working employers and pensioners, on every site whatever its size or client and even without a declaration of works, but not to workshop or plant staff while they do not work on a site (guidance, not law)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
   "evidence": [
@@ -226,7 +226,12 @@
     }
   ],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "General minimum duration of the basic training: 8 hours, subject to a presumption or exemption.",
+      "evidenceIds": ["e5", "e9", "e10", "e11"]
+    }
+  ],
   "limitations": [
     "Guidance, not law: FAQ of Constructiv, the construction sector's training fund (constructiv-basic-safety-training-faq, authority INSTRUCTION, French text as archived). It interprets the royal decree of 25 January 2001 on temporary or mobile sites (arts. 50bis to 50septies, inserted by the royal decree of 7 April 2023, in force 15 April 2023) and the PC 124 collective agreement of 12 May 2022 as amended on 14 September 2023 and 19 March 2026. Where the FAQ goes beyond the quoted legal text, treat it as the fund's reading only. The page date and later changes were not verified.",
     "Context source: royal decree of 25 January 2001 on temporary or mobile construction sites (royal-decree-2001-01-25), archived consolidated text; only the quoted parts of arts. 50bis to 50septies were read and force on the research date was not verified.",
@@ -234,7 +239,8 @@
     "The FAQ's statements on delivery drivers and pensioners are the fund's reading; the royal decree's scope provisions (arts. 2 and 3) were not read for this proposition.",
     "Relevance for Flie: a training or exemption record per person (employees and subcontractor staff) could support the company's own check before site assignment; the worker check-in must not be blocked on it.",
     "LR5 improvement 2026-12-11: the binding exception of art. 50septies of the royal decree (EU-established employers and self-employed persons with comparable training conditions, e15 to e18) added and the title and actor qualified, after both reviews and the trial review raised it; the action now separates the contractor's duty to its workers (art. 50bis) from the duty of self-employed persons and working employers (art. 50sexies, e19); the delivery-driver exception is marked as the FAQ's reading.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "External improvement 2026-12-11: an unavailable training or equivalence document is an unknown evidence state, not proof of non-compliance. Keep statutory presumptions, the Article 50septies comparable-training exception and sector-specific equivalences distinct. Delivery-only coverage remains the fund's interpretation."
   ],
   "secondOpinions": [
     {
@@ -244,5 +250,23 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": null
+  "review": null,
+  "applicability": {
+    "status": "PARTIAL",
+    "jurisdiction": "BE",
+    "actors": [
+      "Contractor for its workers",
+      "Self-employed person",
+      "Employer personally working on site"
+    ],
+    "activities": ["Temporary or mobile construction site"],
+    "evidenceIds": ["e5", "e10", "e11", "e15", "e16", "e17", "e18"],
+    "limits": "Application to delivery-only drivers is a guidance interpretation; training presumptions and EU comparable-training evidence need individual assessment."
+  },
+  "coverage": {
+    "exceptions": {
+      "status": "PARTIAL",
+      "justification": "EU exception identified; cross-referenced presumptions and sector equivalences require review of their own propositions."
+    }
+  }
 }
