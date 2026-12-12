@@ -32,9 +32,9 @@ All old drafts are deferred outside the active corpus until a specific verified 
 | rq-d15d6df829537d800cc00dd3863ba0b2 | 15 | 20 | 5 |
 | rq-12f4ecfc9c969193f861bc9fa70a14ed | 18 | 20 | 2 |
 | rq-f9aba7e898d39de4f5caced766acf20e | 11 | 20 | 9 |
-| rq-63e5c7caf0b973640110508eb575bc3b | 16 | 20 | 4 |
+| rq-db28d96c1393173c9e463e27164bf988 | 16 | 19 | 3 |
 
-157 of 199 passages had draft representation. Forty-two lacked a draft; no package is claimed semantically complete. Routine expansion is suspended.
+157 of 199 passages had draft representation. Forty-two lacked a draft; no package is claimed semantically complete. Routine expansion is suspended. The historical assignment had 199 passages; the current main assignment has 200, with its tenth package replaced by `rq-63e5c7caf0b973640110508eb575bc3b` (20 passages). The old tenth package `rq-db28d96c1393173c9e463e27164bf988` had 19 passages. On current main, 157 of 200 passage IDs match the deferred inventory; 43 are unrepresented. These figures are archival draft coverage, not active corpus coverage.
 
 ## Deferred draft inventory
 
@@ -210,7 +210,7 @@ All rows: deferred pending verified gap and current-law/source comparison. Links
 - `rq-d15d6df829537d800cc00dd3863ba0b2`: `p-f8310e5539b2696055c310a6`, `p-f32907862459fbbd023424ac`, `p-66de4b7ae32f1c8170b5d538`, `p-9585ce1d8b8520b1b14d52ab`, `p-73e7b55c3a718991135bcb3c`.
 - `rq-12f4ecfc9c969193f861bc9fa70a14ed`: `p-82e3301896981e59f3bd814a`, `p-faad51b57a93a507cd2ba5de`.
 - `rq-f9aba7e898d39de4f5caced766acf20e`: `p-86e567ee23a95a60f58f1305`, `p-996ed49121d1361389f2e368`, `p-f3d0ff8a23663fe213414946`, `p-546c1f26123bbfc3913fdb42`, `p-08a8560d341315166bbe3d52`, `p-6dacdbcb13c083f40cd39c3c`, `p-22820a3f3b1e94d20399225b`, `p-ca8ed2c9cfb442a4f0c5532d`, `p-9c0a48dea3c8b4e60ca5f684`.
-- `rq-63e5c7caf0b973640110508eb575bc3b`: `p-39f04f5959d1a34b7f4fc1a8`, `p-09aa98f04c9dd97d8aa7831d`, `p-67426db2aef2b4c8e205bb1f`, `p-15b0af575a7949d5c2d6b786`.
+- `rq-db28d96c1393173c9e463e27164bf988`: `p-39f04f5959d1a34b7f4fc1a8`, `p-09aa98f04c9dd97d8aa7831d`, `p-67426db2aef2b4c8e205bb1f`.
 
 ## Orchestrator handoff
 
