@@ -19,7 +19,8 @@
     "lk-1e26acac-3b30-4ca8-a73c-cb650dca10af",
     "lk-58bace81-94ed-48d3-acdc-9f162115f53b",
     "lk-6d62c761-8987-439a-b6eb-4a9cfdd507a2",
-    "lk-ae17c398-4419-4c09-a0b3-60d657af0ef7"
+    "lk-ae17c398-4419-4c09-a0b3-60d657af0ef7",
+    "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d"
   ],
   "items": [
     {
@@ -759,6 +760,17 @@
       "dependencyDigests": {},
       "unreadSources": [],
       "notes": "Split into 3 atomic successors (schema 1.2.0, review null, SPLIT_FROM edges); original marked SPLIT with its text kept, a dated LR5 limitation added and its review set to null."
+    },
+    {
+      "propositionId": "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d",
+      "inputSha256": "b8a65642a085c73b6c9e1b89ce02deb084fbd6149b5a1b192384fc099fd80cce",
+      "outputSha256": "e8776ced29f49da584514d55210d0e3208b4e842dafc963766cadbba5d29d7cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [],
+      "notes": "Graph maintenance only: the DEPENDS_ON edge that pointed at lk-1e26acac (split in this run) now points at its successor lk-deb1178f-c50d-4c9d-a04a-fae77829c236. No wording changed. Item added by the orchestrator so the revision chain is recorded.",
+      "passages": []
     }
   ],
   "blocked": [],
