@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
   "kind": "obligation",
-  "title": "A report of workplace measurements of chemical agents must state the method, who sampled, date and times, the sampled worker's function or the location, the conditions, equipment, the analysis report and the result compared with the limit value with its uncertainty; an employer showing compliance must use the upper confidence limit, while the inspector uses the lower limit to establish an exceedance (Codex annex VI.1-1, parts B to D)",
+  "title": "A report of workplace measurements of chemical agents must state the method, who sampled, date and times, the sampled worker's function or the location, the conditions, equipment, the analysis report, the result compared with the limit value with its uncertainty and any further data needed to interpret it; methods are preferably chosen in the order reference, standardised, published by occupational-hygiene bodies, in-house validated, and the listed European standards are used where relevant; an employer showing compliance must use the upper confidence limit, while the inspector uses the lower limit to establish an exceedance (Codex annex VI.1-1, parts B and D)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
@@ -188,6 +188,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "het meetresultaat en de vergelijking van de blootstelling met de grenswaarde, met een uitspraak over de meetonzekerheid, uitgedrukt onder de vorm van een betrouwbaarheidsinterval."
+    },
+    {
+      "id": "e19",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-461162a8f360ff127ab22a54",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "methoden gepubliceerd door in de arbeidshygi"
+    },
+    {
+      "id": "e20",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-461162a8f360ff127ab22a54",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor zover ze relevant zijn voor de te verrichten metingen of analyses, wordt gebruik gemaakt van de volgende Europese normen:"
+    },
+    {
+      "id": "e21",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-61ba61891c816dffa450336c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "eventueel alle bijkomende gegevens die nodig zijn voor een correcte interpretatie van de resultaten."
     }
   ],
   "actor": {
@@ -195,29 +225,36 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Choose measurement methods in the order reference, standardised, published by occupational-hygiene bodies, in-house validated; make the measurement report contain method, sampler's name and qualification, date and start and end time, function and activity of a sampled worker or the location, a justification where stationary sampling is used to determine personal exposure, conditions, equipment, analysis report and the result compared with the limit value with its uncertainty.",
+    "text": "Preferably, in this order, use reference methods, standardised methods, methods published by bodies specialised in occupational hygiene, then in-house validated methods; use the listed European standards (NBN EN 481, 13205, 482, 689, ISO 23320, 22065, 17621, 13137, 1540, 45544) in so far as they are relevant to the measurements or analyses; make the measurement report contain method, sampler's name and qualification, date and start and end time, function and activity of a sampled worker or the location, a justification where stationary sampling is used to determine personal exposure, conditions, equipment, analysis report, the result compared with the limit value with its uncertainty as a confidence interval, and any further data needed to interpret the results correctly.",
     "evidenceIds": [
       "e1",
-      "e2",
-      "e3",
-      "e4",
-      "e8",
       "e9",
       "e10",
+      "e19",
       "e11",
+      "e20",
+      "e2",
       "e12",
+      "e8",
+      "e3",
+      "e4",
       "e13",
       "e14",
       "e15",
       "e16",
       "e17",
-      "e18"
+      "e18",
+      "e21"
     ]
   },
   "conditions": [
     {
-      "text": "To show that workers are not exposed above the limit value the employer must use the upper confidence limit; the inspector uses the lower confidence limit to establish an exceedance.",
-      "evidenceIds": ["e5", "e6"]
+      "text": "The employer who wants to show that he does not expose his workers to concentrations above the limit value must use the upper limit of the confidence interval (measurement uncertainty added to the result).",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Addressed to the official in charge of supervision, not the employer: to establish an exceedance of the limit value he uses the lower limit of the confidence interval (measurement uncertainty subtracted from the result).",
+      "evidenceIds": ["e6"]
     }
   ],
   "exceptions": [],
@@ -232,6 +269,8 @@
     "Research package rq-1b24a6ee7bf1ffea294c62cee70d27e0. Passages cited: p-461162a8f360ff127ab22a54, p-86aed881f92d52ad031b329a, p-61ba61891c816dffa450336c.",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
     "The limit-value table itself (part A, for example respirable crystalline silica or wood dust relevant to construction) is spread over many passages and was not turned into propositions. The 25 May 2026 decree is recent; whether a later decree changed it was not checked.",
+    "Part C of annex VI.1-1 (use of pumps: flow calibrated before and checked after sampling, at least six observations, relative standard deviation at most 2.5 %, before/after difference at most 5 %, or less according to the pump specifications) is not covered by this record.",
+    "LR5 improvement 2026-12-12: two independent reviews found the action dropped 'bij voorkeur' (preferably) from the part B order of methods; corrected. Added the part B sentence on the European standards and report item 11; title limited to parts B and D (part C noted as not covered); the supervising official's lower-limit rule marked as addressed to that official.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -242,14 +281,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
-    "propositionSha256": "c0397495018941315e50042ac561b554c279b49b7954ec2939f3fef8627f7042",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Codex annex VI.1-1 parts B to D read in full; the order of measurement methods, the contents of the measurement report and the two confidence-limit rules are as stated, and they apply to an employer that has exposure to chemical agents such as dust measured on its sites."
-  }
+  "review": null
 }
