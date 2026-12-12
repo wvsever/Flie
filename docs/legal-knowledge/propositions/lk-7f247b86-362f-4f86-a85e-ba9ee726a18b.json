@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1.0",
   "id": "lk-7f247b86-362f-4f86-a85e-ba9ee726a18b",
-  "kind": "obligation",
-  "title": "Preparing and paying the social-part withholding with a unique structured communication",
+  "kind": "reference",
+  "title": "RSZ guidance (not law): preparing the social-part withholding payment and stating its unique structured communication",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -115,6 +115,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Op het moment van de betaling stort de opdrachtgever het bedrag dat op het attest vermeld"
+    },
+    {
+      "id": "e12",
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45",
+      "passageId": "p-336c6516056c7f964822f266",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De wetgeving inzake de verplichting tot inhouding op factuur voor sociale schulden van zelfstandigen\nvoorziet geen beperking."
     }
   ],
   "actor": {
@@ -122,12 +132,12 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Prepares the social-part payment via checkinhoudingsplicht.be or BillRetainment, obtains a structured communication and states it on the payment; for the tax part, pays with the structured communication from the FOD Financiën attestation. The withheld undertaking is notified via e-Box Enterprise or by post.",
+    "text": "RSZ guidance: the payer may prepare ('U kunt ... voorbereiden') the social-part payment via checkinhoudingsplicht.be or BillRetainment, which returns a structured communication, and RSZ asks that it be stated on the payment ('Vermeld'); for the tax part, RSZ says to request an attestation from FOD Financiën and pay with the structured communication it states. The withheld undertaking is notified via e-Box Enterprise or by post.",
     "evidenceIds": ["e1", "e2", "e4", "e5"]
   },
   "conditions": [
     {
-      "text": "Each structured communication is unique to one preparation and must not be reused for several preparations.",
+      "text": "RSZ guidance: each structured communication is unique to one preparation and is not to be reused for several preparations.",
       "evidenceIds": ["e3"]
     },
     {
@@ -139,8 +149,8 @@
       "evidenceIds": ["e8", "e9"]
     },
     {
-      "text": "With an RSZ certificate limiting the withholding (invoice of EUR 7,143 or more), the principal prepares the withholding in the usual way, receives a structured communication and pays the amount on the certificate with that communication (RSZ notice, INSTRUCTION).",
-      "evidenceIds": ["e10", "e11"]
+      "text": "With an RSZ certificate limiting the withholding (invoice of EUR 7,143 or more), the principal prepares the withholding in the usual way, receives a structured communication and pays the amount on the certificate with that communication (RSZ notice, INSTRUCTION). The same notice says the legislation on withholding for self-employed social debts provides no such limitation, so the certificate does not apply to the RSVZ part.",
+      "evidenceIds": ["e10", "e11", "e12"]
     }
   ],
   "exceptions": [],
@@ -151,7 +161,8 @@
     "The undertaking subject to withholding is notified of the payment via e-Box Enterprise or by post (e4); the guidance does not say what the payer must send to the contractor.",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
     "Second-reader check 2026-12-08: the RSZ guidance quoted here sends the whole social part, including the RSVZ 15%, to RSZ's 'Retenue Sociale Inhoudingen' account; art. 53bis/2 of the royal decree of 17 July 2024 (royal-decree-2024-07-17) says the RSVZ amount is paid only by transfer to RSVZ's bank account. Law and guidance conflict; recorded in Q-e694eb3e (conflict 24). The company settles which account it uses; Flie makes no payment.",
-    "Follow-up 2026-12-10: RSZ's notice to contractors and principals and the BillRetainment test scenarios v2.1 were added (three new conditions): the communication serves automatic processing, the preparation can run with or without a prior consultation reference, and the certificate route uses the same preparation. The OpenAPI description v2.1 (`rsz-withholding-billretainment-rest-openapi-v2`, INSTRUCTION) is archived but its YAML member is not indexed, so it cannot be quoted; read directly, it describes a search for 1 to 200 enterprise identifiers and a payment preparation that takes the orderer, the contractor and invoice data (identifier, date, amount in eurocents) and returns a structured communication with the social withholding percentage. No new text says what the payer must send to the contractor, and the payee conflict for the RSVZ part (register conflict 24) is unchanged."
+    "Follow-up 2026-12-10: RSZ's notice to contractors and principals and the BillRetainment test scenarios v2.1 were added (three new conditions): the communication serves automatic processing, the preparation can run with or without a prior consultation reference, and the certificate route uses the same preparation. The OpenAPI description v2.1 (`rsz-withholding-billretainment-rest-openapi-v2`, INSTRUCTION) is archived but its YAML member is not indexed, so it cannot be quoted; read directly, it describes a search for 1 to 200 enterprise identifiers and a payment preparation that takes the orderer, the contractor and invoice data (identifier, date, amount in eurocents) and returns a structured communication with the social withholding percentage. No new text says what the payer must send to the contractor, and the payee conflict for the RSVZ part (register conflict 24) is unchanged.",
+    "LR5 improvement 2026-12-11: the record stated an optional preparation and a guidance request as the payer's obligation. Kind changed from obligation to reference and the action now says the preparation is optional ('U kunt') and the structured communication is RSZ's request (guidance). What the law requires is the payment itself, at the same time as the payment to the (sub)contractor, with the data the law lists: for the art. 30bis/30ter part, art. 23 of the royal decree of 27 December 2007 (royal-decree-2007-12-27, p-c965d1374b1549b8d5246d64) requires the transfer to RSZ's State account and names the payee's name, enterprise number and where applicable address, the words 'Art. 30bis' or '30ter', and the invoice date, reference and amount excluding VAT; for the RSVZ part, art. 53bis/2 of the general regulation (royal-decree-2024-07-17, p-b9d6773462014da9695788aa; see lk-35e6632a) requires the enterprise number, invoice date, number and amount excluding VAT and a copy of the invoice. Whether the structured communication alone satisfies these lists is not stated in the texts read; unknown. The certificate condition now notes that it does not reach the RSVZ part (e12). The tax-part sentence stays in the action as labelled guidance; it was not split."
   ],
   "secondOpinions": [
     {

@@ -1,0 +1,580 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-9e9f630a15fb6329a18a1384",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i67",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a56e4685d025708bdb07e2e0512cb0584a35e683",
+  "startedAt": "2026-12-11T06:45:54Z",
+  "completedAt": "2026-12-11T06:49:53Z",
+  "assigned": [
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-b1ae1a11-ff4a-4c4d-8955-33a9bba2dea8",
+    "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+    "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+    "lk-c262bc5d-131c-4f9a-beb4-cc456398b539",
+    "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+    "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+    "lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc",
+    "lk-f7cb73bd-ec84-418a-a547-8644c449450b",
+    "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "6281982e5d9790f8c67d5114ff631b72eadafcd0a948684bc78e2e867b46ef50",
+      "outputSha256": "c4e1e429e457a207dfdef577096655b47eae72867eef9ea39d373b509d8502e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The proposition gives the budget as 'EUR 1,800 (the King may change it)' and omits that the budget is indexed every year by law. Art. 140 of the Act of 15 May 2024 (context passage p-1deed6bd109dfc19ea25614a) inserted 'evenals het budget bepaald door of krachtens artikel 39ter, § 1,' into art. 131, second paragraph, of the Employment Contracts Act; the consolidated art. 131 (employment-contracts-act-1978) adjusts it annually to the index of conventional salaries of white-collar workers, the new amount published in the Belgian Gazette and in force on 1 January of the following year. EUR 1,800 is therefore the base amount, not necessarily the amount currently due; the FOD WASO amounts page archived as fod-waso-employment-contracts-amounts-2026-01-01 (guidance, not law) states EUR 1,840 from 1 January 2026. The 'timing' and 'limitations' statements that 'the EUR 1,800 and the other quoted rules are unchanged' read as a current amount.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "State EUR 1,800 as the statutory base amount of art. 39ter, § 1, indexed annually under art. 131, second and third paragraphs, of the Employment Contracts Act (inserted by art. 140 of the Act of 15 May 2024), with new amounts published in the Belgian Gazette and in force on 1 January of the following year; cite art. 140 (p-1deed6bd109dfc19ea25614a) and the consolidated art. 131. Record the indexed amount for 2026 as unverified: the Gazette notice is not archived, and the FOD WASO page (guidance) gives EUR 1,840 from 1 January 2026. Keep the King's power to raise or lower the amount as a separate point.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 140 of the Act of 15 May 2024 and the consolidated art. 131 of the Employment Contracts Act. Title and action now say base amount, indexed yearly; quantities split: EUR 1,800 base amount (art. 39ter, § 1) and a separate yearly-indexation entry quoting art. 131 (third-quarter index of white-collar conventional wages, Gazette publication, in force 1 January of the following year) and art. 140 with its 1 April 2025 entry into force. The current indexed amount is recorded as unknown; FOD WASO's EUR 1,840 from 1 January 2026 is mentioned in a limitation as unverified guidance only, never as the value. Review set to null.",
+          "resolutionEvidence": [
+            "p-1deed6bd109dfc19ea25614a",
+            "p-64839e5c2bc0c718cd0ff6dd",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The amount is presented as a fixed EUR 1,800 that only the King may change. Art. 140 of the Act of 15 May 2024 (passage p-1deed6bd109dfc19ea25614a, in the bundle as context) inserted the budget of art. 39ter, § 1, into art. 131, second paragraph, of the Employment Contracts Act, and the consolidated art. 131 (employment-contracts-act-1978, text updated to 15 June 2026) confirms it: every year the budget is adapted to the index of conventional wages of white-collar workers of the third quarter (new amount = base amount x new index / starting index, rounded to the euro). EUR 1,800 is therefore the base amount, not necessarily the amount applying to a dismissal in 2026. The same omission affects the title and the action ('one-off flat budget').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "State that EUR 1,800 is the base amount, annually indexed under art. 131, second paragraph, of the Employment Contracts Act (as amended by art. 140 of the Act of 15 May 2024), add evidence from p-1deed6bd109dfc19ea25614a and the consolidated art. 131, and record the current indexed amount as unknown unless an archived official source gives it. Adjust the title to 'EUR 1,800 (indexed) employability budget'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 140 of the Act of 15 May 2024 and the consolidated art. 131 of the Employment Contracts Act. Title and action now say base amount, indexed yearly; quantities split: EUR 1,800 base amount (art. 39ter, § 1) and a separate yearly-indexation entry quoting art. 131 (third-quarter index of white-collar conventional wages, Gazette publication, in force 1 January of the following year) and art. 140 with its 1 April 2025 entry into force. The current indexed amount is recorded as unknown; FOD WASO's EUR 1,840 from 1 January 2026 is mentioned in a limitation as unverified guidance only, never as the value. Review set to null.",
+          "resolutionEvidence": [
+            "p-1deed6bd109dfc19ea25614a",
+            "p-64839e5c2bc0c718cd0ff6dd",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ae8874e7bd71226e0701f79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1deed6bd109dfc19ea25614a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8edb3763b03a3aeaf9a89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8625fb7fc8534d711469c8a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feaec25a417a101fad006eb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b11c385528a7dd98e713336d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Gazette notice of the indexed art. 39ter budget amount for 2025 and 2026 (not archived; only FOD WASO guidance gives EUR 1,840 from 1 January 2026)",
+        "Royal decrees setting the request and reimbursement modalities under art. 39ter, § 3 and art. 7, § 1nonies of the decree-law of 28 December 1944 (not archived)",
+        "Consolidated besluitwet of 28 December 1944, art. 7, § 1, third paragraph, zh) and § 1nonies (reimbursement by the National Employment Office), only read as inserted by art. 141 of the Act of 15 May 2024",
+        "Royal decrees implementing art. 39ter (application modalities, any change or indexed amount of the budget)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "EUR 1,800 restated as base amount with art. 131 yearly indexation (art. 140 of the 2024 Act); current indexed amount unknown; FOD WASO EUR 1,840 noted as unverified guidance."
+    },
+    {
+      "propositionId": "lk-b1ae1a11-ff4a-4c4d-8955-33a9bba2dea8",
+      "inputSha256": "8e75e4b340d1e5e93b1e57f233b5f2f596d515c404ca00010de479baa663c841",
+      "outputSha256": "8e75e4b340d1e5e93b1e57f233b5f2f596d515c404ca00010de479baa663c841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0a435abcce8474a14871713b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae015b05e67ae1587cd732cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25bc857620e632a8490f3651",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-685753d800d434167cdc1872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9fdfc4e1925d1945ef5e028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a2d0363ae77470bf744394d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bf438201134e4bdd5e648fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef22a1323e68ee2b45c96faf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a856e865636f15bfbaa0f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d48fdc9b893a024b32ece90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d4334e48577c8559e3f01d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fb0cad2dc58da9692e1136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae364cf33bc4d22f12bb500e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 30 March 1967 on annual holidays, art. 46, 48 and 49 (calculation and deduction of departure holiday pay; not read for this check)",
+        "Royal decree of 30 March 1967, arts. 46, 48 and 49 (calculation and deduction of departure holiday pay), current consolidation",
+        "Act of 27 June 1969, art. 21 conditions referenced in § 3 (read only for the declaration duty itself)"
+      ],
+      "notes": "No open finding from either review; unchanged."
+    },
+    {
+      "propositionId": "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+      "inputSha256": "9a148d0382d760bf7ecced33f3b44199a6bd8420a548160b970977c57c578bb2",
+      "outputSha256": "9a148d0382d760bf7ecced33f3b44199a6bd8420a548160b970977c57c578bb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-671e9215b59ab1a41035326c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-130787ec50606974ba1ea198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f8b548ac55bd3d30918ff5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 implementing the Act of 27 June 1969 (term for the notification under art. 21bis; not archived here)",
+        "Royal decree of 28 November 1969 (term for the art. 21bis notification)"
+      ],
+      "notes": "No open finding from either review; unchanged."
+    },
+    {
+      "propositionId": "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+      "inputSha256": "6ebc9334bd37518e62e758d8901fe78cff1967c4ac0a4f7939148b8563e72c66",
+      "outputSha256": "9ac93800d2b330d3f15cf32f74ca6af7111b86e1bd3a7d39133c85f120e27f98",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The appeal condition refers to a decision on waiver or reduction, but the proposition does not record art. 29, second paragraph: the King sets the conditions under which the collecting body may waive or reduce the fee, provided the employer (or receiver) is not in a situation of art. 38, § 3octies, first paragraph, of the Act of 29 June 1981.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition for the waiver or reduction power and its art. 38, § 3octies exclusion, quoting the second paragraph of art. 29.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition quoting art. 29, second paragraph: the King sets the conditions for waiving or reducing the fee, unless the employer (or receiver) is in a situation of art. 38, § 3octies, first paragraph, of the Act of 29 June 1981 (not archived; stated as not read).",
+          "resolutionEvidence": ["p-35f772e8f248f90b23f82edb", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce48f8bf9c2ce0e0b4b8a437",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f772e8f248f90b23f82edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b237185ca00571803517f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424d09a327f43f5b968f6e03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 implementing the Act of 27 June 1969 (amount and conditions of the art. 29 fee; not archived here)",
+        "Royal decree of 28 November 1969 (amount and conditions of the art. 29 fee)",
+        "Act of 29 June 1981, art. 38, § 3octies"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Added the King's waiver/reduction power and its art. 38, § 3octies exclusion."
+    },
+    {
+      "propositionId": "lk-c262bc5d-131c-4f9a-beb4-cc456398b539",
+      "inputSha256": "a4b0b672b4c880e8f4926cff34e231015481b801b24a052da777f1060aad6cf0",
+      "outputSha256": "6365d4221318647c845949100f35f3faf06f943eb34edebc36dedb5d3f5e59f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] Art. 23, § 2, makes the quarterly transfer 'onder voorbehoud van het bepaalde bij § 3', and § 3 (same cited passage p-a8b14b157371f09d0516f504) provides that a part (8.75 %) of the contribution referred to in art. 17, § 2, f, 1° (the annual-holiday contribution, 14.75 %) is paid only yearly on a date set by the King, unless the King prescribes quarterly payment for all employers or for certain sectors on a proposal of the joint committees. The proposition states without reservation that contributions are transferred every three months. The annual-holiday contribution concerns blue-collar workers, so the omission bears directly on a construction employer's payment timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception quoting art. 23, § 3: the part of the annual-holiday contribution referred to in art. 17, § 2, f, 1° is paid yearly on the date set by the King, unless the King prescribes quarterly payment (for all employers after advice of the National Labour Council, or for sectors on a joint committee's proposal); qualify the timing claim with 'subject to § 3'. Note as a limitation that the percentages in art. 17 and art. 23, § 3, are historical in the consolidated text and that the current rates and payment date (art. 38 of the Act of 29 June 1981 and the implementing royal decree) were not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 23, §§ 2-3 (p-a8b14b157371f09d0516f504) and art. 17, § 2, 1°, f) (p-559b6ef63bb67b0fb5541810). Timing now says 'subject to § 3'; a new exception quotes § 3: part of the annual-holiday employer contribution for manual workers is paid only yearly on the date set by the King, unless the King prescribes quarterly payment for all employers (after NAR advice) or for certain sectors (on a joint committee's proposal). The historical percentages are flagged; the annual date and current rates (royal decree of 28 November 1969, Act of 29 June 1981) stay unknown. Review set to null.",
+          "resolutionEvidence": [
+            "p-a8b14b157371f09d0516f504",
+            "p-559b6ef63bb67b0fb5541810",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 23, § 2, makes the quarterly transfer expressly 'onder voorbehoud van het bepaalde bij § 3'. § 3 (still in the consolidated text updated to 2 July 2026) provides that part (8.75 pct.) of the annual-holiday contribution of art. 17, § 2, f), 1° (the employer contribution for manual workers, 14.75 pct.) is paid only yearly on the date set by the King, unless the King prescribes quarterly payment for all employers (after NAR advice) or for certain sectors (on a joint committee's proposal). The proposition's timing claim ('contributions are transferred to RSZ every three months') and its empty exceptions omit this derogation, which concerns exactly the blue-collar workers of a construction company. The 1977 percentages may have been changed by later rules not archived here.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception quoting art. 23, § 3: part of the annual-holiday contribution for manual workers (art. 17, § 2, f), 1°) is paid yearly on the date set by the King, unless the King prescribes quarterly payment for all employers or certain sectors; note that the current percentages and payment date come from implementing rules not verified here.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 23, §§ 2-3 (p-a8b14b157371f09d0516f504) and art. 17, § 2, 1°, f) (p-559b6ef63bb67b0fb5541810). Timing now says 'subject to § 3'; a new exception quotes § 3: part of the annual-holiday employer contribution for manual workers is paid only yearly on the date set by the King, unless the King prescribes quarterly payment for all employers (after NAR advice) or for certain sectors (on a joint committee's proposal). The historical percentages are flagged; the annual date and current rates (royal decree of 28 November 1969, Act of 29 June 1981) stay unknown. Review set to null.",
+          "resolutionEvidence": [
+            "p-a8b14b157371f09d0516f504",
+            "p-559b6ef63bb67b0fb5541810",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0d297c1dd06f51a184825ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8b14b157371f09d0516f504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc097c730202681e7bde402c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-559b6ef63bb67b0fb5541810",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 implementing the Act of 27 June 1969 (payment terms, advances and the annual payment date of the holiday contribution; not archived here)",
+        "Royal decree of 28 November 1969 (payment terms and advances)",
+        "Current annual-holiday contribution rates (art. 17 of the 1969 Act read only in its archived, partly historical wording; later global-contribution rules of the Act of 29 June 1981 not checked for this point)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Added art. 23, § 3 exception (yearly payment of part of the manual workers' annual-holiday contribution) and the § 2 reservation; date and current rates unknown."
+    },
+    {
+      "propositionId": "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+      "inputSha256": "67290935f45014c432849c40e6213bae9d27600d757b9b919e570dc7681dc39a",
+      "outputSha256": "67290935f45014c432849c40e6213bae9d27600d757b9b919e570dc7681dc39a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e6cfced2d1f894c91208feea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe024510a0909936d99ca467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e18fd24956c6c51363b5c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feac0d03323e0caa0d8c9ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 implementing the Act of 27 June 1969 (definition of apprentices and art. 2 extensions; not archived here)",
+        "Act of 24 December 2020 on association work, art. 42 (conditions of the § 4 exclusion; not read)",
+        "Royal decree of 28 November 1969 (definition of apprentices and extensions under art. 2)",
+        "Act of 24 December 2020 on association work, art. 42"
+      ],
+      "notes": "No open finding from either review; unchanged."
+    },
+    {
+      "propositionId": "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+      "inputSha256": "87e8f00be75c32adff5541daf1b897b68093d1bd87b9667eeeca531ae146ac7f",
+      "outputSha256": "57866b3e301dfa2c38741ec0810eda73abdc6a83a323153977fe4b694c3843f2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The exceptions say 'other exclusions in § 3 and § 3bis were not analysed', although both are in the cited passage: § 3 excludes non-recurring result-related benefits (Act of 21 December 2007, chapter II, i.e. the CBA 90 bonus) up to the amount in art. 38, § 3novies, of the Act of 29 June 1981, and § 3bis excludes flexi-wages, flexi holiday pay and net hospitality overtime pay. The CBA 90 bonus is relevant to construction employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "List the § 3 exclusion (non-recurring result-related benefits up to the art. 38, § 3novies amount) and the § 3bis exclusions (flexi-wage, flexi holiday pay, net hospitality overtime) with quotes from p-8376d1754d4c32ad1275def3, instead of calling them not analysed.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Replaced 'not analysed' by two exceptions quoting the cited passage: § 3 (non-recurring result-related benefits of chapter II of the Act of 21 December 2007, and the 2008 public-company scheme, excluded up to the art. 38, § 3novies amount, which stays unknown) and § 3bis (flexi-wage, flexi holiday pay, net hospitality overtime pay).",
+          "resolutionEvidence": ["p-8376d1754d4c32ad1275def3", "e5", "e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 12 April 1965 on wage protection, art. 2 (wage concept; not read for this check)",
+        "Royal decree of 28 November 1969, art. 19 (extensions and limitations of the wage concept by the King; not archived here)",
+        "Act of 12 April 1965 on wage protection, art. 2",
+        "Royal decree of 28 November 1969, art. 19 (widening and narrowing of the wage concept)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "§ 3 (CBA 90 bonus up to the art. 38, § 3novies amount) and § 3bis exclusions recorded."
+    },
+    {
+      "propositionId": "lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc",
+      "inputSha256": "6b0ca03d9f8814e7e585fd73745ef1650d501b67ebc44ac2575d6951f704a4a7",
+      "outputSha256": "6b0ca03d9f8814e7e585fd73745ef1650d501b67ebc44ac2575d6951f704a4a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No open finding from either review; unchanged."
+    },
+    {
+      "propositionId": "lk-f7cb73bd-ec84-418a-a547-8644c449450b",
+      "inputSha256": "2455f999c22ea5b223dd6651ded88964eaa55684d7d958c0977589d3fada0329",
+      "outputSha256": "2455f999c22ea5b223dd6651ded88964eaa55684d7d958c0977589d3fada0329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-35f4577aaa34a59e285a205a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1d9374d5a02c4b78b0c6158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9552b0ce95cba5d65e815e13",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No open finding from either review; unchanged."
+    },
+    {
+      "propositionId": "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b",
+      "inputSha256": "e460f5061e3a356eea04fbc4ef1d3da6131d7b4821afbab0676439dd62a7660f",
+      "outputSha256": "dc056774699e6e6d4dfbcdf295b741f130e8ecd29e084e08e322da15471d95ca",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The consolidation shows a new art. 21/2 (Act of 30 May 2026, art. 115, in force 1 January 2027): without prejudice to the quarterly art. 21 declaration, employers may transfer wage and working-time data at least monthly, by the fourteenth calendar day after the month, and this becomes mandatory for all employers from 1 January 2028; art. 29 is extended to it from that date. Art. 21 itself is unchanged, so the claim stays correct, but the proposition does not point to this related future obligation, which bears on Flie's payroll exports.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming art. 21/2 (Act of 30 May 2026, art. 115) as a separate, future monthly data-transfer obligation (optional from 1 January 2027, mandatory from 1 January 2028) to be captured in its own proposition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21/2 is archived as future law in the same consolidation (p-50a41960f35e6899e3c677ae, inserted by the Act of 30 May 2026, art. 115, in force 1 January 2027). Added a timing pointer with quotes: optional at least monthly transfer by the fourteenth day after the month from 1 January 2027, without prejudice to the art. 21 quarterly declaration, mandatory for all employers from 1 January 2028; it refers to the existing proposition lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f. Art. 21 claims unchanged.",
+          "resolutionEvidence": ["p-50a41960f35e6899e3c677ae", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The same consolidation contains art. 21/2 (future law, inserted by the Act of 30 May 2026, art. 115): from 1 January 2027 every employer may, without prejudice to the quarterly declaration of art. 21, transfer wage and working-time data at least monthly, by the 14th calendar day after the month concerned, and from 1 January 2028 this transfer is compulsory for all employers. The art. 21 claim stays correct, but a limitation pointing to this separate, imminent obligation would prevent the quarterly declaration being read as the only reporting duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation noting art. 21/2 (from 1 January 2027 optional, from 1 January 2028 compulsory monthly data transfer) as a separate obligation to be researched in its own proposition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 21/2 is archived as future law in the same consolidation (p-50a41960f35e6899e3c677ae, inserted by the Act of 30 May 2026, art. 115, in force 1 January 2027). Added a timing pointer with quotes: optional at least monthly transfer by the fourteenth day after the month from 1 January 2027, without prejudice to the art. 21 quarterly declaration, mandatory for all employers from 1 January 2028; it refers to the existing proposition lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f. Art. 21 claims unchanged.",
+          "resolutionEvidence": ["p-50a41960f35e6899e3c677ae", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31a0e28fbd07833821a9bfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e5ec0f9518e38143ae735d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cef6b972d7891dd06e51c068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50a41960f35e6899e3c677ae",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 implementing the Act of 27 June 1969 (declaration term; not archived here)",
+        "Royal decree of 28 November 1969 (term for the declaration)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Pointer to the future art. 21/2 monthly data transfer (optional 2027, mandatory 2028) added; art. 21 unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

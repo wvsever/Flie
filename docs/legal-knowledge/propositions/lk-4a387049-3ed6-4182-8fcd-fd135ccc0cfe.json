@@ -2,14 +2,14 @@
   "schemaVersion": "1.1.0",
   "id": "lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe",
   "kind": "obligation",
-  "title": "RSVZ withholding: check the direct co-contractor's enterprise number before every payment (including partial invoices) through the Check withholding obligation service; status validity",
+  "title": "RSVZ withholding: RSVZ guidance to check the direct co-contractor in the Check withholding obligation service before every payment (including partial invoices); in law (royal decree no. 38 art. 15/1, §§ 5-6) a check possibility serving the duty to withhold at payment; status validity",
   "actor": {
-    "text": "Principal, contractor or subcontractor paying an invoice for works in the sectors concerned.",
-    "evidenceIds": ["e1", "e7"]
+    "text": "Principal, contractor or subcontractor paying (part of) the price for works in the sectors concerned to its direct contractor or subcontractor.",
+    "evidenceIds": ["e12", "e14", "e1", "e7"]
   },
   "action": {
-    "text": "Before each payment, check the direct co-contractor's KBO number (or foreign identifier) in the Check withholding obligation service, which shows the percentage to withhold in the social security box (no separate status for the RSVZ part) and supplies the structured communication for the payment.",
-    "evidenceIds": ["e1", "e2", "e3", "e6", "e7"]
+    "text": "Law (royal decree no. 38 art. 15/1, §§ 5 and 6): the principal or contractor may check at any time, using the § 4 data, whether the contractor or subcontractor has social debts, so that he can meet the § 6 obligation; the § 6 obligation is to withhold 15% of the amount owed, excluding VAT, at the payment and pay it to RSVZ when, at the moment of payment, the publicly accessible database shows that the payee has social debts. The law sets no separate duty to check. RSVZ guidance (not law): before each payment, check the direct co-contractor's KBO number (or foreign identifier) in the Check withholding obligation service, which shows the percentage to withhold in the social security box (no separate status for the RSVZ part) and supplies the structured communication for the payment; this per-payment check is the practical means guidance gives for meeting the § 6 duty.",
+    "evidenceIds": ["e10", "e11", "e12", "e13", "e14", "e1", "e2", "e3", "e6", "e7"]
   },
   "conditions": [
     {
@@ -17,10 +17,15 @@
       "evidenceIds": ["e8", "e9"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Law (royal decree no. 38 art. 15/1, § 7): the article does not apply to a principal who is a natural person and has the works of § 1 carried out exclusively for private purposes.",
+      "evidenceIds": ["e15"]
+    }
+  ],
   "timing": [
     {
-      "text": "Red status is valid only at the moment of consultation; green or grey status is valid until the next monthly update (the Friday after the last Thursday of the month), adjusted without delay if the obligation ends mid-month.",
+      "text": "RSVZ guidance (not law): red status is valid only at the moment of consultation; green or grey status is valid until the next monthly update (the Friday after the last Thursday of the month), adjusted without delay if the obligation ends mid-month.",
       "evidenceIds": ["e4", "e5"]
     }
   ],
@@ -41,7 +46,9 @@
     "Cross-check 2026-12-08: news-rsvz-withholding-2026-09-28 (news.belgium.be publication of RSVZ's press release of 28 September 2026, the same text as rsvz-withholding-press-release-2026-09-28; guidance, not law) (p-e4615daee3c18eaa21b435ab) names www.checkinhoudingsplicht.be, which enterprises, principals, contractors and subcontractors can consult at any time, with three statuses: green (no withholding required), grey (enterprise outside the scope of the rules) and red (withholding on invoices required); for red the platform also gives the information needed to make the payment. Red is valid only at the moment of consultation; green and grey stay valid until the next monthly update, unless the obligation ends, when the status is adapted at once. This is RSVZ's own statement and agrees with OECCBB's account citing INASTI (oeccbb-inasti-withholding-2026-10-26 p-56a3cb671c690697c15c9fa0). royal-decree-38-1967 art. 15/1, §§ 4-6 (programme-act-2026 p-dc87e38539ba4a87762e31f5; p-a8382f1f93e77579d87b517e, p-b318df032fa7a5a808cf9e5c) sets no status validity rule, so the validity rules remain administrative practice with no archived legal basis; the press release is not a service contract.",
     "Cross-check 2026-12-08: chamber-dossier-56k1378-programme-act-2026 (Chamber procedure page, not law; p-906b1be9578167fef9fab092) records the bill as DOC 56K1378/001, filed 23 February 2026, adopted by the Chamber on 28 May 2026, the Act dated 30 May 2026 and published in the Belgian Official Gazette of 1 June 2026 (no. 119). The 11 June 2026 entry into force noted for this Act's amendments to royal decree no. 38 falls on the tenth day after that publication, so the two agree. The dossier page lists documents and dates only; it does not show the content or numbering of the articles as enacted.",
     "Note (Fable review 2026-12-08): whether any instrument sets 30 October 2026 is itself unconfirmed; the start instrument is unconfirmed rather than shown to be missing. On the archived texts art. 15/1 has been in force since 1 July 2024 (royal-decree-38-1967 p-d1fd1bc5f33efbce48d7361d); the § 6 duty arises only for a payee that the public database lists as a debtor at the time of payment (p-b318df032fa7a5a808cf9e5c); listing follows a notice and fifteen calendar days without settlement or payment plan (p-128cadafd96d426933a3f9ca); and RSVZ updates the database monthly 'chaque vendredi qui suit le dernier jeudi du mois' (inasti-withholding-fr p-69dc0b3e271b7290618c9d68; Dutch rsvz-withholding p-ce1e3209ab973ec87bfae7b9). 30 October 2026 is the Friday after the last Thursday (29 October) of October 2026, so with notices from 1 October 2026 it may simply be the first monthly publication of listed debtors, an operational date needing no deferring instrument; Liantis derives the date from those steps (liantis-rsvz-withholding p-42e1640fab4bce60885bc4d4) and OECCBB could not identify a decree (oeccbb-inasti-withholding-2026-10-26 p-9225c39e4c3c859b1bd8a4c6). The weekday match is an inference, not a text, and Liantis's 'uitgesteld' leaves open whether some decision postponed the start.",
-    "Cross-check 2026-12-09 (RSZ notice, web page and OpenAPI file, not law; rsz-withholding-contractors-clients-notice p-842ff44eb86faa0df38fb5f9, p-1d100a31c61619d1b7775d90; rsz-withholding-billretainment-webservice-page p-e98e921627d5e7089f18a3f5): RSZ itself gives the same validity rule (red valid only at consultation; green and grey carry a validity date that ends at the next monthly update, the Friday after the last Thursday), and the API returns that date only for 'noObligation' and 'notInDomain'. RSZ adds that the check 'moet worden uitgevoerd op het moment van de ondertekening van het contract en bij elke betaling van een factuur'. For the RSVZ part the law ties the duty only to the moment of payment (royal-decree-38-1967 art. 15/1, § 6); the check at signing matters for the joint liability of social-security-act-1969 art. 30bis, § 3 (debts at the conclusion of the contract), which art. 15/1 does not contain. The service accepts an enterprise number, an intra-Community VAT number or another official foreign identifier."
+    "Cross-check 2026-12-09 (RSZ notice, web page and OpenAPI file, not law; rsz-withholding-contractors-clients-notice p-842ff44eb86faa0df38fb5f9, p-1d100a31c61619d1b7775d90; rsz-withholding-billretainment-webservice-page p-e98e921627d5e7089f18a3f5): RSZ itself gives the same validity rule (red valid only at consultation; green and grey carry a validity date that ends at the next monthly update, the Friday after the last Thursday), and the API returns that date only for 'noObligation' and 'notInDomain'. RSZ adds that the check 'moet worden uitgevoerd op het moment van de ondertekening van het contract en bij elke betaling van een factuur'. For the RSVZ part the law ties the duty only to the moment of payment (royal-decree-38-1967 art. 15/1, § 6); the check at signing matters for the joint liability of social-security-act-1969 art. 30bis, § 3 (debts at the conclusion of the contract), which art. 15/1 does not contain. The service accepts an enterprise number, an intra-Community VAT number or another official foreign identifier.",
+    "LR5 improvement 2026-12-10: the action no longer presents the per-payment check as a legal duty. Royal decree no. 38 art. 15/1, § 5 only lets the principal or contractor check ('kan ... op elk moment nagaan', p-a8382f1f93e77579d87b517e); the legal duty is the § 6 withholding at payment when the public database lists the payee (p-b318df032fa7a5a808cf9e5c), now cited as e10 to e14. The 'vous devez vérifier' of INASTI (e1) and Embuild's advice (e8, e9) are labelled guidance and commentary.",
+    "LR5 improvement 2026-12-10: added the art. 15/1, § 7 exclusion of a natural-person principal having the works done exclusively for private purposes (e15, p-d12402609870d65fa559f543), and labelled the status-validity timing as RSVZ guidance, which has no archived legal basis (MINOR findings of reviews r21-a and r21-b)."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": [
@@ -138,6 +145,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Bewaar het controleresultaat bij uw factuur en het betalingsbewijs."
+    },
+    {
+      "id": "e10",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-a8382f1f93e77579d87b517e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Teneinde aan elke opdrachtgever of aannemer de mogelijkheid te geven te voldoen aan [2 de in § 6\nbedoelde verplichting]2, kan de opdrachtgever of aannemer"
+    },
+    {
+      "id": "e11",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-a8382f1f93e77579d87b517e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "op elk moment nagaan of de aannemer of onderaannemer sociale schulden heeft in de zin van dit\nartikel."
+    },
+    {
+      "id": "e12",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De opdrachtgever die voor de in § 1 vermelde werken een deel of het geheel van de prijs betaalt aan een\naannemer van wie, op het ogenblik van de betaling, werd vastgesteld,"
+    },
+    {
+      "id": "e13",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15\npct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden\nen te storten aan het Rijksinstituut voor de sociale verzekeringen der zelfstandigen"
+    },
+    {
+      "id": "e14",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-b318df032fa7a5a808cf9e5c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De aannemer die voor de in § 1 vermelde werken een deel of het geheel van de prijs betaalt aan een\nonderaannemer van wie, op het ogenblik van de betaling, werd vastgesteld,"
+    },
+    {
+      "id": "e15",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-d12402609870d65fa559f543",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 7. Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken\nuitsluitend voor privédoeleinden laat uitvoeren."
     }
   ],
   "secondOpinions": [
@@ -154,14 +221,5 @@
       "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-cross-check-of-new-texts-9-december-2026"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "2d31fc54ffd9eda59f90780a62cbe92b2d4e93fe265557a76238e5af1ad3032a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read the institute guidance and art. 15/1 of Royal Decree 38 of 1967; the claim matches the statute and applies to a company paying contractors for construction work."
-  }
+  "review": null
 }

@@ -1,0 +1,564 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6a733c2088f67d5474a96cc2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-6a73-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d99298d21577cf4b6b81312dd31f9165aa90a6da",
+  "startedAt": "2026-12-12T00:15:21Z",
+  "completedAt": "2026-12-12T00:21:01Z",
+  "assigned": [
+    "lk-4430b8ac-d39c-4b97-ba5a-d560736d9621",
+    "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb",
+    "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
+    "lk-487c535e-9dba-4308-a985-84e8373f5404",
+    "lk-499530af-8ce4-4c11-af76-f9bfe7da3360",
+    "lk-49fedd88-d46a-4c97-9070-6dd2eae2d758"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4430b8ac-d39c-4b97-ba5a-d560736d9621",
+      "inputSha256": "93199da078bfd6d09cf1767c05760f9f67801329e2d519a525ed8609ae016c84",
+      "outputSha256": "f93950eaf02a2ed4751f9fb4747b3301046e8507a97eeec86103630634c1bb95",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record joins two independently amendable obligations of the employer: the risk analysis of art. VIII.3-2 and the separate duty of art. VIII.3-3 to take organisational measures and use or provide means (in particular lifting equipment) to avoid manual handling. VIII.3-3 does not depend on the analysis; VIII.3-4 (measures when handling cannot be avoided) is what builds on the analysis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split into (a) VIII.3-2 risk analysis with the factor list and (b) VIII.3-3 duty to avoid manual handling by organisation and suitable means, linked by a reference edge.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. VIII.3-3 imposes its duty without reference to the art. VIII.3-2 analysis. Split into lk-36876e6e-132d-41ac-887d-795a2d5c9c04 (art. VIII.3-2 risk analysis) and lk-4da83996-4e8e-426b-9159-a7641f8ed458 (art. VIII.3-3 duty to avoid manual handling); no edge between them because the text gives none.",
+          "resolutionEvidence": ["p-59dfc82d5fbbaab6cd74bbd5", "p-fd93665df07f2ffa71b96c27"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Art. VIII.3-5 (same title, refers to VIII.3-2) requires the employer to establish the risk analysis and the measures of VIII.3-2 to VIII.3-4 after obtaining the advice of the competent prevention adviser, the occupational physician and the Committee. Not mentioned, not even in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or limitation citing art. VIII.3-5 (p-0b1e44420158142497a03921) on the advice to be obtained.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. VIII.3-5 advice requirement added as a quoted condition in both successors.",
+          "resolutionEvidence": ["p-0b1e44420158142497a03921"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. VIII.3-5 requires the employer to adopt the risk analysis and prevention measures of arts. VIII.3-2 to VIII.3-4 after obtaining the advice of the competent prevention adviser, the occupational physician and the Committee; this procedural step for the same risk analysis is not mentioned or linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or linked record: the risk analysis and measures are adopted after the advice of the competent prevention adviser, the prevention adviser-occupational physician and the Committee (art. VIII.3-5); training and information duties are in art. VIII.3-7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. VIII.3-5 added as a quoted condition in both successors; the risk-analysis successor points to art. VIII.3-7 (training) in lk-632bb23c-4f0c-40b1-a856-c496d55331f0.",
+          "resolutionEvidence": ["p-0b1e44420158142497a03921", "p-dbe7859c4c77943f26ecc5cf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-775b658c9ba44fef40be8e37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59dfc82d5fbbaab6cd74bbd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc01a420ea9825a64b2e4b67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93665df07f2ffa71b96c27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-044a3916da8156f99cd36d90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into two atomic successors; original keeps its text with lifecycle SPLIT and review cleared.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-36876e6e-132d-41ac-887d-795a2d5c9c04",
+        "lk-4da83996-4e8e-426b-9159-a7641f8ed458"
+      ]
+    },
+    {
+      "propositionId": "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb",
+      "inputSha256": "5af4fdbf52fef6df1d32633dbb5aaf398fa97819422fe9dc1fe7852f7a0d3c53",
+      "outputSha256": "973958259ba0c7277596ec03ee70ffdf8f3b1bcb22e4584aecd2e94a786831a5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record states that compressed-air caisson work 'is a temporary or mobile construction site'. Art. V.4-2, 4 defines caisson work as work in horizontal and vertical hyperbaric caissons 'that constitute a temporary or mobile construction site as determined in art. 2, section 1 of the royal decree of 25 January 2001'. Being a construction site is a defining condition that narrows the term, not a deeming rule that turns all caisson work into a construction site. The title repeats the inversion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Rephrase: within title 4, caisson work means work in horizontal and vertical hyperbaric caissons that form a temporary or mobile construction site within art. 2, section 1 of the royal decree of 25 January 2001; move this to a condition of the caisson definition.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in art. V.4-2, 4: 'die een tijdelijke of mobiele bouwplaats vormen' qualifies the defined term. Title and action rewritten; caisson definition now a quoted condition stating it is a defining condition, not a deeming rule.",
+          "resolutionEvidence": ["p-0c04b582ad29de4d07eb17bc"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The second exclusion compares with 'de atmosferische druk' while the hyperbaric definition uses 'plaatselijke atmosferische druk'; also diving work itself is defined (V.4-2, 3) as work with breathing apparatus under a liquid surface, which explains exclusion 1. Worth stating for precision.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Mention the diving-work definition and keep the text's wording for each pressure reference.",
+          "resolutionNote": "Diving-work definition (art. V.4-2, 3) added with a quote; exclusion now notes art. V.4-1 says 'atmosferische druk' without 'plaatselijke'.",
+          "resolutionEvidence": ["p-0c04b582ad29de4d07eb17bc", "p-f4bf29715aa989ba4ddc3dac"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. V.4-2, 4° defines compressed-air caisson work as work in horizontal and vertical hyperbaric caissons 'die een tijdelijke of mobiele bouwplaats vormen' within art. 2, para. 1 of the royal decree of 25 January 2001. Being a temporary or mobile construction site is a defining condition of caisson work under this title, not a legal consequence. The title and action turn it into a deeming rule ('caisson work is a temporary or mobile construction site'), which could wrongly trigger construction-site obligations for any caisson work and hides that caisson work outside a construction site falls outside the definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Title and action: 'compressed-air caisson work means work in horizontal or vertical hyperbaric caissons that forms a temporary or mobile construction site within art. 2, para. 1 of the royal decree of 25 January 2001'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as reviewer a f1: title and action no longer say caisson work is a construction site; the condition is part of the definition.",
+          "resolutionEvidence": ["p-0c04b582ad29de4d07eb17bc"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f2] Diving work is itself defined (art. V.4-2, 3°) as work in a hyperbaric environment by workers with breathing apparatus under a liquid surface; the exclusion in V.4-1, 2° refers to 'atmosferische druk' rather than local atmospheric pressure. Minor precision only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the definition of diving work (V.4-2, 3°) to the action.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Diving-work definition added as a quoted condition; pressure wording kept per article.",
+          "resolutionEvidence": ["p-0c04b582ad29de4d07eb17bc", "p-f4bf29715aa989ba4ddc3dac"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb5183f7320336d2c4aea9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Definition logic corrected; review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
+      "inputSha256": "c0397495018941315e50042ac561b554c279b49b7954ec2939f3fef8627f7042",
+      "outputSha256": "6a61198ffb2af91ec2fd78acf75cfdf70a1e1ab5f428daefe11da2a966a006f5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Part B says methods are used 'bij voorkeur, in de volgorde' (preferably, in the order): reference, standardised, published by occupational-hygiene bodies, in-house validated. The action states the order as an unconditional requirement ('Choose measurement methods in the order ...'), dropping 'preferably'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write: preferably, in this order, use reference methods, then standardised methods, then methods published by specialised occupational-hygiene bodies, then in-house validated methods.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified 'bij voorkeur, in de volgorde' in part B; action now says 'preferably, in this order'.",
+          "resolutionEvidence": ["p-461162a8f360ff127ab22a54"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The title cites parts B to D but part C (pump flow calibration before and checking after sampling, at least six observations, relative standard deviation at most 2.5%, before/after difference at most 5%) is not covered; the mandatory use of the listed European standards 'voor zover ze relevant zijn' and report item 11 (any additional data needed to interpret results) are also omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cover part C and the EN-standards sentence in this or a separate record, or limit the title to parts B and D and list the omissions in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "European-standards sentence and report item 11 added with quotes; title limited to parts B and D and part C noted as not covered in limitations.",
+          "resolutionEvidence": [
+            "p-461162a8f360ff127ab22a54",
+            "p-86aed881f92d52ad031b329a",
+            "p-61ba61891c816dffa450336c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] The rule on which confidence limit the inspector uses to establish an exceedance addresses a different actor (the official in charge of supervision) and is an evidential rule, not a condition of the employer's report.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Record the employer's upper-limit rule and the inspector's lower-limit rule as quantities/rules, or split the inspector rule.",
+          "resolutionNote": "Inspector rule kept as a separate condition explicitly addressed to the supervising official, not the employer.",
+          "resolutionEvidence": ["p-61ba61891c816dffa450336c"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Part B says methods are used 'bij voorkeur, in de volgorde' (preferably, in this order); the action says 'Choose measurement methods in the order', dropping the preference qualifier. Part B also lists European standards to use where relevant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "'Preferably use methods in the order reference, standardised, published by occupational-hygiene bodies, in-house validated, and the listed European standards where relevant.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Preference qualifier and European-standards sentence added.",
+          "resolutionEvidence": ["p-461162a8f360ff127ab22a54"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title cites parts B to D but part C (pump flow calibration before and checking after sampling, at least six observations, relative standard deviation at most 2.5 %, before/after difference at most 5 %) and item 11° of part D (any additional data needed to interpret the results) are not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Either cite parts B and D only, or add part C's pump calibration requirements and item 11° in a limitation or separate record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Item 11 added; part C noted as not covered; title cites parts B and D.",
+          "resolutionEvidence": ["p-86aed881f92d52ad031b329a", "p-61ba61891c816dffa450336c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d557f8372962c513911f7e82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-461162a8f360ff127ab22a54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86aed881f92d52ad031b329a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Modality fixed, coverage and actor scoping improved; review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-487c535e-9dba-4308-a985-84e8373f5404",
+      "inputSha256": "ad12611ca516d481bd25bdcf8581adb83f0fcc2fc1866d61e49cb4e4093c3dfc",
+      "outputSha256": "a6a4bd3cd7e11619a3bf0138eea8e5df57571019cd7d4ff8856d14df193503eb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. IV.5-11, section 3, second paragraph: where the configuration of the building or the work equipment does not allow the distance to be respected (no dangerous gaps between floor edges and the building), the fall risk must be prevented by protective measures, with priority to collective over personal protection. The title and action state 'no dangerous gaps' absolutely and omit this alternative.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the section 3 second-paragraph alternative as an exception with its collective-before-personal priority.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. IV.5-11, section 3, second paragraph; added as a quoted exception with collective-before-personal priority.",
+          "resolutionEvidence": ["p-a5ca6069ff4bf4ca455861f7"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Fall and falling-object protection at every level during erection, dismantling, alteration and use (section 5) is an obligation, not a condition of the others.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Move it to the action.",
+          "resolutionNote": "Section 5 protection moved into the action; conditions now empty.",
+          "resolutionEvidence": ["p-a5ca6069ff4bf4ca455861f7"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] Section 1 fourth paragraph (bearing surface firm enough to prevent deformation of supports) and section 2 first paragraph (floor dimensions, shape and position suited to work and loads) appear in the title but not in the action and have no evidence quotes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add quotes and action text for these two requirements.",
+          "resolutionNote": "Bearing-surface (section 1) and floor-dimension (section 2) requirements quoted and added to the action.",
+          "resolutionEvidence": ["p-a5ca6069ff4bf4ca455861f7"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. IV.5-11, para. 3, second subparagraph: where the configuration of the structure or the equipment does not allow the gap to be respected, the fall risk is prevented by protective measures giving priority to collective over personal protection. The record states 'no dangerous gaps' absolutely and omits this alternative. Para. 2 also requires floor dimensions, shape and position suited to the work and loads; para. 1 a base firm enough to prevent deformation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add as exception: where the configuration does not allow it, the fall risk at the gap is prevented by protective measures, collective before personal (art. IV.5-11, para. 3, second subparagraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added; section 1 and 2 requirements added.",
+          "resolutionEvidence": ["p-a5ca6069ff4bf4ca455861f7"]
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Fall and falling-object protection at every level during erection, dismantling, alteration and use is an obligation (para. 5), not a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Move it into the action.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Section 5 moved into the action.",
+          "resolutionEvidence": ["p-a5ca6069ff4bf4ca455861f7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-504b8df9f35876ab7eac7f76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5ca6069ff4bf4ca455861f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72bcc49e845ab20b290e21b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Missing alternative added; review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-499530af-8ce4-4c11-af76-f9bfe7da3360",
+      "inputSha256": "0b53ba90c6fe574d8d0eb5284030d325e030cc668059062cfa9ee9380bce9342",
+      "outputSha256": "abad40d344e9af7957328923945930c295e767320ad06b9f6b0ea952c6785611",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. I.3-43 covers violence, harassment ('pesterijen') and unwanted sexual behaviour at work; the title and action omit unwanted sexual behaviour.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Name all three: violence, harassment or unwanted sexual behaviour at work.",
+          "resolutionNote": "Unwanted sexual behaviour quoted and named in title and condition.",
+          "resolutionEvidence": ["p-1111cf0b7c6a00b9cd3dd0c9"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The first paragraph is an entitlement of the outside worker ('kan een beroep doen'), the second an obligation of the host employer; the action phrases both as the host's duty ('Let the outside worker use').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State the worker's entitlement as such and the host's duty to make useful contacts as the obligation.",
+          "resolutionNote": "Action separates the worker's entitlement ('kan een beroep doen') from the host's obligation.",
+          "resolutionEvidence": ["p-1111cf0b7c6a00b9cd3dd0c9"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The exception infers from welfare act art. 13 that art. I.3-43 does not cover temporary or mobile construction sites. Art. I.3-43 refers to chapter IV section 1 of the Act only to identify the outside-firm worker; its legal basis is the psychosocial section of the Act, art. 32bis, third paragraph (the King sets the rules for applying that section to workers of outside firms permanently present in the host's establishment). Art. 13 only disapplies the provisions of chapter IV section 1 (arts. 8-12) on construction sites; it does not by its words exclude a Code provision made under art. 32bis. The exclusion is unsupported inference recorded as an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e1"],
+          "proposedCorrection": "Delete the exception. In limitations: 'Legal basis welfare act art. 32bis, third paragraph. Whether the rule reaches outside workers on a temporary or mobile construction site is not settled by the text: art. 13 disapplies only chapter IV section 1 of the Act, and the rule requires permanent work in the host employer's establishment; unknown.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 13 of the Welfare Act only disapplies chapter IV, section 1 of the Act; art. 32bis, third paragraph empowers the King for outside workers. Exception removed; construction-site reach recorded as unknown in applicability (PARTIAL) with both quotes.",
+          "resolutionEvidence": [
+            "p-09168745a720e46dc0295782",
+            "p-6263a1c24ffb720b4dcc4962",
+            "p-1111cf0b7c6a00b9cd3dd0c9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff9a9fbbe8b5e39e7e2ad275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1111cf0b7c6a00b9cd3dd0c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-555623145705440f99c1cd7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd27312152f83e440c7424aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09168745a720e46dc0295782",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c1d31203c99b5f9b2d28e56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Unsupported exclusion turned into a stated unknown; review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-49fedd88-d46a-4c97-9070-6dd2eae2d758",
+      "inputSha256": "038365186d2402bfcd564f25041051d99d977edee7c6b50ae70972bcbb74db07",
+      "outputSha256": "4cd780f9df38bfca23eccfcc88a48511308afc453afbef1fe96215d8b7a1f4b9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Three independently amendable obligations are combined: the technical composition of every caisson (four compartments, V.4-27 first paragraph), the appointment of a chief of hyperbaric works (V.4-27 second paragraph) and the content of the hyperbaric register (V.4-29).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into caisson composition, chief appointment and register content records.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-3219439a-4409-4b6d-8eb0-b20d246a8df2 (four compartments), lk-56a6aa11-1277-41fa-962d-511ff13b28d7 (chief of hyperbaric works) and lk-491b0b6b-3004-4a59-b545-ee780133495c (register content, arts. V.4-29 and V.4-30).",
+          "resolutionEvidence": ["p-b61d926b60844c29a440bcfb", "p-986291d3ed20205c24aecedd"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] V.4-29, 1 applies 'in afwijking van artikel V.4-12, tweede lid, 5' (derogating from the general register's name-and-function item); item 3 c (information needed to treat decompression sickness) is omitted; V.4-30 adds recompression time, maximum pressure and duration of therapeutic recompression, decompression duration and oxygen circumstances when the recompression chamber was used; V.4-12 requires the register to stay on site and be kept 20 years.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the derogation, item 3 c and a link to V.4-30 and V.4-12.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Register successor adds the derogation from art. V.4-12, second paragraph, 5 (EXCEPTION_TO lk-c77298f4-be82-4a63-9147-f31f6d38ea97), item 3 c, the missing items and the art. V.4-30 entries; points to V.4-12 and V.4-28 in limitations.",
+          "resolutionEvidence": [
+            "p-986291d3ed20205c24aecedd",
+            "p-07dadfc0f13c9e86c38338d5",
+            "p-825e69065c58db1905037a48"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. V.4-29, 3° c) (all information indispensable for treating possible decompression sickness) is omitted from the register list; art. V.4-30 adds further entries when the recompression chamber is used; V.4-28 puts the work plan in the same register. The 1° list derogates from art. V.4-12, second paragraph, 5°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add 'information needed to treat decompression sickness' to the list and a limitation pointing to arts. V.4-28 and V.4-30.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Item 3 c and the art. V.4-30 entries added in the register successor; V.4-28 work plan and the V.4-12 derogation noted.",
+          "resolutionEvidence": [
+            "p-986291d3ed20205c24aecedd",
+            "p-07dadfc0f13c9e86c38338d5",
+            "p-4f9f4d430f9b852281e4f277"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34fc9c268e6e9a8268a08fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b61d926b60844c29a440bcfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f9f4d430f9b852281e4f277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986291d3ed20205c24aecedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dadfc0f13c9e86c38338d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into three atomic successors; original keeps its text with lifecycle SPLIT and review cleared.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-3219439a-4409-4b6d-8eb0-b20d246a8df2",
+        "lk-56a6aa11-1277-41fa-962d-511ff13b28d7",
+        "lk-491b0b6b-3004-4a59-b545-ee780133495c"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 70
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

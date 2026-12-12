@@ -1,0 +1,608 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-675650b7abfef936161f0e64",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-6756-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "938ba9dcd01415d4ded648e54bdc2aeb38ac36d8",
+  "startedAt": "2026-12-10T21:23:20Z",
+  "completedAt": "2026-12-10T21:30:56Z",
+  "assigned": [
+    "lk-020cdcb6-e8f2-4397-b781-e212327b8346",
+    "lk-06cf2b14-2d3a-488d-a90b-e5e403a4812d",
+    "lk-37e35779-fbdf-458a-8bb2-cbaf419c22de",
+    "lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358",
+    "lk-c7abb21f-7150-4695-b9fb-c9532d36c318",
+    "lk-d25ed986-3f29-4f31-ada0-393503b38526",
+    "lk-e05a8d09-90d8-40d6-8a68-4fd061f92747",
+    "lk-ebfe48db-89f9-4599-bfdc-b71b168c6271",
+    "lk-f1119b6b-4a30-4a2b-8e88-6d476484df42",
+    "lk-f5160b47-311e-44eb-8a47-5bdfef88eb8a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-020cdcb6-e8f2-4397-b781-e212327b8346",
+      "inputSha256": "9a59099211a3b37d6a33a28762211dc1563456238563ba814d9954ba91865bf5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e1bc45f5fb209a93cc74c21b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-515e119f883aea33f7932606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-194060ef211244798f384518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb0f785fe868cc05f65fbf28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a1176de3270a5815180f315",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a59099211a3b37d6a33a28762211dc1563456238563ba814d9954ba91865bf5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction user undertakings taking agency workers onto sites; the adopted rule is in the consolidated welfare-act-1996 art. 31octies (p-47634b600e5998c07f35c260, inserted by the Act of 8 December 2013 art. 13, in force 1 April 2014).",
+        "blind": true
+      },
+      "notes": "Bill art. 13 and memorandum entail the claim; avant-projet art. 10 (after the AVANT-PROJET heading, p-bb0f785fe868cc05f65fbf28) imposed the duties on the agency, as the condition says. Cross-checks of welfare-act-1996 art. 31octies, the title note and temporary-work-act-1987 art. 19 verified; RSZ items are correctly labelled guidance."
+    },
+    {
+      "propositionId": "lk-06cf2b14-2d3a-488d-a90b-e5e403a4812d",
+      "inputSha256": "c6f9ff248c8538857bcc6136294ca76fa18daa83d096486d86830d7b51976770",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "explanation": "The condition says the 2012 provisions 'could not be amended'. Council of State opinion 53.695 (p-2dabd2014ce67df365102a62, p-3b3a16ab485cd2381dbee298) says that arts. 31bis to 31septies were not yet inserted in the Act of 4 August 1996 and so could not be amended as such, while amending the uncommenced amending provisions of the Act of 27 December 2012 was possible in principle but discouraged; it recommended abrogating and reinserting them, not that this was legally required.",
+          "proposedCorrection": "Reword: 'The memorandum and Council of State opinion 53.695 explain that, because the King had never set the commencement date, the Welfare Act articles the 2012 Act was to insert did not yet exist there and could not be amended as such; amending the 2012 Act itself was possible in principle but discouraged, so the Council of State recommended withdrawing and reinserting the provisions.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a95a40c2e43dc170499b817a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b7c7ea84a23767bbcb13b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8238e8b71a26d3356f27f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dabd2014ce67df365102a62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5228e9a049f43158f2905aa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6301fd7b46d18a4f5bfae86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-275fb46d182d0b7d0529090a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6108f2ea032bb01b64d5eabe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b3a16ab485cd2381dbee298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e517766e9dd273a0e18554e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7970daf24bc648ebabe9042",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c6f9ff248c8538857bcc6136294ca76fa18daa83d096486d86830d7b51976770",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Legislative history of presence registration on Belgian temporary or mobile construction sites; imposes no current duty, and the welfare-act-1996 title note (p-39fcd8bccb18fe1c8f5a7e0f) confirms the withdrawal by the Act of 8 December 2013 art. 15 from 20 December 2013.",
+        "blind": true
+      },
+      "notes": "Withdrawal of arts. 2-10 and reinsertion in bill arts. 6-14 entailed; withdrawn art. 10 concerned the coordination structure (section 5), not presence registration, which the title does not exclude but the memorandum (p-c7970daf24bc648ebabe9042) states. Only a minor wording point on the Council of State's advice."
+    },
+    {
+      "propositionId": "lk-37e35779-fbdf-458a-8bb2-cbaf419c22de",
+      "inputSha256": "63dbc68a2f68136a56c2fed34c6e0ff71f203ceb7841d1a1231c7fc99a770624",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "evidenceIds": ["e10"],
+          "explanation": "Timing is empty and the limitations give only the regulation's Wallex in-force date (12 September 2015) and art. 10's date. Decree art. 52 (walloon-road-works-decree-2009 p-141e0df94b7c6c6b0fa4d4c0, as amended by the decrees of 21 December 2016 and 30 November 2017) puts arts. 12 to 25 into force on 1 April 2018, so the coordination duty the exemption relieves applies only from then; several Wallex article notes still say 1 December 2017, which art. 52 as amended overrides. The regulation's art. 1 definitions of 'zone dense', 'réseau structurant' and 'voie de circulation' (p-4cb6e6d579029b9c49049193) govern the size grounds and are not mentioned.",
+          "proposedCorrection": "Add a timing or limitation entry: 'Decree art. 12 (coordination) is in force from 1 April 2018 under art. 52 as amended (p-141e0df94b7c6c6b0fa4d4c0); the art. 3 exemption has effect only from then.' Add a limitation pointing to the art. 1 definitions of dense zone, structuring network and traffic lane (p-4cb6e6d579029b9c49049193).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b3b0a137c1d49ce64da3cef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6df060ba18508a8d30f718b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-389a2403576c4c06cd5d571e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cb6e6d579029b9c49049193",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cbd260c92c66eeb64556dff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "63dbc68a2f68136a56c2fed34c6e0ff71f203ceb7841d1a1231c7fc99a770624",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region to road and watercourse works by the persons of decree art. 8, which include anyone entitled to use the road or watercourse for works, so a Belgian construction company in that role is concerned.",
+        "blind": true
+      },
+      "notes": "Art. 3 grounds 1-4 and sub-grounds a-e reproduced correctly, as alternatives; quantities and boundaries (under 500 m, under 50 m, under 5 m2 and at most 5 m) match. Later amendment or replacement of the 2015 regulation not verifiable in the archive, as the limitation says."
+    },
+    {
+      "propositionId": "lk-66dc6d4e-4d98-4b7a-b664-e5788b94b358",
+      "inputSha256": "3f54e9928a024d66effddf6dfd9775b3749fdfcbae62903272c2607efb3be669",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e5", "e11"],
+          "explanation": "'Au plus tard le premier jour ouvrable' is rendered as 'first working day'; in Belgian usage 'jour ouvrable' normally means every day except Sundays and public holidays, so 'working day' may be read as a business day (Monday to Friday). Also, the authorisation regime of decree art. 19 that art. 4 relieves is in force only from 1 April 2018 under decree art. 52 as amended (p-141e0df94b7c6c6b0fa4d4c0), which neither the timing nor the limitations state.",
+          "proposedCorrection": "Keep the French term: 'at the latest on the first jour ouvrable (normally any day other than a Sunday or public holiday; not defined in the regulation) after the works'. Add: 'Decree arts. 12 to 25, art. 19 included, are in force from 1 April 2018 (decree art. 52 as amended, p-141e0df94b7c6c6b0fa4d4c0).'",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a60b5f46fa429bf26afa7d1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57522cf34ed07404e7695a62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab54ff10f9ee5baae002281b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f004dccb03670c2ec929bfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbf1257e00c5cbac6cddcc4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cb6e6d579029b9c49049193",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e0df94b7c6c6b0fa4d4c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "walloon-road-works-decree-2009 arts. 29 and 32 to 42 (archived but not read; the limitation already bounds this)"
+      ],
+      "attestation": {
+        "propositionSha256": "3f54e9928a024d66effddf6dfd9775b3749fdfcbae62903272c2607efb3be669",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in the Walloon Region to construction companies carrying out road or watercourse works that would otherwise need the decree's site-execution authorisation.",
+        "blind": true
+      },
+      "notes": "Art. 4 para. 1 grounds, the next-working-day information, para. 2's five-day prior information for the three listed types, and art. 5's list (29, 32, 34 to 42, art. 33 excluded) are correct. The limitation rightly bounds the reading that para. 2 works are exempt and the regulation's use of 'procédure de coordination' where decree art. 19 says 'procédure d'autorisation'."
+    },
+    {
+      "propositionId": "lk-c7abb21f-7150-4695-b9fb-c9532d36c318",
+      "inputSha256": "e3c3b1484cc7f4e1bb441664325a4555bcd60a3810937035ba24c5a6deeae517",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says later amendments and force were not checked. The archived consolidated Codex (wellbeing-at-work-code-2017 p-acca2cf99fb93fa57f759c1e, Justel text updated to 3 June 2026) has art. I.3-62 word for word as replaced by RD 12 May 2024 art. 14, in force 20 June 2024, with no later change.",
+          "proposedCorrection": "Cite wellbeing-at-work-code-2017 p-acca2cf99fb93fa57f759c1e as current-text evidence and change the limitation to 'unchanged in the consolidated Codex updated to 3 June 2026; later force not certified'.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e3"],
+          "explanation": "The second paragraph is read as two alternative exclusions (under 20 workers with the employer as prevention adviser; or disagreement). That is the natural reading of 'of ingeval'. 'Alle leden van de vakbondsafvaardiging ... niet akkoord gaan' could mean either that all members disagree or that they do not all agree; the proposition keeps the literal wording, which is acceptable. Only the Dutch text was read.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d1763f37f7b884e9b264f87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a79fe9184cbfc119db562bad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01442ca29e77657470f5e7f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acca2cf99fb93fa57f759c1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c6a6a9a148e5a38eaf032f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of RD 12 May 2024 art. 14 (not archived; only the Dutch text was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "e3c3b1484cc7f4e1bb441664325a4555bcd60a3810937035ba24c5a6deeae517",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rule for every employer without a confidential person, including Belgian construction companies that have an internal prevention service.",
+        "blind": true
+      },
+      "notes": "Actor, action, exceptions, threshold (fewer than 20) and the 20 June 2024 date are entailed. I.3-11 (hearing within ten calendar days and information on interventions) was read as context."
+    },
+    {
+      "propositionId": "lk-d25ed986-3f29-4f31-ada0-393503b38526",
+      "inputSha256": "c1193975ac848d4575e0d7410495ea0844256ff345549bdd576bf3e32c59ed20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e3"],
+          "explanation": "The 'one third of the worker representatives in the Committee' trigger presupposes a Committee. Most small construction companies have none; Welfare Act art. 52 (welfare-act-1996 p-b5b30a3430e48f925edb56d3) gives the Committee's tasks to the union delegation, and art. 53 (p-caf16be21a8675f3b111cbbd) makes workers take part directly where there is neither. How the one-third trigger works in those cases is not stated.",
+          "proposedCorrection": "Add a limitation: 'Without a Committee, the union delegation carries out its tasks (Welfare Act art. 52); with neither, workers take part directly (art. 53). How the one-third request applies then is not set out in art. I.3-4 and was not validated. A request by a member of the hierarchical line suffices in any case.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-816e19a7d111cd8fe662f3ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c119bf2613f85f5adfefef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de024a1eed39250cea4b374f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c1193975ac848d4575e0d7410495ea0844256ff345549bdd576bf3e32c59ed20",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rule binding every employer, Belgian construction companies included.",
+        "blind": true
+      },
+      "notes": "'Kan' (optional analysis) versus 'moet' when requested is correctly distinguished; actor, adviser involvement (internal, otherwise external where complexity requires) and the anonymity rules are entailed. Follow-up measures in art. I.3-5 are outside this proposition."
+    },
+    {
+      "propositionId": "lk-e05a8d09-90d8-40d6-8a68-4fd061f92747",
+      "inputSha256": "272d615caf9b57d5bbc48d09acc369882094c11ac646711acfbacb6530ea24b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5537dac534d3dd69b3d043bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c46bd367e83ac087cdcd339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b01f47a96e0ad132888118b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "272d615caf9b57d5bbc48d09acc369882094c11ac646711acfbacb6530ea24b4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Codex Book X title 1 definitions apply to every employer with night or shift work, Belgian construction companies included.",
+        "blind": true
+      },
+      "notes": "All four definitions of art. X.1-1 entailed. The follow-up was checked against labour-act-1971 art. 35 (p-d2468476d92d8240d8cc36be) and night-work-royal-decree-1998-04-16 art. 1 (p-66a0821b79e6d5ac220c1e84): both match. Art. 35 para. 2 also lists the electricians' installation and distribution subcommittee among the distribution-related sectors (with cumulative conditions not read), a point for whoever later models working-time night work."
+    },
+    {
+      "propositionId": "lk-ebfe48db-89f9-4599-bfdc-b71b168c6271",
+      "inputSha256": "e5fd8b231a7b0c926245ac8b47d259fe2d9026e2dca50fac3cee56cf833f9459",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e6"],
+          "explanation": "The title says the exception applies 'to student workers only from 18'. Art. X.3-2, 1° (p-71df9f8316b0b7b1d33e37b7) does not make its categories exclusive: a student worker aged 16 or 17 who is no longer in full-time compulsory education works under an employment contract and so may also meet category a), whose exception in art. X.3-10 para. 1 needs only age 16. Whether X.3-11 displaces X.3-10 para. 1 for such persons is an interpretation the text does not settle. Also, the Committee advice condition presupposes a Committee (see Welfare Act arts. 52 and 53).",
+          "proposedCorrection": "Replace 'only from 18' with 'from 18 under art. X.3-11', and add a limitation: 'Whether a student worker aged 16 or 17 may instead use the category a) exception of art. X.3-10 para. 1 is not settled by the text and was not validated; treat as unknown.'",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-756750023d19028d94712db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62176f84d4d93e814357c1a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa4e8f1464556d357cdbae32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71df9f8316b0b7b1d33e37b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99eee061294d1ca3cbfbc025",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-016aa41f3613553dd0a09e31",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e5fd8b231a7b0c926245ac8b47d259fe2d9026e2dca50fac3cee56cf833f9459",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rule for young workers, apprentices, trainees, pupils and student workers, who are common in Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "The conditions of each category are cumulative and are reproduced correctly, including the absence of the age and training conditions for categories b to d. X.3-8 (the ban, including annex X.3-1 points A to C) was read for context."
+    },
+    {
+      "propositionId": "lk-f1119b6b-4a30-4a2b-8e88-6d476484df42",
+      "inputSha256": "fdc539f8e8eab6b34d6ef04b752febdae460039b0e321907507b42fbe2a976f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions are empty, but the same chapter derogates from the toilet requirements. Art. III.1-46 para. 1 (p-75a904cafe8e8d0d928d838d) lets the social facilities in the employer's own home replace those of art. III.1-39, toilets included (p-35d7c8bc2703d7cb0b12bcc9), where at most five workers must use them, no specific risk of soiling, intoxication or contamination is found, the home includes or adjoins the workplace, the facilities are actually made available, the competent prevention adviser has given a favourable opinion and access is given to the adviser and the inspector. Para. 2 lets several employers using the same building share facilities. This matters for small construction firms whose office or workshop is at the owner's home, so the stated thresholds are overgeneralised for them. Art. III.1-49 para. 2 also allows washbasins in the toilets with the Committee's agreement.",
+          "proposedCorrection": "Add exceptions citing p-75a904cafe8e8d0d928d838d: (1) the employer's home facilities may replace the required toilets under the six cumulative conditions of art. III.1-46 para. 1 (at most five workers, among others); (2) employers sharing one building may set up common facilities (para. 2). Cite p-aa0e03bae59da47b0a11d80b (art. III.1-1, 2°: Book III title 1 does not apply to temporary or mobile construction sites) for the existing site-scope limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b4654d1be7d731c6e4b65c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b675885483b339dec519e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cc428d46f5d5b6b68f55d2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2baf0f771f56030dcdc825f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d7c8bc2703d7cb0b12bcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef86947d74fde23782eb21a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74c9e4f51f1a43148c6d38e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9ed949bab88deffd214006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd589482bedeace155a5b3ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 25 January 2001 annex on construction-site social facilities (named in the limitation for sites; not read for this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "fdc539f8e8eab6b34d6ef04b752febdae460039b0e321907507b42fbe2a976f4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company's own premises such as offices and workshops; art. III.1-1, 2° excludes temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Quantities (1 per 15 men and 1 per 15 women working at the same time; urinals if at least 1 WC per 25 men; 1 washbasin per 4 WCs or urinals) and separation and free access are entailed. The only blocking point is the omitted derogation of art. III.1-46."
+    },
+    {
+      "propositionId": "lk-f5160b47-311e-44eb-8a47-5bdfef88eb8a",
+      "inputSha256": "6fc93a51afa209c7aef8c3b665e7032c9d8dde695930f36fa758694e3dedcbb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-016aa41f3613553dd0a09e31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62176f84d4d93e814357c1a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f497cb7b25809e29fedae82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71df9f8316b0b7b1d33e37b7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6fc93a51afa209c7aef8c3b665e7032c9d8dde695930f36fa758694e3dedcbb1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex ban for employers of student workers, Belgian construction companies included in their undertakings and warehouses; the limitation rightly leaves open whether a construction site counts.",
+        "blind": true
+      },
+      "notes": "Ban, places, the 18+ platform or pallet truck exception (6/16 km/h unladen on flat ground) and the 16+ pedestrian pallet truck exception (6 km/h), with their cumulative conditions, are entailed; the para. 4 definitions match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6173 records, 68 edges: 0 error(s), 0 warning(s)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 39
+  }
+}

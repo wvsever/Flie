@@ -1,0 +1,584 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-57ea0a7be4b6fb1e45e598d4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n70-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "945c1191bfbd12e5d22cee69f7c1c465fbe1fba5",
+  "startedAt": "2026-12-11T07:02:34Z",
+  "completedAt": "2026-12-11T07:05:17Z",
+  "assigned": [
+    "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+    "lk-41d3e82c-e754-44c3-b43d-2d1fee09b066",
+    "lk-429928d6-6cc8-4a85-93ea-a513fdabc641",
+    "lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19",
+    "lk-569ee0e7-91c7-4100-8451-1561735bebb5",
+    "lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac",
+    "lk-5e1470a1-fe23-44cd-bae0-11b281316c46",
+    "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+    "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+    "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+      "inputSha256": "4bdedf05320ca77a69bc72ae46a81e4598364487100dc87b9451c42cd7634653",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14ab15153e444c56e1c751bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4bdedf05320ca77a69bc72ae46a81e4598364487100dc87b9451c42cd7634653",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer, including a Belgian PC 124 construction company.",
+        "blind": true
+      },
+      "notes": "Art. 6 § 1, 1° first paragraph matches the replacement wording of art. 2 of the Act of 18 May 2026 (in force 1 June 2026 under its art. 27); shift, art. 20bis and premises entries read correctly; Justel text updated to 1 June 2026. Labour Act art. 20bis is still in the archived Labour Act. No open-question entry is cited."
+    },
+    {
+      "propositionId": "lk-41d3e82c-e754-44c3-b43d-2d1fee09b066",
+      "inputSha256": "60555cd9b4895fa01e503986c37403e1ea71546f243281ad7a931dbf08e07457",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action includes tips and service charges (art. 2, first paragraph, 2°), and exception 1 includes shares and profit premiums under the Act of 22 May 2001 (art. 2, third paragraph, 2°), but no evidence quote covers either; both are in passage p-76b530951cd02bd6b9601b7e. The art. 1, third paragraph presumption that a person paid in tips is a worker is also not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e10"],
+          "proposedCorrection": "Add quotes for art. 2, first paragraph, 2° ('de fooien of het bedieningsgeld ...') and art. 2, third paragraph, 2°, and optionally record the tips presumption of art. 1, third paragraph.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bcb2e46fb15c55c31980f3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd63b65f0760819b5cfcb918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8028c64d5405b5cfab566411",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b530951cd02bd6b9601b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4f71a00949df3e8773d7344",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fc55ceb9bf0a226d98a5a442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74540d749d13c9d6b77479ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-108b51f52b5063f881e7e644",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees extending or narrowing 'wage' under Wage Protection Act art. 2 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "60555cd9b4895fa01e503986c37403e1ea71546f243281ad7a931dbf08e07457",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Wage Protection Act applies to all employers and workers, so to a Belgian construction company and its workers.",
+        "blind": true
+      },
+      "notes": "Scope, exclusions (PWA, 2018 Act services, association work) and the wage definition read correctly against arts. 1, 1bis and 2; the implementing royal decrees under art. 2 are not archived and the limitation says so. One MINOR evidence gap."
+    },
+    {
+      "propositionId": "lk-429928d6-6cc8-4a85-93ea-a513fdabc641",
+      "inputSha256": "c080f51ab3586a7d34cb2b7bf752c963aa595e5488483458cf8b8b8acc6e1c15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The royal decree of 25 June 1990 is used for the pay condition, but the limitations give no currency statement for it; its archived Justel header shows a text update only to 5 April 2017, and it refers to arts. 157 to 159 of the Programme Act of 22 December 1989, which were not read. The work-rules notice term itself is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e11"],
+          "proposedCorrection": "Add a limitation: archived Justel text of the royal decree of 25 June 1990 updated to 5 April 2017; the Programme Act provisions it refers to were not read and later changes were not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The single condition is an explanation of overtime supplements for part-time workers (royal decree of 25 June 1990), not a prerequisite of the notice obligation; it compresses arts. 2 to 5 and omits art. 1 scope (part-time workers under Labour Act ch. III, section 2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e14", "e15"],
+          "proposedCorrection": "Move the royal-decree pay consequences to a limitation or a separate proposition linked to this one.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86d8fa8137d231659fc693a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1bb1a87593573e2d7b6d4f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5dec1c1a1e79aea9adc670b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bb8e7ab4462cbbb106c9737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27bceb9f5601eacf3f7954bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f1bf01b99a5b1030f7d049",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93f2ae383ec482daeda18ef",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act of 22 December 1989, arts. 157 to 159 (not read)",
+        "PC 124 collective agreements on part-time schedule notice (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c080f51ab3586a7d34cb2b7bf752c963aa595e5488483458cf8b8b8acc6e1c15",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company employing part-time workers on a variable schedule is subject to the Work Rules Act art. 6, § 1, 1° notice term.",
+        "blind": true
+      },
+      "notes": "Seven working days and the three-day floor by generally binding CAO match the current Justel text (footnote 5, in force 20 November 2022); the Act of 18 May 2026 replaced only the first paragraph and did not touch this term. No PC 124 CAO changing the term is archived (stated). Two MINOR findings."
+    },
+    {
+      "propositionId": "lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19",
+      "inputSha256": "8af22d9116a49ef32fe27a2279128d8dd8c1b0642e3ee1d7c75e3ab3042d6929",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb9b98830cf8341554c19cd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d56a96736010119e27eedce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27c2e51343f7ce75089fcc09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9b99c42e724bb6b549b3f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8af22d9116a49ef32fe27a2279128d8dd8c1b0642e3ee1d7c75e3ab3042d6929",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 13 and 14 apply to every employer, including construction companies; art. 14 only matters where hand-to-hand payment is allowed under art. 5.",
+        "blind": true
+      },
+      "notes": "Arts. 13 and 14 read correctly, including the 'except for workers employed there' carve-out and 'unless the parties agree'; the art. 5 limit on cash payment is noted in the limitations."
+    },
+    {
+      "propositionId": "lk-569ee0e7-91c7-4100-8451-1561735bebb5",
+      "inputSha256": "8c57d9f2933c45f2cdec66da6eb5f9c164f42a368516b7589f9db4beb507ac9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3df9d7196edbf56881f4aee1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3787094b89ac0bdcc1e5c932",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-989e2e86baeb06045556e5a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees derogating under Wage Protection Act art. 6, § 4 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8c57d9f2933c45f2cdec66da6eb5f9c164f42a368516b7589f9db4beb507ac9d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 6 applies to every employer paying part of a wage in kind, including construction companies.",
+        "blind": true
+      },
+      "notes": "Caps (1/5, 2/5, 1/2), the closed list, valuation at cost or social-security flat rate, burden of proof and the § 4 derogation power match art. 6; the PC 124 board-and-lodging link is left open, which is correct."
+    },
+    {
+      "propositionId": "lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac",
+      "inputSha256": "d9bd851054d0035d1251785a471085e4b2836842eed21ff8a25bc821785aafa2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "'Most PC 124 companies without a works council follow art. 12 instead' is an empirical statement with no cited source; the legal point (art. 12 applies where there is no works council) is supported by p-a063ae74e768efe03f789929, but 'most PC 124 companies' is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword to: 'Companies without a works council follow art. 12 instead (see the separate art. 12 proposition).'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c79e3e4807ca3e0aedd08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01bfd71e158239e41c9a7a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d9bd851054d0035d1251785a471085e4b2836842eed21ff8a25bc821785aafa2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 11 applies to a construction company that has a works council; others follow art. 12.",
+        "blind": true
+      },
+      "notes": "15-30 day convening, 15-day entry into force, 75 % joint-committee majority and the lighter majority added by art. 3 of the Act of 18 May 2026 (in force 1 June 2026) match the consolidated text. One MINOR wording finding."
+    },
+    {
+      "propositionId": "lk-5e1470a1-fe23-44cd-bae0-11b281316c46",
+      "inputSha256": "b977177599d2c94538001359a8432bf360b7c6386f1fb1da518fdbeed05b2707",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d04329a96b6bf2b2952a2a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e27a51a10b6a5abb5dfa093c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-108b51f52b5063f881e7e644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90e60a778c8216a697caccd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b977177599d2c94538001359a8432bf360b7c6386f1fb1da518fdbeed05b2707",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3 binds every employer, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 3 quoted verbatim; art. 3bis correctly marked as context."
+    },
+    {
+      "propositionId": "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+      "inputSha256": "4dcdecb080cae7604f802f238b3a645d8db3eda94f79a47186da312eaf2d7523",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27c2e51343f7ce75089fcc09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb9b98830cf8341554c19cd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4dcdecb080cae7604f802f238b3a645d8db3eda94f79a47186da312eaf2d7523",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 11 binds every employer when employment ends, including construction companies.",
+        "blind": true
+      },
+      "notes": "Deadline, post/bank payment on request without charges and the art. 12 receipt rule read correctly; the commercial-representatives reservation is omitted but irrelevant to construction workers."
+    },
+    {
+      "propositionId": "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+      "inputSha256": "a24cff6a27a866d42dbc7357dca106c01f2f7f58a550bbc65e3335fe347be87a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75a485429338605511a09961",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a410b15810918ced20ab331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23edd388901c431da9d016f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b225a83c3dc96caba21ac85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a24cff6a27a866d42dbc7357dca106c01f2f7f58a550bbc65e3335fe347be87a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer that applies Labour Act art. 26bis averaging is subject to art. 9bis.",
+        "blind": true
+      },
+      "notes": "Checked the cross-reference against the archived Labour Act (Justel update 1 June 2026): art. 26bis § 3, fourth paragraph still holds the rule that recovery rest is no longer granted after six months, so the art. 9bis cross-reference remains coherent; art. 29 overtime premium paid on art. 9 dates is correct."
+    },
+    {
+      "propositionId": "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+      "inputSha256": "054075ad82411335cb437aa13725304b4023cfb74787680cacdeab2614d484bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae8df0f967e47c7af5eac72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4815a8e7abd01dc64bde7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7666f49430ee2ba2d624a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "054075ad82411335cb437aa13725304b4023cfb74787680cacdeab2614d484bc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A private construction employer whose work rules provide for fines is subject to arts. 18 and 19 and to Wage Protection Act art. 23.",
+        "blind": true
+      },
+      "notes": "Per-day cap of one fifth of daily wage, use for workers' benefit after works-council consultation, art. 19bis public-service carve-out and the separate art. 23 cap with its fraud/voluntary-departure exception all match the texts; 'dagloon' undefined is correctly left open."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

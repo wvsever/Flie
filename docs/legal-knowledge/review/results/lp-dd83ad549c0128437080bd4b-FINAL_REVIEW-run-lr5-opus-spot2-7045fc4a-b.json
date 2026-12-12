@@ -1,0 +1,992 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dd83ad549c0128437080bd4b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-7045fc4a-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:08:08Z",
+  "completedAt": "2026-12-11T22:14:22Z",
+  "assigned": [
+    "lk-0bf95f62-8143-420e-9109-e76652bd6e80",
+    "lk-1470f954-a9f0-41e7-ba7e-e424ba4921f6",
+    "lk-1983b488-67dc-458e-af80-61a4e74a59df",
+    "lk-29269499-1037-493c-b75c-c7bc59e7001d",
+    "lk-30cb5482-0dde-44c4-8039-0b2ab66c28fa",
+    "lk-45a78abf-ab69-40f4-be77-e9fc063eab9c",
+    "lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0",
+    "lk-9cf39851-dd75-45ad-a20b-92193a11f351",
+    "lk-b2ec4db5-1649-4324-9a09-32f7a34e9f88",
+    "lk-cdf16042-0bae-485c-9609-f7a238c273ed",
+    "lk-de295ba2-36d2-4202-ab97-a43c50bc7f52",
+    "lk-ec04a31e-7bfc-435a-895a-9afa1c95cc1c",
+    "lk-f32cc4e9-5fef-489f-9931-1da7e29b12db",
+    "lk-fe4d8919-8ee5-46cf-829b-7e29a02ff86d",
+    "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bf95f62-8143-420e-9109-e76652bd6e80",
+      "inputSha256": "542e67b6e2e7086e468a69e583ba30572747de985c3a098b50bd5caa390790cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 1 of 123026/CO/124 (and the 2011 agreement) limits the rule to manual workers (ouvriers/arbeiders under a manual-worker contract, art. 2 of the Act of 3 July 1978); the actor says 'a worker', which reads wider than the operative scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say 'PC 124 employer of a manual worker (arbeider, art. 1 of 123026/CO/124)'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "'Current indexed amounts are not archived here' is stale: the FPS Employment minimum-wage page for PC 124 (pc124-minimum-wages-2026, passage p-df83450e35479e764bf6ae6f, guidance) lists lodging EUR 16.9503 and board EUR 35.4838 per day.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Replace with a pointer to the guidance page's indexed amounts (instruction, not law; not recomputed from Statbel indices).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cebd4326e27a88f31b4785d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24a1683fb97071a42659221f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "542e67b6e2e7086e468a69e583ba30572747de985c3a098b50bd5caa390790cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 31-32 (2011) and arts. 4-5 of 123026/CO/124 read in the Gazette annex; art. 8 replacement of chapter XVI and art. 32 of the 1968 Act (publication 29 April 2015, so 1 July 2014 within one year) confirmed. Base amounts and index 100.355 match art. 5."
+    },
+    {
+      "propositionId": "lk-1470f954-a9f0-41e7-ba7e-e424ba4921f6",
+      "inputSha256": "398fd144338bc4ae1408805631540b2459f29f134760981776ae8336128dafd1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84e7a997708db3c0f5b5373e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05dd64ab29af16815a973541",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4541c1598ca6038525bb5fe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4fabfbe5608ffb3d3521b58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67ac9282e9a8a8bfb5e90464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0a17ac7c210afae74db9eb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4224c4b9f32f64da8442746c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "398fd144338bc4ae1408805631540b2459f29f134760981776ae8336128dafd1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124. The allowance is charged to Constructiv; the employer is not the payer.",
+        "blind": true
+      },
+      "notes": "Notice entry and agreement 199087 text read (arts. 1-17). Conditions, amount, payment timing, arts. 4/5 later start, arts. 10, 12, 13, 14 match the text. Binding status unknown and stated."
+    },
+    {
+      "propositionId": "lk-1983b488-67dc-458e-af80-61a4e74a59df",
+      "inputSha256": "3234820be073fb4ebabb721b48440d2470652161f29f25345e94f07572c570c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1aea246f83e2481c787390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83cc8f26ed3a0eb4a76c103f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3234820be073fb4ebabb721b48440d2470652161f29f25345e94f07572c570c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "2023 and 2026 replacements of art. 6 of 156421 read; art. 6 of 198496 (art. 4 from 1 October 2026) confirmed; CAO 164 art. 6 (EUR 0.145 base, EUR 0.27 for 2023) checked in nar-cao-164-bicycle; art. 26 count from the 1 April 2026 notice is correct."
+    },
+    {
+      "propositionId": "lk-29269499-1037-493c-b75c-c7bc59e7001d",
+      "inputSha256": "0f817c215ec23f6101f879535afd7a895e133c93b3ad14e01f69482ab495f526",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e72824f537129fe39b9fc29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b396287e57d17a4bd18b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-153ebf54326a9a1a58166e7b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0f817c215ec23f6101f879535afd7a895e133c93b3ad14e01f69482ab495f526",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124. Only establishment units in the Brussels-Capital Region are concerned.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 3, 4 and 5 of 200903/CO/124 read; deadlines (by 1 December; before 15 December with posting) match both languages; the absence of a default in art. 5, unlike art. 4, is correctly kept as unknown."
+    },
+    {
+      "propositionId": "lk-30cb5482-0dde-44c4-8039-0b2ab66c28fa",
+      "inputSha256": "18532a08ee15397166406deab444ceb4d422e24f22b1dadb37b75112eacd83b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-43ea2a4498700484299dfdf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-070263b7ddaf80b02f649dce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e80f050e6ad9a880abbbc8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede5a0255c31b9a7998f1d27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1947da78afec2c870728e14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e7594336ed309f25dd010b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28af610c7b3ce185411d1c60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60a9023b1c6a9e53ba90be9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dbb14e86194f571c99da733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e269330f656a9aa3a3456a4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97d87831ac965dcc3634b940",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b78b49996861d63907eb1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03e4b22bcc9d54648c854b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4bb5229775520e720cd4d5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "18532a08ee15397166406deab444ceb4d422e24f22b1dadb37b75112eacd83b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124. Students and flexi-job workers are excluded from the 2026 agreement's scope.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 3, 4, 6, 17-21 and erratum of 199088 read; EUR 1.50 employer share (arts. 4 and 6) and EUR 1.00 offset (art. 20) confirmed; 2023 agreement and its binding decree, arts. 19, 23, 26, 31, 33 of the 1968 Act read. The binding-force reasoning (established under art. 19, unknown for other employers) is sound and correctly bounded."
+    },
+    {
+      "propositionId": "lk-45a78abf-ab69-40f4-be77-e9fc063eab9c",
+      "inputSha256": "b3d32d840841181630c543802bc4b01b1c2afa60f20f44521a2b4b281d937f3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3874b65e820b4486bed8247a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b3d32d840841181630c543802bc4b01b1c2afa60f20f44521a2b4b281d937f3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 34 (2011) and art. 7 of 123026/CO/124 read in both languages; the NL/FR difference ('verlaat' vs 'quitte volontairement') is real and recorded in row 66 of Q-e694eb3e as documentation only; dates via art. 32 confirmed."
+    },
+    {
+      "propositionId": "lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0",
+      "inputSha256": "83dd93ec6bdfa1801dc95e15b6a85e70209e9ead85051e196cb77c169b820e08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83dd93ec6bdfa1801dc95e15b6a85e70209e9ead85051e196cb77c169b820e08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124. It concerns undertakings that deliver building materials on Saturday.",
+        "blind": true
+      },
+      "notes": "Art. 5 of 181723 (2023), art. 54 as replaced by 96322 (2009) and the 2005 wording read; ready-mix exclusion, category II minimum and in-force date 1 July 2023 confirmed; binding decree reported only by guidance, correctly left unverified. Context: art. 4, 2° and art. 5 of the Construction Works Act 1960 (construction-works-act-1960) frame the Saturday ban; not needed for this CAO-level claim."
+    },
+    {
+      "propositionId": "lk-9cf39851-dd75-45ad-a20b-92193a11f351",
+      "inputSha256": "954aaae1dab3cedc173b3ee5a753ca5692c8d79658de88553a41524daa2f1b51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f05d945692af1c368dbca72d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f82e345e1b904a316887d7eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eac5af87b072bbd76189866",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-559ea82fb4991c1eda4dda4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-075400cfd85e849c087911a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-129446ddbf8be24ffa04c06a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ccec3880456e06204156cf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "954aaae1dab3cedc173b3ee5a753ca5692c8d79658de88553a41524daa2f1b51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Page amounts match the archived page; art. 4 of the wage-scale agreement (2015 annex) fixes I-IV and IA/IIA only, and arts. 13-14 of the worker-categories agreement set at least 20%/10%, so the page's IV-based team-leader and foreman rows (24.790, 27.003) are indeed below 24.817/27.073; student rule from art. 4 of 2026 binding decree confirmed."
+    },
+    {
+      "propositionId": "lk-b2ec4db5-1649-4324-9a09-32f7a34e9f88",
+      "inputSha256": "6d201f30f691609e02deaf6de2544941325d7c3deddc5df2a18c15e8e6cfae27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-948013620fc8ef188e242203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2109e81955699d9c951b60e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f766f064a00ed0a02fd4ad1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d69724943f608b0c938a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1704ad5484a9f18c80b6c444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6ec5df21883f33f8b677d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a93bbef6228a10cf6903ad8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a701f8e812e1ea890d1b5ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b770df28f2cecafbb0ed788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f439d28bc7cbd10352b8cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8b019ec8bb31274bada1a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-559ea82fb4991c1eda4dda4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-801aaba49d1d31ea97643de5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6d201f30f691609e02deaf6de2544941325d7c3deddc5df2a18c15e8e6cfae27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124. Only dredging, dump and ready-mix concrete plant workers are concerned.",
+        "blind": true
+      },
+      "notes": "Art. 3 (2011 and 2015 wage-scale annex), the replacement clauses and the dredging/ready-mix decrees read; 199091 meal allowance EUR 6.00/3.25 and 6.50/3.75 confirmed. Identification of the supplementary agreements is correctly labelled as the reader's. Note: the dredging decree was published on 5 August 2014, so under art. 32 its binding effect cannot start before 5 August 2013 (agreement start 1 August 2013); historical, no claim states otherwise."
+    },
+    {
+      "propositionId": "lk-cdf16042-0bae-485c-9609-f7a238c273ed",
+      "inputSha256": "270a43c646e2bf91ff502d81a02802cd58a9290eb6c0478fb216130f53934766",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f05d945692af1c368dbca72d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ef5530aac2a40f14c624623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f417fa8d68d52dfbec6b85a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fddad3cf716c63b397b7017a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f766f064a00ed0a02fd4ad1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2109e81955699d9c951b60e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d69724943f608b0c938a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-637b9f57f2678e79518c7936",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7221b6ba3eed084566aa24e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1add0623ade89446129103a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a7e0cfa6edf5cddeb1b90b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de596aa1e535c9f47289e1d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cccc1acf11550cebf4167fb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1704ad5484a9f18c80b6c444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-559ea82fb4991c1eda4dda4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "270a43c646e2bf91ff502d81a02802cd58a9290eb6c0478fb216130f53934766",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124. Only dredging and ready-mix concrete workers are concerned.",
+        "blind": true
+      },
+      "notes": "Page metadata, dredging agreement (deposited and Gazette, NL and FR) and art. 3 carve-out read; category III/IV difference for the second engineer confirmed and kept as documentation only; the action no longer claims the general minimums are displaced."
+    },
+    {
+      "propositionId": "lk-de295ba2-36d2-4202-ab97-a43c50bc7f52",
+      "inputSha256": "e246fba87c3598aa39321c8247cfc8c50c7e0b559f79e13813a86cd13a7986f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1": "7f0e0520db6d6f2aaea2e2dfbb6010cd08c9a2f82f707ba890e516828a10ebb6"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e246fba87c3598aa39321c8247cfc8c50c7e0b559f79e13813a86cd13a7986f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 35/6/8 binds any principal, including a construction company, that engages a removals contractor listed in the wage-debt database; it does not govern construction work itself.",
+        "blind": true
+      },
+      "notes": "Art. 152 (art. 35/6/8) read in the Act and the consolidated Wage Protection Act; art. 152 sits in section 5 of chapter 11, so the royal decree of 7 January 2025 (sections 2-4 and art. 178) does not cover it and art. 179's latest date 1 July 2025 applies, matching the Justel footnote. The 50% branch's dependence on art. 30quinquies (chapter 12, latest 1 January 2027) is correctly stated."
+    },
+    {
+      "propositionId": "lk-ec04a31e-7bfc-435a-895a-9afa1c95cc1c",
+      "inputSha256": "64edeb9cd3475c5439bfb9a1e251c1e7dc756e2afe738b8b4b12833bd7e236b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-41b446d05349fe404d59b5d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9314f53589aeb32f3931dde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-541d74391833e1f1e27a5fac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9b4d8616997908cff4aecb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf6bacf9d2b81d5c8cbabc7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e4aa98d8a98db856e7a15cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1704ad5484a9f18c80b6c444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a93bbef6228a10cf6903ad8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b770df28f2cecafbb0ed788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a701f8e812e1ea890d1b5ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5acc2e6829642847142b06f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e912e9fa29063c71aaeaa0eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67d96507cd12dc7b40c24541",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd76cd7cb0360c900aedb733",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "64edeb9cd3475c5439bfb9a1e251c1e7dc756e2afe738b8b4b12833bd7e236b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124. Only undertakings producing and/or supplying ready-mixed concrete are concerned.",
+        "blind": true
+      },
+      "notes": "Art. 3 §§ 1-3 as replaced by 96323 read in the 2010 Gazette annex; start 6-9 a.m., work-rules notification, 8-hour day with other plant tasks and five-day spread confirmed; art. 32 dates (3 July 2007 for 80435, 1 October 2009 for 96323) correct."
+    },
+    {
+      "propositionId": "lk-f32cc4e9-5fef-489f-9931-1da7e29b12db",
+      "inputSha256": "7085c08012ff6fea02344779b914d81eb07a0277c239b319c06053dcd4da1b4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b9219f38e369a079b7d443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad80bbaaa8d9f9541bf86455",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7085c08012ff6fea02344779b914d81eb07a0277c239b319c06053dcd4da1b4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124. The agreement is expired (2009-2010) and the record is historical only.",
+        "blind": true
+      },
+      "notes": "Art. 15 read in full, including the index adjustments inside the add-on rule; arts. 32-33 reasoning on the 2012 decree for a 2009-2010 agreement is sound and correctly left open."
+    },
+    {
+      "propositionId": "lk-fe4d8919-8ee5-46cf-829b-7e29a02ff86d",
+      "inputSha256": "b191695bffb9c91df99c39c1485af48549cbc080f84cdcfd6337b68ba73a694f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The overtime threshold (10 hours a day or 1,752 hours) rests only on the posting sheet (e8, guidance), although the binding text is archived: art. 5 of 80435 in the Gazette annex of the royal decree of 18 May 2008 (passage p-a1516090cb1ffaaf7fba0390) says the same.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Cite art. 5 of 80435 from p-a1516090cb1ffaaf7fba0390 as evidence for the quantity.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 4bis § 2 says the rest days are granted during the 12-month period as soon as days of bad weather or economic lack of work occur that would otherwise justify temporary unemployment; the condition gives only the 1-per-8-hours rate, and the trigger appears only in a limitation note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e31"],
+          "proposedCorrection": "Add to the first condition that the rest days are granted on bad-weather days or in periods of lack of work that would otherwise have justified temporary unemployment (art. 4bis § 2).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e88ca8b9108ecb41a68007ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826a3ddff4badd39074a973e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51bf59dda4d2799b79e95c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c76f2de85f22a2a95fbd7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b770df28f2cecafbb0ed788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a701f8e812e1ea890d1b5ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5acc2e6829642847142b06f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f3cfc57f909cb76c372e81e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207049a491c4d0ee30d27243",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e4aa98d8a98db856e7a15cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7106f84ffa33bb2975393248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af79276fca6ec5c6abe54c5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd76cd7cb0360c900aedb733",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b191695bffb9c91df99c39c1485af48549cbc080f84cdcfd6337b68ba73a694f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The instrument applies to employers within Joint Committee 124 (construction) and the manual workers they employ, which covers a Belgian construction company in PC 124. Only undertakings producing and/or supplying ready-mixed concrete are concerned.",
+        "blind": true
+      },
+      "notes": "Arts. 4, 4bis §§ 1-4 and 7 § 5 (96323, 2010 annex) and arts. 5, 7, 8 of 80435 (2008 annex) read; 10 hours, 40-hour average, 24-hour pot, 6-hour minimum, no negative balance, 11-hour rest and 1,752-hour overtime threshold confirmed."
+    },
+    {
+      "propositionId": "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae",
+      "inputSha256": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a31bbc9bbc5890e622724305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f83570e48e24519b97fc0c0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-381bc7d030a8c47e3746ed9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f47bc3fc09a20bb78d27ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d98034bd3bfb7678527945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39a3c8128c903413f00bfe78",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d": "93b1e9e2882ea9cdb5a5f2ef21cfcab9faa42c19bec8b3186745be87b4417171"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 21 binds any user, including a construction company in PC 124, and the agencies placing workers with it; the PC 124 and CAO 108 art. 11 conditions apply to construction users.",
+        "blind": true
+      },
+      "notes": "Art. 21 read in the consolidated Act; Social Penal Code art. 176 §§ 2 and 3 (level 2, fine per worker) confirmed; PC 124 agreement art. 3 (three cases) and CAO 108 arts. 7 § 4, 10 § 1, 11 §§ 1-2 and 19 read and correctly summarised."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.0,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 58
+  }
+}

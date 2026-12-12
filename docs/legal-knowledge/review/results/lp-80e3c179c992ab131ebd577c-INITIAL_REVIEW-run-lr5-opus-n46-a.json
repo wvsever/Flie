@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-80e3c179c992ab131ebd577c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n46-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "31e39fd5e30ff315721916bd8cc427156d68001f",
+  "startedAt": "2026-12-11T04:19:14Z",
+  "completedAt": "2026-12-11T04:21:47Z",
+  "assigned": [
+    "lk-7e43de17-2561-432b-b438-a77f016a5a3d",
+    "lk-88086299-df3e-4dad-bac4-7b5dd048826b",
+    "lk-980b24a1-2a8e-4202-8cee-cfe65f348610",
+    "lk-ab74e578-43fc-44f6-b51e-9255bb0d2cf7",
+    "lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53",
+    "lk-b426181c-df27-4fe4-ab00-f89406c6d538",
+    "lk-c31dec2d-91cf-478a-9747-2b3d679f0e55",
+    "lk-e15ee799-de6a-4478-8180-d32db1a8cf9e",
+    "lk-e79dfb09-4500-4353-9a5f-ac5a85a125a4",
+    "lk-f9b11850-9934-406e-999a-b3d6aba92c56"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7e43de17-2561-432b-b438-a77f016a5a3d",
+      "inputSha256": "467bb7d2cca5d1decbe74e52e87dcd89521b82fe02500741f996b06d02658af2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 33 § 1 (costs borne by the company, normal pay under art. 37) is a consequence of digital training, not a prerequisite for sector support. Under art. 33 § 2, the further conditions of the same chapter also limit support: art. 28 (2-hour minimum), art. 30 §§ 1 and 3 and art. 31 (attendance attested through Checkin@Learning). The proposition does not mention these.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the art. 33 § 1 text to a limitation or context note. Add a limitation that art. 33 § 2 makes all conditions of the chapter (arts. 27-32, including the 2-hour minimum and Checkin@Learning attestation) cumulative for the art. 38-39 interventions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fb7d284a495a802198491a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eef3771984463551c03ab672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69fe3e9e0e4319bac229fec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e4ca40d36f39d802880912a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ebe6be4272acfa6802767ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb4f4878b6e00b444138bc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17881dc80a0a02a7e6d4c7a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06f7b443cc2fdffdc8cd18b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53ed9a995914087194b61d69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "467bb7d2cca5d1decbe74e52e87dcd89521b82fe02500741f996b06d02658af2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Arts. 29, 30 § 2 and 32 match the Dutch and French text; art. 40 § 1 structural recognition checked. Extension 198497/CO/124 (RD 27 Aug 2026, read) only replaces art. 82 § 1 and adds art. 42/1, so the cited articles are unchanged and run to 31 Dec 2026. No open-question entry cited."
+    },
+    {
+      "propositionId": "lk-88086299-df3e-4dad-bac4-7b5dd048826b",
+      "inputSha256": "eb82ac5473195a8f0c561b67abd301fc914bcca2a988fc6cde576749a0b367f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the separate premium agreement of art. 62 § 1 cannot be identified and was not read. The repository archives the PC 124 agreement of 26 June 2023 on the training premium (181720/CO/124, source pc124-cao-2023-06-26-training-premium; Saturday and evening training premiums, extended to 31 Dec 2026 by art. 6 of 198497/CO/124). It is the likely counterpart, though art. 62 § 1 does not name it. The timing claim also cites only the original 31 Dec 2024 end date (e9) as evidence, not the extension text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Name 181720/CO/124 as the probable art. 62 § 1 agreement and record that the identification is an inference. Add evidence from pc124-training-extension-cao-2026-02-05-binding-2026-08-27 p-2c100c88cccbc40878edc7d1 for the extension to 31 December 2026.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44f849a4699c3a027341e84f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8753e065b64a9ad6903795aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e341f6ed237686f61fb2bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0cf04c5a4c5e83d7d9be0f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7fc84102933a3948a1111c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35714797f77995720b5c52e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1674c477262a19cf2ed8a9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d57322cd80af73a590db0f59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-555e421c80be5b00d277b00b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1d1d62079cd7d9b69906056",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-780f33dd47da25458de9aefa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "eb82ac5473195a8f0c561b67abd301fc914bcca2a988fc6cde576749a0b367f3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Art. 62 § 3 and arts. 38-39 read; non-cumulation correctly stated. Extension chain to 31 Dec 2026 verified in RD of 27 Aug 2026 (arts. 4-10)."
+    },
+    {
+      "propositionId": "lk-980b24a1-2a8e-4202-8cee-cfe65f348610",
+      "inputSha256": "5912a496c39f5d650008e59cccd300d19dc0696d861798f0c9775a70aee4e7b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3550d1190688d5db423e9fb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4e8b006b9176edf44b0bbd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40f80d4047e43b653c037575",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a3b4cb9c00da0c05eb9edbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e70c505d1ebf27a9aeb4366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56375bf9e2c1c74657e012ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5912a496c39f5d650008e59cccd300d19dc0696d861798f0c9775a70aee4e7b7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Art. 48 §§ 1-2 and the registry erratum ('meer dan zes weken') verified. The trajectory applies only with the parties' agreement (art. 45); the actor wording 'in a master-mentor trajectory' covers this."
+    },
+    {
+      "propositionId": "lk-ab74e578-43fc-44f6-b51e-9255bb0d2cf7",
+      "inputSha256": "6220d0d9ddeccd09e6c0aca5f0d58a86a2499d5e178f9ed86f64438dc21738e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3f45edcd44a48d541398ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9409f33cbe076d65b62b5ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d87d4aada5ae01d33d9bd49d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d31e7c07ee34d06eeeadc61c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6220d0d9ddeccd09e6c0aca5f0d58a86a2499d5e178f9ed86f64438dc21738e7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Art. 54 §§ 1-2 (3 practical, 9 theoretical, simultaneously) and art. 53 verified."
+    },
+    {
+      "propositionId": "lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53",
+      "inputSha256": "aed474cb485767c5179dcf14a30139aebee1993498f80310fba2af956d30c8d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-667fd16a1864ca87c06e47f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3ccc7cfe269fd3ef564b407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a359b4496003d383c565090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407bcc81d3453d91aa373f0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5b15597b801928e62f343a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)",
+        "Regional paid-educational-leave / training-leave legislation (Flemish, Walloon, Brussels) on minimum duration and wage-cost interventions"
+      ],
+      "attestation": {
+        "propositionSha256": "aed474cb485767c5179dcf14a30139aebee1993498f80310fba2af956d30c8d6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Art. 39 §§ 3-4 and the art. 38 § 2 reference period verified. Regionalised paid-educational-leave/training-leave rules are not read; the limitation states this, and the formula ambiguity is disclosed."
+    },
+    {
+      "propositionId": "lk-b426181c-df27-4fe4-ab00-f89406c6d538",
+      "inputSha256": "7cde1f9591d1104af3df2ca07f8eff029646c5199489939205aae455e804626f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-177ed527e5742e84cee5e772",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e088715bef206eaaddba10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e87364401f58e911993b397b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fb7d284a495a802198491a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eef3771984463551c03ab672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7cde1f9591d1104af3df2ca07f8eff029646c5199489939205aae455e804626f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Arts. 27-28 and art. 20 § 2 (4-hour minimum, 140-hour maximum) verified; 20-participant cap correct."
+    },
+    {
+      "propositionId": "lk-c31dec2d-91cf-478a-9747-2b3d679f0e55",
+      "inputSha256": "13a7a6cd47fb25f2a5f75978b40515a5028c537ba6f30a06c508804c0b291d94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c7b8a0ff32d6c0975115112",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe705578bd3ff753e5f654f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5681b932c8176face94b4ec8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3550d1190688d5db423e9fb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "13a7a6cd47fb25f2a5f75978b40515a5028c537ba6f30a06c508804c0b291d94",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Art. 47 §§ 1-2 verified, including both cases in which the employer may act as mentor."
+    },
+    {
+      "propositionId": "lk-e15ee799-de6a-4478-8180-d32db1a8cf9e",
+      "inputSha256": "7195c52dd2e0c736ced6b686f730929c3cca2f22dc310ea0ad305207661b1004",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c7b8a0ff32d6c0975115112",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe705578bd3ff753e5f654f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5681b932c8176face94b4ec8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78a71a83cdbefd7dd0a3fb1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1f6ab38ed1a1124151de6cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d87d4aada5ae01d33d9bd49d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d31e7c07ee34d06eeeadc61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a293d3b0c9d6abdd33584d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7195c52dd2e0c736ced6b686f730929c3cca2f22dc310ea0ad305207661b1004",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Art. 54 § 3, art. 46 §§ 1-2 (12 months, at least 80 hours) verified; passage label mismatch is disclosed."
+    },
+    {
+      "propositionId": "lk-e79dfb09-4500-4353-9a5f-ac5a85a125a4",
+      "inputSha256": "a49f275864407f1b514fe381a8d50d98b55a8537a57ae77b3c39345b84de2f8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d87d4aada5ae01d33d9bd49d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d31e7c07ee34d06eeeadc61c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a293d3b0c9d6abdd33584d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c4916a697ae1524159d220e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf8d2a2b908a6fecc3002d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5548ed66abf404f0b8428dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43ad716e96479a11d93bdd36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bf6ce8ecb5e36c7e7c84d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a49f275864407f1b514fe381a8d50d98b55a8537a57ae77b3c39345b84de2f8d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Art. 55 and risk-groups art. 27 verified. Extension 195667/CO/124 (RD 23 Jan 2026) replaces only art. 34 first paragraph. Art. 32 of the 1968 Act (retroactivity capped at one year before publication) is quoted correctly. Constructiv's web page and annual report are treated as guidance, not law."
+    },
+    {
+      "propositionId": "lk-f9b11850-9934-406e-999a-b3d6aba92c56",
+      "inputSha256": "a59cf59da610869270f0d1bb4fa0ff9198b7961436b0387d2926a6d9f8e30013",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ebe6be4272acfa6802767ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb4f4878b6e00b444138bc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17881dc80a0a02a7e6d4c7a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dac5eb6c15a6c2c38837a111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cef2d828418dbf6257b785",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f849a4699c3a027341e84f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 declaring 181689/CO/124 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a59cf59da610869270f0d1bb4fa0ff9198b7961436b0387d2926a6d9f8e30013",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the PC 124 agreement of 26 June 2023 (and of its extension 198497/CO/124) applies it to employers under Joint Committee 124 (construction) and their blue-collar workers, so it applies to a Belgian construction company in PC 124 until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Art. 31 and art. 36 verified. The derogation and the separation from Checkinatwork/CIAW are correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

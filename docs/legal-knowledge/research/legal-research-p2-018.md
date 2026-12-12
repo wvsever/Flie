@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-0ca64f2edb0399e237309fd2`
+Batch identity: `rb-3b9a4ab500c10d843f027d0e`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-316718bc23d9875fdf2304c8210d71e5
 
@@ -50,12 +50,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-ba1b5c85dfffa611644c1dd1`
 - `p-6b5c99f98f69c0558f760b71`
 
-## rq-69804a9a3a434a13bd5ce7b5082beff6
+## rq-db0977c900c369b69b276d0801163e27
 
 - Source: [flemish-permit-decree-2014](../generated/sources/flemish-permit-decree-2014.md)
 - Archived SHA-256: `1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 42
+- Passages: 17; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
@@ -74,6 +74,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-4b0fa5a12ac625e1a75697fc`
 - `p-dbfdbcff359e4f139602a49d`
 - `p-54f200c67e67ee3c1a645cad`
+- `p-06725fa79ad5395ac7951ff0`
+- `p-96e516b50b0869ee3645827a`
 
 ## rq-06e1d660908a751b0854848d2bd64aa0
 
@@ -81,6 +83,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - Archived SHA-256: `6a35a78aaa9341d0ed053abfaf21d83cd851478e198a675b40a67f480a9db688`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 1; candidate signals: 7
+
+Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 

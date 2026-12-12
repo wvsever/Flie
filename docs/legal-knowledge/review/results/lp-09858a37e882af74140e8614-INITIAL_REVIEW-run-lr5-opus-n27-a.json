@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-09858a37e882af74140e8614",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n27-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fdd9a563c1c0223aeb924699864084e88b10deb1",
+  "startedAt": "2026-12-11T02:31:47Z",
+  "completedAt": "2026-12-11T02:35:16Z",
+  "assigned": [
+    "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+    "lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9",
+    "lk-67e95639-28d3-4660-bd83-c3159f4635fd",
+    "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+    "lk-78649ed2-bfa6-45ec-8e24-992c787ced06",
+    "lk-89086708-f962-42dd-ad41-f5640f4891e1",
+    "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+    "lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8",
+    "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+    "lk-fb23b9fc-6d0e-4ba0-963c-e6f3120c1927"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+      "inputSha256": "a9b11cd4812b1cbd3f2caba4d28039cf5747300ad57175d30f48b42cd4c23681",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says the committee is not competent for undertakings assimilated to logistics-only undertakings, but omits the proviso in the same sentence of art. 1 (KB 2007-05-07/45, art. 2): 'behalve als deze activiteiten een onlosmakelijk onderdeel vormen van een productie- of handelsactiviteit'. No cited quote supports the logistics part at all: e8 quotes only the 2021 white-collar exclusion in the next sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add an evidence quote from p-4d46ac4c70ccc09d24e8b2dc for the logistics exclusion and state its proviso: the exclusion does not apply where the logistics activities are an inseparable part of a production or trading activity.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 1, 3° (wooden objects for the construction industry where that is the undertaking's main activity, with the working conditions of the construction committee applying to workers fitting them) is the provision most relevant to a construction company and is not mentioned or cross-referenced; the timing claim about the 2021 change rests on footnote (1) in p-4d46ac4c70ccc09d24e8b2dc, which is not quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Name art. 1, 3° in the action or link the separate border proposition; add the footnote '(1)<KB 2021-03-28/03, art. 1, 006; Inwerkingtreding : 01-04-2021>' as evidence for the timing.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d46ac4c70ccc09d24e8b2dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8326da865d05c730c1d7cff0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-23ee5baef45aabfe2937b550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f738530bc066ed30459a3480",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c51e3a6f54f56908317daf9c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 March 2021 amending the 1973 decree: not archived; the 2021 dating rests on Justel footnotes",
+        "Royal decree of 18 May 1973 amendments after 1 April 2021: not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "a9b11cd4812b1cbd3f2caba4d28039cf5747300ad57175d30f48b42cd4c23681",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Border committee for Belgian firms that make or fit wooden products used in building (art. 1, 3° and 12°), next to PC 124.",
+        "blind": true
+      },
+      "notes": "Action, actor and white-collar exclusion match art. 1; logistics exclusion lacks evidence and its proviso."
+    },
+    {
+      "propositionId": "lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9",
+      "inputSha256": "4ca27c44a7ad4126d023723a60af4d9ed5fc06c3ac93a133ff3b2db7933ceb08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The listed works fall under the committee only for workers who mainly do manual work and their employers (art. 1 chapeau, p-129ba479b0bc458ff2ed14b8); the action reads 'its scope covers the works' without that worker category. lk-fb23b9fc states it, and the limitations mention worker category, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'for workers who mainly do manual work' to the action or a cross-reference to lk-fb23b9fc.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 4 March 1975 (PC 124) amendments after 21 August 2014: not in the archived consolidation; current wording unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "4ca27c44a7ad4126d023723a60af4d9ed5fc06c3ac93a133ff3b2db7933ceb08",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The works list of PC 124 directly determines the committee of Belgian construction undertakings.",
+        "blind": true
+      },
+      "notes": "Every listed work is quoted verbatim; incompleteness of the list and the stated exclusions are disclosed in limitations and covered by lk-78649ed2."
+    },
+    {
+      "propositionId": "lk-67e95639-28d3-4660-bd83-c3159f4635fd",
+      "inputSha256": "ec2fcf8bf4d9e0347d46294e4f347df7a954bbc1e9736c92a2599e835a79c122",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Point b) undertakings fall under PC 124 only for their workers who mainly do manual work (art. 1 chapeau); the occasional-builder part is already limited to the hired construction workers. The limitation on worker category partly covers this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that point b) covers manual workers and their employers, citing the art. 1 chapeau.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 4 March 1975 (PC 124) amendments after 21 August 2014: not in the archived consolidation; current wording unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "ec2fcf8bf4d9e0347d46294e4f347df7a954bbc1e9736c92a2599e835a79c122",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joinery and wood-fitting firms and occasional builders are within the Belgian construction sector's committee scope.",
+        "blind": true
+      },
+      "notes": "Point b) and the 1987 occasional-builder paragraph, including its limitation to duration and workers, are rendered faithfully."
+    },
+    {
+      "propositionId": "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+      "inputSha256": "ede53db7bfeafef11b4435432747c134828683616fd028f9d30a138159aece8f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 49 as replaced (p-c63f90f97839e0e02b7b7316) states 'De bovenstaande berekeningswijze laat het recht van de werkgever om een werkelijke inhouding per verlofdag toe te passen onverlet.' The proposition presents the flat 90% deduction as the only method and omits the employer's right to apply an actual deduction per holiday day, which changes the amount paid.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add as an exception or alternative: the employer may instead apply an actual deduction per holiday day (art. 49, fifth paragraph as replaced), with a quote.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "The second timing item (inform the worker of the calculation method on hiring or at the first holiday request) comes only from the article-by-article commentary of the report to the King (p-26112325693922c2284629b5). The operative art. 49 as replaced requires the employer to give a detailed overview only 'op diens verzoek' (on the worker's request). Listing the report's broader duty as a timing element of this financial rule presents non-binding commentary as part of the obligation, and the binding on-request rule is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove the report item from timing; if kept, move it to limitations as non-binding commentary that goes beyond the decree, and state the binding rule: a detailed overview on the worker's request (art. 49 as replaced; see lk-c5c5acb5).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 49 as replaced also treats overpaid single holiday pay as a cash advance under art. 23 of the Wage Protection Act, which bounds recovery; not mentioned or linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a reference to the cash-advance rule and to lk-8b0a87cc.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 30 March 1967 (annual holidays), consolidated arts. 15, 38, 39, 46 to 49 as currently in force: not archived; only the amending decree of 28 September 2023 was read"
+      ],
+      "attestation": {
+        "propositionSha256": "ede53db7bfeafef11b4435432747c134828683616fd028f9d30a138159aece8f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers whose PC 124 manual worker becomes a white-collar employee in the same holiday service year.",
+        "blind": true
+      },
+      "notes": "90% flat deduction, double holiday pay offset and cap match art. 49 as replaced; employer's actual per-day deduction option omitted; report item presented as timing."
+    },
+    {
+      "propositionId": "lk-78649ed2-bfa6-45ec-8e24-992c787ced06",
+      "inputSha256": "62568b3c18ad84f23f0b7908c283cff7053886bd53338340ee265bc4d316a1a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions omit the undertaking-level exclusions in the same art. 1: wholesale of building materials whose workers fall under another committee because of the materials traded, waste recovery or processing of plastics and chemical products and physico-chemical treatment, and sea and river research undertakings that depend on another committee. The logistics proviso is stated correctly but e5 does not quote it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add these exclusions with quotes from p-129ba479b0bc458ff2ed14b8, or limit the title to the work-level exclusions; extend e5 to include 'behalve als deze activiteiten een onlosmakelijk onderdeel vormen van een handelsactiviteit'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 4 March 1975 (PC 124) amendments after 21 August 2014: not in the archived consolidation; current wording unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "62568b3c18ad84f23f0b7908c283cff7053886bd53338340ee265bc4d316a1a0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "These exclusions mark where Belgian construction work falls outside PC 124.",
+        "blind": true
+      },
+      "notes": "Each stated exclusion matches the archived art. 1, including the 2014 seagoing dredging exclusion."
+    },
+    {
+      "propositionId": "lk-89086708-f962-42dd-ad41-f5640f4891e1",
+      "inputSha256": "2d298290209f99b10515552db1f5212f6f09ec776dd3a4d117190baea60a48e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82b9c1a9382390ce2f57f661",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 30 March 1967 (annual holidays), consolidated arts. 15, 38, 39, 46 to 49 as currently in force: not archived; only the amending decree of 28 September 2023 was read"
+      ],
+      "attestation": {
+        "propositionSha256": "2d298290209f99b10515552db1f5212f6f09ec776dd3a4d117190baea60a48e2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the white-collar staff of Belgian construction employers who take holiday earned with a previous employer.",
+        "blind": true
+      },
+      "notes": "December or end-of-contract correction, payslip information and cash-advance treatment match art. 48 as replaced and art. 46, 2, 9°; the report quote is labelled as the report."
+    },
+    {
+      "propositionId": "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+      "inputSha256": "e1e09feab1a0205173ef48c9e62a8e015510b7ac31b46d63e1f619ae3cb5588e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The spreading over two months and the express-agreement exception come only from the report to the King (p-9b4ebe04115c3db58f1b9e17, p-26112325693922c2284629b5), yet they remain in the action, exceptions and quantities ('spread over two months' is unlabelled in quantities). They are not in arts. 48 and 49 as replaced nor in art. 23 of the Wage Protection Act, and the consent exception departs from art. 23, whose one-fifth cap per payment yields only for fraud or voluntary departure before settlement of the 3° indemnities, not for the worker's agreement. Under D-047877e9 the commentary is not a value and cannot set the default; the title also attributes the one-fifth limit, which binds through art. 23, to the report.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e6", "e7", "e8"],
+          "proposedCorrection": "Retitle on the binding rule (overpaid single holiday pay is a cash advance; total deductions at most one fifth of the cash pay due at each payment, net of tax and social-security deductions, art. 23); move the two-month spreading and the consent exception out of action, exceptions and quantities into limitations as non-binding commentary that differs from art. 23; record the difference as a documentation-only row under Q-e694eb3e (Flie computes no holiday pay).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 23 lifts the one-fifth limit also where the worker voluntarily ended the employment before settlement of the 3° indemnities; and the net-of-deductions base is in art. 23 itself, not only 'per the report'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Quote the full last paragraph of art. 23 and attribute the net base to art. 23.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 30 March 1967 (annual holidays), consolidated arts. 15, 38, 39, 46 to 49 as currently in force: not archived; only the amending decree of 28 September 2023 was read"
+      ],
+      "attestation": {
+        "propositionSha256": "e1e09feab1a0205173ef48c9e62a8e015510b7ac31b46d63e1f619ae3cb5588e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to recovery of overpaid white-collar holiday pay by Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "One-fifth cap and fraud exception are correctly sourced to art. 23; report-only rules still shape the action. No matching row found in the open-question register."
+    },
+    {
+      "propositionId": "lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8",
+      "inputSha256": "8a030b60920eb6cb31c8c21b9bc969b554d098ab60bbcbdf71637a048f130b4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 30 March 1967 (annual holidays), consolidated arts. 15, 38, 39, 46 to 49 as currently in force: not archived; only the amending decree of 28 September 2023 was read"
+      ],
+      "attestation": {
+        "propositionSha256": "8a030b60920eb6cb31c8c21b9bc969b554d098ab60bbcbdf71637a048f130b4b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers offsetting white-collar holiday pay under arts. 48 or 49.",
+        "blind": true
+      },
+      "notes": "On-request detailed overview matches both replaced articles; the report's 'electronic or paper' is labelled."
+    },
+    {
+      "propositionId": "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+      "inputSha256": "b22697175b186a61f7a0417f92b8f8041badb6264a1011cd93c4ec146d17cfd3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a995f59d0293ebe199f26c5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 9 February 1971 amendments after 29 June 2023: not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "b22697175b186a61f7a0417f92b8f8041badb6264a1011cd93c4ec146d17cfd3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the receiving committees for two exclusions from PC 124 that a Belgian construction firm may meet.",
+        "blind": true
+      },
+      "notes": "Quarry stone-cutting and seagoing dredging staff match art. 1, §1 and the 2014 merchant-navy wording; quarry committee is for manual workers (§1), which the proposition does not need for its border claim."
+    },
+    {
+      "propositionId": "lk-fb23b9fc-6d0e-4ba0-963c-e6f3120c1927",
+      "inputSha256": "edf44b0d5b01ea27e9e9716233d0aa4cb7b241617083aeb79b4be7308e1db506",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The listed undertakings carry exclusions in the same text: wholesale of building materials excludes undertakings whose workers fall under another committee because of the materials traded; waste processing excludes recovery or processing of plastics or chemical waste and physico-chemical treatment. Sea and river research undertakings (where no other committee applies) are omitted. These are alternatives, not cumulative conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add the two exclusions and the sea and river research undertakings, and label the list as alternative covered undertakings.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Listed activities were added by later decrees (1982, 2001, 2007, 2014)' is not entailed by e8: the 2007 and 2014 decrees added exclusions (logistics, seagoing dredging staff), not activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Say that later decrees (1982, 1987, 1995, 2001) added activities and the 2007 and 2014 decrees added exclusions, citing the annotations.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87150b8ed5571b7e039a88b9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0a9019546cbeccacc75dc80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe60992d7820e45523daae8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 4 March 1975 (PC 124) amendments after 21 August 2014: not in the archived consolidation; current wording unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "edf44b0d5b01ea27e9e9716233d0aa4cb7b241617083aeb79b4be7308e1db506",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the core PC 124 scope for manual workers of Belgian construction undertakings.",
+        "blind": true
+      },
+      "notes": "Manual-worker scope and the listed undertakings match art. 1 a)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

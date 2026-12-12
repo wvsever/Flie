@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-59074c0295acc0f843683f16",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r39-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e47a7c532efa15469af4a6939c6cde9e56b192b0",
+  "startedAt": "2026-12-11T02:23:17Z",
+  "completedAt": "2026-12-11T02:29:34Z",
+  "assigned": [
+    "lk-21f41c43-76ff-4ee5-8a24-c0c1b420383d",
+    "lk-9408cb62-ece6-4817-b360-74149f2fa0da"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 6224 propositions; warnings only (version-status), none for this package or its successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1,
+      "detail": "exit 0 after renumbering duplicate finding ids in this file"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6224 records, 136 edges: 0 errors, 1 warning (unrelated lk-65cd6283), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER",
+      "seconds": 1,
+      "detail": "2 problems, on lk-61abf022 and lk-980fb672, edited concurrently by another session whose result is not yet written; none on this package records or successors (lk-21f41c43 and lk-9408cb62 pass once this result is present)."
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "notes": "Arbitration from the archived texts, claim fence 264. lk-9408cb62: reviewer B's RD 213 art. 7 § 2 exception and art. 54 wage scope confirmed and fixed. lk-21f41c43: reviewer B's atomicity finding confirmed; split into lk-15dbf51a-9b06-43b8-809e-5c39be5b0916 (art. 5 §§ 1-3) and lk-856f12eb-9588-4e49-8f52-cd65598edd15 (art. 5 § 4); §§ 5-6 and art. 6 stay in existing records; withdrawn staff-driver default moved to a dated limitation.",
+  "items": [
+    {
+      "propositionId": "lk-21f41c43-76ff-4ee5-8a24-c0c1b420383d",
+      "inputSha256": "4cf78d6fb2d4a9bcffa7a6bd8c8f32ec1a30edbc55364736f1b67a05d5ef3a34",
+      "outputSha256": "8d02fe03f53e6adbf24d2ad158cfb1487826a962714b965ed01d55f3ec768531",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/3",
+          "explanation": "[Opus a f1] The staff-driver quantity still carries the withdrawn earlier reading inline ('Whether that ceiling decree has entered into force is unknown ... Default: unknown which of the two amounts applies'), and limitation 6 still ends with the same withdrawn sentence. Both are marked withdrawn, and the current default (EUR 0.1579 from 1 May 2020, EUR 0.1316 from 1 December 2019 to 30 April 2020) is correct: art. 12 § 4 of the 2019 agreement defers § 5 until the ceiling decree; the royal decree of 26 March 2020 (art. 1) sets 0,1579 euro, published 6 April 2020, in force 1 May 2020 (art. 2 and Justel). Keeping a contradictory default inside a quantity invites misreading by a consumer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17", "e18", "e28", "e29", "e30", "e31"],
+          "proposedCorrection": "Remove the withdrawn sentences from /quantities/3 and the end of limitation 6 (or move them to a single history note in the limitations), leaving only the current default.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The withdrawn sentences ('Whether that ceiling decree has entered into force is unknown ... Default: unknown which of the two amounts applies until the ceiling decree is read.') were removed from /quantities/3; they are kept verbatim in a new dated limitation marked as withdrawn, as is the already-marked limitation 6. The current default (EUR 0.1579 from 1 May 2020; EUR 0.1316 from 1 December 2019 to 30 April 2020) is unchanged and rests on the archived royal decree of 26 March 2020.",
+          "resolutionEvidence": [
+            "p-36155f2ea8f1a982378f3444",
+            "p-25408edea8ff105577f955e5",
+            "p-16f7f6eeb8ab2ca0a992744a",
+            "p-47a0d51bd5e07fe4c6e6d87e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The open-question register (Q-2ffb14ef progress notes of 6 December 2026) still says the decree of 26 March 2020 is not saved and that when EUR 0.1579 took effect is not in a saved text; the decree is now archived (mobility-allowance-ceiling-royal-decree-2020-03-26). Register note is stale, not the proposition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e28", "e31"],
+          "proposedCorrection": "Add a progress note to Q-2ffb14ef / REG-f8914123 recording the archived decree and its 1 May 2020 entry into force.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Left OPEN: the stale note is in the open-question register (Q-2ffb14ef / REG-f8914123), which this improver must not edit; the proposition itself is correct on this point."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Still a compound record: it bundles art. 5 § 1 (10 km threshold), § 2 (train rate), § 3 (table for other means), § 4 (commercial-vehicle table, independently replaced by CLA 181686 art. 3 from 1 September 2023), § 5 (staff-driver rate with the deferred effect of art. 12 § 4), § 6 (passenger fallback) and art. 6 (bicycle substitution, replaced by CLA 181686 art. 4). These are independently amendable rules with different triggers and amounts, and § 5/§ 6 duplicate the split successors lk-5c6e3d64-05e7-47b7-a494-1af97f74784c, lk-4c0758e1-a6d5-407f-b86e-24cff272902b and lk-4da50b71-aa03-4c62-a61d-d3dfbc2ae778, so the same amount is maintained in several active records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12", "e13", "e14", "e17", "e23", "e24", "e25"],
+          "proposedCorrection": "Keep this record to art. 5 §§ 1-3 of CLA 156421 (10 km threshold, EUR 0.0870 train rate, EUR 0.0619-0.0868 table, art. 2 § 2 employer-vehicle condition). Move the § 4 commercial-vehicle table with its two periods (EUR 0.0650-0.0911 until 31 August 2023, EUR 0.1000-0.1261 from 1 September 2023) and the art. 6 bicycle substitution to separate successor records, and drop the staff-driver/passenger content in favour of lk-5c6e3d64, lk-4c0758e1 and lk-4da50b71 with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 5 §§ 1-6 and art. 6 of CLA 156421 are separate paragraphs, § 4 and art. 6 were replaced separately by CLA 181686 arts. 3 and 4 (p-6891b8ffff0f71a68f016629, p-c9161992e2d90cd627b15edb, in force 1 September 2023 per p-ec08af7588c73f51f927e13e), and §§ 5-6 with art. 12 § 4 are stated in the ACTIVE records lk-5c6e3d64 (EUR 0.1579 from 1 May 2020, EUR 0.1316 before, whole journey, passenger fallback), lk-4da50b71 (§§ 5-6, two drivers above 2 hours) and lk-4c0758e1 (art. 12 § 4), which were read and found equivalent. Narrowing in place would have dropped evidence, so the record was split (lifecycle SPLIT, history and all evidence kept): lk-15dbf51a-9b06-43b8-809e-5c39be5b0916 holds art. 5 §§ 1-3 and the art. 2 § 2 condition, with §§ 4-6 and art. 6 as cross-referenced exceptions carrying the binding-text quotations of §§ 5-6 and art. 6 but no duplicate amounts; lk-856f12eb-9588-4e49-8f52-cd65598edd15 holds the § 4 table with both periods (EUR 0.0650-0.0911 from 1 December 2019, EUR 0.1000-0.1261 from 1 September 2023) and an EXCEPTION_TO edge to lk-15dbf51a-9b06-43b8-809e-5c39be5b0916 ('In afwijking op § 3'). Each successor has a SPLIT_FROM edge. No new staff-driver or bicycle successor was created, to avoid a further duplicate; the original's limitation names where each claim now lives. Remaining overlap with lk-110377b1 (§§ 1-3, deposited text) and lk-626f9514 (2023 § 4 table, deposited text) is recorded in the successors as duplicate candidates; merging needs those out-of-package records.",
+          "resolutionEvidence": [
+            "p-64c733c503a868bb4f127292",
+            "p-954001785c527da755c820e5",
+            "p-d7f0a0db5d684e3ca911dec5",
+            "p-e44829585be2fbef060941d4",
+            "p-6891b8ffff0f71a68f016629",
+            "p-ec08af7588c73f51f927e13e",
+            "p-4aea565dda6372420894a8dd",
+            "p-c40548867028329640005dea",
+            "p-c9161992e2d90cd627b15edb",
+            "p-47a0d51bd5e07fe4c6e6d87e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/3/text",
+          "explanation": "[Opus b f2] The staff-driver quantity still carries the withdrawn text 'Default: unknown which of the two amounts applies until the ceiling decree is read', contradicting the default EUR 0.1579 from 1 May 2020 set in the same entry and in /timing/2; a matching withdrawn sentence remains in /limitations/5. The archived royal decree of 26 March 2020 (in force 1 May 2020) settles it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17", "e18", "e28", "e29", "e31"],
+          "proposedCorrection": "Remove the withdrawn sentences from the quantity text and limitations (history is kept in the record's lifecycle), or move this content to lk-5c6e3d64 under the split above.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The withdrawn sentences ('Whether that ceiling decree has entered into force is unknown ... Default: unknown which of the two amounts applies until the ceiling decree is read.') were removed from /quantities/3; they are kept verbatim in a new dated limitation marked as withdrawn, as is the already-marked limitation 6. The current default (EUR 0.1579 from 1 May 2020; EUR 0.1316 from 1 December 2019 to 30 April 2020) is unchanged and rests on the archived royal decree of 26 March 2020.",
+          "resolutionEvidence": [
+            "p-36155f2ea8f1a982378f3444",
+            "p-25408edea8ff105577f955e5",
+            "p-16f7f6eeb8ab2ca0a992744a",
+            "p-47a0d51bd5e07fe4c6e6d87e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73b71d22e5786f312ac47f5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32d54becb6ec94b15037052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-534c6f8dde347c1aa9361eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5329d98c176b1761ba1f84a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c8763cc0c3b461962e8f6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ebbe87a3f17046b8c70091a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1717f8aa7ed5e577ebda13dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d0869da185ecb95fbb67f2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9ff3f7b8a7be2851dc4f47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4819fc22911347f3652fb298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e44829585be2fbef060941d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aea565dda6372420894a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c40548867028329640005dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cced9b5fcab7ed9996a0ea7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa3cbef3ac35284d294b7b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89727b6d49ff2e7e3191202",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07202676326dc00d245a7580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b840e083428d4c78d360f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47a0d51bd5e07fe4c6e6d87e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e2cfa2094d9c720769c7c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49dfe9b21cff230147645817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f225974f6fee2172acb7043b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ca026f5264d89acb617943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-954001785c527da755c820e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f0a0db5d684e3ca911dec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c733c503a868bb4f127292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f10d37be0057b8e753a4cd24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0ba3728bb8fcf49808664c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82f062b942a2ee055a68b900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36155f2ea8f1a982378f3444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25408edea8ff105577f955e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fe001d779309b2ab134adfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47e28ac1dd737b6defdb2df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f7f6eeb8ab2ca0a992744a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd572bba56aa298adc8336a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "CLA 198496 of 5 February 2026 (binding force requested; amends arts. 1, 6 and 10 per the posting sheet, not art. 5)"
+      ],
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-15dbf51a-9b06-43b8-809e-5c39be5b0916",
+        "lk-856f12eb-9588-4e49-8f52-cd65598edd15"
+      ],
+      "notes": "LR5 improvement 2026-12-11: withdrawn text removed from /quantities/3 (kept in a dated limitation); lifecycle SPLIT. New successors: lk-15dbf51a-9b06-43b8-809e-5c39be5b0916 (digest 5918bdba60ee16d7c54cb156c66d7e976be6ebc7514ad039314c988c644822a0) and lk-856f12eb-9588-4e49-8f52-cd65598edd15 (digest ce0e996aba6dab2f27f25c0274dde2ed90c66b25a4fb73627349fe57b500b1a8), both review null."
+    },
+    {
+      "propositionId": "lk-9408cb62-ece6-4817-b360-74149f2fa0da",
+      "inputSha256": "6c29c1238b00b2de4a0e1059faccff484c80bcfdbf737435f1c9ecdb7ba11fc1",
+      "outputSha256": "e2f982f45e1bb556dfda67ebfb5921c615253e19991d128f323e2083ece7945d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record presents arts. 53, 53bis and 54 as the derogations to the compulsory Saturday rest of art. 8, and its limitation says the other regimes change only daily or weekly hours. But royal decree no. 213 art. 7 § 2 (archived, royal-decree-213-1983 p-20dca576856104e5d0c74265; also summarised on the posting sheet, section 2.2.5) allows Saturday work in PC 124 firms, by derogation from the Saturday ban of art. 4, 2° of the Act of 6 April 1960, for 96 hours per calendar year per worker, in three listed cases, with a 50% supplement, union-delegation agreement or accession protocol, and the worker's written voluntary agreement. Without it the record would still flag lawful Saturday work, the defect the LR5 improvement meant to fix.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception for royal decree no. 213 art. 7 § 2 (96 hours of Saturday work per calendar year per manual worker, limited cases, voluntary) citing p-20dca576856104e5d0c74265, link lk-de12268b-a577-454e-9707-0dfe146fd270 and the Act of 6 April 1960 ban record lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd, adjust the title ('subject to derogations including ...') and correct the limitation that says royal decree no. 213 only changes daily hours.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Justel consolidated text of royal decree no. 213 (p-20dca576856104e5d0c74265): art. 7 § 2 allows Saturday work in PC 124 firms 'in afwijking van het verbod op zaterdagwerk' of art. 4, 2° of the Act of 6 April 1960, 96 hours per calendar year per worker, in three listed cases, with union-delegation agreement or accession protocol, a 50% supplement and the worker's written voluntary agreement. It is a genuine derogation from the compulsory Saturday rest the record states, so it is added as an exception (e28-e36), the title names it and a dated limitation corrects the earlier statement that the other regimes change only daily or weekly hours. No graph edge is added: the brief's EXCEPTION_TO runs from the exception (lk-de12268b) to the general rule, so it belongs on lk-de12268b, which is outside this package; DEPENDS_ON would be wrong because the CLA rule does not require the decree. Follow-up: add EXCEPTION_TO from lk-de12268b-a577-454e-9707-0dfe146fd270 to this record when that record is next edited.",
+          "resolutionEvidence": [
+            "p-20dca576856104e5d0c74265",
+            "p-5b4bec81a6f29b54a9e07fb5",
+            "p-ea9a12fc8486400494fa0966"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "explanation": "[Opus b f2] CLA 181723 art. 5 gives the category II minimum wage to workers who serve customers on Saturday and are employed in firms that actually deliver on Saturday; the record says 'workers of firms that actually deliver on Saturday', which is broader.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26"],
+          "proposedCorrection": "Write: 'workers serving customers on Saturday in firms that actually deliver on Saturday get at least the category II wage'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Confirmed in CLA 181723 art. 5 (p-05855a55006c11c994b3134c): 'De arbeiders die ten dienste staan van het cliënteel op zaterdag en tewerkgesteld in bedrijven ... die effectief op zaterdag leveren' / 'Les ouvriers qui sont au service de la clientèle le samedi et qui sont occupés dans des entreprises ... qui livrent effectivement le samedi'. The art. 54 exception now reads 'workers who serve customers on Saturday and are employed in firms that actually deliver on Saturday', with e37-e39 added.",
+          "resolutionEvidence": ["p-05855a55006c11c994b3134c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0e8a44a011b49a422cf011f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-453e541c5ea228bed0a9d6d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583fee2be53e569af42e5c0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f83f5e647cffb7f5041aec3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfd9a2b9f2ed8378dd703d34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e30c0204028d7a496562ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea9a12fc8486400494fa0966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-849202d769a2bd0bd21c1405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa00ea582478f59b5bb5fa7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbcdc2276a50940e23cfc77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb175964a2c8a4ba378d5e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a96c0153c34f6189fde5f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c04d81409493c53a50f6ece7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7501ccc4566278d7b99bb676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140dbe4cb05ef28e3466cd5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb77b635638f7e296100605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcbce402e73e173f235012f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c3d1b2fc7316ae46e927bf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149e2b740d8f833b8d880bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73ecbc01be3663b81e7fd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 24 September 2006 declaring CLA 78810 generally binding",
+        "royal decree of 25 December 2023 declaring CLA 181723 generally binding"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-11: RD 213 art. 7 § 2 Saturday-work exception added (e28-e36); art. 54 category II wage scope narrowed (e37-e39); title and limitation updated."
+    }
+  ]
+}

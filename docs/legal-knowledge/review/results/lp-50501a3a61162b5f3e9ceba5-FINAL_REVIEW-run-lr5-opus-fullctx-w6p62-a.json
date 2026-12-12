@@ -1,0 +1,636 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-50501a3a61162b5f3e9ceba5",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p62-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:46:21Z",
+  "completedAt": "2026-12-12T00:48:32Z",
+  "assigned": [
+    "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+    "lk-96e357b5-c507-470e-91e5-39b6c8f49c80",
+    "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+    "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb",
+    "lk-ab893221-553c-472a-8697-85318077aa24",
+    "lk-adfcfe59-cdef-4122-a768-9e101f422f08",
+    "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+    "lk-e8be9cca-d83c-4476-98b8-65ad54e11fde",
+    "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde",
+    "lk-ffd0e074-058b-4a32-af04-7b59c8050628"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+      "inputSha256": "5b93026aefbf83937e3fbdd1ef2ae07014531bfc3f30b7332e373114c82837a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Linked instruments carry statutory exemptions from the art. 4 duty to draw up work rules that the record does not mention: Posting Act 2002 art. 8 (as replaced by Programme Act 2006 art. 142; posting employer that made or is exempt from the Limosa declaration, for a period set by the King) and art. 7/3 (employer of a posted road-transport driver, from 11 July 2022). They are recorded in lk-5c6afba1-80ef-443d-92bb-81ddfa5846cf and lk-ab9a427d-16ac-467c-8019-c12e9df2997e. Not material for a Belgian construction employer, which remains bound, but the 'every employer' wording is broader than the law for foreign posting employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception or limitation naming Posting Act 2002 arts. 8 and 7/3 and pointing to lk-5c6afba1-80ef-443d-92bb-81ddfa5846cf and lk-ab9a427d-16ac-467c-8019-c12e9df2997e; keep the title for employers established in Belgium.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ff3396d430c1d2b7d62871b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ad2e9a4d83318daac06f839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree setting the posting-employer exemption period under Posting Act 2002 art. 8 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5b93026aefbf83937e3fbdd1ef2ae07014531bfc3f30b7332e373114c82837a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Art. 4 quotes verified; 2010 insertion and 1 July 2011 date correct. Art. 4 fifth paragraph (public-law staff) irrelevant to construction."
+    },
+    {
+      "propositionId": "lk-96e357b5-c507-470e-91e5-39b6c8f49c80",
+      "inputSha256": "d64bc8c2dd9b369a97bdec1ab5d9d595f1cb28fca6e223f7dcc905424465405d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-452a68e64179b767dfbfa286",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d64bc8c2dd9b369a97bdec1ab5d9d595f1cb28fca6e223f7dcc905424465405d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Art. 6/2 verified; Labour Act art. 20quater (request, cycle, 9 h / 45 h caps in its § 3) read and correctly delegated to the linked records."
+    },
+    {
+      "propositionId": "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+      "inputSha256": "3529a84f8017de44eab946ca5cfcdd5c06ae0d8f484d57fa7d9fd7b18ff32401",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4815a8e7abd01dc64bde7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff50085f0fa30dab25dcf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a7a4f978232dbe7be3e3bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1bcc3a4e4236332f1665a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86bb215dad2be0dd37caae26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b539033fb1c01142218d726c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa45be5e7bc2b99f351ce4cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638e420579de95affb304683",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec69824dbb5009ec0310eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ca1a3c2c354e1c67e6105f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57894018f1b8f2749a9ebef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10bd71e4c05ee71492e0706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38c54ecee3019747ef76cacb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3279ad10bc169c6ffa105c02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3529a84f8017de44eab946ca5cfcdd5c06ae0d8f484d57fa7d9fd7b18ff32401",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Art. 20 spent reference verified against RD no. 5 art. 28 and RD 8 August 1980 arts. 26-28; no substitution clause found in either decree."
+    },
+    {
+      "propositionId": "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb",
+      "inputSha256": "0dff740fcef57af5a5dcfa843d91e098dd1f0748d5bc90a71f8b65b2e0d44864",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-920ef5bdbb166703e504bb67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0dff740fcef57af5a5dcfa843d91e098dd1f0748d5bc90a71f8b65b2e0d44864",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Art. 14 1°, 2° and 3° and art. 15 posting place verified; art. 6 § 1 10° c) confirmed as illness-during-holiday formalities."
+    },
+    {
+      "propositionId": "lk-ab893221-553c-472a-8697-85318077aa24",
+      "inputSha256": "e70800063b54f825c4a937a70d13625e25472c1d27b33f428ac0951e246a0d7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-920ef5bdbb166703e504bb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329cf198c26aa16203ec8405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b98c5e13ff09d6c2bcaedaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c613b790b105f0c04bdf611",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d544809b76eb4e626d4b14f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68543fbab7bba94f9ebd98fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b2195e033e123ece9a7d14a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbe4d680e14e798b6ddb3ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-958c1015e01558683561458a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6ddc46e9f1c1d0e452be0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f52df6beb161628fb21c586",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e70800063b54f825c4a937a70d13625e25472c1d27b33f428ac0951e246a0d7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Art. 15 duties and the 1996 art. 41/42 timing verified; posting-act exemptions concern art. 4, not art. 15."
+    },
+    {
+      "propositionId": "lk-adfcfe59-cdef-4122-a768-9e101f422f08",
+      "inputSha256": "8e0e3dcfc7219fdb411216995a81ba9902e707e1cdc44396426b5b9c019f4069",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f3e9fbde22c39b71a4c6862",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7666f49430ee2ba2d624a82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a39baf9545433d47210edc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e0e3dcfc7219fdb411216995a81ba9902e707e1cdc44396426b5b9c019f4069",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Arts. 16-17 verified; art. 19bis exclusion concerns only certain public services."
+    },
+    {
+      "propositionId": "lk-da68bd8d-8e9d-4374-ba68-6cb156673aa6",
+      "inputSha256": "a8e89a7b2f86b4b18424bd8b9fcc22b7abf70b469b91c58e548a614968cde9c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a8e89a7b2f86b4b18424bd8b9fcc22b7abf70b469b91c58e548a614968cde9c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Art. 13 and art. 14 exceptions verified; collective-agreement insertion routes correctly referenced."
+    },
+    {
+      "propositionId": "lk-e8be9cca-d83c-4476-98b8-65ad54e11fde",
+      "inputSha256": "96e0b7e9cdb1c0094b80c3cc6aca3ca72d1276b22ebadb8cfcb30c33d9e6f427",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says the Act 'and so the duty to have work rules' applies to all covered employers. Linked instruments carry statutory exemptions from the art. 4 duty to draw up work rules that the record does not mention: Posting Act 2002 art. 8 (as replaced by Programme Act 2006 art. 142; posting employer that made or is exempt from the Limosa declaration, for a period set by the King) and art. 7/3 (employer of a posted road-transport driver, from 11 July 2022). They are recorded in lk-5c6afba1-80ef-443d-92bb-81ddfa5846cf and lk-ab9a427d-16ac-467c-8019-c12e9df2997e. Not material for a Belgian construction employer, which remains bound, but the 'every employer' wording is broader than the law for foreign posting employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Qualify the action or add a limitation that Posting Act 2002 arts. 8 and 7/3 exempt certain posting employers from drawing up work rules (lk-5c6afba1-80ef-443d-92bb-81ddfa5846cf, lk-ab9a427d-16ac-467c-8019-c12e9df2997e).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab9259e574e50e6d29c546af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3544c67f2f558086927ae262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b870cd2065df1fdddc351c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a7a4f978232dbe7be3e3bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1bcc3a4e4236332f1665a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86bb215dad2be0dd37caae26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ff3396d430c1d2b7d62871b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ad2e9a4d83318daac06f839",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree setting the posting-employer exemption period under Posting Act 2002 art. 8 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "96e0b7e9cdb1c0094b80c3cc6aca3ca72d1276b22ebadb8cfcb30c33d9e6f427",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Arts. 1-3 verified against text including the 2018 and 2020 amendments."
+    },
+    {
+      "propositionId": "lk-f5ff5f6a-ae1c-4d32-b66b-272c8d9f0fde",
+      "inputSha256": "13351941f3a9bc1cb2284bb746153018229e0c42f17289adf6cf1580a615af83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-920ef5bdbb166703e504bb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "13351941f3a9bc1cb2284bb746153018229e0c42f17289adf6cf1580a615af83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Art. 14bis, art. 15 and Labour Act art. 20bis § 1 limits (2 h / 5 h, 9 h / 45 h) verified against the full article."
+    },
+    {
+      "propositionId": "lk-ffd0e074-058b-4a32-af04-7b59c8050628",
+      "inputSha256": "54a7ec84ff144495b3b1ad94bf5ffc72bc51e3c92d5d0bbe7b5d4fecbf335e8c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ab15153e444c56e1c751bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54a7ec84ff144495b3b1ad94bf5ffc72bc51e3c92d5d0bbe7b5d4fecbf335e8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer with employees under employment contracts is within the Work Rules Act (arts. 1-2) and none of the art. 2 exclusions applies.",
+        "blind": true
+      },
+      "notes": "Arts. 6/1 § 3, 12bis, 12ter and 12ter/1 verified; Act of 18 May 2026 art. 2 replaced only the first paragraph of art. 6 § 1 1°, so the 'fourth paragraph' reading holds."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 37
+  }
+}

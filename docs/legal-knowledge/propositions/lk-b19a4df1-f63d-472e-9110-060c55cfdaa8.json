@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b19a4df1-f63d-472e-9110-060c55cfdaa8",
   "kind": "financial",
-  "title": "Employer owes its external prevention service a yearly flat-rate minimum contribution per worker by tariff group (EUR 41.50 to 112.00; EUR 35.50 to 95.00 for employers with at most five workers on 30 November of the previous year), per full Dimona year or one twelfth per month with at least one registered day (Code art. II.3-15)",
+  "title": "Employer owes its external prevention service a yearly flat-rate minimum contribution per worker by tariff group (base amounts EUR 41.50 to 112.00; EUR 35.50 to 95.00 for employers with at most five workers on 30 November of the previous year, linked to the consumer price index at base pivot index 101.02 and adjusted to the pivot index each 1 January), per full Dimona year or one twelfth per month with at least one registered day; not owed if the service, after the employer's written notice of default, manifestly stays in default of the art. II.3-16 services (Code arts. II.3-15, II.3-20, II.3-21)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
@@ -188,6 +188,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "dag bij hem is geregistreerd."
+    },
+    {
+      "id": "e19",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-ed3a2f92096baed1c8e8220e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De basisspilindex bedraagt 101,02."
+    },
+    {
+      "id": "e20",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-ed3a2f92096baed1c8e8220e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bedragen in deze afdeling worden elk jaar op 1 januari aangepast aan de spilindex."
+    },
+    {
+      "id": "e21",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-cdebd53359d222a75ba26592",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever stelt de externe dienst schriftelijk in gebreke indien deze dienst de prestaties bedoeld in artikel II.3-16 niet heeft uitgevoerd."
+    },
+    {
+      "id": "e22",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-cdebd53359d222a75ba26592",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien de externe dienst kennelijk in gebreke blijft om zijn prestaties alsnog uit te voeren, is de werkgever de forfaitaire minimumbijdrage bedoeld in artikel II.3-15 niet verschuldigd."
+    },
+    {
+      "id": "e23",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-cdebd53359d222a75ba26592",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een afschrift van de ingebrekestelling wordt voorgelegd aan het adviescomit"
     }
   ],
   "actor": {
@@ -204,27 +254,33 @@
       "evidenceIds": ["e7", "e8", "e9", "e17", "e18"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The employer gives the external service written notice of default if it has not performed the services of art. II.3-16; if the external service manifestly remains in default of performing them, the employer does not owe the flat-rate minimum contribution of art. II.3-15. A copy of the notice of default is submitted to the advisory committee of art. II.3-22, as the external service's quality system provides (art. II.3-21).",
+      "evidenceIds": ["e21", "e22", "e23"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
-      "text": "Base amounts in the text: EUR 41.50 (tariff group 1) up to EUR 112.00 (group 5); the intermediate groups are EUR 60.50, 75.50 and 95.50.",
+      "text": "Base amounts printed in the text: EUR 41.50 (tariff group 1) up to EUR 112.00 (group 5); the intermediate groups are EUR 60.50, 75.50 and 95.50.",
       "evidenceIds": ["e2", "e3", "e11", "e12", "e13"]
     },
     {
-      "text": "Reduced amounts for employers with at most five workers on 30 November of the previous year: EUR 35.50 (group 1) up to EUR 95.00 (group 5); intermediate 51.50, 64.00 and 81.00.",
+      "text": "Reduced base amounts for employers with at most five workers on 30 November of the previous year: EUR 35.50 (group 1) up to EUR 95.00 (group 5); intermediate 51.50, 64.00 and 81.00.",
       "evidenceIds": ["e4", "e5", "e6", "e14", "e15", "e16"]
     },
     {
-      "text": "The amounts are linked to the consumer price index (art. II.3-20, context passage).",
-      "evidenceIds": ["e10"]
+      "text": "The amounts are linked to the consumer price index (art. II.3-20); the base pivot index is 101.02 and the amounts of this section are adjusted to the pivot index each 1 January. The amounts above are therefore base amounts, not the amounts owed in a given year.",
+      "evidenceIds": ["e10", "e19", "e20"]
     }
   ],
   "limitations": [
-    "Research package rq-58c4aac587652241f28bc1cf26420a7e (wellbeing-at-work-code-2017). Passages: p-39f217fa064c235d8866e495 (Art. II.3-15). Context passages outside the packages: p-06fad1d9b98f1f8943e2126a (Art. II.3-20).",
+    "Research package rq-58c4aac587652241f28bc1cf26420a7e (wellbeing-at-work-code-2017). Passages: p-39f217fa064c235d8866e495 (Art. II.3-15). Context passages outside the packages: p-06fad1d9b98f1f8943e2126a (Art. II.3-20), p-ed3a2f92096baed1c8e8220e (rest of art. II.3-20, labelled 'Art. 4' by the mechanical index because the text cites art. 4 of the Act of 1 March 1977), p-cdebd53359d222a75ba26592 (Art. II.3-21).",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
     "The amounts are the unindexed base amounts printed in the Code; art. II.3-20 links them to the consumer price index, and the amounts payable in 2026 were not computed or verified. The tariff group of construction activities in annex II.3-1 was not read (annex not searched successfully in the extraction).",
     "Relevance to Flie: the per-month rule could be shown as an informative estimate from engagement dates for the office; Flie does not compute invoices of the external service and Dimona is not filed by Flie.",
+    "LR5 improvement 2026-12-10: after two independent reviews, added the exception of art. II.3-21 (no contribution while the external service, after written notice of default, manifestly stays in default of the art. II.3-16 services) and stated in the title and quantities that the printed amounts are base amounts at base pivot index 101.02, adjusted to the pivot index each 1 January (art. II.3-20), not the amounts owed; the current indexed amounts are not stated in the archive and were not computed.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
   ],
   "secondOpinions": [
@@ -235,14 +291,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "8eba8a01188521b99ce311c42e488bb6a907d241c93f8aab21979dd36bf66f43",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. II.3-15 and II.3-20 read; all ten base amounts, the 30 November count, the Dimona-year and one-twelfth rules and the index link match, and they apply to every employer with an external-service contract. The amounts are unindexed. Not legal advice."
-  }
+  "review": null
 }

@@ -75,6 +75,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "tenzij de inhoudingplicht eindigt en de status\nonmiddellijk wordt aangepast."
+    },
+    {
+      "id": "e8",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-128cadafd96d426933a3f9ca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Van zodra de aannemer of onderaannemer geen sociale schulden meer heeft, wordt deze niet langer als\nschuldenaar van sociale schulden aangeduid"
+    },
+    {
+      "id": "e9",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een groen statuut (in orde) blijft geldig tot de volgende bijwerking."
+    },
+    {
+      "id": "e10",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een grijs statuut (niet binnen het toepassingsgebied) blijft geldig tot de volgende bijwerking."
+    },
+    {
+      "id": "e11",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-128cadafd96d426933a3f9ca",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt als schuldenaar van sociale schulden opgenomen in een voor het\npubliek toegankelijke gegevensbank die bewijskracht heeft voor de uitvoering van de in § 6 bedoelde verplichting."
     }
   ],
   "actor": {
@@ -87,23 +127,24 @@
   },
   "conditions": [
     {
-      "text": "A red status applies only at the moment of consultation and can change to green at any moment.",
-      "evidenceIds": ["e2", "e6"]
+      "text": "A red status applies only at the moment of consultation and can change to green at any moment (RSZ FAQ, RSVZ release). For the RSVZ part this matches royal decree no. 38, art. 15/1, § 4: the listing in the public database has evidential force for the § 6 withholding, and a payee is no longer shown as debtor as soon as it has no more social debts.",
+      "evidenceIds": ["e2", "e6", "e8", "e11"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Green and grey statuses remain valid until the next monthly update, unless the obligation ends and the status is adjusted immediately.",
-      "evidenceIds": ["e2", "e7"]
+      "text": "Green and grey statuses remain valid until the next monthly update (RSZ FAQ; RSVZ release). The release adds 'tenzij de inhoudingplicht eindigt en de status onmiddellijk wordt aangepast'; a green or grey status carries no obligation that can end, so this clause can only describe a red status changing, which the RSZ FAQ states without any exception for green or grey.",
+      "evidenceIds": ["e2", "e7", "e9", "e10", "e6"]
     }
   ],
   "quantities": [],
   "limitations": [
-    "Source is an RSVZ press release of 28 September 2026 (news.belgium.be PDF), not legislation; verify against the Programme Act of 22 December 2023, art. 15/1 of royal decree no. 38 and any text fixing the start date, none of which was read for this proposition.",
+    "Source is an RSVZ press release of 28 September 2026 (news.belgium.be PDF), not legislation. Royal decree no. 38, art. 15/1 is archived (royal-decree-38-1967) and § 4 was read (e8, e11); the start of the RSVZ withholding follows register Q-e694eb3e conflict 4 (law-text default: in force from 1 July 2024 at the latest; RSVZ's 30 October 2026 is guidance).",
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
     "A technical error is not a status; the guidance does not say what a payer must do if no answer can be obtained before payment.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "LR5 improvement 2026-12-11: the timing no longer attaches the release's 'unless the obligation ends' clause to green and grey statuses; RSZ FAQ evidence for green and grey validity added (e9, e10). The stale note that art. 15/1 and the start texts were not read is replaced: art. 15/1, § 4 now supports the red-status claim (e8, e11) and the start follows register conflict 4."
   ],
   "secondOpinions": [
     {
@@ -113,14 +154,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-declarations-of-works-2007-2019-and-rsvz-withholding"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "284a0c330746c50098ab8b933e387e36bb303967efdaa34efc3bf7f09a11ba9e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the green, grey and red statuses match the RSVZ guidance, labelled as guidance."
-  }
+  "review": null
 }

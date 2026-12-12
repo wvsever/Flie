@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7d3090214ce2c03f8c466cba",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fin-57b41-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f110d345cdf269c82df8abd5877867a8d3710ba3",
+  "startedAt": "2026-12-12T02:01:26Z",
+  "completedAt": "2026-12-12T02:03:22Z",
+  "assigned": [
+    "lk-3a507a09-88d8-4fcf-ab33-8278b57ccd28",
+    "lk-3ac4ddab-6cb0-4530-a293-6bb1638af75d",
+    "lk-7b2c3cb4-30ad-4f2c-9d54-57fcef7131a1",
+    "lk-978f1390-841d-4f5e-a807-2c93da022bab",
+    "lk-a585201b-fd68-4e71-9a52-7bec74379e87",
+    "lk-a9c0ce3b-3d24-4257-9de2-d9044b780c72",
+    "lk-b6ed1c1e-e521-4683-881b-4b87dbec74a4",
+    "lk-be3fd17c-71a6-41b0-88d0-1b09fa6f2c31"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a507a09-88d8-4fcf-ab33-8278b57ccd28",
+      "inputSha256": "ddbd0cbf9c4db532ddccc8a4baedc0ae079b30ba152bd5efad9e46b966ed0300",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Title-wide derogations of book III title 5 are not stated: art. III.5-3 (short-term storage linked to road, rail, water or air transport, incl. loading/unloading and transfer, is not subject to the title, except stores in ports, quays or rail yards meant for regular short-term storage) and art. III.5-5 (the Minister may, by reasoned decree after the TWW directorate's advice, grant derogations from the title's technical prescriptions under stated conditions). Neither changes the duty for an ordinary construction company, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add to conditions/exceptions: art. III.5-3 transport-linked short-term storage outside the title (with its port/quay/rail-yard counter-exception) and art. III.5-5 possibility of an individual ministerial derogation from the technical prescriptions; cite p-8c80e0fb8c3669fbb3e15756 and the art. III.5-5 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ac7d3ce789b3a752e2dfb00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-450a0bb334e89a0eef815639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-341d4ce397b6137aefbea001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["ARAB art. 53 (referred to, not archived/read here)"],
+      "attestation": {
+        "propositionSha256": "ddbd0cbf9c4db532ddccc8a4baedc0ae079b30ba152bd5efad9e46b966ed0300",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or tank-maintenance company whose workers enter underground reservoirs or tanks of a store within book III title 5 is bound as employer.",
+        "blind": true
+      },
+      "notes": "One actor/trigger (entry into an underground reservoir or tank). Title, written authorisation and measures 1-7 match art. III.5-58 (as amended 12 May 2024, in force 20 June 2024); III.5-1 scope and exclusions and III.5-2 definitions correctly stated; III.5-59 correctly kept as a sibling. Only minor omission of III.5-3/III.5-5."
+    },
+    {
+      "propositionId": "lk-3ac4ddab-6cb0-4530-a293-6bb1638af75d",
+      "inputSha256": "1d451b260b963ec6aa90c62d806dca3b80b389ead3fc9f7ec6f0e59d531bec47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d82f22ddfead13acfa39e12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee18b609d0dc6794fa4f4603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c900bfec86466fd81b3f7f47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef756fd49661ab3563aaa0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1d451b260b963ec6aa90c62d806dca3b80b389ead3fc9f7ec6f0e59d531bec47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors doing maintenance, repair, removal or demolition works for clients are the outside undertakings addressed by art. VI.3-10.",
+        "blind": true
+      },
+      "notes": "Holds only art. VI.3-10 par. 1 (pre-start): identification for any client, inventory request and no-start only when working for an employer, slightest-doubt rule; par. 2 correctly left to the sibling. Book VI title 3 has no exclusion; art. VI.3-1 extension noted. Actor (employer of the outside undertaking) correct; nothing overstated."
+    },
+    {
+      "propositionId": "lk-7b2c3cb4-30ad-4f2c-9d54-57fcef7131a1",
+      "inputSha256": "dcdea3f548b8d56b18e1579e15f5d23fcf79b2442b14c86b579982a6e0fa830d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Title-wide derogations of book III title 5 are not stated: art. III.5-3 (short-term storage linked to road, rail, water or air transport, incl. loading/unloading and transfer, is not subject to the title, except stores in ports, quays or rail yards meant for regular short-term storage) and art. III.5-5 (the Minister may, by reasoned decree after the TWW directorate's advice, grant derogations from the title's technical prescriptions under stated conditions). Neither changes the duty for an ordinary construction company, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add to conditions/exceptions: art. III.5-3 transport-linked short-term storage outside the title (with its port/quay/rail-yard counter-exception) and art. III.5-5 possibility of an individual ministerial derogation from the technical prescriptions; cite p-8c80e0fb8c3669fbb3e15756 and the art. III.5-5 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-450a0bb334e89a0eef815639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ac7d3ce789b3a752e2dfb00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518ad8f01d97c593b0f33d87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dcdea3f548b8d56b18e1579e15f5d23fcf79b2442b14c86b579982a6e0fa830d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out works or repairs on tanks or underground reservoirs of a store within book III title 5 is bound as employer.",
+        "blind": true
+      },
+      "notes": "One trigger (works or repairs on underground reservoirs or tanks); the three measures (prior cleaning, procedure endorsed by the prevention adviser heading the internal service or its department, permanent ventilation) and the 'without prejudice to III.5-58' link match the text as amended 12 May 2024. Only minor omission of III.5-3/III.5-5."
+    },
+    {
+      "propositionId": "lk-978f1390-841d-4f5e-a807-2c93da022bab",
+      "inputSha256": "f4ec8289411ddf82ff1cdbba4e4a6e2c4421383ace61d7fd5628777db411a32b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f35528d4fc493630fc20167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3636769b4459be5e788ee2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54442d87d40fd2e12b8d83cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f4ec8289411ddf82ff1cdbba4e4a6e2c4421383ace61d7fd5628777db411a32b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every employer, including a construction company, must keep a global prevention plan under art. I.2-8 and so submits changes to the Committee or its fallback.",
+        "blind": true
+      },
+      "notes": "Single duty: submit the written global prevention plan for the Committee's prior advice at each change or adaptation (art. I.2-10, third sentence). Committee fallback (art. I.1-3, 14°) and art. I.2-1 scope correct; other sentences of art. I.2-10 kept as context or siblings. The only plan exemption found (art. X.6-5, domestic staff) is irrelevant to construction."
+    },
+    {
+      "propositionId": "lk-a585201b-fd68-4e71-9a52-7bec74379e87",
+      "inputSha256": "de2083302dfc32d7b2d47013cef4261d2fdfe12d5beb96057a447c104dd7ed26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation still names the historical compound record lk-c00e6613-0b49-4f7c-a7c4-3843a08623cf as the place where the Codex duty is recorded, while the DEPENDS_ON edge and the binding pre-start duty now sit in the successor lk-3ac4ddab-6cb0-4530-a293-6bb1638af75d.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace the reference to lk-c00e6613-... in limitations[1] with lk-3ac4ddab-6cb0-4530-a293-6bb1638af75d (and lk-c540342e-... for par. 2 if wanted).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the FAQ does not state whether the construction-year proportionality limits an outside employer's identification steps. The FAQ's answer for a contractor renovating a private home (p-a7d0cc0dfef8d6f3972b62e3, p-90de5414319118468b365f02) does address it as guidance: identification only of the materials that can expose the workers, and where the building dates from after 2001 and contains no asbestos no asbestos measures are needed; in case of doubt an expert inventory. Guidance only, but 'not stated' is inaccurate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword limitations[2]: the FAQ (guidance, not law) limits identification at a private home to materials that can cause exposure and treats a post-2001 building without asbestos as needing no asbestos measures; whether that binds under art. VI.3-10 is not established.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15775ccd20faffdcf69643af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d82f22ddfead13acfa39e12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee18b609d0dc6794fa4f4603",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3ac4ddab-6cb0-4530-a293-6bb1638af75d": "1d451b260b963ec6aa90c62d806dca3b80b389ead3fc9f7ec6f0e59d531bec47"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "de2083302dfc32d7b2d47013cef4261d2fdfe12d5beb96057a447c104dd7ed26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction tradespeople and their employers are the FAQ's addressees; the binding counterpart is art. VI.3-10 par. 1.",
+        "blind": true
+      },
+      "notes": "Reference record clearly labelled as guidance; binding duty correctly attributed to the employer of the outside undertaking and the inventory request/no-start rule limited to works for an employer, matching art. VI.3-10 par. 1. Dependency digest matches the bundle. Two minor note corrections."
+    },
+    {
+      "propositionId": "lk-a9c0ce3b-3d24-4257-9de2-d9044b780c72",
+      "inputSha256": "f2445b7397195583b1b1d13ac8949e948c37e50c53ac64840239e00525e86e67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. III.5-13 sits in chapter II 'Opslag in verplaatsbare recipiënten' (arts. III.5-6 to III.5-14) of book III title 5, so 'de recipiënten' are the portable containers of that chapter; the title and action say 'containers ... in stores' generally, which could be read to cover fixed reservoirs (chapter III).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the duty concerns portable containers (chapter II, art. III.5-2 § 1, 7°) in stores within book III title 5.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Title-wide derogations of book III title 5 are not stated: art. III.5-3 (short-term storage linked to road, rail, water or air transport, incl. loading/unloading and transfer, is not subject to the title, except stores in ports, quays or rail yards meant for regular short-term storage) and art. III.5-5 (the Minister may, by reasoned decree after the TWW directorate's advice, grant derogations from the title's technical prescriptions under stated conditions). Neither changes the duty for an ordinary construction company, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to conditions/exceptions: art. III.5-3 transport-linked short-term storage outside the title (with its port/quay/rail-yard counter-exception) and art. III.5-5 possibility of an individual ministerial derogation from the technical prescriptions; cite p-8c80e0fb8c3669fbb3e15756 and the art. III.5-5 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00b51a50e9885de6360a4a30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd59bfd155f475687292246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5050a705ffa9b1818c9f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f2445b7397195583b1b1d13ac8949e948c37e50c53ac64840239e00525e86e67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company keeping flammable liquids above the III.5-1 thresholds in a store is within the title.",
+        "blind": true
+      },
+      "notes": "Atomic (one handling duty); passive wording and inferred addressee disclosed; III.5-1 scope and exclusions stated. Minor: chapter context (portable containers) and III.5-3/III.5-5 not stated."
+    },
+    {
+      "propositionId": "lk-b6ed1c1e-e521-4683-881b-4b87dbec74a4",
+      "inputSha256": "e50edd7c52e7851325fb4aa9724cacfd33e1efc838874871e6aec087fa0fb51c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ed318a9d5176aa2b5bbddcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0d50b379299f39c100bd49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a3636769b4459be5e788ee2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb19f0c489db9f3087b57d4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54442d87d40fd2e12b8d83cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e50edd7c52e7851325fb4aa9724cacfd33e1efc838874871e6aec087fa0fb51c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every employer, including a construction company, is bound under art. I.2-1 and I.2-8.",
+        "blind": true
+      },
+      "notes": "One duty (draw up and renew the written five-year global prevention plan); eight items, size/risk proportionality, § 1/1 group C/D rule from 1 January 2022 and art. I.2-12 renewal correct. Searched the Code for other plan exemptions: only art. X.6-5 (domestic staff), correctly stated as not covering construction."
+    },
+    {
+      "propositionId": "lk-be3fd17c-71a6-41b0-88d0-1b09fa6f2c31",
+      "inputSha256": "3ce04bebcb2017eed0b93a08c593d577e6baac3eff783d9969b7cd5adcbed98c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The rule that safety and occupational-medicine competences may never be exercised by one and the same person is a standing composition prohibition independent of the employer's competence decision (no common trigger); it is kept as a condition rather than its own record. Correctly described and not misleading, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Optionally split the one-person incompatibility into its own prohibition record with a SPLIT_FROM/RELATED edge, or add a limitation explaining why it is kept together.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac7760fe753f4aa51ed582eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f223529a82a2cbd71e8105e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1138a694a045d07528462082",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3ce04bebcb2017eed0b93a08c593d577e6baac3eff783d9969b7cd5adcbed98c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every employer with an internal prevention service, including a construction company, decides its in-house versus external competences under art. II.1-13.",
+        "blind": true
+      },
+      "notes": "Corrections verified against art. II.1-13: medical-supervision reservation, II.7-19 follow-up, I.1-3 14° fallback and the last-paragraph option for ergonomics/hygiene (expertise of II.3-30 § 1, 3° and 4°, time and means) are correct and not overstated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.4,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1.0",
   "id": "lk-860a999c-5a7c-4fec-9e45-dca311dc4967",
-  "kind": "obligation",
-  "title": "Fedris guidance: every private-sector employer must be affiliated with an approved accident-at-work insurer; if it is not, every accident at work or on the way to or from work is declared to Fedris, which compensates the victim, recovers all amounts from the employer and charges an ex officio affiliation contribution, and the employer may be prosecuted (guidance, not law)",
+  "kind": "reference",
+  "title": "Fedris guidance (reference, not an obligation): every private-sector employer must be affiliated with an approved accident-at-work insurer; if it is not, every accident at work or on the way to or from work is declared to Fedris, which compensates the victim, recovers all amounts from the employer and charges an ex officio affiliation contribution, and the employer may be prosecuted; the Accidents at Work Act itself imposes the insurance (art. 49), has Fedris compensate where the employer did not insure (art. 58, § 1, 3°) and funds Fedris with contributions from employers that fail to insure and amounts recovered from defaulting employers (art. 59, 4° and 5°); no archived legal text was found for the declaration to Fedris itself",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
@@ -78,23 +78,67 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Voor arbeidsongevallen in de publieke sector geldt een ander stelsel."
+    },
+    {
+      "id": "e8",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-c87e294c8664ceff8cd2f5ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever is verplicht een arbeidsongevallenverzekering aan te gaan bij een verzekeringsonderneming"
+    },
+    {
+      "id": "e9",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-0bc9147f9de271dac5e269fd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de schadeloosstelling inzake de arbeidsongevallen toe te kennen overeenkomstig de bepalingen van deze wet, wanneer de werkgever geen verzekering heeft aangegaan zoals voorgeschreven bij artikel 49"
+    },
+    {
+      "id": "e10",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-e5b744d2eda87c8f77bda075",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de bijdragen verschuldigd door de werkgevers die verzuimen een verzekeringscontract af te sluiten bij een (verzekeringsonderneming)."
+    },
+    {
+      "id": "e11",
+      "sourceId": "accidents-at-work-act-1971",
+      "sourceSha256": "1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd",
+      "passageId": "p-e5b744d2eda87c8f77bda075",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de bedragen verhaald op (verzekeringsondernemingen) en werkgevers die in gebreke blijven;"
     }
   ],
   "actor": {
-    "text": "Private-sector employer that has not insured its accident-at-work risk.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Private-sector employer that has not insured its accident-at-work risk (the duty to insure is art. 49 of the Accidents at Work Act).",
+    "evidenceIds": ["e1", "e2", "e8"]
   },
   "action": {
-    "text": "Declares every accident at the workplace or on the way to or from work to Fedris instead of an insurer.",
+    "text": "Per Fedris: declares every accident at the workplace or on the way to or from work to Fedris instead of an insurer. The archived Act names only the declaration to the competent insurer (art. 62); the legal basis of a declaration to Fedris was not found in the archived texts, so this step is the authority's reading.",
     "evidenceIds": ["e2"]
   },
   "conditions": [
     {
-      "text": "If the accident is recognised, Fedris compensates the victim as an insurer would, then recovers all amounts paid from the employer and charges a contribution for ex officio affiliation.",
-      "evidenceIds": ["e3", "e4", "e5"]
+      "text": "Law: where the employer has not taken out the insurance required by art. 49, Fedris grants the compensation under the Act (art. 58, § 1, 3°).",
+      "evidenceIds": ["e9"]
     },
     {
-      "text": "The employer may also be prosecuted.",
+      "text": "Law: Fedris is funded, among other things, by the contributions due from employers that fail to take out an insurance contract and by the amounts recovered from defaulting employers (art. 59, 4° and 5°); per Fedris, it recovers all amounts paid and charges a contribution for ex officio affiliation.",
+      "evidenceIds": ["e10", "e11", "e3", "e4", "e5"]
+    },
+    {
+      "text": "Per Fedris, the employer may also be prosecuted; the penal provision was not read.",
       "evidenceIds": ["e6"]
     }
   ],
@@ -108,7 +152,8 @@
   "quantities": [],
   "limitations": [
     "Guidance, not law: Fedris web page on declaring an accident at work in the private sector (fedris-accident-declaration-procedure-private-sector, authority INSTRUCTION). It explains the legal duties but is not a legal instrument; where it adds detail not found in the archived statute or royal decree, treat that detail as the authority's reading only. The page date and later changes were not verified.",
-    "The underlying statutory provisions (Accidents at Work Act art. 49 on the duty to insure, art. 58 on Fedris' tasks and art. 59quater on recovery and surcharges) were only partly read; arts. 58 and 59 themselves were not read. The insurance duty is the subject of the separate art. 49 proposition.",
+    "Arts. 49, 58, § 1, 3° and 59, 4° and 5° of the Accidents at Work Act (accidents-at-work-act-1971) are now cited; art. 59quater (recovery, surcharge and interest) leaves the calculation and collection to the King, whose decree was not read, and the penal provisions were not read. The insurance duty is the subject of the separate art. 49 proposition.",
+    "LR5 improvement 2026-12-11: kind changed from obligation to reference, because the declaration of every accident to Fedris rests only on the Fedris page; the statutory basis of the rest is now cited from the Act (e8 art. 49, e9 art. 58, § 1, 3°, e10 and e11 art. 59, 4° and 5°).",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -119,14 +164,5 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "7f0e1e1604ea285fca1556d027521091f5c6a138f2235a8bb74c21e53191d82d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the archived Fedris procedure page states the affiliation duty, the declaration to Fedris by an uninsured employer, the recovery and the possible prosecution as described; it is marked as guidance, not law, and \"kan\" is kept as a possibility. It applies to a private-sector employer."
-  }
+  "review": null
 }
