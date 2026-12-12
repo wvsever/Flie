@@ -1,0 +1,350 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cb4320bc4524eaac2f8a2a5b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5fin2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "458a95aa34359b2216d5a25c0fa2648fd62d6b43",
+  "startedAt": "2026-12-12T00:35:54Z",
+  "completedAt": "2026-12-12T00:37:56Z",
+  "assigned": [
+    "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab",
+    "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab",
+      "inputSha256": "c15dffe02332123812c8b1822f778650f3ec2e771511cc26ceb203f0f8ed2639",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The correction is right: art. 19, first and second paragraphs, of the Act of 24 July 1987 make the user responsible during the placement for arts. 157 to 169 of the Programme Act, and art. 32, § 4, extends this to workers made available under art. 32. It omits art. 32bis, § 4, of the same Act, which equally makes the user responsible for the place-of-work provisions 'zoals bedoeld bij artikel 19' for workers made available within a regionally recognised employment pathway (context: temporary-work-act-1987 p-85756fcbde62f72ba8d52384). Not material for most construction users, but the list of user situations is incomplete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22", "e26"],
+          "proposedCorrection": "In the actor and the art. 19 condition, add 'and workers made available under art. 32bis (employment pathway), art. 32bis, § 4' citing p-85756fcbde62f72ba8d52384.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d576464589b61d45ed81a5d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16343b7e6194e6c086e5e005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56a7c869561d0b95a480134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64b9d6049c46ababd653dba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca67550e626910c94c4ec46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94dcb0b12bcec20116c7d896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8af3efbb7c1b9bc6d7779620",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7c33fffcafa04ef7ab1a00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11de424793a96c35d55ab9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e0a5dd658c4e4aac7e97b76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e77bfa70ebf74c7b94565aa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f8add3f869fffaa15981b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1146873f26f6b47ed1d35209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-107d533577602a7ecfda704c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98c8a2964647bc2ede0fc26c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed37cc2cfc2edc2f7ea55857",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ff9e61e705c876178de8ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c087fb2bcbde7a45a78364f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb28b60893a801687a8ef018",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ceb4151b5ad0114c7cb511b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112feb6ac0e21ce7c5382e95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b11f553a101f4edecc6b58d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38a6af6c8693b61a41b3aedb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed1b12aafaf41b8b5c4a8df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae4f9f693d3bea39d1ed126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1386ec570b0bed86431693ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb0d4c05eddcce966b496d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees implementing the Act of 24 July 1987 (Justel lists 51), in particular any decree under art. 19, third paragraph, 2°, allocating obligations between user and agency: not archived",
+        "Any royal decree under arts. 162 or 163 of the Programme Act of 22 December 1989: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c15dffe02332123812c8b1822f778650f3ec2e771511cc26ceb203f0f8ed2639",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 160-161 of the Programme Act of 22 December 1989 apply to any Belgian employer of part-time workers, including construction companies, and art. 19 of the Act of 24 July 1987 makes a construction company that uses part-time agency workers responsible for them during the placement.",
+        "blind": true
+      },
+      "notes": "Correction verified against art. 19 (text updated to 1 June 2026), art. 32 § 4 and art. 39bis of the Act of 24 July 1987; the allocation power of art. 19, third paragraph, 2°, is correctly kept unknown. Flexi-job art. 11 exception (subsection 2 only), arts. 162-165 and 169 substitutes, RD 8 March 1990 contents and timing re-checked; no new error. PC 124 agency CAO of 4 December 2014 sets no different allocation."
+    },
+    {
+      "propositionId": "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5",
+      "inputSha256": "09fa22948dacf17af9793c33ac493c42e0fe8c6743dcd1f6b488950176a31057",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The new limitation says whose work rules' place of consultation applies for an agency worker (user's or agency's) is 'not stated in the texts read and is unknown'. Art. 19, second paragraph, of the Act of 24 July 1987 (e27's passage) itself lists 'de arbeidsreglementen' among the provisions that apply at the place of work and that the user applies during the placement, and art. 9 of the PC 124 agency-work CAO of 4 December 2014 (pc124-agency-work-cao-2014-12-04, made binding by RD of 26 October 2015) allows agency work in construction only under the user's work rules including their schedules. So the texts point to the user's work rules; the record's 'unknown' is cautious, not harmful, but it can be narrowed. Also, like the sibling record, art. 32bis, § 4 (employment-pathway workers made available) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26", "e27", "e30"],
+          "proposedCorrection": "Replace 'is not stated in the texts read and is unknown' with: 'art. 19, second paragraph, lists the work-rules provisions among those the user applies during the placement (and PC 124 CAO of 4 December 2014, art. 9, requires construction agency work to follow the user's work rules and schedules), which points to the user's work rules; no decree under art. 19, third paragraph, 2°, is archived.' Add art. 32bis, § 4, beside art. 32, § 4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fc8e1160c2896f9b32e7a4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2214e8810700ba60336c21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcc93b11c789c17dbe682c18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c57d7855b9ae9b715355012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d576464589b61d45ed81a5d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52ecca9e0677d6d371398d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd21a5fa7a2ac37c79e743db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eda2cb0cd6dd4f0cd67202f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-249f56800f0881ee0e68d495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ba637a7074793a6abef6637",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aefbbaaee2308de6d372b663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa85b80f07ad349419c4bc99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7d96bbf0b5867d464604d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c7148898fa1096b613572df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d": "b53537ba1936df6cae34461ad7f723ccced7c21068118a3a6aed0b875bef3275"
+      },
+      "unreadSources": [
+        "Royal decrees implementing the Act of 24 July 1987 (Justel lists 51), in particular any decree under art. 19, third paragraph, 2°, allocating obligations between user and agency: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "09fa22948dacf17af9793c33ac493c42e0fe8c6743dcd1f6b488950176a31057",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 157-159 of the Programme Act of 22 December 1989 and art. 6 of the Work Rules Act apply to Belgian construction employers of part-time workers, and art. 19 of the Act of 24 July 1987 makes the construction user responsible for part-time agency workers during the placement.",
+        "blind": true
+      },
+      "notes": "Correction verified: art. 19 and art. 32 § 4 of the Act of 24 July 1987 support the user's responsibility; art. 159, second paragraph, last sentence (time window and days) correctly added and dated 10 November 2022. Presence-registration exceptions (art. 157 second para, art. 159 fourth para) correctly limited to keeping duties and to the art. 24 maintenance/cleaning system. Flexi-job art. 11 now disapplies only subsection 2, so no flexi exception is missing here."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.1,
+      "detail": "run once by the orchestrator at 458a95aa34359b2216d5a25c0fa2648fd62d6b43 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at 458a95aa34359b2216d5a25c0fa2648fd62d6b43 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}
