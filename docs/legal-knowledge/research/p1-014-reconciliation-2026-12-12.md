@@ -36,6 +36,14 @@ All old drafts are deferred outside the active corpus until a specific verified 
 
 157 of 199 passages had draft representation. Forty-two lacked a draft; no package is claimed semantically complete. Routine expansion is suspended. The historical assignment had 199 passages; the current main assignment has 200, with its tenth package replaced by `rq-63e5c7caf0b973640110508eb575bc3b` (20 passages). The old tenth package `rq-db28d96c1393173c9e463e27164bf988` had 19 passages. On current main, 157 of 200 passage IDs match the deferred inventory; 43 are unrepresented. These figures are archival draft coverage, not active corpus coverage.
 
+## Synchronization checkpoint — 12 December 2026
+
+- Main inspected at `b55558b15a1148d9e7f0648d593fd68961ac3bcc`. The current assignment and pinned inventory were compared directly: 200 assigned passage IDs, 157 distinct archived draft passage IDs, all 157 present in the assignment; 43 without a historical draft.
+- Merged [PR #239](https://github.com/wvsever/Flie/pull/239) already researched the added passage `p-15b0af575a7949d5c2d6b786` (article 10.1.14 §1, publisher version 1490698). Its [research report](../research-results/p1-011-018-new-passages-2026-12-11.md) records NO_RELEVANT_CLAIM: the procedure concerns household applicants and administering bodies, rather than contractors acting as such. The future commencement is unknown; do not interpret the publisher placeholder as an operative date. This is a cited prior research outcome, not a new independent review.
+- Of the 43 passages without historical drafts, one therefore has a documented no-claim outcome and 42 remain without a disposition established by this reconciliation. The 157 drafts remain deferred, not approved. Do not equate these counts with current active corpus coverage.
+- Merged [P1-012 PR #171](https://github.com/wvsever/Flie/pull/171) contains further research on the same instrument. Its [report](../research-results/p1-012-energy-batch.md) contains no exact P1-014 passage ID matches; semantic overlap has not been ruled out. Retain all main records unchanged.
+- Official source for future article-level checks: [Energiebesluit of 19 November 2010](https://codex.vlaanderen.be/portals/codex/documenten/1019755.html). No full source/version comparison or factory certification is asserted here.
+
 ## Deferred draft inventory
 
 All rows: deferred pending verified gap and current-law/source comparison. Links are pinned to historical Git objects and do not point to active propositions.
