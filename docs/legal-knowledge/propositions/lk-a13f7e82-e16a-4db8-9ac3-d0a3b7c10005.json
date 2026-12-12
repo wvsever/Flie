@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005",
   "kind": "prohibition",
   "title": "Precharged refrigeration and heat pump quota coverage",
@@ -25,6 +25,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het in de eerste alinea vastgestelde verbod is met ingang van 1 januari 2025 van toepassing op dergelijke doseerinhalatoren."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de vrijgave door de douane voor vrij verkeer in de Unie of het voor het eerst in de Unie, al dan niet tegen betaling, leveren of beschikbaar stellen aan een andere persoon, of het gebruik van geproduceerde stoffen of van vervaardigde producten of apparatuur, voor eigen gebruik;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-d683eef18976729a43ce29ed",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit artikel is niet van toepassing op ondernemingen die per jaar minder dan 10 ton CO2-equivalent aan fluorkoolwaterstoffen in de in lid 1 vermelde producten of apparatuur in de handel brengen."
     }
   ],
   "actor": {
@@ -35,22 +55,29 @@
     "text": "Do not place covered precharged refrigeration, air-conditioning equipment, heat pumps or metered-dose inhalers on market unless Annex I Part 1 substances are accounted for in quota regime.",
     "evidenceIds": ["e1", "e2"]
   },
-  "conditions": [],
-  "exceptions": [],
-  "timing": [],
+  "conditions": [
+    {
+      "text": "Covered precharged products/equipment contain Annex I Part 1 substances and are placed on the Union market as defined by Article 3(6), including customs release for free circulation.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Article 19(6): Article 19 is inapplicable when the undertaking places less than 10 tonnes CO2-equivalent of HFCs in Article 19(1) products or equipment on the market per year; exactly 10 tonnes is not exempt. This does not exempt other F-gas obligations.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "For metered-dose inhalers the prohibition applies from 1 January 2025; the proposition also covers refrigeration, air-conditioning and heat pumps.",
+      "evidenceIds": ["e2"]
+    }
+  ],
   "quantities": [],
   "limitations": [
-    "Check product classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Conditional relevance: an HVAC/construction undertaking may itself be the relevant importer, manufacturer, first placer or supplier; its business sector alone does not establish that role. Ordinary installation of equipment already lawfully placed on the EU market does not by itself trigger first-placement/import obligations. Verify the actual transaction, product and operator role; no default legal compliance determination.",
+    "Source basis: Regulation (EU) 2024/573, archived Dutch text; official EUR-Lex https://eur-lex.europa.eu/eli/reg/2024/573/oj and Commission stakeholder guidance https://climate.ec.europa.eu/areas-action/fluorinated-greenhouse-gases/stakeholder-obligations/f-gases-equipment-and-products_en. Research only; independent review and any subsequent amendments remain to be checked."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "525fd3a7eee5db95c6e078841371d4f93323229fc2eff280e2046178933e14b6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 19 of Regulation 2024/573 read in full; the quotes are correct, but the quota coverage ban on placing precharged equipment on the market binds manufacturers and importers. Rejected as of no use to a construction or installation company."
-  }
+  "review": null,
+  "relationships": []
 }

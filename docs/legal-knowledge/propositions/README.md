@@ -3749,7 +3749,7 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
-| [lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007](lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007.json) | Annual F-gas reporting for products and equipment | REJECTED | ACTIVE |
+| [lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007](lk-d4c2b9f1-a72c-4bd9-8e61-dc39a7b20007.json) | Annual F-gas reporting for products and equipment | PROPOSED | ACTIVE |
 | [lk-a71e3d8c-a71c-4bd3-9e82-c8d2a7f10008](lk-a71e3d8c-a71c-4bd3-9e82-c8d2a7f10008.json) | Commission assessment of HFC quota phase-down on heat pumps | REJECTED | ACTIVE |
 | [lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008](lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008.json) | Electrical switchgear derogation evidence retention | PROPOSED | ACTIVE |
 | [lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007](lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007.json) | Electrical switchgear pre-order derogation | RESEARCH_REVIEWED | ACTIVE |
@@ -3761,7 +3761,7 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-b3c9e7a1-a71c-4bd3-9e82-c8d2a7f10005](lk-b3c9e7a1-a71c-4bd3-9e82-c8d2a7f10005.json) | F-gas exceptional time-limited HFC quota exemption | REJECTED | ACTIVE |
 | [lk-71d2a9bf-73d2-48b6-9fa1-fc7ab2e10008](lk-71d2a9bf-73d2-48b6-9fa1-fc7ab2e10008.json) | F-gas existing switchgear repair components | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c81b7e29-c7b1-48d3-9a2e-b7c1d9a3000a](lk-c81b7e29-c7b1-48d3-9a2e-b7c1d9a3000a.json) | F-gas extended producer responsibility financing | REJECTED | ACTIVE |
-| [lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b](lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b.json) | F-gas foam panel labelling | REJECTED | ACTIVE |
+| [lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b](lk-d9283f61-0c9d-4ad2-91b5-ade8b4e1000b.json) | F-gas foam panel labelling | PROPOSED | ACTIVE |
 | [lk-5bc8d274-a16b-46c8-8d3f-7c9e24b10004](lk-5bc8d274-a16b-46c8-8d3f-7c9e24b10004.json) | F-gas foam panel removal during building works | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007](lk-a2b9c7d1-c7b1-48d3-9a2e-b7c1d9a30007.json) | F-gas hermetically sealed equipment | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a8c21f7e-e4b7-4a2d-9f31-c1b8d7a20009](lk-a8c21f7e-e4b7-4a2d-9f31-c1b8d7a20009.json) | F-gas illegal trade traceability delegated measures | REJECTED | ACTIVE |
@@ -3769,22 +3769,22 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005](lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005.json) | F-gas laminated board foam removal infeasibility evidence | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009](lk-c7a38e2d-a37b-4ce2-9d81-b6c21f3a0009.json) | F-gas large split system GWP 150 market restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008](lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008.json) | F-gas large split system GWP 750 market restriction | RESEARCH_REVIEWED | ACTIVE |
-| [lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c](lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c.json) | F-gas leak check interval for highest covered tier | RESEARCH_REVIEWED | ACTIVE |
-| [lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a](lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a.json) | F-gas leak check interval for lowest covered tier | RESEARCH_REVIEWED | ACTIVE |
-| [lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b](lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b.json) | F-gas leak check interval for middle covered tier | RESEARCH_REVIEWED | ACTIVE |
+| [lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c](lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c.json) | F-gas leak check interval for highest covered tier | PROPOSED | ACTIVE |
+| [lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a](lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a.json) | F-gas leak check interval for lowest covered tier | PROPOSED | ACTIVE |
+| [lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b](lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b.json) | F-gas leak check interval for middle covered tier | PROPOSED | ACTIVE |
 | [lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e](lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e.json) | F-gas leak-check quantity trigger | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a](lk-9fe2a7c3-a37b-4ce2-9d81-b6c21f3a000a.json) | F-gas mixture GWP calculation | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8c9a1d3e-c7b1-48d3-9a2e-b7c1d9a30006](lk-8c9a1d3e-c7b1-48d3-9a2e-b7c1d9a30006.json) | F-gas operator identity | RESEARCH_REVIEWED | ACTIVE |
-| [lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004](lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004.json) | F-gas portal registration before import or export | REJECTED | ACTIVE |
-| [lk-b2f7c8a1-e4b7-4a2d-9f31-c1b8d7a2000b](lk-b2f7c8a1-e4b7-4a2d-9f31-c1b8d7a2000b.json) | F-gas precharged equipment customs conformity documents | REJECTED | ACTIVE |
+| [lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004](lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004.json) | F-gas portal registration before import or export | PROPOSED | ACTIVE |
+| [lk-b2f7c8a1-e4b7-4a2d-9f31-c1b8d7a2000b](lk-b2f7c8a1-e4b7-4a2d-9f31-c1b8d7a2000b.json) | F-gas precharged equipment customs conformity documents | PROPOSED | ACTIVE |
 | [lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009](lk-cf8a1d52-a16b-46c8-8d3f-7c9e24b10009.json) | F-gas product manuals and advertising information | REJECTED | ACTIVE |
 | [lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008](lk-d1e6b9f4-e4b7-4a2d-9f31-c1b8d7a20008.json) | F-gas prohibited non-refillable container seizure | REJECTED | ACTIVE |
 | [lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a](lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a.json) | F-gas reclaimed or recycled cylinder label | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007](lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007.json) | F-gas refillable container import documentation | REJECTED | ACTIVE |
-| [lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005](lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005.json) | F-gas refillable container return arrangement | REJECTED | ACTIVE |
-| [lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006](lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006.json) | F-gas refillable container supplier evidence retention | REJECTED | ACTIVE |
+| [lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005](lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005.json) | F-gas refillable container return arrangement | PROPOSED | ACTIVE |
+| [lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006](lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006.json) | F-gas refillable container supplier evidence retention | PROPOSED | ACTIVE |
 | [lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009](lk-e0982a4d-0c9d-4ad2-91b5-ade8b4e10009.json) | F-gas relabelling after retrofit | RESEARCH_REVIEWED | ACTIVE |
-| [lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d](lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d.json) | F-gas servicing record retention | RESEARCH_REVIEWED | ACTIVE |
+| [lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d](lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d.json) | F-gas servicing undertaking retention of records for equipment requiring Article 5(1)… | PROPOSED | ACTIVE |
 | [lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006](lk-e24c7a19-a37b-4ce2-9d81-b6c21f3a0006.json) | F-gas small air-to-air split system market restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005](lk-ad71b2e3-a37b-4ce2-9d81-b6c21f3a0005.json) | F-gas small air-to-water split system market restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007](lk-b3f6e8d1-a37b-4ce2-9d81-b6c21f3a0007.json) | F-gas small split system full fluorinated gas market restriction | RESEARCH_REVIEWED | ACTIVE |
@@ -3808,11 +3808,11 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2](lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2.json) | Omgevingshandhavingsbesluit annex 1, art. 28 (version from 1 April 2026): under… | PROPOSED | ACTIVE |
 | [lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b](lk-f8b2e61c-e31c-46a9-8db7-d31a6f2c000b.json) | Other self-contained HVAC and heat pump GWP 150 restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d](lk-a96d3721-a39d-4c72-9b56-8e21d4f9a00d.json) | Post-repair F-gas verification | RESEARCH_REVIEWED | ACTIVE |
-| [lk-e1d7a3b8-c7b1-48d3-9a2e-b7c1d9a3000b](lk-e1d7a3b8-c7b1-48d3-9a2e-b7c1d9a3000b.json) | Precharged equipment Article 19 de minimis exemption | REJECTED | ACTIVE |
-| [lk-68e0bcf2-e16a-4db8-9ac3-d0a3b7c10006](lk-68e0bcf2-e16a-4db8-9ac3-d0a3b7c10006.json) | Precharged equipment conformity declaration and retention | REJECTED | ACTIVE |
-| [lk-09b3e1a7-e16a-4db8-9ac3-d0a3b7c10007](lk-09b3e1a7-e16a-4db8-9ac3-d0a3b7c10007.json) | Precharged equipment independent audit | REJECTED | ACTIVE |
-| [lk-e71f8a2c-a72c-4bd9-8e61-dc39a7b20008](lk-e71f8a2c-a72c-4bd9-8e61-dc39a7b20008.json) | Precharged equipment verification report submission threshold | REJECTED | ACTIVE |
-| [lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005](lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005.json) | Precharged refrigeration and heat pump quota coverage | REJECTED | ACTIVE |
+| [lk-e1d7a3b8-c7b1-48d3-9a2e-b7c1d9a3000b](lk-e1d7a3b8-c7b1-48d3-9a2e-b7c1d9a3000b.json) | Precharged equipment Article 19 de minimis exemption | PROPOSED | ACTIVE |
+| [lk-68e0bcf2-e16a-4db8-9ac3-d0a3b7c10006](lk-68e0bcf2-e16a-4db8-9ac3-d0a3b7c10006.json) | Precharged equipment conformity declaration and retention | PROPOSED | ACTIVE |
+| [lk-09b3e1a7-e16a-4db8-9ac3-d0a3b7c10007](lk-09b3e1a7-e16a-4db8-9ac3-d0a3b7c10007.json) | Precharged equipment independent audit | PROPOSED | ACTIVE |
+| [lk-e71f8a2c-a72c-4bd9-8e61-dc39a7b20008](lk-e71f8a2c-a72c-4bd9-8e61-dc39a7b20008.json) | Precharged equipment verification report submission threshold | PROPOSED | ACTIVE |
+| [lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005](lk-a13f7e82-e16a-4db8-9ac3-d0a3b7c10005.json) | Precharged refrigeration and heat pump quota coverage | PROPOSED | ACTIVE |
 | [lk-a9e85b13-a16b-46c8-8d3f-7c9e24b10006](lk-a9e85b13-a16b-46c8-8d3f-7c9e24b10006.json) | Recovered F-gas refill restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-fd347b10-a8d1-42b7-9c3e-ace8f13b0008](lk-fd347b10-a8d1-42b7-9c3e-ace8f13b0008.json) | Relocation of existing EU electrical switchgear | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e731b69a-e25a-4b13-8c40-8df9b31c000f](lk-e731b69a-e25a-4b13-8c40-8df9b31c000f.json) | Repair parts for existing restricted F-gas equipment | RESEARCH_REVIEWED | ACTIVE |

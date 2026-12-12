@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-a20c8b7e-a72c-4bd9-8e61-dc39a7b20004",
   "kind": "obligation",
   "title": "F-gas portal registration before import or export",
@@ -25,32 +25,75 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de in- of uitvoer van gefluoreerde broeikasgassen en van producten en apparatuur die gefluoreerde broeikasgassen bevatten, behalve in het geval van tijdelijke opslag zoals gedefinieerd in artikel 5, punt 17), van Verordening (EU) nr. 952/2013;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-746bc4119f4312cbc71dfbb0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de vrijgave door de douane voor vrij verkeer in de Unie of het voor het eerst in de Unie, al dan niet tegen betaling, leveren of beschikbaar stellen aan een andere persoon, of het gebruik van geproduceerde stoffen of van vervaardigde producten of apparatuur, voor eigen gebruik;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-379dcb4c6dcc4cfd904b424d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De registratie in het F-gasportaal is pas geldig zodra zij door de Commissie is gevalideerd en zolang zij niet door de Commissie is geschorst of ingetrokken of door de onderneming is ingetrokken."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-379dcb4c6dcc4cfd904b424d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een geldige registratie in het F-gasportaal op het moment van invoer of uitvoer vormt een uit hoofde van artikel 22 vereiste vergunning."
+    },
+    {
+      "id": "e6",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-d69e94f822684243af53b00b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit lid is niet van toepassing op producten en apparatuur die persoonlijke bezittingen zijn."
     }
   ],
   "actor": {
-    "text": "Undertaking",
+    "text": "Undertaking importing or exporting F-gases or products/equipment containing them.",
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Hold valid F-gas portal registration before importing or exporting F-gases or products and equipment containing them, except temporary storage.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Hold valid F-gas Portal registration before the covered import or export; valid registration at import/export constitutes the Article 22 licence.",
+    "evidenceIds": ["e1", "e2", "e4", "e5"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "Actual import/export, not merely an intra-EU purchase; registration must have been validated by the Commission and remain valid.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Temporary storage within the meaning of Article 5(17) of Regulation (EU) No 952/2013 is excluded from Article 20(4)(a). Article 22(1) separately exempts personal effects from its licence rule.",
+      "evidenceIds": ["e2", "e6"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Check product classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Conditional relevance: an HVAC/construction undertaking may itself be the relevant importer, manufacturer, first placer or supplier; its business sector alone does not establish that role. Ordinary installation of equipment already lawfully placed on the EU market does not by itself trigger first-placement/import obligations. Verify the actual transaction, product and operator role; no default legal compliance determination.",
+    "Source basis: Regulation (EU) 2024/573, archived Dutch text; official EUR-Lex https://eur-lex.europa.eu/eli/reg/2024/573/oj and Commission stakeholder guidance https://climate.ec.europa.eu/areas-action/fluorinated-greenhouse-gases/stakeholder-obligations/f-gases-equipment-and-products_en. Research only; independent review and any subsequent amendments remain to be checked.",
+    "Legislative procedure 2025/0130(COD), COM(2025)501, proposes narrowing Article 20(4)(a); do not apply a proposal as binding law. Verify Official Journal publication and effective dates before future use."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "81eb897927cfcb7bc8f1eb181831f4aad810fa8ca745050a6cdf582d764a8d82",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 20(4)(a) and Art. 22(1) of Regulation 2024/573 were read and the quotes match, but the F-gas portal registration concerns importers and exporters of F-gases and of products containing them, not installation, servicing, leak checks or records. Rejected as of no use to a construction or field-service company running Flie."
-  }
+  "review": null,
+  "relationships": []
 }

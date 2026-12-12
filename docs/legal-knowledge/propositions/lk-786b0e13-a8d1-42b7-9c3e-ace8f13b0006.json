@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006",
   "kind": "obligation",
   "title": "F-gas refillable container supplier evidence retention",
@@ -15,6 +15,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De leveranciers van navulbare houders voor gefluoreerde broeikasgassen aan eindgebruikers bewaren gedurende een periode van ten minste vijf jaar vanaf levering aan de eindgebruiker bewijs van naleving van de in de eerste alinea bedoelde bindende regelingen, en stellen dat bewijs op verzoek ter beschikking van de bevoegde autoriteit van de betrokken lidstaat of van de Commissie."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-d86417ec4d5d718aa243d0c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Die regelingen worden bindend gemaakt voor de distributeurs van de navulbare houders voor gefluoreerde broeikasgassen aan eindgebruikers."
     }
   ],
   "actor": {
@@ -25,7 +35,12 @@
     "text": "Retain evidence of compliance with binding return arrangements and make it available on request to competent authority or Commission.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The undertaking actually supplies refillable F-gas containers to end users, rather than merely using a container in its own servicing operation.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -35,17 +50,17 @@
   ],
   "quantities": [],
   "limitations": [
-    "Check equipment classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Conditional relevance: an HVAC/construction undertaking may itself be the relevant importer, manufacturer, first placer or supplier; its business sector alone does not establish that role. Ordinary installation of equipment already lawfully placed on the EU market does not by itself trigger first-placement/import obligations. Verify the actual transaction, product and operator role; no default legal compliance determination.",
+    "Source basis: Regulation (EU) 2024/573, archived Dutch text; official EUR-Lex https://eur-lex.europa.eu/eli/reg/2024/573/oj and Commission stakeholder guidance https://climate.ec.europa.eu/areas-action/fluorinated-greenhouse-gases/stakeholder-obligations/f-gases-equipment-and-products_en. Research only; independent review and any subsequent amendments remain to be checked.",
+    "Supplying a container and charging equipment from a container are not automatically the same transaction. Verify who supplies the container to the end user."
   ],
-  "review": {
-    "decision": "REJECTED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "fe10dbc2a5656196c400806cfac6126a5567bdb9ab8012078da9f1522d1a6e70",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 12(4) of Regulation 2024/573 read; the quote is correct, but the evidence duty binds suppliers of refillable gas containers to end users. Rejected as of no use to a construction or installation company."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Retention evidence refers to binding return arrangements established under Article 11(4)."
+    }
+  ]
 }
