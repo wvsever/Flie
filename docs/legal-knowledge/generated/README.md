@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1145. Passage ranges: 150401.
+Sources: 1146. Passage ranges: 150476.
 
 ## Extraction status
 
-- EXTRACTED: 1120
+- EXTRACTED: 1121
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -662,7 +662,7 @@ Sources: 1145. Passage ranges: 150401.
 | [VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), continued, Belgian Official Gazette of 27 January 2009, first edition, fourth part (excerpt: PDF pages 1 to 42, printed pages 4737 to 4778, the whole part; scanned images without a text layer)](sources/flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-2.md) | VERIFIED | EXTRACTED | 3 |
 | [VLAREM II annex 5.6.1 (separation distances for above-ground storage of flammable liquids), version from 1 June 2015, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-5-6-1-2015-06-01.md) | VERIFIED | EXTRACTED | 2 |
 | [VLAREM II art. 1.1.2 (definitions), version of 11 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-11.md) | VERIFIED | EXTRACTED | 57 |
-| [VLAREM II art. 1.1.2 (definitions), version from 12 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-12.md) | FUTURE_EFFECTIVE | EXTRACTED | 57 |
+| [VLAREM II art. 1.1.2 (definitions), version from 12 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-12.md) | VERIFIED | EXTRACTED | 57 |
 | [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III for the BAT conclusions on waste-gas treatment in the chemical sector (Gazette 25 November 2025, numac 2025008482), Codex text](sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 391 |
 | [Flemish government decree of 11 September 2026 amending VLAREM II as regards explosives (Gazette 2 October 2026, numac 2026007109, in force 3 November 2026), Codex text; the last amendment of VLAREM II annex 1 before the industrial emissions decree of 1 October 2026](sources/flemish-vlarem-ii-explosives-amendment-decree-2026-09-11.md) | VERIFIED | EXTRACTED | 5 |
 | [Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions and landfill (Gazette 20 November 2026, numac 2026008277), Codex text](sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 266 |
@@ -1237,5 +1237,6 @@ Sources: 1145. Passage ranges: 150401.
 | [ORES sheet G-04 on preparing a technical room for 10 or more gas meters, version 07 of November 2021 (not law)](sources/ores-gas-meter-room-g04.md) | VERIFIED | EXTRACTED | 4 |
 | [Peppol BIS Billing 3.0 specification, version 3.0.22 (not law)](sources/peppol-bis-billing-3.md) | VERIFIED | EXTRACTED | 288 |
 | [Sibelga proposal of 2024 to amend the Brussels gas distribution technical regulation, published by Brugel (proposal, not the text in force; no installer rules)](sources/sibelga-gas-technical-regulation-proposal-2024.md) | RELATED_DOCUMENT_FOUND | EXTRACTED | 68 |
+| [STS 71-1 Na-isolatie van spouwmuren door in situ vullen van een luchtspouw met een nominale breedte van ten minste 50 mm (cavity-wall insulation), version October 2025, FOD Economie (technical specification, not law)](sources/sts-71-1-cavity-wall-insulation-2025-10.md) | VERIFIED | EXTRACTED | 75 |
 | [Synergrid G6/02, version 04/2005, procedure for the tightness check when a gas meter is opened manually or a non-conformity is found on the gas installation of the end user (network operator rule, not law)](sources/synergrid-g6-02-gas-non-conformity-2005.md) | VERIFIED | EXTRACTED | 15 |
 | [Synergrid G6/02 (French), procedure for a non-conforming customer gas installation when a meter is opened, version of 11 April 2005](sources/synergrid-g6-02-gas-non-conformity-2005-fr.md) | VERIFIED | EXTRACTED | 15 |
