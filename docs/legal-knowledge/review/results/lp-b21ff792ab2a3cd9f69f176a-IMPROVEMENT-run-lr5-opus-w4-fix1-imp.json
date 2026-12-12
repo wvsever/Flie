@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b21ff792ab2a3cd9f69f176a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fix1-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b9f6ee7c88f6f42019e751f890fc08ba4f30eb64",
+  "startedAt": "2026-12-12T02:04:15Z",
+  "completedAt": "2026-12-12T02:07:28Z",
+  "assigned": ["lk-04559dc2-1b22-4905-9e33-2eeda0221d35"],
+  "items": [
+    {
+      "propositionId": "lk-04559dc2-1b22-4905-9e33-2eeda0221d35",
+      "inputSha256": "4cb34a06f22332881f45f215cba32ec69fee22b9c592604545734c109ccd94db",
+      "outputSha256": "c1f0f57312776f5ca25438c15c67736e65840a2975baa3cc8c4bf389d191510a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The exception says arts. V.7-9 to V.7-11 are 'not a permission to exceed the ELVs' and that art. V.7-11 conditions 'include respecting the relevant ELVs'. That holds for V.7-9 and V.7-11, 1°, but art. V.7-11, 2°, a) allows the sensory-effect ELVs to be exceeded temporarily for magnetic fields (health-effect ELVs must be respected, with art. V.7-27 follow-up and V.7-28, 6° information). The statement is slightly too broad.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Say that art. V.7-11, 1° requires the sensory ELVs (table A3) to be respected or the health ELVs respected with spark-discharge measures and information; and that art. V.7-11, 2° allows the sensory-effect ELVs to be exceeded only temporarily while the health-effect ELVs are respected, with art. V.7-27 follow-up and art. V.7-28, 6° information.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception 0 now states the 'ofwel ... of' alternatives of art. V.7-11, 1° and 2°, the second alternative not requiring the sensory-effect ELVs (1°) or allowing them to be exceeded temporarily (2°, a), with health-effect ELVs respected, V.7-27 follow-up and V.7-28, 6° information; quotes e12, e13.",
+          "resolutionEvidence": ["p-f2445406ef3fbd9791c8d3ed"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "[Opus a f2] The art. V.7-36 derogation is described with arts. V.7-36 and V.7-37 only. Arts. V.7-38 to V.7-41 set the procedure and terms that bind it: application to the HUA directorate with the Committee minutes and the service's advice (V.7-38), enhanced health surveillance imposed in the permission (V.7-39), a fixed term with renewal at least one month before expiry on pain of lapse (V.7-40), and revocation when the justifying circumstances end (V.7-41).",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add one sentence on arts. V.7-38 to V.7-41 (application file, enhanced health surveillance, limited term with renewal one month before expiry, revocation), citing those passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception 3 now covers arts. V.7-38 to V.7-41 (application file to HUA, enhanced health surveillance, term with renewal one month before expiry, revocation); quotes e15 to e18.",
+          "resolutionEvidence": [
+            "p-239020770feabc5f42c77ea1",
+            "p-39beef007da134ff22fff022",
+            "p-a0340eed910dc7d0310ce58a",
+            "p-c383ec9a53865e4d5f9c24d6"
+          ]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The first exception says arts. V.7-9 to V.7-11 'are not a permission to exceed the ELVs' and that art. V.7-11 applies 'on cumulative conditions that include respecting the relevant ELVs'. Art. V.7-11 is built as alternatives ('mits ofwel ... of'): either the sensory-effect ELVs (table A3) are not exceeded, or a second set of cumulative conditions is met. In that second set, for electric fields (1°) only the health-effect ELVs (A2) must be respected, with spark discharges and contact currents prevented under art. V.7-24 and information under art. V.7-28, 6°; for magnetic fields (2°) the sensory-effect ELVs may be exceeded temporarily (2° a), with health ELVs respected, art. V.7-27 follow-up and information. V.7-11 therefore does allow exposure above sensory-effect ELVs, which is why art. V.7-26 names it as a derogation. The record misstates the boolean structure and the effect of one of the four derogations it was split to describe, so a company with exposure covered by V.7-11 would wrongly conclude it is in breach.",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Replace exception 0 with: 'Art. V.7-9: the employer is deemed to respect the ELVs where the relevant action levels (annexes V.7-2, V.7-3) are shown not to be exceeded. Art. V.7-11: notwithstanding V.7-9 and V.7-10, exposure may exceed (1°) the low action levels for electric fields where practice or process justifies it, provided either the sensory-effect ELVs (table A3) are not exceeded, or the health-effect ELVs (table A2) are not exceeded, excessive spark discharges and contact currents are prevented by specific measures under art. V.7-24 and workers are informed of the art. V.7-28, 6° situations; (2°) the low action levels for magnetic fields, including for head and torso, during working time where justified, provided either the sensory-effect ELVs (A3) are not exceeded, or they are exceeded only temporarily, the health-effect ELVs (A2) are not exceeded, art. V.7-27 is applied for transient symptoms and workers are informed of the art. V.7-28, 6° situations.' Cite e3, e4 and add quotes from p-f2445406ef3fbd9791c8d3ed for the 'ofwel ... of' alternatives.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception 0 rewritten along the proposed correction: art. V.7-9 presumption, then art. V.7-11, 1° and 2° with both alternatives; it now says V.7-11 permits exposure above the sensory-effect ELVs in the second alternative. Quotes e12 and e13 added from p-f2445406ef3fbd9791c8d3ed.",
+          "resolutionEvidence": [
+            "p-f2445406ef3fbd9791c8d3ed",
+            "p-551b075bcb2575433cd37959"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus b f2] Arts. V.7-35 and V.7-36 apply 'onverminderd artikel V.7-20, eerste en tweede lid' and the derogation request procedure of art. V.7-38 (to the HUA directorate, with the Committee minutes and the prevention service's advice) is not mentioned.",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add 'without prejudice to art. V.7-20, first and second paragraphs' to both derogations and mention the art. V.7-38 request in the V.7-36/37 exception or a limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exceptions 2 and 3 now state 'without prejudice to art. V.7-20, first and second paragraphs' (e19, e14) and exception 3 includes the art. V.7-38 request.",
+          "resolutionEvidence": [
+            "p-6f97956f725232fc3d8f65fe",
+            "p-90d20c35be80af78a04b91f9",
+            "p-239020770feabc5f42c77ea1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b1bcb6e4897eff988b99b6a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-551b075bcb2575433cd37959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2445406ef3fbd9791c8d3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb6394c4fe82a654c4303a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f97956f725232fc3d8f65fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90d20c35be80af78a04b91f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2954f39d25da54c43360fa0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-239020770feabc5f42c77ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39beef007da134ff22fff022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0340eed910dc7d0310ce58a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c383ec9a53865e4d5f9c24d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eadc4a42e7624af920d94c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04d8173bdcbadd26d7046fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes V.7-2 and V.7-3 (ELV and action-level tables)"
+      ],
+      "notes": "Exception 0 corrected to the either/or structure of art. V.7-11; V.7-20 clause and V.7-38 to V.7-41 procedure added; one duty kept."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3,
+      "detail": "0 errors, 7 warnings (pre-existing, none on these records)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}
