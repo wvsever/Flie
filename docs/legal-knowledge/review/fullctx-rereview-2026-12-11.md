@@ -11,8 +11,9 @@ Status: in progress, one PR per wave. The two spot-checks of already-passed reco
 | 1 | 12 (holiday laws and decrees, deposit notices, 1968 and 1960 Acts, Constructiv, Dimona, Employment Contracts Act) | 113 | 5 (4.4%) | 0 | all 5 pass two blind re-reviews; 113 of 113 factory-ready |
 | 2 | 12 (Employment Contracts Act, joint-committee scope decrees, PC 124 conditions, health-insurance decree, Labour Act, wage seizure) | 113 | 9 (8.0%) | 3 (lk-4a87503f, lk-5a9b2e15, lk-970173de, lk-66bbbcdc: 4 records) | all 9 pass two blind re-reviews; 113 of 113 factory-ready |
 | 3 | 12 (Labour Act, agency-work agreements, cross-sector agreements 98 and 164, PC 124 working-time, travel, worker-category and student agreements) | 114 | 10 (8.8%) | 3 (lk-cec56ed6, lk-5faf7137, lk-2b2dca7a) | all 10 pass two blind re-reviews, one after a second correction; 114 of 114 factory-ready |
+| 4 | 11 (PC 124 rest days, travel, training and risk-group agreements, 2009–2011 working-conditions agreements, wage scales) | 95 | 4 (4.2%) | 0 | all 4 pass two blind re-reviews; 95 of 95 factory-ready |
 
-Running total after three waves: 24 of 340 records (7.1%, 95% Wilson interval 4.8% to 10.3%).
+Running total after four waves: 28 of 435 records (6.4%, 95% Wilson interval 4.5% to 9.1%).
 
 ## Wave 1 defects
 
@@ -57,4 +58,14 @@ Seven of the nine miss another article of the same or a directly linked instrume
 | lk-2b2dca7a (road-works overtime, 280 hours) | CURRENCY | Said no royal decree makes agreement 155213 binding and applied 143 hours; the decree of 6 March 2020 is archived | Binding force and 280 hours stated |
 
 Six of the ten miss another provision of the same or a linked instrument. Three are new: a note that says a binding decree or deposit notice is not archived when it is. The same stale note appeared as a MINOR on more than a dozen other PC 124 records (for example, the royal decree of 10 April 2015 that makes agreement 123050 binding is archived), where it does not change what a company must do. The voluntary-overtime fix shows that an improver can still leave a rule incomplete; only the second blind re-review caught it.
+
+## Wave 4 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-2ddce50b (training centres, art. 40 of the 2023 training agreement) | EXCEPTIONS | Let any Constructiv-recognised centre qualify; arts. 29, 32 and 33 § 2 require structural sector recognition for digital training | Digital-training exception added, "only" removed from the title |
+| lk-6bdd8e3c, lk-99e809c7 (2009–2010 working-conditions agreement 106850) | CURRENCY | Called the agreement generally binding; the decree of 16 October 2012 could not reach back before 16 October 2011 (art. 32 of the 1968 Act) and lapsed with the agreement on 31 December 2010 (art. 33) | Binding-status entry copied from the sibling record lk-2a2135ab |
+| lk-a5ed4a2c (training advance and top-up, 2021 agreement art. 31) | CONDITIONS | Left out the art. 32 §§ 1 and 3 centre-recognition condition that governs all support under arts. 30 and 31 | Condition added with a link to lk-2d23fe78, plus art. 31 §§ 5–7 and art. 55 § 3 |
+
+Two of the four miss another provision of the same agreement; two misapply the time limits on general binding force in arts. 32 and 33 of the Act of 5 December 1968. One more record (lk-fa755712) lost readiness because a reviewer marked it CORRECT for a stale "decree not archived" note (MINOR). The note was corrected and both blind re-reviews passed.
 
