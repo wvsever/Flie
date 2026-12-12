@@ -606,7 +606,7 @@ Propositions: 6379. P0: 1338, P1: 1607, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-f9b11850-9934-406e-999a-b3d6aba92c56](lk-f9b11850-9934-406e-999a-b3d6aba92c56.json) | PC 124 training CAO 2023 art. 31: attendance at digital training is attested through the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3a39f16c-9f8b-4dbc-973a-335b25682558](lk-3a39f16c-9f8b-4dbc-973a-335b25682558.json) | PC 124 training CAO 2023 art. 34: trainings that cannot be given in one day must total at… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53](lk-b3e1ccf6-9019-4555-b2b5-255b2de99b53.json) | PC 124 training CAO 2023 art. 39 § 4: the EUR 25 per hour advance is topped up by the… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998](lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998.json) | PC 124 training CAO 2023 art. 40 §§ 1 and 3: sector training support only for training by… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998](lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998.json) | PC 124 training CAO 2023 art. 40 §§ 1 and 3: the sector training interventions of arts.… | PROPOSED | ACTIVE |
 | [lk-19cc09b7-12ff-4a99-83c2-ef6017fb68c6](lk-19cc09b7-12ff-4a99-83c2-ef6017fb68c6.json) | PC 124 training CAO 2023 art. 43: evening or Saturday training; Constructiv refunds the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-09753673-97e8-42d0-9b61-b2e2c6b43fb3](lk-09753673-97e8-42d0-9b61-b2e2c6b43fb3.json) | PC 124 training CAO 2023 art. 46: master-mentor trajectory lasts 12 months with at least… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c31dec2d-91cf-478a-9747-2b3d679f0e55](lk-c31dec2d-91cf-478a-9747-2b3d679f0e55.json) | PC 124 training CAO 2023 art. 47: master-mentor is a qualified worker with 8 hours of… | RESEARCH_REVIEWED | ACTIVE |
@@ -655,7 +655,7 @@ Propositions: 6379. P0: 1338, P1: 1607, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-97bd6450-8ae7-420f-bd35-e9bff2754e74](lk-97bd6450-8ae7-420f-bd35-e9bff2754e74.json) | PC 124 worker-categories CAO of 12 June 2014 replaced chapters 3, 4 and 9 of the 2011… | PROPOSED | ACTIVE |
 | [lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef](lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 10; expired): operators of… | PROPOSED | ACTIVE |
 | [lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7](lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 15; expired): equal pay… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05](lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 15; expired): pay before… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05](lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 15; expired): pay before… | PROPOSED | ACTIVE |
 | [lk-f32cc4e9-5fef-489f-9931-1da7e29b12db](lk-f32cc4e9-5fef-489f-9931-1da7e29b12db.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 15; expired): wage… | PROPOSED | ACTIVE |
 | [lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e](lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 17; expired): employer… | PROPOSED | ACTIVE |
 | [lk-c0965c31-8f32-40eb-ba2a-b3f804540976](lk-c0965c31-8f32-40eb-ba2a-b3f804540976.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 29; expired): tool-wear… | PROPOSED | ACTIVE |
@@ -663,7 +663,7 @@ Propositions: 6379. P0: 1338, P1: 1607, P2: 1837, P3: 1405, UNKNOWN: 192.
 | [lk-e5258927-66b3-4b7f-942d-c765c6683d7a](lk-e5258927-66b3-4b7f-942d-c765c6683d7a.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 30 §§ 1-4 and annexes… | PROPOSED | ACTIVE |
 | [lk-2903c68b-2155-4ba4-aff8-0c869f27bea8](lk-2903c68b-2155-4ba4-aff8-0c869f27bea8.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 3; expired): dredging… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-849c8580-7c9d-4845-a986-e24a5e657d3e](lk-849c8580-7c9d-4845-a986-e24a5e657d3e.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 8; expired): wage category… | PROPOSED | ACTIVE |
-| [lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830](lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, arts. 31-32; expired): board… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830](lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, arts. 31-32; expired): board… | PROPOSED | ACTIVE |
 | [lk-b2ec4db5-1649-4324-9a09-32f7a34e9f88](lk-b2ec4db5-1649-4324-9a09-32f7a34e9f88.json) | PC 124 working-conditions CAO: dredging and ready-mix concrete supplementary agreements | PROPOSED | ACTIVE |
 | [lk-7bc9df00-84f8-451b-ac49-becd3d3b838f](lk-7bc9df00-84f8-451b-ac49-becd3d3b838f.json) | PC 124 working-time CAO 2005 annex: model adhesion act to the 10-hour-day regime for… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b9f52ff1-9433-4230-af34-ef4c5945fe34](lk-b9f52ff1-9433-4230-af34-ef4c5945fe34.json) | PC 124 working-time CAO 2005 annex: model adhesion agreement and act to the 9-hour-day… | RESEARCH_REVIEWED | ACTIVE |
