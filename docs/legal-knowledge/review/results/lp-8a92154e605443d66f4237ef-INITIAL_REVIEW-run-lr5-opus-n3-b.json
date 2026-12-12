@@ -1,0 +1,766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8a92154e605443d66f4237ef",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n3-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0937bafae5fed4cf2e3cb7bfbd7d12e10ed61e9",
+  "startedAt": "2026-12-11T00:34:28Z",
+  "completedAt": "2026-12-11T00:37:24Z",
+  "assigned": [
+    "lk-219f41cb-f037-4619-a0e1-71faa4b464fc",
+    "lk-43826326-b270-4e54-a22a-4af35ab12520",
+    "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+    "lk-61327fd3-8758-4ff7-8109-343267a227fe",
+    "lk-668e97c0-3392-4ded-8b0e-18cb31295646",
+    "lk-796e26dc-ad63-4c51-9d4f-ec46791d4a38",
+    "lk-7d87f71e-c260-4d16-9d37-aecc8cc9c4ba",
+    "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+    "lk-97ef1089-7ae4-4f10-90ef-001d107603b8",
+    "lk-b72da3c7-1787-403e-8da5-2afb7f553793"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-219f41cb-f037-4619-a0e1-71faa4b464fc",
+      "inputSha256": "9ff52e824131149188e96551ded77f7cc089d9c7f501a600f1f876b4c11c033a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title announces '§§ 9-11 ... private-client exclusion and insolvency', but no claim states the § 10 exclusion (art. 30quinquies does not apply to a natural-person principal having the activities done exclusively for private purposes); the exceptions array is empty and a limitation defers § 10 to the § 2 proposition. The title promises content the claims do not carry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either add an exception citing p-84a7113fb4adee4aa17f1235 ('Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken uitsluitend voor privédoeleinden laat uitvoeren') or drop 'private-client exclusion' from the title.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "9ff52e824131149188e96551ded77f7cc089d9c7f501a600f1f876b4c11c033a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "§ 9 sums, VAT basis, contractor reduction and § 11 continuation match p-84a7113f and the FR consolidation; art. 201 sits in chapter 12 section 2 (art. 204: by RD, latest 1 Jan 2027). Only MINOR title/coverage gap."
+    },
+    {
+      "propositionId": "lk-43826326-b270-4e54-a22a-4af35ab12520",
+      "inputSha256": "2e32f68b8b2cb861362ab02b0ff3f2245398207e0fd9a29b770db56f0426292d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a98a1dacbdc691482eaab98d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2e32f68b8b2cb861362ab02b0ff3f2245398207e0fd9a29b770db56f0426292d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "§ 3 consultation limits, controller role, justification, 5-year connection-log and identification-data retention and private-person exclusion match art. 35/15 in both the amending Act and the consolidation; art. 161 is in chapter 11 section 5, covered by art. 179 first paragraph (latest 1 July 2025), not by the 7 January 2025 RD (sections 2-4)."
+    },
+    {
+      "propositionId": "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+      "inputSha256": "0ff36a80f09ef132c454b08c728e982062fd51b79b2e84977beb9b7267084902",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§§ 3 and 4 limit the joint liability to wages corresponding to work the employee performed for the benefit of the jointly liable persons (since the start of the work, or since the art. 49/4 notice), and the withholding to invoices for work performed after the start. The action states liability for 'the subcontractor's workers' unpaid wages' without this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Action: '... jointly liable for wages owed to the subcontractor's workers for work performed for them since the start of the work (§ 3) or since the art. 49/4 notice (§ 4); ... withhold from existing unpaid and future invoices of the direct subcontractor for work performed after the start ...'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0ff36a80f09ef132c454b08c728e982062fd51b79b2e84977beb9b7267084902",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "Actor, §§ 3/4 trigger split, 65%/50% withholding, FSO transfer and § 5 employer assimilation correct. Observation: the 50% branch depends on a withholding obligation under art. 30quinquies, which applies only from 1 January 2027, so before then only the 65% branch could arise."
+    },
+    {
+      "propositionId": "lk-61327fd3-8758-4ff7-8109-343267a227fe",
+      "inputSha256": "22dfddb847fb6e1af380402dbec3938e7bb708b862ca8d368667579497632a18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "22dfddb847fb6e1af380402dbec3938e7bb708b862ca8d368667579497632a18",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "§ 3 cascade (first the contractor that engaged the defaulting subcontractor, then earlier-stage contractors after 30 days from a registered formal notice) matches the archived text; timing via art. 204 and FR footnote correct."
+    },
+    {
+      "propositionId": "lk-668e97c0-3392-4ded-8b0e-18cb31295646",
+      "inputSha256": "c4b11e966697f7c01cb6418cf5cacacfa79b14b0d6101549ce0b68f1d2ea8011",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a98a1dacbdc691482eaab98d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc9193a8cf6c5a3f37123e4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c4b11e966697f7c01cb6418cf5cacacfa79b14b0d6101549ce0b68f1d2ea8011",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "§ 7 deletion schedule (10 days and before the 20th: first day of next month; otherwise first day of the second following month) matches; request modalities left to RD as stated."
+    },
+    {
+      "propositionId": "lk-796e26dc-ad63-4c51-9d4f-ec46791d4a38",
+      "inputSha256": "57094044cf1455860c47d7c53d094a5bf34a3740bc6908730724c7f02cf16c39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation states as fact that the 'database of art. 184' is consulted. Art. 30quinquies, § 5 (and § 2) refers to 'artikel 184 van deze wet', but the Act of 27 June 1969 as archived (NL and FR) has no art. 184 (its articles end around art. 52); the reference appears to be carried over from another instrument, and § 2 also names the art. 12 database. The dangling cross-reference is not flagged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Limitation: 'Art. 30quinquies, § 5 refers to the database of \"artikel 184 van deze wet\"; the Act of 27 June 1969 as archived contains no art. 184, so which database is meant is not settled by the archived text (compare the art. 12 database named in § 2). RSZ status must be read from the official service.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "57094044cf1455860c47d7c53d094a5bf34a3740bc6908730724c7f02cf16c39",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "35% excl. VAT, limit to debts at payment, exoneration of § 2 liability on correct withholding, EUR 7,143 certificate rule and posting exception match § 5. Only the dangling art. 184 reference is unflagged."
+    },
+    {
+      "propositionId": "lk-7d87f71e-c260-4d16-9d37-aecc8cc9c4ba",
+      "inputSha256": "f2520aa0f1496e247f1424e3e2b4e29222ccce5d5c847956c103c9b7b48ae2be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92fc923b77cb9205ac6074e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e526e8d563d670738f83f3db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429d90def1eff0312735332b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27e24f991207596e4456d2af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f2520aa0f1496e247f1424e3e2b4e29222ccce5d5c847956c103c9b7b48ae2be",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "Art. 35/6/10 alternatives (start date plus list, or the art. 30quinquies § 8 declaration number), immediacy and five-year cap match. Observation: the declaration-number alternative can only exist once art. 30quinquies applies (1 January 2027)."
+    },
+    {
+      "propositionId": "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+      "inputSha256": "8fba55efb8198f589df7f38506d9d49ed45d31a4c687f3c577cfeee948218349",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a45996409c242f3e3ff2b82b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b529326b285dd021b230a4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-712d507d44e2c32ea78a1e09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8fba55efb8198f589df7f38506d9d49ed45d31a4c687f3c577cfeee948218349",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "Definitions 6 and 7 of art. 35/14 match; they apply for section 3 of chapter VI/1 (art. 35/14-35/15)."
+    },
+    {
+      "propositionId": "lk-97ef1089-7ae4-4f10-90ef-001d107603b8",
+      "inputSha256": "fe2c46d5c5d4f16608275c0965b765811d4faf5bdc32cae61dd7b21b397e1ed2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "fe2c46d5c5d4f16608275c0965b765811d4faf5bdc32cae61dd7b21b397e1ed2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "§ 8 duties (prior declaration via portal, later subcontractors in advance, start/end dates, cancellations, subcontractor written notice to contractor) and data items match; § 10 private-client exclusion concerns the principal and the § 8 data list itself provides for private principals, so no exception is missing."
+    },
+    {
+      "propositionId": "lk-b72da3c7-1787-403e-8da5-2afb7f553793",
+      "inputSha256": "5c0aa736339232d2a701dff8be3c971404d6e104df82ee2726386c4d2cd15781",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5ea62a9a9e6f17dd3935988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-451fd146a9729a9ca9b7dd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e701ad5c57d198f3e831a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941cdaff49f9648ee7c2d504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52db8eeea98f7f32638b2e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 (art. 4/2, removals activities scope) - not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 or arts. 35/6/6-35/15 of the Wage Protection Act, if any - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "5c0aa736339232d2a701dff8be3c971404d6e104df82ee2726386c4d2cd15781",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to removals activities (art. 4/2 of the royal decree of 22 January 2010), not to construction work; a Belgian construction company is affected only where it performs, subcontracts or commissions removals, which the proposition states in its limitations.",
+        "blind": true
+      },
+      "notes": "Four of the seven art. 35/6/6 definitions are stated accurately; scope limited to section 1/2 as stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 31
+  }
+}

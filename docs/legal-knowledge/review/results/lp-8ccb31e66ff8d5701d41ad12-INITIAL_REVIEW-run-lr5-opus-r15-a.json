@@ -1,0 +1,706 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8ccb31e66ff8d5701d41ad12",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r15-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed31563782a20b7d2f723f23313919a00826cbb2",
+  "startedAt": "2026-12-10T22:40:27Z",
+  "completedAt": "2026-12-10T22:44:06Z",
+  "assigned": [
+    "lk-49633d77-569c-4937-a61a-472a4634161d",
+    "lk-d5241150-ce73-4f07-b1fd-9ae20c43fbaf",
+    "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+    "lk-0701aa37-7621-499d-ac87-b74a2fa0608f",
+    "lk-16d499d2-4079-479a-91ae-ea4de0a2357f",
+    "lk-4fe35e85-5cc6-4fdd-a3bf-647f1edc83e7",
+    "lk-d51aaf86-8ee3-4e4d-b162-8b300497703b",
+    "lk-d759add6-e4a3-47ae-84c4-dc734262c09b",
+    "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+    "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+    "lk-8f79d378-3db7-4777-a06d-3da16dfc4694",
+    "lk-abdc20bd-6267-405b-8af0-0950d26bda71",
+    "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f",
+    "lk-ddfde067-30f6-47a8-97f0-52e021e78750"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-49633d77-569c-4937-a61a-472a4634161d",
+      "inputSha256": "dc0b84face0c2c591d8ebe576d882f94176c2f84e9a700e0a3210cda4ab35929",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation still says the current consolidated text, later amendments and effective dates 'were not verified in this archive', which the later limitations and legalValidity (Justel note 1 of art. 23: KB 2013-07-17/22, art. 4, in force 01-09-2013) contradict.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Drop or reword the stale sentence of the first limitation so that it only describes the Gazette extraction.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title dates 'third to fifth paragraphs' as applied until 31 August 2013, but only the third paragraph was replaced on 1 September 2013; the fourth (third-party payer) continues unchanged and the fifth was only extended to art. 30ter, § 4 (consolidated p-c965d1374b1549b8d5246d64). The conditions themselves are correct for the 2007 text and the successors carry the later wording, so this is framing only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Say in the title or applicationUntil note that the end date is that of the third paragraph (the form duty); the fourth paragraph continues and the fifth was extended to art. 30ter in lk-0f5d6242 and lk-0701aa37."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61861b5da819039e74010f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b6669db38da66f7694134d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab6dde8bc0e861022327044",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54ee50b6b3feac572865b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "dc0b84face0c2c591d8ebe576d882f94176c2f84e9a700e0a3210cda4ab35929",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applied to principals and contractors withholding under art. 30bis § 4 on construction works from 2008 to 31 August 2013; historical only, not a current duty.",
+        "blind": true
+      },
+      "notes": "Claims match the 2007 Gazette text of art. 23 (p-12b6669db38da66f7694134d, p-1b47df2dcaa3b614d76a4cdb); entry into force 1 January 2008 (art. 43) and end of the third paragraph on 1 September 2013 (Justel note 1) verified; SUPERSEDED with successors lk-0f5d6242 and lk-0701aa37, which carry SUPERSEDES edges back. Historical record only."
+    },
+    {
+      "propositionId": "lk-d5241150-ce73-4f07-b1fd-9ae20c43fbaf",
+      "inputSha256": "4e7f8e86a8aef888fb873266517aca699656e0b5e414db0ede85313f8e360e1b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 31 of the same decree as published (Gazette p-36eec66f7039f2e84b3645d6) excluded from art. 30bis, § 7, contractors who do not call on a subcontractor for works whose total amount entrusted to them, excluding VAT, is below EUR 25,000. That exemption was in force throughout the record's period (it was changed only from 1 January 2014 by KB 2013-12-21/07, art. 3: EUR 30,000 without a subcontractor, EUR 5,000 with a single subcontractor; consolidated p-2846003fe10ab52a8ea7e457). The record states the 2008-2013 declaration duty with empty exceptions and never mentions art. 31, so it overstates the duty's scope for small contractors.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing the Gazette art. 31 (p-36eec66f7039f2e84b3645d6): art. 30bis, § 7 did not apply to contractors without a subcontractor for works below EUR 25,000 excluding VAT entrusted to them; note that the amounts changed from 1 January 2014 (current record lk-03df5a3f).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition reads 'works referred to in art. 1 (activities of art. 20 § 2 of VAT royal decree no. 1)'. Art. 1 itself was replaced by KB 2013-07-17/22, art. 3, in force 1 September 2013 (consolidated p-e66fe06fdaeab2b70c6c0a6d / p-589fa99b71948c71da8ea551: now the security services sector). From 1 September to 31 October 2013 the 2007 wording of art. 30 § 1 therefore cross-referred to a changed art. 1; the parenthetical gloss holds only until 31 August 2013.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note in the condition or the applicationUntil note that art. 1 was replaced from 1 September 2013, so the VAT-decree definition read through art. 1 ended on 31 August 2013, two months before art. 30 § 1 itself was replaced."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d00096320c87b5e785840f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2700ad5265b9272c50cc0d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e18ba031018c4a426eeaef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 31: EUR 25,000 exemption from art. 30bis § 7 (missing exception)."
+        },
+        {
+          "passageId": "p-cf73224791fa23401e836c4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Gazette art. 1: works are those of art. 20 § 2 of VAT royal decree no. 1."
+        },
+        {
+          "passageId": "p-e66fe06fdaeab2b70c6c0a6d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated art. 1, replaced from 1 September 2013."
+        },
+        {
+          "passageId": "p-589fa99b71948c71da8ea551",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated art. 1 footnote: KB 2013-07-17/22, art. 3, in force 01-09-2013."
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "Action, actor, entry into force (art. 43) and end date (Justel note 1 of art. 30: KB 2013-10-22/01, in force 01-11-2013) are correct, as is the art. 1 definition (Gazette p-cf73224791fa23401e836c4a). HISTORICAL without an edge is consistent with the stated reason; lk-03df5a3f carries no SUPERSEDES edge yet."
+    },
+    {
+      "propositionId": "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+      "inputSha256": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company paying a contractor or subcontractor with social debts must withhold under art. 30bis § 4 and pay as art. 23 prescribes.",
+        "blind": true
+      },
+      "notes": "Claims match the consolidated art. 23, paragraphs 1 to 4 (p-c965d1374b1549b8d5246d64) with notes 1 (2013) and 2 (State account, 2026 decree, in force 15-12-2025). The SUPERSEDES edge to lk-49633d77 is correct: the third paragraph was replaced from 1 September 2013. RSZ account and structured communication are correctly kept as guidance in limitations, not as law."
+    },
+    {
+      "propositionId": "lk-0701aa37-7621-499d-ac87-b74a2fa0608f",
+      "inputSha256": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RSZ may ask a construction principal or contractor that applied the art. 30bis § 4 withholding for supporting information or documents.",
+        "blind": true
+      },
+      "notes": "Matches the last paragraph of consolidated art. 23 (p-c965d1374b1549b8d5246d64), extended to art. 30ter, § 4 by KB 2013-07-17/22. The power is correctly framed in limitations. The SUPERSEDES edge to lk-49633d77 is acceptable: the 2007 record carried this paragraph as a condition."
+    },
+    {
+      "propositionId": "lk-16d499d2-4079-479a-91ae-ea4de0a2357f",
+      "inputSha256": "27ba84dbecc8caf26f794bcfa5972f9af1a5f67d7ef161b8a43f8651fe8e1878",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 8.2 (p-12617943993343293eab3349) makes all rules of Book 8 supplementary law, except its definitions and where the law provides otherwise, so parties may contractually agree other burden-of-proof or evidence rules. The limitation notes that art. 8.2 'was not added' without saying what it provides. The title also still says arts. 8.3-8.5 although the record now states art. 8.6.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception (or limitation with content) that under art. 8.2 the rules are supplementary and may be derogated from by agreement except where the law provides otherwise; change the title to arts. 8.3-8.6."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12617943993343293eab3349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dd8357cd6a28774e986e303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da5d6f0620b82076d7217f0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1eb723362e18243764bf2a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f50164dcb7ceb3e13715c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b86cdc58352d17768a57a753",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "27ba84dbecc8caf26f794bcfa5972f9af1a5f67d7ef161b8a43f8651fe8e1878",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to civil disputes of a Belgian construction company with clients or workers over hours or work performed.",
+        "blind": true
+      },
+      "notes": "Arts. 8.3 to 8.6 claims verified word for word against p-9dd8357cd6a28774e986e303, p-da5d6f0620b82076d7217f0a, p-b1eb723362e18243764bf2a4 and p-6f50164dcb7ceb3e13715c05; the art. 8.6 exception added by the improver is correct."
+    },
+    {
+      "propositionId": "lk-4fe35e85-5cc6-4fdd-a3bf-647f1edc83e7",
+      "inputSha256": "fde58cf302895ffa7ceb1b59b72cc2068915af73d0a39dc24258823ca9586236",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The second timing item ('current wording of the transfer references since the law of 7 June 2023') is a version note, not a timing rule; footnote 2 (W 2022-04-28/25, 'schadebedingen', in force 1 January 2023) is not mentioned. Not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move the version note to limitations and mention both amending footnotes (2023-01-01 and 2023-09-01)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c62ed7c9ac296db32c19b01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5c134bc65df7d67ced5e3f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5da374ee980171a78bd886",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "fde58cf302895ffa7ceb1b59b72cc2068915af73d0a39dc24258823ca9586236",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company can be the debtor in, or a contracting party of a firm in, judicial reorganisation under Book XX.",
+        "blind": true
+      },
+      "notes": "All claims match art. XX.56 §§ 1-3 (p-f5c134bc65df7d67ced5e3f2), including the new § 2 second-paragraph rule; the employment-contract carve-out and the 15-day cure after formal notice are correctly stated."
+    },
+    {
+      "propositionId": "lk-d51aaf86-8ee3-4e4d-b162-8b300497703b",
+      "inputSha256": "6120ecbae9af8ccb8123170d8035e292b0853438e48a6d13ae3e344c9a59a89b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-81c700faff01c9b309822f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93fb53b5a53c168e799bf4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9f78a1be2ed37592eeb856",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "6120ecbae9af8ccb8123170d8035e292b0853438e48a6d13ae3e344c9a59a89b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30ter covers only sectors designated by royal decree (security services and meat sector); construction falls under art. 30bis.",
+        "blind": true
+      },
+      "notes": "§§ 7 to 11 of art. 30ter (p-b93fb53b5a53c168e799bf4d) verified: assimilated-contractor duty, subcontractor's prior written notice and own 5 %, reduction by the subcontractor's payment, § 9 limits with the three-month appeal, § 10 private-principal exception and § 11 continuation (including judicial reorganisation, which art. 30ter, unlike art. 30bis, still lists)."
+    },
+    {
+      "propositionId": "lk-d759add6-e4a3-47ae-84c4-dc734262c09b",
+      "inputSha256": "7398dd89f81974c1bfd67652da2ca4b1807403757ea39ac1dd0b49002a8aed27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7398dd89f81974c1bfd67652da2ca4b1807403757ea39ac1dd0b49002a8aed27",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines when art. 30bis does not reach a private natural-person client of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "§§ 10 and 11 of art. 30bis match both the current (p-424476065e5497d5fae724d0) and the future-law (p-af1069c8c6ad47cdba6ebd46) text; the condition correctly omits judicial reorganisation, removed by W 2013-05-27/15 from 1 August 2013. The future version's § 7/1 (in force 1 January 2027) and § 9 changes (date undetermined) do not affect §§ 10-11. The improver's note on the contractor's own duties is a fair bound."
+    },
+    {
+      "propositionId": "lk-4cd8d65e-70ee-4bb4-a8fd-880504c31a21",
+      "inputSha256": "af4d8b21409834fc31e8ddbd120192d554127dddaed1eceb8769856ba7e1e70e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says 'in regel' is given no exceptions in art. 42 itself, but art. 41, second paragraph (context p-99a72111c44daa4a54ba7bd8, in force 30 June 2017) lets the contracting authority waive inspection in whole or in part where the contractor shows a conformity assessment body checked the products during production. Neither art. 42 § 1 second and third paragraphs (inspection at production stages; failed stage = not ready) are mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to exceptions or limitations: under art. 41, second paragraph, the authority may waive inspection where a conformity assessment body checked the products during production (art. 55 § 1 of the Act)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99a72111c44daa4a54ba7bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ea08666f7360bded75ee32b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d37975438d494a64903b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5 scope (EUR 30,000)."
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 9 derogations."
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 9 § 4 justification of derogations."
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "af4d8b21409834fc31e8ddbd120192d554127dddaed1eceb8769856ba7e1e70e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company performing a public works contract of at least EUR 30,000 within the decree's scope.",
+        "blind": true
+      },
+      "notes": "Art. 42 §§ 1-3 (p-2ea08666f7360bded75ee32b) verified: 30/60-day terms from receipt of the request, shorter terms, travel extension, extension of the performance period without damages, replacement before final acceptance. Scope limits (art. 5: below EUR 30,000 not applicable subject to art. 6 § 5; art. 9 derogations) checked against p-13520a31e0b7068cdf33235a and p-5c2d4a798845aba6825096cd/p-35bfbb6cc2a21ad20599fa07. SPLIT_FROM lk-bb6f566c is mirrored by that record's SPLIT lifecycle."
+    },
+    {
+      "propositionId": "lk-5cd85a72-6485-43b9-8cb6-f289c363fc46",
+      "inputSha256": "b045ac1937fe1dc38ca6d1ca52765afcad5c27d024556616d73152e8d8eb7fa2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fe3a368e6f1b061079d04b62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86d335975f20a00cea1ccdf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4477ef7fd71466da1de0d397",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b045ac1937fe1dc38ca6d1ca52765afcad5c27d024556616d73152e8d8eb7fa2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company performing several public contracts or lots for the same authority within the decree's scope.",
+        "blind": true
+      },
+      "notes": "Art. 17 §§ 1-2 (p-86d335975f20a00cea1ccdf0) verified, including the set-off reservation and the authority's bar on suspending payments. SPLIT_FROM lk-2f04c432 mirrored."
+    },
+    {
+      "propositionId": "lk-8f79d378-3db7-4777-a06d-3da16dfc4694",
+      "inputSha256": "7f95c3f44bbc6454bfe347aa122b94cfdfd65e0631cc4751454552cbbf008c59",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5344b71735999c5cb7bc0646",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79ed2856a266ed4661965719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7f95c3f44bbc6454bfe347aa122b94cfdfd65e0631cc4751454552cbbf008c59",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company performing a public works contract within the decree's scope.",
+        "blind": true
+      },
+      "notes": "Art. 45 §§ 1-3 (p-5344b71735999c5cb7bc0646) verified: 0.07 % (EUR 40-400) one-off, 0.02 % (EUR 20-200) daily where immediate undoing is required, of the original contract amount (KB 2018-04-15/01, in force 28 April 2018), from the third day after the art. 44 § 2 sending; VAT excluded (art. 46/1, p-2ac228f5e0746d564f9bc57d); independence of delay penalties (art. 46). Derogation from arts. 44-61 must be expressly justified in the specifications (art. 9 § 4), which the generic scope limitation covers."
+    },
+    {
+      "propositionId": "lk-abdc20bd-6267-405b-8af0-0950d26bda71",
+      "inputSha256": "e2429005f624f52964e7a463179a4462f3b26961184579d213c0c18b95e149e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-86d335975f20a00cea1ccdf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4477ef7fd71466da1de0d397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f858379ebd54c048069198",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "e2429005f624f52964e7a463179a4462f3b26961184579d213c0c18b95e149e1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company and the contracting authority of a public contract within the decree's scope.",
+        "blind": true
+      },
+      "notes": "Art. 18 §§ 1-3 (p-4477ef7fd71466da1de0d397) verified for both parties, including the § 2 exception where the elements are the subject of the contract."
+    },
+    {
+      "propositionId": "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f",
+      "inputSha256": "c180976068971fd5710c2b8a54dd3c19a755f59c2b27b386974fa09b7ba2cf91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the authority 'may shorten' the defence period, but art. 44 § 2, third paragraph (p-dc37f398313443a9e9d179f2) says the period 'wordt teruggebracht tot een door de aanbesteder te bepalen termijn': on those triggers the reduction is mandatory and only its length is for the authority (floor five or two working days). The exception text ('it shortens') is right; the title is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e11"],
+          "proposedCorrection": "Title: 'the period is shortened to a period the authority sets, no less than five working days ... and two working days ...'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1d37975438d494a64903b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5344b71735999c5cb7bc0646",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c180976068971fd5710c2b8a54dd3c19a755f59c2b27b386974fa09b7ba2cf91",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company performing a public works contract within the decree's scope.",
+        "blind": true
+      },
+      "notes": "Art. 44 §§ 1-3 verified: default cases, report sent at once by registered or dated electronic sending, remedy without delay, 15-day defence with silence as acknowledgement, shortened periods and the § 3 list of measures. SPLIT_FROM lk-bb6f566c mirrored."
+    },
+    {
+      "propositionId": "lk-ddfde067-30f6-47a8-97f0-52e021e78750",
+      "inputSha256": "f2c845f9356ab45177f4334bb948f311485d702759a737a4c489a970859f33b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4d01e2ec2d3a5e6ade5bffef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe3a368e6f1b061079d04b62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d335975f20a00cea1ccdf0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f2c845f9356ab45177f4334bb948f311485d702759a737a4c489a970859f33b2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company deploying staff on a public contract within the decree's scope.",
+        "blind": true
+      },
+      "notes": "Art. 16 (p-fe3a368e6f1b061079d04b62), replaced by KB 2017-06-22/01, art. 15, in force 30 June 2017, verified word for word. SPLIT_FROM lk-2f04c432 mirrored."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15,
+      "detail": "exit 0; 6208 propositions; 98 version-period warnings (ENDS_SOON/NOT_YET_IN_FORCE/ENDED), none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "exit 0; 6208 records, 113 edges, 0 errors, 1 warning outside the package: lk-65cd6283 DEPENDS_ON the SPLIT record lk-bb6f566c (successors lk-4cd8d65e, lk-daf62e77, lk-8f79d378), to be retargeted in its own package"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

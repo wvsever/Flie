@@ -1,0 +1,726 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-add83ea89fae8c75b53ced17",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-add8-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "beaa09ad0ad6a5a626ed7ce892ff91d333039c38",
+  "startedAt": "2026-12-10T23:58:14Z",
+  "completedAt": "2026-12-11T00:01:39Z",
+  "assigned": [
+    "lk-1c2af622-6ad3-4ee2-baf2-0b62adfb314c",
+    "lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2",
+    "lk-581d76b9-3466-41bc-acbe-1a7546151bda",
+    "lk-62e29324-da47-4caf-824c-dee7f27924b9",
+    "lk-839a70e4-2edf-4bfe-9ec9-cdbceebc187c",
+    "lk-9c6785f7-e02f-4dd5-b9c0-fba3340524d0",
+    "lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8",
+    "lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a",
+    "lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1",
+    "lk-fe25892b-3aae-4fc1-90a6-3e5c43fa8e8a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c2af622-6ad3-4ee2-baf2-0b62adfb314c",
+      "inputSha256": "2561d090c1934df80fe965ecece8fe4d9c5c71e5456b1b3ce294198b06f32028",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52c3e95f94f083526d91b76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efdaa1f225394d0a34901c7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-072f5b1e24ca60449d04edec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2561d090c1934df80fe965ecece8fe4d9c5c71e5456b1b3ce294198b06f32028",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2026 index fraction sets the indexed threshold and fine cap of the RSVZ invoice withholding that bears on Belgian construction payers and payees.",
+        "blind": true
+      },
+      "notes": "Fractions 676,50/630,85 (art. 11 § 3, third paragraph) and 676,50/142,75 (art. 14 § 1), in force 1 January 2026, match art. 1-2 of the decree. Links of the 558,55 threshold and 2.232,14 cap to the art. 14 § 1 index are quoted correctly; the limitation rightly says the texts give no formula or rounding, and the 2,647.00/10,578.23 arithmetic is labelled a consistency check only. Authentic Gazette text not compared (stated)."
+    },
+    {
+      "propositionId": "lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2",
+      "inputSha256": "8b69d9ec25b4c1969329c3564a4789baad7cac6bc7687d08e89bf63049eeebf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 17bis § 2, first paragraph (p-072f5b1e24ca60449d04edec, in the bundle) lets the art. 17ter official, in mitigating circumstances, impose less than the § 1quinquies amount but not below 40% of it, and the following paragraphs allow full or partial suspension of payment (five-year reference and probation periods). The proposition states the amount 'equals' the § 6 amount, capped, and lists no exception. Not blocking because the proposition states an upper exposure, labels guidance correctly and Flie computes no fines (open-question conflict 18), but worth an edit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception: in mitigating circumstances the official may impose a fine below the § 1quinquies amount but not below 40% of it, and may grant full or partial suspension of payment (art. 17bis § 2), citing p-072f5b1e24ca60449d04edec.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cad576cd9653848a9dc1675c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c1d5dff22339172a4742dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f2ee966dc507a7bc4fe10a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072f5b1e24ca60449d04edec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58f81968a90bdee165ffc20f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69258e4b53712e762acc1313",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d8c3fa188694fac07a8deabd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8b69d9ec25b4c1969329c3564a4789baad7cac6bc7687d08e89bf63049eeebf8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 38 art. 15/1 applies to clients and (sub)contractors paying for art. 30bis § 1, 1°, a) works, which covers a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Law (art. 17bis § 1quinquies: § 6 amount per infringement, capped at 2.232,14 indexed; § 2/1 repeat 'kan' double) is separated from RSVZ/RSZ guidance (15% of invoice, 10,578.23 for 2026) and DLPA commentary, consistent with open-question conflicts 18 and 19. Fine as social debt under art. 15/1 § 1, 5° and § 4 listing after notice and 15 calendar days is correct. Start date handled per conflict 4 (law from 1 July 2024; 30 October 2026 unconfirmed). Only gap: § 2 mitigation and suspension (MINOR)."
+    },
+    {
+      "propositionId": "lk-581d76b9-3466-41bc-acbe-1a7546151bda",
+      "inputSha256": "dc2cc1950023cafcb3c11d90c4b0f0d65c512de528b815cc51c67da4aa720d5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The four statutory exclusions of art. 15/1 § 1 are alternatives: each one alone takes the amounts out of 'social debts' (each dash starts 'de bedragen bedoeld in het vorige lid, voor zover ...'). They are listed as 'conditions' without saying that any one suffices, which a reader or rule could take as cumulative. The action's 'in the listed cases' points the right way but is not explicit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "State in the action or first condition that the amounts are excluded when any one of the listed cases applies (alternative, not cumulative).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234261845802ecc2b5a7d0f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1c29d4f3fec3af9eb3cc400",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1d5dff22339172a4742dfb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc2cc1950023cafcb3c11d90c4b0f0d65c512de528b815cc51c67da4aa720d5f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 38 art. 15/1 applies to clients and (sub)contractors paying for art. 30bis § 1, 1°, a) works, which covers a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Exclusions quoted correctly; 'niet meer dan' correctly read as inclusive (debt equal to the threshold does not count, open-question conflict 17). The literal 'en' reading of the fourth exclusion (RSZ and tax debt) is kept as law with the 'en/of' guidance and DLPA inconsistency flagged as interpretation. DLPA marked SECONDARY. Programme Act 2026 art. 142 indeed leaves § 1 unchanged."
+    },
+    {
+      "propositionId": "lk-62e29324-da47-4caf-824c-dee7f27924b9",
+      "inputSha256": "c2a1cae5ecb9cea861a576f3111329d2ad35ff5cbb232d14664a0f1b4c9e3e2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ce1e3209ab973ec87bfae7b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fed2588a6f6b5177ef4b467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a6a5ee0f7fb3907eebd075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d3370f8a41abf19cc4e381",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8af355c9f039f379825978e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afb09957dc88331aaa99ce81",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5f368046fac871b02eed15f9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c2a1cae5ecb9cea861a576f3111329d2ad35ff5cbb232d14664a0f1b4c9e3e2d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Describes the withholding percentages a Belgian construction payer sees on Check Inhoudingsplicht for its (sub)contractors; guidance, not law.",
+        "blind": true
+      },
+      "notes": "Guidance proposition correctly labelled as such (title, limitations). 35/15/50% scenarios and the 50% cap match the RSVZ page; BillRetainment v2.1 rows 1, 2 and 10 (15/35, 0/50, 15/15) and its 13 March 2026 version date verified in the PDF. 'No legal text for the 50% cap' matches open-question conflict 56. Actor is the guidance reader, not a statutory actor, which is acceptable for a guidance claim."
+    },
+    {
+      "propositionId": "lk-839a70e4-2edf-4bfe-9ec9-cdbceebc187c",
+      "inputSha256": "da5c260518e899c4f4ad07706354b253f051c2b56411ebcb20030cb0bff9c842",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d3df61857b34ccc5971cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68630e150f3dac5bd771768c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da5c260518e899c4f4ad07706354b253f051c2b56411ebcb20030cb0bff9c842",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 38 art. 15/1 applies to clients and (sub)contractors paying for art. 30bis § 1, 1°, a) works, which covers a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "§ 6 second paragraph: contractor paying a subcontractor listed at the moment of payment must withhold 15% of the amount owed excl. VAT and pay RSVZ per royal rules; correct. Art. 142, 3° changed only the first paragraph's database reference (verified). Art. 141 '1 juli 2026' belongs to the preceding chapter; Title 8 has no own in-force article, consistent with Justel 11 June 2026. Start date limitation consistent with open-question conflict 4."
+    },
+    {
+      "propositionId": "lk-9c6785f7-e02f-4dd5-b9c0-fba3340524d0",
+      "inputSha256": "6e179fe6cc29bfa653c824a06a00322a02121a3b690b0aaf175b9a5d9ec5f788",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-18a048a20d4381df95883dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c86bfa37bb258569bb146e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9843e905de211d1e55aaaf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68630e150f3dac5bd771768c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1021c54531de4522bf34e157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6871f1e056673b13f961a38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f73017ee65383cf65a7c6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-072f5b1e24ca60449d04edec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-318680cd8e87937aa97864ab",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4c6c87b18309417acc0e3a2c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e179fe6cc29bfa653c824a06a00322a02121a3b690b0aaf175b9a5d9ec5f788",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 38 art. 15/1 applies to clients and (sub)contractors paying for art. 30bis § 1, 1°, a) works, which covers a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Art. 17ter: imposing official, reasoned decision with amount by registered letter (to the company for §§ 1ter/1quinquies), defence within 30 days from the fourth-paragraph notice of possible fine, notice within 12 months of establishing a §§ 1ter/1quater/1quinquies infringement, competent fund for § 1quinquies: all match. Art. 143 address-less route correctly bounded to joint-liability cases (not § 1quinquies). Minor: the fund-competence line sits under timing though it is not a deadline; not worth a blocking finding."
+    },
+    {
+      "propositionId": "lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8",
+      "inputSha256": "2b0c32cd6ef4be01bece6ce8cdc567ec33f8b23e4d01593f9dfc22fe56db090a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The cited RSVZ page passage p-fc4f6ce8d1e9452c02bf26cd also says the withholding will be introduced in phases by the size of the aggregated social debt, starting with the largest ('De invoering van de inhoudingsplicht zal gefaseerd verlopen in functie van het bedrag van de samengevoegde sociale schuld'). The proposition records RSVZ's phasing by debt type but not this phasing by amount, which likewise has no archived legal basis and affects whether a red status appears.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Add a timing line: 'RSVZ guidance (not law): introduction phased by the amount of the aggregated social debt, largest first; no archived legal text provides this phasing', citing p-fc4f6ce8d1e9452c02bf26cd.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ee4bffe381d021be804e4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc4f6ce8d1e9452c02bf26cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1c29d4f3fec3af9eb3cc400",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234261845802ecc2b5a7d0f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a19892e5d747a06f79f40d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b3ddc74eb1764916032b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1110af1bbcfa3b670675303f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3affbc604c201fc2c9a6870d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1d5dff22339172a4742dfb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-33c8a5fd6c24fb30cebeb275",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-afb09957dc88331aaa99ce81",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2b0c32cd6ef4be01bece6ce8cdc567ec33f8b23e4d01593f9dfc22fe56db090a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 38 art. 15/1 applies to clients and (sub)contractors paying for art. 30bis § 1, 1°, a) works, which covers a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Statutory definition and exclusions match art. 15/1 § 1; guidance-only court-dispute exclusion, threshold wording ('onder' vs 'niet meer dan') and phasing of late/fictitious affiliation fines are labelled and match open-question conflicts 5, 6 and 17. 2,647 kept as guidance, law base 558,55. Overlaps lk-581d76b9 on the exclusions; not a defect. MINOR: phasing by debt amount omitted."
+    },
+    {
+      "propositionId": "lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a",
+      "inputSha256": "3efdcdf6ffb72b2230e176aec211b7bd86a405f5054973fefb3dcc999667370b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d3df61857b34ccc5971cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68630e150f3dac5bd771768c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3efdcdf6ffb72b2230e176aec211b7bd86a405f5054973fefb3dcc999667370b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 38 art. 15/1 applies to clients and (sub)contractors paying for art. 30bis § 1, 1°, a) works, which covers a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "§ 6 first paragraph: client paying a contractor listed in the § 4 database at the moment of payment withholds 15% of the amount owed excl. VAT; § 7 private natural-person exception; § 4 listing after notice plus 15 calendar days; § 6 third paragraph King sets imputation and refund terms. All correct. Start date limitation consistent with open-question conflict 4."
+    },
+    {
+      "propositionId": "lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1",
+      "inputSha256": "0b1f6cc20446996dfb3e6ae9bf81e2eb6010671a140436fa927ad885ab469191",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The paraphrase of art. 15/1 § 1 truncates the definitions. The subcontractor (4°) is whoever undertakes 'het aan de aannemer toevertrouwde werk of een onderdeel ervan, uit te voeren of te laten uitvoeren of daartoe werknemers ter beschikking te stellen'; the proposition gives only 'to carry out the entrusted work or part of it', dropping 'have it carried out' and 'make workers available for it'. The contractor (3°) likewise drops 'of te laten uitvoeren'. Read as a definition, this excludes labour providers and those who only have the work done, narrowing who counts as a (sub)contractor for the 15% withholding and the § 1quinquies fine. Evidence e7 itself is cut before these words.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Quote the definitions in full: contractor = whoever undertakes for a price to carry out or have carried out works for a client, and every subcontractor towards later subcontractors; subcontractor = whoever undertakes, directly or indirectly, at any stage, for a price to carry out or have carried out the work entrusted to the contractor or part of it, or to make workers available for it. Extend e5 and e7 to include 'of te laten uitvoeren' and 'of daartoe werknemers ter beschikking te stellen'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Social debts' in art. 15/1 § 1 includes the increases under art. 93 of the Act of 30 December 1992 and is limited by the four exclusions that follow ('Worden niet beschouwd als sociale schulden'); the summary omits both. The limitation says exceptions are covered elsewhere, but naming the exclusions (or linking lk-581d76b9) would make the reference definition complete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add 'with the art. 93 increases' and 'subject to the exclusions of art. 15/1 § 1 (see lk-581d76b9)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b1f6cc20446996dfb3e6ae9bf81e2eb6010671a140436fa927ad885ab469191",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 38 art. 15/1 applies to clients and (sub)contractors paying for art. 30bis § 1, 1°, a) works, which covers a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/1 of the general regulation (restored by royal decree of 17 July 2024, art. 2) does define the three terms by reference to art. 15/1 § 1; the reference itself is right. The paraphrase of the referenced definitions omits 'have carried out' and 'make workers available' (MAJOR, scope)."
+    },
+    {
+      "propositionId": "lk-fe25892b-3aae-4fc1-90a6-3e5c43fa8e8a",
+      "inputSha256": "b51b3c920ef05467a2efcb6db95a06be90814b308d09f0f5d98173a32bb2fec1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b51b3c920ef05467a2efcb6db95a06be90814b308d09f0f5d98173a32bb2fec1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction subcontractor whose payer withheld the RSVZ 15% receives this notice; the rule concerns RSVZ's duty toward it.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/4 § 1: RSVZ notifies within two months of receiving the amount and the art. 53bis/2 second-paragraph information when it is not fully used; notice states refund possibility and modalities; RSVZ-set form with the listed fields. All match. The two-month refund deadline of § 2 and its suspension are outside this proposition's title."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6217 records, 125 edges: 0 errors, 1 warning (unrelated), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

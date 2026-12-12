@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-950545b3c754b9f640a653f8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r26-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0309d534c109434f55d77dba671919c9a5d4946f",
+  "startedAt": "2026-12-10T23:51:39Z",
+  "completedAt": "2026-12-10T23:56:31Z",
+  "assigned": [
+    "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+    "lk-2375598e-871e-4bff-9d72-627d3a613591",
+    "lk-c5716e97-8b27-4189-a163-01d381b5eccd",
+    "lk-e98271ec-97f0-479c-a613-8a82f1a326f9",
+    "lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977",
+    "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+    "lk-a720aeae-8271-4660-a27d-9f77632bcf5e",
+    "lk-d02b083e-d338-4f40-a180-af9fa5196491"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "items": [
+    {
+      "propositionId": "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+      "inputSha256": "db165a3c06f0ce8b3c21cc7f542fb72fe1d9de96649472aeadc80b36926c0e85",
+      "outputSha256": "00c30f85368d9953cbb300caf931355ea5c79e28228f6049eaddea6583a99383",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23d186a4b7dc169a2794c7f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10 (round 26): timing[1] now states the law-text default (art. 77 of the Programme Act of 22 December 2023: in force at the latest 1 July 2024; art. 65 inserts art. 15/1; art. 3 of the royal decree of 17 July 2024 follows the chapter) with RSVZ's 30 October 2026 as guidance, under conflict 4 of Q-e694eb3e and D-047877e9, as in lk-67bbe499; stale limitations updated; § 6 second paragraph's database wording distinguished; § 4 qualified as worded since the Act of 30 May 2026.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f1] timing[1] states the start date of the RSVZ withholding as 'unknown' and treats the Justel annotation as the only dated evidence. The archived Programme Act of 22 December 2023, art. 77 (programme-act-2023-12-22), is a legal instrument in force: 'Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024', and art. 3 of the royal decree of 17 July 2024 (p-f0991cc899676379ce52ffa8) ties the decree to that chapter. Under D-047877e9 the default is the value of a legal instrument in force, and conflict 4 of Q-e694eb3e now records that default (law text: in force from 1 July 2024 at the latest; 30 October 2026 is guidance). The proposition's 'unknown', and the limitations saying the register records the start as unfound and that no legal instrument settles it, are stale. The conflict itself remains the company's to settle; the proposition should state the law-text default and the guidance reading side by side and link conflict 4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14", "e6"],
+          "proposedCorrection": "Cite programme-act-2023-12-22 art. 77 and royal-decree-2024-07-17 art. 3 as evidence; restate timing[1] as: law-text default — chapter (incl. art. 65 inserting art. 15/1) in force on a date set by the King and at the latest 1 July 2024, no commencement decree archived; official guidance (RSVZ) gives withholding from 30 October 2026; company value under conflict 4 of Q-e694eb3e. Remove or update the stale limitations ('register still records the RSVZ start as unfound', 'no owner decision or legal instrument has settled').",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: art. 77 of programme-act-2023-12-22 (p-c9a192b1149e2e4c883e550f) puts chapter 1 of Title 5, whose art. 65 inserts art. 15/1, into force at the latest on 1 July 2024; art. 3 of the royal decree of 17 July 2024 follows that chapter. timing[1] now gives that law-text value as the default of conflict 4 of Q-e694eb3e (corrected 10 December 2026), with RSVZ's 30 October 2026 shown as guidance and the company's own value allowed; the limitations calling the start unfound or unsettled by an instrument were updated or marked superseded.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "e14", "p-c9a192b1149e2e4c883e550f"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus b f1] The start date is stated as 'unknown' with no legal instrument, and a limitation says the register 'still records the RSVZ start as unfound'. The archived Programme Act of 22 December 2023, art. 77 (programme-act-2023-12-22, p-c9a192b1149e2e4c883e550f), reads 'Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024'; art. 65 of that chapter inserts art. 15/1, and art. 3 of the royal decree of 17 July 2024 (p-f0991cc899676379ce52ffa8) follows the same chapter. That is a legal instrument in force giving 1 July 2024 at the latest, which the Justel annotation (e14) reflects. Conflict 4 of Q-e694eb3e now records the law text's value (from 1 July 2024 at the latest) as the company default, with RSVZ guidance (30 October 2026) as the other reading. Under D-047877e9 the default is the instrument in force, not 'unknown'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14", "e15", "e6"],
+          "proposedCorrection": "Replace timing[1] with: 'Law: art. 77 of the Programme Act of 22 December 2023 brings the chapter that inserts art. 15/1 into force on a date set by the King and at the latest on 1 July 2024; no commencement decree is archived, so 1 July 2024 at the latest is the instrument's value (Justel annotation e14 agrees). Official RSVZ guidance gives withholding from 30 October 2026. Recorded as conflict 4 of Q-e694eb3e; default is the law text's value; the company decides.' Cite programme-act-2023-12-22 p-c9a192b1149e2e4c883e550f as evidence, and drop or update the stale limitations that call the start 'unfound' or 'unknown'.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same correction as review A's TIME finding: timing[1] restated from art. 77 of the Programme Act of 22 December 2023 (e17) with the Justel annotation (e14) as agreeing evidence, the guidance reading labelled, conflict 4 of Q-e694eb3e referenced, and stale limitations 2, 6, 7 and 8 updated.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "e14", "p-c9a192b1149e2e4c883e550f"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] Only the first paragraph of § 6 (principal to contractor) was amended to 'de voor het publiek toegankelijke gegevensbank bedoeld in paragraaf 4'; the second paragraph (contractor to subcontractor) still reads 'een voor het publiek toegankelijke gegevensbank'. The condition attributes the § 4 wording to both.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Note that the § 4 cross-reference is in the first paragraph of § 6; the second paragraph refers to 'a publicly accessible database'.",
+          "resolutionNote": "Condition 0 now distinguishes § 6, first paragraph ('de voor het publiek toegankelijke gegevensbank bedoeld in paragraaf 4', within the [2] markers) from the second paragraph ('een voor het publiek toegankelijke gegevensbank', e21), and cites § 4's evidential value for the § 6 duty (e22).",
+          "resolutionEvidence": ["e8", "e21", "e22"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Art. 15/1, § 6, first paragraph (principal to contractor) refers to the database of § 4 as amended ([2] markers), but the second paragraph (contractor to subcontractor) still reads 'op basis van een voor het publiek toegankelijke gegevensbank' without the § 4 reference. The condition presents both cases as the § 4 database.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Note that § 6, second paragraph, reads 'een voor het publiek toegankelijke gegevensbank' for the contractor-to-subcontractor case; § 4 makes the listed database evidential for the § 6 duty.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "As review A's EVIDENCE finding: both paragraphs of § 6 are now stated as worded (e8, e21), with § 4 giving the listed database evidential value (e22).",
+          "resolutionEvidence": ["e8", "e21", "e22"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f3] The notice-and-fifteen-day listing rule of § 4 is wholly within the [2] markers of the Act of 30 May 2026 (annotated in force 11 June 2026); the condition is stated without that version qualifier, while the earlier wording is unarchived. Section 8 (art. 15/1 applies in bankruptcy, concurrence, assignment, garnishment) is also not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e15"],
+          "proposedCorrection": "Qualify conditions[1] as the wording since the amendment by the Act of 30 May 2026 (annotation: 11 June 2026); optionally add § 8 as context.",
+          "resolutionNote": "Condition 1 is now qualified as § 4 as worded since the amendment by the Act of 30 May 2026 (whole paragraph in [2] markers, annotation 11 June 2026, earlier wording not archived). The optional mention of § 8 was not added: it is not among the archived passages read for this record.",
+          "resolutionEvidence": ["e9", "e15", "e22"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2375598e-871e-4bff-9d72-627d3a613591",
+      "inputSha256": "400ed4445acb13df6e1d14114a360138394441e7f52aa981927e9d9f1d7f4ab1",
+      "outputSha256": "c68bfba7de05760290c9bedf0d59e92264bfe39af6436493ce46960df6c222d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3016ab7e89cad74bd79a03",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10 (round 26): quantity added from art. 55, §§ 1, 2 and 5 WMGI (15% excl. VAT; EUR 7,143 certificate route); the agriculture/horticulture/forestry exclusion labelled as the page's statement.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f1] quantities is empty although the cited art. 55, §§ 1 and 2 WMGI (e9, p-0092b24d6492a5a0f04cfbbd) give 15% of the amount owed excluding VAT, and § 5 (e10) gives the EUR 7,143 certificate route limiting the withholding; these appear only in limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add a quantity: law (art. 55 WMGI) 15% of the amount owed excl. VAT, limited to the debts via the § 5 certificate route; the page itself states no rate.",
+          "resolutionNote": "Quantity added: 15 percent of the amount owed excluding VAT (art. 55, §§ 1 and 2, e11, e12) and the § 5 certificate route from EUR 7,143 (e13), linked to lk-a720aeae; the page states no rate.",
+          "resolutionEvidence": ["e11", "e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The agriculture/horticulture/forestry exclusion is sourced only to the FOD page (guidance) but is not labelled as such, unlike the action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Label exceptions[0] as the page's statement (art. 53, first paragraph, 1°, a) WMGI is the legal basis).",
+          "resolutionNote": "exceptions[0] now reads as the FOD Financiën page's statement (guidance), with the statutory scope left to art. 53 WMGI as noted in the limitations.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f1] Quantities are empty and the action speaks of 'a percentage'. Art. 55, §§ 1 and 2, WMGI (e9) fixes 15% of the amount owed excluding VAT, and § 5 adds the certificate route from EUR 7,143 that can limit the withholding to the debt. The rate is only in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add a quantity: 'Law (art. 55, §§ 1 and 2, WMGI): 15% of the amount owed excluding VAT; see the certificate route of § 5 (lk-a720aeae) for limiting it to the debt.'",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same as review A's QUANTITY finding.",
+          "resolutionEvidence": ["e11", "e12", "e13"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c5716e97-8b27-4189-a163-01d381b5eccd",
+      "inputSha256": "b1a0bd75cb24203d804d039bfe32c4af8b67ad7d2bc259440fb172af7ce7d22b",
+      "outputSha256": "83ded0460d890733ecefba591b53ea55a8445d2ac460977722d96a03e94660bf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10 (round 26): footnote 103 exclusions added as the circular's statement; the database check is no longer a separate condition; actor tied to the works referred to.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The circular (footnote 103, p-6e3d77bd0e34d342f6fbe6e4) excludes debts under a correctly respected payment plan and debts suspended in judicial reorganisation from the debts counted; the condition does not mention this, and the actor is not limited to the works of art. 53, first paragraph, 1° WMGI.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the footnote-103 carve-out (as the circular's statement) and limit the actor to the works referred to (art. 53, first paragraph, 1° WMGI).",
+          "resolutionNote": "Condition 0 now adds the circular's footnote 103 exclusions (payment plan correctly respected, suspension in judicial reorganisation) as guidance (e7); the actor is tied to the works of arts. 53 to 59 WMGI as the circular names them (e8, e9).",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] conditions[1] (the public database lets the payer check) is a means of verification, not a prerequisite of the duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move conditions[1] to limitations or a note.",
+          "resolutionNote": "The public-database check is no longer a separate condition; it is noted as a means of verification, not a prerequisite.",
+          "resolutionEvidence": ["e3", "e4"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e98271ec-97f0-479c-a613-8a82f1a326f9",
+      "inputSha256": "1e9034cbf39a59f31e5b3344fbffd4e26c527f310e3928a17740453e26a0d2e5",
+      "outputSha256": "fdb91fd6042c7e67f6510787063e21a4c7bd7a154eb5af2acca43bc0c1ab6e6b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10 (round 26): art. 54, § 7 WMGI exception added; quantity restated from § 8 with 35% as the circular's description; actor's last link limited to the principal of art. 53, first paragraph, 1°, a works.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 54, § 7 WMGI (context passage p-2972ee5f2782dd611601d0cd): 'De in dit artikel bedoelde hoofdelijke aansprakelijkheid in hoofde van de opdrachtgever of aannemer is niet van toepassing wanneer de in artikel 30bis, § 3, of in artikel 30ter, § 2, ... bedoelde hoofdelijke aansprakelijkheid reeds is toegepast in hoofde van dezelfde opdrachtgever of aannemer.' This covers the § 8 cascade ('in dit artikel') and removes the liability of a link already held liable under the social regime. The proposition lists only the art. 58 exclusion; the omitted statutory exception changes who is liable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add exception from recovery-code-art-54 § 7 (p-2972ee5f2782dd611601d0cd): the liability does not apply to a principal or contractor for whom the social joint liability of art. 30bis, § 3 or 30ter, § 2 of the Act of 27 June 1969 has already been applied.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in recovery-code-art-54 § 7 (p-2972ee5f2782dd611601d0cd): the liability 'in dit artikel' does not apply to a principal or contractor already held liable under art. 30bis, § 3 or art. 30ter, § 2 of the Act of 27 June 1969. Added as an exception with evidence e6 and e7.",
+          "resolutionEvidence": ["e6", "e7", "p-2972ee5f2782dd611601d0cd"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 54, § 8 limits the last link to the principal commissioning works of art. 53, first paragraph, 1°, a (construction works) and the contractor of art. 53, first paragraph, 3°, a; the actor says 'lastly the principal' without that limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Restrict the actor to the principal of works of art. 53, first paragraph, 1°, a WMGI and the contractors of art. 53, first paragraph, 3°, a.",
+          "resolutionNote": "Actor's last link now the principal that commissions art. 53, first paragraph, 1°, a works, and § 8's list of the contractor of 3°, a and intervening subcontractors quoted (e8).",
+          "resolutionEvidence": ["e8", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] Art. 54, § 8 (e4) makes the upstream parties liable for 'de sommen die van een onderaannemer worden gevorderd ... niet of niet volledig werd verricht', i.e. the unpaid part of the sums claimed from the subcontractor. The quantity states it unqualified as 'the 35% joint-liability amount', which is the circular's description (e2), and § 8 also confines the principal link to the principal of art. 53, first paragraph, 1°, a works (only in the limitations).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Quantity: 'Law (art. 54, § 8): the sums claimed from the subcontractor under §§ 1 and 2 that were not or not fully paid; the circular describes this as the 35% joint-liability amount.' Actor: add that the last link is the principal of art. 53, first paragraph, 1°, a works.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Quantity restated as the statute's measure (unpaid sums claimed under §§ 1 and 2, art. 54, § 8), with the 35% labelled as the circular's description; actor limited as in review A's SCOPE finding.",
+          "resolutionEvidence": ["e4", "e2", "e8"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977",
+      "inputSha256": "54335d2d11ebffd2229c3eca882bc7079a10f51a9f36817b17f87fcb39213ca9",
+      "outputSha256": "54335d2d11ebffd2229c3eca882bc7079a10f51a9f36817b17f87fcb39213ca9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No finding from either reviewer; assessed, unchanged.",
+      "findings": []
+    },
+    {
+      "propositionId": "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+      "inputSha256": "f4c2400084701972c37a95fa526d87b1803b6e6428dc99b6fafd60b261b6df17",
+      "outputSha256": "f279d4585cbaa4e7928035e248d4e3de4be7877445d1a04c57535ec3b1310302",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74c44234cc9d2c4ca5141a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ec21b06fe5f3fd655e0a8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10 (round 26): controller of Flie's copies is the company running Flie; DPA background moved out of the conditions; timing added from art. 3 of the royal decree of 17 July 2024 and art. 77 of the Programme Act.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] conditions[1] is background from DPA advice 05/2024 (secondary), not a condition of the controller designation; timing is empty although art. 3 of the decree (p-f0991cc899676379ce52ffa8) sets entry into force with chapter 1 of title 5 of the Programme Act.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Move the DPA background to limitations; add timing from art. 3 of the royal decree of 17 July 2024.",
+          "resolutionNote": "The DPA advice is no longer a condition: it is a background sentence in the action, labelled SECONDARY, with the detail in the limitations; timing added from art. 3 of the royal decree of 17 July 2024 (e7) and art. 77 of the Programme Act of 22 December 2023 (e8).",
+          "resolutionEvidence": ["e7", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] 'Flie remains controller for its own copies' misstates the role: Flie is software that each company deploys and runs; the deploying company, not Flie, is the controller of its copies of withholding checks and invoices.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "'The company running Flie remains controller for its own copies of withholding checks and invoices; this proposition does not allocate any role to the withholding party.'",
+          "rootCause": "OTHER",
+          "resolutionNote": "Limitation now says the company running Flie remains controller for its own copies; Flie is software, not a controller.",
+          "resolutionEvidence": ["e1"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-a720aeae-8271-4660-a27d-9f77632bcf5e",
+      "inputSha256": "110f61e47db322b817f2d5fb30b103d44a2099ec7fdb6aa338456168a5c9cbde",
+      "outputSha256": "e3bf2a651398b11f5452dc38773df7927e0e69f3007e07122d7a57eae7cca9b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "NON_MATERIAL",
+      "notes": "LR5 improvement 2026-12-10 (round 26): limitation referencing conflict 25 of Q-e694eb3e added; claims unchanged.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The VAT basis and boundary of the EUR 7,143 threshold (law 'hoger dan of gelijk aan 7.143 euro' with no VAT basis; guidance 'excl. btw' and 'hoger dan') is recorded as conflict 25 of Q-e694eb3e (company value if built), but the proposition does not reference that register entry. Both readings are stated correctly and the conflict is not settled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Add to limitations: 'VAT basis and boundary of the threshold: conflict 25 of Q-e694eb3e; company value if built.'",
+          "resolutionNote": "Limitation added referencing conflict 25 of Q-e694eb3e (VAT basis and boundary; company value if built).",
+          "resolutionEvidence": ["e1", "e2", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The VAT basis of the EUR 7,143 threshold (statute silent; guidance 'excl. btw') is recorded as conflict 25 of Q-e694eb3e, but the proposition does not reference that register entry.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add to the limitations that the VAT basis is conflict 25 of Q-e694eb3e (company value if built).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as review A's GRAPH finding.",
+          "resolutionEvidence": ["e1", "e5"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d02b083e-d338-4f40-a180-af9fa5196491",
+      "inputSha256": "0c589f86b5ebf9a49e7da133b25104f67a3cd5f6f575d3c370c3f867710a55fc",
+      "outputSha256": "6c4f5ec38fa27d19c2c226737d4fa2e79f6119bc45e43d97388e94dde1fbdd04",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-2d3fe1afccd2b7157a348e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5fe00181dcba254b3b80b76",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10 (round 26): fine moved from the conditions to a sanction quantity (EUR 50 to 1,250, art. 84 WMGI per the circular); direct-debit status moved from the exceptions to the timing.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] conditions[0] (fine for not using the communication, EUR 50 to 1,250 under art. 84 WMGI per the circular) is a consequence, not a prerequisite, and exceptions[0] (direct debit not yet permitted on 1.02.2025) is a status note, not an exception; the limitations acknowledge this but the slots still misstate the logic.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Move the fine to a consequence note in limitations or quantities (EUR 50 to 1,250 per the circular) and the direct-debit status to timing or limitations.",
+          "resolutionNote": "The fine is now a sanction quantity (e7, e8) and the direct-debit status a timing entry (e5); conditions and exceptions are empty.",
+          "resolutionEvidence": ["e7", "e8", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] conditions[0] is a sanction (art. 84 WMGI fine per the circular) and exceptions[0] is a status note on direct debit, not a prerequisite or derogation; the limitations say so, but the structured fields still put them in the wrong slots for any reader of the fields. The circular also gives the separate withholding account (p-08230f7577f315106dd1df5a) for withholding payments, which this general rule does not mention.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e5"],
+          "proposedCorrection": "Move the fine to a limitation or a separate sanction claim and the direct-debit status to timing or limitations; leave conditions and exceptions empty.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Slots corrected as in review A's finding. The separate withholding account is not added: this record covers the general payment rule, and the withholding account belongs to the withholding propositions.",
+          "resolutionEvidence": ["e7", "e8", "e5"]
+        }
+      ]
+    }
+  ]
+}

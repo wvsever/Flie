@@ -1,0 +1,587 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-4d394c3ca2ba272038445398",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-4d39-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "be631be55360c43768f120dfca4764b5451af937",
+  "startedAt": "2026-12-10T22:36:00Z",
+  "completedAt": "2026-12-10T22:39:04Z",
+  "assigned": [
+    "lk-1546a5c3-a206-439a-8fb8-4fda384a9db8",
+    "lk-1837e2dd-49a1-4c13-b28a-555ac25d9555",
+    "lk-1fc2cee0-c114-444d-9aed-bf836178dd1c",
+    "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+    "lk-26180a6f-3f31-484e-b4f5-a7f9f05fb71b",
+    "lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3",
+    "lk-3692d547-32e8-417e-a116-60ece3355997",
+    "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+    "lk-77bda091-5e7d-4363-8746-dedbe7612fcc",
+    "lk-af0174e9-e412-49cc-bb8d-41705be70fb7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1546a5c3-a206-439a-8fb8-4fda384a9db8",
+      "inputSha256": "573fd6fe34c6134615a1bacfb39c9d286065db068503e070989a20004723ac8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Combines the art. I.4-9 first-paragraph information duty with the two art. I.4-10 duties (request stating the function; fix and communicate the date and type). All three are employer duties in one examination-scheduling procedure, so keeping them together is acceptable; the timing entry correctly applies the 2024 replacement only to the first paragraph of art. I.4-10.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c59a69275ce0872c76d984c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a201ff99408246dee5b063e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75f6dabfc8467678c2641bb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a90c90f8f573fecc04505a9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "573fd6fe34c6134615a1bacfb39c9d286065db068503e070989a20004723ac8b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code Book I Title 4 applies to every employer with workers under health surveillance, including Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Actor, action, list of assessments requested under art. I.4-10 and 2024 timing match the archived Code; periodic assessments are rightly not in the I.4-10 list."
+    },
+    {
+      "propositionId": "lk-1837e2dd-49a1-4c13-b28a-555ac25d9555",
+      "inputSha256": "cecd402e3198d26932d95e2037d062b0709535be66c508a77bf15afaca666451",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. I.4-11, par. 2 lets the Minister derogate from the prohibition concerning working hours in par. 1, second paragraph (the nullity of summonses outside working hours), not from the working-hours rule in general. The proposition says 'derogate from the working-hours rule'. Also the nullity statement is filed under conditions although it is a consequence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Say the Minister may derogate, for categories of employers, from the prohibition on summonses outside working hours in par. 1, second paragraph; move the nullity statement from conditions to the action or a consequence note.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Par. 1 lists periodic, return-to-work, continued, extended and maternity-protection examinations; the prior health assessment of a candidate is not in that list. The actor text states this correctly, the title is broader ('Health-surveillance examinations').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a201ff99408246dee5b063e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75f6dabfc8467678c2641bb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02543eec17c52c624f03a9f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cecd402e3198d26932d95e2037d062b0709535be66c508a77bf15afaca666451",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Code rule binding on all employers with workers under health surveillance, including construction; whether a ministerial derogation exists for construction remains unchecked as stated.",
+        "blind": true
+      },
+      "notes": "Paid working time, travel costs, no expense for the worker and absolute nullity all match art. I.4-11."
+    },
+    {
+      "propositionId": "lk-1fc2cee0-c114-444d-9aed-bf836178dd1c",
+      "inputSha256": "724e07db12d6f2696f760be4cd65b2826e9467f8743389c9a7e4af5a30ba2adb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Combines an employer obligation (annual reminder, art. I.4-9 second paragraph), a worker entitlement (art. I.4-37 par. 1) and a physician duty (inform employer unless the worker objects; assess within ten working days, par. 2) under one mixed actor. Wording of each part is accurate, including the alternative grounds 1 and 2 and 'ten working days'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Either keep the employer's annual reminder as the main obligation and describe the worker's right and the physician's ten-working-day duty as context, or split into an employer obligation and a worker entitlement.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a90c90f8f573fecc04505a9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8c59a69275ce0872c76d984c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a201ff99408246dee5b063e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a198063b42da57dc35ba171e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca548439e40a0db9f3f08cff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480bcb860c9eb67790537d3a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "724e07db12d6f2696f760be4cd65b2826e9467f8743389c9a7e4af5a30ba2adb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer and worker covered by the Code, including construction companies.",
+        "blind": true
+      },
+      "notes": "Claims are entailed by arts. I.4-9 and I.4-37; the 2019 insertion date of the reminder is correct."
+    },
+    {
+      "propositionId": "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+      "inputSha256": "93311be82b1a965b3cbc977774abf82ae4e85e6ff1ec86358de0304d1e32e7d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the consolidated art. 30bis par. 7, fifth paragraph should still be read, but it is archived (social-security-act-1969). The consolidated text shows both insertions in b) of the fifth paragraph ('Voor de toepassing van deze paragraaf, wordt met de aannemer gelijkgesteld'), annotated 'W 2024-05-15/19, art. 205, 092; Inwerkingtreding : 01-04-2022'. So the resulting rule is: public bodies without economic activity, and own-account cleaning and/or maintenance that is also work on immovable property, are not assimilated to a contractor for the declaration of works. That confirms the proposition's reading and the 1 April 2022 date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Replace the first limitation by a note that the consolidated art. 30bis, par. 7, fifth paragraph, b) (social-security-act-1969) carries both insertions with entry into force 1 April 2022, and state the effect: such bodies and activities are not assimilated to a contractor for the declaration of works.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/1",
+          "explanation": "Evidence e2 ('die de in ') is a fragment that does not by itself support the actor description; the actor is better supported by the whole insertion instruction in point 1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Support the actor with a longer quote from point 1 of art. 205 (stopping before the replaced section sign) or with the consolidated art. 30bis passage.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec08be3b2bb02b0975b313d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2f4b3dadc2c68ad4b4723c7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93311be82b1a965b3cbc977774abf82ae4e85e6ff1ec86358de0304d1e32e7d0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The declaration of works under art. 30bis par. 7 concerns construction works within par. 1, 1 (a), directly relevant to Belgian construction contractors.",
+        "blind": true
+      },
+      "notes": "Amendment content and retroactive effect from 1 April 2022 confirmed in the consolidated Act of 27 June 1969."
+    },
+    {
+      "propositionId": "lk-26180a6f-3f31-484e-b4f5-a7f9f05fb71b",
+      "inputSha256": "7fd4bee1617e5c245474d05b6089d5872e3c62bd088468e246b174ee38c70f13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'The physician judges independently whether a health assessment or adapted working conditions are needed' is the physician's follow-up under par. 2, second paragraph, not a prerequisite of the employer's duty to notify. Filing it as a condition could be read as gating the obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move this sentence from conditions to a limitation or consequence note; leave conditions empty or state the two alternative triggers of par. 2 (1 OR 2) explicitly.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bef61f793356aa137274f7af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ede12bc7b82b80db8e001f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b67d2651638e52f1dd8b7916",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7fd4bee1617e5c245474d05b6089d5872e3c62bd088468e246b174ee38c70f13",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Code duty binding on every employer, including construction companies.",
+        "blind": true
+      },
+      "notes": "Both alternative triggers of par. 2 and the four-week incapacity notice of par. 3 (whether or not under compulsory surveillance) match the text."
+    },
+    {
+      "propositionId": "lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3",
+      "inputSha256": "2ebbe6670ec7b1601cd7a84179a3867037dd917bbe02c0e489e881d5cb5d4d33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the date from which the binding effect runs was not verified, but the Act of 5 December 1968 is archived (collective-agreements-act-1968). Art. 32 reads: 'Het koninklijk besluit tot algemeen verbindend verklaring heeft uitwerking met ingang van de datum waarop de overeenkomst in werking treedt. Het kan evenwel nooit meer dan [een] jaar v[oor] de bekendmaking ervan terugwerken.' (accents replaced in the extraction). With entry into force 1 April 2026 and publication 7 October 2026, the generally binding effect runs from 1 April 2026. Art. 31 states the binding scope. The limitation also has a double comma.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Cite arts. 31 and 32 of the Act of 5 December 1968 and state that the generally binding effect runs from 1 April 2026 (within one year before publication on 7 October 2026); fix ',,'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "'for every PC 124 employer' omits that annex art. 1 limits the agreement to PC 124 employers and the manual workers (arbeiders under art. 2 of the Act of 3 July 1978) they employ; white-collar employees are covered by the Code rule, not by this agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Say 'for manual workers (arbeiders) of every PC 124 employer from 1 April 2026'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d4962d4f1f47897d048447e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39be859d5fa10df36c3d8d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-129446ddbf8be24ffa04c06a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e973d331f6ba81f33f3f0096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ccec3880456e06204156cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b97acb5ed674d24b62476bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d65746d8bb6bf349f2f645",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-075400cfd85e849c087911a7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-119270b42376ae94f319fa92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cff09d857b9eee8915077a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2ebbe6670ec7b1601cd7a84179a3867037dd917bbe02c0e489e881d5cb5d4d33",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement applies to construction employers and their manual workers.",
+        "blind": true
+      },
+      "notes": "Decree date, Gazette date, registration number, art. 8/1 wording and 1 April 2026 entry into force all match the archived Gazette text."
+    },
+    {
+      "propositionId": "lk-3692d547-32e8-417e-a116-60ece3355997",
+      "inputSha256": "3ba72c68dc535c0af3ebc394b0b6e3c31dc4c5dd3299f6c15495cd6f1eaadc69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The implementing rules are not unread: Code Book X Title 5 is in the archived wellbeing-at-work-code-2017. Art. X.5-4 has the employer carry out the art. 41 risk analysis in cooperation with the competent prevention adviser, with a non-limitative list of risks in annex X.5-1; art. X.5-5 requires the results and general measures in a written document submitted to the Committee; art. X.5-6 requires informing all women workers covered by X.5-1 of the results and measures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Replace 'the royal decree list (maternity protection) was not read' by a reference to Code arts. X.5-4 to X.5-6 and annex X.5-1, or add them as context; keep the 'competent prevention adviser' wording for the services involved.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0465b9ea7747191e34329882",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3ba72c68dc535c0af3ebc394b0b6e3c31dc4c5dd3299f6c15495cd6f1eaadc69",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Labour Act art. 41 applies to employers within the Labour Act, including construction employers whose activities involve listed agents.",
+        "blind": true
+      },
+      "notes": "Art. 41 duty (general evaluation for all activities with a specific exposure risk, not only once a pregnancy is known) correctly stated."
+    },
+    {
+      "propositionId": "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+      "inputSha256": "14038a0ff705c1d263c3a56f9fe4d2592c5e86b3955f81d013896b97a0b0b541",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'Conditions are set by royal decree (not read)': the implementing Code rules are archived. Art. X.5-9 subjects a worker to whom arts. 42 to 43bis are applied to health surveillance under Book I Title 4, and art. I.4-10 lists the 'onderzoek in het kader van de moederschapsbescherming' the employer must request. Art. 41bis, second paragraph, makes art. 43bis applicable to workers during lactation once they have informed the employer. The actor wording 'Employees ... (and their employer)' leaves the employer's role vague.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reference arts. 41bis, X.5-9 and I.4-10 in the limitations; say the employer requests the examination from the occupational physician (I.4-10) and the worker must undergo it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfefbe4c84cc587e828a584e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "14038a0ff705c1d263c3a56f9fe4d2592c5e86b3955f81d013896b97a0b0b541",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers in the Labour Act's scope, including construction, when a protection measure was taken.",
+        "blind": true
+      },
+      "notes": "Eight-day deadline after resumption and the physician's power to propose a further measure match art. 43bis."
+    },
+    {
+      "propositionId": "lk-77bda091-5e7d-4363-8746-dedbe7612fcc",
+      "inputSha256": "f5dc75f175de3cc5d413f8c01c08c7cded21b8415965c04fb0a7cad5b0fb48b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "'Stated as applying art. I.4-11' is a reference, not a condition. Actor wording could say manual workers (arbeiders), as annex art. 1 limits scope. The OCR fragments match the extracted text; the Gazette version (pc124-wage-scales-cao-binding-2026-09-15) confirms the wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88cb85192d6c6d462b3ebea6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-079976db765c7d8375289568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f48dd69719f144b2775c294",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f88a903671b318cb5bebb6b6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f5dc75f175de3cc5d413f8c01c08c7cded21b8415965c04fb0a7cad5b0fb48b5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sector agreement, generally binding, applies to construction employers and their manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 8/1 content and 1 April 2026 entry into force match the deposited CAO and the Gazette annex."
+    },
+    {
+      "propositionId": "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+      "inputSha256": "331e93b571bbe8ee32280880a1d9ecb86e5626b69d562c86ae6fc3b036b09d59",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 41bis (in the bundle as context) makes arts. 42, 43 and 44 apply to pregnant workers, and arts. 42, 43, 43bis and 44 to workers during lactation, 'van zodra zij hun werkgever op de hoogte hebben gebracht van hun toestand'. The employer's art. 42 duty is therefore triggered only once the worker has informed the employer; the proposition's actor and conditions omit this prerequisite (Code art. X.5-2 adds that the worker informs the employer, preferably in writing, and X.5-8 that the employer then informs the occupational physician without delay).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. 41bis (p-556855eba5bccfe33a59db75): the measures apply to a pregnant or breastfeeding worker once she has informed the employer of her condition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 42 par. 1, third paragraph provides an alternative trigger (the worker invokes a danger or ailment linked to her condition and the occupational physician confirms a risk). It is mentioned only in the limitations as 'not quoted'. The immediate-application rule for prohibited exposures and the physician/cost rule of par. 2 are merged into one condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Quote the third paragraph and state the two triggers as alternatives (art. 41 risk OR worker-invoked danger confirmed by the occupational physician); keep the immediate-application rule and par. 2 (physician proposes measures; costs borne by employer) as separate entries; optionally reference Code art. X.5-7 and annex X.5-2.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "331e93b571bbe8ee32280880a1d9ecb86e5626b69d562c86ae6fc3b036b09d59",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Labour Act art. 42 binds construction employers with pregnant or breastfeeding workers exposed to risks.",
+        "blind": true
+      },
+      "notes": "Cascade of measures (adapt, transfer, suspend), immediate application for prohibited risks, return under the same conditions and employer cost are correctly read; the notification trigger is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

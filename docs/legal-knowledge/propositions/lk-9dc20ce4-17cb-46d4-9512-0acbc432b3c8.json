@@ -175,6 +175,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "de betrokken bedragen worden betwist voor de rechtbank;"
+    },
+    {
+      "id": "e18",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan, bij een besluit vastgesteld na overleg in de Ministerraad, het bedrag bedoeld in 5°, verhogen tot\nmaximaal 5.000 euro."
+    },
+    {
+      "id": "e19",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-fc4f6ce8d1e9452c02bf26cd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De invoering van de inhoudingsplicht zal gefaseerd verlopen in functie van het bedrag van de samengevoegde sociale schuld, te beginnen met de grootste samengevoegde sociale schulden."
     }
   ],
   "actor": {
@@ -214,6 +234,10 @@
       "evidenceIds": ["e15"]
     },
     {
+      "text": "RSVZ guidance (not law): the withholding will be introduced in phases by the amount of the aggregated social debt, starting with the largest; no archived legal text provides this phasing.",
+      "evidenceIds": ["e19"]
+    },
+    {
       "text": "SECONDARY (DLPA article, not law): lists fines for late and fictitious affiliation among the social debts without mentioning a later phase.",
       "evidenceIds": ["e16"]
     }
@@ -224,8 +248,8 @@
       "evidenceIds": ["e3"]
     },
     {
-      "text": "Statutory base amount EUR 558.55 linked to the art. 14 § 1 index; the 2026 art. 14 § 1 fraction is 676,50/142,75.",
-      "evidenceIds": ["e10", "e14"]
+      "text": "Statutory base amount EUR 558.55 linked to the art. 14 § 1 index; the 2026 art. 14 § 1 fraction is 676,50/142,75. The King may, by a decree deliberated in the Council of Ministers, raise 'het bedrag bedoeld in 5°' to at most EUR 5,000; no decree using this power is cited here, and the 2026 figure is consistent with indexation alone (see limitations).",
+      "evidenceIds": ["e10", "e14", "e18"]
     }
   ],
   "limitations": [
@@ -234,6 +258,7 @@
     "Phasing by debt type (guidance vs secondary vs legislation): art. 15/1 § 1, 5° (e7) counts administrative fines under the decree without distinction; RSVZ's page (e15) says fines for late and fictitious affiliation and costs come only 'in een latere fase'; DLPA (e16, SECONDARY) lists those fines as social debts without that caveat. No archived legal text provides this phasing or a date for the later phase (registry rsvz-withholding-start-2026-10-30 stays EXISTENCE_UNCONFIRMED). DLPA (e17) repeats the court-dispute exclusion but names no legal basis, so the conflict above is unchanged. Securex and DLPA also give EUR 2,647 for 2026; that is not added as evidence because neither cites a legal text and the figure is already explained by the indexation check below.",
     "Indexation checked 2026-12-08: royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026) links the amount to 'het indexcijfer bedoeld in artikel 14, § 1' and adjusts it on 1 January each year. Art. 14 § 1 ties the amounts it names to consumer price index 142.75 and multiplies them, for each contribution year, by a fraction the King sets with denominator 142.75; rsvz-index-royal-decree-2025-11-25 art. 1, 2° (in force 1 January 2026, art. 2) sets that fraction for 2026 at 676,50/142,75. Neither art. 15/1 nor art. 17bis spells out a formula or a rounding rule for their own amounts, so the method is not confirmed by the text. As a consistency check only: applying the 2026 art. 14 § 1 fraction gives 558.55 x 676.50/142.75 = 2,646.9988 (EUR 2,647.00 rounded to the cent) and 2,232.14 x 676.50/142.75 = 10,578.2326 (EUR 10,578.23), exactly the RSVZ guidance figures. The differences are therefore explained by yearly indexation, not by a royal decree raising the threshold. The art. 11 § 3 fraction 676,50/630,85 in art. 1, 1° of the same decree concerns provisional contributions on income and is not the index these articles name.",
     "Whether the threshold applies to the sum across several social insurance funds is not spelled out beyond 'de som van deze bedragen'. The text setting the 30 October 2026 start and any phasing (registry rsvz-withholding-start-2026-10-30) is still EXISTENCE_UNCONFIRMED; the Justel notes date art. 15/1 from 1 July 2024 and the replaced § 4 from 11 June 2026. Product dates must stay configurable.",
+    "LR5 improvement 2026-12-11: added the King's power to raise the threshold amount to at most EUR 5,000 (e18, art. 15/1 § 1) and RSVZ's guidance that the withholding is introduced in phases by the amount of the aggregated social debt, largest first (e19), shown as guidance only; the start date and its conflict (Q-e694eb3e) are unchanged.",
     "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -244,14 +269,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "2b0c32cd6ef4be01bece6ce8cdc567ec33f8b23e4d01593f9dfc22fe56db090a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the debt definition matches royal decree no. 38 art. 15/1 para. 1; court-dispute and fines-phasing differences are documentation-only conflicts 5 and 6."
-  }
+  "review": null
 }

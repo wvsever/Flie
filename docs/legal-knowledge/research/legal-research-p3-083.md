@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-93c6a26faff32f560b98494e`
+Batch identity: `rb-dc0c744434548041b1e001a2`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-125c0b7ca023b04345bf7814010d342f
 
@@ -265,12 +265,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-289e38529b2b276abab16bfc`
 - `p-8081c2e26645f14627a0c849`
 
-## rq-7058187ff61628e84e2630664665cf2b
+## rq-65a5d07845b181e072bdb2663c6f0b2e
 
 - Source: [flemish-energy-decree-2010](../generated/sources/flemish-energy-decree-2010.md)
 - Archived SHA-256: `64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 35
+- Passages: 20; candidate signals: 55
 
 Topic hints: REG-21d350fa-36ce-433c-9ee8-9e67afa27362.
 
@@ -291,6 +291,11 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-cb22eddf04782123d78b1640`
 - `p-f9b878520cceecf939adbf42`
 - `p-c1aa7a049455bd4f1e3e1b65`
+- `p-257759e608ef7954a824dffd`
+- `p-dacb1b7ed1fa2d0cd767a3b2`
+- `p-08b8409fa83a2d3ca6c61532`
+- `p-2e6253a0e2dfe3ec0c21c409`
+- `p-198e9f09c9fb30156e8b84bc`
 
 ## rq-07bf5d634c5e4c759b90d846c8273be8
 

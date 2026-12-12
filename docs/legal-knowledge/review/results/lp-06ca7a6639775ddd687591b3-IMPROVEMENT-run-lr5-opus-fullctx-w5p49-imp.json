@@ -1,0 +1,307 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-06ca7a6639775ddd687591b3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p49-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "748d4eacf01ba1e03ce2a0534e1e280d40914551",
+  "startedAt": "2026-12-12T00:21:27Z",
+  "completedAt": "2026-12-12T00:24:56Z",
+  "assigned": [
+    "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107",
+    "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab",
+    "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-361c2a69-2f26-43b9-a312-1ef2a1e6a107",
+      "inputSha256": "b58e062e50974f214aae216b6d8d947121767108c7919d094db45f89431d7072",
+      "outputSha256": "c0884cd7836f1a1f461f6aa94f3d39935fb081ab7ae252cc0f0823c93cf5b23b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Title and action present 'a presence registration system with data in the RSZ database' as a general substitute for the art. 160 document. Arts. 22 and 23 of the Programme Act of 26 December 2022 (programme-act-2022-12-26, p-c5fc14d2c5c093cce4712085, p-b4dba33c250c01ca9294a416) limit the chapter containing art. 24 to employers, contractors and subcontractors that carry out maintenance and/or cleaning activities ('onderhouds- en/of reinigingsactiviteiten', defined in art. 22, 2° by reference to the royal decree of 9 February 1971 and art. 30bis, § 7, of the Act of 27 June 1969) and to the workplaces where those activities are carried out. The 'aanwezigheidsregistratiesysteem in de zin van artikel 24, § 1, eerste lid' is therefore the electronic presence registration of that cleaning/maintenance regime; the record never says so. A construction company reading the title would take its Checkinatwork construction-site registrations (also held by the RSZ, under a different legal basis) as replacing the part-time deviation document, which art. 164, second paragraph, does not provide. The limitation that Checkinatwork qualification is 'not established' does not cure a title that states the broader rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e9"],
+          "proposedCorrection": "Name the regime in title, action and condition: 'the electronic presence registration system for maintenance and/or cleaning activities of art. 24, § 1, first paragraph, of the Programme Act of 26 December 2022 (arts. 22-23 scope)'; add that construction-site registration under other provisions is not named by art. 164 and that, in any case, the art. 164 a) to d) conditions (start, end and breaks per day, recorded at the moment) must be met.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Programme Act of 26 December 2022 arts. 22-23 limit the chapter containing art. 24 to maintenance and/or cleaning activities and their workplaces. Title, action and the art. 164, second paragraph, condition now name the maintenance/cleaning electronic presence registration, quote arts. 22-24 (e15-e18), state that art. 164 names no construction-site registration and that the a) to d) conditions still apply; DEPENDS_ON the art. 24 record added.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e9",
+            "p-c5fc14d2c5c093cce4712085",
+            "p-b4dba33c250c01ca9294a416"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. 11 of the Act of 16 November 2015 (flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df, Justel text updated to 2 July 2026) provides: 'In geval van een variabel werkrooster, zijn [...] onderafdeling 2 van afdeling 2 van hoofdstuk 4 van titel II van de programmawet van 22 december 1989 en artikel 38bis van de arbeidswet van 16 maart 1971 niet van toepassing.' Onderafdeling 2 is 'Toezicht op de afwijkingen op het normale werkrooster van de deeltijdse werknemers', arts. 160-169 (table of contents of programme-act-1989-12-22). For flexi-job workers on a variable schedule the art. 160 document and its substitutes are therefore not required at all; the record does not mention this.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation (or link the record of the main obligation) noting that arts. 160-169 do not apply to flexi-job contracts with a variable schedule (art. 11, Act of 16 November 2015), where flexi-jobs are allowed for the company's joint committee.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 11 of the Act of 16 November 2015 (p-aed1b12aafaf41b8b5c4a8df) and that subsection 2 is arts. 160-169; limitation added pointing to the exception recorded in lk-6ce41995.",
+          "resolutionEvidence": ["p-aed1b12aafaf41b8b5c4a8df"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f1] The art. 164, second paragraph, substitute is a presence registration system 'in de zin van artikel 24, § 1, eerste lid' of the Programme Act of 26 December 2022. That chapter (Title 4, Chapter 1, arts. 22-23) covers only maintenance and/or cleaning activities as defined in its art. 22, 2°, not general construction worksites. The record states the substitute without this scope, so a construction company could read its Checkinatwork registrations as qualifying; the limitation that this is not established mitigates but does not name the reason.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e9"],
+          "proposedCorrection": "Add to the art. 164, second paragraph condition: 'The art. 24 system is the presence registration for maintenance and/or cleaning activities of Title 4, Chapter 1 of the Programme Act of 26 December 2022 (arts. 22-23); registrations of a construction worksite under art. 31bis of the Act of 27 June 1969 are not shown to be such a system.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: the condition names the maintenance/cleaning chapter (arts. 22-23) and says construction-site registration is not named by art. 164.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb0d4c05eddcce966b496d2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16afc7718a07d68bc23f3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11de424793a96c35d55ab9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d": "b53537ba1936df6cae34461ad7f723ccced7c21068118a3a6aed0b875bef3275",
+        "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab": "ac9bee48d4f41e02decf7a2c6230c29d3619f4ab3c3e77735f2214b969bb86de"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: art. 24 system named as the maintenance/cleaning electronic presence registration (arts. 22-24 of the Programme Act of 26 December 2022) in title, action and condition; flexi-job limitation; DEPENDS_ON lk-32d255b2; formal review stays null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab",
+      "inputSha256": "86ce6c7b83d885328531bf0385273eda82200c231992065d149a761da0e75520",
+      "outputSha256": "ac9bee48d4f41e02decf7a2c6230c29d3619f4ab3c3e77735f2214b969bb86de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 11 of the Act of 16 November 2015 (flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df, Justel text updated to 2 July 2026) provides: 'In geval van een variabel werkrooster, zijn [...] onderafdeling 2 van afdeling 2 van hoofdstuk 4 van titel II van de programmawet van 22 december 1989 en artikel 38bis van de arbeidswet van 16 maart 1971 niet van toepassing.' Onderafdeling 2 is 'Toezicht op de afwijkingen op het normale werkrooster van de deeltijdse werknemers', arts. 160-169 (table of contents of programme-act-1989-12-22). The record states the art. 160 document duty for all 'employers who employ part-time workers' and lists as exceptions only the arts. 164, 165 and 169 § 1 substitutes, so a company would apply the deviation document, its art. 161 entries and the RD of 8 March 1990 signatures to flexi-job workers on variable schedules, for whom the statute disapplies the whole subsection (flexi-jobs have their own registration duty under art. 24 of that Act). Flexi-job employment now reaches construction employers (PC 124 flexi-job agreements of 16 July and 15 October 2026 are archived), so the omission is material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception: arts. 160-169 of the Programme Act of 22 December 1989 do not apply to a flexi-job employment contract with a variable schedule (art. 11 of the Act of 16 November 2015, flexi-job-act-2015-11-16, p-aed1b12aafaf41b8b5c4a8df); cite the original passage and link the flexi-job registration record if one exists.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 11 of the Act of 16 November 2015 disapplies 'onderafdeling 2 van afdeling 2 van hoofdstuk 4 van titel II' of the Programme Act of 22 December 1989 for a variable schedule; the archived Programme Act places 'Onderafdeling 2. - Toezicht op de afwijkingen' at arts. 160-169 (Afdeling 3 starts at art. 170). Exception added with e18, e19, conditional on flexi-jobs being allowed for the joint committee (not established).",
+          "resolutionEvidence": ["e18", "e19", "p-aed1b12aafaf41b8b5c4a8df"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Two derogations from art. 160 are not in the exceptions array: art. 163 of the Programme Act (for workers employed neither in the company premises nor on a fixed worksite, the King sets special control measures 'in afwijking op de artikelen 160 tot 162'), which matters for mobile construction staff and is only mentioned in limitations as an unarchived decree; and art. 11 of the Act of 16 November 2015, under which subsection 2 (arts. 160-169) does not apply to flexi-job workers on a variable schedule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions: 'Art. 163: for workers employed neither in the company premises nor on a fixed worksite, special control measures set by royal decree derogate from arts. 160 to 162 (decree not archived)' and 'Art. 11 of the Act of 16 November 2015: subsection 2 does not apply to flexi-job workers with a variable schedule.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 163 and art. 162 text; exception added for arts. 162 and 163 (decrees not archived, applicability unknown) with e20, e21; flexi-job exception added as in Opus a f1.",
+          "resolutionEvidence": ["e20", "e21", "e18", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16343b7e6194e6c086e5e005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56a7c869561d0b95a480134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11de424793a96c35d55ab9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca67550e626910c94c4ec46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8add3f869fffaa15981b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98c8a2964647bc2ede0fc26c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c087fb2bcbde7a45a78364f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-112feb6ac0e21ce7c5382e95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aed1b12aafaf41b8b5c4a8df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1386ec570b0bed86431693ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af3efbb7c1b9bc6d7779620",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees under arts. 162 and 163 of the Programme Act of 22 December 1989 (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-12: exceptions added for flexi-job contracts with a variable schedule (art. 11, Act of 16 November 2015) and for arts. 162 and 163; formal review stays null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5",
+      "inputSha256": "5caab3d17d3ecb666da26deca7ad136a89d36970db02f2e31b0d1f57028bad04",
+      "outputSha256": "c353acc03455622aeacc8236ae9aa7aaea22b15301d2f92871a159eac3ae8b4a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title ends 'unless a presence registration system with data in the RSZ database is used', which reads as an exception to the whole publication duty, including the written, dated seven-working-day notice for variable schedules. The operative texts (art. 157, second paragraph; art. 159, fourth paragraph) only disapply the duty to keep the contract copy or extract where the work rules can be consulted (art. 157, first paragraph) and the duty to keep the notice there and for one year (art. 159, third paragraph); the advance notice itself (art. 159, first and second paragraphs; Work Rules Act art. 6) always applies. In addition, Arts. 22 and 23 of the Programme Act of 26 December 2022 (programme-act-2022-12-26, p-c5fc14d2c5c093cce4712085, p-b4dba33c250c01ca9294a416) limit the chapter containing art. 24 to employers, contractors and subcontractors that carry out maintenance and/or cleaning activities ('onderhouds- en/of reinigingsactiviteiten', defined in art. 22, 2° by reference to the royal decree of 9 February 1971 and art. 30bis, § 7, of the Act of 27 June 1969) and to the workplaces where those activities are carried out. The 'aanwezigheidsregistratiesysteem in de zin van artikel 24, § 1, eerste lid' is therefore the electronic presence registration of that cleaning/maintenance regime; the record never says so. A construction company using Checkinatwork could wrongly conclude it is relieved of schedule publication.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e14", "e15"],
+          "proposedCorrection": "Rewrite the title so the exception covers only keeping the contract copy/extract and keeping the variable-schedule notice, and only for an undertaking applying the maintenance/cleaning electronic presence registration of art. 24, § 1, first paragraph, of the Programme Act of 26 December 2022 (scope arts. 22-23) with the data in the RSZ database; state that the advance written notice still applies; add the art. 22-23 scope to both exception entries.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. 157, second paragraph, disapplies only the first paragraph and art. 159, fourth paragraph, only the third paragraph; the advance notice stays. Arts. 22-23 of the Programme Act of 26 December 2022 limit art. 24 to maintenance/cleaning. Title rewritten to limit the lapse to the keeping duties for the maintenance/cleaning system; both exceptions now cite arts. 22-24 (e22-e25) and say the notice still applies; DEPENDS_ON the art. 24 record added.",
+          "resolutionEvidence": [
+            "e2",
+            "e14",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "p-a2214e8810700ba60336c21a",
+            "p-9c57d7855b9ae9b715355012"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title ends 'unless a presence registration system with data in the RSZ database is used', which reads as lifting every duty listed, including the written, dated notice to variable-schedule workers at least seven working days in advance. The binding text exempts only art. 157, first paragraph (keeping the contract copy or extract where the work rules can be consulted, and only if it can be shown electronically to inspectors without delay) and art. 159, third paragraph (keeping the notice there and for one year). The duty to notify in advance (art. 159, first and second paragraphs; art. 6, § 1, 1°, Work Rules Act) stays. In addition, the art. 24 system is the presence registration for maintenance and/or cleaning activities of the Programme Act of 26 December 2022 (Title 4, Chapter 1, arts. 22-23), not the construction worksite registration, so the title's generic 'presence registration system with data in the RSZ database' invites a construction company to treat its Checkinatwork data as relieving it. A company acting on the title could skip notices or copies that remain required, which triggers the full-time presumption of art. 171.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e14", "e15"],
+          "proposedCorrection": "Retitle: 'Employers must publish part-time work schedules: keep a copy or extract of the part-time contract where the work rules can be consulted, and give variable-schedule workers a written, dated notice at least seven working days in advance, kept there and for one year (Programme Act of 22 December 1989, arts. 157 to 159; Work Rules Act, art. 6); the keeping duties (not the notice) lapse where a maintenance/cleaning presence registration system under art. 24 of the Programme Act of 26 December 2022 stores the data in the RSZ database'. In both exceptions add that the art. 24 system belongs to the maintenance and cleaning chapter (arts. 22-23 of that Act) and that construction worksite registrations under art. 31bis of the Act of 27 June 1969 are not shown to qualify.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as Opus a f1; the exceptions also state that Checkinatwork construction-site registration is not shown to be the art. 24 system.",
+          "resolutionEvidence": ["e2", "e14", "e22", "e23", "e24", "e25"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2214e8810700ba60336c21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcc93b11c789c17dbe682c18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c57d7855b9ae9b715355012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd21a5fa7a2ac37c79e743db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eda2cb0cd6dd4f0cd67202f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aefbbaaee2308de6d372b663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d": "b53537ba1936df6cae34461ad7f723ccced7c21068118a3a6aed0b875bef3275"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: title limits the presence-registration lapse to the keeping duties, not the advance notice; both exceptions scoped to the maintenance/cleaning system of arts. 22-24; DEPENDS_ON lk-32d255b2; formal review stays null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

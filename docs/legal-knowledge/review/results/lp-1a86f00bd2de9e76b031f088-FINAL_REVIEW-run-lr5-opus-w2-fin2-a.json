@@ -1,0 +1,905 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1a86f00bd2de9e76b031f088",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-fin2-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d8ce355f100bc5e2c24d53657d5af95e9bff6035",
+  "startedAt": "2026-12-11T23:40:02Z",
+  "completedAt": "2026-12-11T23:43:19Z",
+  "assigned": [
+    "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+    "lk-a585201b-fd68-4e71-9a52-7bec74379e87",
+    "lk-dae08f54-571d-4a42-8892-524f066133cd",
+    "lk-9d3be4d3-4973-4d47-9a2d-03ad3811effa",
+    "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+    "lk-b2f64488-2aca-4267-8af3-666367cc816c",
+    "lk-3f2a5045-aaa5-4cd8-991a-866a61859b51",
+    "lk-64ffd61b-72a7-4b19-b9f2-8295f90b618a",
+    "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+    "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-4dfd8f8a-eb70-4246-91cc-f3a10763a277"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "a2a5550f98f4f598c8e1327f232b767828760e7c7bd8e001a764b441474cca13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The active-cooling condition gives only the form's wording ('cannot actively cool by default or an option was bought and installed that permanently disables active cooling'). The decree of 26 June 2025, art. 3, 1°, c), which the record already reads, says that irreversible disabling can be shown only by 'reversibel' being a product option not provided or by the unit not being reversible as standard, and that a software or other temporary limit does not count. Art. 3, 1°, i), 11), (ii) also accepts a technical sheet showing the unit combined with a standard product option that irreversibly disables cooling. Point d) allows cooling where the heat pump is the sole central heating (invoices from 1 July 2022). The sibling residential record states the decree's proof rule; this one does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7", "e8"],
+          "proposedCorrection": "Add to the cooling condition the decree's art. 3, 1°, c) and d) and i), 11) wording as the binding default, quoted from p-d745bfdae347ea85bedc3c90, and label the form's 'option bought and installed' sentence as form wording (D-047877e9).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b092572db96f23784b2c0091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfaff2a37f76a6460d4616f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a40191172b92bfbd487d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fecca6130abf4b5716ed4c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89aff7b2fd61f0b81d33df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33fd99c215c92a09ee43d368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d745bfdae347ea85bedc3c90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a8be6dfb13e8b591321e4e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4ba102efbf7ce21290d173",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-057d70cc8161df5b2bdd5efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-209096728ac1d75584593ac1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Commission Regulation (EU) No 813/2013 (not archived)",
+        "Commission Regulation (EU) No 206/2012 (not archived)",
+        "EN 14511 (paid standard, not archived)",
+        "RESCERT certification scheme (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a2a5550f98f4f598c8e1327f232b767828760e7c7bd8e001a764b441474cca13",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns contractors installing heat pumps in Flemish non-residential buildings under the premium scheme for applications up to 28 February 2026; a Belgian HVAC or construction company can be that contractor.",
+        "blind": true
+      },
+      "notes": "Efficiency condition, 55°C, sole-heating and hybrid 110% checked against art. 3, 1° and annex 2 of the decree of 26 June 2025: correct. One MINOR on the cooling-proof wording."
+    },
+    {
+      "propositionId": "lk-a585201b-fd68-4e71-9a52-7bec74379e87",
+      "inputSha256": "5060f1fd16a81ee34fc8f2342b1663feab7d56cd0e47210eb45627e987c33cd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ec0b8f29cb693b5bb88e870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15775ccd20faffdcf69643af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee18b609d0dc6794fa4f4603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d82f22ddfead13acfa39e12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c900bfec86466fd81b3f7f47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c00e6613-0b49-4f7c-a7c4-3843a08623cf": "b5e9dc3a72dd30e8c74464edd877315690377224203817b88f1fad73d61c7ea2"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5060f1fd16a81ee34fc8f2342b1663feab7d56cd0e47210eb45627e987c33cd7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction tradespeople doing maintenance, repair or demolition works on buildings are the outside undertakings addressed by art. VI.3-10 and the FAQ.",
+        "blind": true
+      },
+      "notes": "Art. VI.3-10 § 1 re-read: identification for every client, inventory request and no-start only when working for an employer. Title and timing match."
+    },
+    {
+      "propositionId": "lk-dae08f54-571d-4a42-8892-524f066133cd",
+      "inputSha256": "1767b5b6bd0505f7d75c8c51b8466479348ddabd7f7535b9b4089ff8d653977b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459aa907fe6f9766ab7b8b13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7d52d6c3f2196fd1b1a04df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14f4b0da4c8305b041c2f895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1931a5369c5242784459dd23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c062c823529c83049891d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bc0a7bc684cb62744262ee8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895cfdfd4bddcf0c4ddbb37",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1767b5b6bd0505f7d75c8c51b8466479348ddabd7f7535b9b4089ff8d653977b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer whose workers do asbestos repair or maintenance works with respirators is the employer addressed by art. VI.3-47.",
+        "blind": true
+      },
+      "notes": "Arts. VI.3-41, VI.3-47 and VI.3-38 § 3 g) re-read in the consolidated Codex; scope and the risk-analysis limit are stated correctly."
+    },
+    {
+      "propositionId": "lk-9d3be4d3-4973-4d47-9a2d-03ad3811effa",
+      "inputSha256": "271a3ec2c7457eb38df0c0b0e0423d8eb82f859f2ce2c2c06363f9e180aa8a62",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9c63edca8bf0522ed2c58ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8594a10ac16e820cd511150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac1a001ed672470a87c056fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17981b81b30bf843149fd866",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9c1dbb72ed187b97a391bc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c8db9108822a7fc4463fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb5fee3748cd0d2f04168e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5493d6dd668d969204b44ab9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1d23ab0625e152f92765f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a46e497f255a8a6d76c7e5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0de4de82c43787c4fa7cfe2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0456e8ae4afacef362f6435f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08c5b326d37ea8a81584a5f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91124188e214001beb8fd084",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9": "8686a1f7ed6f7cede1bf55cfee48792e93db5ec971ff98deec6d1a950d9f76a6",
+        "lk-f9fe26b9-3e07-4475-a3d3-9d41704b7209": "b3114db4b5d821bdf8fe7e5ecab65b0b781a166ddf34284bc9099f7260b5c4b3"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "271a3ec2c7457eb38df0c0b0e0423d8eb82f859f2ce2c2c06363f9e180aa8a62",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic safety training under art. 50bis of the royal decree of 25 January 2001 and the PC 124 agreements bind construction employers and their manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 50bis § 3 and the PC 124 art. 11/1 §§ 1-4 re-read; the 10-year rhythm, the 2035 and entry-plus-10 deadlines and the VCA alternative are correct."
+    },
+    {
+      "propositionId": "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+      "inputSha256": "84efd28f6e3ae8ad6f685164fb290def9a7ade44b1a75aa4f4ceb6c9f4f8aa39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-26bab6f7ae781f263688144a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e1b8eddbbce43ae1fb570d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d2aebdffb36deb7682291fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3229828eb06091a7070d25c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dc5a8e266dad7e6fb41da6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6b91f0492a224ec7ee81bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36c7df92215318a0b2340204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-913872b327d5a9814302c3ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f4606835126f87e9d3f74f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092f955a5290a0809fe068b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e98fc6e754304c9ea7b8e16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-471abab28fdb1cc188d0a930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f9e4f0e979d8de52f1c6fef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b710cc6b390a169c526b72e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63c7c0348ca4aa4489acd35d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d9deb5d2b9167ced6f4fabe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d77d0624c7c5b29482aa6be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8766fc70822f688ad426252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c89fb9740f93ddd442484ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe5b462100e76de2a78c8a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0d7bb72320a1928f7dde419",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c00d35ecc1ad58212fc7ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-e6ceefdf-35d3-486c-952b-56b2733a9568": "44bb960dce52a6b056210b148c3bd362326bfd0edede041278139a963d7d9e84"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "84efd28f6e3ae8ad6f685164fb290def9a7ade44b1a75aa4f4ceb6c9f4f8aa39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns safety and health coordinators on construction sites; relevant where a construction company employs or acts as coordinator adjunct.",
+        "blind": true
+      },
+      "notes": "Art. 62 §§ 1-2 re-read; the derogation, the level-A pairing rule and the 2/5/10-year experience match. The smaller-site reach is flagged as a reading."
+    },
+    {
+      "propositionId": "lk-b2f64488-2aca-4267-8af3-666367cc816c",
+      "inputSha256": "5a86ac0e964de9a23f9498e694f3ccc4f71a48c8331266263da2ed6ac2754428",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f3175e5f543a43c55c290c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d373101465cbb81e6d192977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b9f45ce052e83bdbb972fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30cb54e8f99c90d521a8185",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac8fda2df48d5831f9ca8471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea095dfc416ed0905b5a8a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e092bcd5a8b9b7e89490e66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-781bba62f5b59b4d5e0842c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5a86ac0e964de9a23f9498e694f3ccc4f71a48c8331266263da2ed6ac2754428",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the principal of a construction site; a construction company is principal or contractor on such sites.",
+        "blind": true
+      },
+      "notes": "Art. 5, art. 4septiesdecies and annex V re-read; correct and atomic."
+    },
+    {
+      "propositionId": "lk-3f2a5045-aaa5-4cd8-991a-866a61859b51",
+      "inputSha256": "29a580320d66cd9dce2ec68d2c365a868d44eb40aa99b25140eb81017d78e788",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f3175e5f543a43c55c290c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d373101465cbb81e6d192977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b9f45ce052e83bdbb972fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30cb54e8f99c90d521a8185",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac8fda2df48d5831f9ca8471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea095dfc416ed0905b5a8a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e092bcd5a8b9b7e89490e66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69a981be0443adcdc99245c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab875aa13c34c85a6763737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e6afc9f2d309c35ccf3c8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12054195befbcb4ab8dd20e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b12989051b9871e14a1cd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-342aad87f9d2493660fbeae6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "29a580320d66cd9dce2ec68d2c365a868d44eb40aa99b25140eb81017d78e788",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the principal of a section III construction site; the start bar affects the contractors working there.",
+        "blind": true
+      },
+      "notes": "Art. 15 and art. 16 § 2 re-read; force majeure exception is correct, and art. 13/14 are pointed to the sibling records."
+    },
+    {
+      "propositionId": "lk-64ffd61b-72a7-4b19-b9f2-8295f90b618a",
+      "inputSha256": "0a583e16d3c0802508efe108339e6c685c46df7783bdb9740b205a7373d6da21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e6afc9f2d309c35ccf3c8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12054195befbcb4ab8dd20e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b12989051b9871e14a1cd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0a583e16d3c0802508efe108339e6c685c46df7783bdb9740b205a7373d6da21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns principals of construction sites calling for coordinator candidates; relevant to construction companies bidding on such specifications.",
+        "blind": true
+      },
+      "notes": "Art. 16 § 1 re-read; permission and conditional duty distinguished correctly."
+    },
+    {
+      "propositionId": "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+      "inputSha256": "cb6943175d8b9d914c78b2488037fed4650757a895996b7722d47b37aeffa824",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54236a3c751d516e19213135",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c07ca3dc599de29dace65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 28 February 1994, 14 January 1992 and 13 March 2011 and art. 55 of Regulation (EC) No 1107/2009 listed in art. 40 § 1 (not read; the record states this)"
+      ],
+      "attestation": {
+        "propositionSha256": "cb6943175d8b9d914c78b2488037fed4650757a895996b7722d47b37aeffa824",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns phytolicences held by workers of construction or groundworks companies that use professional plant protection products; it is an authority power, not a company duty.",
+        "blind": true
+      },
+      "notes": "Arts. 39 § 2 and 40 §§ 1-3 re-read; actors, 60/30/60/30-day periods, annulment and extension are correct."
+    },
+    {
+      "propositionId": "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+      "inputSha256": "9d039018d48ab7dd032a36c3273f7f3139155e095abaa1fcbeded89e2d9a51b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-939c7717cd1fed9448c3b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd44caf423fc9b4fbfdab3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65c939148b93528db4d4065",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf148bb367c8797c8e17a3fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d039018d48ab7dd032a36c3273f7f3139155e095abaa1fcbeded89e2d9a51b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds sellers of professional plant protection products and affects construction or groundworks companies that buy or collect them.",
+        "blind": true
+      },
+      "notes": "Arts. 14-16 re-read; § 2 reserved products are correctly excluded from art. 15 collection."
+    },
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "d255e0e07771f693b2cc664ad8688dd7ff5c594b847123cee2d7524e2be21c91",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "The record states the form's declaration that the minimum efficiency requirement 'van de warmtepomp' is calculated as COP/2.5 (EN 14511) without the binding default. The ministerial decree of 25 February 2026, art. 2, 1°, e), refers to annex 1. Annex 1 (archived mvp-technical-ministerial-decree-2026, table with footnotes) applies Ns = COP/2.5 (footnote **) only to air-air heat pumps above 12 kW (137%). For geothermal (150%) and air-water (123%) heat pumps above 70 kW, Ns is determined under Regulation (EU) No 813/2013 (footnote *). Up to the stated outputs the requirement is a product label: A++ geothermal, A+ air-water and air-air. Hybrids need a 110% package label (footnote ***). The form asks Ns for geothermal and air-water above 70 kW (e12) yet declares COP/2.5 for every heat pump, which differs from the decree. The record applies the decree-first rule (D-047877e9) to cooling but not to efficiency. The non-residential sibling lk-665d13f9 was corrected for the same divergence against annex 2 of the 2025 decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e12", "e13"],
+          "proposedCorrection": "Quote art. 2, 1°, e) and the annex 1 table and footnotes of the 2026 decree as LEGISLATION evidence. State as the binding default: A++ / A+ / A+ product labels where the table requires them; 150% (geothermal) and 123% (air-water) above 70 kW, determined under Regulation (EU) No 813/2013; 137% for air-air above 12 kW with Ns = COP/2.5 per EN 14511; and 110% package label for hybrids. Keep the form's general COP/2.5 declaration as form wording that differs from the decree (D-047877e9). Mark Regulation 813/2013 and EN 14511 as not archived. Adjust the title and quantities accordingly.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-542f259396ebc80ab4022127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2928962c9debe07e05ffe779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b0036df3de498e8edde146c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Commission Regulation (EU) No 813/2013 (not archived)",
+        "Delegated Regulation (EU) No 626/2011 (not archived)",
+        "EN 14511 (paid standard, not archived)",
+        "RESCERT certification scheme (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d255e0e07771f693b2cc664ad8688dd7ff5c594b847123cee2d7524e2be21c91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns contractors installing heat pumps in Flemish dwellings under Mijn VerbouwPremie from 1 March 2026; a Belgian HVAC or construction company can be that contractor.",
+        "blind": true
+      },
+      "notes": "Cooling conditions correctly follow the 2026 decree. The efficiency declaration does not: annex 1 confines Ns = COP/2.5 to air-air heat pumps above 12 kW."
+    },
+    {
+      "propositionId": "lk-4dfd8f8a-eb70-4246-91cc-f3a10763a277",
+      "inputSha256": "bb6af71689ab59dead04f4081fc77fcee9a9fad965843bc2afa707b8995c8fc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fda5297d4e5befc15e6e61c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69a981be0443adcdc99245c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab875aa13c34c85a6763737",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e6afc9f2d309c35ccf3c8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3175e5f543a43c55c290c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d373101465cbb81e6d192977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b9f45ce052e83bdbb972fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30cb54e8f99c90d521a8185",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3f2a5045-aaa5-4cd8-991a-866a61859b51": "29a580320d66cd9dce2ec68d2c365a868d44eb40aa99b25140eb81017d78e788"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb6af71689ab59dead04f4081fc77fcee9a9fad965843bc2afa707b8995c8fc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Triggered when a construction company working alone on a section III site brings in additional contractors.",
+        "blind": true
+      },
+      "notes": "Art. 14 and art. 15 re-read; the actor is correctly the principal and force majeure is stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 25.1,
+      "detail": "run once by the orchestrator at d8ce355f100bc5e2c24d53657d5af95e9bff6035 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at d8ce355f100bc5e2c24d53657d5af95e9bff6035 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}

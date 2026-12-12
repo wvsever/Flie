@@ -75,6 +75,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "is verplicht bij die betaling 35 pct. van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde, in te houden en te storten aan voormelde Rijksdienst"
+    },
+    {
+      "id": "e8",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de aannemer een niet in Belgi"
+    },
+    {
+      "id": "e9",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gevestigde werkgever is, die geen sociale schulden in Belgi"
+    },
+    {
+      "id": "e10",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "heeft en waarvan alle werknemers in het bezit zijn van een geldig detacheringsbewijs, zijn de inhoudingen, bedoeld in deze paragraaf, niet van toepassing op de aan hem verschuldigde betaling."
+    },
+    {
+      "id": "e11",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-424476065e5497d5fae724d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit artikel is niet van toepassing op de opdrachtgever-natuurlijke persoon die de in "
+    },
+    {
+      "id": "e12",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-424476065e5497d5fae724d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vermelde werken uitsluitend voor priv"
     }
   ],
   "actor": {
@@ -91,7 +141,16 @@
       "evidenceIds": ["e4", "e5", "e6"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The withholdings do not apply to a payment owed to a contractor that is an employer not established in Belgium, has no social debts in Belgium and all of whose workers hold a valid posting certificate (§ 4).",
+      "evidenceIds": ["e8", "e9", "e10"]
+    },
+    {
+      "text": "The article does not apply to a natural-person principal having the works carried out exclusively for private purposes (§ 10).",
+      "evidenceIds": ["e11", "e12"]
+    }
+  ],
   "timing": [],
   "quantities": [
     {
@@ -109,7 +168,8 @@
     "The archive holds both the current text and a future-law ('toekomstig recht') version of art. 30bis; the future version also changes § 9 and inserts § 7/1 (the amending footnotes for those changes are outside the cited passages). Check which version applies on the date concerned.",
     "The implementing royal decrees (amounts, time limits, modalities, lists of debts) are not part of this source and were not verified here.",
     "Interaction with the 15% tax withholding (Recovery Code, art. 55) and the RSVZ 15% is outside this article.",
-    "Flie's withholding feature only records counterparty checks by hand (ADR 0041); this proposition does not authorise any automatic withholding, payment or block."
+    "Flie's withholding feature only records counterparty checks by hand (ADR 0041); this proposition does not authorise any automatic withholding, payment or block.",
+    "LR5 improvement 2026-12-11: added the two exceptions in the archived current text of art. 30bis: no withholding on a payment to a non-established employer without Belgian social debts whose workers all hold a valid posting certificate (§ 4), and the private-purpose natural-person principal exclusion (§ 10). The debt certificate for invoices of EUR 7,143 or more, which governs how the cap to the debts is applied (35% of the invoice amount if debts exceed the withholding or no certificate is given within a month), is recorded in lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94."
   ],
   "secondOpinions": [
     {
@@ -119,14 +179,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-social-security-act-1969-and-part-time-work"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "d9e5cdcd2e85d52e9166918e6cd54dce19315ffa94ddc82788f284904dc30f87",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: art. 30bis § 4 of the Act of 27 June 1969, current and future-law versions, was read; it supports the 35% withholding excluding VAT at each payment, its cap at the debts and its effect on joint liability. It applies to construction principals and contractors paying for works."
-  }
+  "review": null
 }

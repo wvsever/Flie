@@ -757,7 +757,7 @@ def migrate(root, ids=(), package=None, everything=False, dry_run=False):
     return changed
 
 
-def check(root, output=None, today=None, soon=ENDS_SOON_DAYS):
+def check(root, output=None, today=None, soon=ENDS_SOON_DAYS, blind=False):
     archive = Archive(root)
     registry = archive.registry
     today = today or datetime.date.today()
@@ -805,8 +805,14 @@ def check(root, output=None, today=None, soon=ENDS_SOON_DAYS):
                   f"{p['versionStart'] or '?'} to {p['versionEnd'] or '?'}): {p['title'][:100]}", file=sys.stderr)
     if output:
         write(output / "propositions.json", encoded(result))
-    print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+    print(json.dumps(shown_check(result, blind), ensure_ascii=False, sort_keys=True))
     return result
+
+
+def shown_check(result, blind):
+    """What `check` prints: with --blind only the totals, since the per-proposition list carries
+    second-opinion verdicts that a blind reviewer must not see (ADR 0058 amendment)."""
+    return {k: v for k, v in result.items() if k != "propositions"} if blind else result
 
 
 def main():
@@ -822,6 +828,7 @@ def main():
     c.add_argument("--output", type=pathlib.Path)
     c.add_argument("--today", type=datetime.date.fromisoformat, help="date to judge version periods on (YYYY-MM-DD)")
     c.add_argument("--ends-soon-days", type=int, default=ENDS_SOON_DAYS)
+    c.add_argument("--blind", action="store_true", help="print totals only, without per-proposition review data")
     modes.add_parser("fill", help="write each quotation's archived version dates into the propositions")
     m = modes.add_parser("migrate", help="set schemaVersion 1.2.0 in selected propositions (only that line changes)")
     m.add_argument("--ids", nargs="+", metavar="ID", default=[])
@@ -842,7 +849,7 @@ def main():
     elif args.mode == "fill":
         fill(ROOT)
     else:
-        check(ROOT, args.output, args.today, args.ends_soon_days)
+        check(ROOT, args.output, args.today, args.ends_soon_days, args.blind)
 
 
 if __name__ == "__main__":

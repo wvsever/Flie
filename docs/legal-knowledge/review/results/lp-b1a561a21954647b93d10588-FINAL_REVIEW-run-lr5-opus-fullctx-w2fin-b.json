@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b1a561a21954647b93d10588",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "62c0010a2251028c01a0cd8dc2c4db8c7d133b9a",
+  "startedAt": "2026-12-11T23:13:29Z",
+  "completedAt": "2026-12-11T23:16:16Z",
+  "assigned": [
+    "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+    "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+    "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+    "lk-970173de-ea33-4718-b95c-5d23cc163107",
+    "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+    "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+    "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+    "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f",
+    "lk-069f8763-be82-40b5-8204-c5abfae8db9d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+      "inputSha256": "e2c0ccbd33a558dbf260d473f193a690cde8a7b7dce3953c9c4f4abf9fbb969f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e2e9df92a433190e7978c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1402f477e596ee006c5045d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 22 January 1985 (Herstelwet), art. 104, reserved by art. 11quater; not archived, not material to the claims"
+      ],
+      "attestation": {
+        "propositionSha256": "e2c0ccbd33a558dbf260d473f193a690cde8a7b7dce3953c9c4f4abf9fbb969f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian employment or social-security law that binds a construction employer and its workers like any other employer; nothing in the scope excludes PC 124.",
+        "blind": true
+      },
+      "notes": "Correction checked: art. 11quater chain cap with one-time three-year carve-out, §§ 2 and 3 actors and missing-writing consequence match the archived arts. 11ter and 11quater; art. 10 cited for the carve-out read. No new error."
+    },
+    {
+      "propositionId": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+      "inputSha256": "9ddc865460b53a6d1b72d1c056a3964017a6763b1216b6ed39fbb8ad58d5cefb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 31, § 2/1, second paragraph lets undertakings with fewer than 50 workers on 1 January derogate from the two certificate-free days only 'door middel van een collectieve arbeidsovereenkomst of het arbeidsreglement'. The record says 'by agreement or work rules', which can be read as allowing an individual agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace 'by agreement or work rules' with 'by collective labour agreement or work rules'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e84e365305c5a137ed37b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c08314f3d6bf195d33da22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8def1398d6ac545da0060126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58bedfbb236ee45cc052851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ddc865460b53a6d1b72d1c056a3964017a6763b1216b6ed39fbb8ad58d5cefb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian employment or social-security law that binds a construction employer and its workers like any other employer; nothing in the scope excludes PC 124.",
+        "blind": true
+      },
+      "notes": "Correction checked: art. 31/2 holiday derogation (always a certificate, no first-day exemption, address, force majeure, from 1 January 2024) and art. 119.9 homeworker rule match the archived text; 'tweemaal' footnote (1 January 2026) verified. Only a wording MINOR."
+    },
+    {
+      "propositionId": "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+      "inputSha256": "2354923e207a70e6484c559624e01d463c87bb01e97b8c37026cf38675e1a316",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0e0d908d8fa23046b9e859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e6e9490249a872a6830db26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2354923e207a70e6484c559624e01d463c87bb01e97b8c37026cf38675e1a316",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian employment or social-security law that binds a construction employer and its workers like any other employer; nothing in the scope excludes PC 124.",
+        "blind": true
+      },
+      "notes": "Correction checked: art. 31/2, third paragraph asks for a request only to take holiday days from the end of the incapacity, 'onverminderd' the right under the RD of 30 March 1967; art. 68, 2°, a) and art. 66, b) of that decree confirm the coinciding days are kept regardless. No new error."
+    },
+    {
+      "propositionId": "lk-970173de-ea33-4718-b95c-5d23cc163107",
+      "inputSha256": "fd805cbc985a6fdc5ee548ea4e8e3e158433cb8cdadb141397bac4f92e3e9414",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-718edcabec4814b69722f975",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db703b76cc69f2200175d284",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e067aba38e9b3847fa601a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26d8645c61a151589361c500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe8540e0ece8047cbe237769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b08c3b1dcc0fffa547e2832e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaef2275c60296e22f49ac95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65a429e50035bee20b69e3bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd2d6fe8347000098f5db8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49c0fc2ba7aa4c3e9d107e20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4635cb65472e233388b7025b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea64daa6cc8e1070b359d99f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa4475c9832f0fbd3fce6841",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Generation Pact Act of 23 December 2005, chapter V of title IV (exclusion only named)",
+        "Royal decrees implementing the Act of 5 September 2001 outplacement rules"
+      ],
+      "attestation": {
+        "propositionSha256": "fd805cbc985a6fdc5ee548ea4e8e3e158433cb8cdadb141397bac4f92e3e9414",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian employment or social-security law that binds a construction employer and its workers like any other employer; nothing in the scope excludes PC 124.",
+        "blind": true
+      },
+      "notes": "Correction checked: art. 39, § 1 'or', art. 40 Labour Act rule, flat-rate weekly pay, art. 39bis instalments and the outplacement set-off (arts. 11/1, 11/5 incl. § 4 medical exception, 11/7, 11/11) match the archived texts. No new error."
+    },
+    {
+      "propositionId": "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+      "inputSha256": "54f7c8ea55f1b91db73f8911d332600e1d35cc40a1a7786d00fb9a6a93e95370",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 143 of the Act of 15 May 2024 (archived as subcontracting-act-2024-05-15) says chapter 10, which replaced art. 39ter, enters into force on a date set by the King and at the latest on 1 April 2025 'en is van toepassing op de ontslagen die zich voordoen vanaf die datum'. The record gives the entry-into-force date but not that the new budget applies only to dismissals from that date; dismissals before it stay under the former art. 39ter.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add to timing: under art. 143 of the Act of 15 May 2024 the replaced art. 39ter applies to dismissals occurring from 1 April 2025; earlier dismissals follow the former wording, which is not archived (unknown). Cite the archived art. 143 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 39ter, § 3 withholds paid absence for the measures from a worker on an art. 37/13 transition path during that path, and requires a worker dismissed with an indemnity to stay available for proposed measures. The action states the paid-absence right without this exception; the exception appears only in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 37/13 transition-path exception from limitations into exceptions (quoting § 3, third paragraph) and add the availability duty of a worker dismissed with an indemnity.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddc45b91d0859e2734a95fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07f0e0b3e3757836f9cc3007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fbb45708a37779d4e2f3352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc6f20bdce0ba7469bbdaf17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette notice of 13 November 2025 on the indexed amounts (cited by the FOD WASO page)",
+        "Former wording of art. 39ter (Act of 3 October 2022) for dismissals before 1 April 2025",
+        "Generation Pact Act of 23 December 2005, art. 31"
+      ],
+      "attestation": {
+        "propositionSha256": "54f7c8ea55f1b91db73f8911d332600e1d35cc40a1a7786d00fb9a6a93e95370",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian employment or social-security law that binds a construction employer and its workers like any other employer; nothing in the scope excludes PC 124.",
+        "blind": true
+      },
+      "notes": "Correction checked: base amount EUR 1,800 indexed under art. 131 (as amended 1 April 2025), EUR 1,840 kept as guidance only, financing beyond two thirds with a 26-week floor, 'replaced' and the 18 May 2026 change match the archive. Two MINORs: art. 143 transitional scope and placement of the art. 37/13 exception."
+    },
+    {
+      "propositionId": "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+      "inputSha256": "6797cc61179f805111ac7526a875e2eb39b7074fd8180d21807296378fb2dce8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing royal decree on foster-care leave under art. 30quater, § 2 (number of days, definitions, notice) not archived; record keeps these UNKNOWN"
+      ],
+      "attestation": {
+        "propositionSha256": "6797cc61179f805111ac7526a875e2eb39b7074fd8180d21807296378fb2dce8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian employment or social-security law that binds a construction employer and its workers like any other employer; nothing in the scope excludes PC 124.",
+        "blind": true
+      },
+      "notes": "Correction checked: 'verhoogt' makes the rise to at most 10 days per calendar year and family mandatory from 2008, so 5 days is the Act's base figure; current number correctly left unknown. Holiday-decree and health-insurance assimilations of these days do not change the claims."
+    },
+    {
+      "propositionId": "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+      "inputSha256": "6bf3ad72fe878114ed1ad5a0b7d7562c45fdd5948426303f73cabd18f85503ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f219dc6de6b8fd8e22efb4ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17175eab05756527b42e3ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7caadc6745767241fb03ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de9dc74577365114457ab1a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c275dc6a28bdc368696469ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c86ff20ac22c38d41a6b4147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07d92cd5d30ad2ceba99e8f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6bf3ad72fe878114ed1ad5a0b7d7562c45fdd5948426303f73cabd18f85503ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian employment or social-security law that binds a construction employer and its workers like any other employer; nothing in the scope excludes PC 124.",
+        "blind": true
+      },
+      "notes": "Correction checked against arts. 37, 37/1, 37/4, 126, 127, 129 and 130 in the archived text: notice form and start, seniority reference, trial period, missing-writing and incapacity exceptions and the 'onbepaald' footnote are stated correctly. No new error."
+    },
+    {
+      "propositionId": "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f",
+      "inputSha256": "b933400bf093e3832500c17fd9b5913e6be2b8b396abbff3673bc0d3b5a76029",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e4f89c4cb0d06da5a79c5d96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aee04f01c77c03989f35e77e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8cfa1b92d58275522806e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941e1317cb04fe17782b2523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d750e1693af8e43dbc16d05f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a6ad81edd3d872ebd96e54e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 2 August 1971 and the index coefficient in force (indexed ceiling unknown)",
+        "Maternity-benefit conditions applied by art. 223bis, § 2",
+        "Royal decree of 10 June 2001 on the average daily wage"
+      ],
+      "attestation": {
+        "propositionSha256": "b933400bf093e3832500c17fd9b5913e6be2b8b396abbff3673bc0d3b5a76029",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian employment or social-security law that binds a construction employer and its workers like any other employer; nothing in the scope excludes PC 124.",
+        "blind": true
+      },
+      "notes": "Correction checked: art. 237 (as amended from 1 September 2026) links the art. 223bis, § 1 amount to pivot index 103.14, so EUR 104.1568 is a base amount and the applied ceiling stays unknown; seventeen days and 82 pct. match art. 223bis and art. 30, § 2 of the 1978 Act. No new error."
+    },
+    {
+      "propositionId": "lk-069f8763-be82-40b5-8204-c5abfae8db9d",
+      "inputSha256": "716b9c83d05b5fb5d71dc9b2ed3c655be72cbbe6d881a716008614dc86920e3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-745e480109323b9b33e6180e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04da8b3d83423cf8d15a45d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c957955013400e8f33dcfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b16c88961bad4436d0d111c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd0be7256cbbc5a42d1534df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1a28a8a2ad714e296ad38d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dff8a330b9fe75ac23da43ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc2ebb03757a58b682b095e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87150b8ed5571b7e039a88b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9019546cbeccacc75dc80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe60992d7820e45523daae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714fdb1e8832d7c4d0ae4e2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3e6aa8505422bb9cbdec621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477c493de4364d36d50e2b60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Case law and administrative practice on the main-activity rule for joint-committee classification (record keeps it unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "716b9c83d05b5fb5d71dc9b2ed3c655be72cbbe6d881a716008614dc86920e3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the joint committee (PC 124) that covers manual workers of Belgian construction enterprises.",
+        "blind": true
+      },
+      "notes": "Correction checked against the whole art. 1 of the royal decree of 4 March 1975 (last amended 4 August 2014): point a) categories, assimilated works and carve-outs, point b), occasional builders, general logistics exclusion and seagoing dredging staff exclusion all match; the unsupported secondary-activity statement is removed. No new error."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.5,
+      "detail": "run once by the orchestrator at 62c0010a2251028c01a0cd8dc2c4db8c7d133b9a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.8,
+      "detail": "run once by the orchestrator at 62c0010a2251028c01a0cd8dc2c4db8c7d133b9a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

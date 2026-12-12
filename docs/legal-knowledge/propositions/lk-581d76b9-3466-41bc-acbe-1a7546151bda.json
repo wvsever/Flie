@@ -115,6 +115,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "er zijn eveneens RSZ-schulden of fiscale schulden vastgesteld, in welk geval de hierboven vermelde percentages van toepassing zijn."
+    },
+    {
+      "id": "e12",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-598ed73ca5f65638c93131da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan, bij een besluit vastgesteld na overleg in de Ministerraad, het bedrag bedoeld in 5°, verhogen tot\nmaximaal 5.000 euro."
     }
   ],
   "actor": {
@@ -122,7 +132,7 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Those amounts are not treated as social debts for the art. 15/1 withholding in the listed cases.",
+    "text": "Those amounts are not treated as social debts for the art. 15/1 withholding when any one of the listed cases applies: the cases are alternatives, not cumulative, and each excludes the amounts concerned to the extent ('voor zover') it applies. The threshold case tests the sum of the amounts.",
     "evidenceIds": ["e1", "e2", "e3", "e4", "e7", "e8"]
   },
   "conditions": [
@@ -151,8 +161,8 @@
   "timing": [],
   "quantities": [
     {
-      "text": "Threshold of 558.55 euro (sum of amounts), linked to the art. 14 § 1 index and adjusted on 1 January; see separate threshold proposition.",
-      "evidenceIds": ["e1", "e6"]
+      "text": "Threshold of 558.55 euro (sum of amounts), linked to the art. 14 § 1 index and adjusted on 1 January; see separate threshold proposition. The King may, by a decree deliberated in the Council of Ministers, raise 'het bedrag bedoeld in 5°' to at most EUR 5,000; no decree using this power is cited here.",
+      "evidenceIds": ["e1", "e6", "e12"]
     },
     {
       "text": "2026 art. 14 § 1 fraction: 676,50/142,75.",
@@ -165,6 +175,7 @@
     "The amounts excluded are those listed in art. 15/1 § 1, 5° (passage p-2568cc1f49a6be9966f4b97e; contributions with accessories and fines, joint-liability amounts, the annual company contribution). The Programme Act of 30 May 2026, art. 142, amends only §§ 4 to 6 and leaves these exclusions unchanged.",
     "The fourth exclusion reads 'zoals bedoeld in de artikelen 30bis of 30ter ... en zoals bedoeld in artikel 55' of the Recovery Code: literally both an RSZ and a tax debt are needed; RSVZ guidance words it as 'en/of' for RSZ. Whether one of them suffices is an interpretation the text does not settle.",
     "SECONDARY commentary (DLPA article, dlpa-withholding-self-employed-2026-10-01, not law and not official guidance) is itself inconsistent on the fourth exclusion: its note (e10) requires designation as both an RSZ debtor 'én' a tax debtor, matching the literal law, while its list of exceptions (e11) says 'RSZ-schulden of fiscale schulden', which it ties to the combined percentages. It does not settle the interpretation; the law (e4, e5) governs.",
+    "LR5 improvement 2026-12-11: the action now states that the four statutory exclusions are alternatives (any one suffices, each 'voor zover' it applies), and the threshold quantity records the King's power to raise the amount to at most EUR 5,000 (e12, passage p-598ed73ca5f65638c93131da). The text names 'het bedrag bedoeld in 5°'; reading it as the threshold amount is how the reviewers and this record read it.",
     "Indexation checked 2026-12-08: royal-decree-38-1967 (Justel consolidation to amendments published by 1 June 2026) links the amount to 'het indexcijfer bedoeld in artikel 14, § 1' and adjusts it on 1 January each year. Art. 14 § 1 ties the amounts it names to consumer price index 142.75 and multiplies them, for each contribution year, by a fraction the King sets with denominator 142.75; rsvz-index-royal-decree-2025-11-25 art. 1, 2° (in force 1 January 2026, art. 2) sets that fraction for 2026 at 676,50/142,75. Neither art. 15/1 nor art. 17bis spells out a formula or a rounding rule for their own amounts, so the method is not confirmed by the text. As a consistency check only: applying the 2026 art. 14 § 1 fraction gives 558.55 x 676.50/142.75 = 2,646.9988 (EUR 2,647.00 rounded to the cent) and 2,232.14 x 676.50/142.75 = 10,578.2326 (EUR 10,578.23), exactly the RSVZ guidance figures. The differences are therefore explained by yearly indexation, not by a royal decree raising the threshold. The art. 11 § 3 fraction 676,50/630,85 in art. 1, 1° of the same decree concerns provisional contributions on income and is not the index these articles name."
   ],
   "secondOpinions": [
@@ -175,14 +186,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "dc2cc1950023cafcb3c11d90c4b0f0d65c512de528b815cc51c67da4aa720d5f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: read art. 15/1 § 1 of royal decree no. 38, art. 14 § 1 and the 2026 index decree; the quotes support the four exclusions as worded, the indexed threshold and the 2026 fraction, and the open reading of the fourth exclusion is stated as such with the commentary marked not law. RSVZ decides debtor status, so a company only reads it."
-  }
+  "review": null
 }

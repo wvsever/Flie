@@ -115,6 +115,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Die voorwaarde geldt zowel in het geval waarin de leverancier of dienstverrichter schuldenaar is van de belasting"
+    },
+    {
+      "id": "e12",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-6ad713955179c29b278b6615",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in de bepaling onder 1"
+    },
+    {
+      "id": "e13",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-6ad713955179c29b278b6615",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden de woorden \"of "
+    },
+    {
+      "id": "e14",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-706534472942a08b3606bbbe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van het koninklijk besluit nr. 1 van 29 december 1992 met betrekking tot de regeling voor de voldoening van de belasting over de toegevoegde waarde, vervangen bij het koninklijk besluit van 19 december 2012, worden de volgende wijzigingen aangebracht:"
+    },
+    {
+      "id": "e15",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-5d92e9d8e6bb36917069d1f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hoofdstuk 4 van dit besluit treedt in werking op 1 januari 2026."
     }
   ],
   "actor": {
@@ -122,8 +162,8 @@
     "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "The supplier issues a corrective credit or debit note when an invoice must be changed, also for structured e-invoices; the customer holds an invoice issued under art. 53, § 2 or § 2bis with the details of art. 5, § 1 of royal decree no. 1 to deduct VAT, in principle the structured e-invoice where one is required.",
-    "evidenceIds": ["e3", "e4", "e5", "e6"]
+    "text": "The supplier issues a corrective credit or debit note when an invoice must be changed, also for structured e-invoices (royal decree no. 1, art. 12, § 1 as amended by art. 8 of the royal decree of 17 December 2025); the customer holds an invoice issued under art. 53, § 2 or § 2bis with the details of art. 5, § 1 of royal decree no. 1 to deduct VAT (royal decree no. 3, art. 3, § 1, 1° and 7° as amended by art. 9 of that decree). That the customer needs in principle the structured e-invoice where one is required is the circular's reading, not the decree's wording.",
+    "evidenceIds": ["e3", "e4", "e5", "e6", "e12", "e13", "e14"]
   },
   "conditions": [
     {
@@ -139,16 +179,17 @@
   ],
   "timing": [
     {
-      "text": "The decree's chapter on structured e-invoices applies from 1 January 2026.",
-      "evidenceIds": ["e10"]
+      "text": "Chapter 4 of the royal decree of 17 December 2025 (structured electronic invoices, including arts. 8 and 9) enters into force on 1 January 2026 (art. 33).",
+      "evidenceIds": ["e10", "e15"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Research package rq-965acff777a457c876d7632fb4f5394f.",
-    "Circular 2026/C/65 of FPS Finance (5 June 2026) is administrative guidance (INSTRUCTION), not law. It comments on the royal decree of 17 December 2025 (archived separately as vat-royal-decree-2025-12-17, not re-read here); the decree governs, the circular only binds the administration as far as its own practice goes.",
+    "Circular 2026/C/65 of FPS Finance (5 June 2026) is administrative guidance (INSTRUCTION), not law. The binding texts are arts. 8, 9 and 33 of the royal decree of 17 December 2025 (vat-royal-decree-2025-12-17), now cited; the decree governs, the circular only binds the administration as far as its own practice goes. Decree-based records: lk-a06d2f80-2afd-4ded-b225-aefc0d143dfd (deduction requires an invoice under art. 53, § 2 or § 2bis) and lk-7eb9ae45-e540-4716-8705-ad7411eaf88f (corrective documents).",
     "The circular states that the structured e-invoice obligation 'largely' replaces the paper or simple electronic invoice between taxable persons; the scope exceptions are in VAT Code art. 53, § 2bis and the e-invoicing royal decree (separate propositions). The 'substance over form' reading is the administration's, based on EU case law it does not name.",
     "For Flie: a corrected invoice must be a separate credit or debit note, not an edit of the issued invoice; Flie does not issue invoices in its current scope.",
+    "LR5 improvement 2026-12-11: arts. 8, 9 and 33 of the royal decree of 17 December 2025 were added as binding evidence; the action now marks 'in principle the structured e-invoice' as the circular's reading, the decree accepting an invoice under art. 53, § 2 or § 2bis; companions lk-a06d2f80 and lk-7eb9ae45 named.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -159,14 +200,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "aba03feac27d4047bb3039641f7a3c5c0cd17ef314a17740a4265689a6096fc4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: section 3.2.1 and the commencement section of circular 2026/C/65 were read; the statements on deduction with a structured invoice, corrective notes and an invoice in another form are as quoted and marked as guidance, not law, and they concern a company issuing and receiving invoices."
-  }
+  "review": null
 }

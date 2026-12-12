@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-b6283a65-1440-4807-82db-09b37edc8e7f",
+  "kind": "obligation",
+  "title": "An approved external service for technical inspections (EDTC) must state clearly in each report the conclusions of the inspection, any measures the company must carry out, and the date before which the next inspection must take place (Code art. II.5-11)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-074154ba2b0e41c58a02261e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op de EDTC."
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0701321eb9b851f63a8831d9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "EDTC : externe dienst voor technische controles op de werkplaats als bedoeld in artikel 40, "
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-a532e54f307203f8c2ff7537",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In elk verslag wordt duidelijk vermeld welke de conclusies van de controle zijn en welke maatregelen het bedrijf eventueel moet uitvoeren."
+    },
+    {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-a532e54f307203f8c2ff7537",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tevens wordt in het verslag vermeld voor welke datum de volgende controle moet plaatsvinden."
+    },
+    {
+      "id": "e5",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-074154ba2b0e41c58a02261e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De in het eerste lid bedoelde technische controles hebben betrekking op onderzoeken en controles die in toepassing van de wettelijke en reglementaire bepalingen worden uitgevoerd"
+    }
+  ],
+  "actor": {
+    "text": "An approved external service for technical inspections at the workplace (EDTC; art. I.1-3, 12°), to which Title II.5 applies (art. II.5-1).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "State clearly in each inspection report the conclusions of the inspection, any measures the company must carry out, and the date before which the next inspection must take place.",
+    "evidenceIds": ["e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Applies to the technical inspections that Title II.5 covers: examinations and inspections carried out under legal and regulatory provisions, in particular of machines, installations, work equipment and protective equipment.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-fc4fd9141cf14c8788f67275323fbae4 (wellbeing-at-work-code-2017). Passages: p-a532e54f307203f8c2ff7537 (Art. II.5-11), p-074154ba2b0e41c58a02261e (Art. II.5-1), p-0701321eb9b851f63a8831d9 (Art. I.1-3).",
+    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
+    "This duty binds the EDTC, not the construction company; a company that engages an EDTC is affected only as the recipient.",
+    "Relevance to Flie: an equipment or installation record in Flie could hold the 'next inspection before' date from the EDTC report and remind the office; Flie must not present a reminder as proof of inspection.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "LR5 improvement 2026-12-12: split from the compound record lk-8817f5f1-3bf9-4afc-a8e5-af47650dd90f, which two blind Opus initial reviews (run-lr5-opus-w4-75a8-a and -b, 12 December 2026) found joined three articles with two actors and different triggers (EDTC report content, art. II.5-11; late-inspection notice and the employer's information of the Committee, art. II.5-12; subcontracting, art. II.5-13) and recorded the subcontracting rule as a condition of the report duty. This successor states only art. II.5-11 (report content)."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-8817f5f1-3bf9-4afc-a8e5-af47650dd90f",
+      "evidenceIds": ["e3"],
+      "note": "Atomic successor: art. II.5-11, content of each EDTC report."
+    }
+  ],
+  "review": null
+}

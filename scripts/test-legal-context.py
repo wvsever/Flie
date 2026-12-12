@@ -1,0 +1,146 @@
+"""Synthetic tests for the legal context bundle (ADR 0059). No archive, network or legal assumptions."""
+import importlib.util
+import pathlib
+import sys
+import tempfile
+import unittest
+
+path = pathlib.Path(__file__).with_name("legal-context.py")
+spec = importlib.util.spec_from_file_location("legal_context", path)
+context = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = context
+spec.loader.exec_module(context)
+
+ACT = {"id": "example-act-1990", "title": "Act of 3 May 1990 on example work", "authority": "LEGISLATION"}
+DECREE = {"id": "example-royal-decree-2001", "title": "Royal decree of 5 June 2001 implementing the example act",
+          "authority": "LEGISLATION"}
+GUIDE = {"id": "example-guidance", "title": "Example administration information sheet", "authority": "INSTRUCTION"}
+COPY = {"id": "example-act-1990-gazette", "title": "Act of 3 May 1990 on example work, first publication",
+        "authority": "LEGISLATION"}
+OTHER = {"id": "unrelated-act-1990", "title": "Ordinance of 3 May 1990 on something else", "authority": "LEGISLATION"}
+SOURCES = {s["id"]: s for s in (ACT, DECREE, GUIDE, COPY, OTHER)}
+
+
+def unit_rows(source_id, articles):
+    rows, texts = [], {}
+    for i, (label, text) in enumerate(articles):
+        pid = f"p-{source_id[:6]}{i:018d}"
+        rows.append({"id": pid, "article": label, "kind": "article-candidate"})
+        texts[pid] = text
+    return rows, context.units_of(source_id, rows, texts)
+
+
+ARCHIVE = {
+    "example-act-1990": unit_rows("example-act-1990", [
+        ("Art. 1", "Art. 1. Deze wet is van toepassing op de werkgevers en werknemers."),
+        ("Art. 2", "Art. 2. Voor de toepassing van deze wet wordt verstaan onder werkgever: ..."),
+        ("Art. 5", "Art. 5. De werkgever betaalt een vergoeding van 100 euro. Zie artikel 2."),
+        ("Art. 5", "§ 2. De vergoeding wordt verdubbeld voor nachtarbeid."),
+        ("Art. 6", "Art. 6. In afwijking van artikel 5 betaalt de werkgever geen vergoeding aan leerlingen."),
+        ("Art. 9", "Art. 9. Artikel 12 van de wet van 1 januari 1980 is van toepassing."),
+    ])[1],
+    "example-royal-decree-2001": unit_rows("example-royal-decree-2001", [
+        ("Art. 1", "Art. 1. In afwijking van artikel 5 van de wet van 3 mei 1990 geldt voor de bouw 80 euro."),
+        ("Art. 2", "Art. 2. Dit besluit treedt in werking op 1 juli 2001."),
+    ])[1],
+    "example-guidance": unit_rows("example-guidance", [
+        ("", "Volgens artikel 5 van de wet van 3 mei 1990 betaalt u een vergoeding."),
+    ])[1],
+    "example-act-1990-gazette": unit_rows("example-act-1990-gazette", [
+        ("Art. 5", "Art. 5. De werkgever betaalt een vergoeding van 50 euro."),
+    ])[1],
+    "unrelated-act-1990": unit_rows("unrelated-act-1990", [
+        ("Art. 3", "Art. 3. Zie artikel 5 van de ordonnantie van 3 mei 1990."),
+    ])[1],
+}
+
+
+def load(source_id):
+    units = ARCHIVE.get(source_id, [])
+    return [], units
+
+
+def mentions():
+    index = {}
+    for sid, units in ARCHIVE.items():
+        for unit in units:
+            for key in context.cited_dates(unit.text):
+                index.setdefault(key, []).append([sid, unit.index])
+    return index
+
+
+class LegalContextTests(unittest.TestCase):
+    def test_article_numbers_and_references(self):
+        self.assertEqual(context.article_number("Art. 34bis"), "34bis")
+        self.assertEqual(context.article_number("Art. I.2-25"), "i.2-25")
+        self.assertEqual(context.article_number("Art. 9-12"), "")
+        refs = context.references("In afwijking van artikel 26bis en 29 en art. 12 van de wet van 1 januari 1980")
+        self.assertEqual(refs[0], ("26bis", 17, False))
+        self.assertTrue(any(n == "29" for n, _, _ in refs))
+        self.assertTrue(any(n == "12" and e for n, _, e in refs))
+
+    def test_cited_dates_need_an_instrument_word_and_read_justel_markers(self):
+        self.assertEqual(context.cited_dates("de wet van 27 juni 1969 betreffende"), {"1969-06-27"})
+        self.assertEqual(context.cited_dates("vergadering van 27 juni 1969"), set())
+        self.assertEqual(context.cited_dates("arrêté royal du 1er mars 2003"), {"2003-03-01"})
+        marked = "tekst <W 2023-12-22/06, art. 92, 007; Inwerkingtreding : 01-01-2024> en <W 20-07-1978, art. 1>"
+        self.assertEqual(context.amendment_dates(marked), {"2023-12-22", "1978-07-20"})
+
+    def test_own_dates_and_type_words(self):
+        self.assertEqual(context.own_dates(ACT), {"1990-05-03"})
+        self.assertEqual(context.own_dates({"id": "programme-act-2023-12-22", "title": "Programme Act"}), {"2023-12-22"})
+        words = context.type_words(DECREE)
+        self.assertTrue(words.search("het koninklijk besluit van "))
+        self.assertFalse(words.search("de wet van "))
+        self.assertIsNone(context.type_words(GUIDE))
+
+    def test_bundle_collects_whole_article_derogations_citations_and_versions(self):
+        target = ARCHIVE["example-act-1990"][2].passages[:1]
+        bundle = context.gather({"example-act-1990": target}, SOURCES, load, mentions())
+        self.assertEqual([e["article"] for e in bundle["target"]], ["Art. 5"])
+        self.assertEqual(len(bundle["target"][0]["passages"]), 2, "the whole article, not only the assigned passage")
+        self.assertIn("nachtarbeid", bundle["target"][0]["text"])
+        inbound = bundle["inbound"][0]
+        self.assertEqual(inbound["article"], "Art. 6")
+        self.assertIn("derogates", inbound["why"])
+        external = {e["source"]: e for e in bundle["external"]}
+        self.assertIn("example-royal-decree-2001", external)
+        self.assertIn("derogates", external["example-royal-decree-2001"]["why"])
+        self.assertIn("guidance, not law", external["example-guidance"]["why"])
+        self.assertNotIn("unrelated-act-1990", external, "an ordinance of the same date is not this act")
+        self.assertEqual([e["source"] for e in bundle["versions"]], ["example-act-1990-gazette"])
+        self.assertEqual([e["article"] for e in bundle["outbound"]], ["Art. 2"])
+        self.assertTrue(any(e["article"] == "Art. 1" for e in bundle["scope"]))
+        self.assertTrue(any(e["article"] == "Art. 6" for e in bundle["inbound"] + bundle["neighbours"]))
+        linked = {x["source"] for x in bundle["linked"]}
+        self.assertIn("example-royal-decree-2001", linked)
+        rendered = context.render(bundle, {}, "test")
+        self.assertIn("an empty section does not prove", rendered)
+        self.assertIn("### example-royal-decree-2001 · Art. 1 · LEGISLATION", rendered)
+
+    def test_guidance_target_gets_the_binding_article_it_cites(self):
+        target = ARCHIVE["example-guidance"][0].passages
+        bundle = context.gather({"example-guidance": target}, SOURCES, load, mentions())
+        self.assertEqual([(e["source"], e["article"]) for e in bundle["cited"]],
+                         [("example-act-1990", "Art. 5"), ("example-act-1990-gazette", "Art. 5")])
+
+    def test_missing_source_and_passage_are_reported(self):
+        bundle = context.gather({"example-act-1990": ["p-" + "f" * 24], "absent": ["p-" + "e" * 24]},
+                                {**SOURCES, "absent": {"id": "absent", "title": "Absent"}}, load, mentions())
+        self.assertEqual(len(bundle["missing"]), 2)
+        self.assertIn("None found mechanically.", context.render(bundle, {}, "test"))
+
+    def test_package_targets_reads_research_page(self):
+        with tempfile.TemporaryDirectory() as temp:
+            page = pathlib.Path(temp) / "legal-research-p1-001.md"
+            page.write_text("# Batch\n\n## rq-" + "a" * 32 + "\n\n- Source: [x](../generated/sources/example-act-1990.md)\n"
+                            "\n- `p-" + "1" * 24 + "`\n- `p-" + "2" * 24 + "`\n\n## rq-" + "b" * 32 +
+                            "\n\n- Source: [y](../generated/sources/other.md)\n- `p-" + "3" * 24 + "`\n")
+            self.assertEqual(context.package_targets("rq-" + "a" * 32, temp),
+                             {"example-act-1990": ["p-" + "1" * 24, "p-" + "2" * 24]})
+            with self.assertRaises(ValueError):
+                context.package_targets("rq-" + "c" * 32, temp)
+
+
+if __name__ == "__main__":
+    unittest.main()

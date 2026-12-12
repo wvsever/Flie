@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d536de3c34f8a408f24c2671",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-d536",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6ba6059bb8a0cb6895b0527b0cae56180e0b9192",
+  "startedAt": "2026-12-10T21:40:47Z",
+  "completedAt": "2026-12-10T21:42:55Z",
+  "assigned": [
+    "lk-6afcd544-60ba-4302-90b2-77d469514e3b",
+    "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+    "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6afcd544-60ba-4302-90b2-77d469514e3b",
+      "inputSha256": "8c24a799610ffd605b33fcc2e898dd0c206da397c1dd4fb7a85f12b7c1f215f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[reviewer b, f1] The title and timing state the art. VII.1-40 duty to inform workers and Committee members immediately of an accident or incident possibly releasing an agent that can cause infection or serious disease, and as soon as possible of any accident or serious incident, its causes and the measures; the action field names only training (VII.1-36) and written instructions (VII.1-39). Evidence e6 and e7 support the missing part.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Extend action.text with: 'inform workers and Committee members immediately of any accident or incident possibly releasing a biological agent that can cause infection or serious human disease, and as soon as possible of any accident or serious incident, its causes and the measures taken or to be taken (art. VII.1-40)', citing e6 and e7.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. VII.1-40 (p-972d7ecd33390a2304ec0ce1) states both information duties; already quoted as e6 and e7 and stated in the title and timing. Added them to action.text with e6 and e7.",
+          "resolutionEvidence": ["p-972d7ecd33390a2304ec0ce1", "e6", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[reviewer b, f2] Art. VII.1-17 (neighbouring passage p-ee077b1b70ee34f7e9520e45) provides that where the risk analysis shows exposure only to a group 1 agent without identifiable health risk, the employer must observe the principles of good occupational safety and hygiene. The Dutch text does not say expressly that arts. VII.1-33 to VII.1-81 then fall away, so the effect on arts. VII.1-36, VII.1-39 and VII.1-40 is not settled by the text read; the proposition does not mention it.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation: 'Art. VII.1-17 limits the employer's duty to good safety and hygiene principles where the risk analysis shows only group 1 agents without identifiable health risk; whether this displaces arts. VII.1-36, VII.1-39 and VII.1-40 is not stated in the text read.' Cite p-ee077b1b70ee34f7e9520e45 if added as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. VII.1-17 (p-ee077b1b70ee34f7e9520e45) read: where the risk analysis shows exposure only to a group 1 agent without identifiable health risk, the employer observes the principles of good occupational safety and hygiene. The text does not say whether arts. VII.1-36, VII.1-39 and VII.1-40 then fall away; added a dated limitation stating this as unknown rather than an exception.",
+          "resolutionEvidence": ["p-ee077b1b70ee34f7e9520e45"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24cb3e6af08192803e42b43b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313b5b0c043fce25b63a8ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-972d7ecd33390a2304ec0ce1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. VII.1-17; effect stated as unknown in a limitation."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Action now includes the art. VII.1-40 information duty; art. VII.1-17 effect bounded as unknown.",
+      "outputSha256": "1c66fbe921c58976810e342f02d8622db84690c7d1b028e2633d87b041235505",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+      "inputSha256": "2190f2b59abf44510955a3e935520eac9c5d7003e0523382f140296491396346",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[reviewer b, f1] Art. I.5-10, second paragraph (same passage as e7/e8), lets employers that train their own workers as first-aiders depart from the yearly refresher of 5° under the same conditions as art. I.5-9, second paragraph. The quantities text states yearly 4-hour refreshers as a condition on all listed bodies and employers without this derogation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e4"],
+          "proposedCorrection": "Add to the quantities or exceptions: 'Employers that train their own workers as first-aiders may depart from the yearly refresher of art. I.5-10, 5°, under the conditions of art. I.5-9, second paragraph (art. I.5-10, second paragraph).' Also mention in the exception that the prior risk analysis is kept available to the inspector.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. I.5-10, second paragraph (p-42c53349af4fdadf6603c768): employers training their own workers as first-aiders may depart from the yearly character of the refresher of the first paragraph, 5°, under the same conditions as art. I.5-9, second paragraph. Added e20, e21 and a second exception; added e22 (art. I.5-9, second paragraph, p-953841121bb82aa2e2c87252) so the existing exception states the prior risk analysis is kept available to the inspector. Limitation notes that the minimum length of a non-yearly refresher is not stated.",
+          "resolutionEvidence": [
+            "p-42c53349af4fdadf6603c768",
+            "p-953841121bb82aa2e2c87252",
+            "e20",
+            "e21",
+            "e22"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73b1ec21f7e7314ecf4c0d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953841121bb82aa2e2c87252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42c53349af4fdadf6603c768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d08e8df0dfcf4cfbef7f4e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ce1a139c427878468ccaa36",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex I.5-1 of the Code (objectives of basic first-aid training)"],
+      "notes": "Added the art. I.5-10, second paragraph derogation for employers training their own first-aiders.",
+      "outputSha256": "fc96b2f4d31d6312bbc9f0120bf2e882875131887e264cc71b2d9ea70985d428",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
+      "inputSha256": "f02ebfa7632f0e3eb38b8001e451ef2ddc2024d7b02f314558852c5c33a38695",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer a, f1] Art. III.1-39 lists, as social facilities, 4° 'een lokaal voor de zwangere werkneemsters en de werkneemsters die borstvoeding geven', i.e. the room of art. III.1-62. Art. III.1-46 § 1 lets the social facilities that are part of the employer's dwelling replace the art. III.1-39 facilities under six cumulative conditions (at most five workers using them; no specific risk of soiling, intoxication or contamination; dwelling contains or adjoins the workplace; facilities actually made available; favourable opinion of the competent prevention adviser with access during working hours; inspector access during working hours), and § 2 allows facilities shared by several employers using the same building, in a common room. The proposition states the duty to provide the room without these substitution routes, so a small employer working from its own dwelling, or one sharing a building, is shown a stricter duty than the text imposes. The sibling record on toilets (same chapter) carries this exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite p-35d7c8bc2703d7cb0b12bcc9 (art. III.1-39, 4°) and p-75a904cafe8e8d0d928d838d (art. III.1-46) and add two exceptions: (1) the employer's dwelling facilities may replace the room under the six cumulative conditions of art. III.1-46 § 1; (2) where several employers use the same building, the room may be set up in common for all of them in a common room, the employers cooperating on location, equipment, maintenance and use (art. III.1-46 § 2). Mention both routes briefly in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Code: art. III.1-39 (p-35d7c8bc2703d7cb0b12bcc9) lists as 4° 'een lokaal voor de zwangere werkneemsters en de werkneemsters die borstvoeding geven' among the social facilities; art. III.1-46 (p-75a904cafe8e8d0d928d838d) § 1 lets the employer's dwelling facilities replace the art. III.1-39 facilities under six cumulative conditions (at most five workers, no specific risk of soiling, intoxication or contamination, dwelling contains or immediately adjoins the workplace, facilities actually made available, favourable opinion and access for the competent prevention adviser, inspector access) and § 2 allows common facilities in a common room for several employers using one building. Added e11 to e21 verbatim, two exceptions (the dwelling exception states that how a dwelling room meets the art. III.1-62 requirements is not given, unknown), title updated, dated limitation; same pattern as lk-f1119b6b. Formal review stays null.",
+          "resolutionEvidence": [
+            "p-35d7c8bc2703d7cb0b12bcc9",
+            "p-75a904cafe8e8d0d928d838d",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35d7c8bc2703d7cb0b12bcc9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. III.1-39, 4°: the room is a social facility; cited as e11, e12."
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. III.1-46 §§ 1 and 2; cited as e13 to e21."
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629"
+      },
+      "unreadSources": ["Generally binding NAR collective agreement on breastfeeding breaks"],
+      "notes": "Added the art. III.1-46 §§ 1 and 2 exceptions with art. III.1-39, 4° as the link; no new relationship added.",
+      "outputSha256": "27dd6367f97e226bb6063a5ab5c3008cc095b7b667b665cd2b604c8fb281620d",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; warnings only for other propositions' version status"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6178 records, 75 edges: 0 errors, 0 warnings"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}
