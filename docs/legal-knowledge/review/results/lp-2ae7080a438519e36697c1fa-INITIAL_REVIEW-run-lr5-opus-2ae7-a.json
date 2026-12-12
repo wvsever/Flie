@@ -1,0 +1,856 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-2ae7080a438519e36697c1fa",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-2ae7-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4b9a9cf25c5cd279363b205c2609c01208eff16a",
+  "startedAt": "2026-12-10T21:49:17Z",
+  "completedAt": "2026-12-10T21:52:56Z",
+  "assigned": [
+    "lk-179d1210-1833-41c0-93fc-18dbdd395a41",
+    "lk-1c2f746c-6179-489c-ad7e-5c066a231edd",
+    "lk-226f7afc-847c-41d2-9a54-1ea9a2e4260e",
+    "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+    "lk-47f4364c-db3f-4846-b262-8988321a843c",
+    "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+    "lk-59078b8f-b92b-4cb5-9a19-69b68d3c0550",
+    "lk-6716ad2a-845c-46bb-bf5f-4bd46a66ddd7",
+    "lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8",
+    "lk-d952d541-6347-4755-81a0-72dac444becd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-179d1210-1833-41c0-93fc-18dbdd395a41",
+      "inputSha256": "e2b371903bee5ff944cfa01aa7fd6bca6b6c86a304f2d6c680579efc94a38ea7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The summary of RSZ procedures v5.0 omits the row that is most relevant to an offline app: where the worker forgot the smartphone or the battery is empty, no registration can be made and the person risks a sanction (passage p-b76043a35b1691c05c290d6d). It also does not say that the procedures are written for the Check in and out at work (IN/OUT) regime, not for art. 11 as in force until 31 December 2026. Guidance only, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e28"],
+          "proposedCorrection": "Add to the exception text: 'a forgotten smartphone or empty battery is not a technical failure: no registration can be made and the person risks a sanction'; and state that the procedures concern the Check in and out at work regime.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The last limitation says no new decision is recorded and the start-date conflict stays unresolved, but owner decision D-e2e3ebc9-92b2-4b85-a6f2-cc1fa0a29bdc (6 December 2026) already records 1 January 2027 as the legal start and 1 April 2027 as RSZ's service date, with CIAO_START_DATE left to the company, as the sibling proposition lk-1c2f746c cites. Under D-047877e9 the point is covered and should not read as open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e16"],
+          "proposedCorrection": "Replace 'stay unresolved' by a reference to D-e2e3ebc9 and conflict register Q-e694eb3e: the instrument in force (1 January 2027) is the default; the company sets the date it applies. Keep the open point on 3° (how far ahead) as open.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b0c73c734c4188d398d4119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85048cb9293701581ed907fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-824bdc24b496b64eb80dec5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e13d5c7e2ad47ec29a7c9659",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dba88609328825894a05e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04779ecbd71dc9f6868c6033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4717a5e587848c87d19fb144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eefa8d21888b7ebcdd0a1e58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d46518d74d570e5539cca33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d11dd9ba88f9340595c091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddac79f3e0d35030fcc88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd65c389457370263d6b869",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a963f7f824dae890095d9816",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1926ae2ebd268f41dcf50512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f50e2c9980143797eee9e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8570e9f1a7a71062027cf3ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10ac2734eda6b523211c7270",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9261597446c6e84e22dc01ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b76043a35b1691c05c290d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247a43fafc1c1c262ba9acf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7844157eba2b4cd8fa7607ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e2b371903bee5ff944cfa01aa7fd6bca6b6c86a304f2d6c680579efc94a38ea7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 11 governs registrations through another automatic method, which a Belgian construction company or its software uses on sites in scope of art. 31bis.",
+        "blind": true
+      },
+      "notes": "Art. 11 1°-7° quoted correctly; amendment checked in the archived Justel text: only 5° is repealed (art. 7), with arts. 2-6 amending arts. 1, 4, 7, 8, 9, 10; art. 8 in force 1 January 2027. Guidance kept as guidance."
+    },
+    {
+      "propositionId": "lk-1c2f746c-6179-489c-ad7e-5c066a231edd",
+      "inputSha256": "5cca4e245f40b8dc63253ab01f8be1d88fae9a6533b2be1521f4fb86754ccf98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2130576541cb7e05585bb59a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aafb2282a5138a52bd43987",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30da703a363dee6b2ef88c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1422dd4959fab051851e46f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cd5d89b427aa9ac3351b9ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8945046442ec80d69e8d90cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f4a58d40d77313b6530b667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9aa19ddf939783e8d85abfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a3725d80fd54c835bfa2c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dba88609328825894a05e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04779ecbd71dc9f6868c6033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee23068a98e01805696b683",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e13d5c7e2ad47ec29a7c9659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5cca4e245f40b8dc63253ab01f8be1d88fae9a6533b2be1521f4fb86754ccf98",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Explanatory report on the construction presence-registration decree; reference only, no obligation.",
+        "blind": true
+      },
+      "notes": "Report wording, NAR advice and amending decree quotes checked. The limitation 'reviewed by Opus' is a self-description of review state that the improvement agent may drop, as was done in lk-179d1210."
+    },
+    {
+      "propositionId": "lk-226f7afc-847c-41d2-9a54-1ea9a2e4260e",
+      "inputSha256": "b534cbc8e66d3782f53b056efaec25c07e5bcbaef02db992c67f48a8c5895832",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the royal decree of 16 September 2026 is not reflected and relies on the project's register, but that decree is archived (checkinatwork-amendment-royal-decree-2026-09-16): its arts. 1 to 7 amend arts. 1, 4, 7, 8, 9, 10 and 11 of the 2014 decree and leave art. 2 untouched, so the claim stays valid from 1 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the limitation that the archived royal decree of 16 September 2026 (arts. 1-7, passages p-3f238f838f8bc4529a23abea to p-d5b36c8d95586fed9cdd8a1f) does not amend art. 2, so the device requirements continue from 1 January 2027.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-462b5b246adc111b2f362f4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee15cf39e84629e515719c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71cb68001458447a03c3279a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b534cbc8e66d3782f53b056efaec25c07e5bcbaef02db992c67f48a8c5895832",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Device requirements apply to any on-site registration device a construction company provides under art. 31quater.",
+        "blind": true
+      },
+      "notes": "Art. 2 quotes exact. The last paragraph of art. 2 (temporarily stored data are no proof) is covered separately by lk-a0e51658, so its absence here is acceptable."
+    },
+    {
+      "propositionId": "lk-3af77882-31ba-423b-b1da-e7b3eac5d5dc",
+      "inputSha256": "24268d84bb54eef10c4996e9bd3c538ede10a73bd628a2c85adbf952746e576a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim gives only the long-stop of art. 129 ('date set by the King, at the latest 1 January 2027'), although the King has set the date: checkinatwork-amendment-royal-decree-2026-09-16 art. 8 (passage p-58a882a36626cf89fd8e3060) brings title 6, chapter 1 into force on 1 January 2027. The date is stated only in a limitation that cites the Gazette copy, not as evidence of the claim (lk-d952d541 does it in the claim).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the timing claim: 'The royal decree of 16 September 2026, art. 8, 1° sets 1 January 2027' with evidence quoting 'Art. 8. Treden in werking op 1 januari 2027:' and 'Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026;' (passage p-58a882a36626cf89fd8e3060).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "24268d84bb54eef10c4996e9bd3c538ede10a73bd628a2c85adbf952746e576a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directs the execution directorate, contractors and subcontractors on construction sites in scope of presence registration.",
+        "blind": true
+      },
+      "notes": "Art. 125 quotes exact; consolidated art. 31quater § 2 matches."
+    },
+    {
+      "propositionId": "lk-47f4364c-db3f-4846-b262-8988321a843c",
+      "inputSha256": "5010c95f7dd9c976d3a981cb31f40cc9b40188939c9f981a4cca2f9bf3bae8cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim gives only the long-stop of art. 129 ('date set by the King, at the latest 1 January 2027'), although the King has set the date: checkinatwork-amendment-royal-decree-2026-09-16 art. 8 (passage p-58a882a36626cf89fd8e3060) brings title 6, chapter 1 into force on 1 January 2027. The date is stated only in a limitation that cites the Gazette copy, not as evidence of the claim (lk-d952d541 does it in the claim).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the timing claim: 'The royal decree of 16 September 2026, art. 8, 1° sets 1 January 2027' with evidence quoting 'Art. 8. Treden in werking op 1 januari 2027:' and 'Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026;' (passage p-58a882a36626cf89fd8e3060).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The repeal of art. 31sexies § 3 is listed as an exception, but it removes a provision rather than creating a derogation; the limitations already note from the bill memorandum that § 3 was the possibility to register from a place other than the site. The line 'content not in this source' is therefore misplaced and partly stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the § 3 repeal into the action text ('and § 3, which allowed registration from a place other than the site according to the bill memorandum, is repealed') and leave exceptions empty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5010c95f7dd9c976d3a981cb31f40cc9b40188939c9f981a4cca2f9bf3bae8cd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every person presenting on a construction site within the presence-registration scheme, which Flie's workers on such sites are.",
+        "blind": true
+      },
+      "notes": "Art. 127 quotes exact; consolidated art. 31sexies read (future wording shows § 3 repealed and the own-means paragraph)."
+    },
+    {
+      "propositionId": "lk-57eb9e5f-8aba-4471-a767-051a1448963e",
+      "inputSha256": "7be5dbd86717ed76c3ede90b3c00bde8f5b1a26b027155f9a2fb19a931c8803f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim gives only the long-stop of art. 129 ('date set by the King, at the latest 1 January 2027'), although the King has set the date: checkinatwork-amendment-royal-decree-2026-09-16 art. 8 (passage p-58a882a36626cf89fd8e3060) brings title 6, chapter 1 into force on 1 January 2027. The date is stated only in a limitation that cites the Gazette copy, not as evidence of the claim (lk-d952d541 does it in the claim).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the timing claim: 'The royal decree of 16 September 2026, art. 8, 1° sets 1 January 2027' with evidence quoting 'Art. 8. Treden in werking op 1 januari 2027:' and 'Hoofdstuk 1 van Titel 6 van de programmawet van 30 mei 2026;' (passage p-58a882a36626cf89fd8e3060).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25f371e1113041ed758bc460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7be5dbd86717ed76c3ede90b3c00bde8f5b1a26b027155f9a2fb19a931c8803f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the data registered for construction-site presence registration, including the declaration-of-works number Flie stores per site.",
+        "blind": true
+      },
+      "notes": "Art. 124 quotes exact; e1 cites the art. 123 passage only for the chapter heading; art. 123's 1 July 2026 date concerns the preceding chapter and is correctly not used."
+    },
+    {
+      "propositionId": "lk-59078b8f-b92b-4cb5-9a19-69b68d3c0550",
+      "inputSha256": "d45d582cb196ffb669436b2f8b103ee54131c0317107462c321f8ec79ce922b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing gives publication, entry into force and the Justel update date but not the amendments: royal decree of 22 November 2022 (in force 29 December 2022, visible in the archived text) and the archived royal decree of 16 September 2026, which amends arts. 1, 4, 7, 8, 9, 10 and 11 from 1 January 2027. The limitation still says that decree is known only from the project's register. The entry into force of 1 April 2014 is also stated in art. 18 of the decree itself, a better source than the Justel header.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add a timing line: amended by the royal decree of 22 November 2022 (from 29 December 2022) and by the royal decree of 16 September 2026 (from 1 January 2027, art. 8, passage p-58a882a36626cf89fd8e3060); cite art. 18 ('dit besluit treden in werking op 1 april 2014') for entry into force; update the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e854163fe3416e25ad9ebc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58022b4c58a122767dd15ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18f3c1f7dec3f33eac8340dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d45d582cb196ffb669436b2f8b103ee54131c0317107462c321f8ec79ce922b2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Identifies the decree governing construction-site presence registration in Belgium.",
+        "blind": true
+      },
+      "notes": "Header quotes exact; art. 18 read and confirms 1 April 2014."
+    },
+    {
+      "propositionId": "lk-6716ad2a-845c-46bb-bf5f-4bd46a66ddd7",
+      "inputSha256": "ddcb6bc1f81282eda33d90e3ab81e9fa11cb35758edc066362b063762386d60f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'no QR-code requirement', but the report and Council of State advice only removed a reference to a QR code on the L1 receipt in draft art. 3, 4°. Read broadly, the title could suggest QR codes are excluded as registration means, while the 2026 bill memorandum cited in sibling propositions names a QR code as a possible means. The action text itself is accurate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Retitle to '... draft reference to a QR code on the L1 receipt removed ...'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35db14c111e4e2a751c75b32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9d8077b51cea4fd977b088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c55dd0c1bbe7241c6ef095d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-497722e1c927d58020a7546b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b736403cd5efbc9a974fbc3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f84033dc17409f529d700391",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ddcb6bc1f81282eda33d90e3ab81e9fa11cb35758edc066362b063762386d60f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Explanatory text on the construction presence-registration decree; reference only, no obligation.",
+        "blind": true
+      },
+      "notes": "Quotes exact; acknowledgement point concerns arts. 4 and 5 as stated."
+    },
+    {
+      "propositionId": "lk-a67d8e9b-64e3-448c-8884-b6ff2f8a69d8",
+      "inputSha256": "bd2747eb3dde31039c7b4c09852a9187e7c535086aa14d09313167f7ec16f7e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim cites only art. 131's long-stop. checkinatwork-amendment-royal-decree-2026-09-16 art. 8 (passage p-58a882a36626cf89fd8e3060) brings 'Hoofdstuk 1 van Titel 6' into force on 1 January 2027; chapter 1 contains both section 1 and section 2 (arts. 130 and 131), so the King's date also covers this amendment. This appears only in a limitation that cites the Gazette copy.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the timing claim that the royal decree of 16 September 2026, art. 8, 1° sets 1 January 2027 for title 6, chapter 1, which includes section 2, with evidence from passage p-58a882a36626cf89fd8e3060.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a50aa47a73d628a4081a40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d8091907b19bcb1f392e609",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd2747eb3dde31039c7b4c09852a9187e7c535086aa14d09313167f7ec16f7e3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The level 1 sanction falls on each person on a construction site in scope who fails to register, including a company's workers.",
+        "blind": true
+      },
+      "notes": "Art. 130 quote exact; the archived Social Penal Code future version of art. 132/1 was read and matches."
+    },
+    {
+      "propositionId": "lk-d952d541-6347-4755-81a0-72dac444becd",
+      "inputSha256": "b0d1aea1c98a99d6ccc88e8edaa85d0d6831201f26be66572c4e3ebebb37402b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d037e9c12335499c2a8986ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff8c879ceb6c69353102cf94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e98360e5e84f441bf0d12c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d84646e9001b33a9e79f8fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23fbd5817c4c90410a355e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bea87936127c0c5b783a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4204a25ab33f47b40264dd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61d8dc52a7a42d62326094d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a6651e43bf44eb723ac8a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a7fc9a1fe8fc55b1ac4e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71b71897324f9dd9321c5f6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c9403ffa849c83ae2ef5e0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-152e32985eb49f99968a747e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4bdfe12e05e792dfd89132c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8022941ba2ffba6aede46692",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7afb3b54ec56f29da1ac85f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fce0ffc083ee50d5236494c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47238a5ef17df6a6de24514b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0d1aea1c98a99d6ccc88e8edaa85d0d6831201f26be66572c4e3ebebb37402b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns authorities' access to the presence-registration data that a construction company's registrations feed; no duty for the company itself.",
+        "blind": true
+      },
+      "notes": "Art. 128 and consolidated art. 31septies (first and third paragraphs) read; guidance quotes checked in rsz-ciao-who, NAR 2.465, HRPBW 281, CIaO Management guide, report 024 and Council of State 79.084/16. Scope narrowed correctly to the first paragraph."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

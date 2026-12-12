@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-e69b5b11-7c94-4d96-b9e5-4fd963ef5010",
   "kind": "obligation",
   "title": "CLP Annex I 4.3.4.1: PBT and vPvB label elements",
@@ -12,7 +12,49 @@
       "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
       "passageId": "p-c068a7f1465d4125135a13c5",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Voor stoffen en mengsels die aan de criteria voor indeling in deze gevarenklasse voldoen, worden de in tabel 4.3.1 vermelde etiketteringselementen gebruikt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-c068a7f1465d4125135a13c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Uiterlijk vanaf 1 mei 2025 worden stoffen overeenkomstig punt 4.3.4.1 geëtiketteerd."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-c068a7f1465d4125135a13c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Stoffen die vóór 1 mei 2025 in de handel zijn gebracht, hoeven echter tot 1 november 2026 niet te worden geëtiketteerd overeenkomstig punt 4.3.4.1."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-c068a7f1465d4125135a13c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Uiterlijk vanaf 1 mei 2026 worden mengsels overeenkomstig punt 4.3.4.1 geëtiketteerd."
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d",
+      "passageId": "p-c068a7f1465d4125135a13c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mengsels die vóór 1 mei 2026 in de handel zijn gebracht, hoeven echter tot 1 mei 2028 niet te worden geëtiketteerd overeenkomstig punt 4.3.4.1."
     }
   ],
   "actor": {
@@ -25,11 +67,37 @@
   },
   "conditions": [],
   "exceptions": [],
-  "timing": [],
+  "timing": [
+    {
+      "text": "Substances: labelled this way from 1 May 2025 at the latest; substances placed on the market before 1 May 2025 need not be labelled this way until 1 November 2026.",
+      "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "Mixtures: labelled this way from 1 May 2026 at the latest; mixtures placed on the market before 1 May 2026 need not be labelled this way until 1 May 2028.",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
   "quantities": [],
   "limitations": [
     "Check effective dates and current classification.",
     "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
+    "propositionSha256": "37e7354debf009354c137b6d97cdde7852d1997033b9e805f64d6890a2a59574",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Annex I 4.3.4.1 to 4.3.4.3 and art. 4(4) were read; after adding the dated transition for substances and mixtures, it states which label elements (EUH440/441) suppliers put on products the company receives."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

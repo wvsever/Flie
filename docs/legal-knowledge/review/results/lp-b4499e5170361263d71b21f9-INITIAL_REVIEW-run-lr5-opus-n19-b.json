@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b4499e5170361263d71b21f9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n19-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b42bb1cadb20e60a98f7b81fa53b00be60dd83e1",
+  "startedAt": "2026-12-11T01:41:27Z",
+  "completedAt": "2026-12-11T01:43:59Z",
+  "assigned": [
+    "lk-a5bb68c1-4028-4e89-96b0-b049cb98868c",
+    "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+    "lk-ac16d17a-5a40-4e3e-bf15-72269f4e045d",
+    "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+    "lk-b1388be4-9947-404f-a859-d782b12fab45",
+    "lk-b142ce78-f8e2-4431-973e-53baa9fdfe83",
+    "lk-b3824891-1ad6-4824-9c25-b5c417771008",
+    "lk-b8b65fa7-4f4b-4bde-bb63-08e6354ecd73",
+    "lk-ba3844cf-21ed-4b5c-a91a-1e3f9d1da61d",
+    "lk-ba57cc98-1ef1-48df-97cb-13456a40cb43"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a5bb68c1-4028-4e89-96b0-b049cb98868c",
+      "inputSha256": "af8aa8c801f8cd51322226b5549b5f864ec06759198b4d55816e1b59ecd923f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 20, 1° makes providing help, tools and materials subject to 'zo de omstandigheden dit vereisen en behoudens strijdige bepaling'; the action states it unconditionally. Art. 20, 2° and 7° are care duties 'als een goed huisvader', not a guarantee of safe conditions; 4° (lodging and food where board was agreed) is omitted without a note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Qualify the tools/materials duty with 'where circumstances require and unless otherwise agreed', phrase 2° and 7° as a duty of care as a prudent person, and either add 4° as conditional or note its omission in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fabf00aeff98e132c05b5dc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c34db15efbda775644131ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfbcf3cb7046b79a69839825",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "af8aa8c801f8cd51322226b5549b5f864ec06759198b4d55816e1b59ecd923f6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "All quotes match art. 20; enumeration of one article kept as one reference-like obligation, acceptable."
+    },
+    {
+      "propositionId": "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+      "inputSha256": "5bcea126b9b7ada1904f0f87e94dcad6ece0142d0e98abe503bd0f1e88cae464",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing says art. 39ter 'in this wording was inserted' by the Act of 15 May 2024. Art. 10 of the archived Act of 18 May 2026 (labour-act-2026-05-18) states 39ter was inserted by the Act of 26 December 2013 and replaced by the Act of 15 May 2024, and that the 2026 Act (footnote 2, in force 11 June 2026) deleted 'op het loon' in § 2, second paragraph, and set the § 5 evaluation date. The current wording is therefore 2024 as amended in 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say 'replaced by the Act of 15 May 2024 (in force 1 April 2025) and amended by the Act of 18 May 2026, art. 10 (in force 11 June 2026)', citing footnote (2).",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Paid absence applies only when the worker was dismissed with a notice period to be worked (§ 3, second paragraph); a worker on a transition path under art. 37/13 has no paid absence during it (§ 3, third paragraph), and one dismissed with an indemnity must instead remain available. These are stated only in a limitation note, not in conditions/exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition 'dismissed with a notice period' to the paid-absence part and an exception for the art. 37/13 transition path, quoting § 3 third paragraph.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5bcea126b9b7ada1904f0f87e94dcad6ece0142d0e98abe503bd0f1e88cae464",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "EUR 1,800, 30-week threshold, RSZ withholding and restructuring exclusion verified against § 1-§ 4."
+    },
+    {
+      "propositionId": "lk-ac16d17a-5a40-4e3e-bf15-72269f4e045d",
+      "inputSha256": "544467ff08cc7ba1e055d2d2d404c5a77e1052a598886a7709e33ed9eaa0a8c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cfbcf3cb7046b79a69839825",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-716c1f815dffb732a083133e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f0a8a41e4a3be370ccacd2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "544467ff08cc7ba1e055d2d2d404c5a77e1052a598886a7709e33ed9eaa0a8c1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "Matches art. 21 exactly, including the express-request exception and paper/electronic form."
+    },
+    {
+      "propositionId": "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+      "inputSha256": "c1e9145bcf8ea773a132bd77f9b5294bd274d89a7ed60c6c51e962547877d417",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Actor lists art. 52 § 6 (manual workers) and art. 70 (white-collar employees hired for at least three months). Art. 71, second paragraph (context passage), applies art. 52 §§ 1, 6 and 7 also to white-collar employees on contracts of less than three months; the incapacity must be from illness or accident other than occupational (art. 70, second paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add white-collar employees on contracts under three months via art. 71, second paragraph, and state that the incapacity is non-occupational illness or accident.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d23906ceec946edee0900ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 August 1963 on short leave (art. 2, 5°) - not archived; the bereavement-day count it grants is not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "c1e9145bcf8ea773a132bd77f9b5294bd274d89a7ed60c6c51e962547877d417",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "Fourth-day counting and the 'not less favourable' rule verified in both articles."
+    },
+    {
+      "propositionId": "lk-b1388be4-9947-404f-a859-d782b12fab45",
+      "inputSha256": "5ac93ee21243e37e51b36649d5e4b8473a01d27f6ba82de470466db376d64485",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'Relevant for apprentices and students only' is not supported by art. 44, which covers every minor worker (art. 43: minors may contract with parental authorisation). Art. 45 (youth court may authorise the minor or appoint a special guardian) is a related rule not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace with 'Applies to any worker under 18; in construction mostly apprentices and students' and mention art. 45 as related.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c15880ec25e279d52c8e44e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8408803fc5dd9e64775541e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ba37cc7b9cb002d54603b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5ac93ee21243e37e51b36649d5e4b8473a01d27f6ba82de470466db376d64485",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "Quote and paraphrase match art. 44."
+    },
+    {
+      "propositionId": "lk-b142ce78-f8e2-4431-973e-53baa9fdfe83",
+      "inputSha256": "dd9e11ceba15ba4cd0713113c2e92ba9a84dd41e758e1033f1814ea19ab58d28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Combines two independently amendable rules with different actors and triggers: art. 37/5 (employee notice cut to 7 days in regional reemployment programmes, automatic) and art. 37/11 (employer may shorten notice to at least 26 weeks for SWT in undertakings recognised in difficulty or restructuring under chapter VII of the RD of 3 May 2007, with modalities set by the King).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into two propositions, one per article; in the art. 37/11 one state as a condition the recognition under chapter VII of the RD of 3 May 2007 and that the King sets the modalities.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48db36317e5d7756c02bcdec",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-39beb5ef41a41f434b5ce2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e61844f8077ddb2905fab5e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856f01a076de808c8f0e307c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-204db68025dc91e7fa88a320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dd265bc52b4f2290a72384",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 3 May 2007 on unemployment with company supplement (chapter VII) - not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "dd9e11ceba15ba4cd0713113c2e92ba9a84dd41e758e1033f1814ea19ab58d28",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "Both quotes verified; content correct. Low construction relevance."
+    },
+    {
+      "propositionId": "lk-b3824891-1ad6-4824-9c25-b5c417771008",
+      "inputSha256": "a64ee7df3bc0d670d1fd47be3da13dbe5ee840d3fc97732a12f8954b9eb022d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 3ter § 3 also requires that the archived storage be free of charge for the worker, guaranteed until five years after the contract ends (without prejudice to longer legal periods), with access for the worker at all times, and that the employer produce the archived copy on request of designated officials. These retention and access facts matter for Flie's document retention but appear only as 'same archiving conditions as art. 3bis'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a quantity/timing claim for the five-year free storage with permanent worker access and the inspector production duty, quoting § 3, second and third paragraphs.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0db8b87f75a395f4ba491d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd67086c57570ba91f50d38d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e88dd1cc1efc333a5abf3ab",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a64ee7df3bc0d670d1fd47be3da13dbe5ee840d3fc97732a12f8954b9eb022d9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "Agreement, minimum calendar year and return-to-paper timing verified."
+    },
+    {
+      "propositionId": "lk-b8b65fa7-4f4b-4bde-bb63-08e6354ecd73",
+      "inputSha256": "6191485bd665a7eee4cc9b73367faf4ac05bc89a1c67d4ce6fbb19f60fe30fe0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-843c0aaa7c8cd9222253362a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2b08e756e6df44a641e37579",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-444497f8c536a59fe5c208af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6191485bd665a7eee4cc9b73367faf4ac05bc89a1c67d4ce6fbb19f60fe30fe0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "Matches art. 9. The archived PC 124 CLA of 13 September 2007 on fixed-term contracts (arts. 1-4) contains no waiver of the written form, consistent with the limitation that a PC 124 exemption is not verified."
+    },
+    {
+      "propositionId": "lk-ba3844cf-21ed-4b5c-a91a-1e3f9d1da61d",
+      "inputSha256": "e8b1f77b6039fd58e9201108fb66980f87baa1523ab4898b1714ead8ce95eede",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the earlier fraction is not shown. The archived Act of 18 May 2026 (labour-act-2026-05-18), art. 5, replaces 'derde' by 'tiende' in art. 11bis, fifth and sixth paragraphs, so the previous minimum was one third; its art. 8 also removes the one-third reference from the RD of 21 December 1992 on derogations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that before 1 June 2026 the minimum was one third (Act of 18 May 2026, art. 5) and cite that source.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01e2236eda6aa43a6844a5cb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e8b1f77b6039fd58e9201108fb66980f87baa1523ab4898b1714ead8ce95eede",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "Writing, schedule, variable schedule averaging, fallback choice and one-tenth minimum verified."
+    },
+    {
+      "propositionId": "lk-ba57cc98-1ef1-48df-97cb-13456a40cb43",
+      "inputSha256": "a06c7822e0aa76632fa3983626a0ab663f0a4f35ca6e0b0d95da51a0245b14bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "'The § 4 wage threshold (EUR 16,100 base) appears only through indexation notes' is wrong: § 4 (p-038e741e60ed092ad4665868) states 'wanneer het jaarloon 16 100 euro niet overschrijdt' directly; limitation 3 ('starts in a passage outside this package') contradicts the later second-reader note that quotes § 4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Say the § 4 threshold is EUR 16,100 (base) as stated in § 4, last indexation note shown EUR 33,221 from 1 January 2016, current indexed amount not in the archive; drop the stale part of limitation 3.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-038e741e60ed092ad4665868",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a31121073cf382246b87969b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94cb15ee6fa1a523e8d43bef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a06c7822e0aa76632fa3983626a0ab663f0a4f35ca6e0b0d95da51a0245b14bd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to all private-sector employers and workers in Belgium, including construction employers under PC 124 and PC 200.",
+        "blind": true
+      },
+      "notes": "Three-year cap, 80/50/20%, 30% of annual pay, § 6 no-effect cases and § 9 verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

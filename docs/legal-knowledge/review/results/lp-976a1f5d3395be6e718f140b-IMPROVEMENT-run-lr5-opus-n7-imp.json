@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-976a1f5d3395be6e718f140b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n7-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "da255e3b54033a10a24f395d7ea61b8d93b4f946",
+  "startedAt": "2026-12-11T00:54:52Z",
+  "completedAt": "2026-12-11T00:56:32Z",
+  "assigned": ["lk-b381ba07-d1af-448c-9fe0-e15c7f169a14"],
+  "items": [
+    {
+      "propositionId": "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+      "inputSha256": "ab25c3ea3c864ecbd2ee05a88b8ff88e83a2833d0d8d9e89b655a7029a97d063",
+      "outputSha256": "a4e6a8349977199fde0bb9998879c3fa9711360d8f863834bae31d422e2ff795",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 49, fifth paragraph: 'De bovenstaande berekeningswijze laat het recht van de werkgever om een werkelijke inhouding per verlofdag toe te passen onverlet.' The flat 90% deduction is therefore not the only method; the employer may apply an actual deduction per holiday day. The action presents the flat deduction as the employer's only way to pay simple holiday pay, which would mislead a payroll computation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception (citing p-56987bf24b6df849c53404e2, fifth paragraph): the employer may instead apply an actual deduction per holiday day. Also note that the employer must, on request, explain the calculation, and that simple holiday pay overpaid by the employer is an advance in money under art. 23 of the Act of 12 April 1965 (sixth and seventh paragraphs).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived art. 49 (seven paragraphs, as replaced by KB 28 September 2023): the fifth paragraph keeps the employer's right to an actual deduction per holiday day. Added as an exception with new evidence e5 quoting that paragraph verbatim; the title names both methods. The sixth (explanation on request) and seventh (overpayment as an advance under art. 23 of the Act of 12 April 1965) paragraphs were added as conditions with evidence e6 and e7.",
+          "resolutionEvidence": ["e5", "e6", "e7", "p-56987bf24b6df849c53404e2"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] For simple holiday pay the deduction is a flat 90% of the gross daily wage of the month in which holiday is taken, not 'what the holiday fund paid'; only double holiday pay is net of the gross amount the fund paid. The action also omits 'of the month in which the white-collar worker takes the holiday'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: '... employer pays simple holiday pay less a flat 90% of the gross daily wage of the holiday month and double holiday pay less the gross double pay the holiday fund paid'; add 'of the month in which the holiday is taken' to the action.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The title no longer says simple pay is reduced by what the holiday fund paid: it now gives a flat 90% of the gross daily wage of the holiday month for simple pay and the gross double pay the fund paid for double pay, per art. 49 first and second paragraphs; the action adds 'of the month in which the white-collar worker takes the holiday'.",
+          "resolutionEvidence": ["e1", "e2", "p-56987bf24b6df849c53404e2"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 49 fifth paragraph says the flat calculation 'laat het recht van de werkgever om een werkelijke inhouding per verlofdag toe te passen onverlet': the employer may instead apply an actual deduction per holiday day. The proposition presents the flat 90% deduction as the only method and leaves exceptions empty. The paragraphs on the employee's right to an explanation on request and on overpaid simple holiday pay being an advance (art. 23 Wage Protection Act) are also not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting art. 49 fifth paragraph (employer may apply an actual deduction per holiday day instead of the flat 90%), and mention or bound the information duty on request and the treatment of overpaid simple holiday pay as an advance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as f1: fifth paragraph added as an exception (e5); the information duty on request and overpayment as an advance added as conditions (e6, e7).",
+          "resolutionEvidence": ["e5", "e6", "e7", "p-56987bf24b6df849c53404e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095f7ad0064a182bc2470f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: title fixed to the flat 90% of the holiday month's gross daily wage; actual per-day deduction (fifth paragraph) added as exception; information on request and overpayment as advance added as conditions; review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

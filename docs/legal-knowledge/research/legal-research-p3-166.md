@@ -2,293 +2,267 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-0292ba9cbaac1e7cc4040fe0`
+Batch identity: `rb-8b8ac29383de7fff9395c66a`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
-## rq-0135c07199165425e65dfe0438ad9ebb
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
-- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
+## rq-6cceab7ac12467dc52d4cc87815243d0
+
+- Source: [fire-safety-royal-decree-1994](../generated/sources/fire-safety-royal-decree-1994.md)
+- Archived SHA-256: `defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 9; candidate signals: 48
+
+Topic hints: REG-632154b9-1590-46b5-90ea-d48b126b1246.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-76ba00ca7a3e8a0a37af310a`
+- `p-82402def7f88840bbc03af64`
+- `p-611a2d01d1699e8ef3873114`
+- `p-05ac097fee98e527289ba868`
+- `p-f49a186cba281fb4ab744057`
+- `p-ac02bf3036952215529bdeb0`
+- `p-32ffb3bb10f01e10b0cbb776`
+- `p-a1371e72711b3bb31589b2f5`
+- `p-400a0cb66fe00d45f17edb6b`
+
+## rq-1562243c00cd39d83e7bfbd6218308b0
+
+- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
+- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 28
+
+Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-803b0fdaa9687ad6d739396a`
+- `p-c663076ea17bcb2171164699`
+- `p-b33a713134f56dc8f4f3fff7`
+- `p-4a1cf13d6773001aa298e8d9`
+- `p-de3cf23731e32ed0584a5bb8`
+- `p-06df866c0cb77bfc2e62a6da`
+- `p-e17d4408e917be5d7a3d49b4`
+- `p-999a930e8c045eaf4deea945`
+- `p-441fc40ec1fb4b7d9e50787c`
+- `p-75db1a508c635d2b3db69cd1`
+- `p-60af972922e9be96eba8b841`
+- `p-8032fecd7f58b60eff2b73a3`
+- `p-ed5ef8c0ab00c611c8808779`
+- `p-6d0e3a1569dd51260c67fd67`
+- `p-2ab00b31b319fd7d22afb9b5`
+- `p-f2d6dbb9823c17517b478394`
+- `p-dfa438b58cd387dfa69df8d1`
+- `p-ff75a62f534989332d03acce`
+- `p-87c6b377ff0f88cf8d75a1d7`
+- `p-368c9d473c5d0e7845d6580e`
+
+## rq-6589ab7efc6274f8b53a3ae877a2e014
+
+- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
+- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 46
+
+Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e3c85127e85450436cdc3727`
+- `p-4d0f192f3ce9ed0f726fbf6b`
+- `p-f6e71f254093b9f0a431cafb`
+- `p-6650c1d8b1f6f6b03857b388`
+- `p-0d4de3fb2090f0470c8a55a4`
+- `p-089bee3099f39ccea4ab4a3d`
+- `p-f94d59103aab305341b16d34`
+- `p-dd7b64ab5a8a2c3df94150e3`
+- `p-da01341cb6e07f4b73ad65cc`
+- `p-c8020a310aa3c046880bbccc`
+- `p-d5765ade43a94545a6376dd7`
+- `p-50571ae71bac877beb4c3a47`
+- `p-78c28b5c6e6252eb884dc098`
+- `p-b4c4ba57607b50c58a3a6f26`
+- `p-97745ffe59a173aa8428018d`
+- `p-7d5d45b63e254782259a23a9`
+- `p-19e860070c981882448b2cd0`
+- `p-f9a91ca63772a132c76c945a`
+- `p-971d9cc64eab84eebce1894f`
+- `p-372dcf8b4775454bf87c3ad1`
+
+## rq-2299672f85cf8425021da08c8aef8f70
+
+- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
+- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 45
 
+Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
+
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3cde262b418c5fff2a2eac48`
-- `p-012f158ff2f50cbf10b6f666`
-- `p-e463b83dc54e997f4ef6c0fd`
-- `p-e9bec85bc898f2f67e733070`
-- `p-871e1f9ff9b41b90897ea000`
-- `p-4f8673f402699afedd00c433`
-- `p-fced7bcfe4a7605cdd0dec7f`
-- `p-bbc455f518a73c389dcce9b0`
-- `p-a7abdb092e3ba8fdb7d226ee`
-- `p-96558cd9ea6c3b5295872637`
-- `p-f2d666b9c4879a6429b7dbc2`
-- `p-4220c85cc386f564e30bd4a9`
-- `p-f022dcd12b61a7557fff0e68`
-- `p-323a5cc0eec3bc095af2f808`
-- `p-7c57104147c170d3d61bbc24`
-- `p-33ed8c72b4046a62f6dd7f6b`
-- `p-00768e36157140baf9e7f1e6`
-- `p-d02e46b10ed425ff37ece0f3`
-- `p-b7c0de5da9cb5d1c1c56b176`
-- `p-14d69b77ca0539da07f86173`
+- `p-120f489bdeb1e37b8fc8a222`
+- `p-78fd528f80ce1d5b31667e46`
+- `p-f95041b4bbecaeecf851181f`
+- `p-78cf807b12ae9e723ade648c`
+- `p-e3f4bcc572918ba9f82f6900`
+- `p-8b1cca36901f74757164611e`
+- `p-aae824452949aaeec6ecaabd`
+- `p-005202eb9e2657ac24c6fa4b`
+- `p-3a4ee5e43443bec7bfe7b9e6`
+- `p-dde3de913814a60e32dc29c9`
+- `p-f11d0fd032623ccd3c642808`
+- `p-1e04cf8be18bef98e72b7f47`
+- `p-d1abfe09d3a4af2fab94860d`
+- `p-0e8b0163b22a036a61d42bfe`
+- `p-82ea0b16dba12b98b051cb82`
+- `p-5b95021fc584b1fb16826969`
+- `p-1506f3f2f41a4feb48356fb3`
+- `p-a3072da62238f5d93ba0d415`
+- `p-b75ba64123f15e0dc5f9bb08`
+- `p-50d000f0ffc96f7fac247bd5`
 
-## rq-4ad50972379a1b21338e690b088efea5
+## rq-23862da16ce23ae2905b07554c5b80e3
 
-- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
-- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
+- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
+- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
+- Passages: 14; candidate signals: 30
+
+Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d99a27a4acba9f0a32c26d30`
-- `p-4f1e1daf8e64aefdd558d25f`
-- `p-239205aef275915e2edf2334`
-- `p-8240f2ddfa580b9545d9f6e8`
-- `p-8e5a07d94d7281be81d74abb`
-- `p-fd1aaa280cbb346bc9dcdd75`
-- `p-b5adb6cd46780f78f2a0bd40`
-- `p-4f0a0753587d12b8fa397e2d`
-- `p-f390c661ad82aabe92dc08a7`
-- `p-4df52d09b8c453d274afee49`
-- `p-5fe88c19e1578663092a0651`
-- `p-881c549c43934831b0a5159c`
-- `p-a8b59b5bc9d4a373098342c4`
-- `p-7b07b0022eb8d3aa97077cf8`
-- `p-acdf605ff686c40e030f86b3`
-- `p-93e0b564759025c5218bafca`
-- `p-adf73e9492408e118bb73fcb`
-- `p-60267084e562c3e2a29c67f8`
-- `p-b6c49241c4edcebdf3bb9d82`
-- `p-65f701d9b9cb30a504674285`
+- `p-9d69532d897f55981025ccdb`
+- `p-a77e0b7c389212e7cf1885ec`
+- `p-1d2233b59afc82839217c048`
+- `p-5edfba3f0b1517cd7b577b0a`
+- `p-3e15001d067ccb05c968fad2`
+- `p-87af055f6b07505e1a3abc03`
+- `p-fca9651d7519e620b8d23205`
+- `p-8b8ad8138b4e495503e01508`
+- `p-58f98c7ceb662941c85b4f8e`
+- `p-36c018bbefa6feca598cb4a6`
+- `p-de713b4357602c7c66d95fcf`
+- `p-90d236ce14bd85bd84629bc0`
+- `p-2483df021192f6f5ec437385`
+- `p-a213dd3728c9ac3a9b43da44`
 
-## rq-e7c55872eaa7590c26e40a6d25f6b5f6
+## rq-f585f8f501a7642b6063df46f20d7e6e
 
-- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
-- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 34
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2b3a9bfcbfb79ab5210747ac`
-- `p-21ae815092a44b18272de5ed`
-- `p-6bcea3418e5f38dc5d54386b`
-- `p-388743e58a22f1bc8bcdb98f`
-- `p-517af451a2d327cf230f0f5b`
-- `p-58d47721646ab0a598ada710`
-
-## rq-9dfccd3b8f087efcf761c164463bbbde
-
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
+- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f9a305942204443a7b04b614`
-- `p-cbc6f02f8a09ab99d15008ed`
-- `p-f082c2c830c7157f699efe3a`
-- `p-f8b3ea494c8158182af6cc9f`
-- `p-2d3496b427bca3761f375b4a`
-- `p-92107e8ea107005cf4d7bd37`
-- `p-b3b9f136df462d4fef8c4329`
-- `p-60ce7264a3a47922d98919ca`
-- `p-77ad2ad3804cde0b46f52de1`
-- `p-b1b39d5835dc665cac665548`
-- `p-7ebd158f94646c9ee9cc8f9e`
-- `p-de28c2370711af408d3529d2`
-- `p-9eb83f751c11e1b570c47852`
-- `p-59a859db026e2dca89573c56`
-- `p-af768388142c5c06c76167f9`
-- `p-ae6cc7cc8fdbfebbc7e10284`
-- `p-73fca53bb6c16535e069e4d1`
-- `p-b633ec7e03c04c95dff39b17`
-- `p-463525574ffbdc6bd9a27a21`
-- `p-8a891316de3ce9004c0c3f98`
+- `p-5ac88d14494933cd56e390c4`
+- `p-194c6e2ca18c7bc6d0ce1c66`
+- `p-a3ea1542105040ba40292be0`
+- `p-9fdbe7e65aea265a8d07a1f2`
+- `p-38aa9a03de38a258710d68f9`
+- `p-41a243c76570c926fd7d0887`
+- `p-6378bc35a96fff53c3a7dd02`
+- `p-3cdf55ed07246b71f5f244b7`
+- `p-9f88a20948d6f5f31ddabdfd`
+- `p-986277b1fa32f4f472f7012a`
+- `p-15b97fad7ba872e0cf38c18b`
+- `p-32ca07a9244b92ee9ccb484c`
+- `p-9deb5e7077b327c58dbaec65`
+- `p-f81937a56dde6b9e16897229`
+- `p-3b7157bf42afcf38387d3be8`
+- `p-21b64b8d6f3d25c0da277853`
+- `p-b0435e65b421cbb08d7c2b0e`
+- `p-784b23216583a4b8c1c6c466`
+- `p-4869dc750b00dbbb1466e85f`
+- `p-f372b4cdf2664b464fbcc72e`
 
-## rq-a0ec896ef99b518c2344d1af209b4f41
+## rq-bfeb46233f9d93ab5b82c1cb4ba3efdf
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
+- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-07600d58b71b7565983dd22e`
-- `p-e1cc4dff08e6a9c0f6e26198`
-- `p-a3b0f5777861557a80a9f986`
-- `p-e79051408afab1984760fb4a`
-- `p-cb955061d8d18f814d7b607b`
-- `p-3f8bfcc11413dae32d0b5e79`
-- `p-f9bedd4383fc2962e1a03b57`
-- `p-acc0859674c2b7a517e4dc86`
-- `p-8cfec8d2c8e211673c74bfeb`
-- `p-84991c6d1d35857cf7b854f0`
-- `p-4fa47cd221838ab356e30547`
-- `p-32c8638a15f69c5ec7d300b4`
-- `p-ff747fa31bd0b6990cced5c5`
-- `p-2ae3dc8faa4750275e80802b`
-- `p-90a328315bd216bccc3507b2`
-- `p-bf380cdf62f7bf9962e3dc7b`
-- `p-ed012d4541713e1b4a275819`
-- `p-3b012df27001d53df81e9670`
-- `p-0fe45896b56ce12e88e184c3`
-- `p-103481bff60d93a8b9c8f03e`
+- `p-bb3282daf211843274ab7f79`
+- `p-f9e4a6ba33292f4c9336e78d`
+- `p-bb4d922a93b7cca36dec156e`
+- `p-164e5d0c6d7edae3f9b0e770`
+- `p-f472639021fad46237e12e67`
+- `p-ba247abd0506f8105ea4ee36`
+- `p-2a7a1809d9de19e17291d74f`
+- `p-ba569f497976966f4d976aa2`
+- `p-9a7608892139c7b83c9e0078`
+- `p-77ae14587b1b1a8cfc5275ec`
+- `p-74a4c5d88ad12e29333d6197`
+- `p-75423c3a176b4e870d286433`
+- `p-b5c490258678f0537db7861e`
+- `p-a1e0dd29537c69ce10aabbcc`
+- `p-032a95ccc9f56aadfac55bb1`
+- `p-8dd318ef3722c633dd7b7a1f`
+- `p-723113606139b5e998c75ce0`
+- `p-0b01dcece64b3c9471827ad2`
+- `p-794d207caa465f8ca8998a2b`
+- `p-df7c21320ce93a6a3f1d5783`
 
-## rq-02082be0cd2c7646aa43048ceb8d381e
+## rq-9eb029793834bd1ca410a7295e84e55d
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f414df1a62679d727005a1e6`
-- `p-ffa93175824fe9b4a85afa7a`
-- `p-7f99d1c657afdd7188749a86`
-- `p-f5834d3f94991706ea20fead`
-- `p-efd4ef785f8357ff5917602a`
-- `p-f936f9646e76d408f7ce3522`
-- `p-b6e27c31d7de8172fff880f0`
-- `p-3650c5c7baf2e08995995a55`
-- `p-e248b218c69d9193f3f643cd`
-- `p-9135026e71bc4e283d56cf70`
-- `p-dfc8555aee56cb4755bcb61f`
-- `p-c9e5e522dcd81164d8222709`
-- `p-45bc115c383afdd8d7f55a7b`
-- `p-90ce058814332ccea64011f1`
-- `p-3262d7e4c8a7747639e799ee`
-- `p-01ebd0ad1c5e04bdcd9c3b15`
-- `p-ad9a7094c2f1695d0a5d8a6c`
-- `p-e947027461a3fae95bffbae5`
-- `p-2a9c4ef80d82a5da288049e0`
-- `p-775c76ca384827fe1736e28b`
-
-## rq-c30c72ce014bc24f9e422257a041ea8e
-
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-76453b5bb834c1a19e6e7a39`
-- `p-a4d957832d8db81c17eea55c`
-- `p-1fe7325b0c295f5cdb547a96`
-- `p-9822878a9797c3860e1f4b66`
-- `p-f55aaf790107d31db42980e4`
-- `p-6effa1da6877b0c1379db1e1`
-- `p-a3723bf74d7740ebd842163c`
-- `p-0f952a5a5f5206ecc18efd97`
-- `p-3c731d0a8fbce88a9485fe54`
-- `p-860def03e2000ff950355260`
-- `p-2b0e98fb35494b94ecfe2e04`
-- `p-fc55165d929254bfdbe4e449`
-- `p-08103cc7b6c54062f9f25b80`
-- `p-d51b5e3855344cfbcc161a4d`
-- `p-e1306959a19acbe11508b6a6`
-- `p-a87c4627a7f2a6575df06c32`
-- `p-9d37494be7a8ffb9e1a15d0e`
-- `p-20e5905ea2d374aab46430bb`
-- `p-8ad4211b4b50a169d81ca560`
-- `p-24c2a7e3bd9c70dffaa27739`
-
-## rq-3bcd97db199a534e2e14a4ab05ec8d85
-
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
+- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5989b17fbc43a8ddf9df5672`
-- `p-6da7e13a604b065cde97fcbb`
-- `p-4b008b24ffbc6e844456a5ca`
-- `p-aceb4b6464766527d09e3457`
-- `p-370f9775c92c8fc530890787`
-- `p-d5f00e0a67dc95cf0d5cd7f3`
-- `p-e19ca179b62e62da56f92003`
-- `p-37dc23c803519cbdabbca82c`
-- `p-f82ac78acb446f9b5eb6ac1e`
-- `p-379815303ee113d91bb1b92d`
-- `p-c3ead165cd27de5246e6c916`
-- `p-9fded2a75651e08d32e4ca99`
-- `p-b226a737cc7fbb855992f288`
-- `p-62070fcf1b2f8efd35313012`
-- `p-fbd47d93bdc9e33e5ac96fef`
-- `p-c082657a126b8e6a3dd7930b`
-- `p-cafb0493e3886d9a95755001`
-- `p-60a197eb659557d7bcdb4add`
-- `p-4331a90b52b3fa6e99bddf2b`
-- `p-763d2c9c5266654519b267b5`
+- `p-f67e6daee55ef53b1cacd383`
+- `p-e7ef435bab5c5afadd0ce852`
+- `p-06f6bf1889786321eae2615a`
+- `p-8dd93770e6c8c435cf5cec20`
+- `p-d8a79ba24ad8c659e14b66c2`
+- `p-c00c0f47f9b2b8e5f92328f4`
+- `p-097352d5af99a7fbcdf7ab0d`
+- `p-a9a42b8c61b9de891a25c423`
+- `p-0ad6be7a201726398d70f3e2`
+- `p-dc557b6e5f5b39a3f9f9bafd`
+- `p-23cb5913c71342fe7bbf5208`
+- `p-31633547a0e7141460769f38`
+- `p-42bac1ade0c2503cc8670065`
+- `p-26b1d0e2204a83bf514748eb`
+- `p-802fccef9d505c3e1bd48217`
+- `p-91de27497928b006dd57c542`
+- `p-63d98639f1c90b687fc70dd6`
+- `p-8d8cee0d8a9b7a1afc955c57`
+- `p-a20392d3f8483f4d16bb06a2`
+- `p-d07843f13f1a915d251d36cb`
 
-## rq-4c6285202789392c98a2ce30e05e092d
+## rq-29714a2c9b974767bbe1258e517076a9
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Source: [electrical-installations-amendment-royal-decree-2025](../generated/sources/electrical-installations-amendment-royal-decree-2025.md)
+- Archived SHA-256: `095f83055ac86cc329d13d439a2608df9b615e32d12397cca5cd3989ed257670`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-af6e03e913c9e8da22b7353a`
-- `p-5bbfa68efa08f2a51310e670`
-- `p-4a0b558cb0c13e614065cb60`
-- `p-e74a98feaa967a4ed96c8606`
-- `p-1383bee8140ef69054c3b9a5`
-- `p-39be1147b03aca760e6f0902`
-- `p-01b85a2e52e2d8a479f4daf0`
-- `p-0636c47702fb5dc1c47d64cf`
-- `p-1e74f95572655da87ba8000e`
-- `p-17c180ccdce95d4edf991fcf`
-- `p-f97c7ff0c28bb4ee2d1fd71b`
-- `p-08ca4c613dfcb29ccfaec97b`
-- `p-8f28238655f1e65defbb6a7b`
-- `p-c09ba7bb5d444bccc223f8b7`
-- `p-db88d79b0f340d0a9441bc32`
-- `p-2e1bd26a7cf1b0627655a143`
-- `p-da42f5c803f2d4678677253f`
-- `p-4c50abc6b53f1f94472554ff`
-- `p-1700f117c38c3fda842a9b38`
-- `p-039a0b96d62cbf5acd68f997`
+- `p-a483e9447b9593dc5a5d5fe6`
+- `p-1e8e453fc7b46491e42c88fb`
 
-## rq-82b15c2dc0adf5ca24f6dc3d72a7b9c2
+## rq-d080aaadf9b098273bb764947f1e04f8
 
-- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
-- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 3; candidate signals: 4
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0243acf3a57fea618cf96503`
-- `p-673efd5ee8ec712b38164465`
-- `p-e181a05c45b5fb2400c61b56`
-- `p-d0d1bd109e7cf28db66472fc`
-- `p-f4f86791ea63409a11347420`
-- `p-8032b8d2645bdfd6b57c5953`
-- `p-b6675d97446f357f94ebb0a1`
-- `p-2133e578cfdb72287b1326f5`
-- `p-3f6ca6879746a9e96ed97b9a`
-- `p-a8f19391e9903380420a16bc`
-- `p-1a0f7e0dd327d236636fbafc`
-- `p-5d2fdf97971dacca77ae51f3`
-- `p-b0771099877a31157a1736e7`
-- `p-337224e5bef4266a6c705121`
-- `p-588b90fd128e0472f8b5ed0e`
-- `p-015575fea90af19ecda54a5a`
-- `p-33cd8eadcc6a4d4d2444ab35`
-- `p-f1d7381c23dcbd7aed7ac8aa`
-- `p-de598c589e655e4456efe42f`
-- `p-8138380cfc6956b6e93f0024`
+- `p-05ba6fd6ccb10ae099e8ca8a`
+- `p-8f64467b04e8e84a2a061c62`
+- `p-4c87ee247d444b16a8b0a0f3`

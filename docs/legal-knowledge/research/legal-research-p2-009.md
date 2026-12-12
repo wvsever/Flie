@@ -2,146 +2,161 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-b975ad8a58099d556c4b1a56`
+Batch identity: `rb-f16b5efe60f44863f1518443`
 Packages: 10. Research priority: Structural signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa; Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work.
 
-## rq-48ecac203338933ab60fcfa49828b65e
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [eu-regulation-595-2009-consolidated-2020-09-01](../generated/sources/eu-regulation-595-2009-consolidated-2020-09-01.md)
-- Archived SHA-256: `25c6fa847c29fb4949c35024c4b6b8fbead03a1f6aabdb8758c6662726eff01b`
+## rq-161547aea1a3d84f64fb357076b0f2d4
+
+- Source: [work-rules-act-1965](../generated/sources/work-rules-act-1965.md)
+- Archived SHA-256: `0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 9
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8f032743d8c3d2eb850c18c4`
-- `p-a9fccc57a87cdd12399bec22`
-- `p-4f2fe3c4a75e5f8240140f6e`
-- `p-1b1e003ff0dc204f8de32ffa`
-- `p-93af74f12a7b0ff6e26ad806`
-- `p-dbbdfdcbe0097d812e67a51c`
-- `p-fc6eb60dba986720db4a72e8`
+- `p-45af4cc8f7540ca6baa6a42b`
 
-## rq-e401fab162429d0ba23b40c131c4f4fd
+## rq-276e376a5484b3016b63e6b80061cebc
 
-- Source: [eu-regulation-715-2007](../generated/sources/eu-regulation-715-2007.md)
-- Archived SHA-256: `156ef359d79435705d3085e70ead17f43f21d0534ff89eb63852bccb5f15ef1a`
+- Source: [working-time-definitions-royal-decree-2001](../generated/sources/working-time-definitions-royal-decree-2001.md)
+- Archived SHA-256: `75470c71a2748a9d50619504e89b7982de8462b9d20b2fa26eeb8c1cdf5e9432`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
+- Passages: 2; candidate signals: 6
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6495a68800c8db0cd3dc5463`
+- `p-02c9c0178dd6473ace0dd9b4`
+- `p-05cd652aaa4b3a4292c36500`
 
-## rq-4c9f67dea52c2d73790ab045b8b02fcd
+## rq-887a06ce73cbd8750a0ab92016b69444
 
-- Source: [exceptional-vehicles-royal-decree-2010](../generated/sources/exceptional-vehicles-royal-decree-2010.md)
-- Archived SHA-256: `651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54`
+- Source: [privacy-act-2018](../generated/sources/privacy-act-2018.md)
+- Archived SHA-256: `8d78c188cfab49accb7a800d35ea83b49b6d5ebb485603e92e9f26adc442f322`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
+- Passages: 11; candidate signals: 47
+
+Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c7cab7acc73522c43abde953`
+- `p-b5d98621ecd749c2b646b1b0`
+- `p-512687fcd3b9d38d5938084a`
+- `p-462df3c997d044c8b81358c4`
+- `p-6c2671e9dc79032966aa6a72`
+- `p-96afbd46249f7092cba810c6`
+- `p-2cceccc6976c25e77275ce9a`
+- `p-fa7204deae6b2c43a4b35783`
+- `p-1f346fb58a0ef0debda69fa8`
+- `p-e69bb16278bc4962c56bff14`
+- `p-8415742218e520eda236434b`
+- `p-4e45a3f582a2fc1f704de13e`
 
-## rq-e3ecb32cb784f4af524d81c816304597
+## rq-71002e9de3ac89e2acd9ffb71e41c811
 
-- Source: [flemish-accessibility-decree-2009](../generated/sources/flemish-accessibility-decree-2009.md)
-- Archived SHA-256: `6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060`
+- Source: [act-2025-12-18-various-tax](../generated/sources/act-2025-12-18-various-tax.md)
+- Archived SHA-256: `7871157dc0688536b25b2b962e14659c9e7de23bb3071b3285a9a63f92d9b50f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 7
+- Passages: 19; candidate signals: 69
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c43ee1ccd896cd2993f45cab`
-- `p-40e10803913d8acf2bec4341`
-- `p-c54113ccce4a3602ca7e42ef`
+- `p-f70c404405487020c4151334`
+- `p-bf3596e0f2406d77bce9faa1`
+- `p-f33bd478095efa17cae6c7f7`
+- `p-73f2bc499e66c7b06e874703`
+- `p-a6185bc595e474e4413c3052`
+- `p-7827c885477178ef1ada4601`
+- `p-ec77a0cc58503980b488027b`
+- `p-ecd564d42f4b9fef5abe375b`
+- `p-805da28c8b8d517d9afde8b8`
+- `p-c54dc98993f07359efe6dcb8`
+- `p-c20c17e58209da185ed23b1e`
+- `p-d43afc431ddeba753d5fee45`
+- `p-12a6c93364dc62568addd124`
+- `p-accc52ffb5293a03bfac7c3a`
+- `p-6c464d3a9f99cbc57e19dd23`
+- `p-c7763a611ea5742d49a3906c`
+- `p-ce0aba2345a5ed36e72f3a21`
+- `p-99bc4cfd988ff56909b04066`
+- `p-c038121e03a1ce5b8e7f19ff`
 
-## rq-f00069344f51ad760e5f83aa5851d76d
+## rq-eeeba0315c97968f6ed504eb05035cab
 
-- Source: [flemish-energy-ministerial-decision](../generated/sources/flemish-energy-ministerial-decision.md)
-- Archived SHA-256: `c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36`
+- Source: [crossroads-bank-act-1990](../generated/sources/crossroads-bank-act-1990.md)
+- Archived SHA-256: `1455511700a7970f48596cac48cc82b9cdd816289dacb924184e63fc37b6b253`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 8
+- Passages: 5; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-58cdedbb6a1e4cc97a292646`
-- `p-a4550a2d74bbc9bb4e060e1b`
-- `p-ce29035c694675bea36db1c4`
-- `p-882d67afee2faff30f79f2ad`
+- `p-40994fe346b0f52d35c4f4f9`
+- `p-315627defbfbadbea94071a5`
+- `p-c95e038e6a7c734d15907dac`
+- `p-b4c36110b2d607e96978bccb`
+- `p-54d19b0ec13032a5621f3ae4`
 
-## rq-a46db433fcea29bea8237a3e6fd5908e
+## rq-5ee33018b21ad2598a77fa28ba11cf19
 
-- Source: [flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26](../generated/sources/flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26.md)
-- Archived SHA-256: `c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 5
+- Passages: 6; candidate signals: 38
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-caf03d8689a4368b86adcbd1`
-- `p-56b1af6a0d609d6b5c4022f2`
+- `p-ddd2a2974a171c7cce45c4b3`
+- `p-f5c25e0b9fde159bb861b877`
+- `p-eeca087907b518a8b2578d9c`
+- `p-1ce1f9a8892ba9b516d126d2`
+- `p-1c3348480d386f78c3679ff1`
+- `p-f03f698bb73608857322737c`
 
-## rq-128e6fd4f0847f9003c335518f3aaa3e
+## rq-cfa96cfb057b443d43b64c9e37cc30db
 
-- Source: [flemish-energy-premiums-ministerial-decree-2022-05-20](../generated/sources/flemish-energy-premiums-ministerial-decree-2022-05-20.md)
-- Archived SHA-256: `bcfc65fa37d117d21593f603b3159cabfbecec6cd7a11779864adfff3e11a521`
+- Source: [gdpr-2016-679](../generated/sources/gdpr-2016-679.md)
+- Archived SHA-256: `6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e184a5b1c8e5234db390731e`
+- `p-65ca0541b970c8dbca0145be`
 
-## rq-ff979a1b9f680aec482e3a1ba4068921
+## rq-fd164ac52e1f4cae31d74f3c058b2fbe
 
-- Source: [flemish-enforcement-framework-decree-2023](../generated/sources/flemish-enforcement-framework-decree-2023.md)
-- Archived SHA-256: `75117e5f78e18cd79c1e0546c0ca3778b58eb4a9fffffed7dda73dff95a3cf8e`
+- Source: [nar-cao-81-binding-royal-decree-2002](../generated/sources/nar-cao-81-binding-royal-decree-2002.md)
+- Archived SHA-256: `a6fb44bc5305c314e8e9ca55c72ef6e7f7003727eea774798f4c35ce7b23e5dc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 9
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cee5848576b7f92c6a3c5bd1`
-- `p-6ec853cc9523d0309dd629a1`
-- `p-d625ce3f9b0ea9628688c485`
+- `p-d34f2cde0bb3b638bbe795f7`
 
-## rq-880a3b06a5aa5ea50977827943bb2bbb
+## rq-5fddbd580e86dda92189f27a25f11956
 
-- Source: [flemish-enforcement-framework-decree-2023-codex](../generated/sources/flemish-enforcement-framework-decree-2023-codex.md)
-- Archived SHA-256: `014894f16f31b55916b7d62a13583b363dc24d380a63a81a6bda8f42f9d103b9`
+- Source: [accident-declaration-royal-decree-2003](../generated/sources/accident-declaration-royal-decree-2003.md)
+- Archived SHA-256: `b1a64dc5afb9335955591f642a9119e5c2383f8a47fe5d1ebb6eb31784afa3f3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 6
+- Passages: 2; candidate signals: 8
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6724a07dd65cafcba4f28493`
-- `p-86632dc1df7f9bb0a7ec8abb`
-- `p-bfa4e1cfa8bb4ea0dd321576`
+- `p-ddb37ea9a1cf3bd9f36fdb26`
+- `p-2ce63a16611b3a1427f7b643`
 
-## rq-3e20dd4c9d20efa8203a8676c09f79d6
+## rq-3a54f09ab0d84c68d0fc417707cbf4c5
 
-- Source: [flemish-enforcement-second-implementation-decree-2026](../generated/sources/flemish-enforcement-second-implementation-decree-2026.md)
-- Archived SHA-256: `0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f`
+- Source: [accident-royal-decree-2024-04-24](../generated/sources/accident-royal-decree-2024-04-24.md)
+- Archived SHA-256: `54ebc0243203da798aa3714320c21b9af64eedd245a6693eed2efbbc037307f0`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 45
+- Passages: 2; candidate signals: 11
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9b014dc4efe078f03270aef6`
-- `p-65dc804b66d378a249dad301`
-- `p-3cb04997fb30393c4d60453d`
-- `p-4ab4552ecf031c83f79813ad`
-- `p-53a3af4305fb6fd6bd3116c1`
-- `p-b4be21cfb0a45af95a6297a0`
-- `p-bec2f9d442702a5b93f7dc41`
-- `p-6dce4433d304d7e1bbf344c4`
-- `p-a180cf3296a156859ee51a19`
-- `p-f13c57ea476611f2cc80c8ce`
-- `p-7484671289eb9bef6e716e36`
-- `p-b7c518322c34e2f1218eb127`
-- `p-eb61b9d33b28652c4506f88e`
-- `p-334c873324bb2d825de12c97`
+- `p-1c327ae5001fa1e039d048c3`
+- `p-b3c9558fb175dff48ee7e1ee`

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8b5a471d-6cf2-4e09-a2db-714e9fc3000d",
+  "kind": "threshold",
+  "title": "Moving-average window calculation starting speed",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-regulation-2017-1151",
+      "sourceSha256": "449acb234d66de5e6954e56eba87bed5d24d14118685513c7bbf3a790fca6586",
+      "passageId": "p-3f496516555d31698927bc3f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De berekening begint wanneer de grondsnelheid van het voertuig hoger dan of gelijk aan 1 km/h is en omvat perioden waarin wordt gereden, maar geen CO2 wordt uitgestoten en waarin de grondsnelheid van het voertuig hoger dan of gelijk aan 1 km/h is."
+    }
+  ],
+  "actor": {
+    "text": "RDE moving-average calculation operator",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Start calculation when ground speed reaches at least 1 km/h and include driving intervals with no CO2 emissions when ground speed remains at least 1 km/h.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Dutch consolidation of 13 August 2026. Technical RDE measurement and data-evaluation requirements, not routine construction-company fleet operator obligations. Verify authentic current law, applicable equipment and test scope, referenced standards and transitional provisions.",
+    "Unreviewed research; no effective period established. Empty claim arrays are not proof of no conditions or exceptions."
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
+    "propositionSha256": "07e380edf12f23bd035d7829838a4c0963123e4089ad032fb0b5daf549d5c602",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the cited point of Annex IIIA of Regulation 2017/1151 says what the quote says, but it governs real-driving-emissions test equipment or data evaluation, which a construction or field-service company never performs, so it is of no use to it and outside the low-emission-zone entry's scope."
+  }
+}

@@ -1,0 +1,515 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-5fb7257d64b50d4cba5d322f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n24-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "62ebd0ecda64d8371494cef848a0dc1e2b0ceb17",
+  "startedAt": "2026-12-11T02:16:34Z",
+  "completedAt": "2026-12-11T02:22:09Z",
+  "assigned": [
+    "lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8",
+    "lk-d942da52-c3f2-494c-b5a4-cb5241019c29",
+    "lk-e11cb0c4-2797-40af-99f6-90beb350cc67"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8",
+      "inputSha256": "9366ff898d9e055f0e20a58b9aa323c4059c84dbde25e00b1402cb21f89507bf",
+      "outputSha256": "7b133ad53f9592c2f0df3ec4c6f40c57cd4d238a8cc085fa2c9a372c2c419379",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The title and quantity give 28,500 km as the threshold with no effective period, and limitation 3 still says the effective dates are not verified. The archived agreements settle it: 156421 art. 10 set 43,000 km (art. 10 effective from 1 January 2019); 181686 art. 5 replaced it with 30,000 km from 1 September 2023 (art. 6; made binding by the royal decree of 1 September 2024); 198496 art. 5 replaced that with 28,500 km from 1 January 2026 (art. 6). Because the threshold is counted per calendar year, applying 28,500 km to 2025 or earlier years would grant mobility days that are not due. The binding agreements are archived but not cited; the evidence is the posting sheet (guidance) only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Cite pc124-cao-2026-02-05-travel art. 5 and art. 6 (and pc124-cao-2023-06-26-travel art. 5 and art. 6) as evidence. Add timing: 28,500 km for calendar years from 2026 (198496, in force 1 January 2026); 30,000 km from 1 September 2023 to 31 December 2025 (181686); 43,000 km before that (156421). Put 'from 1 January 2026' in the title, and remove the stale sentence in limitation 3 that the dates are not verified. Note that 2023 is a transition year.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Cited the deposited agreements: 198496 art. 5 (28,500 km) and art. 6 (in force 1 January 2026); 181686 art. 5 (30,000 km) and art. 6 (in force 1 September 2023); 156421 art. 10 (43,000 km) and art. 12 § 3 (effect from 1 January 2019). Title, timing and quantities now give each threshold's period; the two stale limitations saying the dates were unverified were rewritten. The 2023 transition year is stated as unknown because no archived text settles it.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "p-b408f177a0c7fc3829e14a26",
+            "p-d8aa833bce7307c9268be136",
+            "p-e5851a9e49adc33f11df431f",
+            "p-b0402e8414bda4cacbce3074",
+            "p-1afff080f2d15a104b222dca",
+            "p-6e8c6c669f9a0f79208290ac"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The condition says only that binding force has been requested for 198496, which suggests it may not bind yet. Under the Act of 5 December 1968, the agreement binds employers that belong to the signatory organisations from its entry into force (art. 19). It binds every other employer in PC 124 fifteen days after the Gazette deposit notice (art. 26; the notice of 1 April 2026 lists 198496/CO/124 from 01/01/2026), unless a written individual contract departs from it. The pending royal decree only adds the generally binding force of art. 31. This is not a conflict between sources, so the default is the agreement's 28,500 km.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10"],
+          "proposedCorrection": "Reword the condition: 198496 is a sectoral agreement deposited and published in the Gazette notice of 1 April 2026. It binds PC 124 employers under arts. 19 and 26 of the 1968 Act; a royal decree making it generally binding has been requested but is not yet issued. Cite collective-agreements-act-1968 arts. 19 and 26, and pc124-deposit-notice-2026-04-01.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved from the archived 1968 Act: art. 19, 1° binds the concluding organisations and their member employers from entry into force (and art. 19, 4° all their workers); art. 26 binds the other employers and workers in the joint committee's scope fifteen days after the art. 25 Gazette notice, for clauses on individual relations, unless a written individual contract contains a contrary clause; arts. 28 and 31 add binding force on everyone in the scope only by royal decree, which for 198496 has only been requested and is not archived. The Gazette notice of 1 April 2026 lists 198496 (amending 156421, from 01/01/2026). The condition now says this and labels as the improver's reading that the mobility-day clause concerns individual relations. The old condition text is quoted in the LR5 limitation; sheet evidence e8, e10 and e11 is kept.",
+          "resolutionEvidence": [
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "p-384076158ee5caffb9ca3388",
+            "p-a697d61c3b1144682431b98f",
+            "p-577d811dd337a771f8867700",
+            "p-83cc8f26ed3a0eb4a76c103f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4462aed9ba9c466c0ba3f7fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adea51e604822bf56a09f7c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f49d583783dd65961131c6d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24932cecc543733d5851c7fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d75a3aee58e16bae9adf5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f4ec9e054834a1952f25d97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d905ee385c749a7d31292e57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0402e8414bda4cacbce3074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1afff080f2d15a104b222dca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b10d7b922e4e22a2a1200b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1aea246f83e2481c787390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83cc8f26ed3a0eb4a76c103f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree declaring agreement 198496/CO/124 generally binding (requested per the sheet; not archived)"
+      ],
+      "notes": "Thresholds dated from the deposited agreements (43,000 km from 2019, 30,000 km from 1 September 2023, 28,500 km from 1 January 2026); binding effect of 198496 under arts. 19, 26, 28 and 31 of the 1968 Act stated without overstating. Review set to null."
+    },
+    {
+      "propositionId": "lk-d942da52-c3f2-494c-b5a4-cb5241019c29",
+      "inputSha256": "26b53442fde3766879ccb7cd1f4c784476691f838acc537279c5a056081cc706",
+      "outputSha256": "e7c0dd59f6737da2e682ffa82b2982d90c2b69a6693d3d26017af3bf073fa990",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The binding text reproduced in the royal decree of 10 April 2015 (art. 5 of agreement 123026) grants the housing and board allowances 'par jour ouvrable' / 'per werkdag' (per working day), as does the French sheet (p-1eff2d88249700b155883a44). The proposition follows the English sheet and states 'per day' / 'daily', which changes the amount owed (calendar days versus working days) while claiming the decree reproduces arts. 4 and 5 as summarised.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e22", "e23"],
+          "proposedCorrection": "State that the housing allowance (EUR 12.47) and board allowance (EUR 26.11) from 1 July 2014 are due per working day (par jour ouvrable / per werkdag) in the action, quantities and title, cite the decree's art. 5 opening words as evidence, and note that the English sheet's 'per day' is a translation error.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Title, action and quantities now say the allowances are due per working day, citing the binding text annexed to the royal decree of 10 April 2015, art. 5 ('par jour ouvrable' / 'per werkdag', e24, e25) and the French sheet (e26). A limitation records that the English sheet's 'per day' is a translation error. The decree's art. 5 opening words are quoted.",
+          "resolutionEvidence": [
+            "e24",
+            "e25",
+            "e26",
+            "p-62a424969c50b5880c737b80",
+            "p-1eff2d88249700b155883a44"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The binding art. 5 of agreement 123026 pays the housing and board allowances per working day ('par jour ouvrable' / 'per werkdag', passage p-62a424969c50b5880c737b80; the FR sheet p-1eff2d88249700b155883a44 agrees). The proposition, following the English sheet, says 'per day' in the action, the quantities and the title. Read as calendar days, this would overstate the employer's financial obligation for days without work.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e22", "e23"],
+          "proposedCorrection": "Replace 'per day' and 'daily' with 'per working day' in the title, action and quantities, citing the binding text p-62a424969c50b5880c737b80 (FR/NL: 'par jour ouvrable' / 'per werkdag').",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Same correction as the other review's QUANTITY finding: 'per working day' in the title, action and quantities, citing p-62a424969c50b5880c737b80 and the French sheet p-1eff2d88249700b155883a44.",
+          "resolutionEvidence": ["e24", "e25", "e26", "p-62a424969c50b5880c737b80"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39503ec3858501d21cafc093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c159ab0b42f9f54164fee580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eff2d88249700b155883a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da968be700c53621d3c56b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2885f53596d5e439543c582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3874b65e820b4486bed8247a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7cb1aed208936c2a13a36d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13894706699c67e8ae12d0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a1683fb97071a42659221f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a424969c50b5880c737b80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a91be3ac39eb5894fabed00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Allowances are per working day ('par jour ouvrable' / 'per werkdag'); English sheet's 'per day' recorded as a translation error. Review set to null."
+    },
+    {
+      "propositionId": "lk-e11cb0c4-2797-40af-99f6-90beb350cc67",
+      "inputSha256": "fe736d17f54db58dd91434c805a68c4950a5ef4fa79ced1ec78ee537ced22c37",
+      "outputSha256": "ca98e6011d2a7a5b1ea3173d98f3a0ded1bbdc29297afff3892fe2be9dba6977",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The authentic art. 54 (as replaced by agreement 96322 of 8 October 2009, in force 1 October 2009, and completed by art. 5 of agreement 181723, in force 1 July 2023, both archived) contains conditions the sheet and the proposition omit: (a) the authorisation request goes to the Joint Committee's chair through a signatory employers' organisation or directly by the company on a special form; (b) the compensatory rest of equal duration is granted either on a fixed day in the following week or, in blocks of 8 hours, as full days on a Monday; (c) workers serving clients on Saturday in companies that actually deliver on Saturday must receive at least the category II wage. Point (c) is a pay floor and point (b) a timing rule, both material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Cite the archived agreements pc124-cao-2009-10-08-working-time-amendment (art. 3) and pc124-cao-2023-06-26-working-time-organisation (art. 5) and add: the request procedure; compensatory rest granted on a fixed day in the following week or per 8 hours as full days on a Monday; and the minimum category II wage for Saturday client-service workers in companies that deliver on Saturday.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added from agreement 96322 art. 3 (replacing art. 54, in force 1 October 2009 per art. 4): the request goes to the chair of the Joint Committee through a signatory employers' organisation or directly by the undertaking on a special form (condition), and the compensatory rest is granted on a fixed day in the following week or, per 8 hours, as full days on a Monday (timing). Added from agreement 181723 art. 5 (in force 1 July 2023 per art. 8): the specific authorisation for delivery follows the same procedure and conditions, and Saturday client-service workers in undertakings that actually deliver on Saturday get at least the category II wage (condition, quantity).",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "p-185983b95ce1a685f9468f56",
+            "p-dcbce402e73e173f235012f8",
+            "p-7c3d1b2fc7316ae46e927bf6",
+            "p-05855a55006c11c994b3134c",
+            "p-d7e5b08b518595318aebcd1b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. 53 (six-day spreading) and art. 54 (Saturday rest derogation in building-materials trade) are independent provisions with different actors, triggers and procedures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Consider splitting art. 53 and art. 54 into separate propositions when correcting f1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split. Art. 54, as replaced in 2009 and completed in 2023, is already recorded atomically from the deposited agreements in lk-beeeaf8e-832c-4e0d-afe2-508c519f9396 and lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0, so an art. 54 successor would duplicate them; the graph requires a SPLIT original with at least two successors. Left open for a decision on retiring or splitting this sheet-summary record.",
+          "resolutionEvidence": ["e1", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The binding art. 54 has terms the sheets leave out. As replaced by 96322 from 1 October 2009, the compensatory rest of equal duration is granted either on a fixed day in the following week or, in blocks of 8 hours, as full days on a Monday. The authorisation request goes to the chairman of the joint committee on a special form, through a signatory employer organisation or directly by the company. Under 181723 art. 5, workers serving clients on Saturday in companies that actually deliver on Saturday must receive at least the category II wage. The condition states only 'compensatory rest equal to the hours worked', so the employer's timing and wage obligations are missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Cite pc124-cao-2009-10-08-working-time-amendment art. 3 and pc124-cao-2023-06-26-working-time-organisation art. 5. Add as conditions or timing: the compensatory rest is granted on a fixed day in the next week or, per 8-hour block, as full days on a Monday; authorisation is requested from the joint committee chairman on a special form; Saturday-delivery workers receive at least the category II wage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same additions as the other review's CONDITIONS finding: request procedure, compensatory-rest timing (fixed day next week or full Mondays per 8 hours) and the category II wage floor, cited from 96322 art. 3 and 181723 art. 5.",
+          "resolutionEvidence": [
+            "e10",
+            "e16",
+            "e17",
+            "e18",
+            "e21",
+            "e22",
+            "e23",
+            "p-185983b95ce1a685f9468f56",
+            "p-dcbce402e73e173f235012f8",
+            "p-05855a55006c11c994b3134c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa00ea582478f59b5bb5fa7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73ecbc01be3663b81e7fd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8862c65affe5fb580432f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd47dc5842fea1640a2a858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f7d8f191112eff5ba181e25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fca7f5044707bba726897207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0bf13452eb16c89cd3e5949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1ab71150f28394ffd07f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a46ff9373860dcfdb81ad11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4604d2ba07b787c57a92e171",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9459e97ce7756ff565bcf9ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcbce402e73e173f235012f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c3d1b2fc7316ae46e927bf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree declaring agreement 181723/CO/124 generally binding (the sheet gives R.D. 25/12/2023, B.O.G. 23/01/2024; not archived)"
+      ],
+      "notes": "Request procedure, compensatory-rest timing and category II wage floor added from 96322 art. 3 and 181723 art. 5; split declined because atomic deposited-text records already exist (lk-beeeaf8e, lk-8d11ab0d). Review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

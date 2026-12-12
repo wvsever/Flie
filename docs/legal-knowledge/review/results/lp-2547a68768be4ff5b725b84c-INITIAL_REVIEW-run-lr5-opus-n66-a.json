@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-2547a68768be4ff5b725b84c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n66-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "320e44162f346c581de11592874ac655832da6a5",
+  "startedAt": "2026-12-11T06:37:46Z",
+  "completedAt": "2026-12-11T06:41:11Z",
+  "assigned": [
+    "lk-1e726090-8493-47b8-870d-a33168998cd6",
+    "lk-33c9a0cc-fc6f-4abf-8b9c-419fcadb458a",
+    "lk-79fc0b3b-7e19-42d7-a796-c2e83bf202f4",
+    "lk-7a70ee11-dfd9-484f-9035-9d54d5ab9773",
+    "lk-816f1422-2226-4581-b106-cc291c5ab98b",
+    "lk-bce06d57-3c25-4e3b-969a-e6a5c016af1b",
+    "lk-d8af65ba-abd8-488a-a836-92173f22648a",
+    "lk-ea5cea5f-95d7-4333-8c60-11acd4743d89",
+    "lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5",
+    "lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e726090-8493-47b8-870d-a33168998cd6",
+      "inputSha256": "1c4cbebc7540a9c3c1c15c776c6bcf194357dfca148bc6855f722365cfe5c40c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0125dda8517bef7f5eef1e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a7969b3388c3f41a8071180",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c83819a373acc29f363b15a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree on designating staff representatives for the benefits regulation (art. 45, second paragraph) - not archived; the proposition already states this limit."
+      ],
+      "attestation": {
+        "propositionSha256": "1c4cbebc7540a9c3c1c15c776c6bcf194357dfca148bc6855f722365cfe5c40c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing workers is an employer under this federal provision; no sector carve-out applies.",
+        "blind": true
+      },
+      "notes": "Art. 45 read in the Archived Justel consolidation of the Act of 27 June 1969 (social-security-act-1969, updated to 2 July 2026); prohibition, >20-employee regulation requirement and the three exclusions (2014, 2018, 2019 insertions) are entailed by the text. No later amendment visible in the archive. Schema 1.1.0: no lifecycle/legalValidity or relationship fields; none needed."
+    },
+    {
+      "propositionId": "lk-33c9a0cc-fc6f-4abf-8b9c-419fcadb458a",
+      "inputSha256": "163bc43c7b2a9a0c84a6eed392c5a793de70563436a3a2efa1253ee917bedebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 22 as archived also contains (i) the paragraph inserted by the Programme Act of 30 May 2026, art. 135 (in force 1 July 2026): after a conviction under Social Penal Code art. 107/1/1 the withdrawn benefit is collected under this Act, and (ii) RSZ's power to have corrections of incorrect or incomplete declarations drawn up ex officio and the King's power to set the prior procedure and costs. The proposition cites only the power to draw up a missing declaration (e3). Not material to the ex officio assessment itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the corrections power (fifth paragraph) and, as context, the 1 July 2026 collection paragraph on Social Penal Code art. 107/1/1; the power to draw up declarations is an additional power, not a condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-130787ec50606974ba1ea198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0f8b548ac55bd3d30918ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d97cb2941bb2f5199c4cefb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decrees on the prior procedure and costs (art. 22) - not archived; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "163bc43c7b2a9a0c84a6eed392c5a793de70563436a3a2efa1253ee917bedebe",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing workers is an employer under this federal provision; no sector carve-out applies.",
+        "blind": true
+      },
+      "notes": "Art. 22 read in the Archived Justel consolidation of the Act of 27 June 1969 (social-security-act-1969, updated to 2 July 2026), with arts. 21bis and 22bis; Programme Act of 30 May 2026 (programme-act-2026-05-30-justel) art. 135-136 checked for the newest paragraph. Core claim is entailed; one minor completeness note."
+    },
+    {
+      "propositionId": "lk-79fc0b3b-7e19-42d7-a796-c2e83bf202f4",
+      "inputSha256": "b4c9c97a1f62669004fbe5fe33bb5b2f532bea32e395a34fe346e4d9f7ac1e36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f003f96fa06c91b4fe3b5af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94c773726fb1dd9089ace6a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac115d41304d1968188dac31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6adec1885760e98bef09eee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efcd15cb98867f58d736e70e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cd7f9297992b866c9fef022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6b3771e06703926feb5c48b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-439bc5a4d1330db3b847801d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4411f702b33e46aecdc7e7e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621b43109fb78ab91e91603b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e1f8f4f0c2455479839cf89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf06b95c45c28833e9e9114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f773a032c2b6193c2246fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d97319f38c895d12f3f6b4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c440f3ae2b53e1013b0f8a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a49e10e02db9d0186b9bbc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cadc4fa3dfa0aa4d45863fcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dca19d3f9c02c42c6481a61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b42050dde83407abf7153e9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5af8cbf5fe5f587f85776a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac63d4f62a29795a565d8661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217c0c2abc24bb1c5ac28da2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45f710d83e218e3dd6ed5be6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77abb1497df4747c36be76a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5981529c13b260b829cf4b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b32e55337e0d5bc673244098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9f63e75bb62e812f2cec5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e9fb3204eae90b121b252",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 5 November 2002 (Dimona) arts. 4-6 were not reopened for this review; the offence is defined by reference to them."
+      ],
+      "attestation": {
+        "propositionSha256": "b4c9c97a1f62669004fbe5fe33bb5b2f532bea32e395a34fe346e4d9f7ac1e36",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The offence targets a worker of an employer without Dimona; it applies to the workers of any Belgian construction company and Flie must not imply that check-in proves a Dimona.",
+        "blind": true
+      },
+      "notes": "Art. 183/1 read in the Justel consolidated Social Penal Code (social-penal-code-2010, amendments published to 1 June 2026, PDF of 10 September 2026); Act of 16 March 2026 arts. 45 and 64 read in the Justel copy and both Gazette language versions; Criminal Code introduction Acts arts. 38 and 119 give 1 September 2026. Ordinary commencement of art. 45, 2deg (published 1 April 2026) gives 11 April 2026; art. 45, 1deg follows the Criminal Code date. Conditions are cumulative ('en voor zover' with two dashes), exceptions alternative; both correctly modelled. Parliamentary documents are labelled as not law. Level 3 since 1 July 2024 (Act of 15 May 2024, art. 96)."
+    },
+    {
+      "propositionId": "lk-7a70ee11-dfd9-484f-9035-9d54d5ab9773",
+      "inputSha256": "f8948de0ed28f1a0f32cdf21148b137ada7b363d84faaca6cba505684535db7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1054aae2b4bd744528831223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b8f344c111a64a9a6ecb2cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e81f81115e09f3881c22896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57b0d4d4157162c0c3cbbb24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 7 October 2022 (partial transposition of Directive 2019/1152) on mandatory training - not reopened; the offence refers to it."
+      ],
+      "attestation": {
+        "propositionSha256": "f8948de0ed28f1a0f32cdf21148b137ada7b363d84faaca6cba505684535db7a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing workers is an employer under this federal provision; no sector carve-out applies.",
+        "blind": true
+      },
+      "notes": "Art. 171/6 §§ 1-2 read in the Justel consolidated Social Penal Code (social-penal-code-2010, amendments published to 1 June 2026, PDF of 10 September 2026). Level 3 for not offering mandatory training free of charge, level 2 for providing it outside working hours without showing impossibility or for not counting it as working time; multiplication per worker in both paragraphs. Insertion date 10 November 2022 from the footnote. The level-2 offences are recorded as 'conditions'; acceptable as one article, not worth a split."
+    },
+    {
+      "propositionId": "lk-816f1422-2226-4581-b106-cc291c5ab98b",
+      "inputSha256": "c3ed73acdcb8c9423d90e8c5dd5a346272fb5ecfc15a0dda9ccf25d4f98bf2c3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-95ae83724ad7d7243f275b1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0d297c1dd06f51a184825ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8b14b157371f09d0516f504",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "CAO no. 43 minimum monthly income and the current indexed minimum amount - not archived here; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "c3ed73acdcb8c9423d90e8c5dd5a346272fb5ecfc15a0dda9ccf25d4f98bf2c3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing workers is an employer under this federal provision; no sector carve-out applies.",
+        "blind": true
+      },
+      "notes": "Art. 22quater read in the Archived Justel consolidation of the Act of 27 June 1969 (social-security-act-1969, updated to 2 July 2026): trigger by a social controller, inspector or judicial police officer, flat solidarity contribution of three times basic contributions on the CAO 43 minimum income, minimum EUR 2,500 indexed to September 2008 (111.15), proportional reduction on proof of actual work, deduction of declared contributions, charge to the quarter of the finding. Entailed and complete for Flie's purpose."
+    },
+    {
+      "propositionId": "lk-bce06d57-3c25-4e3b-969a-e6a5c016af1b",
+      "inputSha256": "b5889a1a7a7d28e2f472844769a1472e7adb519e473959f3bce5dab5f8d2a441",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 28 § 3 limits the King's exemption/reduction power: no exemption or reduction for an employer in one of the situations of art. 38, § 3octies, first paragraph, of the Act of 29 June 1981. The condition omits this restriction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add: exemption or reduction is excluded where the employer is in a situation described in art. 38, § 3octies, first paragraph, of the Act of 29 June 1981 (art. 28, § 3, first paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cec8c37407e9febb72c504eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce48f8bf9c2ce0e0b4b8a437",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f772e8f248f90b23f82edb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decree on the conditions of the surcharge, interest and fixed fee - not archived; stated as a limitation.",
+        "Act of 29 June 1981, art. 38, § 3octies - not reopened."
+      ],
+      "attestation": {
+        "propositionSha256": "b5889a1a7a7d28e2f472844769a1472e7adb519e473959f3bce5dab5f8d2a441",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing workers is an employer under this federal provision; no sector carve-out applies.",
+        "blind": true
+      },
+      "notes": "Art. 28 read in the Archived Justel consolidation of the Act of 27 June 1969 (social-security-act-1969, updated to 2 July 2026): 7% late-payment interest and surcharge capped at 10% (§ 1), fixed fee for late advances (§ 2), exemption/reduction and three-month appeal on pain of forfeiture (§ 3, 2015). Quantities correct ('mag niet meer bedragen dan' = up to). One minor omission."
+    },
+    {
+      "propositionId": "lk-d8af65ba-abd8-488a-a836-92173f22648a",
+      "inputSha256": "8d1dda76f26575b16446b545266abf51cde2eae67ff074b2aac52086143cdeef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dde65a1ad62c83b30afffae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be5f0ccb31b15b8d34897b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74e9e8b777383a4e838dd80f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8d1dda76f26575b16446b545266abf51cde2eae67ff074b2aac52086143cdeef",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing workers is an employer under this federal provision; no sector carve-out applies.",
+        "blind": true
+      },
+      "notes": "Art. 150 read in the Justel consolidated Social Penal Code (social-penal-code-2010, amendments published to 1 June 2026, PDF of 10 September 2026) with arts. 149 and 151: level 1 (administrative fine only), employer, incorrect or missing data to the National Employment Office on a worker on career break or reduced working time under the Recovery Act of 22 January 1985; per-worker multiplication. No amendment footnote. Entailed."
+    },
+    {
+      "propositionId": "lk-ea5cea5f-95d7-4333-8c60-11acd4743d89",
+      "inputSha256": "6f29f8c579d3b1f9a1402a77b0c852d12b6a054ac136771c9212149ee3d25291",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14a03fda7d9a74a4cb1b8277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63ce8e5dfff20fd10536aa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dfb05b9d6901aeac6ccbb7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Labour Act of 16 March 1971 and PC 124 sector agreements on working-time limits - outside this proposition; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "6f29f8c579d3b1f9a1402a77b0c852d12b6a054ac136771c9212149ee3d25291",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing workers is an employer under this federal provision; no sector carve-out applies.",
+        "blind": true
+      },
+      "notes": "Art. 138 read in the Justel consolidated Social Penal Code (social-penal-code-2010, amendments published to 1 June 2026, PDF of 10 September 2026): level 2 for the three alternative offences (exceeding 8h/40h or a shorter statutory/generally binding CAO limit; exceeding a derogation's maximum; not granting compensatory rest), per-worker multiplication. The 2022 amendment is a deletion of words ('[1 ...]1'); not material. The Act of 18 May 2026 does not touch art. 138. Flie relevance correctly warns, never blocks."
+    },
+    {
+      "propositionId": "lk-ed1a7b40-1029-4e8b-ab91-8960e6f431c5",
+      "inputSha256": "834bc2e04aabf1d8292a86bbaed59efc1dbbf6d0abbddec98c17c063bb444212",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The level-2 sanction scale quoted from art. 101 is the wording substituted by the Act of 16 March 2026, art. 21, in force 1 September 2026 (footnote (1) of p-a82d57cfa4ba78d7371d4f6a; Act text read in social-criminal-law-amendment-act-2026-03-16). Offences committed before 1 September 2026 fall under the version of the Act of 15 May 2024, which is not archived. The quantity gives no date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "State that the art. 101 amounts and penalties apply from 1 September 2026 (Act of 16 March 2026, art. 21) and that the earlier version was not checked.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty although the cited royal decree no. 213, art. 3, second paragraph (e10's passage) lists the permitted cases (Sunday work allowed by art. 12 of the Labour Act; customer service at building-material dealers), and art. 4 sets the compensatory-rest period at six weeks after the day worked, which the action calls 'the prescribed period'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Record the two art. 3 exceptions and the six-week compensatory-rest period of art. 4, subject to the same scope question (Q-3da59691-e5ff-4e56-b801-127687fc2bef).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4655a331c9706d5497f381e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f3cf7a65a691c3402f999da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23188aa46b3355190fdeb038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9274340d5d4490480358f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annual royal decrees fixing PC 124 rest-day dates after 2000 were not reopened for this review; the scope question is recorded in Q-3da59691-e5ff-4e56-b801-127687fc2bef."
+      ],
+      "attestation": {
+        "propositionSha256": "834bc2e04aabf1d8292a86bbaed59efc1dbbf6d0abbddec98c17c063bb444212",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article applies to employers within royal decree no. 213 (PC 124 construction undertakings), the core audience; whether it covers post-2000 rest days is an open question for the company's advisor.",
+        "blind": true
+      },
+      "notes": "Art. 156 read in the Justel consolidated Social Penal Code (social-penal-code-2010, amendments published to 1 June 2026, PDF of 10 September 2026); royal decree no. 213 arts. 2-4 read. The scope ambiguity (arts. 3-4 refer only to art. 2, second paragraph dates) is stated as unsettled, matches open question Q-3da59691-e5ff-4e56-b801-127687fc2bef (literal vs purposive reading, owner = company advisor, warning only, no default value needed) and does not invent a default. Two minor edits suggested; the proposition could also link the Q- entry."
+    },
+    {
+      "propositionId": "lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33",
+      "inputSha256": "7503f103ed6592380372ad18d0907c32c72f5c554f21aea2a11f07675aa5d230",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfd51b3244a2340e25fa920d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb8d0a8245be14c27905fe4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf8dce8d3ca3b65ff3993dc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d09310e450ba4290581a0568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c41570ac6046f041091d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b78460adf13790589b5532",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a0e00693e5bd052c361646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe38a8be61fbd4d86700f45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6491765f99fa656867a79d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdfc74aed8a9ef8bb04e6e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67d14e3c31b3838ca624d8df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22000d71dc37426c25c9a543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a37c3ad6bc7fee83cbf3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1553893e052bafe2ceb0a38a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ef6258063525e675a39eb8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92b8b930523e52df4f1b5468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-210297ba3d8d164ce2471116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6bb4307c7c4ecf0a7782f2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de7349e7f22560d539a160b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree (if any) setting the entry into force of Code of Economic Law art. XII.25, § 5, third paragraph, after the saved consolidations - not established; stated as a limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "7503f103ed6592380372ad18d0907c32c72f5c554f21aea2a11f07675aa5d230",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing workers is an employer under this federal provision; no sector carve-out applies.",
+        "blind": true
+      },
+      "notes": "Art. 201 §§ 1-3 read in the Justel consolidated Social Penal Code (social-penal-code-2010, amendments published to 1 June 2026, PDF of 10 September 2026); Act of 18 May 2026 arts. 11-13 confirm art. 12 changes § 1, 1deg only, in force 1 June 2026; Act of 15 January 2018 arts. 23-24 and Code of Economic Law art. XII.25 § 5 confirm item 12 deg (new wording) is not in force. Level 1, employer, list of § 2 items entailed. Recording a list item (1deg/1, 14deg) and a § 1 note under 'conditions' is a modelling choice, not an error."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "exit 0; 6240 propositions, no error and no warning for the 10 assigned IDs"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "exit 0; 6240 records, 162 edges, 0 errors, 4 warnings (none for the assigned IDs)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-e50847e7-af5c-4a78-a322-36c3079f3d7c",
+  "kind": "financial",
+  "title": "PC 124 travel-cost scale B (other means of transport) from 1 February 2026: weekly travel-cost refund by actual total daily distance",
+  "actor": {
+    "text": "PC 124 employer of manual workers who travel by means other than train (scale B).",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Scale B column 2 gives the weekly travel-cost refund (terugbetaling reiskosten, bedrag per week) according to the actual total distance travelled per day in km (column 1).",
+    "evidenceIds": ["e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Scale valid from 1 February 2026.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Weekly refund examples: 1 km EUR 7.15; 2 km EUR 14.30; 30 km EUR 28.50; 80 km EUR 56.00; 110 km EUR 69.00; 160 km EUR 94.00; 190 km EUR 107.00; 230 km EUR 126.00; 280 km EUR 151.00; 310 km EUR 154.00; the last row, 350 km, is also EUR 154.00.",
+      "evidenceIds": ["e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-fc08fc50331fdc1912458ccf324efcfe (9 passages, all read; evidence e15 is from the context passage p-d73a53c72605d38cbb7a640e, last page). The source is a copy published by a signatory union (ABVV Algemene Centrale), authority SECONDARY; the underlying deposit and any royal decree making the scales binding are not in this source. The source page states the scales are issued under the PC 124 travel CAO of 30 September 2019 (made generally binding by the royal decree of 6 September 2020, Gazette of 7 October 2020, archived as source pc124-travel-cao-2019-binding-2020-09-06); conditions for entitlement (who receives which allowance, driver categories, 10 km rules, mode of transport) are in that CAO, not in the table.",
+    "Table geometry checked against pdftotext -layout output: columns are (1) actual total distance per day in km, (2) weekly travel-cost refund, (3) mobility allowance passenger, (4) driver alone, (5) driver of personnel, the last three per day. The column header in column 1 says total actual daily distance (\"totale afstand per dag\"), unlike scale A. The refund reaches EUR 154.00 at 284 km and stays at that amount up to the last row, 350 km (rows 284-350 checked, including context passage p-ec913d022a68deec6a3f4a41, which is not cited).",
+    "Amounts valid from 1 February 2026 in a secondary-source copy; later indexation not verified. Flie computes no pay. No executable rule; empty collections do not imply absence."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Nieuw barema geldig vanaf 1 februari 2026"
+    },
+    {
+      "id": "e2",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Barema B - Arbeiders die zich met andere vervoermiddelen verplaatsen"
+    },
+    {
+      "id": "e3",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "totale afstand per dag in km bedrag per week montant par jour/ bedrag per dag"
+    },
+    {
+      "id": "e4",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "déplacement/ terugbetaling chauffeur seul/ chauffeur chauffeur de personnel/"
+    },
+    {
+      "id": "e5",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1,0000 7,1500"
+    },
+    {
+      "id": "e6",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2,0000 14,3000"
+    },
+    {
+      "id": "e7",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-82bf36008540b385a5f796e3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "30,0000 28,5000"
+    },
+    {
+      "id": "e8",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-48f594680d0669478015a577",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "80,0000 56,0000"
+    },
+    {
+      "id": "e9",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-f3e75c22e84083708091b13a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "110,0000 69,0000"
+    },
+    {
+      "id": "e10",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-673198e057bcd65bd5d3cbc9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "160,0000 94,0000"
+    },
+    {
+      "id": "e11",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-793f29a23ca0b6beb7460cdb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "190,0000 107,0000"
+    },
+    {
+      "id": "e12",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-a97418fae241b67ae94f16ab",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "230,0000 126,0000"
+    },
+    {
+      "id": "e13",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-97c45b44e5d9cad22459afb5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "280,0000 151,0000"
+    },
+    {
+      "id": "e14",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-b021eeb544e287aacd4e1067",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "310,0000 154,0000"
+    },
+    {
+      "id": "e15",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-d73a53c72605d38cbb7a640e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "350,00 154,0000"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "37ad21bbd095a07f2e1dacf854023eeba0624e83ebb5423ded956ff34b8e9561",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the amounts match the PC 124 travel-cost table valid from 1 February 2026; the table is a union copy, not the binding instrument, and later indexation is not covered."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
+    }
+  ]
+}

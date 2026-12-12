@@ -2,263 +2,297 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-12671c05310c4f3756ebc4d7`
+Batch identity: `rb-2c1b9b096240ce18b391e968`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Contracts, liability insurance, public procurement and contractor recognition.
 
-## rq-9d22e1424d431d7fc9f96e6a26bde5d4
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [enterprise-number-royal-decree-2003-06-24](../generated/sources/enterprise-number-royal-decree-2003-06-24.md)
-- Archived SHA-256: `104d711954d9599ec645bfe90d7fedd1957c4ec23994b70e4b88a42b53c31be6`
+## rq-2b7437ab378f812c494891bf4ca85c31
+
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ec9b0a4d220beb68c25e47fc`
+- `p-59549ea35ddff5e0995298ac`
+- `p-14a31fe16054c4657659c3b3`
+- `p-9e7f5fd77a3a7ece6c2116d1`
+- `p-d8aae7a44433b0d05b76ef4d`
+- `p-e2b3174b19e34113130a0f0b`
+- `p-a3acff95f0332cb00f994e93`
+- `p-1e5723c5b939553cbe2d7e4f`
+- `p-db7cd8b62f3512da5c092511`
+- `p-1f52270a3ea29a93b53790dc`
+- `p-cf659ab8bcd13ad10794049e`
+- `p-85959a37585708247241c04e`
+- `p-bee841b57977a4b36894f000`
+- `p-8122f250b7c1b09e1238e225`
+- `p-b19a2add2a99c77639186842`
+- `p-a4ad30d01cb48b09d3493676`
+- `p-05d8c829e9290cf5b9594774`
+- `p-e0e6879e7079df008748b822`
+- `p-5137601197067d31225ea775`
+- `p-9597aa04ec2cf0f59afdbcb6`
+- `p-aed7086fec6f4a3646705ed0`
 
-## rq-a339671dba64e4dec0a9cb9ccd84ed71
+## rq-064c9ee04cd4d6148ef1a9cf19f22242
 
-- Source: [eu-regulation-2020-683](../generated/sources/eu-regulation-2020-683.md)
-- Archived SHA-256: `c2dd7bead605f398e4ed124516a70fb62b45d0729f6758820a739371a2ec8989`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 57
+- Passages: 20; candidate signals: 78
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a30738698c4835ecc477d1bf`
-- `p-bfab84a40a03285398063e68`
-- `p-092ca912e060aca796d23aad`
-- `p-7e7dee9785c8caf228c463cc`
-- `p-f19b3ece91b7f7ccf79158af`
-- `p-0274aac89fae5e7b6a603c9d`
-- `p-6c3c7a12f211f0ca0dd1d5af`
-- `p-241876c9cf89e3aff3138310`
-- `p-ccbdd1ab6f70a86844fbf0d8`
-- `p-a6994e9106a424a6f806a14b`
-- `p-30e01d16480b6ea2aaacdba7`
-- `p-afa3e3693d82f91459431fc8`
-- `p-e4df026d4384027e9de809c5`
-- `p-18d7a5f42a9e586ba995ebbb`
-- `p-88028b7d057deb9582ab9801`
-- `p-e9fe34b1edc45688a0f3a1bf`
-- `p-5af2f60548cf50621bad1f4e`
-- `p-12f6578c3a2315b04f853d93`
-- `p-9121a2bd766207b66f92f65a`
-- `p-cc8589b1cfb213ddefdea9ae`
+- `p-59e4bc9ea01839efa611a6c2`
+- `p-292950b6f91e0a4ce60a5e7d`
+- `p-408a2115709d8832aecb3210`
+- `p-9e3c6add11779a780a5daded`
+- `p-19f3f6fe0c2ccca62234416a`
+- `p-4a107b53078fd8ccf80a411e`
+- `p-1d6972401d357a000004fc3f`
+- `p-b8d00bb785363e3cfaffbe1c`
+- `p-1eba7a8f4c67539d13ecf396`
+- `p-f530f270fbf81ae28f257e3b`
+- `p-ed11c6902ce042ba2c0d6c31`
+- `p-eea07a64ccfdf21cc939d4c4`
+- `p-348457b1421bd38e22826c69`
+- `p-1dbffbdfc1333a984017f492`
+- `p-50392c8050aabc7d4f200eca`
+- `p-04029b4c89b25053188d2bc8`
+- `p-2f6f4c5ce6eb5d50bf97e7af`
+- `p-4c7ce9aa16414e308bea8a08`
+- `p-0d55921510b24092c1ec6c5f`
+- `p-ae9963dc25ec4ceaafb76b5f`
 
-## rq-2c5d4c474e84875a10436a8a0ce9cbf1
+## rq-33e006e6286355b50aea573ba0662148
 
-- Source: [eu-regulation-2020-683](../generated/sources/eu-regulation-2020-683.md)
-- Archived SHA-256: `c2dd7bead605f398e4ed124516a70fb62b45d0729f6758820a739371a2ec8989`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 57
+- Passages: 20; candidate signals: 127
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0dbc0e2b69a27c3a82d150e3`
-- `p-4486b9a56a0e2a76d0bfed3f`
-- `p-8bf7edb567303d6cc3f676b5`
-- `p-fb9b3418d3bf06cfb5222085`
-- `p-ab35762b309e877fb6176df8`
-- `p-981ee8226a584f1dc7157a15`
-- `p-620524528ce87ee5d8c089e6`
-- `p-ac45dbf9a18f481af450ff5e`
-- `p-642499023c1bc7534a2dcebe`
-- `p-f8345c74bce9d9863b01df0f`
-- `p-7f7ab3ba2d9a05a5c3773959`
-- `p-ae7c268a7891eb9a53a05aad`
-- `p-f66ad63f3f43231f1ea806ae`
-- `p-ba1bbabaf6831a549b66093a`
-- `p-f49a525d49e6199571513e91`
-- `p-6bf1e56b420466ba240e7ffa`
-- `p-372921ee838f3c20158782bb`
-- `p-8f14e39f26328f78c4701f7a`
-- `p-ebac9a748c94e11c740b5b8d`
-- `p-3da2caf10c6caa62ae546958`
+- `p-fb1e5f8d373f209d9de849c9`
+- `p-e903f98e4d510d7d6f5c74cb`
+- `p-d256b5263cdfb52f8c18332f`
+- `p-dd78caba10c1e5f1d5a1cf83`
+- `p-81b6199af5804d82a08d011d`
+- `p-472be77499ff113dbce90a5b`
+- `p-3be9a84d584dd431ea9b369a`
+- `p-6fd6a2fa85fc364424261d05`
+- `p-28c84b464760ace47fc2bf4b`
+- `p-4583f4f06fd8dc6123528c69`
+- `p-4dd76f9e3e53626448bab247`
+- `p-5954a433186b171c42d47b17`
+- `p-e03394a6059de2551039b143`
+- `p-0e0873fd3d231bc94fa9fc5c`
+- `p-4a9bf162f8e4f15afa566ff8`
+- `p-b257a76b54bffba4f995e067`
+- `p-fc999ae786fa5d4e00f4f279`
+- `p-d24635ad880bc6d80ed92414`
+- `p-defbcad023639bd9fb325ba1`
+- `p-a66d80c24d9355db9e624c36`
 
-## rq-56ef8fe4b7f5cacf9de02d52f450b3e5
+## rq-24da556d7282318174c7155c827009eb
 
-- Source: [eu-regulation-2020-683](../generated/sources/eu-regulation-2020-683.md)
-- Archived SHA-256: `c2dd7bead605f398e4ed124516a70fb62b45d0729f6758820a739371a2ec8989`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 8
+- Passages: 20; candidate signals: 89
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-80e5f429d1e5c7f50bbf2890`
-- `p-0eef4598c59b27c9190af998`
+- `p-33e488f6fb2178dac41cc721`
+- `p-9c531ea123faca8bbdc916cf`
+- `p-ba7c690b212e33b385d8c087`
+- `p-f848f682942330fe5e6d8c60`
+- `p-9de9c24d49cb123353b40a2a`
+- `p-dc1cf0ab77d7e127f4ed7f70`
+- `p-3e14b005517b531e3b7ebcbc`
+- `p-f5d255005db583c009f066f3`
+- `p-338b93fd82134c3b8eb30872`
+- `p-f111bf6e2a228993353534fe`
+- `p-1a15123d0fa6d103d0188011`
+- `p-5a1f8bc23c4d69a3cfcdfef3`
+- `p-68257ec5c458764649ee4beb`
+- `p-f4d9b0265f0d6c8e718f4229`
+- `p-7853d84fbf13e5cbbc34d06a`
+- `p-754b06d772a11d516c5504f2`
+- `p-56e21e2127e22ed8341fd425`
+- `p-d9530761b156a2f24d8f3c50`
+- `p-a7c281267752e968cc9014c2`
+- `p-6d2912448ade52f202d09187`
 
-## rq-bc6d608c8b97e97cc2c831b994bd7045
+## rq-923063ad25bb175b4b0895c8f34a6929
 
-- Source: [eu-regulation-2025-1706](../generated/sources/eu-regulation-2025-1706.md)
-- Archived SHA-256: `52ae4264729040a390d02e5a32f2f7e089ac8663d4acf4d7cb0a952e5f415d1f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 85
+- Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-96655508a441969a15309b9b`
-- `p-761d07af408d6933e16457f6`
-- `p-f6acc0d7ea83de3f58a9065b`
-- `p-c113e3208d5971c9b378a31a`
-- `p-d30f24edfa03f7a3c8970f9b`
-- `p-0f579bac43105829366920bb`
-- `p-32f094fc7913bedaa22baebe`
-- `p-d56b1df42219b23086a95ce6`
-- `p-0118b5643e33ea872fc690c8`
-- `p-43914fb598d64c3252d74208`
-- `p-e836c1b9122cf4b70bea17f6`
-- `p-fa3348f010718454578b65f6`
-- `p-43f97b23aee23dab1ba2a639`
-- `p-c7a14107e3e3660220222648`
-- `p-56e82514762c0b127c62bdc2`
-- `p-e8880aff7f5e748ef9f314ac`
-- `p-91e5416f3d64831f372e6934`
-- `p-244db408b1d713ea0a1941f4`
-- `p-63f1c847b4f3785c9146f167`
-- `p-29dbd5d0289a8868a6a75a7b`
+- `p-1141446bfef84e5d6d8044ef`
+- `p-aa3151bd442d2010cf350b3c`
+- `p-75716758f7b81113a6c842ef`
+- `p-d8f5ba5e31b00a4cd86b1ea2`
+- `p-a69f02e1e24dda4b90978f25`
+- `p-271316e606f0a1824a5cfb82`
+- `p-1dae345fd73a7239bdf6c83a`
+- `p-f17af6dc060f2a3fee5441a9`
+- `p-0b0a0be552ee51e2de12f880`
+- `p-ad49f4f255b0f24b7e1b5f56`
+- `p-c6fd48ebf38fc2c2dcf01323`
+- `p-e7e27099a3c8f733ddb49176`
+- `p-9a6c59c40a8da66295db37a6`
+- `p-86ad16f3863bcebd01b7b38d`
+- `p-c2d647db0b55ff806802f2fc`
+- `p-c8b4dd2f42a86befd003b02a`
+- `p-95015b21d5921b3fc0cc4322`
+- `p-5d8a0dde807cbdc1b3ec888f`
+- `p-4667f563e83883eb108eccc6`
+- `p-a60dce99b3ae302423eef7ac`
 
-## rq-bb7f76d47dc8dfd52d14a0af1eca277a
+## rq-c00a23e705cc7432ca8911ab11692d1a
 
-- Source: [eu-regulation-2025-1706](../generated/sources/eu-regulation-2025-1706.md)
-- Archived SHA-256: `52ae4264729040a390d02e5a32f2f7e089ac8663d4acf4d7cb0a952e5f415d1f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 83
+- Passages: 20; candidate signals: 46
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c8fb8569528f37225c380ada`
-- `p-8b477f45cf39b2ac05735edb`
-- `p-86f55a4c929f88fd1abd1e43`
-- `p-ccf8b0994abb5989172a5068`
-- `p-c178861aaa1260e6d0c0f366`
-- `p-585ba3d93afe27ea659bf06d`
-- `p-7896fa869f8248a44fb24a42`
-- `p-aa130ba012e22970ee356071`
-- `p-05b5fba0d37ef064cd953a95`
-- `p-306d0a96ec2577ba6ae12abb`
-- `p-3be43d6cf804f950552ee77d`
-- `p-2fd8e804a539cde064b42b7e`
-- `p-cb6f209b86f0f85689cba630`
-- `p-dd0190d00461795e911787b1`
-- `p-e5a7ba594b49a8e9d85b389a`
-- `p-1f7e0d27fb2f85b0b3378fa7`
-- `p-8993e42705fb9b4a33e07730`
-- `p-2e8d29b2bcc36bc090d1c370`
-- `p-c171ac252782003b0c041068`
-- `p-c0857c64773527878ba36bda`
+- `p-94ad61c2b3a74e6d6d9078a6`
+- `p-e753699ffbd600753dbdf35c`
+- `p-97d0205754fceca454a31eb8`
+- `p-888387d7819be90a17ae87a2`
+- `p-064b8725ac4ecd9013e6f4fe`
+- `p-9477558dbe5716006c4a564a`
+- `p-eba0b98d6f0cdcfbabbcfa62`
+- `p-1ba822213b965fa1b79404eb`
+- `p-42fcb09afde1aed5556482d9`
+- `p-8d0144fdcfa308797a8d2d50`
+- `p-65cf0f5ac2047a26cdec7d1e`
+- `p-2ef7d91d660b3ea1505f2f0f`
+- `p-2b6255404031deca5b7df503`
+- `p-24a11f2455e482ee3b284a25`
+- `p-b8c23ee3abc2b93e5afdffc2`
+- `p-9ae6e0bee10786a8d01d9932`
+- `p-f24a33c6e496671addb0b413`
+- `p-935d0d2b6f6af6fc95580a6f`
+- `p-36ff84b715fcfca9ef9c0e0e`
+- `p-3d63a14487f5376e97686139`
 
-## rq-f75fd96fc97aa1faabdd7a9c1f325bcd
+## rq-a9fa23e21262db0543f68ea825cc41a8
 
-- Source: [eu-regulation-2025-1706](../generated/sources/eu-regulation-2025-1706.md)
-- Archived SHA-256: `52ae4264729040a390d02e5a32f2f7e089ac8663d4acf4d7cb0a952e5f415d1f`
+- Source: [civil-code-1804-contracts-part](../generated/sources/civil-code-1804-contracts-part.md)
+- Archived SHA-256: `010549e533abe15591087ea646d0e21b266db714d3d1885dc040643dde9a288d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 68
+- Passages: 8; candidate signals: 17
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-29752517099d2e9b0af00010`
-- `p-c46cd955ee547082b8caeb6c`
-- `p-273a6ad072965fca0cccd6f4`
-- `p-426308c5edefe2c2204641df`
-- `p-f39b3c59c365c43855195e11`
-- `p-c97ae4e2b9e3dab2e28eb078`
-- `p-0d6e376a264a01eea04bb87a`
-- `p-0afbada840b60713cb65b84f`
-- `p-bd4f92e956ec7ccd4c6c13c9`
-- `p-79624fc9755bc24530d95b8a`
-- `p-c1a16790a6579d9c4d05bf9b`
-- `p-d20a7b8e490bd24f182f2afb`
-- `p-f4ecc7dbff5471ba9ea83ec3`
-- `p-e42479df1ea92a65467cd8eb`
-- `p-721fe8c50228128b1a857ab4`
-- `p-29defa043ad4cac8a466d988`
-- `p-c6da5c49ba3f21d577cd747a`
-- `p-f3d1b73d23193c410c3cb638`
-- `p-da74634c568796d2c9834efb`
-- `p-6571a97113223b0ec13e56f0`
+- `p-3ce52cfa88ec9fcb1fa3fd6b`
+- `p-3504803e50078fe2b75ae469`
+- `p-30871851f1fab50fe1f04093`
+- `p-64563defa109e8c594a763c3`
+- `p-03e8ce4968609f1f97732393`
+- `p-eb955621e8c5eeb988b26332`
+- `p-3ee8c0b7afa11bf3cbee74e3`
+- `p-bef13df0b328d047760173da`
 
-## rq-3dc34cd6920de55b337130ee9e1c52da
+## rq-f337ceaaaffb7fab18194fb88a8305bc
 
-- Source: [eu-regulation-2025-1706](../generated/sources/eu-regulation-2025-1706.md)
-- Archived SHA-256: `52ae4264729040a390d02e5a32f2f7e089ac8663d4acf4d7cb0a952e5f415d1f`
+- Source: [civil-code-book-5-obligations-2022](../generated/sources/civil-code-book-5-obligations-2022.md)
+- Archived SHA-256: `b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 52
+- Passages: 20; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e0a438eb2968b07f82f0ee87`
-- `p-1e29be282f5fd9aef72ac63a`
-- `p-5a5ff5a3a88da0ab09299265`
-- `p-dcd1650cba470eced94c2f7f`
-- `p-d3fe60e804fbf05e8839c742`
-- `p-9b8b4596f7ca158b202999a3`
-- `p-f9f8a7bc806ff6880e03683d`
-- `p-49a98aa6bebb08990feb63c9`
-- `p-5fe0e1eae7290f9019d55046`
-- `p-58329d1603f52bc00ae7c0ce`
-- `p-cbed50ce7f9868e493bbf015`
-- `p-226df5bc8acf7872cc0664bb`
-- `p-4bc32650bdd2f20306b7f28b`
+- `p-37c0d7f1a9befb275cf15d28`
+- `p-865b9439c1c2416206e9c3d6`
+- `p-599d43db67c71399d9987159`
+- `p-fa4313109113cc6b4c0dfc01`
+- `p-91366592756776a31ef5f02b`
+- `p-9e8daef4a6c2f72484f2319b`
+- `p-a91a997c8cc8d7f821c35343`
+- `p-5026cb7213bf0aedf1b3e1ff`
+- `p-b70f1d5e89d68d977920540d`
+- `p-8f3ce72018a6dc3f7f5544dc`
+- `p-2a8704fc1e077ff699fa97be`
+- `p-75819794feebe2e10ae2c9ba`
+- `p-2a2485b5118e590ee53f490b`
+- `p-753d06adb16aea7ddc503d27`
+- `p-7b84c94db335c0f269f4b7f6`
+- `p-9a5fd81244bccb270415210c`
+- `p-4ead2da69f4ddc82e8e53825`
+- `p-083ece6d765e6bcf8470e6dd`
+- `p-4702cd185e492bc492fbcf3b`
+- `p-c54904fcea91df737f45431f`
 
-## rq-c78def2c0f34cdc7c7a2df64f38eeba1
+## rq-7beb1e43648eb0863f0f036b5d0731cf
 
-- Source: [eu-regulation-582-2011](../generated/sources/eu-regulation-582-2011.md)
-- Archived SHA-256: `de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22`
+- Source: [civil-code-book-5-obligations-2022](../generated/sources/civil-code-book-5-obligations-2022.md)
+- Archived SHA-256: `b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 94
+- Passages: 20; candidate signals: 53
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e95b9be6d7ec1ab6bf4d7374`
-- `p-8e84b9aad421fbb5cdcc6ecb`
-- `p-caa86ff521e4d8955def6cc3`
-- `p-ab09bc301957dcd68ef37177`
-- `p-d1a022bd4fec733aae1481b9`
-- `p-eddcf9053180014a814040cb`
-- `p-432b996960997b02162ab118`
-- `p-59d292d7193220573ae5fdfa`
-- `p-222757885fee6ba2c342217d`
-- `p-7a2ecf5b65944312896f7a48`
-- `p-bb60b265589c89c90e0b4efe`
-- `p-9432c70f6520d98ffd05b3c1`
-- `p-7b1dd602246fc00d4abf3a65`
-- `p-bbc6abe48e8f70aa9840acdc`
-- `p-e75514bbec2e276aac8199d5`
-- `p-457113fe5d7c64f9ff933ba5`
-- `p-10f2b410d33fed1f2906a45b`
-- `p-c59b5a0bf35caec3a9d1e467`
-- `p-fcb7281defd4d028d46b8b9a`
-- `p-f3fd1616f4a155e7b538fda8`
+- `p-b7ac8a933fb80ce943ab6038`
+- `p-282a80266c082eef54edd9c4`
+- `p-fb5ea50a0560b37ce594635e`
+- `p-8888169269a1a5bc0d318539`
+- `p-ea22f8b1defac2e38000cd6b`
+- `p-1c0880233eb2ff8c9dd45c2a`
+- `p-72728d0e8223896f87a22158`
+- `p-89cd8eee66d8e67c2e4c631a`
+- `p-bccd2fee97f000bf05ac91b0`
+- `p-053c2d5997cd6ed8be36b88f`
+- `p-f6af1ca987dca0b4b04bc465`
+- `p-eeee1c325ba931d533b0d5cb`
+- `p-e8c3b237c160e582f8c32f17`
+- `p-7bd549d26cbb47506caeef00`
+- `p-e28f6fe0cce4a4628ec4d2c5`
+- `p-f93f03e2b7f45e7e466bf29f`
+- `p-e95bda19ccd47edbbe9998ba`
+- `p-70f891a83b44955bf235944d`
+- `p-e027067105da058f9c18a4b9`
+- `p-e2d1780ec51c0ce3994fd2cb`
 
-## rq-ebb6f69a400c9f33754a1a58008e1686
+## rq-71eb7a228ca3b3abb20ef5d13bae8ded
 
-- Source: [eu-regulation-582-2011](../generated/sources/eu-regulation-582-2011.md)
-- Archived SHA-256: `de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22`
+- Source: [civil-code-book-5-obligations-2022](../generated/sources/civil-code-book-5-obligations-2022.md)
+- Archived SHA-256: `b162b6dab5bfec088dd04872eebf8f99bd7ad661c0ed01cdb2fdae5c2f9aa7a1`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 95
+- Passages: 20; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-45e488a53c75f4091b2366bb`
-- `p-5b84c86385b370e97bc0babe`
-- `p-587319a7f10fd90042a0a297`
-- `p-04a9e5a341dd850f43d0bdec`
-- `p-97174a9d867153ca3d0b4a61`
-- `p-e2b973a903c0e3eb7b83ed5f`
-- `p-6bf65cda665932b80454f85e`
-- `p-8c020c7e6793e960073926b3`
-- `p-68135398423aedc93971977a`
-- `p-baffeb2c6feacd96b228a738`
-- `p-97300c6a6aee57d9031861cd`
-- `p-33ee10aca44fa1200e4acc43`
-- `p-9510e2e95ed25bdd0ebc44bc`
-- `p-c98bb8f720a326f583a1df3e`
-- `p-e333fa15f1e98f3e303e5f77`
-- `p-8fd2def1a41f39cb366ce696`
-- `p-1439fc98678285aff7e98158`
-- `p-e487d021168f3ba8ba1aca7f`
-- `p-5ad6147af771d5a4eca707b8`
-- `p-09865d3b25ed0e5ca4f36f7e`
+- `p-49a7de6e9f2c7b2bf739b7bf`
+- `p-9138c699517f9b41315601f4`
+- `p-9cd2369a9e2c11b8a16dc9f7`
+- `p-10135e04f4a17d79f7141ac8`
+- `p-d45b0f312956144e00408f4c`
+- `p-99caf14be8b20db4a6046236`
+- `p-a363bcc4029b32f87dca4eb9`
+- `p-dd7320c0a84c24f4d54b1fb8`
+- `p-4f349cf9a14f3104cbff9af9`
+- `p-8aa434b792483980d40020a4`
+- `p-474d78126ae5de3089b12eff`
+- `p-dfd1adfc0dc9d51576928e79`
+- `p-e3853c31101757b1556c639b`
+- `p-aecf6ebbb6eeb9b0317729f9`
+- `p-0650f0e96c46a6e958b5db9d`
+- `p-ae7afbfeacac821660ee80f8`
+- `p-fe0a258fb8377847f46716e6`
+- `p-33c760bada95f4d0315af578`
+- `p-3c2772edfe1a1a6ef6a97046`
+- `p-779b93a962820fcc0c038f08`

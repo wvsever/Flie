@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7",
+  "kind": "exception",
+  "title": "VLAREM II annex 1, classification list, rubrics 12.1 and 12.2 (version from 3 November 2026): mobile generating sets temporarily used to power tools, appliances and installations for actual building, demolition or road works and mobile emergency sets are not classified in rubric 12.1; emergency generators below 400 kVA running fewer than 100 operating hours per calendar year are not classified, but the operator records their operating hours; mobile transformers on a building site for actual building, demolition or road works are not classified in rubric 12.2",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-d5c6d60db8ebe82314cea22c",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Art. Rubriek 10 tot 15.6. (vanaf 2026-11-03)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-329b06dbff83aec5966ce0bf",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "12.1. | Elektriciteitsproductie niet in rubriek 20.1.5 en 20.1.6 bedoelde inrichtingen voor elektriciteitsproductie uitgezonderd de aspecten die betrekking hebben op de kernbrandstofcyclus: uitzonderingen: - elektriciteitsproductie op basis van zonne-energie is niet ingedeeld"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-329b06dbff83aec5966ce0bf",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "- verplaatsbare elektriciteitsproductiegroepen tijdelijk ingezet voor de elektrische voeding van werktuigen, toestellen en installaties gebruikt bij de uitvoering van de eigenlijke bouw-, sloop- of wegeniswerken en verplaatsbare elektrische noodgroepen zijn niet ingedeeld in rubriek 12.1."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-329b06dbff83aec5966ce0bf",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "- noodstroomgroepen met een elektrisch schijnbaar vermogen van minder dan 400 kVA die minder dan 100 bedrijfsuren per kalenderjaar in bedrijf zijn, zijn niet ingedeeld in deze rubriek. De exploitant van die installaties registreert de uren waarin ze in bedrijf zijn"
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-329b06dbff83aec5966ce0bf",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "opmerking: Voor noodstroomgroepen met minder dan 500 bedrijfsuren per kalenderjaar, moet het elektrisch (schijnbaar) vermogen maar voor 50 % in rekening worden gebracht voor het bepalen van het totaal elektrisch (schijnbaar) vermogen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-329b06dbff83aec5966ce0bf",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "12.2. | Transformatoren (gebruik van) met een individueel nominaal vermogen van: Uitzonderingen: Verplaatsbare transformatoren opgesteld op een bouwplaats voor de uitvoering van eigenlijke bouw, sloop- of wegenwerken zijn niet ingedeeld in rubriek 12.2."
+    }
+  ],
+  "actor": {
+    "text": "A contractor that uses mobile generating sets, emergency generators or mobile transformers on its building sites or at its yard.",
+    "evidenceIds": ["e3", "e4", "e6"]
+  },
+  "action": {
+    "text": "Treats mobile generating sets used temporarily for actual building, demolition or road works, mobile emergency sets and site transformers as not classified in rubrics 12.1 and 12.2, and records operating hours of small emergency generators it relies on to stay unclassified.",
+    "evidenceIds": ["e3", "e4", "e6"]
+  },
+  "conditions": [
+    {
+      "text": "Emergency generators below 400 kVA apparent power are unclassified only while they run fewer than 100 operating hours per calendar year; the operator records the hours they run.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "For emergency generators with fewer than 500 operating hours a year only 50 % of their apparent power counts towards the total.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Solar-based electricity production is not classified.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Mobile generating sets temporarily deployed for actual building, demolition or road works, and mobile emergency sets, are not classified in 12.1.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Mobile transformers set up on a building site for actual building, demolition or road works are not classified in 12.2.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Operating hours are counted per calendar year.",
+      "evidenceIds": ["e4", "e5"]
+    },
+    {
+      "text": "Rubric block in its version from 3 November 2026.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "400 kVA, 100 and 500 operating hours a year, 50 % counting.",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); the rubric block is headed 'Art. Rubriek 10 tot 15.6. (vanaf 2026-11-03)'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "The classification list (annex 1 to VLAREM II, 'BIJLAGE 1. INDELINGSLIJST') is extracted as table rows separated by '|' (rubric | description | class | remarks | coordinator | environmental management system | VLAREBO); the passage index mechanically labels these rows 'Art. 5.59.1.2 §3', which is an extraction artefact and not the legal locator. Empty cells and row breaks were read from the extraction and must be checked in the authentic annex.",
+    "Fixed generators at a yard are classified under 12.1.1 or 12.1.2 from 150 kVA or 150 kW (thresholds by area, read but not claimed). Mobile site transformers of 100 kVA or more remain subject to chapter 6.13 (lk-2198d7e2-fefb-47b6-977f-76acdd5f55b9); the combustion engine of a generator is dealt with separately in rubric 31.1 (lk-0c880dab-98e3-4a7c-b154-4a04db9b43ff). The extraction shows the 12.2 1° row as '...'.",
+    "Whether a classified installation of class 1 or 2 needs an environmental permit and one of class 3 a notification follows from the decree of 25 April 2014 and DABM, not from this passage; the class shown here is not by itself proof of permit status, and an existing permit may set other conditions.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: rubrics 12.1 and 12.2 of the classification list (version from 3 November 2026) were read and the exceptions for mobile generating sets and transformers used for building, demolition or road works are quoted exactly. It applies directly to a contractor's site equipment and yard."
+  }
+}

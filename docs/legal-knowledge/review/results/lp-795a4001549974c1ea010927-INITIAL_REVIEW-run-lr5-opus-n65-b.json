@@ -1,0 +1,668 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-795a4001549974c1ea010927",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n65-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "448c757daaef08eb0a0b97a2072fe940959a009b",
+  "startedAt": "2026-12-11T06:32:00Z",
+  "completedAt": "2026-12-11T06:36:43Z",
+  "assigned": [
+    "lk-04962908-1428-44b4-9c82-48a8430488b0",
+    "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+    "lk-39fb0d38-5c12-4477-b459-56f132054553",
+    "lk-4490edba-5311-43c4-850e-102a492b2f1f",
+    "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+    "lk-6d162466-df3d-4e21-9845-6769164a077a",
+    "lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7",
+    "lk-d9707a41-d4aa-412c-9b0f-8cbaafcf88f3",
+    "lk-e97c56f9-e876-40c1-8b41-72296f86874f",
+    "lk-f386f890-6de1-4aec-931c-1f300c10c705"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04962908-1428-44b4-9c82-48a8430488b0",
+      "inputSha256": "6f87f06160a7deb2013bf694c8ad790ff7760f3f23e4c634a078b1a329237e6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c568ebabe89c7b8a7b5118f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c094245ae73cb7cce723c8ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd6932a9b57f52753c0be8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree implementing the Public Holidays Act of 4 January 1974 that sets the underlying 15 December posting duty (not checked; the proposition states only the penal provision)"
+      ],
+      "attestation": {
+        "propositionSha256": "6f87f06160a7deb2013bf694c8ad790ff7760f3f23e4c634a078b1a329237e6b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 143 of the Social Penal Code applies to every employer bound by the Public Holidays Act of 4 January 1974, so to a Belgian construction employer, with item 1° or 2° depending on whether it must draw up work rules.",
+        "blind": true
+      },
+      "notes": "Art. 143 read in the archived Justel PDF with arts. 142 and 144. The level-1 sanction and the deletion of ', zijn aangestelde of lasthebber' in item 1° are confirmed by the archived Act of 15 May 2024 (subcontracting-act-2024-05-15), which amends art. 143 exactly so. Later archived acts amending the Code (19 December 2025: arts. 110/1, 115/1, 209 and the multiplier of criminal fines; 18 May 2026: arts. 153, 154, 157, 201) do not touch art. 143. Item 2° as a condition is acceptable as stated. No findings."
+    },
+    {
+      "propositionId": "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+      "inputSha256": "d55f5ba97851d8374b30ad3b6a5b0377866c717c66694feef8da1ddbc0719ccb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The Justel title block of the royal decree of 17 June 1994 (cited passage p-f0a15e222acb903a90c75d03) lists '20 uitvoeringbesluiten': designations of further branches are made by separate implementing decrees, not by amending art. 15. The limitation names only the unread decree of 14 October 2005, so 'the saved text designates no other sector' can read as more settled than it is.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15", "e16"],
+          "proposedCorrection": "State in the limitation that the Justel page lists 20 implementing decrees of the 1994 decree, none of which was read, so whether any designates construction (PC 124) under art. 4, § 2 remains unknown; keep the 14 October 2005 decree as one example.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1701321579b8bfee4dbd8c17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b766be45c2b4e56bcf23d7ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb6a4bd79e910ba3b9198a62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd17952e04340ed04357a556",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5403bf92584c83ca6c9cf84d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d65c8e787b0f079b1eb346d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-942f632877a9707e65ac6446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2de119f01bb711163968fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-654f9b3e6a3a0026546fc33d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77220fe918b34446d0e94e89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35007805349a4f5305501076",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fc41a9168dc14fd0401e571",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d078d7c829a9310731d57052",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0a15e222acb903a90c75d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df45a1f9217d7667eb4471e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 October 2005 on an attendance register in certain sectors (numac 2005012500)",
+        "The 20 implementing decrees of the royal decree of 17 June 1994 listed by Justel",
+        "Any royal decree designating sectors for the working-time register of art. 4, § 3 of royal decree No. 5"
+      ],
+      "attestation": {
+        "propositionSha256": "d55f5ba97851d8374b30ad3b6a5b0377866c717c66694feef8da1ddbc0719ccb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree No. 5 applies to private employers and workers (art. 1), so to a Belgian construction company; the attendance and working-time registers apply only in branches the King designates, which the proposition bounds as unsettled.",
+        "blind": true
+      },
+      "notes": "Art. 4 to 6bis read in the archived Justel text (update 11 July 2022; the 9 December 2026 copy is byte-identical, verified). Art. 15 of the 1994 attendance-register decree confirmed. One MINOR coverage point on the 1994 decree's implementing decrees."
+    },
+    {
+      "propositionId": "lk-39fb0d38-5c12-4477-b459-56f132054553",
+      "inputSha256": "2e6055f0a78abe730e17bdff9d6ae8684d1893ccf647e3824354fb6c8445d672",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'Flie should not ask about or record other employment of a worker' is not entailed by art. 174/1, which punishes forbidding work for other employers outside the schedule or treating the worker unfavourably for it; it says nothing about asking or recording. Stated as a consequence of the article it overreaches.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Reword as a product choice: 'Flie relevance (product inference): Flie offers no feature to forbid or penalise work for other employers; whether to record other employment is a data-minimisation choice, not set by this article.'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-979223ca757177a52820d1d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-257b04d0de4d21d197c9162a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814574f54593a52254b3c360",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 7 October 2022 partially transposing Directive (EU) 2019/1152 (the cases in which a prohibition is allowed by law)"
+      ],
+      "attestation": {
+        "propositionSha256": "2e6055f0a78abe730e17bdff9d6ae8684d1893ccf647e3824354fb6c8445d672",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 174/1 applies to any employer, its appointee or agent bound by the Act of 7 October 2022, including a Belgian construction employer.",
+        "blind": true
+      },
+      "notes": "Art. 174/1 read with art. 174 (repealed), the heading of section 6 and art. 174/2. Wording, level 2, multiplier and in-force date match. The legal exceptions ('behoudens de wettelijk voorziene gevallen') live in the Act of 7 October 2022, which is not archived; the proposition keeps them in the action text, which is acceptable for a penal-provision record."
+    },
+    {
+      "propositionId": "lk-4490edba-5311-43c4-850e-102a492b2f1f",
+      "inputSha256": "06181d6b7984e89751735a0ad620b917e83b9b9c426109c799b47aa1023b6307",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a9119a5c0a42fc353d6778f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b213d8ea46f93aac0dadcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86ae03a30f4919ad89c83615",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5def618912b75c0227d1a451",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72b916c29144fce8866a0fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17b6e326d25be2b03f625f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b0c28523eb570fd9637a451",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df747e3f5b484d582ef896da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a12d2c38de2088a7bc91a091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a0542255d9c3f88498beefe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8259e6e30475c7a8f416f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9020382b12299dc8f6b69df4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f6336fd88748af33b6cab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f272d4fbaa418ee716ab8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Holiday-fund documents for construction blue-collar workers (not archived here)"
+      ],
+      "attestation": {
+        "propositionSha256": "06181d6b7984e89751735a0ad620b917e83b9b9c426109c799b47aa1023b6307",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 71 of the royal decree of 30 March 1967 binds every head of an undertaking employing workers under the annual holidays laws, including construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 71 read with arts. 70 and 72 in the archived Justel text (update 18 October 2023; the amendment list shows no later change to art. 71). Royal decree No. 5 art. 4 and the 1980 decree arts. 14, 16 and 25 confirmed in the 9 December 2026 copies. The vakantieattest of arts. 46 to 48 is a certificate handed to the worker, not a kept social document, so 'no separate holiday document' holds for kept documents. The interpretive step is labelled as such."
+    },
+    {
+      "propositionId": "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+      "inputSha256": "a8d76d1e4d9fa16e04171f1d8e9447f452226f87ace45b36ed0da62f531d273a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says the notice must be kept 'until six months after the period ends', just after mentioning the period during which the schedule applies. Art. 202, § 2, 3° and art. 14bis, fourth paragraph, run the six months from the end of the period over which the average weekly working time must be respected (the reference period), which can differ from the application period of the alternative schedule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write: 'or not keeping the notice until six months after the end of the period over which the average weekly working time must be respected'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Both paragraphs of art. 202 also punish the employer's appointee or agent ('zijn aangestelde of zijn lasthebber'), and § 1 applies to any employer, not only one applying art. 20bis. The actor text names only the § 2 employer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Actor: 'The employer, its appointee or agent; for § 2, an employer applying art. 20bis of the Labour Act of 16 March 1971, its appointee or agent.'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fbbfac2e3d19a669c82167e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcb6faac0c1685fa6c54b2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3131339ad727fd1b9b81e856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c41570ac6046f041091d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9259e574e50e6d29c546af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3544c67f2f558086927ae262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b870cd2065df1fdddc351c1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a8d76d1e4d9fa16e04171f1d8e9447f452226f87ace45b36ed0da62f531d273a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 202 applies to every employer subject to the Work Rules Act; § 2 applies only to a construction employer that uses flexible schedules under art. 20bis of the Labour Act, which the actor states.",
+        "blind": true
+      },
+      "notes": "Art. 202 §§ 1 and 2 read with art. 203; arts. 14, 14bis and 15 of the Work Rules Act read in the archived text updated to 1 June 2026 (it includes the Act of 18 May 2026, which changes art. 6 but not arts. 14 or 14bis); art. 20bis of the Labour Act is in force. The 18 May 2026 Social Penal Code amendments touch arts. 153, 154, 157 and 201, not 202. Two MINOR points."
+    },
+    {
+      "propositionId": "lk-6d162466-df3d-4e21-9845-6769164a077a",
+      "inputSha256": "232972f327eae3be45c164711880e3f6c5330cf7e3dd88ef286117a8edd62ca7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The offence exists only 'in strijd met de herstelwet van 22 januari 1985 ..., met de koninklijke besluiten ... alsmede met de terzake geldende collectieve arbeidsovereenkomsten'; the right is the one those instruments grant (the article heading names time credit, 'tijdskrediet'). The proposition drops this legal basis, so the action can read as any refusal of a requested break.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition: 'The right denied is the right to a career break or reduced performance (including time credit) under the Recovery Act of 22 January 1985, its implementing royal decrees and applicable collective agreements; the offence requires a breach of those instruments.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b47b27ed0d27e5284536f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dde65a1ad62c83b30afffae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be5f0ccb31b15b8d34897b36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Recovery Act of 22 January 1985 (social provisions), its implementing royal decrees and the applicable time-credit collective agreements (the content of the right)"
+      ],
+      "attestation": {
+        "propositionSha256": "232972f327eae3be45c164711880e3f6c5330cf7e3dd88ef286117a8edd62ca7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 149 applies to every employer whose workers hold a career-break or reduced-performance right under the Recovery Act of 22 January 1985, its royal decrees and applicable collective agreements, including construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 149 read with arts. 148/1 and 150; wording, level 2, multiplier and the 2022 insertion match. One MINOR point on the legal basis."
+    },
+    {
+      "propositionId": "lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7",
+      "inputSha256": "f94770a51f63e693a071b8a66710c4c1e4012e8cc746fa82dc6018235a18b58d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title and action present a current duty to comply with 'the decrees implementing the Act of 26 January 1951', although that Act and its implementing royal decree of 12 November 1952 were repealed with effect from 1 January 1981; the repeal is recorded under exceptions, which it is not (it is a currency fact). A reader of the title alone sees a live obligation with a dead object.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Title: 'Annual holidays laws art. 47: unadapted reference to the repealed Act of 26 January 1951 on social documents (read as the current social-documents rules)'; move the repeal text from exceptions to limitations or timing.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b5d22395a1f2ee4b7c62a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2c65aedf93b86ef2b1bd6b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1729b9a372e35939ad7d589b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb4b4c46563c6a6714f0b259",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-422ee9d26bcc1840ff472cb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2344ee8465ec45204692c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5339006e21b14608a981e385",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d653b89fa25b3d748fed78e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f6336fd88748af33b6cab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8f272d4fbaa418ee716ab8f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Gazette image of the Act of 26 January 1951 (no extractable text)",
+        "Any transitional royal decree under art. 28 of royal decree No. 5"
+      ],
+      "attestation": {
+        "propositionSha256": "f94770a51f63e693a071b8a66710c4c1e4012e8cc746fa82dc6018235a18b58d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 47 of the coordinated annual holidays laws addresses all employers, including construction employers; its reference is to a repealed Act, as the proposition states.",
+        "blind": true
+      },
+      "notes": "Art. 47 read with arts. 46ter and 48 (text updated to 26 February 2026). Repeal of the 1951 Act by art. 28, 1° of royal decree No. 5, entry into force on 1 January 1981 (art. 28 of the 1980 decree), repeal of the royal decree of 12 November 1952 (art. 27) and art. 26 confirmed. The reading is labelled. One MINOR point on presentation."
+    },
+    {
+      "propositionId": "lk-d9707a41-d4aa-412c-9b0f-8cbaafcf88f3",
+      "inputSha256": "3d601d5bc537df7403259a9257bb8328bf6abef6da4c0fa247c9a82cff7e57d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7df673acc769cc725fb83bae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ec3415978652db79d9a1eee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92b5dde5909ff784005bffa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a08747f84ee8789f06bf1d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-763ba46b02f559ebb9566c2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8180cfd4cdae47961609e242",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 12 April 1965 on wage protection, art. 15 (pay statement)"],
+      "attestation": {
+        "propositionSha256": "3d601d5bc537df7403259a9257bb8328bf6abef6da4c0fa247c9a82cff7e57d2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19 of the royal decree of 8 August 1980 applies to every employer keeping individual accounts under royal decree No. 5, including construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 19 §§ 1 and 2 read with arts. 15, 16, 18 and 20; items 1° to 4° and their art. 16 references match the text. Limitation claims checked: art. 21, § 2 (copy of the account and of the art. 19, § 1, 3° table before 1 March), art. 22 (places) and art. 25 (five years). Saved copy byte-identical with the 9 December 2026 Justel copy (verified). No findings."
+    },
+    {
+      "propositionId": "lk-e97c56f9-e876-40c1-8b41-72296f86874f",
+      "inputSha256": "14e65933b21210d3f6b42ea46f117ad58ea6b023f6232c3abcae5e15bc7c3b75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c847b606b0b0e2a774767360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4895e13181969609dff5a391",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99dc3c419a78aaf744b81134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1701321579b8bfee4dbd8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b766be45c2b4e56bcf23d7ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 18 July 2018 on economic recovery (title 2, art. 26)",
+        "Royal decree of 28 November 1969, art. 17",
+        "Act of 24 December 2020, art. 51 (footnote (2) of art. 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "14e65933b21210d3f6b42ea46f117ad58ea6b023f6232c3abcae5e15bc7c3b75",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 brings employers and workers in the private sector, so a Belgian construction company, within royal decree No. 5; the exclusions do not concern it.",
+        "blind": true
+      },
+      "notes": "Arts. 1 to 3 read in the archived text (update 11 July 2022). Assimilations, the 2018 and 2022 exclusions (with the art. 17 item numbers correctly deferred to the passage) and the art. 3 exclusions match. Footnote (2) unmarked in the text is honestly bounded. No findings."
+    },
+    {
+      "propositionId": "lk-f386f890-6de1-4aec-931c-1f300c10c705",
+      "inputSha256": "2dd7f01de559a0c399ec36b022c1b0a7d9094650c3116258baf3a934a8b68a76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd17952e04340ed04357a556",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aba640a41a729a653285cbbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7e6698841eecec6d50484ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c308957dbae2eae3979e2ff3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2dd7f01de559a0c399ec36b022c1b0a7d9094650c3116258baf3a934a8b68a76",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Item c) of art. 6bis applies to any employer, including a construction employer, that concludes a contract for temporary work under art. 4 of the Act of 24 July 1987.",
+        "blind": true
+      },
+      "notes": "Art. 6bis read in royal decree No. 5 and art. 182 in the Programme Act (I) of 27 December 2006 (update 4 June 2024). The archived Temporary Work Act (temporary-work-act-1987, update 1 June 2026) confirms that art. 4, § 1 requires the contract for temporary work to be in writing at the latest when the worker starts, so the 'written temporary-work contract' label is right; the limitation saying art. 4 was not read could now cite that text. No findings."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

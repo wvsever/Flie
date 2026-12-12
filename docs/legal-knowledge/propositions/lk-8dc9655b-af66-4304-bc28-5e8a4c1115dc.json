@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8dc9655b-af66-4304-bc28-5e8a4c1115dc",
+  "kind": "exception",
+  "title": "AI Act non-safety-related assistance and automation safety-component exclusion",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van deze verordening, met inbegrip van lid 1 van dit artikel, worden AI-systemen die uitsluitend worden gebruikt voor niet-veiligheidsgerelateerde aspecten van bijstand aan gebruikers, optimalisering van de prestaties, efficiëntie van de dienstverlening, automatisering of gemak of kwaliteitscontrole, niet als veiligheidscomponenten aangemerkt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-d8a0aac205b4891fba2c60e7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Niettegenstaande lid 1 bis worden AI-systemen waarvan het falen of gebrekkig functioneren de gezondheid en veiligheid in gevaar zou brengen, beschouwd als veiligheidscomponenten."
+    }
+  ],
+  "actor": {
+    "text": "Actors determining safety-component status under Article 6.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Do not classify exclusively non-safety-related assistance, performance optimisation, efficiency, automation, convenience or quality-control systems as safety components under paragraph 1 bis.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Under paragraph 1 ter, systems whose failure or malfunction would endanger health and safety are safety components. This does not resolve other high-risk classification routes.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived consolidated text of 27 July 2026; verify authentic Official Journal acts, amendment commencement and Article 113 application dates, role and complete classification provisions before applying. No classification of Flie is inferred.",
+    "Research proposition rejected by Opus; no executable compliance rule. Empty arrays do not establish absence of other conditions or exceptions."
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
+    "propositionSha256": "7e73da90cc87276d0ab6a30ddac13cad53f4bebf7bcda5c2bb5b56ecde8a9f0a",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Art. 6(1) to (1 quater) of the AI Act were read in the consolidated text of 27 July 2026 and the text is quoted correctly, but the safety-component notion only matters for the product route of art. 6(1) and Annex III point 2. Rejected as of no use to a company running Flie: neither a Flie function nor the operating agent is such a product or component."
+  }
+}

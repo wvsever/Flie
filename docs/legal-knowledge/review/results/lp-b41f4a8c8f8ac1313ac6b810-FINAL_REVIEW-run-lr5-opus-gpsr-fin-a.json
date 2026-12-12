@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b41f4a8c8f8ac1313ac6b810",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-gpsr-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2",
+  "startedAt": "2026-12-11T18:02:06Z",
+  "completedAt": "2026-12-11T18:04:22Z",
+  "assigned": [
+    "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "lk-09ca9762-712a-4efc-8b99-92effc3af163"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+      "inputSha256": "e24cee6d6fe4ae6984f2b55a7af82c71218682fbd145fc099ea7a4e3af6f0ad4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record combines independently amendable duties of different actors and instruments: Book IX producer duties (art. IX.8 §§ 1-2), Book IX distributor duties (§ 3), and GPSR manufacturer (art. 9(1), 9(3)) and distributor (art. 12(3)) duties. The GPSR duties are entered as 'conditions' and 'timing' of the Book IX obligation, although they are separate obligations of separately defined actors (GPSR art. 3 manufacturer/distributor) with their own scope (art. 2) and are not prerequisites of art. IX.8. Read as Boolean logic, the record suggests the Book IX duty depends on GPSR art. 9/12 applying, which the text does not say. The record's own limitation states it 'remain[s] compound pending duplicate/successor analysis', which is not a justified non-split under the LR5 atomicity probe.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e12", "e13", "e14", "e24"],
+          "proposedCorrection": "Split into successors with successor edges: (a) Book IX producer information and monitoring duties (art. IX.8 §§ 1-2); (b) Book IX distributor duties (art. IX.8 § 3); (c) GPSR art. 9 manufacturer duties (9(1) conformity, 9(3) ten-year documentation retention) with the art. 2(1) and 3(27) scope conditions; (d) GPSR art. 12 distributor duties (12(1)-(3)). Keep the Book IX/GPSR relationship (repeal of Directive 2001/95/EC, direct applicability, services and non-consumer products) as a stated relation or limitation, not as conditions of the Book IX duty.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 3, point 27) GPSR limits 'all other Union legislation harmonising the conditions for the marketing of products' to legislation 'waarop die verordening van toepassing is' (to which Regulation (EU) 2019/1020 applies). The condition text and quote e27 stop before that qualifier, so the class of products excluded from Chapter III Section 1 is stated slightly too broadly. The condition also says only 'Services as such are outside GPSR' without art. 3(1): products supplied or made available 'ook in het kader van een dienstverrichting' and products reasonably expected to be used by consumers are in scope, which matters for a contractor that supplies or installs products for consumers; the limitation's 'products used only by workers' is not the textual boundary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e27", "e15"],
+          "proposedCorrection": "Extend e27 to include 'waarop die verordening van toepassing is' and state the qualifier; add art. 3(1) (products supplied in the context of a service, and products reasonably foreseeable to be used by consumers, are in scope) and replace 'products used only by workers' with 'products not intended for and not reasonably foreseeable to be used by consumers'.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Quote e18 ('van de producten door te geven') does not by itself show what is passed on; the claim 'pass on risk information' rests on the omitted words 'informatie over de risico's'. The title also narrows § 3 to products distributors 'know to be unsafe', whereas the text covers products they know or should professionally have concluded do not meet the applicable safety requirements (e5, e17).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e5", "e17"],
+          "proposedCorrection": "Replace e18 with 'vooral door informatie over de risico's van de producten door te geven'; in the title say 'know or should professionally conclude do not meet the safety requirements'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-079af55e27f611c7eedc1011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a477824d9305f5fd7385fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b20ddfa76729baac29d8b7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad18d4123f90c2fe021a64dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518950a2ee62ab0e96a44a73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e4ee6ae619c3255f475cb79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7669e636baf40268e7dd5617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba817b723e3f2a7150affcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf99b401a6a0978c28583c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a2c80065603be6ebfb10e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-badc45cbcb7b8c73777959cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5dff9efecf781b8be3cc64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2019/1020, Annex I (list of Union harmonisation legislation referred to in GPSR art. 3, point 27); not archived",
+        "Union harmonisation and sector safety acts for construction products, machinery and work equipment (e.g. Regulation (EU) No 305/2011, machinery legislation); not archived",
+        "Belgian Official Gazette publication, French text and any amendment of Book IX after the Justel copy of 4 August 2026; not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e24cee6d6fe4ae6984f2b55a7af82c71218682fbd145fc099ea7a4e3af6f0ad4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is a Book IX producer when acting as service provider or making products for its own workplace and a distributor when supplying products (art. I.10, 8° and 9°), subject to art. IX.1 and, for consumer products, GPSR art. 2.",
+        "blind": true
+      },
+      "notes": "GPSR scope statements (art. 2(1) second and third subparagraphs, Section 1 = arts. 9-18, Section 2 starts at art. 19, art. 2(2) exclusions, art. 52 application date) verified against the archived HTML; all quotes found in the cited passages. Archived Code contains no reference to Regulation 2023/988. Main defect is the compound structure."
+    },
+    {
+      "propositionId": "lk-09ca9762-712a-4efc-8b99-92effc3af163",
+      "inputSha256": "1ef759599cb02dfa0a2bc24a024067f7adf07cd6afd1882cd03e3680aa047f11",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Besides the Book IX notification to the Central Contact Point (art. IX.8 § 4) and cooperation on request (§ 5), the 'conditions' array states separate GPSR obligations with different actors, triggers and recipients: manufacturer and distributor dangerous-product notification via the Safety Business Gateway (arts. 9(8)(c), 12(4)(c), Section 1), the manufacturer's accident notification to the authority of the State of the accident (art. 20(1)-(2), Section 2), importers' and distributors' duty to inform the manufacturer (art. 20(3)) and the responsible person's duty for non-EU manufacturers (art. 20(4)). These are not prerequisites of the § 4 duty; recording them as conditions misstates the logic and bundles independently amendable obligations. The record's limitation says 'separate atomic successors remain open'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e15", "e16", "e19", "e21", "e22", "e23", "e24"],
+          "proposedCorrection": "Split into successors with successor edges: (a) Book IX § 4 notification to the Central Contact Point; (b) Book IX § 5 cooperation on request; (c) GPSR arts. 9(8)/12(4) dangerous-product notification via the Safety Business Gateway, with the art. 2(1)/3(27) Section 1 exclusion; (d) GPSR art. 20(1)-(2) manufacturer accident notification; (e) GPSR art. 20(3)-(4) importer/distributor and responsible-person duties. Keep the open Belgian/EU channel question (Central Contact Point vs Safety Business Gateway) as a relation or conflict note.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "As in the sibling record, the art. 3, point 27) paraphrase and quote e30 omit the qualifier 'waarop die verordening van toepassing is' (other harmonising legislation counts only where Regulation (EU) 2019/1020 applies to it), so the Section 1 exclusion is stated slightly too broadly. The limitation's 'products used only by workers' is not the art. 3(1) boundary (products not intended for and not reasonably foreseeable to be used by consumers). The title also reduces the § 4 trigger to an 'unsafe' product or service, omitting the alternative trigger of non-conformity with a decree under arts. IX.4/IX.5 and the constructive-knowledge standard, which the action states correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e30", "e17", "e1", "e20"],
+          "proposedCorrection": "Extend e30 to include the qualifier and state it; use the art. 3(1) boundary; in the title say 'that they know or should know carries risks incompatible with the general safety obligation or breaches an implementing decree'.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-079af55e27f611c7eedc1011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a477824d9305f5fd7385fb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b20ddfa76729baac29d8b7df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd329d209ce47abc3168075b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba3fe9634502f75f91ab8344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a783c52c4ac285f4112a67b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19a2c80065603be6ebfb10e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a30738163014614f6839f9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-badc45cbcb7b8c73777959cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad18d4123f90c2fe021a64dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-518950a2ee62ab0e96a44a73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-114ea9b9d6d168a38a75dd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-211ef79f446aac98e1f4a1ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31954dad0e2718df723c3acf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7669e636baf40268e7dd5617",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba817b723e3f2a7150affcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da682d833262ce8f778e5cc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf99b401a6a0978c28583c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efa125f589d9348593c551e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87f4ea9806ec6e63ceffc810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d077e3cb43427a1da88fd13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3da133a76294cf5c57e173ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c816bb0317cddeb29dab9c1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab136dc61cec513ddf037f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99d22f97f8c4baa3b5863ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ac9dba58ac043b1d2defbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6728193639864f8e822ccb46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b40ae8bf84203d41c205cc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d86d60bd455678522ffdd6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8484324b82178b515dbd3d5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5dff9efecf781b8be3cc64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2019/1020, Annex I (list of Union harmonisation legislation referred to in GPSR art. 3, point 27); not archived",
+        "Union harmonisation and sector safety acts for construction products, machinery and work equipment (e.g. Regulation (EU) No 305/2011, machinery legislation); not archived",
+        "Belgian Official Gazette publication, French text and any amendment of Book IX after the Justel copy of 4 August 2026; not archived",
+        "Royal decrees under arts. IX.4 and IX.5 and any form fixed under art. IX.8 § 4; not archived",
+        "FPS Economy guidance on the Central Contact Point and Safety Business Gateway (cited in limitations as a URL only); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1ef759599cb02dfa0a2bc24a024067f7adf07cd6afd1882cd03e3680aa047f11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that supplies products, provides services or makes work equipment for its own workplace is a Book IX producer or distributor (art. I.10, 8°-9°, 12°) and can be a GPSR distributor or manufacturer for consumer products, subject to art. IX.1 and GPSR art. 2.",
+        "blind": true
+      },
+      "notes": "Art. 20 text (paras 1-4), art. 2(1) (only points a and b in the archived text), Section 2 starting at art. 19 and art. IX.12 (Central Contact Point within FPS Economy) checked in the archives; all quotes found. Main defect is the compound structure."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.5,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.8,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 19
+  }
+}

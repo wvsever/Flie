@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-bd83fe091757b781c1ba188f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-bd83-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4bf99e6e9b2190360af7122ed3ffb5c71af45da7",
+  "startedAt": "2026-12-11T23:04:12Z",
+  "completedAt": "2026-12-11T23:11:20Z",
+  "assigned": [
+    "lk-5bef1205-50f6-460c-bd8b-165c627945cf",
+    "lk-61b4342b-bb88-41ed-b704-5e73ffdff50a",
+    "lk-8ba1e07e-0714-4259-9d44-529196eefebc",
+    "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+    "lk-c287f070-7a7e-4a7d-9013-24f6ed77944c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5bef1205-50f6-460c-bd8b-165c627945cf",
+      "inputSha256": "de0271ba48c0e24f24a63a5713126e403bbd1bef2eee43eb57ad93e0ba396c6f",
+      "outputSha256": "e84b46a55ab403ef75e922aa964449b89a332275959d3aa069f179527da7396b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Arts. 9, second paragraph, and 20, second paragraph (section III), require for an employee coordinator not only a document signed by the coordinator and the employing principal but also, where there are several principals, a written agreement between the coordinator's employer and the other principals. The title and action state only the signed document, so a multi-principal site would appear compliant with the signed document alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add to the action: in section III, where the coordinator is an employee of one of several principals, the appointment also requires a written agreement between the coordinator's employer and the other principals (arts. 9 and 20, second paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in arts. 9 and 20, second paragraph: for an employee coordinator of one of several principals a written agreement between the coordinator's employer and the other principals is also required. Added to title and action with new evidence e14 and e15.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "p-9f9e4f0e979d8de52f1c6fef",
+            "p-4d9deb5d2b9167ced6f4fabe"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The limitation on the employee-coordinator document omits art. 21 § 3, 1° (number of adjuncts of the realisation coordinator and how they are appointed), and the design-coordinator item 4° also covers recording the choices of Welfare Act art. 17 in the safety and health plan.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e10"],
+          "proposedCorrection": "Mention the number and appointment of adjuncts (art. 21 § 3, 1°) and the recording of choices in the plan (arts. 4quinquies § 3, 4° and 10 § 2, 4°).",
+          "resolutionNote": "Added the adjuncts item of art. 21 § 3, 1° to the employee-document limitation and the recording of choices (Welfare Act art. 17) in the plan to the design item 4° (new evidence e16).",
+          "resolutionEvidence": ["e16", "p-efa76d54780fc12191356bef", "p-5c7495e63ffd951cda64e124"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Arts. 9 and 20, second paragraph (section III): where the coordinator is an employee of one of several principals, the appointment requires a document signed by the coordinator and that principal AND a written agreement between the coordinator's employer and the other principals. Title and action present the signed document alone as sufficient for every employee coordinator, which misstates what the appointment requires in the multi-principal case.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add to action and title: in section III, where the coordinator is the employee of one of several principals, a written agreement between the coordinator's employer and the other principals is also required (arts. 9 and 20, second paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as review a f1: the multi-principal written agreement of arts. 9 and 20, second paragraph, is now in the title and action.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "p-9f9e4f0e979d8de52f1c6fef",
+            "p-4d9deb5d2b9167ced6f4fabe"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Section II appointing party is not fully stated: art. 4bis second paragraph and art. 4decies § 2bis let a principal that is an employer take over the management's appointment obligation (and then all its obligations in the subsection, including the agreement); for realisation, art. 4decies § 2 places the appointment on the execution management(s) when there is no control management, so the construction company itself can be the appointing party that must conclude the agreement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e13"],
+          "proposedCorrection": "Name in the actor: section II design management (or a principal-employer under art. 4bis second paragraph); realisation: control management, failing that the execution management(s) per art. 4decies § 2, or a principal-employer under § 2bis; section III: the principals.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a limitation naming the section II derogations (employer-principal takeover under arts. 4bis and 4decies § 2bis; execution management failing a control management under art. 4decies § 2) with pointers to lk-e5d9eab7 and lk-1e5f8344, which state them with evidence; the actor text is unchanged.",
+          "resolutionEvidence": ["e1", "e13"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f3] Six articles across section II (managements appoint) and section III (principals appoint), design and realisation, are bundled. The consequences are parallel, so a non-split is defensible, but the actors differ by section; consider splitting by section or stating the justification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e11", "e12"],
+          "proposedCorrection": "Either split into section II (arts. 4quinquies, 4quaterdecies) and section III (arts. 9, 10, 20, 21) records, or record the justified non-split in limitations.",
+          "resolutionNote": "Recorded the justified non-split in limitations: the consequence (form and minimum content of the appointment document) is the same across sections; the appointing party per section is in the actor.",
+          "resolutionEvidence": ["e1", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efa76d54780fc12191356bef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-553046f311c35a134f0e642f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eaf550efa0bcad7d1a9c70b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c7495e63ffd951cda64e124",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f9e4f0e979d8de52f1c6fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d9deb5d2b9167ced6f4fabe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Corrected in place: section III multi-principal written agreement added; design item 4° and art. 21 § 3, 1° completed; section II appointing party and justified non-split noted."
+    },
+    {
+      "propositionId": "lk-61b4342b-bb88-41ed-b704-5e73ffdff50a",
+      "inputSha256": "c8a81478ee417fc8a961e6d7ce771469516eedc60c87d2f4fe98b741a6287906",
+      "outputSha256": "40b65f62761667e798b9e0eac85efc0df1c5040f89cf2533f4cd7081f8733e57",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-0be9b39d-674b-415a-b72e-474885f7e037",
+        "lk-07e85093-fcf1-4d76-a40d-89dca013610e"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 52 duties (care for others' safety, correct use of machines and PPE, not disabling safety devices, immediate reporting of serious danger, assistance) are independent obligations of every contractor on every site (section VI applies to sites with one or more contractors, art. 44). The record presents them as 'conditions' of the art. 51 cooperation duty and the actor as contractors present together on the same site, so the title implies they apply only where at least two contractors are present.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. 51: where at least two contractors, incl. self-employed, are present simultaneously or successively, they cooperate, coordinate and employers inform their workers; (b) art. 52: every contractor, following instructions, takes care of others' (and own) safety and performs §2 1°-6°, independent of the number of contractors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. 51 is triggered by at least two contractors; art. 52 binds every contractor in section VI, which art. 44 applies to sites with one or more contractors. Split into lk-0be9b39d (art. 51) and lk-07e85093 (art. 52, no two-contractor condition, art. 44 cited); the original is SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "p-690f0c25662182ebc683aafa",
+            "p-13934a10d437cce0182d8590",
+            "p-fb79ae6eddbc42fb278404ff"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f2] Art. 52 § 2, 6° (assisting so that all contractors can ensure a safe working environment within their area) and the PPE storage duty in 2° are not reflected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add art. 52 § 2, 6° and the storage of PPE after use.",
+          "resolutionNote": "The art. 52 successor lk-07e85093 states the storage of protective equipment after use (§ 2, 2°) and § 2, 6°.",
+          "resolutionEvidence": ["p-7996d6411f0e7e7d78bcc1bd", "p-81393696afd9cdaa8ab3ff8a"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 51 (trigger: at least two contractors, self-employed included, present simultaneously or successively; duty to cooperate and coordinate) and art. 52 (each contractor's own care duties and reporting, with no multi-contractor trigger; section VI applies per art. 44 to sites with one or more contractors) are bundled. The title makes the art. 52 duties read as conditional on two contractors being present, and the record models the art. 52 duties as 'conditions' of the art. 51 obligation, which is wrong Boolean structure: a sole contractor on a site is still bound by art. 52.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e12", "e9"],
+          "proposedCorrection": "Split into (a) art. 51: contractors (incl. self-employed) where at least two are present simultaneously or successively cooperate and coordinate prevention, and contractors that are employers inform their workers and representatives; (b) art. 52 §§ 1-2: every contractor on a temporary or mobile site takes care of others' (and, if working on site, own) safety following instructions, with items 1° to 6° as the content of that duty, no multi-contractor condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as review a f1: lk-0be9b39d (art. 51) and lk-07e85093 (art. 52 §§ 1-2 with items 1° to 6° as the content of the care duty).",
+          "resolutionEvidence": [
+            "e1",
+            "e5",
+            "p-690f0c25662182ebc683aafa",
+            "p-13934a10d437cce0182d8590",
+            "p-fb79ae6eddbc42fb278404ff"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f2] Art. 52 § 2, 6° (assisting the coordinator, contractors and prevention services so all contractors can ensure a safe working environment within their area) is omitted; 5° is only partly paraphrased.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add art. 52 § 2, 6° to the art. 52 successor record.",
+          "resolutionNote": "§ 2, 6° and the full § 2, 5° are stated in lk-07e85093.",
+          "resolutionEvidence": ["p-7996d6411f0e7e7d78bcc1bd", "p-81393696afd9cdaa8ab3ff8a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13934a10d437cce0182d8590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7996d6411f0e7e7d78bcc1bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81393696afd9cdaa8ab3ff8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb79ae6eddbc42fb278404ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into art. 51 and art. 52 successors; original kept with lifecycle SPLIT."
+    },
+    {
+      "propositionId": "lk-8ba1e07e-0714-4259-9d44-529196eefebc",
+      "inputSha256": "c0c96ba902397594eea313773d453e109b9f93e67f7bcc2fc3bb58b33df56b12",
+      "outputSha256": "54dadcce2f8cd1f975fc29041e4a5019a931a62cde56063695ea62999bf2a37d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-f0c31c35-c34d-4ff5-b559-e647bb1abc12",
+        "lk-82a5feaa-b63f-4c3a-83a9-e346446c93e9",
+        "lk-9677e5d8-b1e2-4856-bcd3-2777ec136f2e",
+        "lk-43dce3bf-977b-4631-8f50-42727891c458"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The title claims annex III part B section II items 11 to 14 but omits substantive requirements of those items: 12.b (adequate precautions against the fragility or temporary instability of a work), 12.c (formwork, temporary props and shores designed, calculated, installed and maintained to bear the loads safely) and 13.a (cofferdams and caissons well constructed of suitable sturdy material, with equipment enabling workers to reach safety if water or material enters). A reader would take supervision by a competent person as the only rule for formwork and caissons.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e10"],
+          "proposedCorrection": "Add items 12.b, 12.c and 13.a to the conditions, or narrow the title to the items actually covered.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified items 12.b, 12.c and 13.a in the cited passage; they are stated in successors lk-82a5feaa (item 12) and lk-9677e5d8 (item 13).",
+          "resolutionEvidence": ["e3", "e10", "p-026431281fa996001641d1cb"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] Item 14.a refers to ARAB arts. 462, 434.7.1 and 434.9.1 for height and slope values; these ARAB provisions were not read and may have been repealed or replaced by the Codex on well-being at work, so the reference may no longer yield values.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "State in the condition that the referenced ARAB values were not verified as still in force.",
+          "resolutionNote": "The item 14 successor lk-43dce3bf states that the ARAB values are not archived and their currency was not verified, so the numeric threshold is unknown.",
+          "resolutionEvidence": ["e13", "p-54fa26480bc66b50e7469755"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Four independently triggered annex III part B section II requirements are bundled: dangerous demolition (item 11), assembly/dismantling of metal and concrete structures, formwork, prefab elements and temporary props (item 12), cofferdams and caissons (item 13) and roof work (item 14). Items 12 to 14 are modelled as 'conditions' of the demolition obligation, so the record reads as if roof or caisson measures only apply when demolition is dangerous. Each item has its own trigger and is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e10", "e6", "e8"],
+          "proposedCorrection": "Split into one record per item (11, 12, 13, 14), each with its own trigger, and keep art. 50 as the shared actor basis.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one record per item with its own trigger: lk-f0c31c35 (11), lk-82a5feaa (12), lk-9677e5d8 (13), lk-43dce3bf (14); the original is SPLIT.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e10",
+            "e6",
+            "e8",
+            "p-026431281fa996001641d1cb",
+            "p-54fa26480bc66b50e7469755"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Art. 50 makes annex III apply only to the extent no specific or stricter rules adopted under the Welfare Act exist; this subsidiarity is only in limitations. Annex III part B's introductory note also says the split into two sections is not binding where specific circumstances require.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "State the art. 50 subsidiarity as a condition of each successor record.",
+          "resolutionNote": "The art. 50 subsidiarity is an exception in each successor. The annex III part B introductory note on the non-binding split into sections was not added: it was not verified in the archived text for this improvement.",
+          "resolutionEvidence": ["e11", "p-fa36f16447307b86d6f1f33a"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f3] The roof-work threshold refers to height and slope values in ARAB arts. 462, 434.7.1 and 434.9.1, which are not archived; whether those ARAB articles are still in force or were replaced by Codex provisions was not verified, so the numeric threshold is unknown rather than merely unread.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Record the ARAB threshold as UNKNOWN and add the ARAB articles (or their Codex successors) to the unread sources.",
+          "resolutionNote": "lk-43dce3bf records the ARAB threshold as unknown and names the ARAB articles as an unread source.",
+          "resolutionEvidence": ["e13", "p-54fa26480bc66b50e7469755"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f4] Items 12.b, 12.c and 13.a in the same cited passage (protection against fragility or temporary instability, design and maintenance of formwork and props, construction and refuge equipment of cofferdams and caissons) are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e10"],
+          "proposedCorrection": "Include them in the item 12 and item 13 successor records.",
+          "resolutionNote": "Items 12.b, 12.c and 13.a are in lk-82a5feaa and lk-9677e5d8.",
+          "resolutionEvidence": ["e3", "e10", "p-026431281fa996001641d1cb"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54fa26480bc66b50e7469755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ARAB arts. 462, 434.7.1 and 434.9.1 (height and slope values; not archived)",
+        "Codex on well-being at work provisions that may be stricter under art. 50 (not read)"
+      ],
+      "notes": "Split into four successors (items 11, 12, 13, 14), with 12.b, 12.c, 13.a added and the ARAB threshold unknown; original kept with lifecycle SPLIT."
+    },
+    {
+      "propositionId": "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+      "inputSha256": "61666411a59b354958dcb9d5f32e33b81434d243363a66dff35fea025290a9df",
+      "outputSha256": "41136fba6c1b2f31e2c4063c100aa2486c44797b632415537a59f4078c38588c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] Art. 62 § 2 lets an adjunct act as coordinator after 2, 5 or 10 years only in derogation from the diploma-experience rule of art. 56 § 1; it does not exempt from the other conditions of the same instrument, notably art. 65 (certification under NBN EN ISO 17024 for coordinators other than art. 56 § 2 persons), art. 58 (training/exam proof) and the continuous refresher training of art. 65septies. The timing statement 'may act as design or realisation coordinator' reads as a complete entitlement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add to the timing entry: acting as coordinator still requires the other conditions of section VII, in particular certification under art. 65 (except art. 56 § 2 persons) and refresher training under art. 65septies.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: § 2 opens 'In afwijking van de bepalingen van artikel 56, § 1'. Title and timing now say it replaces only the art. 56 § 1 requirement and that art. 65 certification (except art. 56 § 2 persons) and art. 65septies refresher training still apply (pointer to lk-cbc4dc49).",
+          "resolutionEvidence": ["e9", "p-7d2aebdffb36deb7682291fa", "p-8e8debbd1d1feb4b50acc372"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 62 sits in section VII, subsection I (sites of 500 m² or more, art. 55), also applied to small sites requiring an architect by art. 65ter § 1; the record does not state this scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that art. 62 belongs to subsection I (art. 55) and applies to small architect-required sites through art. 65ter § 1.",
+          "resolutionNote": "Actor and title now state subsection I scope (art. 55, 500 m² or more) and the extension through art. 65ter § 1, certification excepted (new evidence e10 to e13).",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-d6b91f0492a224ec7ee81bcd",
+            "p-0f4606835126f87e9d3f74f4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 62 sits in section VII, subsection I, which art. 55 limits to sites of 500 m² or more (art. 65ter § 1 extends subsection I conditions, certification excepted, to smaller sites needing an architect). Its § 2 derogates only from art. 56 § 1 (diploma and experience). The title's 'may act as design or realisation coordinator' after 2, 5 or 10 years reads as a general entitlement; the other conditions for acting as coordinator remain (art. 58 training, art. 65 certification on sites of 500 m² or more, art. 65septies refresher training, and the compulsory professional liability insurance of the Act of 9 May 2019, which replaced repealed art. 65sexies).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Scope the record to subsection I sites (art. 55; art. 65ter § 1) and state that § 2 replaces only the art. 56 § 1 experience requirement; other coordinator conditions (arts. 58, 65, 65septies; insurance under the Act of 9 May 2019) continue to apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Scope and remaining conditions added as for review a f1 and f2. The archived copy marks art. 65sexies repealed by the Act of 9 May 2019; whether that Act sets an insurance condition for coordinators was not verified and is recorded as such, not asserted.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "p-3c00d35ecc1ad58212fc7ae8"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] § 1 (permission to assist as adjunct) and § 2 (adjunct experience as a route to coordinator eligibility) are distinct consequences; § 2 is stored as 'timing'.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Split § 2 into its own record or model it as a separate permission, not timing.",
+          "resolutionNote": "Not split: § 2 applies only to the persons of § 1, the actor is the same and both are permissions; the justification is recorded in limitations.",
+          "resolutionEvidence": ["e5", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e1b8eddbbce43ae1fb570d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d2aebdffb36deb7682291fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b91f0492a224ec7ee81bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f4606835126f87e9d3f74f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e8debbd1d1feb4b50acc372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c00d35ecc1ad58212fc7ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 9 May 2019 on construction liability insurance, coordinator provisions (not read for this record)"
+      ],
+      "notes": "Corrected in place: subsection I scope and art. 65ter § 1 extension; § 2 derogates only from art. 56 § 1, other coordinator conditions remain."
+    },
+    {
+      "propositionId": "lk-c287f070-7a7e-4a7d-9013-24f6ed77944c",
+      "inputSha256": "85024c596316b9dc7564d6eddc87db19f0803fa4f829e140d0f2dc4de4f02e2b",
+      "outputSha256": "5c6444e5f372b2d6f3acfa32d8c0a3ae165b4a23efa466befc71055386a18416",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] Art. 14 (same instrument, section III) provides that where works were to be carried out by a single contractor, the art. 15 duty to appoint a realisation coordinator applies, except force majeure, as soon as unforeseen circumstances lead the contractor or principal to call in one or more additional contractors. The record states only 'before execution starts' and the art. 5 single-contractor carve-out for design, so the mid-works trigger is missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e10"],
+          "proposedCorrection": "Add: if a site initially run by one contractor gets one or more additional contractors through unforeseen circumstances, the principal must appoint the realisation coordinator as soon as this occurs, except in force majeure (art. 14).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 14 (p-69a981be0443adcdc99245c7). Added a timing entry and title clause: on a single-contractor site the art. 15 appointment is due as soon as unforeseen circumstances bring in additional contractors, except in force majeure (new evidence e12 to e15).",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15", "p-69a981be0443adcdc99245c7"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Arts. 13 and 14 are omitted. Art. 13: realisation coordination is not continued when all works are carried out by one contractor (principal and contractor then apply arts. 42 and 43). Art. 14: where a single-contractor site later needs additional contractors because of unforeseen circumstances, the art. 15 appointment must be made as soon as that occurs, save force majeure. The record states realisation-coordinator appointment as always 'before execution', which is wrong for the art. 14 trigger; the record's own Flie note (warning when a second contractor is added) depends on art. 14.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Add exceptions/timing: art. 13 (no realisation coordination where all works are by one contractor) and art. 14 (appointment due as soon as additional contractors are called in under unforeseen circumstances, except force majeure).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 14 trigger added as for review a f1. Art. 13 and art. 14 are stated in full in the existing record lk-3d4f208d-5311-4db1-9b92-c062b30c9ee4; a limitation points there rather than duplicating art. 13.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15", "p-69a981be0443adcdc99245c7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Design-coordinator appointment (art. 5), realisation-coordinator appointment (art. 15), the optional tender rules (art. 16 § 1) and the start prohibition (art. 16 § 2) are distinct triggers and consequences; art. 6 (design management may not start the project before the design coordinator is appointed) is the matching design-phase prohibition and is missing.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e5", "e6", "e8", "e10"],
+          "proposedCorrection": "Split design and realisation appointments; keep art. 16 § 1 separate; add art. 6 to the design record.",
+          "resolutionNote": "Not split: the same principal appoints both coordinators under parallel rules and art. 16 § 1 is recorded as a permission with its own condition. Art. 6 binds the design management, a different actor, and is not added here; the limitation says so.",
+          "resolutionEvidence": ["e5", "e6", "e8", "p-fdafb0c37ab19647c0666213"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12054195befbcb4ab8dd20e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab875aa13c34c85a6763737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30cb54e8f99c90d521a8185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69a981be0443adcdc99245c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdafb0c37ab19647c0666213",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Corrected in place: art. 14 mid-works trigger added; arts. 13 and 14 referred to lk-3d4f208d."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

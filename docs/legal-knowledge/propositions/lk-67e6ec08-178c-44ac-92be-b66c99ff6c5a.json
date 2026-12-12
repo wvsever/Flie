@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-67e6ec08-178c-44ac-92be-b66c99ff6c5a",
+  "kind": "financial",
+  "title": "Legacy renewable electricity certificate allocation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ac7b6205303a0c239b869569",
+      "versionId": "1490020",
+      "versionStart": "2023-12-17",
+      "versionEnd": "",
+      "quote": "§ 1. Wat betreft installaties met startdatum voor 1 januari 2013 en gelegen in het Vlaamse Gewest, wordt een groenestroomcertificaat toegekend aan de eigenaar van de productie-installatie of de natuurlijke persoon of rechtspersoon die daartoe door hem werd aangewezen, voor iedere 1 000 kWh elektriciteit die in de installatie wordt opgewekt uit hernieuwbare energiebronnen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-ac7b6205303a0c239b869569",
+      "versionId": "1490020",
+      "versionStart": "2023-12-17",
+      "versionEnd": "",
+      "quote": "Een productie-installatie met startdatum voor 1 januari 2013 krijgt enkel groenestroomcertificaten gedurende de periode van tien jaar. Indien de installatie in aanmerking komt voor de minimumsteun, vermeld in artikel 7.1.6, en die periode langer is dan tien jaar, krijgt de installatie groenestroomcertificaten gedurende de periode dat de installatie in aanmerking komt voor de minimumsteun."
+    }
+  ],
+  "actor": {
+    "text": "Owner of production installation or designated person",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Receive one green electricity certificate per 1,000 kWh renewable electricity produced for covered legacy installation.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Start date before 1 January 2013; located in Flemish Region.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Longer minimum-support period under article 7.1.6 applies instead if eligible.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Ten years unless longer qualifying minimum-support period.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "One certificate per 1,000 kWh.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Article 7.1.1.. Verify operative version, precise referenced conditions, implementing rules and project-specific classification. Historical dates, rates and support periods do not establish current eligibility. Where a schedule is cited, use exact source rows, not this summary.",
+    "Archived wording only; independent legal review required. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}

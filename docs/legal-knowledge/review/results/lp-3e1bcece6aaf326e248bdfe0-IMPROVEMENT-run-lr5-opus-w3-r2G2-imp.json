@@ -1,0 +1,409 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3e1bcece6aaf326e248bdfe0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-r2G2-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2e6adb0bdc5a04632063afb96e0504ed82270a15",
+  "startedAt": "2026-12-12T00:55:33Z",
+  "completedAt": "2026-12-12T01:00:21Z",
+  "assigned": [
+    "lk-0e6ad764-6242-4598-99ea-52cab5addb45",
+    "lk-1bcca27b-c539-4382-abd5-55c080ea3a58",
+    "lk-41477823-264a-4eca-8359-669d1c59ce65",
+    "lk-703ad8fb-ac2d-4051-a4b4-e3b8c690ef14",
+    "lk-83561780-a7ff-4453-a428-c96247d069ff",
+    "lk-928310d7-1e24-4c94-8106-ab62471439a8",
+    "lk-e2fbf50c-97d8-438b-8f35-73eee00d4a39"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e6ad764-6242-4598-99ea-52cab5addb45",
+      "inputSha256": "ade4741bd15f6654c4e79503258fd8b5200c647cd594a66cf3017542568f8495",
+      "outputSha256": "5c8b7db3189e5562644782136ff9ea1620028d977f731f5de7383df8b0dbe52c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. IV.2-12 (passage p-9e4c19e5733ef047dccdbf49), second paragraph, makes the specific minimum requirements of book IV title 4 chapter I binding on work equipment put at workers' disposal only 'voor zover' the rules transposing the product directives applicable to that equipment (first paragraph) do not apply or apply only partly; annex IV.2-2, point 1 (passage p-a0dbedf713bfc60f880283a6) adds that those specific requirements apply 'wanneer het overeenkomstig gevaar voor het betrokken arbeidsmiddel bestaat' and, for equipment already in use, do not necessarily require the same measures as the essential requirements for new equipment. The record names the employer as actor and states the art. IV.4-1 duty with no such condition, so title and actor suggest it applies to every such item of equipment regardless of product-directive coverage and of whether the hazard exists. These are cross-referenced scope conditions in the same archived Code, not local wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from Art. IV.2-12 (p-9e4c19e5733ef047dccdbf49) and annex IV.2-2 point 1 (p-a0dbedf713bfc60f880283a6) and add conditions: (a) the duty binds as a minimum requirement only in so far as the rules transposing the product directives applicable to the equipment do not apply or apply only partly (art. IV.2-12, second paragraph); (b) it applies only where the corresponding hazard exists for the equipment; (c) for equipment already in use it does not necessarily require the same measures as the essential requirements for new equipment. Base the actor on art. IV.2-12 (and IV.2-13 for keeping it compliant) rather than the chapter heading.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. IV.2-12 and annex IV.2-2 point 1 in the archived Code. Added evidence quoting art. IV.2-12, second paragraph, both sentences of annex IV.2-2 point 1 and art. IV.2-13; added three conditions (subsidiarity to the directive-implementing rules, corresponding hazard, equipment in use need not take the same measures as new equipment); based the actor on arts. IV.2-12 and IV.2-13; added DEPENDS_ON to lk-51872c98 (art. IV.2-12) and a dated limitation.",
+          "resolutionEvidence": [
+            "p-9e4c19e5733ef047dccdbf49",
+            "p-a0dbedf713bfc60f880283a6",
+            "p-598c73bea55d29eda00e9247"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7": "ca8a1f44101c6db409c1646c95ae83529824d1e76b51bd8dc45374f55c29bdd6"
+      },
+      "notes": "Scope conditions of art. IV.2-12 and annex IV.2-2 point 1 added; Opus b passed the record with no finding."
+    },
+    {
+      "propositionId": "lk-1bcca27b-c539-4382-abd5-55c080ea3a58",
+      "inputSha256": "aefdea4c1336a06242c77b0ff9a7f1af063abf9d471f5c161162f0d222e40398",
+      "outputSha256": "065b7f13e52bdeb0bfcc7e0e71d2cd2be86117edc53d396e26fdb5ca97ec2137",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. IV.2-12 (passage p-9e4c19e5733ef047dccdbf49), second paragraph, makes the specific minimum requirements of book IV title 4 chapter I binding on work equipment put at workers' disposal only 'voor zover' the rules transposing the product directives applicable to that equipment (first paragraph) do not apply or apply only partly; annex IV.2-2, point 1 (passage p-a0dbedf713bfc60f880283a6) adds that those specific requirements apply 'wanneer het overeenkomstig gevaar voor het betrokken arbeidsmiddel bestaat' and, for equipment already in use, do not necessarily require the same measures as the essential requirements for new equipment. The record names the employer as actor and states the art. IV.4-2 first-paragraph duty with no such condition, so title and actor suggest it applies to every such item of equipment regardless of product-directive coverage and of whether the hazard exists. These are cross-referenced scope conditions in the same archived Code, not local wording. For rated-load marking in particular, machines placed on the market under the machinery rules carry their own marking duty, so the subsidiarity of art. IV.2-12 matters in practice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from Art. IV.2-12 (p-9e4c19e5733ef047dccdbf49) and annex IV.2-2 point 1 (p-a0dbedf713bfc60f880283a6) and add conditions: (a) the duty binds as a minimum requirement only in so far as the rules transposing the product directives applicable to the equipment do not apply or apply only partly (art. IV.2-12, second paragraph); (b) it applies only where the corresponding hazard exists for the equipment; (c) for equipment already in use it does not necessarily require the same measures as the essential requirements for new equipment. Base the actor on art. IV.2-12 (and IV.2-13 for keeping it compliant) rather than the chapter heading.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. IV.2-12 and annex IV.2-2 point 1 in the archived Code. Added evidence quoting art. IV.2-12, second paragraph, both sentences of annex IV.2-2 point 1 and art. IV.2-13; added three conditions (subsidiarity to the directive-implementing rules, corresponding hazard, equipment in use need not take the same measures as new equipment); based the actor on arts. IV.2-12 and IV.2-13; added DEPENDS_ON to lk-51872c98 (art. IV.2-12) and a dated limitation.",
+          "resolutionEvidence": [
+            "p-9e4c19e5733ef047dccdbf49",
+            "p-a0dbedf713bfc60f880283a6",
+            "p-598c73bea55d29eda00e9247"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b01dbc72466e0215c7e63b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7": "ca8a1f44101c6db409c1646c95ae83529824d1e76b51bd8dc45374f55c29bdd6"
+      },
+      "notes": "Scope conditions of art. IV.2-12 and annex IV.2-2 point 1 added; Opus b passed the record with no finding."
+    },
+    {
+      "propositionId": "lk-41477823-264a-4eca-8359-669d1c59ce65",
+      "inputSha256": "23c35e19e219f1103c84bf15b7eb5a51c2c05a6f0af78cdfbc0710a3c3ef6c69",
+      "outputSha256": "51a65c740b6b26a8ebd1db4f7b2acda99db853333c0bf359dbb70e29dad0eee3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. IV.2-12 (passage p-9e4c19e5733ef047dccdbf49), second paragraph, makes the specific minimum requirements of book IV title 4 chapter I binding on work equipment put at workers' disposal only 'voor zover' the rules transposing the product directives applicable to that equipment (first paragraph) do not apply or apply only partly; annex IV.2-2, point 1 (passage p-a0dbedf713bfc60f880283a6) adds that those specific requirements apply 'wanneer het overeenkomstig gevaar voor het betrokken arbeidsmiddel bestaat' and, for equipment already in use, do not necessarily require the same measures as the essential requirements for new equipment. The record names the employer as actor and states the art. IV.4-2 second-paragraph duty with no such condition, so title and actor suggest it applies to every such item of equipment regardless of product-directive coverage and of whether the hazard exists. These are cross-referenced scope conditions in the same archived Code, not local wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from Art. IV.2-12 (p-9e4c19e5733ef047dccdbf49) and annex IV.2-2 point 1 (p-a0dbedf713bfc60f880283a6) and add conditions: (a) the duty binds as a minimum requirement only in so far as the rules transposing the product directives applicable to the equipment do not apply or apply only partly (art. IV.2-12, second paragraph); (b) it applies only where the corresponding hazard exists for the equipment; (c) for equipment already in use it does not necessarily require the same measures as the essential requirements for new equipment. Base the actor on art. IV.2-12 (and IV.2-13 for keeping it compliant) rather than the chapter heading.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. IV.2-12 and annex IV.2-2 point 1 in the archived Code. Added evidence quoting art. IV.2-12, second paragraph, both sentences of annex IV.2-2 point 1 and art. IV.2-13; added three conditions (subsidiarity to the directive-implementing rules, corresponding hazard, equipment in use need not take the same measures as new equipment); based the actor on arts. IV.2-12 and IV.2-13; added DEPENDS_ON to lk-51872c98 (art. IV.2-12) and a dated limitation.",
+          "resolutionEvidence": [
+            "p-9e4c19e5733ef047dccdbf49",
+            "p-a0dbedf713bfc60f880283a6",
+            "p-598c73bea55d29eda00e9247"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b01dbc72466e0215c7e63b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7": "ca8a1f44101c6db409c1646c95ae83529824d1e76b51bd8dc45374f55c29bdd6"
+      },
+      "notes": "Scope conditions of art. IV.2-12 and annex IV.2-2 point 1 added; Opus b passed the record with no finding."
+    },
+    {
+      "propositionId": "lk-703ad8fb-ac2d-4051-a4b4-e3b8c690ef14",
+      "inputSha256": "7ed0971686ef806e7ac25c8de9471c83f93ca839b45ee85085d50f3471db2dbe",
+      "outputSha256": "5512648d8de040ad8ef2f81456631f1e46d7b182d67e668598cebb79f981c86a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. IV.2-12 (passage p-9e4c19e5733ef047dccdbf49), second paragraph, makes the specific minimum requirements of book IV title 4 chapter I binding on work equipment put at workers' disposal only 'voor zover' the rules transposing the product directives applicable to that equipment (first paragraph) do not apply or apply only partly; annex IV.2-2, point 1 (passage p-a0dbedf713bfc60f880283a6) adds that those specific requirements apply 'wanneer het overeenkomstig gevaar voor het betrokken arbeidsmiddel bestaat' and, for equipment already in use, do not necessarily require the same measures as the essential requirements for new equipment. The record names the employer as actor and states the art. IV.4-2 third-paragraph duty with no such condition, so title and actor suggest it applies to every such item of equipment regardless of product-directive coverage and of whether the hazard exists. These are cross-referenced scope conditions in the same archived Code, not local wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from Art. IV.2-12 (p-9e4c19e5733ef047dccdbf49) and annex IV.2-2 point 1 (p-a0dbedf713bfc60f880283a6) and add conditions: (a) the duty binds as a minimum requirement only in so far as the rules transposing the product directives applicable to the equipment do not apply or apply only partly (art. IV.2-12, second paragraph); (b) it applies only where the corresponding hazard exists for the equipment; (c) for equipment already in use it does not necessarily require the same measures as the essential requirements for new equipment. Base the actor on art. IV.2-12 (and IV.2-13 for keeping it compliant) rather than the chapter heading.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. IV.2-12 and annex IV.2-2 point 1 in the archived Code. Added evidence quoting art. IV.2-12, second paragraph, both sentences of annex IV.2-2 point 1 and art. IV.2-13; added three conditions (subsidiarity to the directive-implementing rules, corresponding hazard, equipment in use need not take the same measures as new equipment); based the actor on arts. IV.2-12 and IV.2-13; added DEPENDS_ON to lk-51872c98 (art. IV.2-12) and a dated limitation.",
+          "resolutionEvidence": [
+            "p-9e4c19e5733ef047dccdbf49",
+            "p-a0dbedf713bfc60f880283a6",
+            "p-598c73bea55d29eda00e9247"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b01dbc72466e0215c7e63b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7": "ca8a1f44101c6db409c1646c95ae83529824d1e76b51bd8dc45374f55c29bdd6"
+      },
+      "notes": "Scope conditions of art. IV.2-12 and annex IV.2-2 point 1 added; Opus b passed the record with no finding."
+    },
+    {
+      "propositionId": "lk-e2fbf50c-97d8-438b-8f35-73eee00d4a39",
+      "inputSha256": "12f9522ed5076d0aeaa89b16dad2f6e822c8354d34a590ae8f3dc20d78034759",
+      "outputSha256": "a8aed9a7f470826fd9ce8d0a9027af5bc01cef781ae4e0813a960b6789ec89ac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. IV.2-12 (passage p-9e4c19e5733ef047dccdbf49), second paragraph, makes the specific minimum requirements of book IV title 4 chapter I binding on work equipment put at workers' disposal only 'voor zover' the rules transposing the product directives applicable to that equipment (first paragraph) do not apply or apply only partly; annex IV.2-2, point 1 (passage p-a0dbedf713bfc60f880283a6) adds that those specific requirements apply 'wanneer het overeenkomstig gevaar voor het betrokken arbeidsmiddel bestaat' and, for equipment already in use, do not necessarily require the same measures as the essential requirements for new equipment. The record names the employer as actor and states the art. IV.4-3 duty with no such condition, so title and actor suggest it applies to every such item of equipment regardless of product-directive coverage and of whether the hazard exists. These are cross-referenced scope conditions in the same archived Code, not local wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from Art. IV.2-12 (p-9e4c19e5733ef047dccdbf49) and annex IV.2-2 point 1 (p-a0dbedf713bfc60f880283a6) and add conditions: (a) the duty binds as a minimum requirement only in so far as the rules transposing the product directives applicable to the equipment do not apply or apply only partly (art. IV.2-12, second paragraph); (b) it applies only where the corresponding hazard exists for the equipment; (c) for equipment already in use it does not necessarily require the same measures as the essential requirements for new equipment. Base the actor on art. IV.2-12 (and IV.2-13 for keeping it compliant) rather than the chapter heading.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. IV.2-12 and annex IV.2-2 point 1 in the archived Code. Added evidence quoting art. IV.2-12, second paragraph, both sentences of annex IV.2-2 point 1 and art. IV.2-13; added three conditions (subsidiarity to the directive-implementing rules, corresponding hazard, equipment in use need not take the same measures as new equipment); based the actor on arts. IV.2-12 and IV.2-13; added DEPENDS_ON to lk-51872c98 (art. IV.2-12) and a dated limitation.",
+          "resolutionEvidence": [
+            "p-9e4c19e5733ef047dccdbf49",
+            "p-a0dbedf713bfc60f880283a6",
+            "p-598c73bea55d29eda00e9247"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bc6cfc7b20c43fa6aaeb7b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7": "ca8a1f44101c6db409c1646c95ae83529824d1e76b51bd8dc45374f55c29bdd6"
+      },
+      "notes": "Scope conditions of art. IV.2-12 and annex IV.2-2 point 1 added; Opus b passed the record with no finding."
+    },
+    {
+      "propositionId": "lk-83561780-a7ff-4453-a428-c96247d069ff",
+      "inputSha256": "14379880f6d01721e0d593f92dc36320021b84aa32924a180d31436ba2e7ba6e",
+      "outputSha256": "d5126b090c4c8f839e9fc9ea755a7084ba664e931f061b275f75732beb3113db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The scope condition is inferred from the annex heading, but arts. VI.1-49 and VI.1-50 (passages p-0ccc508d59411d40ac3c8ec4, p-16157e435ada219dd264b671) are the operative link: measurements in the assessment of exposure to chemical agents must meet arts. VI.1-50 to VI.1-58, and art. VI.1-50 requires the technical rules of 'bijlage VI.1-1, B, 1' to be followed when choosing a method. Art. VI.1-51 names who samples (employer, competent prevention adviser or accredited laboratory). Not an overstatement, since the record keeps the 'bij voorkeur' order as a preference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite arts. VI.1-49 and VI.1-50 as the provisions that make part B applicable, base the condition on them instead of the heading, and note that art. VI.1-50 refers to 'B, 1' although part B is not subdivided in the archived annex.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition now based on arts. VI.1-49 and VI.1-50 (quoted as e8, e9) instead of the annex heading; limitation notes the 'B, 1' reference does not match the archived numbering.",
+          "resolutionEvidence": ["p-0ccc508d59411d40ac3c8ec4", "p-16157e435ada219dd264b671"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record says the actor is not named and reads part B impersonally. In the archived Code, art. VI.1-50 makes compliance operative ('Bij de keuze van een meetmethode worden de technische regels bedoeld in bijlage VI.1-1, B, 1 nageleefd'), art. VI.1-49 ties the measurements to the assessment of exposure, and art. VI.1-51 lists who samples (employer, competent prevention adviser or approved laboratory). The reference 'B, 1' does not match a numbered subdivision 1 in the current part B (which has items 1 to 4 and a standards list), so its exact reach is unclear. Also, e5 stops before 'en waarvoor aangetoond is ...' although the action states that condition, and NBN EN 45544-1 to -4 stands in passage p-86aed881f92d52ad031b329a, not the cited passage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Add a limitation citing art. VI.1-50 (choice of method must follow annex VI.1-1, B, 1) and art. VI.1-51 (who samples), noting the 'B, 1' cross-reference does not match the current part B numbering; extend e5 to the validation clause and add an evidence item from p-86aed881f92d52ad031b329a for NBN EN 45544.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Cited arts. VI.1-49 and VI.1-50 and the 'B, 1' mismatch; extended e5 to the validation clause; added e10 for NBN EN 45544 from p-86aed881f92d52ad031b329a. Art. VI.1-51 (who samples) was not added: the actor stays a reading because arts. VI.1-50 and part B are impersonal.",
+          "resolutionEvidence": [
+            "p-0ccc508d59411d40ac3c8ec4",
+            "p-16157e435ada219dd264b671",
+            "p-461162a8f360ff127ab22a54",
+            "p-86aed881f92d52ad031b329a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-461162a8f360ff127ab22a54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ccc508d59411d40ac3c8ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16157e435ada219dd264b671",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86aed881f92d52ad031b329a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "MINOR findings applied."
+    },
+    {
+      "propositionId": "lk-928310d7-1e24-4c94-8106-ab62471439a8",
+      "inputSha256": "e9d9c63f8e8f2e3fe7844f81cab69e7b51902ad47dad40e596d3acf149c86411",
+      "outputSha256": "9629aea30a8469eb96954dbc3618095f9cb0009c7b1cc8b19c53c9b84ee11025",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. VI.1-57 (passage p-a2e09c14d418589d63bead2d) settles what the record leaves as a reading: the report contains 'onder meer' the elements of annex VI.1-1 part D (so the list is a minimum), it must also meet the method used and NBN EN 689, an accredited laboratory's report forms an integral part of the employer's report, an external laboratory is responsible for the analysis report, and the employer bears responsibility for the complete measurement report unless the measurement was outsourced to an accredited laboratory. The record's actor reading is compatible but vaguer, and the limitation says responsibility was not researched.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from art. VI.1-57 and state the actor as the employer, responsible for the complete report unless the measurement is outsourced to an accredited laboratory; add that part D is a minimum ('onder meer') and that the report must also meet the method and NBN EN 689.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added evidence e14 to e19 from art. VI.1-57: actor is the employer with the laboratory responsibility split; part D is a minimum ('onder meer'); content must also meet the method and NBN EN 689; condition limited to reports on measurements compared with the limit value.",
+          "resolutionEvidence": ["p-a2e09c14d418589d63bead2d"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record says part D names no actor and that who keeps the report was not researched. Art. VI.1-57 of the archived Code says the employer draws up the report of measurements meant to compare exposure with the limit value; an approved laboratory's report is an integral part of it; the report must meet the method requirements and NBN EN 689 and contains 'onder meer' (among other things) the part D elements; an external laboratory is responsible for the analysis report, and the employer for the complete report unless the measurement was outsourced to an approved laboratory. Art. VI.1-54 keeps sampling data for at least five years. The record does not overstate (it does not call the list exhaustive), but the actor can be stated from binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the actor as the employer per art. VI.1-57 (with the approved-laboratory responsibility split), add that part D is a minimum content ('onder meer') that also must meet the method and NBN EN 689, and cite art. VI.1-54 as related retention of sampling data.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same art. VI.1-57 changes as f1. Art. VI.1-54 (retention of sampling data) was not read for this record and is not cited; the limitation now says only that retention was not researched.",
+          "resolutionEvidence": ["p-a2e09c14d418589d63bead2d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86aed881f92d52ad031b329a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2e09c14d418589d63bead2d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "MINOR findings applied."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w3/stage-imp/run-lr5-opus-w3-r2G2-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

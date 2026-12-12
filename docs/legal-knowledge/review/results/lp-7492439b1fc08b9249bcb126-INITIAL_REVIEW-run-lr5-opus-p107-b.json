@@ -1,0 +1,1376 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-7492439b1fc08b9249bcb126",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p107-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2a2a451eb69c76823957c0f56dc93622da98c681",
+  "startedAt": "2026-12-11T08:17:55Z",
+  "completedAt": "2026-12-11T08:25:17Z",
+  "assigned": [
+    "lk-021bdd9d-86ad-4c09-98bd-d284b15f484f",
+    "lk-2034f2c9-017d-4615-91ae-efea66aac9a8",
+    "lk-44442d37-2184-48c9-9b6e-b6ae805c2daa",
+    "lk-49d1cd25-7710-4df0-8918-687b06868cf8",
+    "lk-4e97f39d-c6f8-451e-9290-257f9a2a9e6c",
+    "lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2",
+    "lk-5f52fafa-3d23-4a6b-83fa-2dbd0355f8b1",
+    "lk-66c4611f-8901-4d11-821f-6eb84cd86d86",
+    "lk-67b924fc-b950-4022-bf2f-be538683fdc5",
+    "lk-693d5375-1899-4280-88dd-3d81617b7604",
+    "lk-b7ea09ba-8318-48e7-a754-e26b7217269c",
+    "lk-c10cd665-85bb-40c7-8577-7a3355503ccb",
+    "lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57",
+    "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7",
+    "lk-cfe13ecb-4795-44fc-a120-93a797746c54",
+    "lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb",
+    "lk-e21c86f2-b8c5-437b-a5fe-6b02e6695d0e",
+    "lk-eb8c6773-e076-444c-ab7a-d7c5725f5732",
+    "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418",
+    "lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-021bdd9d-86ad-4c09-98bd-d284b15f484f",
+      "inputSha256": "48485f732a6d50576ad1c3f8918a79a86f35c5680c0d8bff6e6fb7dcf4945956",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says only that the royal-decree exclusion list is not archived. The archive does hold income-tax-ratifying-act-2025-12-11 (Act of 11 December 2025, art. 2, 2°), which ratifies, with effect from its entry into force, the royal decree of 20 December 2024 introducing the investment lists and the 'klimaat- en milieu-uitsluitingslijst' of arts. 69/1 and 75 ITC. Art. 77 ITC as amended by art. 12 of the cited Act (passage p-bf68cab2f662f9119f7ff798) makes the lists lapse retroactively without ratification within 12 months. The list therefore exists and was ratified; only its content is unread.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add income-tax-ratifying-act-2025-12-11 art. 2, 2° as evidence that the exclusion list was set by the royal decree of 20 December 2024 and ratified by the Act of 11 December 2025; keep the list's content as unknown.",
+          "evidenceIds": ["e2", "e3"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3fc22224053c28b59405f098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b218c8ac26173a1d41ad8b4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf68cab2f662f9119f7ff798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0846c235af92d978c9f98b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ee8c68a67ce870175d79c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c53bcc1adedd27f6d3e8864c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 20 December 2024 (investment lists and climate and environment exclusion list), not archived",
+        "Income Tax Code 1992, consolidated art. 75 (not archived in consolidated form)"
+      ],
+      "attestation": {
+        "propositionSha256": "48485f732a6d50576ad1c3f8918a79a86f35c5680c0d8bff6e6fb7dcf4945956",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is a taxpayer whose fixed assets (machines, vans, software) fall under this Income Tax Code rule.",
+        "blind": true
+      },
+      "notes": "Art. 75, 7° and the four added paragraphs read in the 2024 Act; in force for assets from 1 January 2025 (art. 21). The Act of 18 December 2025 (archived) amends arts. 69/1, 72 and 201 but not art. 75. One MINOR graph link."
+    },
+    {
+      "propositionId": "lk-2034f2c9-017d-4615-91ae-efea66aac9a8",
+      "inputSha256": "b5e9b2f18ec5aa98e62db6b9382ae6e2247d7e4297a24e9aa4347cfa8f4df662",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a70331b81a5b42cc4c48f1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b614de046625d0b072833fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52798aee038caddda7d29100",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73553fbc96b8253da6ef50e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4b315befbfbf3ab1d7d950a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3956ef9a6ee3c373def1179f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bd8f84065a13f5216c0a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3948dc55d5b40e7c952b5cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f976c11a07282e62a04bf282",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 27 December 2006: no specific commencement found for art. 52 (art. 58 covers only arts. 55 to 57), so the default ten-day rule (7 January 2007) applies as stated"
+      ],
+      "attestation": {
+        "propositionSha256": "b5e9b2f18ec5aa98e62db6b9382ae6e2247d7e4297a24e9aa4347cfa8f4df662",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors invoice immovable work and charge VAT under royal decree no. 20, so the rule applies to their quotes and invoices.",
+        "blind": true
+      },
+      "notes": "Art. 52 text matches; the current coordination no. 39 (vat-rates-royal-decree-20-coordinated) keeps 21/6/12 % and adds 0 % table C from 1 April 2019. Historical framing and limitations are accurate."
+    },
+    {
+      "propositionId": "lk-44442d37-2184-48c9-9b6e-b6ae805c2daa",
+      "inputSha256": "12c40b4051ab269322dfab9e689dc758903974eedfe690004fd659a85279553e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The proposition is labelled historical but gives only a start date. The archived FisconetPlus rubric history (vat-rates-table-a-xxxvii) shows that this version applied from 1 June 2024 until 23 December 2024. From 24 December 2024, § 3, first paragraph, 2° and § 8, 2° were amended by the Act of 10 December 2024, art. 2. In that version the § 3 deadline for VAT to become chargeable reads 30 June 2025 instead of 31 December 2024. The rubric was then replaced from 29 July 2025 (Programme Act of 18 July 2025, art. 53). The § 3 condition 'VAT chargeable by 31 December 2024' therefore misstates eligibility for transitional sales whose VAT became chargeable between 24 December 2024 and 30 June 2025. The limitation relies on a cross-check proposition instead of the archived history.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Bound the version: 'wording applied from 1 June 2024 to 23 December 2024; from 24 December 2024 § 3, first paragraph, 2° (deadline 30 June 2025) and § 8, 2° were amended by the Act of 10 December 2024; the rubric was replaced from 29 July 2025 by art. 53 of the Programme Act of 18 July 2025'. Cite the history passages of vat-rates-table-a-xxxvii and say that § 3 used 31 December 2024 only until 23 December 2024.",
+          "evidenceIds": ["e9", "e13", "e14"],
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "For §§ 1, 2 and 4, the reduced rate is 'onderworpen aan de volgende voorwaarden', which include the client's electronic declaration with permit and contracts before VAT becomes chargeable, a copy for the contractor and the invoice mention (2° and 4°). § 3 has the supplier's co-signed declaration. These are left to an unnamed 'companion proposition'. The § 8 transitional rule (the 31 December 2023 version continues for permits filed before 1 January 2024 with VAT chargeable by 31 December 2024) and the §§ 5 and 6 retention periods with repayment are not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the companion proposition ID for the declaration conditions. Add one condition line saying that the declaration and invoice formalities are conditions of each paragraph. Add the § 8 transitional rule, or say that it is not covered.",
+          "evidenceIds": ["e2", "e6", "e10"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exclusions of landscaping, fences and cleaning apply to §§ 1, 2 and 4 (immovable work). § 3 (supply of the rebuilt dwelling) excludes only the part of the price relating to pools, saunas and similar installations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the listed exclusions apply to §§ 1, 2 and 4, and that § 3 excludes only the part of the price relating to swimming pools, saunas, mini-golf courses, tennis courts and similar installations.",
+          "evidenceIds": ["e4", "e5", "e12"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd629b951f50fab694354daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b0a317b49c3e22af6059964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883bf4e7b90558fe629fcce1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-507318d8cc1f76ad25c4bf8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7002e7077c3644ddf68c8ea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b12107b3bb72318a71a42fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 10 December 2024 (art. 2) amending rubric XXXVII, read only through the FisconetPlus coordination",
+        "Programme Act of 18 July 2025 (art. 53), read only through the FisconetPlus coordination"
+      ],
+      "attestation": {
+        "propositionSha256": "12c40b4051ab269322dfab9e689dc758903974eedfe690004fd659a85279553e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applied to Belgian construction contractors invoicing immovable work, but only to operations governed by the historical version stated.",
+        "blind": true
+      },
+      "notes": "Rubric text checked against art. 114. Version window and § 3 deadline change taken from the archived FisconetPlus history (an unofficial coordination)."
+    },
+    {
+      "propositionId": "lk-49d1cd25-7710-4df0-8918-687b06868cf8",
+      "inputSha256": "8b97e2b75cc51eee104948f116714dc2c3ef34b62e57ef1d424047b88a3e13d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The proposition presents art. 56 of the Programme Act as published as the 2007 rule. The archived FisconetPlus history of rubric XXXVII (vat-rates-table-a-xxxvii, versions at the end of the page) says the rubric was inserted with effect from 1 January 2007 by arts. 55 and 56 of the Programme Act and art. 132 of the Act of 27 April 2007 (B.S. 8 May 2007). In that coordinated 2007 text: condition 2° refers to a dwelling in 'one of the large cities' listed in the royal decrees, without the urban areas set by the city authorities; the declaration no longer requires a copy of the authority's decision confirming the location; and conditions 5° (VAT chargeable at the latest on 31 December of the year of first occupation) and 6° (invoice mention; the client's declaration discharges the contractor) are added. Condition 3° (registered contractor) was repealed from 17 June 2010 (royal decree of 2 June 2010, art. 7), 4° a) and 5° were amended from 1 January 2013, and the rubric was replaced from 1 January 2024. The proposition records none of this and gives no end date. FisconetPlus is an unofficial coordination, and the Act of 27 April 2007 is not archived, so the official wording is unverified.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the art. 56 wording was amended with effect from 1 January 2007 by art. 132 of the Act of 27 April 2007, according to the FisconetPlus coordination (unofficial). Give the coordinated conditions 1°, 2°, 4°, 5° and 6°, and give the later versions as dated ranges: 3° repealed from 17 June 2010; 4° a) and 5° amended from 1 January 2013; rubric replaced from 1 January 2024. Otherwise, narrow the proposition to 'text of art. 56 as published', with an explicit warning that it never applied unamended.",
+          "evidenceIds": ["e4", "e5", "e7", "e9"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bfde55a9009f881a2a27e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7757eb879f16e8557457391",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b378b64fdc85b7801e7e4703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2635976460c5e03db36e50b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2a545b6232c35bf2f7d6d49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b2559a582d6332002ff18f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f3c6b6a38ead4294675643a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8e3790f861f44d135a84c82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 27 April 2007 (art. 132) amending rubric XXXVII, not archived",
+        "royal decree of 2 June 2010 (art. 7), not archived",
+        "royal decrees of 12 August 2000, 26 September 2001 and 28 April 2005 (urban areas), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8b97e2b75cc51eee104948f116714dc2c3ef34b62e57ef1d424047b88a3e13d3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applied to Belgian construction contractors invoicing immovable work, but only to operations governed by the historical version stated.",
+        "blind": true
+      },
+      "notes": "Art. 56 quotes are exact, but the operative 2007 rubric differs per the archived FisconetPlus history, and condition 3° lapsed in 2010."
+    },
+    {
+      "propositionId": "lk-4e97f39d-c6f8-451e-9290-257f9a2a9e6c",
+      "inputSha256": "31826f6c93138a82bdd342f69b144f0a93499ace4e3221b8c29dc5ffd6a5091f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The EUR 30,000 threshold is stated without its VAT basis, and the limitation treats the point as open. Art. 3 of the same decree (passage p-7e3b8c2acc112715b69d320d, in the bundle) says every amount in the decree excludes VAT, and art. 7 § 1 (e6's passage) says the estimated value is computed without VAT. The limitation also says art. 6 was not read, but art. 6 (p-3857f7caf5a101e8add3b0a8) is a neighbouring passage: it says the estimate at the start of the procedure fixes the applicable rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'estimated value below EUR 30,000 excluding VAT (art. 7 § 1; art. 3)', and update the limitation on art. 6.",
+          "evidenceIds": ["e4", "e6"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e3b8c2acc112715b69d320d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75eaaf94e46e3ca9e5eb684e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3872d580ca33f148430de1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0975770c0bcf7d8d8619425a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef330c6708b3b964505f77c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e73491b36550f999512661c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3857f7caf5a101e8add3b0a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64b290fc0c62084df8fa8a67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efbe7697bb3e4e026bddb59b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "31826f6c93138a82bdd342f69b144f0a93499ace4e3221b8c29dc5ffd6a5091f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Arts. 4 § 3 and 124 of the decree and art. 92 of the Act match; one MINOR quantity clarification."
+    },
+    {
+      "propositionId": "lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2",
+      "inputSha256": "b70c962b4b2098e2a99a993b815d1546ed3d22ea1cbd4fda5b7704f4a5305a1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 162 covers only the contracts of art. 94, first paragraph, 1°: contracting authorities, and public undertakings for their public-service tasks. Under art. 94, first paragraph, 2°, other public-undertaking contracts and the contracts of holders of special or exclusive rights fall under title 3 only at or above the European thresholds, so below EUR 30,000 they are outside title 3 altogether. The actor 'a contracting entity in the special sectors' is therefore broader than the text. The limitation flags art. 94 as unread; it is archived in the same source.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Restrict the actor to contracting entities within art. 94, first paragraph, 1°, and add that holders of special or exclusive rights, and public undertakings outside their public-service tasks, are not covered below the EU thresholds.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The classic-sector art. 92 is restated as a condition. lk-c10cd665-85bb-40c7-8577-7a3355503ccb already states it, so the two propositions overlap.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Drop the art. 92 condition and link lk-c10cd665-85bb-40c7-8577-7a3355503ccb as the classic-sector counterpart.",
+          "evidenceIds": ["e6", "e7", "e8", "e9"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8b0bce031c923b5792abc4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96ff6c9a6f88198736ed9d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b70c962b4b2098e2a99a993b815d1546ed3d22ea1cbd4fda5b7704f4a5305a1d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Art. 162 wording and the 2024/2025 amendment notes are correct; two MINOR findings."
+    },
+    {
+      "propositionId": "lk-5f52fafa-3d23-4a6b-83fa-2dbd0355f8b1",
+      "inputSha256": "26ee618fcbe23c9358175106eb03fd9dcfa31cd5f10af1ec573dc8d66b18ee48",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The Act of 18 December 2025 on various provisions (act-2025-12-18-various-tax, archived, published 30 December 2025) amends art. 201 ITC. Art. 32, 7° repeals art. 201 § 2, the 30 % increased thematic deduction for companies that are not small, from tax year 2027 (art. 33, second paragraph). Art. 32, 1° to 3° moves the 10-point digital increase for small companies into a new art. 201 § 1, 1°/1 and refers to art. 69, third paragraph, for assets acquired from 1 January 2025 (art. 33, first paragraph). Art. 30 also repeals art. 69/1 § 1, third paragraph (exclusion of assets for which regional aid is requested) for the same assets. The proposition states the 30 % rate without an end date and says that later amendments were not checked, although the amending act is archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Limit the 30 % rate for non-small companies to tax years up to 2026, and add that art. 201 § 2 is repealed from tax year 2027 by art. 32, 7° and art. 33 of the Act of 18 December 2025. Leave the rate that then applies to non-small companies unknown unless the consolidated ITC is read. Cite the Act for the restructured digital increase.",
+          "evidenceIds": ["e8", "e7"],
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor is 'natural person or company', but the only rate condition read (art. 201 § 1, 1°) covers small companies. The rates for natural persons (art. 70) and the basic deduction for companies that are not small were not read. The title's unqualified 'basic deduction 10%' therefore generalises beyond the text read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the 10 % basic deduction quoted covers small companies under art. 201 § 1, 1°, and that the regime for natural persons and for non-small companies was not read.",
+          "evidenceIds": ["e7"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ae75c8fc9e0f5bdad3b4388",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13beed4942e931556e450e3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-195f694d210cc512c4eabe1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf68cab2f662f9119f7ff798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63cfa357cc38ec4a633e9a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e34395863b736e7eb8fa612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0846c235af92d978c9f98b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ee8c68a67ce870175d79c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c53bcc1adedd27f6d3e8864c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f68a8af3d80caba457ca3c09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992, consolidated arts. 69, 70 and 201 after the Act of 18 December 2025 (not archived in consolidated form)"
+      ],
+      "attestation": {
+        "propositionSha256": "26ee618fcbe23c9358175106eb03fd9dcfa31cd5f10af1ec573dc8d66b18ee48",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is a taxpayer whose fixed assets (machines, vans, software) fall under this Income Tax Code rule.",
+        "blind": true
+      },
+      "notes": "Arts. 69 and 201 as replaced in 2024 are quoted correctly, but the archived Act of 18 December 2025 repeals art. 201 § 2 (30 %) from tax year 2027."
+    },
+    {
+      "propositionId": "lk-66c4611f-8901-4d11-821f-6eb84cd86d86",
+      "inputSha256": "7cd7627d3d18172730a350b7e8ff262a8e6b6eeedfb6b18969604130b70955dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b614de046625d0b072833fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52798aee038caddda7d29100",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c72e64c1326ee0e10bdf345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bfde55a9009f881a2a27e34",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree no. 20, arts. 1bis and 1ter as they stood in 2006-2010 (content and later extensions), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7cd7627d3d18172730a350b7e8ff262a8e6b6eeedfb6b18969604130b70955dd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applied to Belgian construction contractors invoicing immovable work, but only to operations governed by the historical version stated.",
+        "blind": true
+      },
+      "notes": "Arts. 53 and 54 quoted exactly; the proposition is limited to the inserted end date and says that the regimes' content and later history were not read."
+    },
+    {
+      "propositionId": "lk-67b924fc-b950-4022-bf2f-be538683fdc5",
+      "inputSha256": "5346482a3baf16682379cf7180f51ea3cb854c4c7f007d5cc800a7867ce28543",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 87/1 sits in title 2, chapter 5 (execution, classic sectors) of the Act. Under art. 92 of the same Act (p-a87745043ee071a5a07da9ba), public contracts with an estimated value below EUR 30,000 are subject only to title 1 (except arts. 12 to 12/8 and 14), chapter 1 of title 2 and art. 165 § 2, so art. 87/1 does not apply to them. Title 3 (special sectors) has no corresponding article in the archived text: its chapter 5 holds arts. 156 and 157. The proposition states the prohibition for claims under 'a public contract' without these limits. Small public works below EUR 30,000 are common for the companies Flie serves.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the conditions 'classic-sector public contract under title 2' and 'estimated value of at least EUR 30,000 (art. 92 excludes art. 87/1 below that)', citing art. 92. Note that no equivalent rule was found in title 3.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Under § 3, the assignment or pledge to lenders also excludes advances (arts. 12/1 to 12/8), and it is allowed only if the credit or advances are used at the same time as, or after, the notice of the assignment. § 5, second paragraph also bars the lender from using the sums for other claims until acceptance. These qualifiers are omitted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'advances aside' and 'provided the credit is used at the same time as or after notice of the assignment' to the second exception, and mention § 5, second paragraph.",
+          "evidenceIds": ["e5", "e7", "e8"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6213cfd48e784bd1ae8b260d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dbed3b63636d84ae851231b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0083594035bb1ece0e9b2931",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5346482a3baf16682379cf7180f51ea3cb854c4c7f007d5cc800a7867ce28543",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Art. 87/1 wording is correct (inserted 9 June 2022; advances excluded from 1 January 2024), but its scope boundary under art. 92 is missing."
+    },
+    {
+      "propositionId": "lk-693d5375-1899-4280-88dd-3d81617b7604",
+      "inputSha256": "ff4fa5aaebed1c96e9894c9d4162a52e36afad2f5b76d59c1e0afc415c828f1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-33abca544092245cea878e27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1816f8fc2e943a7cd09f740b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3c1ad27dba4ef74531ec7b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ae6296f6a59f8c8bfb1c9f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 9 March 2022 (threshold set by the King), covered by other propositions"
+      ],
+      "attestation": {
+        "propositionSha256": "ff4fa5aaebed1c96e9894c9d4162a52e36afad2f5b76d59c1e0afc415c828f1f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Arts. 14/1 and 14/2 quoted correctly with their in-force notes; art. 92 does not exclude art. 14/1, so the King's threshold governs small contracts."
+    },
+    {
+      "propositionId": "lk-b7ea09ba-8318-48e7-a754-e26b7217269c",
+      "inputSha256": "a2987bc3593d0b7da073854f7db05bceeb12aad3f7d967b2c90f1b09686fc820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Four independently amendable revision clauses (art. 38/8 levies, arts. 38/9 and 38/10 unforeseeable circumstances, art. 38/12 suspensions) are combined in one proposition. The precaution duty listed as an 'exception' belongs to the art. 38/12 § 2 suspension clause; it is not an exception to the others.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into propositions per article (38/8; 38/9 and 38/10; 38/12). Move the precaution duty to the art. 38/12 § 2 proposition as an obligation that applies when the authority suspends under such a clause.",
+          "evidenceIds": ["e15"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ce7a2f510eb164c3afd3bdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-156b2966da2e51bb6d46f096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2aace0528ae864f5466330b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd729339620ee02ea1b4d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a2987bc3593d0b7da073854f7db05bceeb12aad3f7d967b2c90f1b09686fc820",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "All quoted thresholds (2.5 %, EUR 175,000/225,000/300,000, 15 %, one twentieth, 10 working or 15 calendar days) match the archived text; art. 6 § 2 and art. 9 limits are noted."
+    },
+    {
+      "propositionId": "lk-c10cd665-85bb-40c7-8577-7a3355503ccb",
+      "inputSha256": "8e6ab376c2ad2d8b1b871b4968f34ba782590511e9fd408d9bdfafa3d98137dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e6ab376c2ad2d8b1b871b4968f34ba782590511e9fd408d9bdfafa3d98137dd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Art. 92 wording with its 2024 and 2025 amendments matches; arts. 12 to 12/8 (payment and advances), art. 14 (communication) and art. 165 § 2 (annual report of limited-value contracts) checked in the same source."
+    },
+    {
+      "propositionId": "lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57",
+      "inputSha256": "50442be14c7c21f00737584f43d29e0349928c64ee40637453d2eced35c578aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 32 transfers the bond to extensions 'behoudens andersluidende bepaling in de opdrachtdocumenten' (unless the documents provide otherwise), and only for extensions within art. 57, second paragraph of the Act. The title and the exception state the transfer without that qualifier.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'unless the contract documents provide otherwise' to the carry-over statement in the title and in the exceptions.",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4478b77541cf4ed08354d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ca93f640e61b6bc56d8c66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e69923ad6181b2140023f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aef06986aff477f7ce7eae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df32bc6a18320ae6dde16114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f2bf16a3e4570b3e7360b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c47c54acaac189ebdb465ee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d3b25029a75c6db3342d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6d2ee892029821a5abe586c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2150d3c6178e08530b5195",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aeb1a2342c857e66d1a1ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c98377efcde7b8b373d0af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "50442be14c7c21f00737584f43d29e0349928c64ee40637453d2eced35c578aa",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Arts. 25 (2023 wording, EUR 50,000), 27, 32, 33 (2023 wording), 33/1 and 93 checked; one MINOR qualifier."
+    },
+    {
+      "propositionId": "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7",
+      "inputSha256": "d37a7b04aee60933fdfd187d9e917d1e9f4e0ee7ad1606489ac012b190641b2c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The proposition says advances 'may be granted only in listed cases' and are capped at 50 %, citing art. 67 of the royal decree only. Since 1 January 2024, arts. 12/1 to 12/8 of the Public Procurement Act (inserted by the Act of 22 December 2023; archived in public-procurement-act-2016 and stated in lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418) govern advances. No advance is granted unless the contract documents provide one, up to 20 % of the reference value. The authorities of art. 2, 1°, a) and b) must pay one to SME contractors (5, 10 or 20 %) and in certain negotiated procedures (15 %), subject to exclusions and a EUR 225,000 cap. Only the art. 12/4 § 2 cases, including works with very large prior investments (at most 50 %), may exceed 20 %. The statute outranks the decree. Art. 67 § 2 itself was amended by the same Act from 1 February 2024, which shows the link. As written, the proposition misstates the current advance regime for works contracts with SME contractors.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove 'only in listed cases' and the 50 % cap as the general rule. State that advances are governed by arts. 12/1 to 12/8 of the Act (link lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418 as DEPENDS_ON), and that art. 67 of the decree applies only insofar as it is compatible. Alternatively, split the advance claims out and keep this proposition to art. 66.",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-175120853aab21dee8450506",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267db119de407830f8121925",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 22 December 2023 amending the Public Procurement Act (transitional provisions for procedures started before 1 January 2024), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d37a7b04aee60933fdfd187d9e917d1e9f4e0ee7ad1606489ac012b190641b2c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Art. 66 claims are correct; the advance claims ignore the higher-ranking Act regime in force since 1 January 2024."
+    },
+    {
+      "propositionId": "lk-cfe13ecb-4795-44fc-a120-93a797746c54",
+      "inputSha256": "da505d2274c00ace7817254f31f6c0527a895609c75ccbe5e65cb965d4487cfc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says that prices 'may be revised only through' a revision clause. Art. 10 says that the lump-sum basis does not prevent revision for economic and social factors provided that the documents contain such a clause. It does not exclude revision for unforeseeable circumstances under art. 11, or the levies clause of art. 38/8 of the decree, which applies by law.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Rephrase as 'price revision for economic and social factors requires a clear, precise and unambiguous revision clause in the contract documents', and link art. 11.",
+          "evidenceIds": ["e4"],
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63f3009fddbc73d3d81c1b37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75748280eabcb4e3eda54b3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3972b3298fbdd37a7f9a9578",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab1ce82580ea37f1e329c8c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9d3554656d0d0a79abd0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 30 March 1976 on economic recovery measures, art. 57, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "da505d2274c00ace7817254f31f6c0527a895609c75ccbe5e65cb965d4487cfc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Arts. 9 and 10 quoted correctly; these title 1 rules also apply below EUR 30,000 under art. 92."
+    },
+    {
+      "propositionId": "lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb",
+      "inputSha256": "63695d3a5d6b4e9f6379e9353cd02c6d4a3f99a614d69abb39a3bc823f18ad8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Eight articles (delivery period, delivery list, delay fines, payment period, acceptance and bond release) with independent triggers and consequences are combined in one proposition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split at least the delay fines (art. 123), the payment period (art. 127) and the acceptance periods (arts. 128 to 131) into separate propositions.",
+          "evidenceIds": ["e7", "e9", "e12"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a71fdab2a41e6bd9d6217770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-688a5eccd0871ac1a79504a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8529e50a1e8dfc76a0059cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-264e0aeaf81a351b37cb1881",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d667a3287ed2f3a49ef5427c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd937ecc819ce8a35de48bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0d9c857ed925ce177099bcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31b2896757aafbffacb9ea85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f79552fbb2617c75076d886c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7c18a4eb0bfc0591ba4244d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c228b1aa10af1b79188eb15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39aa162532dd82231f9101bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ecf17b7e798023d3ebddb6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fccd02cace629a2db473d229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ead61123cb7baefdcca7b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9305fe188198e4358bbf5885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162d44b5bc8bf1c7e80aecb9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "63695d3a5d6b4e9f6379e9353cd02c6d4a3f99a614d69abb39a3bc823f18ad8b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it also performs public supply contracts within the decree scope.",
+        "blind": true
+      },
+      "notes": "All quoted periods, percentages and amounts match the archived text, including art. 127 in its wording from 1 January 2025."
+    },
+    {
+      "propositionId": "lk-e21c86f2-b8c5-437b-a5fe-6b02e6695d0e",
+      "inputSha256": "8073e23782114097dc888f07a738e537c33135fbd471cdb2a43364b360167440",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-054f1f2822c6c3e3c25aaf26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-253c21c86a32dee3d737559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a67d679f6949cce4d76cffbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9728f7c33e98572df6beb095",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8073e23782114097dc888f07a738e537c33135fbd471cdb2a43364b360167440",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Arts. 3 to 6 match; the art. 6 § 5 opt-in is mentioned."
+    },
+    {
+      "propositionId": "lk-eb8c6773-e076-444c-ab7a-d7c5725f5732",
+      "inputSha256": "fead3720c45b52f4914909093571e306b099e8784a2d5af517521a30ff942348",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Control of works (art. 82) and ex officio measures (art. 87) are independent rules with different triggers, combined in one proposition. The 'one percent' figure rests on quotes cut around the damaged character; the limitation explains this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split art. 82 (control, counter-test, rejected products) from art. 87 (ex officio measures and costs).",
+          "evidenceIds": ["e4", "e5"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-389efb41789bc112d709e454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6debb0c81e0fa75d33f66e7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb0f2125ceb07582b4e54a75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff7b03ef762392d0bfadf8bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf355b96ce2626d94c21c835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d82c9f6a3a69ce72bbd158e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fead3720c45b52f4914909093571e306b099e8784a2d5af517521a30ff942348",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Arts. 82 and 87 checked; the 1 % with a maximum of EUR 15,000 matches the original ('één percent')."
+    },
+    {
+      "propositionId": "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418",
+      "inputSha256": "253d7acb7269d85c7c0a5a243c037436d3af9cd1dc6736f8a97dec190eb28164",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The mandatory SME advance is stated without the value boundary of the same Act. Art. 92, first paragraph, 1° (and art. 162 for the special sectors) excludes arts. 12 to 12/8 for public contracts with an estimated value below EUR 30,000. Below that value there is no mandatory advance, and arts. 12/1 to 12/8 do not apply at all. Many small public jobs of the construction companies Flie serves fall below this threshold.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the condition 'public contract with an estimated value of at least EUR 30,000 (arts. 12 to 12/8 do not apply below that, art. 92, first paragraph, 1°, and art. 162, first paragraph, 1°)', with evidence from p-a87745043ee071a5a07da9ba.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60be53c0160709ea9a1751c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8f067c3a46d31395ce78984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88d021286a5b54d6932e241",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc8a5a275566441aed10937e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d8f0208baccd91d518ac357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daf9e6156ac956f2230777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30e073bc398c9af9e55c06bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a8919994711445abfa82ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5a91d695373711405fb688",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 22 December 2023 (transitional provisions), not archived",
+        "royal decree setting the other conditions for paying the advance (art. 12/7, second paragraph), not read"
+      ],
+      "attestation": {
+        "propositionSha256": "253d7acb7269d85c7c0a5a243c037436d3af9cd1dc6736f8a97dec190eb28164",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Percentages, SME classes, exclusions and the EUR 225,000 cap match arts. 12/1 to 12/4; the art. 92 boundary is missing."
+    },
+    {
+      "propositionId": "lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5",
+      "inputSha256": "2408075e1d396d741f8d7aa020c48019c1db212673eb441726390f8e4d05e359",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Under art. 80 § 5, second paragraph, payment of the flat 10 % compensation requires the contractor to submit a claim or an equivalent written request; this is omitted. The duty to continue the works is filed under quantities rather than as an obligation.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'payment requires a claim (schuldvordering) or an equivalent written request', and move the duty to continue the works to the action or to a condition.",
+          "evidenceIds": ["e12", "e9"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd7b29189fe7b1fd1a325b20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1f190eb72d80ea79be0ab48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540d0a114aa137d300373925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1438607b771a8319af2876aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-624b78c01a1364db6aa80839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973f649afb8c43b451c4f6d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2408075e1d396d741f8d7aa020c48019c1db212673eb441726390f8e4d05e359",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company that performs or bids for public contracts within the Act or decree scope; private works are outside it.",
+        "blind": true
+      },
+      "notes": "Art. 80 checked; the Report to the King is used only for the history of the changes and is marked as not law."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19,
+      "detail": "exit 0, no errors; 6256 propositions checked (version-status warnings only, none for this package)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6256 records, 173 edges: 0 errors, 3 warnings (unrelated unresolved references), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 72
+  }
+}

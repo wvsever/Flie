@@ -48,21 +48,24 @@ export type NextAction =
 
 /**
  * When a duty is due, as the register records it (ADR 0025, deadlines amendment). A duty
- * without a recorded deadline has none.
+ * without a recorded deadline has none. The declaration of works is due before the works start
+ * (Act of 27 June 1969, art. 30bis, § 7); the 15 calendar days of the royal decree of 25 January
+ * 2001, arts. 46 and 47, apply only to the prior notice of its art. 45, so the value does not name
+ * them (Fable review, 7 December 2026; formerly 'fifteen-days-before-works-start').
  */
-export type Timing = 'before-work-each-day' | 'in-real-time' | 'fifteen-days-before-works-start';
+export type Timing = 'before-work-each-day' | 'in-real-time' | 'before-works-start';
 
 export type ComplianceReason =
   // required
   | 'threshold-reached'
   | 'several-subcontractors'
-  // unknown since the rule check of 6 December 2026 (required before it)
-  | 'prior-notice-works'
   | 'engaged-subcontractor'
   | 'subcontractors-every-level'
   // not applicable
   | 'activity-not-covered'
   | 'below-threshold'
+  /** The declaration of works: the works entrusted to the company, not the site's total. */
+  | 'below-declaration-threshold'
   | 'before-cleaning-start'
   | 'before-ciao-start'
   | 'from-ciao-start'
@@ -87,7 +90,9 @@ export type ComplianceReason =
   | 'contract-value-unknown'
   | 'subcontractors-unknown'
   | 'subcontractor-count-unclear'
-  | 'prior-notice-unknown';
+  | 'prior-notice-unknown'
+  // required until the owner's decision of 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4)
+  | 'prior-notice-works';
 
 /**
  * The subcontractors the company engaged on the project, as far as the facts tell (ADR 0042):
@@ -327,14 +332,19 @@ function declarationOfWorks(facts: SiteFacts): Decision {
   if (count !== 'none' && value >= DECLARATION_ONE_SUBCONTRACTOR_EUR) return required;
   // Below €5,000 one direct subcontractor with its own may count as one or as two (Q-411eada9).
   if (count === 'unclear') return unknown('subcontractor-count-unclear');
-  // Below the exemption amount; § 9, third paragraph, leaves no exemption for prior-notice works.
-  // The owner's reading (D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed): a recorded prior notice ends the
-  // exemption. The Act names only the "other works" of § 1, 1°, b); the explanatory memorandum
-  // (Chamber DOC 53 3053/001, pp. 9-11, not law) reads more widely, so the saved texts do not
-  // settle it for construction works (rule check, 6 December 2026; awaiting the owner).
+  // Below the exemption amount. Act of 27 June 1969 (social-security-act-1969), art. 30bis, § 9,
+  // third paragraph, removes the exemption for the works of § 1, 1°, b) that need a prior notice
+  // under the Welfare Act, the "other works" than those of a). Every activity this rule reaches
+  // (construction, ready-mixed concrete) is a work of a), and the explanatory memorandum
+  // (Chamber DOC 53 3053/001, pp. 9-11, not law) reads the paragraph more widely, so the saved
+  // texts do not settle whether a recorded prior notice ends the exemption here: unknown, ask the
+  // adviser (owner's decision, 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4, replacing
+  // the careful-side reading D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed; ADR 0042).
   if (facts.priorNotice === null) return unknown('prior-notice-unknown');
-  if (facts.priorNotice) return { state: 'required', reason: 'prior-notice-works' };
-  return notApplicable('below-threshold');
+  if (facts.priorNotice) return unknown('prior-notice-works');
+  // Art. 31 of the royal decree of 27 December 2007 reads the works "die aan hen zijn
+  // toevertrouwd", the company's own contract, not the site's total as attendance does.
+  return notApplicable('below-declaration-threshold');
 }
 
 /**
@@ -361,7 +371,7 @@ function declarationOfWorksByChoice(facts: SiteFacts): Decision {
   if (everyLevel) return { state: 'required', reason: 'subcontractors-every-level' };
   // Direct subcontractors only: one subcontractor below €5,000, as the version 2 tail decides.
   const asOne = declarationOfWorks({ ...facts, subcontractors: 'one' });
-  return asOne.state === 'not-applicable' && asOne.reason === 'below-threshold'
+  return asOne.state === 'not-applicable' && asOne.reason === 'below-declaration-threshold'
     ? notApplicable('below-threshold-direct-only')
     : asOne;
 }
@@ -377,6 +387,12 @@ export const RULES: readonly RuleVersion[] = [
     validFrom: ATTENDANCE_CHECKED_ON,
     validUntil: null,
     validated: true,
+    // Act of 8 December 2013 (presence-registration-act-2013-12-08), art. 10, inserting art.
+    // 31quinquies, third paragraph, in the Welfare Act, until 31 December 2026: each contractor
+    // makes sure every person entering the site on its instruction is registered before entering.
+    // Each person's own duty to register presence immediately and daily (art. 31sexies, § 1;
+    // not where registration is made elsewhere than on the site, § 3) is not a duty Flie asks of
+    // a worker: the office registers in Checkinatwork, and the office pages say so.
     duties: { company: 'register-ciaw-before-work' },
     timing: { company: 'before-work-each-day' },
     decide: attendance(['construction', 'ready-mixed-concrete'], 'ciaw'),
@@ -439,7 +455,7 @@ export const RULES: readonly RuleVersion[] = [
     validUntil: DECLARATION_V3_FROM,
     validated: true,
     duties: { company: 'declare-works-before-start' },
-    timing: { company: 'fifteen-days-before-works-start' },
+    timing: { company: 'before-works-start' },
     decide: declarationOfWorks,
   },
   {
@@ -453,7 +469,7 @@ export const RULES: readonly RuleVersion[] = [
     validUntil: null,
     validated: true,
     duties: { company: 'declare-works-before-start' },
-    timing: { company: 'fifteen-days-before-works-start' },
+    timing: { company: 'before-works-start' },
     decide: declarationOfWorksByChoice,
   },
 ];

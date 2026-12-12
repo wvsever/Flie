@@ -1,0 +1,646 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-59b7da228bc8b7e661e15e58",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-59b7-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4e92ec99299917a36dc52fedc4ca1ec841311af3",
+  "startedAt": "2026-12-10T20:01:06Z",
+  "completedAt": "2026-12-10T20:05:08Z",
+  "assigned": [
+    "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c",
+    "lk-2447650c-4d22-497f-a726-a7fe880576ff",
+    "lk-4c0e63fd-3e1b-4f3c-bc73-d31cd0f273f4",
+    "lk-58583efa-c85d-4eba-8db6-6f0e89729f03",
+    "lk-5d4005b8-410b-4fc2-af63-613b833769fa",
+    "lk-76f0d7ef-7dd1-4e78-b995-4162e662d93b",
+    "lk-9c4e1939-a7f8-49de-b85e-c77309bf9baa",
+    "lk-ac060ea5-a2e0-4342-960d-3a3a47a8a8c5",
+    "lk-b4870594-e5e6-476e-b892-fe0fb33dcbb2",
+    "lk-d3e8196d-2f40-428a-9197-6b9b682eced5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c",
+      "inputSha256": "d4a3a03feba5c8d681c2e4bddfe7d861e5a42622afcf6c6a8c56a339c6ab8836",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. 95 as replaced by the royal decree of 12 August 2024 (in force 1 January 2025) is read correctly, including the 30-day processing period, the 5-day invoice request, the 60-day healthcare exception, the two alternative start points and the two suspension grounds. Which contracts the new version governs depends on the transitional provisions of the amending decree, which is not archived; the proposition already states this limitation, so the open point is bounded, not a defect.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e5", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Scope statements checked against the archived arts. 5, 6 and 9: art. 5 (EUR 30,000 threshold, subject to art. 6 § 5), art. 6 § 4 (art. 95 not applicable to public enterprises in the special sectors) and art. 9 §§ 2, 3/1 and 4 are cited correctly. Art. 6 § 2 keeps art. 95 applicable to the contracts listed in art. 6 § 1, 1° to 6°, so 'art. 6 lists exclusions' should not be read as excluding art. 95 for those. The Report to the King on art. 96 (promotion contracts) concerns a provision repealed in 2017 and does not limit art. 95.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2aeb1a2342c857e66d1a1ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47152112a3d24761f8767186",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-913207692d3b1a497d88c18d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0d7ee391c254f93ad82a023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7120ed71c87143950988a6a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b6325311adb36538eb9cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 amending the royal decree of 14 January 2013 (transitional provisions for the new art. 95) is not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "d4a3a03feba5c8d681c2e4bddfe7d861e5a42622afcf6c6a8c56a339c6ab8836",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors performing public works contracts within the decree's scope submit claims under art. 95.",
+        "blind": true
+      },
+      "notes": "Operative art. 95 (2025 version) entails every material claim; Report to the King used only for context."
+    },
+    {
+      "propositionId": "lk-2447650c-4d22-497f-a726-a7fe880576ff",
+      "inputSha256": "243698d0c76f8ee94f5cf1067ff2c729b860bffda18f52f88082bf232ba5aa87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4bd5da83b59c5bc7ada16e0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8496323eb440686e43ed2ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56933653d35ea96a5dac30b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees on the approval of medical services and worker consultation under art. 29 are not read (stated in the proposition)."
+      ],
+      "attestation": {
+        "propositionSha256": "243698d0c76f8ee94f5cf1067ff2c729b860bffda18f52f88082bf232ba5aa87",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers are private-sector employers under the Accidents at Work Act and may set up or join an approved medical service.",
+        "blind": true
+      },
+      "notes": "Five cumulative conditions and the insurer-cost rule match art. 29; the seafarers' muster-roll variant is irrelevant to construction."
+    },
+    {
+      "propositionId": "lk-4c0e63fd-3e1b-4f3c-bc73-d31cd0f273f4",
+      "inputSha256": "b28899a86e7a8532945a6bd788cfc9f4cbb4947aae80f9d68d2f743736c5ad83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a828203a57dc251368efad8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580946cf9499e940a5342ec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e308a8a51e3b2deb8574939d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b28899a86e7a8532945a6bd788cfc9f4cbb4947aae80f9d68d2f743736c5ad83",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 9 presumption applies to any work accident of a worker of a Belgian construction employer.",
+        "blind": true
+      },
+      "notes": "Art. 9 quoted verbatim; checked with art. 7 (the separate presumption that an accident during performance occurs by its performance); kind 'definition' is acceptable for a statutory presumption."
+    },
+    {
+      "propositionId": "lk-58583efa-c85d-4eba-8db6-6f0e89729f03",
+      "inputSha256": "b242d04337600251cb92ac378cf52562de4f75433a45a977fbfef43be0321c43",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The cited art. 2 contains, in its third paragraph ('In afwijking van het eerste lid'), a derogation from the eight-day duty: a light accident (art. 1, 4°) recorded in the register of Codex art. I.5-6 § 3 need not be declared to the insurer, and if it later worsens the eight days run from the day after the employer learns of the worsening. The title and action state the duty for every work accident and the exceptions array is empty; the only mention is a limitation saying the exception is 'a separate proposition', without naming it or linking it. For a P0 deadline that Flie may surface as an office reminder, the structured fields overstate the duty for a common class of on-site construction incidents. Art. 62 of the Act (archived, p-c7dd50682a9d0171885dddd7) confirms that the King may exempt light accidents.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception with a quote from p-944d2b380dbce80696c973cb ('In afwijking van het eerste lid moet het licht ongeval, dat wordt geregistreerd in het dossier bedoeld in [3 artikel I.5-6' ... 'niet worden aangegeven aan de verzekeringsonderneming.') stating that a recorded light accident is not declared unless it worsens; qualify the title ('declares a work accident, other than a recorded light accident, ...'); name lk-d3e8196d-2f40-428a-9197-6b9b682eced5 in the limitation and, if the graph is used, add an EXCEPTION_TO relationship from lk-d3e8196d to this proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The second paragraph of art. 2 is an obligation of the management committee for work accidents (Fedris) to pass data to the external prevention service, not a condition of the employer's declaration. The odd reference to 'the data referred to in the second paragraph' reads as the data of art. 62 of the Act, whose fifth paragraph has Fedris pass the declaration elements to the inspector and the external prevention service; art. 62 is archived, so the limitation saying it was not read can be updated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move this text to limitations as context (Fedris, not the employer, forwards the data; cf. Accidents at Work Act art. 62, fifth paragraph) or drop it; keep conditions for prerequisites of the employer's duty.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ddb37ea9a1cf3bd9f36fdb26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-944d2b380dbce80696c973cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e16c03bc7abb13e4beefea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5c6c5e230aa2cc75b32aea9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75248c1f962d00ee900c1108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bf58d79d257f0a87d521748",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afaffc73a95847dbf6311859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d932576ad1000bc7a31179",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82d3335aa0489de35399e972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b7b6ac8604a761a9af5db8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b242d04337600251cb92ac378cf52562de4f75433a45a977fbfef43be0321c43",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer whose worker has a work accident must declare it to its accident insurer.",
+        "blind": true
+      },
+      "notes": "Eight-day period, form/electronic model and immediate medical certificate are correct; the light-accident derogation in the same article is missing from the structured fields."
+    },
+    {
+      "propositionId": "lk-5d4005b8-410b-4fc2-af63-613b833769fa",
+      "inputSha256": "46382506a8b771807836340e94ad857d9a7605b6748429024a34602d0c83a26c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception is accurate, but the parenthetical '(court-awarded maintenance)' fits only art. 1410 § 1, 1°; art. 1409bis concerns a debtor without art. 1409 income who keeps necessary income by order of the attachment judge. The wording can be read as if both were maintenance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Write: 'does not apply to payers of amounts under art. 1409bis (necessary income of a debtor without wages, fixed by the attachment judge) and art. 1410 § 1, 1° (court-awarded maintenance)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c2fb5b5be282664ca75eeae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91bc3fc6b273bd6d843e301",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa421cbd0164e47cb298d7c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc78ab7e40943ef9b729fcf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f79da04446e805b5521cbadf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d031fe6973dd84dd1c9c912",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a6634f1aa4fb02c991b4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d807ba2d8cb6bcddd5d22181",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11a36fafd1f77dd5ebcd1f1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0913673003060d6c5d68ba5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Criminal Code provisions defining a level-1 penalty (after the Act of 30 March 2026) are not read (stated in the proposition)."
+      ],
+      "attestation": {
+        "propositionSha256": "46382506a8b771807836340e94ad857d9a7605b6748429024a34602d0c83a26c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer paying wages by transfer to a worker's current account is the payer bound by art. 1411bis § 4 and the code /A/ of the royal decree of 4 July 2006.",
+        "blind": true
+      },
+      "notes": "Duty, code /A/, placement rule, penalty level and fine cap (in force 1 September 2026) and the 1409bis/1410 § 1, 1° exception match the archived texts."
+    },
+    {
+      "propositionId": "lk-76f0d7ef-7dd1-4e78-b995-4162e662d93b",
+      "inputSha256": "a383399d35535710fe067feb5c9843149ce13bfd7445daff591d5fb66b0710c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75248c1f962d00ee900c1108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf58d79d257f0a87d521748",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce63a16611b3a1427f7b643",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a383399d35535710fe067feb5c9843149ce13bfd7445daff591d5fb66b0710c2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer whose worker had a work accident may be asked by the insurer, the victim or an inspector for the gross-pay statement.",
+        "blind": true
+      },
+      "notes": "Trigger (base wage not computable from the social security declaration), 10 working days from each of the three alternative requests, model form and individual-account substitute all match art. 6."
+    },
+    {
+      "propositionId": "lk-9c4e1939-a7f8-49de-b85e-c77309bf9baa",
+      "inputSha256": "fad2bf651949743b8bb116f419fe57eff61caeefc344077a80829139afbbd10b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "The actor text ('provider referred to in art. 20, § 1, a taxable person established in Belgium') is supported by § 1 (context passage p-6bf980779106a5adeb6a37e7), not by e1, which quotes § 2. The reverse charge itself also requires the customer to be a taxable person filing periodic returns (§ 1); that condition belongs to the § 1 proposition and does not affect this definition of § 2.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6bf980779106a5adeb6a37e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-832fa2b5680f41fcc33433a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b039e3ac045e1786116d7cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 19, § 2 (definition of works in immovable property) is not read (stated in the proposition)."
+      ],
+      "attestation": {
+        "propositionSha256": "fad2bf651949743b8bb116f419fe57eff61caeefc344077a80829139afbbd10b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies perform the works in immovable property and the listed installation works that § 2 defines.",
+        "blind": true
+      },
+      "notes": "Every item of § 2 (1° a-f, 2°, 3°, staff provision) and the 'to the extent not works in immovable property' qualifier is reproduced correctly."
+    },
+    {
+      "propositionId": "lk-ac060ea5-a2e0-4342-960d-3a3a47a8a8c5",
+      "inputSha256": "a40baf9e18aec261afbde274713358c70aeeb5165c47df4e9e36d0e1964a439f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-238b453d60596a89e11fccc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ae75c8fc9e0f5bdad3b4388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13beed4942e931556e450e3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0846c235af92d978c9f98b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ee8c68a67ce870175d79c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c53bcc1adedd27f6d3e8864c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992 consolidated text (arts. 68 and 275/1 ff.) is not archived; the numbering of title 6, chapter 1, section 4, subsection 3 is unverified (stated in the proposition)."
+      ],
+      "attestation": {
+        "propositionSha256": "a40baf9e18aec261afbde274713358c70aeeb5165c47df4e9e36d0e1964a439f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that builds fixed assets with its own staff and uses a withholding-tax exemption (for example overtime or team work) falls under the supplemented art. 68.",
+        "blind": true
+      },
+      "notes": "Art. 3 of the Act of 12 May 2024 and art. 21, second paragraph (assets from 1 January 2025), entail the claims; the 'for example' exemptions are flagged as unverified."
+    },
+    {
+      "propositionId": "lk-b4870594-e5e6-476e-b892-fe0fb33dcbb2",
+      "inputSha256": "d6dfa42dc44686dd5d7c1891ad648b8b9e3fa3df0582011b3a4ada898c07629e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One proposition states seven independently amendable articles with different actors, triggers and consequences: computation and start of the performance period (art. 147), change orders and price proposals (art. 151), redoing non-conforming services (art. 153), delay fines (art. 154), ex officio measures (art. 155), final acceptance (art. 157) and release of the bond (art. 158). Art. 9 § 4 allows the contract documents to derogate from several of them separately (151 and 154 need express reasons), so they change and apply independently. The package's own history split the art. 95 bundle so that each article is stated once; this one is still a bundle, and its action ('perform within the period and redo non-conforming services') covers only two of the seven rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e7", "e8", "e11", "e12", "e13"],
+          "proposedCorrection": "Split into: (1) art. 147 performance period (working-day exclusions, holiday closure unless award criterion, start day); (2) art. 151 change orders (oral order assimilated if reported within 48 hours by registered or dated electronic sending and not refuted within three working days; price proposal within thirty days; extension or exclusion of extension; 10 percent compensation under § 5); (3) arts. 153 and 155 redo and ex officio measures (extra costs only on services actually reordered or done in-house; costs of contract for account 1 percent of the original amount, at most EUR 15,000); (4) art. 154 delay fines (0.1 percent per day of the value of the late services, cap 7.5 percent, documents may raise to at most 10 percent when the period is an award criterion, value basis, EUR 75 floor, parts and phases); (5) arts. 157 and 158 final acceptance and bond release.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 158 says the bond 'kan ... ineens ... worden vrijgegeven' (may be released at once); the exception states that it 'is released at once'. The title says 'may'. Likewise art. 154, second paragraph, lets the contract documents raise the fine percentage to at most ten percent; it is not automatic when the period is an award criterion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e13"],
+          "proposedCorrection": "Use 'may be released at once after acceptance of all services, unless the contract documents provide otherwise' and 'the contract documents may raise the cap to at most ten percent where the performance period is an award criterion'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The cited art. 155 also sets the costs of placing the contract for account at one percent of the original contract sum, at most EUR 15,000 (§ 3), and art. 154 treats separate parts or phases as separate contracts for fines; neither is stated or recorded as omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e11"],
+          "proposedCorrection": "State these quantities in the successor propositions for arts. 154 and 155, or list them as omitted in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1d3aed68ceddd1511203c79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74cb9c0b52ca19c382f9243c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cde0f181825a017783f22ac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4d1b28b2b7abce02ecdf3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25bb6a3e15f27d3a6791055e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b2495e4770a37a2bfa81cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da70ac94711832271e868e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26f44fcd0365f84ef34456b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-331119b4c763d37c1ad1606e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6dfa42dc44686dd5d7c1891ad648b8b9e3fa3df0582011b3a4ada898c07629e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or maintenance company may perform public service contracts governed by these articles.",
+        "blind": true
+      },
+      "notes": "Individual readings are largely correct; the compound of seven articles should be split before formal review."
+    },
+    {
+      "propositionId": "lk-d3e8196d-2f40-428a-9197-6b9b682eced5",
+      "inputSha256": "ac8a1d6dfe2f2266e21ae0eb4e84bf58f1830c89d4b79197706e4f2a4e1e122d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The annual evaluation by the management committee is an administrative task of Fedris, not a condition of the employer's exemption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the annual-evaluation sentence to limitations as context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afaffc73a95847dbf6311859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddb37ea9a1cf3bd9f36fdb26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-944d2b380dbce80696c973cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e16c03bc7abb13e4beefea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac8a1d6dfe2f2266e21ae0eb4e84bf58f1830c89d4b79197706e4f2a4e1e122d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers commonly have minor on-site injuries treated by a first-aider and recorded in the Codex art. I.5-6 § 3 register.",
+        "blind": true
+      },
+      "notes": "Definition (art. 1, 4°), recording condition, non-declaration and the worsening deadline match arts. 1 and 2; Codex art. I.5-6 § 3 checked in the archived Code (p-3b85e8fa9c94d4863ee07041)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  }
+}

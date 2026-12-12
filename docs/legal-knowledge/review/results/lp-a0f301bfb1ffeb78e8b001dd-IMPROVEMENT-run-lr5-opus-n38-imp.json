@@ -1,0 +1,1501 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-a0f301bfb1ffeb78e8b001dd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n38-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "54aef3638179251e29e09e552c13372758b9e212",
+  "startedAt": "2026-12-11T03:35:30Z",
+  "completedAt": "2026-12-11T03:40:04Z",
+  "assigned": [
+    "lk-7bc9df00-84f8-451b-ac49-becd3d3b838f",
+    "lk-883c1b44-21a8-4a67-810e-20df01428899",
+    "lk-8ef6ca16-a676-470b-8342-84fb56745290",
+    "lk-a416e801-8d78-4757-b7c6-e2abd361665f",
+    "lk-acf396ee-61f0-4885-9c8e-2e95433f5aff",
+    "lk-af9c0123-6bc7-4edd-9db2-a6f43e4ae4c5",
+    "lk-afc888a5-90d9-47d0-b5c3-f628d8bf37a7",
+    "lk-b9f52ff1-9433-4230-af34-ef4c5945fe34",
+    "lk-d1a54e9d-2830-4d28-8511-f8f2046ec70d",
+    "lk-d445b94b-bfe1-4c69-9563-b626e44319d0",
+    "lk-7801bf03-6473-42f5-a903-064dd8a2c1dd",
+    "lk-da0cd4b4-f880-4e12-8697-9271ec395743",
+    "lk-7617a483-8306-4b02-a0d1-0e82138c4c13",
+    "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7bc9df00-84f8-451b-ac49-becd3d3b838f",
+      "inputSha256": "5c7097e3296b326779f8e7ce6dfc314e7a009e7aa6ad49cb2478cbc3e345ba8a",
+      "outputSha256": "5c7097e3296b326779f8e7ce6dfc314e7a009e7aa6ad49cb2478cbc3e345ba8a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc3845d3881dc957b4e4cdfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5883b88dd68573e1547e4829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78008980ca5dbb9e951fb97b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7da2a4061958510b1b76935b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8286d81547687d9265f7d734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34605a2e4843ed7114565499",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e43ef97449a22d00ab782e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)"
+      ],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    },
+    {
+      "propositionId": "lk-883c1b44-21a8-4a67-810e-20df01428899",
+      "inputSha256": "480ac9bcc502a7295f7ce49cc40643ed7d8a42a1c67a8726cebd667112366929",
+      "outputSha256": "41fb4980ce6402669b5396fac94b8614bd9d86f1008bccfb5660f62bdf32e528",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The title, actor and third limitation describe the hours \"worked under art. 7 of RD no. 213\" as the 9-hour day. Royal decree no. 213 of 26 September 1983, art. 7 as archived (royal-decree-213-1983, Justel consolidation) was replaced by the Act of 8 June 2008 (art. 63, in force 26 June 2008) and amended by the Acts of 28 April 2010 (in force 20 May 2010), 23 April 2015 and 12 December 2021 (in force 20 January 2022). It now allows the limits of art. 19 Labour Act to be exceeded by 180 hours per calendar year during the summer or a period of intense activity, at most one hour thirty minutes a day, paid at normal pay, with the worker choosing compensatory rest (within twelve months) or a 20% supplement; for the first 130 hours the employer must obtain the prior agreement of the majority of the union delegation, and where there is none the chair of the joint committee is informed; the 50 further hours follow § 2, paragraphs 4 to 6. The CAO of 22 December 2005 (arts. 9-11) implements the earlier text of art. 7 ('the daily working time may be set at 9 hours'), which is not archived. The archived current art. 7 no longer describes a 9-hour day; the hours concerned are those exceeding the art. 19 Labour Act limits under the current art. 7 regime (up to 180 h a year, at most 1h30 a day). The record does not mention the replacement of art. 7, so it would lead Flie to identify the wrong hours.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Keep the art. 11 duty (separate entry on the pay statement of the pay period in which the hours were worked) but describe the hours as those performed under art. 7 of RD no. 213 in its version in force at the time; add a limitation recording that art. 7 was replaced by the Act of 8 June 2008 and amended in 2010, 2015 and 2021 (180 h/year, summer or intense activity, max 1h30/day from 20 January 2022, rest or 20% supplement), that the CAO refers to the earlier 9-hour text, and that the CAO applies only to full-time workers (art. 5). Remove \"presumably the hours beyond 8 a day in the 9-hour regime\".",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in royal-decree-213-1983 p-20dca576856104e5d0c74265: art. 7 replaced by the Act of 8 June 2008 art. 63 (in force 26 June 2008), amended 2010 (20 May 2010: 180 hours, first 130 hours prior majority agreement of the union delegation, chair informed without a delegation), 2015 and 2021 (20 January 2022: max 1h30 a day, rest within 12 months). Title and actor now present the 9-hour wording as the CAO's text for the pre-2008 art. 7 and state the current statutory regime with verbatim quotes and dates; a condition records rest/20% choice and the 130-hour prior-agreement rule; the guess 'hours beyond 8 a day' was removed and the open point (how arts. 9-11 fit the replaced art. 7) is stated as unsettled.",
+          "resolutionEvidence": [
+            "p-20dca576856104e5d0c74265",
+            "p-ea9a12fc8486400494fa0966",
+            "p-61f2e0d234069b6ac9b02bf4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The CAO's chapter 3 (arts. 9-11) implements art. 7 of royal decree no. 213 as it stood in 2005. The archived Justel consolidation (royal-decree-213-1983, p-20dca576856104e5d0c74265) shows that art. 7 was replaced by the Act of 8 June 2008 (art. 63, in force 26 June 2008) and amended by the Acts of 28 April 2010, 23 April 2015 and 12 December 2021: it now allows the art. 19 Labour Act limits to be exceeded by 180 hours per calendar year during the summer period or a period of intense activity, at most 1 hour 30 minutes a day, paid at the normal wage, with the worker's choice of compensatory rest or a 20% premium, plus a separate Saturday regime (96 hours). It no longer reads as 'the daily working time may be set at 9 hours'. The proposition presents the 9-hour day under art. 7 as the current content of that provision and does not record the replacement; the 2005 version of art. 7 is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Keep the art. 11 duty (hours worked under art. 7 RD 213 shown separately on the pay statement) but drop '(9-hour day)' as a description of current art. 7; record that art. 7 was replaced from 26 June 2008 and now covers up to 180 extra hours a year (max. 1h30 a day, summer or intense activity) and Saturday work, cite royal-decree-213-1983 p-20dca576856104e5d0c74265, and state that how CAO arts. 9-11 apply to the replaced art. 7 is not settled by the archived texts. Replace the limitation's guess ('hours beyond 8 a day in the 9-hour regime').",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in royal-decree-213-1983 p-20dca576856104e5d0c74265: art. 7 replaced by the Act of 8 June 2008 art. 63 (in force 26 June 2008), amended 2010 (20 May 2010: 180 hours, first 130 hours prior majority agreement of the union delegation, chair informed without a delegation), 2015 and 2021 (20 January 2022: max 1h30 a day, rest within 12 months). Title and actor now present the 9-hour wording as the CAO's text for the pre-2008 art. 7 and state the current statutory regime with verbatim quotes and dates; a condition records rest/20% choice and the 130-hour prior-agreement rule; the guess 'hours beyond 8 a day' was removed and the open point (how arts. 9-11 fit the replaced art. 7) is stated as unsettled.",
+          "resolutionEvidence": [
+            "p-20dca576856104e5d0c74265",
+            "p-ea9a12fc8486400494fa0966",
+            "p-61f2e0d234069b6ac9b02bf4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Art. 5 of the CAO of 22 December 2005 (p-4cbccd595557cf3aa1728443) states that its provisions apply to the art. 1 workers who are employed full time ('die voltijds zijn tewerkgesteld'). The proposition's actor/scope does not carry this limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add a condition or scope note: the CAO's provisions apply only to full-time manual workers (art. 5); part-time workers fall outside this rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now limited to full-time manual workers with art. 5 of the CAO quoted ('werknemers die voltijds zijn tewerkgesteld.', p-4cbccd595557cf3aa1728443) as new evidence, plus an LR5 scope limitation.",
+          "resolutionEvidence": ["p-4cbccd595557cf3aa1728443"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f3] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an LR5 limitation naming the archived FOD WASO posting sheet (fps-employment-posting-sheet-pc124-nl, section 4.4, p-1f1f4f0674cc2537d0a4b3e0) as guidance only: it lists royal decrees of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and of 25 December 2023 (BS 23 January 2024) for the CAO of 26 June 2023; the decrees are not archived, so general binding force stays unverified.",
+          "resolutionEvidence": ["p-1f1f4f0674cc2537d0a4b3e0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0f2017e5c781754fcb167da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f2e0d234069b6ac9b02bf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b153d12455d58d2ada9e42d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea9a12fc8486400494fa0966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e01ff46dd78e982d372cd5bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54991d22ac6b49efed965e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e1ff983ebe350eaf48ef56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1c4091ef3c8f16ee1e6d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Pre-2008 text of art. 7 RD no. 213 (the 9-hour wording the CAO implements): not archived.",
+        "Royal decree no. 213 of 26 September 1983, art. 7 in the version in force on 1 January 2006 (before the Act of 8 June 2008); only the current consolidation is archived",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)",
+        "Royal decree no. 213 art. 7 as it stood before 26 June 2008 (not archived); royal decrees of 24 September 2006 and 25 December 2023 named by the posting sheet (not archived)"
+      ],
+      "notes": "Edited by the improver; review set to null where it bound the old digest; re-review needed."
+    },
+    {
+      "propositionId": "lk-8ef6ca16-a676-470b-8342-84fb56745290",
+      "inputSha256": "1c11f14ff85870f85866a016ba41c9bf5c216af4f01967c2776ffa004d3c7559",
+      "outputSha256": "1c11f14ff85870f85866a016ba41c9bf5c216af4f01967c2776ffa004d3c7559",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ac16626269c7f53667b9015",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b77162bfc7da18e4d89a2bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47718499be6e106598612797",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0d2593af847ed46c9083ad6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ababe5f83bce3283636483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c773676840b4835506e28fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)"
+      ],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    },
+    {
+      "propositionId": "lk-a416e801-8d78-4757-b7c6-e2abd361665f",
+      "inputSha256": "56f35f7bddd83ebf7aaab380c35d9411e4f6792f262f92c6a7671f93c3b04839",
+      "outputSha256": "56f35f7bddd83ebf7aaab380c35d9411e4f6792f262f92c6a7671f93c3b04839",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b77162bfc7da18e4d89a2bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47718499be6e106598612797",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-163b043f0fe9e6f24d81a87f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a29b2327e3041d1a70a4158a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa71a0d004c830cdef6ce7f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f91a79682ca0a0caf4dd2b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1297cc310db6995d5e095e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4717ae0f5e3fd94d283e4f3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1cb24781e116e67b1232a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40b659c68b8696254e2e6fc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6659d7a48c2b2e4415c92d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d43180c1e291ba7b813dab0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4086460974e7c83b50a0f149",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4115ea9d46aa56f7158a392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a69b4039acd31f4d4a276269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3dc2c4bcb7313d4faed831d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)"
+      ],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    },
+    {
+      "propositionId": "lk-acf396ee-61f0-4885-9c8e-2e95433f5aff",
+      "inputSha256": "d2bf0b938c5f33d0c0a8363e351b2a6458f57047bda16927ced4bbf66df8573a",
+      "outputSha256": "f45eead4c0d6a4cdee86c8d695fb5d6edaf7b6c8533b02a95a48a7cbef3aa418",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 4, 1° and art. 4bis of the Act of 6 April 1960, from which art. 55 derogates, were repealed from 1 June 2026 by arts. 19, 20 and 27 of the Act of 18 May 2026 (verified in labour-act-2026-05-18 and the consolidated construction-works-act-1960). The limitation records this, but the title and action still state the 06:00-19:00 limits as a current threshold. Also art. 5 limits the CAO to full-time workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the title or action, say that these are the limits the CAO sets by derogation from a statutory provision repealed from 1 June 2026, so their current effect is unknown; mention art. 5 (full-time workers).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: Act of 18 May 2026 arts. 19 and 20 repeal art. 4, 1° and art. 4bis of the Act of 6 April 1960, sections in force 1 June 2026 (art. 27); the consolidated 1960 Act notes both repeals with effect 01-06-2026. Title, action and a new timing entry now present 06:00-19:00 as the CAO's limits set by derogation from art. 4 of the 1960 Act, with the repeal quoted as evidence and the effect from 1 June 2026 stated as unknown. Art. 5 full-time scope also added.",
+          "resolutionEvidence": [
+            "p-f3bbac31fd30bbde2ace9ece",
+            "p-85e756603e1922d816b60b99",
+            "p-c7941fd8be18b89d8707f501",
+            "p-986609faabbe7913c762783c",
+            "p-971950b6d9bd33b7075df9f9",
+            "p-1de8b83df9bf153836d7bebf",
+            "p-4cbccd595557cf3aa1728443"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 5 of the CAO of 22 December 2005 (p-4cbccd595557cf3aa1728443) states that its provisions apply to the art. 1 workers who are employed full time ('die voltijds zijn tewerkgesteld'). The proposition's actor/scope does not carry this limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a condition or scope note: the CAO's provisions apply only to full-time manual workers (art. 5); part-time workers fall outside this rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now limited to full-time manual workers with art. 5 of the CAO quoted ('werknemers die voltijds zijn tewerkgesteld.', p-4cbccd595557cf3aa1728443) as new evidence, plus an LR5 scope limitation.",
+          "resolutionEvidence": ["p-4cbccd595557cf3aa1728443"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Chapter 8 of the CAO is titled 'Verlegging van de grenzen' (widening the limits): art. 55 widened a statutory prohibition in art. 4 of the Act of 6 April 1960. The action phrases it as a self-standing restriction ('may begin no earlier than 06:00'). Since arts. 4, 1° and 4bis of that Act were repealed from 1 June 2026 (labour-act-2026-05-18 arts. 19, 20, 27, verified), the limitation rightly leaves the effect open; the action text should not read as a current prohibition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Phrase the action as the CAO's widened limits (06:00-19:00) by derogation from art. 4 of the 1960 Act, and state in the action or a condition that the statutory limit it widened was repealed from 1 June 2026 so its current effect is unknown.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: Act of 18 May 2026 arts. 19 and 20 repeal art. 4, 1° and art. 4bis of the Act of 6 April 1960, sections in force 1 June 2026 (art. 27); the consolidated 1960 Act notes both repeals with effect 01-06-2026. Title, action and a new timing entry now present 06:00-19:00 as the CAO's limits set by derogation from art. 4 of the 1960 Act, with the repeal quoted as evidence and the effect from 1 June 2026 stated as unknown. Art. 5 full-time scope also added.",
+          "resolutionEvidence": [
+            "p-f3bbac31fd30bbde2ace9ece",
+            "p-85e756603e1922d816b60b99",
+            "p-c7941fd8be18b89d8707f501",
+            "p-986609faabbe7913c762783c",
+            "p-971950b6d9bd33b7075df9f9",
+            "p-1de8b83df9bf153836d7bebf",
+            "p-4cbccd595557cf3aa1728443"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f3] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an LR5 limitation naming the archived FOD WASO posting sheet (fps-employment-posting-sheet-pc124-nl, section 4.4, p-1f1f4f0674cc2537d0a4b3e0) as guidance only: it lists royal decrees of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and of 25 December 2023 (BS 23 January 2024) for the CAO of 26 June 2023; the decrees are not archived, so general binding force stays unverified.",
+          "resolutionEvidence": ["p-1f1f4f0674cc2537d0a4b3e0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13b09560f1ab1d8787bbded3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1de8b83df9bf153836d7bebf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4722a4a5a9950d808c06d5d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5c056a7dfb5d1b566f24184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)",
+        "Act of 6 April 1960, art. 4, 1° and art. 4bis in their wording before 1 June 2026 (not in the archived consolidation)",
+        "Royal decree no. 213 art. 7 as it stood before 26 June 2008 (not archived); royal decrees of 24 September 2006 and 25 December 2023 named by the posting sheet (not archived)"
+      ],
+      "notes": "Edited by the improver; review set to null where it bound the old digest; re-review needed."
+    },
+    {
+      "propositionId": "lk-af9c0123-6bc7-4edd-9db2-a6f43e4ae4c5",
+      "inputSha256": "cef5303c182a456136a442cdf46b3c541fa452b5cf8363dba7c62ff986564b09",
+      "outputSha256": "cef5303c182a456136a442cdf46b3c541fa452b5cf8363dba7c62ff986564b09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a232d4e72596bde805b2a7f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ac16626269c7f53667b9015",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b77162bfc7da18e4d89a2bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47718499be6e106598612797",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d874513d79c7468c0ea331da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42154030743bdcc3497292b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b1c82fa2a54687445ae37b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)"
+      ],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    },
+    {
+      "propositionId": "lk-afc888a5-90d9-47d0-b5c3-f628d8bf37a7",
+      "inputSha256": "46f46dd3146912010ddfa76d9ee77192b653736825f0fa589e2488e36466e5d8",
+      "outputSha256": "dc5a14d7968bb2d89d1d9a33594ffbe5286b787287ab6b65e3259af58dfc10c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record states the CAO art. 10 § 2-3 procedure (majority consent of the union delegation, 30 days, silence lets the employer apply the regime, then sector conciliation) and a 9-hour day, without noting that the statutory provision it implements has been replaced. Royal decree no. 213 of 26 September 1983, art. 7 as archived (royal-decree-213-1983, Justel consolidation) was replaced by the Act of 8 June 2008 (art. 63, in force 26 June 2008) and amended by the Acts of 28 April 2010 (in force 20 May 2010), 23 April 2015 and 12 December 2021 (in force 20 January 2022). It now allows the limits of art. 19 Labour Act to be exceeded by 180 hours per calendar year during the summer or a period of intense activity, at most one hour thirty minutes a day, paid at normal pay, with the worker choosing compensatory rest (within twelve months) or a 20% supplement; for the first 130 hours the employer must obtain the prior agreement of the majority of the union delegation, and where there is none the chair of the joint committee is informed; the 50 further hours follow § 2, paragraphs 4 to 6. The CAO of 22 December 2005 (arts. 9-11) implements the earlier text of art. 7 ('the daily working time may be set at 9 hours'), which is not archived. The current statute itself requires the prior agreement of the majority of the union delegation for the first 130 hours, and information of the joint committee chair where there is no delegation; a sector agreement ranks below the statute, so the CAO rule that silence lets the employer apply the regime, and the 9-hour quantity, cannot be presented as the current rule without that context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "proposedCorrection": "Add a limitation (or a DEPENDS_ON/related record on art. 7 RD no. 213 as in force) stating the current statutory text and dates; mark the 9-hour quantity as the CAO wording based on the earlier art. 7; state that where the statute requires prior majority agreement the CAO silence rule may not suffice and that this conflict is unresolved (open-question register if it changes Flie behaviour); note that the CAO applies to full-time workers only (art. 5).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in royal-decree-213-1983 p-20dca576856104e5d0c74265 (texts and dates as for lk-883c1b44). Title, actor, action, conditions and quantities now state the CAO procedure (30-day reply, consent by silence, conciliation bureau) as written for the pre-2008 art. 7 and add the statutory rule as in force since 20 May 2010: prior majority agreement of the union delegation for the first 130 hours, information of the joint committee chair without a delegation, 180 hours a year, max 1h30 a day from 20 January 2022, rest or 20% supplement. Both readings are shown; the statute is the default because mandatory statutory provisions rank above collective agreements (Act of 5 December 1968 art. 51, 1°, collective-agreements-act-1968 p-920f95048c6992602c4a3b16); whether the CAO procedure can still serve as the prior agreement is recorded as unsettled. The stale limitation on undertakings without a delegation was corrected.",
+          "resolutionEvidence": [
+            "p-20dca576856104e5d0c74265",
+            "p-920f95048c6992602c4a3b16",
+            "p-c603a1be3a8cc33ef0680fda",
+            "p-c0f2017e5c781754fcb167da"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The CAO's chapter 3 (arts. 9-11) implements art. 7 of royal decree no. 213 as it stood in 2005. The archived Justel consolidation (royal-decree-213-1983, p-20dca576856104e5d0c74265) shows that art. 7 was replaced by the Act of 8 June 2008 (art. 63, in force 26 June 2008) and amended by the Acts of 28 April 2010, 23 April 2015 and 12 December 2021: it now allows the art. 19 Labour Act limits to be exceeded by 180 hours per calendar year during the summer period or a period of intense activity, at most 1 hour 30 minutes a day, paid at the normal wage, with the worker's choice of compensatory rest or a 20% premium, plus a separate Saturday regime (96 hours). It no longer reads as 'the daily working time may be set at 9 hours'. The proposition presents the 9-hour day under art. 7 as the current content of that provision and does not record the replacement; the 2005 version of art. 7 is not archived. Art. 7 § 1 now also sets its own consent rule (inserted by the Act of 28 April 2010, in force 20 May 2010): for the first 130 hours the employer must obtain the prior agreement of the majority of the union delegation, and where there is no delegation the chair of the joint committee is informed; the 50 further hours follow § 2, fourth to sixth paragraphs. This statutory rule (a special-powers royal decree amended by Acts) ranks above the CAO, and the CAO's tacit consent after 30 days (art. 10 § 2) may not satisfy a 'prior agreement'. The limitation says the procedure without a union delegation is not stated, but the archived current art. 7 states it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Record art. 7 § 1 of RD 213 as in force (royal-decree-213-1983 p-20dca576856104e5d0c74265): prior agreement of the union-delegation majority for the first 130 hours, information to the PC 124 chair without a delegation, 180 hours a year at most 1h30 a day. Present the CAO art. 10 procedure (30-day reply, tacit consent, conciliation bureau) as the sector procedure written for the pre-2008 art. 7, whose relation to the current statutory rule is not settled by the archived texts; the statutory rule is the default. Drop '9-hour day' as the description of current art. 7.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in royal-decree-213-1983 p-20dca576856104e5d0c74265 (texts and dates as for lk-883c1b44). Title, actor, action, conditions and quantities now state the CAO procedure (30-day reply, consent by silence, conciliation bureau) as written for the pre-2008 art. 7 and add the statutory rule as in force since 20 May 2010: prior majority agreement of the union delegation for the first 130 hours, information of the joint committee chair without a delegation, 180 hours a year, max 1h30 a day from 20 January 2022, rest or 20% supplement. Both readings are shown; the statute is the default because mandatory statutory provisions rank above collective agreements (Act of 5 December 1968 art. 51, 1°, collective-agreements-act-1968 p-920f95048c6992602c4a3b16); whether the CAO procedure can still serve as the prior agreement is recorded as unsettled. The stale limitation on undertakings without a delegation was corrected.",
+          "resolutionEvidence": [
+            "p-20dca576856104e5d0c74265",
+            "p-920f95048c6992602c4a3b16",
+            "p-c603a1be3a8cc33ef0680fda",
+            "p-c0f2017e5c781754fcb167da"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Art. 5 of the CAO of 22 December 2005 (p-4cbccd595557cf3aa1728443) states that its provisions apply to the art. 1 workers who are employed full time ('die voltijds zijn tewerkgesteld'). The proposition's actor/scope does not carry this limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add a condition or scope note: the CAO's provisions apply only to full-time manual workers (art. 5); part-time workers fall outside this rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now limited to full-time manual workers with art. 5 of the CAO quoted ('werknemers die voltijds zijn tewerkgesteld.', p-4cbccd595557cf3aa1728443) as new evidence, plus an LR5 scope limitation.",
+          "resolutionEvidence": ["p-4cbccd595557cf3aa1728443"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f3] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an LR5 limitation naming the archived FOD WASO posting sheet (fps-employment-posting-sheet-pc124-nl, section 4.4, p-1f1f4f0674cc2537d0a4b3e0) as guidance only: it lists royal decrees of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and of 25 December 2023 (BS 23 January 2024) for the CAO of 26 June 2023; the decrees are not archived, so general binding force stays unverified.",
+          "resolutionEvidence": ["p-1f1f4f0674cc2537d0a4b3e0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea9a12fc8486400494fa0966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e01ff46dd78e982d372cd5bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c603a1be3a8cc33ef0680fda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0f2017e5c781754fcb167da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f2e0d234069b6ac9b02bf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54991d22ac6b49efed965e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e1ff983ebe350eaf48ef56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1c4091ef3c8f16ee1e6d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Pre-2008 text of art. 7 RD no. 213: not archived.",
+        "Royal decree no. 213 of 26 September 1983, art. 7 in the version in force on 1 January 2006 (before the Act of 8 June 2008); only the current consolidation is archived",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)",
+        "Royal decree no. 213 art. 7 as it stood before 26 June 2008 (not archived); royal decrees of 24 September 2006 and 25 December 2023 named by the posting sheet (not archived)"
+      ],
+      "notes": "Edited by the improver; review set to null where it bound the old digest; re-review needed."
+    },
+    {
+      "propositionId": "lk-b9f52ff1-9433-4230-af34-ef4c5945fe34",
+      "inputSha256": "c98dd3caedbb74088af2706798795820f05f567f1588351b7e4b36e035c6b82a",
+      "outputSha256": "c98dd3caedbb74088af2706798795820f05f567f1588351b7e4b36e035c6b82a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38e43ef97449a22d00ab782e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1849c5baf5d6db235754f039",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54ec1d8e8e9b75c45aece36f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf7c66e1a3dbc376f16d5cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d86577e0f8f7fcf818ce6c9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f099b91c976447a678d7f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2db08d34282da7902190d11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d050abf11ea8d4ea91c1eae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba15eca58d433cf80044346",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54cefeb0979dbce8e3a684c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9f442b0abdf03a5b4927ceb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1d4109a1c083e9bbf7cac51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b2e66618321392ca760a658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9c290d7377fcd5f6a5c021c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66f7e95f05c931c4d4ca0790",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a232d4e72596bde805b2a7f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)"
+      ],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    },
+    {
+      "propositionId": "lk-d1a54e9d-2830-4d28-8511-f8f2046ec70d",
+      "inputSha256": "773bae52f6173acd1ceb1d7a835a4fc53d187fea01359ee4c3f89806d414dc08",
+      "outputSha256": "c9e61f282935bbfe33e34f5158c716dfc7310bd7caafecb5d7539d887f9639e1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. 5 of the CAO makes its provisions apply only to the art. 1 workers employed full time; the actor does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add \"for full-time manual workers (art. 5)\" to the actor or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now limited to full-time manual workers with art. 5 of the CAO quoted ('werknemers die voltijds zijn tewerkgesteld.', p-4cbccd595557cf3aa1728443) as new evidence, plus an LR5 scope limitation.",
+          "resolutionEvidence": ["p-4cbccd595557cf3aa1728443"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. 5 of the CAO of 22 December 2005 (p-4cbccd595557cf3aa1728443) states that its provisions apply to the art. 1 workers who are employed full time ('die voltijds zijn tewerkgesteld'). The proposition's actor/scope does not carry this limitation. For a schedule-change notice rule this matters: applied to every worker it would also cover part-time workers, whose schedule changes follow other statutory rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Limit the actor to employers changing the schedules of full-time PC 124 manual workers and cite art. 5 (p-4cbccd595557cf3aa1728443) as evidence; state that part-time workers are outside this CAO rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now limited to full-time manual workers with art. 5 of the CAO quoted ('werknemers die voltijds zijn tewerkgesteld.', p-4cbccd595557cf3aa1728443) as new evidence, plus an LR5 scope limitation.",
+          "resolutionEvidence": ["p-4cbccd595557cf3aa1728443"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f2] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an LR5 limitation naming the archived FOD WASO posting sheet (fps-employment-posting-sheet-pc124-nl, section 4.4, p-1f1f4f0674cc2537d0a4b3e0) as guidance only: it lists royal decrees of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and of 25 December 2023 (BS 23 January 2024) for the CAO of 26 June 2023; the decrees are not archived, so general binding force stays unverified.",
+          "resolutionEvidence": ["p-1f1f4f0674cc2537d0a4b3e0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-849202d769a2bd0bd21c1405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e30c0204028d7a496562ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54991d22ac6b49efed965e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e1ff983ebe350eaf48ef56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1c4091ef3c8f16ee1e6d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)",
+        "Royal decree no. 213 art. 7 as it stood before 26 June 2008 (not archived); royal decrees of 24 September 2006 and 25 December 2023 named by the posting sheet (not archived)"
+      ],
+      "notes": "Edited by the improver; review set to null where it bound the old digest; re-review needed."
+    },
+    {
+      "propositionId": "lk-d445b94b-bfe1-4c69-9563-b626e44319d0",
+      "inputSha256": "ae8f68606f71c09fbd736873b2a57fedf857da5ef0c9787e1e11358d071377a9",
+      "outputSha256": "ae8f68606f71c09fbd736873b2a57fedf857da5ef0c9787e1e11358d071377a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-nl, INSTRUCTION, last changed 13 October 2026, section 4.4) lists the CAO of 22 December 2005 (78810) as made generally binding by a royal decree of 24 September 2006 (Belgian Official Gazette 15 December 2006) and the amending CAO of 26 June 2023 by a royal decree of 25 December 2023 (Gazette 23 January 2024). The limitation says no binding decree was found in the archive, which is literally true (the decrees are not archived) but omits this archived pointer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitation: the FOD WASO posting sheet (guidance) names a binding royal decree of 24 September 2006 (BS 15 December 2006) for the CAO of 22 December 2005 and one of 25 December 2023 for the CAO of 26 June 2023; the decrees themselves are not archived, so general binding force stays unverified until they are archived and read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15d624a7b82bc7bb327799d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-084acffcfe1b269ad170f585",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d2593af847ed46c9083ad6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ababe5f83bce3283636483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c773676840b4835506e28fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27762598926a4a6086a1fe8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f91a79682ca0a0caf4dd2b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92827e4fef6b1243f03a6eb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829c3af4cb3e2e90fe57dde8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6659d7a48c2b2e4415c92d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d43180c1e291ba7b813dab0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a89fd782f07537666431001",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding: none archived; binding force beyond signatories not checked.",
+        "Royal decree of 24 September 2006 making the PC 124 CAO of 22 December 2005 (78810/CO/124) generally binding (named only in the FOD WASO posting sheet; not archived)"
+      ],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    },
+    {
+      "propositionId": "lk-7801bf03-6473-42f5-a903-064dd8a2c1dd",
+      "inputSha256": "8ef7d45fc80def5e6f6ee099359a3f6896c346a7a774dc4357d7c881fd212b79",
+      "outputSha256": "8ef7d45fc80def5e6f6ee099359a3f6896c346a7a774dc4357d7c881fd212b79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The first condition dates codes 51/52 as 'overtime from 1 June 2024 to 31 December 2025', while the title, timing and limitations correctly say the codes predate 2024 and were repealed for remuneration paid or granted from 1 January 2026 (RD 22 July 2026 art. 5), leaving 2025 overtime paid in 2026 open. The bracket mixes a performance-date start with an unsupported performance-date end.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e16"],
+          "proposedCorrection": "Replace the bracket with: 'version for overtime performed from 1 June 2024; repealed for remuneration paid or granted from 1 January 2026 (see timing for 2025 overtime paid in 2026)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-937f57b53049c12c6c380756",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a18768ecc7480fcd23b5f2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3345a16e9a0b9bd58730c9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5529f87312fe5b4010a1f939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74445ac48c0b5b98a4a41c69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e60bb25d62fcf02b0759836c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18ce0a54a1e4769fa28bdb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a43f4d596ed6eebfcecb89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-056780904c0878de4286d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04d36f9705bd1ab1fca0244d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44c09e65fd94fa4aac29182f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4db185bab5149d44f46b82c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8057eeefdf33518ea44b49c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4e1fb73e1584bd41554b6e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96ff18537ce9e0515a2e20a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82caa5076a80b53bea13fa02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed6786922d758fdb28c3844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e0b9585eccf76116d2ac8ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64022ffa2d68e2168d9361b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35205d19c03b11b3655a8713",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a4292a98469e7f1caf0de4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-622059d831de21185a08567e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35789d6576604266c7d7b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6020d3f6273baf0bde43375b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71d51ec4984d0c1bd8aae3db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d96ed5a6fd1e310303291a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e409bb31c9deec5af3084c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37e6893031054149d376ced9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a782c83d8bbe0f03aaf18e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ca3ab2c55771c7ce4a503a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c40651a50904483d3e73b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a780695f01af65c62d75ac6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a454a626b374c263eaa3d4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-980a8e01e7306a54855f5784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff31efde1626f3f3401068be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8497067759df0dfcd9fa88f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcde47aa5ecb7c400c805c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-811de9cd5127e512dff09065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08acbc123e5fd3613dc8e95c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d62a36f754d2aabe5ce5161",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f9183293d5896f9a4b57c65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b992be0994d592688fa8c107",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dceaefc2d5de6a0ee74fc554",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6316fc57e1164af723150e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa9de019f89d3f1fb77d21ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc56c2d4632a9cabd5da48f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f37d00ace24f299db3e7ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-655e2ee3d4fe417a3224b0ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63318b3a00eec1fbd1b23616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf04d67218e38d0a9377643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6f0ff5b4d0f53e88c0f72a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c34e9d08aa3fbd1f28ee646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04f192827b5759a767bad39a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8663481c0926d7a1f5c35eba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c3723f0d83080f73482911a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    },
+    {
+      "propositionId": "lk-da0cd4b4-f880-4e12-8697-9271ec395743",
+      "inputSha256": "b542969ca2a446db91c68e54d5d6b05452da77e85fd8d8ec3221b47a7ad66bfa",
+      "outputSha256": "b542969ca2a446db91c68e54d5d6b05452da77e85fd8d8ec3221b47a7ad66bfa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-df0003c42b20e391a06576f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258fb3e61696574336d6bee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f893a01906e298c9311c594",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6e0acba46cb3ad2b05c47d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afe61522f3eb5d75bc6b93d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efde5a5d86f4272bc982dfee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e32324d6420a081a27645cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current wording or repeal of arts. 400 ff. WIB 92: not archived (already bounded in the limitations).",
+        "Income Tax Code 1992 art. 400 ff. (current wording or repeal not archived)"
+      ],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    },
+    {
+      "propositionId": "lk-7617a483-8306-4b02-a0d1-0e82138c4c13",
+      "inputSha256": "896509e2d814866519601df57c0dc1fedb75346a5caa533a813dd0d6682243dd",
+      "outputSha256": "896509e2d814866519601df57c0dc1fedb75346a5caa533a813dd0d6682243dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac1e616cc3feb3af6a925d08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d414fa2ec0ba5d065f66d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a533d12b2cc87b0e69fa385a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79067585ff06d18e2dad1ae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eddfc6f108e84c0434cd3f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83b6f4c0b6525891177bdedb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a3c8128c903413f00bfe78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68014e152d7be0b110948e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f1f5c3b3-13e6-4f5e-943a-8c1eb9e6750f": "3d53a16a406bc1fda85e32677b185a2c9595c356df54901255ac2b811b4f2586",
+        "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d"
+      },
+      "unreadSources": [
+        "Royal decrees making NLC agreements no. 108, 108/2 and 108/3 generally binding: not archived (bounded).",
+        "Royal decrees making NAR CAO 108, 108/2 and 108/3 generally binding"
+      ],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    },
+    {
+      "propositionId": "lk-ffc468d7-19bc-465f-b79a-4efaba0fa3ae",
+      "inputSha256": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d",
+      "outputSha256": "da943c87fd0001d192056a5f4bfc819fb5ca6218e1ae61b1b02e6a33241db61d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "[Opus b f1] The construction condition under agreement no. 108 lists art. 11 §§ 1-2 but omits art. 11 § 3 (p-32372adc565cf99577b97e49): a PC 124 user is exempt from informing the art. 4 § 2 official of the union delegation's prior consent when the construction agency was notified to RSZ as a subcontractor under art. 30bis §§ 7-9 of the Act of 27 June 1969.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e11"],
+          "proposedCorrection": "Add art. 11 § 3 of agreement no. 108 to the construction condition, linking lk-da0cd4b4-f880-4e12-8697-9271ec395743 for the subcontractor status.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad47de17d0ff53445db92f54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a31bbc9bbc5890e622724305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b100980d1bb68465bf25387c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28e737ed3e0a86e01120dae5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83570e48e24519b97fc0c0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cefab9a225d3191cdfe4826",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e4000be00b14e4365d41b9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef84c562e88cba7c27aa44d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb797ce9a752b9b496feeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-381bc7d030a8c47e3746ed9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a28af2f0aa0f02a143b2ef44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb63667885595a02d36714a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f47bc3fc09a20bb78d27ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4d9f2f7bbaeb911a91c4a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250f2dee20ae3823a1c11069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0b869de6fdacfd6e283e798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32372adc565cf99577b97e49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a90ef5b76a9d191c6b8ce31d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d98034bd3bfb7678527945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ba7748618e8ec327cf0b572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83b6f4c0b6525891177bdedb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a3c8128c903413f00bfe78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68014e152d7be0b110948e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d": "01bc7da47b63fe8dd069c3c4024ce86fc85593c9d623b874d4f7fa4e373880d8"
+      },
+      "unreadSources": [
+        "Royal decrees making NLC agreements no. 108, 108/2 and 108/3 generally binding: not archived (bounded).",
+        "Royal decrees making NAR CAO 108, 108/2 and 108/3 generally binding"
+      ],
+      "notes": "Not in this improver's edit scope; findings stay OPEN for a later pass."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "notes": "Improvement of lk-883c1b44, lk-afc888a5, lk-d1a54e9d and lk-acf396ee: RD 213 art. 7 currency (replaced 26 June 2008; 2010/2015/2021 amendments) with both readings, CAO art. 5 full-time scope, 1960 Act art. 4, 1° repeal from 1 June 2026, posting-sheet binding-decree pointer as guidance. Other records unchanged; their minor findings stay OPEN."
+}

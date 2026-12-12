@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-808a60a3-1118-45db-b903-5757fb793623",
+  "kind": "financial",
+  "title": "Report to the King: withholding on invoices only when the co-contractor has social or tax debts, capped at the debt and at 35 % (social) or 15 % (tax); chain joint liability abandoned",
+  "actor": {
+    "text": "Principal (commettant / opdrachtgever) or contractor paying a contractor or subcontractor co-contractant, as described in the report to the King.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Withhold from the invoice payment only where the co-contracting contractor or subcontractor has social and/or tax debts; registration no longer determines the obligation.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Joint liability is retained only for the co-contractor when withholdings were not made correctly, i.e. it contracted with a party that had debts at conclusion of the contract and did not withhold despite debts at payment of the invoices.",
+      "evidenceIds": ["e5", "e7"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Joint liability along the chain is abandoned.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Debt existence is assessed at payment of the invoices (with debts also present at contract conclusion for joint liability).",
+      "evidenceIds": ["e7"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Withholding limited to the debt amount, with a maximum of 35 % of the amount owed for social debts and 15 % for tax debts.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "Source is the Belgian Official Gazette of 31 December 2007, fourth edition, a bilingual two-column PDF also containing unrelated acts; quotes are short French or Dutch fragments from one extracted line. Check the original page visually.",
+    "Report to the King: explanatory text, not operative provisions. Read the operative articles of the royal decree and the statute (article 30bis of the Act of 27 June 1969; articles 400-408 CIR/WIB 1992) in their applicable versions.",
+    "A parallel proposition may exist from the archived consolidated copy royal-decree-2007-12-27 (handled separately); reconcile before review.",
+    "The report also announces a temporary suspension of the tax withholding (see the separate proposition); current percentages, the debt-check service and the statutory text must be verified in force.",
+    "Cross-check 2026-12-08: the operative texts are archived as royal-decree-2007-12-27 (consolidated), social-security-act-1969 (art. 30bis) and, for the tax side from 1 January 2020, recovery-code-art-53 to recovery-code-art-59 and income-tax-code-art-393. Arts. 400 to 408 CIR/WIB 1992 are not archived (income-tax-code-1992 holds only the title and list of amending acts); fod-withholding-summary footnotes label arts. 402 to 404 WIB 92 as former ('oud'). They confirm the caps: art. 30bis § 4 (p-07a31f6a647d23be01194a45, 35 percent excluding VAT, limited to the debts) and recovery-code-art-55 §§ 1 to 3 (15 percent excluding VAT, limited to the debts). The consolidated texts again contain a stepped chain liability (recovery-code-art-54 § 8, p-db38d9a6a5ee242177fc6071; art. 30bis § 3/2, inserted by the Act of 29 March 2012, in force 16 April 2012), so the report's 'abandoned' describes 2007 only. Current force not certified.",
+    "Cross-check 2026-12-08: check-inhoudingsplicht-service (p-da377294603a9bb0e83d0da3), an archived copy of the FOD Financiën and RSZ online service page (not law, undated), describes 'Check Inhoudingsplicht': entering the contractor's enterprise number shows in one click whether withholding on the invoice applies and whether an amount must be paid over to FOD Financiën and/or RSZ, for works in immovable property, guarding and surveillance services and certain meat-sector activities. The page does not name the service's web address, its statuses or a start date for the RSVZ part."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+      "passageId": "p-95b9dd2baf6dec2ae331e522",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le critère de l’enregistrement n’intervient plus dans l’appréciation de"
+    },
+    {
+      "id": "e2",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+      "passageId": "p-95b9dd2baf6dec2ae331e522",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "retenue uniquement en cas d’existence de dettes sociales et/ou fiscales"
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+      "passageId": "p-95b9dd2baf6dec2ae331e522",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "retenue étant limitée au montant de la dette avec un maximum de 35 %"
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+      "passageId": "p-95b9dd2baf6dec2ae331e522",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(en matière de dettes sociales) ou de 15 % (en matière de dettes fiscales)"
+    },
+    {
+      "id": "e5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+      "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "n’ont pas été effectuées correctement. La responsabilité solidaire en"
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+      "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "chaîne est donc purement et simplement abandonnée."
+    },
+    {
+      "id": "e7",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890",
+      "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "du contrat et pour lequel malgré les dettes au moment du paiement des"
+    }
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
+    }
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "propositionSha256": "d5ba0bd72314c820d79d4de2a3e731b850187d47c2b73a0d4c7f2969719ace76",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the 2007 report to the King is quoted correctly, but it is explanatory text and its claim that chain joint liability is abandoned no longer holds (stepped chain liability returned in art. 30bis, § 3/2 and the Recovery Code). Rejected as superseded; the current caps rest on the statutes."
+  }
+}
