@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-12T09:08:51Z",
+  "executorCommit": "3cbec1b46f666d6cc25491e38005ab529f0b3e5c",
+  "requestCommit": "cfb9bc1486fc48c83d130508541c1ea52804c1f8",
+  "runAttempt": "1",
+  "runId": "48955876126",
+  "startedAt": "2026-12-12T09:08:29Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 28506,
+   "path": "responses/fr-798e291a-843c-4a32-9f4f-9f3dd1eac40d/review-bundle.md",
+   "sha256": "a3d5b4c1cba829b4667b79cf8572362e123557683c1d5318f42fc06786bcf4c0"
+  }
+ ],
+ "operation": "bundle.review",
+ "requestId": "fr-798e291a-843c-4a32-9f4f-9f3dd1eac40d",
+ "requestSha256": "88f7c689a9e6ece58f1a41965af15b92dc4a8ae68456585b9dce4e7f1e6841f8",
+ "result": {
+  "blind": true,
+  "checks": [
+   {
+    "command": "python3 scripts/legal-review.py check --blind",
+    "detail": "run by the remote factory executor at 3cbec1b46f666d6cc25491e38005ab529f0b3e5c",
+    "kind": "EVIDENCE",
+    "result": "PASS",
+    "seconds": 18.7
+   },
+   {
+    "command": "python3 scripts/legal-factory.py graph",
+    "detail": "run by the remote factory executor at 3cbec1b46f666d6cc25491e38005ab529f0b3e5c",
+    "kind": "GRAPH",
+    "result": "PASS",
+    "seconds": 2.5
+   }
+  ],
+  "members": [
+   {
+    "digest": "aa5a7f1cccf643de4dfc1ed044928f40384520fe4c88796768ea6cb46f5b606d",
+    "id": "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a"
+   },
+   {
+    "digest": "a03ac82480a1c38d22ca92cc4c0206ddab0c78801accfaaec1290328f6b95c7b",
+    "id": "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b"
+   },
+   {
+    "digest": "6a37c7bacfadf2f02fc516fd04716a3a300acf11ead602b456449d7fc94754d8",
+    "id": "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c"
+   },
+   {
+    "digest": "184611de15b528cf21f695e39d7904c5dc1f60efe9ad71019800a9a5eb5bf863",
+    "id": "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d"
+   }
+  ],
+  "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-005-20261212-b",
+ "status": "OK"
+}
