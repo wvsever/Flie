@@ -55,8 +55,8 @@ Propositions: 6524. P0: 1340, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb](lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb.json) | Employer supplies compatible registration means; contractor checks self-employed… | PROPOSED | SPLIT |
 | [lk-2ce3f145-0046-418a-9dca-7af1723a6dc8](lk-2ce3f145-0046-418a-9dca-7af1723a6dc8.json) | Explanatory memorandum: purpose of electronic presence registration on temporary or… | PROPOSED | ACTIVE |
 | [lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3](lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3.json) | From 1 January 2027 (legal default; RSZ guidance: 1 April 2027): readings, none of them… | PROPOSED | ACTIVE |
-| [lk-121ae916-3334-48d7-bfa4-7f65469b22a7](lk-121ae916-3334-48d7-bfa4-7f65469b22a7.json) | Guidance (circulars 2024/C/6 and 2025/C/53): the permanent 180-hour construction ceiling… | PROPOSED | ACTIVE |
 | [lk-b97d2f96-2234-4d3b-ac94-1660527ce5e3](lk-b97d2f96-2234-4d3b-ac94-1660527ce5e3.json) | Guidance (undated FOD Financien page on overtime for works in immovable property, written… | PROPOSED | ACTIVE |
+| [lk-121ae916-3334-48d7-bfa4-7f65469b22a7](lk-121ae916-3334-48d7-bfa4-7f65469b22a7.json) | Historical guidance (circulars 2024/C/6 and 2025/C/53; remuneration paid or granted 2021… | PROPOSED | ACTIVE |
 | [lk-32d255b2-eb78-4493-9f1a-b141ecd3166d](lk-32d255b2-eb78-4493-9f1a-b141ecd3166d.json) | Presence and rest breaks of every natural person at a cleaning/maintenance workplace must… | PROPOSED | ACTIVE |
 | [lk-ffc013b2-8064-498f-a437-0b4dacf3c525](lk-ffc013b2-8064-498f-a437-0b4dacf3c525.json) | Presence registration in the RSZ database can relieve certain part-time worker… | PROPOSED | ACTIVE |
 | [lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f](lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f.json) | Purposes, controllers, retention and transparency for cleaning/maintenance presence… | RESEARCH_REVIEWED | ACTIVE |
@@ -160,7 +160,7 @@ Propositions: 6524. P0: 1340, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-d759add6-e4a3-47ae-84c4-dc734262c09b](lk-d759add6-e4a3-47ae-84c4-dc734262c09b.json) | Art. 30bis does not apply to a natural-person principal having works done exclusively for… | PROPOSED | ACTIVE |
 | [lk-d51aaf86-8ee3-4e4d-b162-8b300497703b](lk-d51aaf86-8ee3-4e4d-b162-8b300497703b.json) | Art. 30ter: prior notification of designated activities and 5% of undeclared activities… | PROPOSED | ACTIVE |
 | [lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6](lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6.json) | Bill text and memorandum: one prior declaration of works via the NSSO application… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-2165a54e-e51f-460e-835f-105accf21097](lk-2165a54e-e51f-460e-835f-105accf21097.json) | Bill text: the King may exempt small works from the declaration of works, with separate… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-2165a54e-e51f-460e-835f-105accf21097](lk-2165a54e-e51f-460e-835f-105accf21097.json) | Bill text: the King may exempt small works from the declaration of works, with separate… | PROPOSED | ACTIVE |
 | [lk-5654ec6f-922a-4032-b790-9da26377e845](lk-5654ec6f-922a-4032-b790-9da26377e845.json) | Bill text: who is assimilated to the contractor for the article 30bis § 7 declaration of… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04](lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04.json) | Declaration of works: a subcontractor that engages another subcontractor informs the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9](lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9.json) | Declaration of works: contractor informs RSZ before works start, including… | RESEARCH_REVIEWED | SPLIT |
@@ -1383,7 +1383,7 @@ Propositions: 6524. P0: 1340, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
 | [lk-75efdd4b-0fdb-4355-930b-32f15deacb75](lk-75efdd4b-0fdb-4355-930b-32f15deacb75.json) | Annual holidays laws art. 18, para. 3: ONEM pays 10% of unemployment benefits for… | PROPOSED | ACTIVE |
-| [lk-c158fddb-cc9f-4ff8-8615-b082d706c479](lk-c158fddb-cc9f-4ff8-8615-b082d706c479.json) | Bad weather suspends a manual worker's contract only if work is impossible and the worker… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c158fddb-cc9f-4ff8-8615-b082d706c479](lk-c158fddb-cc9f-4ff8-8615-b082d706c479.json) | Bad weather suspends a manual worker's contract where work is impossible and the worker… | PROPOSED | ACTIVE |
 | [lk-8f726ad9-f7ff-4677-a286-23a6e982c3e3](lk-8f726ad9-f7ff-4677-a286-23a6e982c3e3.json) | Causes of suspension of the employment contract: annual holidays, maternity-related… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a](lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a.json) | Collective closure for annual holiday: the contract is suspended (Employment Contracts… | PROPOSED | SPLIT |
 | [lk-ec312325-5286-43a0-9acd-a050c8392c22](lk-ec312325-5286-43a0-9acd-a050c8392c22.json) | Constructiv statutes art. 4, § 1: Constructiv finances, grants and pays the PC 124 sector… | PROPOSED | ACTIVE |
