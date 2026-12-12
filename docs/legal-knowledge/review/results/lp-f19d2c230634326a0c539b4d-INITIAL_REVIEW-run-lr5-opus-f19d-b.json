@@ -1,0 +1,559 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f19d2c230634326a0c539b4d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-f19d-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0b7152a18ab63359c73d612cae1e7bdbb9e78d71",
+  "startedAt": "2026-12-10T21:44:47Z",
+  "completedAt": "2026-12-10T21:48:28Z",
+  "assigned": [
+    "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d",
+    "lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb",
+    "lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f",
+    "lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47",
+    "lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531",
+    "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+    "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
+    "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5",
+    "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8",
+    "lk-ffc013b2-8064-498f-a437-0b4dacf3c525"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d",
+      "inputSha256": "4105f82e64a0b8008784e065531742a1b9365308c67b62df432b1143efbe5d58",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 24 section 1 is worded passively ('worden ... geregistreerd'); it does not put the duty on the natural person. Social Penal Code art. 137/3, 1 deg. (inserted by art. 41, passage p-3763d4943f490eacf25d3347; consolidated text page 77) punishes contractors and subcontractors, their appointees or agents, for breaching art. 24; the natural person's own registration duty is art. 38, sanctioned separately at level 1 under art. 137/4. Naming 'each natural person' as the actor of this obligation misattributes the duty-bearer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: each contractor and subcontractor (and their appointees or agents) at a workplace where cleaning and/or maintenance activities are carried out, responsible under art. 24 as sanctioned by Social Penal Code art. 137/3, 1 deg.; state that the natural persons of art. 23 are the subjects whose presence and rest breaks are registered, and refer to art. 38 for their own duty.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The composition of the registration system (art. 24 section 2) is a definition of the 1 deg. route, not a condition of the obligation; and for persons of art. 23, 2 deg. and 3 deg. art. 38 second paragraph (as replaced by the Act of 16 March 2026) and RD 15 May 2024 arts. 1 and 2 require arrival and departure, not start, end and breaks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 24 section 2 composition to a limitation or definition note, and add a limitation that for art. 23, 2 deg. and 3 deg. persons the registered data are arrival and departure (art. 38 second paragraph; RD 15 May 2024 art. 2, 3 deg.).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c7148898fa1096b613572df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4105f82e64a0b8008784e065531742a1b9365308c67b62df432b1143efbe5d58",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or subcontracts cleaning or maintenance on immovable property (e.g. cleaning before or after renovation) under an art. 30bis section 7 declaration falls within Title 4 Chapter 1.",
+        "blind": true
+      },
+      "notes": "Text of art. 24 correctly quoted; RD 15 May 2024 arts. 1-2 read for the equivalent-guarantee route. Duty-bearer is the contractor chain, not the natural person."
+    },
+    {
+      "propositionId": "lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb",
+      "inputSha256": "c5c579d32194d06d817ff06fbdb6b3286e5b60d6d1803180309267e62f21e10c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The compatibility decree exists: RD 15 May 2024 art. 12 (executing art. 37 fifth paragraph) requires every person of art. 23, 1 deg. g), 2 deg. and 3 deg. to inform its co-contractor contractually of the types of registration means of art. 5 usable at the workplace, and requires the device to accept the means of art. 5, 1 deg., 2 deg., 4 deg. and 5 deg. The proposition still says only that compatibility 'is defined by royal decree'. Also, the action omits art. 37 fourth paragraph (contractor personally performing work bears responsibility for its own compatible means) although the actor names it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Add a limitation citing cleaning-attendance-royal-decree-2024 art. 12 for what compatibility means and the contractual information duty; add art. 37 fourth paragraph to the action text.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Three duties with different actors (employer art. 37 first paragraph, sanctioned by SPC 137/3 2 deg.; contractor/subcontractor art. 37 second to fourth paragraphs, 137/3 1 deg.; user under art. 39) are combined. Each is accurately stated, so this is not material, but separate propositions would map cleanly onto the sanction provisions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Consider splitting into employer, contractor/self-employed and temporary-work-user propositions when next edited.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c5c579d32194d06d817ff06fbdb6b3286e5b60d6d1803180309267e62f21e10c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or subcontracts cleaning or maintenance on immovable property (e.g. cleaning before or after renovation) under an art. 30bis section 7 declaration falls within Title 4 Chapter 1. Construction companies also use agency workers and self-employed subcontractors.",
+        "blind": true
+      },
+      "notes": "Arts. 37 and 39 correctly rendered; temporary-work-act art. 19 not reopened (cited via limitation)."
+    },
+    {
+      "propositionId": "lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f",
+      "inputSha256": "8ae3297b10df7cf7ae7038b2ed3622de872e1cab7b4866477653705b731d2820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The controller designation of RSZ and FPS Employment is in art. 26 second paragraph (passage p-800d66ec6630d5f01c97a0a1), which is not cited; e1 (art. 27 first paragraph) states only the purposes. The consultation and correction condition is implemented by RD 15 May 2024 art. 11 (secured RSZ application; correction requests with supporting evidence), not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add evidence from p-800d66ec6630d5f01c97a0a1 ('zijn de verwerkingsverantwoordelijken') for the actor, and a limitation citing cleaning-attendance-royal-decree-2024 art. 11 for the consultation and correction arrangements.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e3d089523667a473a77568f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ba36c733b0f14bc12229e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3cbc17791b078651095c489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a8443e6251bdc6c9a52069",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-800d66ec6630d5f01c97a0a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b16239fa7e5b7dacb5f8046a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df98e0635a0002978e29035e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f456e99a9c83b409c09799f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Law of 30 July 2018 on data protection, arts. 36-37 (referred to by art. 32; not opened)"
+      ],
+      "attestation": {
+        "propositionSha256": "8ae3297b10df7cf7ae7038b2ed3622de872e1cab7b4866477653705b731d2820",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns the government database that receives a construction company's cleaning registrations; it sets no retention for the company's own records, as the limitation says.",
+        "blind": true
+      },
+      "notes": "Art. 28 versus RD art. 8 retention divergence is correctly recorded as government-database only and changes no Flie behaviour."
+    },
+    {
+      "propositionId": "lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47",
+      "inputSha256": "aeee33a8440e8403901ac6b492022a10f395376b118049aaf3e729c001603404",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The commencement question is already the closed open question Q-89d39355-56ff-4e16-8cec-2414df53de89 (owner decision; RD 15 May 2024 read, art. 13 sets only the decree's own entry into force on 1 September 2024 and no date for the chapter). Linking it would avoid reopening the point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a short limitation referencing Q-89d39355-56ff-4e16-8cec-2414df53de89.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8b8a222afec5e26b0043760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27cb870173d7974c2e43d2a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5e583ca1e33c8240bfec05",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ca209c82208d6c4c58feabfc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aeee33a8440e8403901ac6b492022a10f395376b118049aaf3e729c001603404",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Sets when the cleaning regime that can reach a construction company's cleaning work started; for any date Flie evaluates both readings give the same result.",
+        "blind": true
+      },
+      "notes": "Verified RD 15 May 2024 art. 13 'Dit besluit treedt in werking op 1 september 2024' is the decree's own commencement, not a chapter commencement; guidance correctly ranked below law."
+    },
+    {
+      "propositionId": "lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531",
+      "inputSha256": "79b003ee17615271fe1fcae0924f1e196cbe876f87d04456a379cdab57ccc73a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bfc0831ceebbe3c3c790cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "79b003ee17615271fe1fcae0924f1e196cbe876f87d04456a379cdab57ccc73a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Decides whether a construction company's cleaning work is registered under the cleaning regime instead of Checkinatwork; the Programme Act of 30 May 2026 amends arts. 31quater and 31sexies within the same Section 4, so the exclusion still reaches the amended construction regime.",
+        "blind": true
+      },
+      "notes": "Art. 47 quoted exactly; mixed-site treatment correctly left as guidance-only limitation."
+    },
+    {
+      "propositionId": "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+      "inputSha256": "77f67eaa5bfb7968e9d546253438a8bab7a4f22ddf21ecf391258d2950bb9d5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6db135e4eb3f35149dec6fb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c15ba6bd7cd876368ff73a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b16239fa7e5b7dacb5f8046a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "77f67eaa5bfb7968e9d546253438a8bab7a4f22ddf21ecf391258d2950bb9d5b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or subcontracts cleaning or maintenance on immovable property (e.g. cleaning before or after renovation) under an art. 30bis section 7 declaration falls within Title 4 Chapter 1.",
+        "blind": true
+      },
+      "notes": "Arts. 34-35 accurately rendered, including the mutual-agreement alternative and the subcontractor pass-down chain."
+    },
+    {
+      "propositionId": "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
+      "inputSha256": "c8225c9f6debb9fafd28da7db11379568b84bd4f42d173e6c20aba52fb5b1427",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations keep superseded statements next to their corrections: the line '(corrected after the Fable review of 2026-12-08)' says neither the Act of 5 March 1952 nor the Act of 16 March 2026 is archived; the round L line says the 1 September 2026 date rests only on Justel annotations; the round M and N lines say the Act of 30 March 2026 is not archived or that its commencement is not stated. Later lines correct each, but a reader must reconcile eleven lines to learn the current position. Core claims (level 3 for arts. 24, 34, 35, 36, 37 second to fourth paragraphs and 37 first paragraph; level 1 under art. 137/4; per-person multiplication only for 137/3) match the consolidated Social Penal Code page 77, including the art. 36 amendment of 16 March 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Consolidate the amount and surcharge lines into one current statement (art. 101 amounts by period, surcharge factor stated only in parliamentary documents, which version applies unsettled, do not display a payable amount) and drop the superseded statements.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3763d4943f490eacf25d3347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d806d6b42985933bebc89ba2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c8225c9f6debb9fafd28da7db11379568b84bd4f42d173e6c20aba52fb5b1427",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or subcontracts cleaning or maintenance on immovable property (e.g. cleaning before or after renovation) under an art. 30bis section 7 declaration falls within Title 4 Chapter 1.",
+        "blind": true
+      },
+      "notes": "Checked against social-penal-code-2010 PDF page 77 (arts. 137/3 and 137/4 consolidated). No amount is asserted as payable; quantities limited to the per-person multiplier."
+    },
+    {
+      "propositionId": "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5",
+      "inputSha256": "71c51f3cee1671bc9e79884f610fd2d89c59b1014df8baa06e48351de6dfbcc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c15ba6bd7cd876368ff73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71c51f3cee1671bc9e79884f610fd2d89c59b1014df8baa06e48351de6dfbcc5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that carries out or subcontracts cleaning or maintenance on immovable property (e.g. cleaning before or after renovation) under an art. 30bis section 7 declaration falls within Title 4 Chapter 1.",
+        "blind": true
+      },
+      "notes": "Art. 36 rendered faithfully; RD 15 May 2024 art. 6 (positive receipt at entry) is a related timing detail, not required here."
+    },
+    {
+      "propositionId": "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8",
+      "inputSha256": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Scope depends on the activity being subject to an art. 30bis section 7 declaration, and the limitations give RSZ's EUR 30,000 / 5,000 thresholds. Art. 49 of the same Act (passage p-27cb870173d7974c2e43d2a2, as amended by the Act of 5 November 2023) adds to art. 30bis section 9 that the possible limitation of section 7 does not apply to cleaning and/or maintenance activities, and art. 52 brings art. 49 into force 'op de datum die de Koning bepaalt'. No commencement is recorded. When it takes effect the thresholds stop limiting this scope; the proposition does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: programme-act-2022-12-26 art. 49 would remove the art. 30bis section 9 limitation of section 7 for cleaning and/or maintenance activities, in force on a date set by the King (art. 52); no commencement decree archived; until then the thresholds read with royal-decree-2007-12-27 art. 31 apply.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7d96bbf0b5867d464604d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 19 section 2, 2 deg., third paragraph (not archived; part of the art. 22, 2 deg. definition)"
+      ],
+      "attestation": {
+        "propositionSha256": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines when a construction company's cleaning or maintenance work on immovable property falls under this regime; the VAT Code element is unread, as the limitations state.",
+        "blind": true
+      },
+      "notes": "Definitions and art. 23 scope correctly rendered; the vijfde/zesde lid divergence is correctly left for a human."
+    },
+    {
+      "propositionId": "lk-ffc013b2-8064-498f-a437-0b4dacf3c525",
+      "inputSha256": "9392c65e0add35c5371d3b407c5f60598b4149d3d618bf60e0f5eb7368f046f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 164 second paragraph of the Programme Act of 22 December 1989 (inserted by art. 45, passage p-6d311cecdd0f71971e2263d6) lets the presence registration system replace the art. 160 document only 'Onder de hierboven bedoelde voorwaarden', i.e. the cumulative conditions of art. 164 first paragraph a) to d): the system holds per worker identity, daily start and end of work and rest breaks recorded as they occur, and the period; the data are kept for the period and can be consulted by the part-time worker and the inspectors under art. 166; they are kept under arts. 167 and 168; and the union delegation can exercise its powers under CAO no. 5 (programme-act-1989-12-22 art. 164, read in the archive). The proposition's condition requires only that the data are stored in the RSZ database, which overstates the exemption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Split the condition per article: art. 157 (data of the first paragraph in the RSZ database and the contract copy or extract presentable electronically without delay); art. 159 third paragraph (data of the second paragraph in the RSZ database); art. 164 (data of the first paragraph in the RSZ database AND the conditions a) to d) of art. 164 first paragraph). Cite programme-act-1989-12-22 art. 164 for a) to d).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 169 section 1 assimilates the database to the art. 160 document 'voor de toepassing van deze afdeling' only; the action should keep that limit so it is not read as a general equivalence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add 'for the application of that section (part-time work control) of the 1989 Act' to the assimilation clause.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d806d6b42985933bebc89ba2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d7191bfc0011badab1e12c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d311cecdd0f71971e2263d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63bfc0831ceebbe3c3c790cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Collective labour agreement no. 5 of 24 May 1971 (referred to by 1989 Act art. 164 d); not opened)"
+      ],
+      "attestation": {
+        "propositionSha256": "9392c65e0add35c5371d3b407c5f60598b4149d3d618bf60e0f5eb7368f046f1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with part-time workers on cleaning work under the presence registration could rely on these relief provisions, subject to their conditions.",
+        "blind": true
+      },
+      "notes": "Arts. 157, 159 and 164 of the 1989 Act read in the archived consolidated text; art. 164 replacement is conditional on a) to d)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

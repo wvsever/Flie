@@ -2,307 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-901b0ec779a9317cabeae2e2`
+Batch identity: `rb-ded4638c86fa867c9a64ffd1`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Privacy, monitoring, retention, records and electronic signatures.
 
-## rq-15ec21b0537f8dce34bbfe49b5a26c55
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+## rq-a1ed13d6dc6eb3618ea747721692e888
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e9e199855e220a78e7ecba14`
-- `p-dca17e3d9e86a52a6190f761`
-- `p-97e9e1356f849afcce1180ae`
-- `p-d11ecd3bbb15c25d3642b0c4`
-- `p-2f5b1381cbc424171bfbaec1`
-- `p-bf4368918edae76d42302a00`
-- `p-698259e3deaed8f00d997164`
-- `p-2669d4ff51ed305a2575c329`
-- `p-b48f828a9d4116574080417a`
-- `p-0a2b4dc67bcd140df09fee86`
-- `p-d6a91a2e5512838887923453`
-- `p-1c2149de026040305c9207bb`
-- `p-7c83b90e243dec7c74d7f3e7`
-- `p-085a72b9e301b5c67f90989c`
-- `p-dd3ce047ec7c702cf3b5b55b`
-- `p-c9057562a9b198c632e1cb25`
-- `p-9e5b1d0c86cf77e1d6f60d6c`
-- `p-afb200768233c6ba3bb23830`
-- `p-1a571231b7fceca153351041`
-- `p-5d44ef849eb8621e2fc9a2d7`
+- `p-a69123c86b61bbdbac4e8f5d`
+- `p-e6788e4c45de48c5cf6cbb25`
+- `p-4e79ee4bd9def5666e687125`
+- `p-b2ebf0c22925ed1a8f1c4e01`
+- `p-fa270f4fb4ad7c805a952cf6`
+- `p-689d4af682fd8293c7bf2329`
+- `p-dde7b69c9191d9a990f5cc88`
+- `p-3294611c9017d39a2c7168c9`
+- `p-137f9652ca967f764ebccc63`
+- `p-b7e558b4fd9c5fd361f040f9`
+- `p-4e19211770771111553a36a2`
+- `p-dd317e9f0a53768dc9c720c9`
+- `p-437eb48df3c0a5d693d4f97b`
+- `p-60cd7b934d1bcb00207dba04`
+- `p-0ced214a51c9c033bff3cd42`
+- `p-2d3bbbda0be979f9c2732ab5`
+- `p-6777a81f971c096f509bc792`
+- `p-6a810af4d914376d6d37a225`
+- `p-b82dba22833a1b54a2c03a6e`
+- `p-59502fcbc2485c64716c3bc8`
 
-## rq-88771a49e00f2eec5d06a5c0956697cf
+## rq-4544d83daeb8e3a18e06a66b3fe6a5c8
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 25
+- Passages: 20; candidate signals: 21
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1fb9d70a9a8443f355910825`
-- `p-26234be944547bb900da53ea`
-- `p-625d6c55bd8600a155beb99b`
-- `p-46c2465ff2b9e44886f289b3`
-- `p-bc09e64015b2e7b327938981`
-- `p-805aba80c30515f070110001`
-- `p-c345e0443139509e5c55e3a8`
-- `p-d54702c19595c9dd3d2573e1`
-- `p-cc0b99c85079e94b1a318550`
-- `p-1fc3217b1f5daba7f91943af`
-- `p-3cbd490db0a6aeeb7fd965c6`
-- `p-b711e69762378ba5ca1d49b6`
-- `p-dfc6312659f4b01ee074fd43`
-- `p-06174124fc70319659e51473`
-- `p-af26d571cd20084cb657cfdf`
-- `p-2d50433e38f6076f64ae6713`
-- `p-11d084d293a717eed1bf4652`
-- `p-c9cd0cdbcf25f1af046f301d`
-- `p-ffd764208b268c5d775dda2b`
-- `p-2c7d550fa20d4e15b2d994d4`
+- `p-6669d4be49635116ef399aab`
+- `p-1c9ad48c2f8e85dc142b31aa`
+- `p-ec34d2bcf973c50328fd47dd`
+- `p-6e9bbb4cf70f6dd76e48d489`
+- `p-a8a38248ec86580e2a947c2c`
+- `p-d4fdd52679e56ec26ecd57d6`
+- `p-995f9fa2dc73c41d677878b2`
+- `p-fe1c8abc0ee62943ffa3762f`
+- `p-feffd96025a51e4cd7a963c1`
+- `p-0b9d1a82ed89becb61e0e6cc`
+- `p-24b44d91f17cdd576be3ae6f`
+- `p-7605002ba99b545ff06e321d`
+- `p-acbfeca44ca7f50dabe1410b`
+- `p-a744f930afb3be10b63020d4`
+- `p-cb08a9d4d913c65c8b21c353`
+- `p-585b2935d03f12332307153a`
+- `p-99ec9690a8237df7748c1161`
+- `p-215571f0fa48fd9bae346e21`
+- `p-f94fada66882dcf68363fe48`
+- `p-560c60e249c8830e4fcd88f0`
 
-## rq-132ecc3f230fd8a1cc57e9601c6467c5
+## rq-d64b685c67644c62d9e8930071fe7483
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
+- Passages: 20; candidate signals: 27
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-21e4d45725e00e3e44c8c0eb`
-- `p-78cc4f23dd8347d7a7ec55f7`
-- `p-d8b494dc29ce88e45341b543`
-- `p-6fd238de2106c678247483e7`
-- `p-b9f178ca8010cec7971ce5b1`
-- `p-6f8e50b8df85549bfbe1272b`
-- `p-736ddcddbaf9860f874677aa`
-- `p-a882b24d6cb655999f02a8e8`
-- `p-8b7a54d16874b1a0f8905bf8`
-- `p-73367aeec033363ca45d2740`
-- `p-92a565ad1942ee59556bb495`
-- `p-469e1ed2846cdeccba115a82`
-- `p-1397d0ac7a3ff9da461f5ffe`
-- `p-b7caf7dc2435ec99e78b86bd`
-- `p-d80194eccace1da1a99cb290`
-- `p-1bb67404223a9e65bc7dc6a3`
-- `p-ba05e6320eee969955325efb`
-- `p-7458031dec838ad4e25dc974`
-- `p-e5aadf7f62cc5b3d482696c7`
-- `p-c83f95e8986cf1ef11f08cb7`
+- `p-b92be1b17dde057befb78d04`
+- `p-983c53c6772703008118f2fe`
+- `p-aa97dc18d9f4e04630acfe23`
+- `p-69f1c16726e55674bc2d2e69`
+- `p-cec29a8bf6fac9a8533c88cb`
+- `p-1106e69d740183cd4655a063`
+- `p-f6dfcd3d9f221af21267d161`
+- `p-a3546132e84fc04c4b3eda09`
+- `p-66e4fbd4c16bc189f8b628fa`
+- `p-c49710ed227b248040c0f6f3`
+- `p-04fe35fca452cf4b8a63fe6b`
+- `p-45a401d3d7cd79146cb5c944`
+- `p-86c0f48ec53c4ae8b52a6c06`
+- `p-ae57a51885e03feb231f9288`
+- `p-85ac9b8e6a8ce0b5ca615ee8`
+- `p-49836f2b41c6de2f44550c09`
+- `p-49a64cab21bc5adc21eee534`
+- `p-cf7ee6022765779c300d7076`
+- `p-7794fb917fe9b4a7cb650527`
+- `p-209b268933c8952bbefd1013`
 
-## rq-81358f64ddc5832b445be87c38560777
+## rq-605643d1b317c5b42d8d4eb79fbb8962
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 46
+- Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-29609f70509eff1cd94b60c2`
-- `p-c387b0f428013e7314a6b6dd`
-- `p-781c405d6f37c40ebf822708`
-- `p-440de4c861b77c139e83d448`
-- `p-e918088c32108199dc04a684`
-- `p-2dea257570c0cee68ab07279`
-- `p-d502e72ba66be988a23acdef`
-- `p-3d46db8dced83e6559000b9c`
-- `p-f3fb0abe758e428afaab0027`
-- `p-0d38fba8360fff0b0f7653e7`
-- `p-abb71e180c51de876395671f`
-- `p-a7789a6d49888fc2f43c1d3a`
-- `p-1ab007b1467fe8ac3d0f1521`
-- `p-dc02f3a49aeb410ebfb47287`
-- `p-ebf3bbcdcb4f063837e8ca7b`
-- `p-b5a2f8f553abd0c80feeb48b`
-- `p-0bb5053e946dd40a2ad751e9`
-- `p-78576225877229274ddfcfbd`
-- `p-0e2317500edd39ec4bbe6370`
-- `p-77550e870a529c650ba6f352`
+- `p-d1ee147d440bdadc477f114b`
+- `p-3610836c66ef4368577022cd`
+- `p-4022780cb914533e300db71e`
+- `p-86d5e08c69e9f8932c8ad041`
+- `p-3484e0e2cede1fbe1d9edfdf`
+- `p-b16fe036747513cf64f6b11c`
+- `p-ec9799894a8b3d71f2c5aca9`
+- `p-77b216a0b20014716d1a7e6e`
+- `p-f60b78e6a439b6adf615cf86`
+- `p-9b104247714d80bca51e83a3`
+- `p-594aa6df90f6a30510908e0d`
+- `p-3933f206f7054f8b25b0da13`
+- `p-24e9bbd8a5571fdd042e79ee`
+- `p-33b8708f07e8acfd59a3094a`
+- `p-9e3de4b3130bef294a236d31`
+- `p-4dd5634e2fb8c3bd74192413`
+- `p-dd6dd062b44d4f011d2b3699`
+- `p-0252e921f815550989431967`
+- `p-91a58940532795fcc82ffeec`
+- `p-9e83d4597aff0cea8c66b7c9`
 
-## rq-9afa5b5bc2a0168fa749267f149636cc
+## rq-ae2a50b49e5008ac3e40ac35c9cd4a6d
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0bf67c473f167e2d35173ca6`
-- `p-6760964cbabefdc4f97a0bce`
-- `p-9441a0ae5f297d8c97f6ccd2`
-- `p-40b20e5e02027e5419264c35`
-- `p-6196832296cdff7a6f760118`
-- `p-36412a2da4baee7bc136cf00`
-- `p-9bd59fb1d5fb88bbfb6ade43`
-- `p-88fa4fc7fb999ddf5a04d929`
-- `p-fd0469c2c60919cc7c93a2ed`
-- `p-40b9fb09d8098d8e0b3964c2`
-- `p-0cab02da9d9bd56ef0052914`
-- `p-491c302bfd7516b37c7502bb`
-- `p-2d3ab7a8a4d0d73f1953cd98`
-- `p-3c8f2ca3b012211b9e0d8d5b`
-- `p-e5a1baab30569569e7a40509`
-- `p-2265922c6a0e9e131f4ea2ce`
-- `p-a2dfbf98ccf6880ffd5fc902`
-- `p-ed0bab15bb4d91ee9feb58da`
-- `p-48672d486948f49e5a94175c`
-- `p-1c6907b6cc9897c80f884bff`
+- `p-f8a1c105bb4a5ba3bb96e023`
+- `p-1616a2fa95828e1103710c50`
+- `p-c09ed7a1335891039f6acf4c`
+- `p-4fc5c9d4992ef4812dea9b9f`
+- `p-c58db4b642d33b4f8de3a707`
+- `p-e0edddb6dd6da30cf1a2a83b`
+- `p-0192a9ff2e69c96df754b821`
+- `p-b131413d722e5fbcb22b33bd`
+- `p-ced64b66e8587eef7e98371c`
+- `p-f88fce9ae561f9aa4c2e9d9c`
+- `p-0f3bc629da3790c3527e8179`
+- `p-4337c163fc4ff2461e5bbdd9`
+- `p-f7414b5f32df6147414e57b7`
+- `p-1d0e3d36a6377e691a496c7e`
+- `p-d6da1d61ae2f705a6abd8997`
+- `p-9e860b984d89d05f3e5bbb57`
+- `p-17fe9338c6632b36153db407`
+- `p-bd1ae88572110ee3073f4cc1`
+- `p-36bbf58431ce822e2e26d3f1`
+- `p-6040ae13145587c3973dec90`
 
-## rq-ade73ee5b9ab7c2123332b0edb053664
+## rq-3fa9424a9baf1bf9760d7b17b7fca41e
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 54
+- Passages: 20; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-81786a488e0d6980f37637ab`
-- `p-c26650ac9981e6ca72b57c03`
-- `p-d8d714ba10d8920be717a211`
-- `p-5408b56d2201532e63aff88f`
-- `p-939fb0d9c7cc2a5e988b9355`
-- `p-2c8f395f8f0258bd0eefd6d0`
-- `p-905a63a824258a23ce36c9a7`
-- `p-b45b285520e678b9a5edb123`
-- `p-26ed09fed028be433eabc14f`
-- `p-b47e6091a2c0ae315b7ecee1`
-- `p-d8cf9b452aa2b3722c0366ae`
-- `p-2958e5a67f67498562a72005`
-- `p-6a901ac7418a4c2208715859`
-- `p-f9f25b998cd366c9b3282a9e`
-- `p-2c69495f6baf53e9c205d9f5`
-- `p-b272e94cd4e1195d94a018f0`
-- `p-afae318121c280f4ef0f869d`
-- `p-f9ce299cc3f537a64c891ac1`
-- `p-790511e1ebbd2186972e5912`
-- `p-5503419cdcef7b3fcecd69cb`
+- `p-c874fbed71cbf9fa5258093c`
+- `p-35cc337f0cec1ee1bc9b6d6c`
+- `p-ff5592b528479e0e78d682c9`
+- `p-282e4aeedd5bce34e5c78f9f`
+- `p-0478a53262b7022dfbda5272`
+- `p-20c9948e917c61732b20b60b`
+- `p-794fe88793939ee93a4d5f70`
+- `p-317b382d728e4aedf534e2b2`
+- `p-ac31351e77e20a587f5acfef`
+- `p-e877197bdd0752e07fe8551d`
+- `p-abb1fed7d8048332feab71b1`
+- `p-14c5042811d589ffe45b7282`
+- `p-20564f5c63ede8fd04b0765d`
+- `p-9fbad37ef1c3bad2f0a19e7f`
+- `p-b9471733c7bf666a51c8eb98`
+- `p-b915e7d63c7d5a67fc5c0121`
+- `p-b025ff3c13803a71a6c473cf`
+- `p-a6accaf1889beb337d5e7098`
+- `p-8074c1c161ce04ecda63c06b`
+- `p-27173a5b183612ffce1ee63e`
 
-## rq-5bf0dfade289343bc0d722440d90648a
+## rq-8433df88dabaaf795389ecb9cc66a018
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 58
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-70aa3cbe72307a577456c2ce`
-- `p-4891767b08e3df3d14d3c68e`
-- `p-32bada049ef334d0053fad36`
-- `p-73bb844ed3fd70799e0a0d5f`
-- `p-6295f6bee5b8794240899226`
-- `p-daa04e232c90f8a1c4ad51bf`
-- `p-be49e715277fa7d2bb4906ec`
-- `p-3d3274052166d028753ddd17`
-- `p-7d0cdd04df95ef547436202a`
-- `p-906d724ad69c28f74c36c2f9`
-- `p-5b48aedababc994f64d95bef`
-- `p-760416267238224b3a5a6231`
-- `p-324deca92acb4663e78fdd06`
-- `p-8700822559fc1844201ee475`
-- `p-8cc5e8e845af4481ce78ab4a`
-- `p-13de920a7a1221d4f6682dbc`
-- `p-d28d08e819b102846b91c468`
-- `p-406f2eb7f7b1c6465106ddcf`
-- `p-153015c5c84ac9eacff5cdad`
-- `p-aaa76af63f91615907d7f615`
+- `p-9e672fdac2f1bb03d020e779`
+- `p-3dcda21c31b9cbeed3a83a23`
+- `p-38af4a9f6089c2667ed18e56`
+- `p-387eb728b5747575de019900`
+- `p-27440d828ef21ab435e45874`
+- `p-950b4e1ae15baed664992257`
+- `p-e85b477cc2f0a9327f4f15b9`
+- `p-0e340f95d6f71693292fae24`
+- `p-e5a15e7529b42560f327746e`
+- `p-859ade3b869a7a773be0ad96`
+- `p-28d23baf89f9da7c4e4ca199`
+- `p-9d2fa70e6e2fba36ee8a706b`
+- `p-f8d60ae0641f857b8010c145`
+- `p-999cb663adfb0c39fb36dc4f`
+- `p-0008ff71141f1063c10f79da`
+- `p-da9d2f6073a3392812f906ec`
+- `p-16a34550f8c5a4409e64830e`
+- `p-b5b6fb01b557bf86882b4d39`
+- `p-53110bd719699a94b92e2e54`
+- `p-04d97f054147c365c6e1b04c`
 
-## rq-3a4903f7ef30979e6964ab0ec4307062
+## rq-ec6af98edfc1147c91911a1b96aa9494
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
+- Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b2000434c8c4f862bacfb5dd`
-- `p-ea58d9a10c7c931ea96f8ca5`
-- `p-57d3f32504f102562c15c5c1`
-- `p-5e4698c662f992f0a935e9f1`
-- `p-cac6f767c14ea90c1e2cf214`
-- `p-a1c86ce353e07c6100038001`
-- `p-4dfed7d99456e9941fc66851`
-- `p-83df443ba8418531e129efde`
-- `p-f5a50fd4775b3e5970a33a73`
-- `p-95cd92d1eb35b91b83b6e1b7`
-- `p-3f82c0b9950781a817d67be9`
-- `p-d260a593792eb502e07c0b3c`
-- `p-aa93d5e3c8369f1fe3373396`
-- `p-91ac957bab6f4de1265665b2`
-- `p-1dc08504cb555db86489940a`
-- `p-0e2d854e60cd820bfe197b96`
-- `p-2fae70cabc5c47b6db3b12bd`
-- `p-ff099e0b7ef7a88ed2a59fd4`
-- `p-94b080b93ee8f1745c03c4bf`
-- `p-5ed2b6e664d437900c483394`
+- `p-64f691b2ad8da920974f14ce`
+- `p-7940b9c36a8ce20b533ad376`
+- `p-ac574a181eaed6bc409059c4`
+- `p-5ec1585fcafd115ac2ec9cc1`
+- `p-e534eb6c36a8dd4106a08369`
+- `p-4a4a4b2681b23584ae43699c`
+- `p-6f51b65bb91d4d4eb2bcccf6`
+- `p-553fb6a1e0db0ab3b78520ac`
+- `p-629590aa670ba68e757c12e9`
+- `p-ed1229ceec0c1e6144529438`
+- `p-283f4a14e20fc3a8f8a7d18c`
+- `p-5df134cd83d4f5ccabadd43e`
+- `p-30a9a2c3a0d9ab1e7f0f34db`
+- `p-e386dd00a4e9cf6c2b26c2d2`
+- `p-731f9330678f512a8e90af0e`
+- `p-16df777c01d88d4edcaed68c`
+- `p-d80de0a8ea1f6ad41b86b7fe`
+- `p-87495bc825d795edb6a03ee2`
+- `p-d3a080b7192e390a03e8a454`
+- `p-993fc83c92b5e6437f45b2bf`
 
-## rq-8b19af54650f4d41fcb8318cf633636b
+## rq-3c0835da3d6f01453acb686444a94cdd
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
+- Passages: 20; candidate signals: 26
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e388dc09dda4fc6d191aaaa2`
-- `p-904f153ec28c474524ad1892`
-- `p-7dc75a4dfe4a797d2b6209d2`
-- `p-f8d1925779835f82854fd249`
-- `p-d1d9230ed314692818081a2b`
-- `p-1faba82d15515a66cb3b20b0`
-- `p-7a48a46324b79a5ed632212a`
-- `p-2b5ed1be9ca05ebccc9d087c`
-- `p-47945db7d0e409a5cd366fd0`
-- `p-7eace55c240413db1f0e7e3d`
-- `p-691ce1d335869dc1ead51544`
-- `p-513c59178b2fcdb78a179b01`
-- `p-87a3306b3880a9ed86456823`
-- `p-1e6a366fa1c59c540c83c26d`
-- `p-0db2ea46fead518c4a5f1a21`
-- `p-1944eee063ea63139c2ce612`
-- `p-37b95509455eb472d6b8cf7a`
-- `p-7f52b753ccc3c0cfe15c6aa9`
-- `p-d4000bacd4a1e1e751ae307e`
-- `p-c7fbee89124a6ace6ae422a8`
+- `p-9a6b9f9e6bb0ab4d48172905`
+- `p-9c861d4788f8572127ada97a`
+- `p-167272fbe09e302bb428fe6b`
+- `p-aae7d35401334c4236486287`
+- `p-6e31c6c9e78751b6e1b7724e`
+- `p-ae098d2fef9c700e63d49757`
+- `p-06597a6c73a841138ef50f8a`
+- `p-f9ae1a290c32b224945c2f4f`
+- `p-4258445336d8c899b45fe9af`
+- `p-3043d5c4ddbe4e2cee622660`
+- `p-e5cb73d2b8051fa83eb5dcb7`
+- `p-fd05f607506ac4476a1d98c9`
+- `p-a588122136efccae3a31a959`
+- `p-0d7ce133060fe56d2d46ae3e`
+- `p-83043c42dd929c05f6948c2f`
+- `p-69a4c4f3015be8777c52ccd8`
+- `p-11a83b64a117a804004fcbae`
+- `p-5dad64d0e7e17d27df3aabd3`
+- `p-fc2412e3573d5f475045f0ea`
+- `p-54f3ec62ed373299eca05b7f`
 
-## rq-4c2a0794ee225018e52a87a4cf2b51dd
+## rq-1ea666f5b20d1495aa2f070d67ea8e8a
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 38
+- Passages: 20; candidate signals: 35
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3b5ff1ce6e296b016820d671`
-- `p-adb861d79ade5a741ebe2f8f`
-- `p-f3d1d7af62a61becd6d070c4`
-- `p-ee9665fb8349711a8db8b9a8`
-- `p-491c2423d6dda2f1415d3374`
-- `p-0fdfb51b44f8f0ff64f43ee7`
-- `p-778e8a667173e12fb74babe0`
-- `p-7aa83988ee2b86fbaf041f4e`
-- `p-07e9bb73d271a542930dd219`
-- `p-252ba0f9e40afdd917900a59`
-- `p-19a1ef18365bd7f2122fff92`
-- `p-03e681f46b58d11a526980a0`
-- `p-5ac174a324422948ade8ea6e`
-- `p-b05450a822f522a0dd7cf863`
-- `p-e81e35c929c9bf5c96dc32d3`
-- `p-eafada72ec66516b7113f12d`
-- `p-f714196fa0b3f0746a2d1e55`
-- `p-15225097cb4e40136d13f811`
-- `p-69575930e36e8f7ba012565e`
-- `p-fb3188a375746d5df703afbe`
+- `p-27f7fa255fff99583ff3f872`
+- `p-111a6f5bd393992290a3edc0`
+- `p-618b1652b728cb8244e3e9bd`
+- `p-59756d03100b743e5d0a09e4`
+- `p-ee6edf980867f5484d6d0ad1`
+- `p-79b114482106dfde8e76246f`
+- `p-be2bc2f11c237a74cb56fd2c`
+- `p-8abf0ae807b44669051f8608`
+- `p-3b8ad77e26db4d354f1def48`
+- `p-0ce17b33c8a0590985e3036a`
+- `p-373b9eda24372455d9b7e68c`
+- `p-a5884ed6c97ebc6fb7f848be`
+- `p-c726c33caa9021889534abf6`
+- `p-187da8d1418c412e24c04a77`
+- `p-17cc8c734c4dc5e8e5689ddd`
+- `p-14242a15f90ea59b7b943d33`
+- `p-31afde97e4a314d676bc6c5b`
+- `p-2ac2150b83ecde3059856bfc`
+- `p-3ac66bc3a245dbd55c81ea6d`
+- `p-cdb195a59fba3d18a9fbe199`

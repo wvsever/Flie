@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-3046470d-fa43-495b-98fe-9f0ebae82cef",
+  "kind": "obligation",
+  "title": "Royal decree no. 8 on VAT rounding, arts. 1-2 (unofficial FisconetPlus coordination, marked 'Droit futur disponible à partir du 01.01.2026'): VAT amounts with more than two decimals are rounded to the nearest cent (up from a third decimal of 5) per document on invoices and other VAT documents and per box of the returns, or per item or rate for accounting reasons; structured e-invoices under VAT Code art. 53, § 2bis instead follow the rounding rules of the e-invoicing standards; deductible-share and restitution amounts are rounded the same way",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-5643ab171a308fccf38fc0c1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Lorsque le montant de la taxe due comprend une fraction d'euro avec plus de deux décimales, cette fraction\ndoit être arrondie au cent supérieur ou inférieur, selon que la troisième décimale atteint ou n'atteint pas 5."
+    },
+    {
+      "id": "e2",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-5643ab171a308fccf38fc0c1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "par document, dans tous les cas où le montant de la taxe doit être mentionné soit sur une facture ou un\nautre document dressé en exécution du Code"
+    },
+    {
+      "id": "e3",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-5643ab171a308fccf38fc0c1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "par rubrique des déclarations prévues"
+    },
+    {
+      "id": "e4",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-5643ab171a308fccf38fc0c1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L'arrondissement peut toutefois, pour des raisons d'organisation comptable, être opéré par bien ou service,\npar taux de taxe ou autrement, pour autant qu'il soit fait conformément à l'alinéa 1er."
+    },
+    {
+      "id": "e5",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-5643ab171a308fccf38fc0c1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "les factures électroniques structurées émises en vertu de l'article 53, §\n2bis, du Code sont soumises aux règles d'arrondissement faisant partie des normes visées à l'article 13ter"
+    },
+    {
+      "id": "e6",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-5643ab171a308fccf38fc0c1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(Droit futur disponible à partir du 01.01.2026, voir l'historique)"
+    },
+    {
+      "id": "e7",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-4e0df6b9c73c484a6475527c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "le résultat du calcul effectué pour déterminer la partie de la taxe déductible en vertu des articles 45 à\n49 du Code"
+    },
+    {
+      "id": "e8",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-4e0df6b9c73c484a6475527c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "le montant de la taxe à restituer et à inscrire soit dans le document rectificatif prévu par l'article 4"
+    }
+  ],
+  "actor": {
+    "text": "Anyone who states a VAT amount on an invoice or another document drawn up under the VAT Code, in a VAT register or in a VAT return.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "Rounds a VAT amount with more than two decimals to the higher or lower cent, according to whether the third decimal reaches 5 or not.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Rounding is done per document (invoice, other VAT document or register entry) and per box of the returns; for accounting reasons it may be done per good or service, per rate or otherwise, as long as the same rounding rule is used.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    },
+    {
+      "text": "The same rounding applies to the deductible share computed under VAT Code arts. 45-49 and to the amount to be restituted in a rectifying document or restitution request.",
+      "evidenceIds": ["e7", "e8"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Structured electronic invoices issued under VAT Code art. 53, § 2bis follow the rounding rules that are part of the standards referred to in royal decree no. 1, art. 13ter, instead of paragraphs 1 to 3.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The collection marks the article with 'future law available from 1 January 2026'; the archived text already contains the structured e-invoice paragraph, which reads as the version applying from 1 January 2026, but the history was not checked.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-256f8c101dedc7772213d41aacf408aa (batch P1-069). Assigned passage p-5643ab171a308fccf38fc0c1; art. 2 (p-4e0df6b9c73c484a6475527c) is in package rq-3ae7e33a891ef2cdaaba8c67e2613871.",
+    "Source: FPS Finance FisconetPlus collection of the VAT royal decrees ('Textes actuels, collection au 31.03.2026', updated to the royal decree of 14 February 2026), archived as a third-party PDF copy. It is a SECONDARY source: an unofficial coordination ('coordination officieuse'), not the Belgian Official Gazette, extracted with gaps. The text is royal decree no. 8 of 12 March 1970, 'dernièrement modifié à partir du 01.01.2026' by the royal decree of 17 December 2025. Force on 8 December 2026 was not certified and amendments after 14 February 2026 were not checked.",
+    "Overlap: royal decree no. 8, art. 1 is already recorded from the dedicated FisconetPlus document (source vat-royal-decree-8-art-1, authority LEGISLATION) in lk-7150f264-36d1-46d6-8c2c-81ca3895f62b (text from 1 January 2026) and its version history in lk-400f2731; for art. 1 this proposition repeats them from the secondary collection and adds only art. 2. Related existing propositions from other sources: lk-ad49bad6-2270-4b3b-b268-50cc670ed884 (original explanatory report and repeal marker in the e-invoicing royal decree) and lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068 (circular 2026/C/65, guidance). This proposition records the decree text as printed in the FisconetPlus collection; it agrees with them. The EN 16931 rounding rules themselves were not read. Royal decree no. 1 art. 13ter is in batch P1-068 or earlier batches and was not re-read.",
+    "For Flie: any quote, invoice preview or export that shows VAT should round per document (or per line or rate consistently) to the cent with half-up on the third decimal; for structured e-invoices it should follow the EN 16931 / Peppol rules. Display calculations belong in the frontend.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "e6fe19c7a02df4ef3b50dc7c147ac415f414723e35ccbcdb3165a797c63d55f4",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read royal decree no. 8 arts. 1 and 2; rounding to the cent per document or per item or rate, the separate rule for structured e-invoices and the extension to deductible shares and restitutions are quoted as written, and they apply to any VAT amount a company puts on an invoice. Not legal advice."
+  }
+}

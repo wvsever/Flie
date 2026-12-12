@@ -1,0 +1,1824 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-44776aecf185df18008ed7de",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i92",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "be22871a393b3bee93efc68321274f5d7d07799b",
+  "startedAt": "2026-12-11T09:12:15Z",
+  "completedAt": "2026-12-11T09:17:43Z",
+  "assigned": [
+    "lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92",
+    "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+    "lk-26061dab-8bbc-4ed1-8d97-dd95b68f7997",
+    "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+    "lk-2a54079a-88ee-4434-820a-5de1c195729e",
+    "lk-2f144c70-517c-4253-a53a-fb56b7bfbe31",
+    "lk-306e94a6-e482-4039-a632-31be86721819",
+    "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+    "lk-4938592a-6af2-4579-abe0-8ff06626b44c",
+    "lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2",
+    "lk-50b47910-4b7d-4ee9-8c03-9401cca4a703",
+    "lk-5f52fafa-3d23-4a6b-83fa-2dbd0355f8b1",
+    "lk-89283e42-d65c-4d71-9a43-efee66967e49",
+    "lk-adcaecd9-3b73-4f05-a6ff-12d55f18bb66",
+    "lk-b7ea09ba-8318-48e7-a754-e26b7217269c",
+    "lk-bc14e151-affe-4693-95cf-7fc0685a75e5",
+    "lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae",
+    "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+    "lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57",
+    "lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe",
+    "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+    "lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb",
+    "lk-eb8c6773-e076-444c-ab7a-d7c5725f5732",
+    "lk-eea43022-0549-48d6-aec3-b0556794821f",
+    "lk-f8c4b910-e860-4473-b068-3364aeefa4b9",
+    "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418",
+    "lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5",
+    "lk-fd178fcc-8c17-4b6b-a9f6-865b06a863e9"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20,
+      "detail": "exit 0; 6279 propositions; version-status warnings only, none an error; the SPLIT original and 6 new successors validate"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6279 records, 206 edges: 0 errors, 3 warnings (UNRESOLVED_REFERENCES on non-member records), 0 dependency cycles; register 0 errors, 0 warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 0,
+      "detail": "guard: ok; 61 changed file(s) checked"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "notes": "Claim fence 526. Reviews r90-a and r90-b decided against the archived texts; resolutionEvidence lists passage and evidence IDs. Split: lk-ca8b333f into six new records (schema 1.2.0, review null): lk-3792370f-a909-479b-944b-48d70475cc11, lk-aa55cdc8-351d-44e2-88aa-3670dc8c5c6a, lk-f990fcd3-792d-464e-ae84-a90b68652361, lk-8bab39b4-b275-43b3-b043-994f9dcd47a2, lk-a2b90934-7f67-4fc1-af51-888404f3636d, lk-da3600f2-ff39-4367-9f84-ff56ec639f55. Open: lk-3286fe95 f1 (optional split, MINOR) and lk-4938592a f1/f2 (register row out of scope). Registers not edited; no other record touched.",
+  "items": [
+    {
+      "propositionId": "lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92",
+      "inputSha256": "a1a0925a91e9ac94b7cb62be525ad6359d1e93b98e4ed73bdd7505e60854669b",
+      "outputSha256": "a1a0925a91e9ac94b7cb62be525ad6359d1e93b98e4ed73bdd7505e60854669b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8529e50a1e8dfc76a0059cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-264e0aeaf81a351b37cb1881",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d667a3287ed2f3a49ef5427c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+      "inputSha256": "fbf1f275975a7b6e71e8314c67d6b61d4690601c2bb91cf9c84c9fb8569526ff",
+      "outputSha256": "d6f38d72c76d8ec6152ac5f11d353fb0dc82afff6637bcfa8ce31cfc68124e09",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 129 § 1 (p-39aa162532dd82231f9101bd, archived and in the bundle, wording from 1 January 2025 by KB 2024-08-12/15 art. 11) sets the default provisional-acceptance regime for supplies: at the expiry of the thirty days from the date of delivery a report of provisional acceptance or of refusal is drawn up. Its second paragraph makes the art. 130 regime (double acceptance: partial at the production site, full at the place of delivery) and the art. 131 regime (full acceptance at the place of delivery without partial acceptance at the production site) apply only where the contract documents provide for them. The record presents the art. 130 § 3 and art. 131 § 1 periods without that condition and omits the default rule, so a reader would take the art. 131 thirty/sixty-day period as the general acceptance period; the limitation 'Art. 129 was not read' is also wrong because the article is archived and was passed as context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add a condition quoted from art. 129 § 1, second paragraph: the art. 130 and art. 131 regimes apply only where the contract documents provide for double acceptance or for full acceptance at the place of delivery without partial acceptance at the production site; add (as a claim or a clearly marked context note) the default rule of art. 129 § 1, first paragraph (report of provisional acceptance or refusal at the expiry of thirty days from the date of delivery, wording in force from 1 January 2025); qualify the title accordingly and remove the 'Art. 129 was not read' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against p-39aa162532dd82231f9101bd: art. 129 § 1, first paragraph (wording of KB 2024-08-12/15 art. 11, in force 1 January 2025) sets the default report of provisional acceptance or refusal on expiry of thirty days from delivery; its second paragraph makes the art. 130 and art. 131 regimes options the contract documents may choose. Added verbatim as new evidence e15-e20, a first condition (/conditions/0) and a first timing claim; the title now states the default first and qualifies arts. 130 and 131; the wrong limitation 'Art. 129 was not read' was removed and p-39aa162532dd82231f9101bd added to the cited passages.",
+          "resolutionEvidence": [
+            "p-39aa162532dd82231f9101bd",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 129 § 1 (p-39aa162532dd82231f9101bd, as amended by the royal decree of 12 August 2024, in force 1 January 2025) sets the default: on expiry of the thirty days from delivery a report of provisional acceptance or refusal is drawn up; the contract documents 'kunnen evenwel bepalen' that provisional acceptance follows the double acceptance of art. 130 or the full acceptance at the place of delivery of art. 131. The record presents the art. 130 and 131 periods as the provisional-acceptance regime of supply contracts without that prerequisite and without the default rule, so it overstates when these periods apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add a condition that art. 130 applies only where the contract documents provide double acceptance (partial at the production site, full at the place of delivery) and art. 131 only where they provide full acceptance at the place of delivery without partial acceptance (art. 129 § 1, second paragraph, quoted from p-39aa162532dd82231f9101bd); state, or reference a record for, the default of art. 129 § 1, first paragraph (report on expiry of thirty days from delivery); adjust the title accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as review A f1: default of art. 129 § 1, first paragraph, and the contract-document prerequisite for arts. 130 and 131 added verbatim from p-39aa162532dd82231f9101bd (e15-e20); title adjusted.",
+          "resolutionEvidence": ["p-39aa162532dd82231f9101bd", "e17", "e18", "e19"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] Art. 130 § 3 extends the authority's period by the days needed for the inspectors' return journey and counts an overrun in fixing the delay of replacement supplies; the timing claim states the 30/60 days without this extension (it is only listed in limitations as read but not stated).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add the travel-day extension of art. 130 § 3, third paragraph, to the timing claim.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added to the art. 130 § 3 timing claim: the period is extended by the inspectors' outward and return travel days, and an overrun is taken into account in fixing the delay of replacement supplies; quoted as e21 and e22 from p-8ecf17b7e798023d3ebddb6a; removed from the read-but-not-stated limitation.",
+          "resolutionEvidence": ["p-8ecf17b7e798023d3ebddb6a", "e21", "e22"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7c18a4eb0bfc0591ba4244d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c228b1aa10af1b79188eb15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39aa162532dd82231f9101bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ecf17b7e798023d3ebddb6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fccd02cace629a2db473d229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ead61123cb7baefdcca7b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Edited per both reviews; one dated LR5 limitation added; review was already null."
+    },
+    {
+      "propositionId": "lk-26061dab-8bbc-4ed1-8d97-dd95b68f7997",
+      "inputSha256": "2fe37cd4325679fd5a197aa00485a6f4c10bb8c09c60a6bec6289d6c18023153",
+      "outputSha256": "2fe37cd4325679fd5a197aa00485a6f4c10bb8c09c60a6bec6289d6c18023153",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ba4aa6ec056da7afaa73c602",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64928d1e4a0c64fd7c0076e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a99ea70bbc14ed68f07b74f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a0024fec2f2fb07eae3c58e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78b53db80212a9973871b931",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4245f0e983fd09cb389b3348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f28ccbca03deb6c33de4c2c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54bd1a2150684d7730f6fc65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 (only the unofficial FisconetPlus coordination is archived); force on 11 December 2026 not verified"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+      "inputSha256": "3779d658ab5eee2f1638a103158a30bf070afc803b126104bdee87d562970fff",
+      "outputSha256": "3779d658ab5eee2f1638a103158a30bf070afc803b126104bdee87d562970fff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit amendments after the archived Codex Vlaanderen export (version dates are publisher metadata)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-2a54079a-88ee-4434-820a-5de1c195729e",
+      "inputSha256": "7cb67b047345a5c531d0b348d08eb480453631a8f926ca131f8aec2593c9f5f5",
+      "outputSha256": "7cb67b047345a5c531d0b348d08eb480453631a8f926ca131f8aec2593c9f5f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c298ac1a855e1a0798606ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1135525c55e5b1b690116f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69246dc966ebc7212daffd1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-225234c235f26350929ef0cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-473c2b368a4d43d946363959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477a2b4d77bc2cfed2d5dc88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e53191d248ed92eec8613e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d586ff676d760f603ca6d074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e88556ca91b989798839e4c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b490b1a53ecb10ec4cf30ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc1e19b22bf30e9411228bad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7bb28bb26fd5925ad5f9943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbe8718b968bf79978dadcc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177521850729e59393f1deed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f29add83de881d3c91947dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fb30d9c776a8ab34df2c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b2559a582d6332002ff18f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f3c6b6a38ead4294675643a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8e3790f861f44d135a84c82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 (only the unofficial FisconetPlus coordination is archived); force on 11 December 2026 not verified; the Act of 18 July 2025 itself was not compared"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-2f144c70-517c-4253-a53a-fb56b7bfbe31",
+      "inputSha256": "ceaddc505f34119102a1655b7d08cc9d5a71740d5111c7476c214ee1c9da082d",
+      "outputSha256": "ceaddc505f34119102a1655b7d08cc9d5a71740d5111c7476c214ee1c9da082d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db05b827b639e0eb3d0a1483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcfba12963b825e43414f559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-213f97515681c185d8ce8d02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3510e8d61cd7c3dcc8cf01e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bd16e53a7ef76b59c53ff96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f221693726ca0ee2ecfbe0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35edb1bf69889c5331b2f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae008a4f13c92912eeb01d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0a392ad11f1612f02ff194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdfec301d5909e7120e3380a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8388591caba5324b18fcc817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b28655a808fcbd443e7d0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac52bfad5e28fefa8e518381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d167620e95f83a986da6e62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323910925b8c4d43a9782584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c513345c6251cedab046f276",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45779266db614dbeccc59c88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4d86e37b7d97d1567f5533e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a123eb0f3464e53b694472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a47cd623258fffe94d045b07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55f8f05f4b3dc44d80915cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b96f6f112cc5194a622f67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-868159875e95c5a03d70a8ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Mijn VerbouwPremie agency pages after the archived information sheet of 1 June 2026"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-306e94a6-e482-4039-a632-31be86721819",
+      "inputSha256": "d6b088972702c1483ea3ab606594ac0683d11bcc79ab08982ce5f31f24ce9d8e",
+      "outputSha256": "d6b088972702c1483ea3ab606594ac0683d11bcc79ab08982ce5f31f24ce9d8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-156b2966da2e51bb6d46f096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-662ae8d3d82273077705a283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea2ecf8fad23781f3bb049c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive",
+        "Annex 1 of the royal decree of 14 January 2013 (services treated like works) not read"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+      "inputSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+      "outputSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins the general bookkeeping rules of art. 15 §§ 2 and 3 (supporting documents, paper-book form, invoice-book content) with the daily-receipts-book rule of § 4, which has its own threshold and was amended on its own by the royal decree of 17 December 2025.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e8"],
+          "proposedCorrection": "Consider splitting the § 4 receipts-book threshold and its daily global entry exception into a separate record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split in this round: the reviewer only suggests considering a split and rated it MINOR; the record passed both reviews and the § 4 receipts-book rule is stated with its own quotation and date. Left for a later package if an owner or reviewer requires it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d8f8e40e8e126ddab7493e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df74c2e043eb546b29bc2102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f631e7e630a8f337d9768e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd84332dfad42fd30e11b317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f808d90113ec6067d56a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224d83d3a509d91fbc955463",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to royal decree no. 1 after the Justel update of 31 December 2025"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; MINOR atomicity suggestion left OPEN."
+    },
+    {
+      "propositionId": "lk-4938592a-6af2-4579-abe0-8ff06626b44c",
+      "inputSha256": "84f6d9e4ba96b655412ffbdf192734a80c1b12438a8f2dbdc5a8f835afd2289f",
+      "outputSha256": "84f6d9e4ba96b655412ffbdf192734a80c1b12438a8f2dbdc5a8f835afd2289f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/legalValidity/transitional/1",
+          "explanation": "[Opus a f1] The record shows both § 9 readings correctly (statutory 31 March 2025 as default, circular 2025/C/2's 1 July / 30 September 2025 as guidance) and cites Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, but that register entry has no row for this law-versus-guidance conflict; D-047877e9 asks for the conflict to be recorded once in the register (as documentation only when it changes no behaviour, as here since both deadlines passed).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e30", "e33"],
+          "proposedCorrection": "Add a documentation-only row for the rubric XXXVII § 9 dates (law: Act of 12 May 2024 art. 114, 31 March 2025; guidance: circular 2025/C/2, 30 September 2025) to Q-e694eb3e, or reword the note to say the conflict is recorded only in lk-44537055-77cf-4c23-a3ef-b7da245de5d9.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The missing row belongs in the open-question register (Q-e694eb3e), which this improver may not edit; the record itself states both readings correctly. Left OPEN for a register change by the orchestrator or owner."
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/legalValidity/transitional/1",
+          "explanation": "[Opus b f1] The transitional note cites Q-e694eb3e for the statute-versus-circular conflict on the § 9 dates, but the register entry Q-e694eb3e has no row for rubric XXXVII § 9 or circular 2025/C/2 (searched docs/open-questions*.md); the record's own limitation says no register was changed. AGENTS.md asks for such a conflict to be recorded once in the open-question register, as documentation only when it changes no behaviour.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e31", "e32", "e33"],
+          "proposedCorrection": "Add a documentation-only row for the § 9 date conflict (31 March 2025 in law against 30 September 2025 in circular 2025/C/2) to Q-e694eb3e, or reword the note so it does not imply the register already holds it.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same as review A f1: register edit is out of scope for this improver; left OPEN."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd629b951f50fab694354daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b0a317b49c3e22af6059964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883bf4e7b90558fe629fcce1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-507318d8cc1f76ad25c4bf8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7002e7077c3644ddf68c8ea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b12107b3bb72318a71a42fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10c4cbbb5dddf19c2154d80e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b8e06bad644db1dd7f71dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72304fae201085ab103f1699",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616d332f59edda6873008295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d52fa8469d04d41c6a755c85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d9fd25260ed5518fef12e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac2e5e63234db8287739051c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d003ee94f4f6f0ed99a152e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56981f4faa6bf8bea1de7147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177521850729e59393f1deed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f29add83de881d3c91947dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fb30d9c776a8ab34df2c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54adcc0dc17840640a0982b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06a4128360d2b22fa20d814c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 12 May 2024 (Justel consolidation read)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; register row is out of scope, finding left OPEN."
+    },
+    {
+      "propositionId": "lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2",
+      "inputSha256": "89b9fa8ea190ce4dc7f5205c348f2aa8ae31fd10993878a59d218bcc9b8ea5a8",
+      "outputSha256": "89b9fa8ea190ce4dc7f5205c348f2aa8ae31fd10993878a59d218bcc9b8ea5a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b0bce031c923b5792abc4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96ff6c9a6f88198736ed9d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d43bf0f1762780be6be881a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Public procurement amendments not yet consolidated by Justel after 16 February 2026"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-50b47910-4b7d-4ee9-8c03-9401cca4a703",
+      "inputSha256": "ba2a7e843708ff300a822aad49552fda77f3ca2ab6cfcadd21f91095b14272a3",
+      "outputSha256": "ba2a7e843708ff300a822aad49552fda77f3ca2ab6cfcadd21f91095b14272a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f2ead61123cb7baefdcca7b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9305fe188198e4358bbf5885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162d44b5bc8bf1c7e80aecb9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-5f52fafa-3d23-4a6b-83fa-2dbd0355f8b1",
+      "inputSha256": "48fb6f0f7a7c5e363030df8c02edc87204c8519a178b269dc2a991782eeb29e4",
+      "outputSha256": "48fb6f0f7a7c5e363030df8c02edc87204c8519a178b269dc2a991782eeb29e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ae75c8fc9e0f5bdad3b4388",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13beed4942e931556e450e3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-195f694d210cc512c4eabe1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf68cab2f662f9119f7ff798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63cfa357cc38ec4a633e9a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e34395863b736e7eb8fa612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0846c235af92d978c9f98b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ee8c68a67ce870175d79c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c53bcc1adedd27f6d3e8864c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f68a8af3d80caba457ca3c09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bddd69355bb8ff1ec4a53771",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f33bd478095efa17cae6c7f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-626f54d8ec1376615154d5eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d066038afa56a7850ea5b762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f2bc499e66c7b06e874703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca98e79192a2fc61350d8360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-544b34955ca80de6070dfbd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7e9a975e0b6aeb9fbe0baf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b765a058a4155c7af6b920f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d529f916b1d50440cfd3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd4c1ff28a7aaa8db8471ea1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated Income Tax Code 1992 (not archived): art. 69 after the Act of 18 December 2025 and art. 201 § 1, 2° not read"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-89283e42-d65c-4d71-9a43-efee66967e49",
+      "inputSha256": "a9383d5c61673886ed2e1f7525a2426d3a18fee7cd220c3a642eccd2eddce342",
+      "outputSha256": "a9383d5c61673886ed2e1f7525a2426d3a18fee7cd220c3a642eccd2eddce342",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff7b03ef762392d0bfadf8bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf355b96ce2626d94c21c835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d82c9f6a3a69ce72bbd158e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-adcaecd9-3b73-4f05-a6ff-12d55f18bb66",
+      "inputSha256": "68de40e7a0a2a5ad0aeb8052cd151760d454e7a37b1fff9e9368a24d6d6a07a1",
+      "outputSha256": "68de40e7a0a2a5ad0aeb8052cd151760d454e7a37b1fff9e9368a24d6d6a07a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db05b827b639e0eb3d0a1483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcfba12963b825e43414f559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-213f97515681c185d8ce8d02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Mijn VerbouwPremie agency pages after the archived information sheet of 1 June 2026"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-b7ea09ba-8318-48e7-a754-e26b7217269c",
+      "inputSha256": "849e383f1248399cf9cfd22db3d0cc91a57852e094245efbece6c5496b2a23ba",
+      "outputSha256": "849e383f1248399cf9cfd22db3d0cc91a57852e094245efbece6c5496b2a23ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ce7a2f510eb164c3afd3bdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-156b2966da2e51bb6d46f096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2aace0528ae864f5466330b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd729339620ee02ea1b4d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-bc14e151-affe-4693-95cf-7fc0685a75e5",
+      "inputSha256": "1dfd9a046c9b48c94afb37436f7b4ba0f076cd16ae27ca751d36971f356a638e",
+      "outputSha256": "1dfd9a046c9b48c94afb37436f7b4ba0f076cd16ae27ca751d36971f356a638e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8bd937ecc819ce8a35de48bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0d9c857ed925ce177099bcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31b2896757aafbffacb9ea85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae",
+      "inputSha256": "67a4b017676ffd6e2eb6f3161fca117310f4fc2c74a5d499c46c0ae96615c537",
+      "outputSha256": "13c67865de787be75fb56df8d7e9758a97a49f4b028781f791d4400061a103b1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 9 § 2 (p-662ae8d3d82273077705a283, as replaced by the royal decree of 12 August 2024, in force 1 January 2025) forbids the contract documents from derogating from the art. 127 period, a contrary clause being deemed unwritten, except where the documents expressly provide a longer processing period that is objectively justified by the nature of the contract, never longer than sixty days and not manifestly unfair (§ 3); § 3/1 lets health-care authorities set a separate verification period of at most thirty days plus a sixty-day payment period. The record omits these, while its generic limitation says 'many provisions may be derogated from ... under art. 9', which for art. 127 points the wrong way: the payment period is protected and can lawfully be at most sixty days.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add an exception citing art. 9 § 2: the contract documents may set a longer processing period only if they say so expressly, it is objectively justified by the particular nature or features of the contract, it does not exceed sixty days and is not manifestly unfair; otherwise a clause departing from art. 127 is deemed unwritten; add art. 9 § 3/1 for health-care authorities; replace the generic derogation sentence in this record's limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against p-5c2d4a798845aba6825096cd: art. 9 § 2 forbids departing from the art. 127 period (a contrary clause is deemed unwritten) unless the documents expressly provide a longer period, objectively justified, never longer than sixty days and not manifestly unfair (§ 3); § 3/1 gives health-care authorities a separate verification period of at most thirty days and a sixty-day payment period. Both added as exceptions quoted verbatim (e11-e18) with the amendment note (KB 2024-08-12/15 art. 3, in force 1 January 2025) from p-35bfbb6cc2a21ad20599fa07 (e19); the generic 'many provisions may be derogated from under art. 9' sentence in the limitations was replaced by the art. 9 § 2 protection.",
+          "resolutionEvidence": [
+            "p-5c2d4a798845aba6825096cd",
+            "p-35bfbb6cc2a21ad20599fa07",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] The second case (invoice received before delivery: thirty days after delivery) is stated without its own quotation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Quote 'de levering ontvangt, vinden het nazicht en de betaling plaats binnen een termijn van dertig dagen na de levering' or an equivalent exact substring from p-a7c18a4eb0bfc0591ba4244d.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added e10, 'de levering ontvangt, vinden het nazicht en de betaling plaats binnen een termijn van dertig dagen na de levering.', an exact substring of the second dash of art. 127 in p-a7c18a4eb0bfc0591ba4244d, and cited it in /exceptions/1.",
+          "resolutionEvidence": ["p-a7c18a4eb0bfc0591ba4244d", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f79552fbb2617c75076d886c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7c18a4eb0bfc0591ba4244d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c228b1aa10af1b79188eb15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-662ae8d3d82273077705a283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Edited per review B; one dated LR5 limitation added; review was already null."
+    },
+    {
+      "propositionId": "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+      "inputSha256": "857e6ab85d4d50291a4870392d05133d097d07409f8269cc55d3c0c7f3c902aa",
+      "outputSha256": "cb36b80971196c108411fb87b05d25601e98dece79c281e834a6f644ce1feb84",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title says the written notice within thirty days and the quantified justification 'are required on pain of forfeiture'. Art. 38/14 (e12) states the thirty-day notice without a forfeiture sanction, and art. 38/15 (whose notice is on pain of forfeiture) does not name art. 38/12; only art. 38/16 (e13) attaches forfeiture for art. 38/12. The conditions array states this correctly; the title overstates it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Reword the end of the title: 'written notice within thirty days (art. 38/14) and, on pain of forfeiture, a quantified justification within the art. 38/16 periods are required'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Title reworded: 'written notice within thirty days (art. 38/14) and, on pain of forfeiture, a quantified justification within the art. 38/16 periods are required'; art. 38/14 (p-a0dbfa551be0bded79a9ba2a) carries no forfeiture sanction, art. 38/16 (p-a34a1b3a744b0aeaa2ad261a) does.",
+          "resolutionEvidence": ["p-a0dbfa551be0bded79a9ba2a", "p-a34a1b3a744b0aeaa2ad261a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2aace0528ae864f5466330b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd729339620ee02ea1b4d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-662ae8d3d82273077705a283",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Title aligned with the existing conditions; one dated LR5 limitation added; review null."
+    },
+    {
+      "propositionId": "lk-ca8b333f-6c96-4f49-a2fd-39cd14157d57",
+      "inputSha256": "7175dcccc607ce9f3f4b9e0cbeb3276d8d348a2a0f096e7d5c63af3f23d481e5",
+      "outputSha256": "b226383f2b91aa52dd9538308a5ccd4ffd3737c657fb5553206bd9c9b6efc6e9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-3792370f-a909-479b-944b-48d70475cc11",
+        "lk-aa55cdc8-351d-44e2-88aa-3670dc8c5c6a",
+        "lk-f990fcd3-792d-464e-ae84-a90b68652361",
+        "lk-8bab39b4-b275-43b3-b043-994f9dcd47a2",
+        "lk-a2b90934-7f67-4fc1-af51-888404f3636d",
+        "lk-da3600f2-ff39-4367-9f84-ff56ec639f55"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins the bond amount and EUR 50,000 floor (art. 25, authority), the lodging period, forms and proof (art. 27, contractor, thirty days), the default procedure and two-percent penalty (art. 29, authority after formal notice), carry-over to extensions (art. 32), release in halves within fifteen days with interest (arts. 33 and 93, authority) and the award-notice field (art. 33/1). These have different actors, triggers and consequences and were amended separately (arts. 25 and 33 by the royal decree of 4 September 2023), the same compound pattern for which the supply-contract and revision-clause records of this package were split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e9", "e19", "e13"],
+          "proposedCorrection": "Split into atomic successors: (1) amount, rounding, no-bond option and EUR 50,000 floor (art. 25); (2) lodging within thirty days, suspension, forms and proof (arts. 26-27); (3) failure to lodge and top-up (art. 29); (4) carry-over to extensions (art. 32); (5) release and interest after fifteen days (arts. 33 and 93); (6) the award-notice bond field (art. 33/1). Keep this record as SPLIT with its evidence.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed: arts. 25, 27, 29, 32, 33/93 and 33/1 have different actors (authority, contractor), triggers and amendment notes (arts. 25 and 33 by KB 2023-09-04/06; art. 33/1 inserted by it). Split into six successors: lk-3792370f-a909-479b-944b-48d70475cc11 (art. 25 amount, no-bond option, rounding, EUR 50,000 floor, § 7 scope), lk-aa55cdc8-351d-44e2-88aa-3670dc8c5c6a (art. 27 lodging period, suspension, forms and proof), lk-f990fcd3-792d-464e-ae84-a90b68652361 (art. 29 failure to lodge and top-up), lk-8bab39b4-b275-43b3-b043-994f9dcd47a2 (art. 32 carry-over), lk-a2b90934-7f67-4fc1-af51-888404f3636d (arts. 33 and 93 release and interest) and lk-da3600f2-ff39-4367-9f84-ff56ec639f55 (art. 33/1 award-notice field). Each successor carries a SPLIT_FROM edge with evidence; all original quotations were reused (renumbered) and a few verbatim quotes added from the same passages. The original keeps its text and all evidence, gains lifecycle SPLIT with successorIds and one dated limitation, and moves to schema 1.2.0 for the lifecycle field.",
+          "resolutionEvidence": [
+            "p-9ca93f640e61b6bc56d8c66e",
+            "p-0aef06986aff477f7ce7eae2",
+            "p-8ca50529d8587c67a20483a8",
+            "p-c47c54acaac189ebdb465ee6",
+            "p-15d3b25029a75c6db3342d78",
+            "p-2a2150d3c6178e08530b5195",
+            "p-b6d2ee892029821a5abe586c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4478b77541cf4ed08354d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ca93f640e61b6bc56d8c66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e69923ad6181b2140023f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aef06986aff477f7ce7eae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df32bc6a18320ae6dde16114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f2bf16a3e4570b3e7360b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c47c54acaac189ebdb465ee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d3b25029a75c6db3342d78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6d2ee892029821a5abe586c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2150d3c6178e08530b5195",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aeb1a2342c857e66d1a1ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1c98377efcde7b8b373d0af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ca50529d8587c67a20483a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bdf5587920e0a6def7a45ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "SPLIT into six successors; original text and evidence kept; lifecycle SPLIT; schemaVersion 1.1.0 -> 1.2.0 (needed for lifecycle); one dated LR5 limitation; review stays null."
+    },
+    {
+      "propositionId": "lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe",
+      "inputSha256": "919421ef13de640b7a8aa49c339347c9e9d6929b14ed8c010a31f0961e142c27",
+      "outputSha256": "919421ef13de640b7a8aa49c339347c9e9d6929b14ed8c010a31f0961e142c27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ce7a2f510eb164c3afd3bdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-662ae8d3d82273077705a283",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+      "inputSha256": "f42f360efcb1a07d45383dde6dadfc165a83f627aa89d898f693ce86d57dc0ff",
+      "outputSha256": "f42f360efcb1a07d45383dde6dadfc165a83f627aa89d898f693ce86d57dc0ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energiebesluit amendments after the archived Codex Vlaanderen export (version dates are publisher metadata)"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb",
+      "inputSha256": "42ec5982d2ed2e22a0bbc9ef46ef7517a79fcacb08694c8b647852c8a814e98b",
+      "outputSha256": "42ec5982d2ed2e22a0bbc9ef46ef7517a79fcacb08694c8b647852c8a814e98b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a71fdab2a41e6bd9d6217770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-688a5eccd0871ac1a79504a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8529e50a1e8dfc76a0059cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-264e0aeaf81a351b37cb1881",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d667a3287ed2f3a49ef5427c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd937ecc819ce8a35de48bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0d9c857ed925ce177099bcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31b2896757aafbffacb9ea85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f79552fbb2617c75076d886c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7c18a4eb0bfc0591ba4244d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c228b1aa10af1b79188eb15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39aa162532dd82231f9101bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ecf17b7e798023d3ebddb6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fccd02cace629a2db473d229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ead61123cb7baefdcca7b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9305fe188198e4358bbf5885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162d44b5bc8bf1c7e80aecb9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-eb8c6773-e076-444c-ab7a-d7c5725f5732",
+      "inputSha256": "bb16894f764fc1015959bbe1b584a50576384cab689d3295dae42fff75b791cf",
+      "outputSha256": "bb16894f764fc1015959bbe1b584a50576384cab689d3295dae42fff75b791cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-389efb41789bc112d709e454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6debb0c81e0fa75d33f66e7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb0f2125ceb07582b4e54a75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff7b03ef762392d0bfadf8bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf355b96ce2626d94c21c835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d82c9f6a3a69ce72bbd158e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-eea43022-0549-48d6-aec3-b0556794821f",
+      "inputSha256": "71a1c97a361856952cd1e90666c32e6a3c73cddc4280212fe4d29466a102d526",
+      "outputSha256": "71a1c97a361856952cd1e90666c32e6a3c73cddc4280212fe4d29466a102d526",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-156b2966da2e51bb6d46f096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2aace0528ae864f5466330b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc125b34e8d68c03ca816942",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-662ae8d3d82273077705a283",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive",
+        "Annex 1 of the royal decree of 14 January 2013 not read"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-f8c4b910-e860-4473-b068-3364aeefa4b9",
+      "inputSha256": "0feb4362a89349ee2b87dcaf0708cf8a895f8e1c45d8d28a65c2e83f04f12bed",
+      "outputSha256": "0feb4362a89349ee2b87dcaf0708cf8a895f8e1c45d8d28a65c2e83f04f12bed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-389efb41789bc112d709e454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6debb0c81e0fa75d33f66e7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb0f2125ceb07582b4e54a75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418",
+      "inputSha256": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3",
+      "outputSha256": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60be53c0160709ea9a1751c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8f067c3a46d31395ce78984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88d021286a5b54d6932e241",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc8a5a275566441aed10937e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d8f0208baccd91d518ac357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daf9e6156ac956f2230777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30e073bc398c9af9e55c06bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a8919994711445abfa82ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5a91d695373711405fb688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b0bce031c923b5792abc4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96ff6c9a6f88198736ed9d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be0d68fdaa0b9d93052fe342",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing royal decrees on advances (art. 12/7, second paragraph) not archived/read"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    },
+    {
+      "propositionId": "lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5",
+      "inputSha256": "4c21848d9a0903d62984c1b4b7ad5d31822b07d65f0233d2ffe5b63116a15882",
+      "outputSha256": "537283f52497efba1d72e7d907c82d23f03b04aa037ba5bf4410951d14e4deb5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 80 § 2, second paragraph, allows the unit-price revision only 'voor bijkomende werken van dezelfde aard en beschreven in dezelfde bewoordingen als in de post van de opmetingsstaat'; the condition omits this qualifier.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add that the three-times and ten-percent triggers apply to additional works of the same nature and described in the same terms as the item of the bill of quantities.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added e19 'een herziening van de eenheidsprijzen eisen voor bijkomende werken van dezelfde aard en beschreven in dezelfde bewoordingen als in de post van de opmetingsstaat' from p-a1f190eb72d80ea79be0ab48 and limited the three-times and ten-percent triggers in /conditions/0 and the title to such works; the withdrawal trigger, in a separate paragraph, keeps no qualifier.",
+          "resolutionEvidence": ["p-a1f190eb72d80ea79be0ab48"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd7b29189fe7b1fd1a325b20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1f190eb72d80ea79be0ab48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540d0a114aa137d300373925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1438607b771a8319af2876aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-624b78c01a1364db6aa80839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973f649afb8c43b451c4f6d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-662ae8d3d82273077705a283",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Condition and title qualified per review B; one dated LR5 limitation added; review null."
+    },
+    {
+      "propositionId": "lk-fd178fcc-8c17-4b6b-a9f6-865b06a863e9",
+      "inputSha256": "5ce80dd1134ce30d30ecbded75fdde26ea89f7d7e6b71cd386aca9fec071fe37",
+      "outputSha256": "5ce80dd1134ce30d30ecbded75fdde26ea89f7d7e6b71cd386aca9fec071fe37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a71fdab2a41e6bd9d6217770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-688a5eccd0871ac1a79504a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8529e50a1e8dfc76a0059cbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Justel consolidations of the royal decree of 14 January 2013 later than the archived text (updated to 16 September 2024): later amendments and force on 11 December 2026 not verifiable from the archive"
+      ],
+      "dependencyDigests": {},
+      "notes": "Unchanged; both reviews passed it without findings."
+    }
+  ]
+}

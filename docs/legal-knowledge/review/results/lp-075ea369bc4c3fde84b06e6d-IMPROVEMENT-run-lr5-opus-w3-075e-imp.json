@@ -1,0 +1,709 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-075ea369bc4c3fde84b06e6d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-075e-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d99298d21577cf4b6b81312dd31f9165aa90a6da",
+  "startedAt": "2026-12-12T00:15:22Z",
+  "completedAt": "2026-12-12T00:21:52Z",
+  "assigned": [
+    "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+    "lk-3e8f3086-0e98-48e7-98ab-28688888a67b",
+    "lk-7bae5884-aa12-4459-9f73-46528e5d138c",
+    "lk-ce9fe105-5271-4f7c-b52a-b0f0dda61673",
+    "lk-daeb792d-d8f6-474e-926a-1242fb43da41",
+    "lk-e6ceefdf-35d3-486c-952b-56b2733a9568"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+      "inputSha256": "3981f0619f34eff62e983dccee1e6966ac657a13054f60128deda473e82821a5",
+      "outputSha256": "4519690de08b3c4381c369579a1e4dc4ae4249a65358e2cfd8d70b50d1461386",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[review a f1] Art. 31 § 3 (p-5a545146ec549bf21584f589, in force text with 2024 wording) extends the same rights to data held in a computer system, in Belgium or abroad, that is NOT managed by the employer, its appointees, agents or the self-employed person, where the data are electronically accessible in Belgium from the supervised place. This is the provision that matters most for third-party or cloud hosting and is omitted, so the stated scope is materially narrower than the article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add a condition from art. 31 § 3: the rights also apply where the data sit in a system or device, in Belgium or abroad, not managed by the employer, its appointees, agents or the self-employed person, if they are electronically accessible in Belgium from the workplace or another supervised place; update the Flie relevance note accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 31 § 3 (p-5a545146ec549bf21584f589): added as a second scope extension with four verbatim quotes; title and Flie note now mention systems not managed by the employer.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "p-5a545146ec549bf21584f589"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[review a f2] Art. 24 § 4 of the same Code excludes the powers of arts. 30, 31, 32, 33 and 34 (second paragraph) during a visitation of inhabited rooms under a search authorisation; the record has no exception and no link to the existing art. 24 record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add exception: art. 31 powers do not apply during a visitation of inhabited rooms under art. 24 § 4; link the art. 24 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 24 § 4 (p-505b2baa3a161f6dea333327) excludes the art. 31 powers during visitation of inhabited rooms; added as an exception linking the art. 24 record lk-aa113577 in text.",
+          "resolutionEvidence": ["e14", "e15", "p-505b2baa3a161f6dea333327"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[review a f3] The translation requirement is a separate article (art. 36) with its own trigger, not a condition of art. 31 access; § 4 (inspectors must safeguard integrity of data and equipment) and the 1 July 2024 date of the wording adding agents and the self-employed (W 2024-05-15/19, art. 18) are not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move art. 36 to a related record or label it as a related power; add timing note for the 2024 actor wording.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 36 relabelled as a related power, not a prerequisite (its evidence must stay referenced); § 4 added as context in limitations; 1 July 2024 date of the actor wording added as timing from the Justel footnote.",
+          "resolutionEvidence": ["e8", "e13", "p-8ee2ab23a2726cfe9afaa036"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[review b f1] Art. 31 § 3 (passage p-5a545146ec549bf21584f589, read in the bundle and full-context file) extends the same rights to data held in a computer system, in Belgium or abroad, that is not managed by the employer, its appointees, agents or the self-employed person, where the data are electronically accessible in Belgium from the supervised place. The record omits it although its own Flie note concerns cloud hosting, which is exactly the third-party-managed case; § 2 alone covers only storage location abroad.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add a condition citing p-5a545146ec549bf21584f589: the rights also apply where the data sit in a system or device, in Belgium or abroad, not managed by the employer, appointees, agents or self-employed person, if electronically accessible in Belgium from the workplace or other supervised place. Mention § 4 (inspectors ensure integrity of collected data and equipment) as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as review a f1: § 3 added as a condition with verbatim quotes; § 4 noted in limitations.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "p-5a545146ec549bf21584f589"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[review b f2] Art. 36 (translation into a national language) is a separate inspector power over all art. 28 data, not a condition of the art. 31 access duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move the art. 36 translation power to a limitation or a separate record; describe § 2 as an extension of scope rather than a prerequisite.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 36 stated as a related inspector power, not a prerequisite; § 2 and § 3 described as extensions of scope.",
+          "resolutionEvidence": ["e8", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec848d7ab797b6a719cd3fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e325e04964bd41b4c885f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c62e0e260c501edf0148dd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a545146ec549bf21584f589",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c4f6adfe5819ce0e4f2fa7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e70205fe247a97fd48f6f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffee88d255a6d55f8f7113ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews run-lr5-opus-w3-075e-a and -b verified against the archived texts and resolved; review set to null."
+    },
+    {
+      "propositionId": "lk-3e8f3086-0e98-48e7-98ab-28688888a67b",
+      "inputSha256": "6631ac0ee526a60e06d76bbf062ad266d10bab1316c2b9dd0c6f68991ca256ce",
+      "outputSha256": "aa92a512806beb70fe3e5560c42300d8b867edf15eaf25d78855893c9294ff5c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[review a f1] § 2 of art. 45 is an independent power with its own trigger (employer failing to take measures recommended by prevention advisers and thereby infringing welfare rules), not a condition of the § 1 power (organisational measures for the internal prevention service where safety or health may be endangered). Recording it under conditions turns two alternative powers into one conditional rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9", "e11"],
+          "proposedCorrection": "Split into one record for § 1 (with the term-setting power) and one for § 2 (including alternative measures of equivalent result and the term-setting power of § 2, third paragraph); or keep both as parallel actions, not conditions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in art. 45 §§ 1-2 (p-fb065cb3a6f50879a877b606, p-89167555e318ddef9da461a3): two independent powers with their own triggers. Split into lk-5f184a42-834c-4094-8cb8-daa01eb30c70 (§ 1, with its term) and lk-155e4abe-fba5-47bf-a697-a030e3e1e4c4 (§ 2, with the equivalent-alternative and term sentences); original marked SPLIT.",
+          "resolutionEvidence": ["p-fb065cb3a6f50879a877b606", "p-89167555e318ddef9da461a3"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[review a f2] Art. 45 grants powers to social inspectors ('mogen bevelen'); the employer's duty arises only once an order is given. Kind 'obligation' with actor 'social inspectors' blurs this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe as an inspectors' power; state that the employer must comply with an order within the term set.",
+          "resolutionNote": "Successors describe a discretionary inspector power addressed to the employer and say in limitations that kind obligation is used for lack of a power kind and that the employer's duty arises once an order is given.",
+          "resolutionEvidence": ["p-fb065cb3a6f50879a877b606"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[review a f3] § 3 (orders where no internal service was set up or no external service engaged although required) and § 4 (orders to implement an aggravated-risk action plan under the royal decree of 23 December 2008, in force 1 July 2024) are not covered or referred to; § 4 is relevant to construction employers with disproportionately aggravated accident risk.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming §§ 3 and 4 as not covered, or create records for them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both successors name §§ 3 and 4 (p-a00b55500cef7f4a45f94d4e, § 4 in force 1 July 2024) as uncovered separate powers.",
+          "resolutionEvidence": ["p-a00b55500cef7f4a45f94d4e"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[review b f1] Art. 45 § 2 (ordering measures recommended by prevention advisers, or equivalent alternatives) is an independent power with its own trigger (employer did not take recommended measures and thereby breaches welfare rules). Placing it under 'conditions' of the § 1 power reads as a cumulative prerequisite for § 1 orders, which the text does not support.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e8", "e11", "e9"],
+          "proposedCorrection": "Split: one record for § 1 (organisational measures regarding the internal prevention service, endangerment trigger, term) and one for § 2 (recommended measures or equivalent alternatives, breach trigger, term).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as review a f1: split into the § 1 and § 2 successors.",
+          "resolutionEvidence": ["p-fb065cb3a6f50879a877b606", "p-89167555e318ddef9da461a3"]
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[review b f2] Kind 'obligation' with inspectors as actor describes a discretionary power ('mogen bevelen'); the employer's duty arises only once an order is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe as an inspector power whose consequence is an employer duty to comply with the order within the set term.",
+          "rootCause": "OTHER",
+          "resolutionNote": "As review a f2.",
+          "resolutionEvidence": ["p-fb065cb3a6f50879a877b606"]
+        },
+        {
+          "id": "f6",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[review b f3] § 3 (no internal service set up or no external service used) and § 4 (insurer or prevention-institute action plan after aggravated-risk accidents, inserted by the Act of 15 May 2024, in force 1 July 2024) are not mentioned; the title 'orders to take ... prevention measures' suggests the whole article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Narrow the title to §§ 1-2 and note §§ 3-4 (passage p-a00b55500cef7f4a45f94d4e) as uncovered or cover them in separate records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successor titles are narrowed to § 1 and § 2; §§ 3-4 noted as uncovered.",
+          "resolutionEvidence": ["p-a00b55500cef7f4a45f94d4e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e25f626e47d32f15ff6309f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb065cb3a6f50879a877b606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89167555e318ddef9da461a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a00b55500cef7f4a45f94d4e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews run-lr5-opus-w3-075e-a and -b verified against the archived texts and resolved; review set to null.",
+      "successorIds": [
+        "lk-5f184a42-834c-4094-8cb8-daa01eb30c70",
+        "lk-155e4abe-fba5-47bf-a697-a030e3e1e4c4"
+      ]
+    },
+    {
+      "propositionId": "lk-7bae5884-aa12-4459-9f73-46528e5d138c",
+      "inputSha256": "b8769a75ed078f589c7e55d0bc975ff0f17b2e38c0bde214d4e30fd7cb566ed3",
+      "outputSha256": "59245f09cf80fd8350ca7249ff5873b6316af44744a1df54f9cbec1fdd210181",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[review a f1] The checklist says inhabited rooms may be entered 'only' with prior written consent or a search authorisation. Binding art. 24 § 1 of the Social Penal Code lists five cases: flagrante delicto, request or prior written consent of the occupant, a call from that place, fire or flood, and a search authorisation from the investigating judge. The record repeats the guidance's exhaustive 'only' without flagging that it is narrower than the law, while its limitations present arts. 20, 23 and 24 as the statutory basis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "State that the checklist mentions two of the five art. 24 § 1 cases and that the Code governs; or rephrase as 'the checklist mentions ...' and link the art. 24 record.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified art. 24 § 1 (p-6ee93de0fd9f67172d9ab109) lists five cases. The condition now says the checklist states two cases, that this guidance is narrower than the Code, lists the five statutory cases with verbatim quotes and points to lk-aa113577.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-6ee93de0fd9f67172d9ab109"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[review a f2] The checklist says a proces-verbaal for obstruction may be drawn up against any person who prevents access to the workplace; the record broadens this to 'obstructing the check'. The identity check covers workers, self-employed persons, employers and their appointees or agents, not 'persons present'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Use the checklist's narrower wording.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Obstruction report now uses the checklist's wording (any person who prevents access to the workplace); identity check names workers, self-employed persons, employers and appointees or agents.",
+          "resolutionEvidence": ["e8", "e9", "e12", "e13"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[review a f3] The note on the checklist's wrong date of the Code is not a condition of the inspector's powers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e10", "e11"],
+          "proposedCorrection": "Move the date note to limitations.",
+          "resolutionNote": "Date note moved from conditions to limitations; e10 and e11 now support the actor's statutory basis.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[review b f1] The guidance lists only two cases for entering inhabited rooms ('enkel'); binding art. 24 § 1 of the Code also allows access in flagrante delicto, at the occupant's request, on a call from the place and in case of fire or flood, and the warrant is issued by the investigating judge. Repeating the checklist's 'only' without noting the fuller statutory list overstates the restriction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add that the checklist's list is incomplete relative to art. 24 § 1 of the Social Penal Code, which governs.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "As review a f1.",
+          "resolutionEvidence": ["e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[review b f2] The proces-verbaal for obstruction and the date discrepancy are not conditions; the checklist ties the PV to preventing access to the workplace, narrower than 'obstructing the check'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10", "e11"],
+          "proposedCorrection": "Move the obstruction note to consequences/limitations with the checklist's wording (prevents access to the workplace) and the date note to limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Obstruction report moved into the action with the narrower wording; date note moved to limitations.",
+          "resolutionEvidence": ["e13", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9a29f98e15786be182af802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40118a48c0d94df9b89f3f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16ac05fe3c1bdfd200400b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720647969289972a6c2edd04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc5364bbf258085d57dea5a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-073c66597db8ee58018adff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e5457fd1139901563bf8e1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews run-lr5-opus-w3-075e-a and -b verified against the archived texts and resolved; review set to null."
+    },
+    {
+      "propositionId": "lk-ce9fe105-5271-4f7c-b52a-b0f0dda61673",
+      "inputSha256": "31683c60e9961538237157f438244206e181a4e30c55c6085f477e099e01b966",
+      "outputSha256": "a4b1dbe9f791769e1d1c874319d57922efd5ab2fa8828a81bf934ddda64807dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[review a f1] Art. 3, 6° to 9° only define the four instruments. The action 'Use the decree's defined coordination instruments' with actor 'all parties on a site with coordination' reads as a blanket duty that every coordinated site has all four. The decree does not say so: e.g. art. 26 § 3 sites of section II use a written agreement instead of a plan (art. 29), a coordination structure is only required where art. 37 applies, and the design coordinator's journal is 'eventuele' (art. 4sexies, 7°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e7"],
+          "proposedCorrection": "Rewrite as definitions only: '6° to 9° define the safety and health plan, coordination journal, post-intervention file and coordination structure', drop the imperative and the actor list, and point to the articles that impose each instrument.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified art. 3, 6° to 9° (p-88ce35842f9d6692666c258e, p-9d7c36e1fae7b94acc23d946) are definitions only. Action rewritten as the four definitions, actor states there is none and names the coordinator only as journal keeper per 7°; a limitation says which instruments a site needs is set by other articles (arts. 29, 37, 4sexies 7°).",
+          "resolutionEvidence": ["e1", "e3", "e4", "p-9d7c36e1fae7b94acc23d946"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[review a f2] The risk list of 6° (a to e) and the tasks of the coordination structure (9°, a to d) are content of the definitions, not conditions; 9° c (settling disputes) and d (advice) are summarised loosely.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e2", "e9"],
+          "proposedCorrection": "Present them as definition content.",
+          "resolutionNote": "Risk list of 6° and tasks of 9° moved from conditions into the definition text; 9° c and d worded closer to the text (dispute or ambiguity about compliance; advice on safety and health).",
+          "resolutionEvidence": ["e8", "e2", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[review b f1] Art. 3, 6° to 9° are definitions; the action 'Use the decree's defined coordination instruments' and the actor 'All parties ... (principal, managements, contractors, coordinator)' imply a duty on all parties that the cited definitions do not impose (only 7° names the coordinator, as keeper of the journal).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "State the action as defining the four instruments and refer to the operative articles for who must draw up, keep or hand them over; drop the unsupported actor list.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "As review a f1.",
+          "resolutionEvidence": ["e1", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f77171c3a75f2a18bd8f873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88ce35842f9d6692666c258e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d7c36e1fae7b94acc23d946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ef710549dbb421bd71f71e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 January 2001 (royal-decree-2001-01-25) consolidated copy of 18 April 2023 only: later amendments not checked"
+      ],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews run-lr5-opus-w3-075e-a and -b verified against the archived texts and resolved; review set to null."
+    },
+    {
+      "propositionId": "lk-daeb792d-d8f6-474e-926a-1242fb43da41",
+      "inputSha256": "48630bde221c75a004fb5d226bcd715a95f28a28d367a58621a877d62bbf7c3a",
+      "outputSha256": "b7fbda91c19d2d069237771a551ca3d06cbb595e3ad43633b194b3686debdf74",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[review a f1] Items 2 (energy installations and overhead lines), 3 (adverse weather) and 10 c/d (access routes, distance of spoil and vehicles) of annex III part B section II are independent obligations with their own triggers; they are recorded as 'conditions' of the item 10 excavation duty, which misstates the logic (they are neither prerequisites of nor limited to excavation work).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e7", "e10", "e12"],
+          "proposedCorrection": "Split into separate records per item (2, 3, 10), or keep one record with parallel actions and empty conditions; keep the excavation trigger only for item 10.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified annex III part B section II items 2, 3 and 10 (p-6edb3788e87485e275df4164, p-458f8b9a502300f9070207db) are independent requirements. Split into lk-0785a505-3094-4340-92d2-c7e59897953d (item 2), lk-9ea127fc-f29c-4c0c-9bd6-d8defdd7144f (item 3) and lk-2bdb7536-a34e-4f18-bdd1-35fd8984a4ab (item 10, with 10 b as timing and 10 c-d in the action); original marked SPLIT.",
+          "resolutionEvidence": ["p-6edb3788e87485e275df4164", "p-458f8b9a502300f9070207db"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[review a f2] Art. 50 applies annex III 'voor zover er geen specifieke of strengere bepalingen zijn' adopted under the Welfare Act; this subsidiarity is only in limitations. Item 2 c's duty to place warnings and protection where vehicles must pass under power lines is omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e2"],
+          "proposedCorrection": "Move the subsidiarity to exceptions and add the vehicles-under-lines duty.",
+          "resolutionNote": "Each successor states the art. 50 subsidiarity as a condition with verbatim quotes; the item 2 successor adds the 2 c duty for vehicles passing under power lines.",
+          "resolutionEvidence": ["p-fa36f16447307b86d6f1f33a", "p-6edb3788e87485e275df4164"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[review b f1] Three independent annex III, part B, section II requirements (item 2 energy installations and overhead lines, item 3 adverse weather, item 10 excavations and earthworks) are combined, and items 2, 3 and 10.c-d are placed under 'conditions' of the earthworks action although they are separate duties, not prerequisites. This misstates the logic and mixes independently amendable requirements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e12", "e7", "e10"],
+          "proposedCorrection": "Split into separate records for item 2 (energy distribution and overhead lines), item 3 (weather) and item 10 (excavations; 10.a-d as parts of the action), each keeping the art. 50 framing that annex III applies unless specific or stricter rules exist.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "As review a f1; each successor keeps the art. 50 framing.",
+          "resolutionEvidence": [
+            "p-6edb3788e87485e275df4164",
+            "p-458f8b9a502300f9070207db",
+            "p-fa36f16447307b86d6f1f33a"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[review b f2] Item 2.c, third sentence, is omitted: where vehicles must pass under power lines, warnings and protection beneath the lines are required.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the vehicles-under-power-lines requirement in the item 2 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The vehicles-under-power-lines sentence of 2 c is in the item 2 successor (e8, e9 there).",
+          "resolutionEvidence": ["p-6edb3788e87485e275df4164"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6edb3788e87485e275df4164",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89f0d91d81cd087e70755f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11fc943d23557ba34bcecac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work (stricter specific rules)",
+        "Royal decree of 25 January 2001 (royal-decree-2001-01-25) consolidated copy of 18 April 2023 only: later amendments not checked"
+      ],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews run-lr5-opus-w3-075e-a and -b verified against the archived texts and resolved; review set to null.",
+      "successorIds": [
+        "lk-0785a505-3094-4340-92d2-c7e59897953d",
+        "lk-9ea127fc-f29c-4c0c-9bd6-d8defdd7144f",
+        "lk-2bdb7536-a34e-4f18-bdd1-35fd8984a4ab"
+      ]
+    },
+    {
+      "propositionId": "lk-e6ceefdf-35d3-486c-952b-56b2733a9568",
+      "inputSha256": "44bb960dce52a6b056210b148c3bd362326bfd0edede041278139a963d7d9e84",
+      "outputSha256": "c55fb0f2060993d7e20ee4faa23d3dbbc044bb2b3aefd898be3ba449a4bad18c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[review a f1] Two alternative routes in the same decree are missing: art. 58 § 8 equates an architect's training integrating all annex IV part B section I final attainment levels, closed by an exam, with the level A specific course; art. 62 § 2 lets former adjunct coordinators act as coordinator after a set period as adjunct, in derogation from art. 56 § 1 (an existing exception record covers art. 62). The exam route also has levels A and B, and level A courses admit only art. 56 § 1, 1° diploma holders.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 58 § 8 as an alternative and link the art. 62 exception record; note the exam levels.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 58 § 8 (p-c558bdb11bcb0778b10aa0a2): added as an exception with verbatim quotes. Exam levels A/B (p-207fa7f94e3ae5553902f13a) and the level A admission restriction added. Art. 62 is referenced in limitations to lk-aeff7a80, which already holds the EXCEPTION_TO edge; not duplicated.",
+          "resolutionEvidence": ["e30", "e31", "e32", "e33", "e34", "e24", "e25", "e26"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[review b f1] Art. 58 § 8 (passage p-c558bdb11bcb0778b10aa0a2, in the bundle) equates with the level A specific course persons who completed an architect training integrating all final attainment targets of annex IV, part B, section I, closed by an exam verifying them. This alternative route to the art. 58 § 1 proof is omitted, so the record's 'proof of one of three' understates who qualifies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18", "e8"],
+          "proposedCorrection": "Add an exception citing p-c558bdb11bcb0778b10aa0a2: architects whose training integrated all annex IV part B section I targets and was closed by an exam verifying them are treated as having completed the level A specific course.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 58 § 8 architect equivalence added as an exception citing p-c558bdb11bcb0778b10aa0a2 (in force 27 January 2005 per footnote).",
+          "resolutionEvidence": ["e30", "e31", "e32", "e33", "e34", "p-c558bdb11bcb0778b10aa0a2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[review b f2] The specific exam (3°) is also level A or B according to whether a coordination structure is required; the level A course admits only holders of art. 56 § 1, 1° diplomas; and for candidates whose experience is limited to art. 60 works the course certificate carries that restriction. None is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e21", "e11", "e14"],
+          "proposedCorrection": "Add the level A/B split of the exam, the level A admission restriction and the art. 60 restriction recorded on the certificate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the level A/B split of the specific exam, the level A course admission restriction (art. 56 § 1, 1° diplomas) and the art. 60 restriction recorded on the certificate (p-0cd93b461a2ff5fb15e5c8d6).",
+          "resolutionEvidence": ["e24", "e25", "e26", "e27", "e28", "e29"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6b91f0492a224ec7ee81bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36c7df92215318a0b2340204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8652ef41956138a4bb6fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fbf915404554cdec1ae1218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60684b45f8974e2452cc1a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207fa7f94e3ae5553902f13a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aae59c4d5fe83dc6b8132c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39bca72f7f93c4271247cd7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e7bbdad53f129b938f3c216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92952d5002751089d8aee3b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd93b461a2ff5fb15e5c8d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c558bdb11bcb0778b10aa0a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ed07ca00a39d36340bd96da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50830b2bd800c31dfcc1a8db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26bab6f7ae781f263688144a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dc5a8e266dad7e6fb41da6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b0ced39872dcafd6ed0587d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cb2071bf41fe9e9ee327f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b6a8712294abc2b1d4bb171",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 August 1978 (training of safety service heads)",
+        "Royal decree of 25 January 2001 (royal-decree-2001-01-25) consolidated copy of 18 April 2023 only: later amendments not checked"
+      ],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews run-lr5-opus-w3-075e-a and -b verified against the archived texts and resolved; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 25,
+      "detail": "exit 0; 6451 propositions; no warnings for the assigned or new propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3,
+      "detail": "6451 records, 413 edges: 0 errors, 4 warnings (none on assigned or new propositions), 0 cycles; register 0 errors, 0 warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w3/stage-imp/run-lr5-opus-w3-075e-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "notes": "New successors (schema 1.2.0, review null, SPLIT_FROM with evidence, original regulatoryIds): art. 45 § 1 lk-5f184a42-834c-4094-8cb8-daa01eb30c70, § 2 lk-155e4abe-fba5-47bf-a697-a030e3e1e4c4; annex III part B section II item 2 lk-0785a505-3094-4340-92d2-c7e59897953d, item 3 lk-9ea127fc-f29c-4c0c-9bd6-d8defdd7144f, item 10 lk-2bdb7536-a34e-4f18-bdd1-35fd8984a4ab. No existing records cover these items; no DEPENDS_ON/EXCEPTION_TO edges pointed at the split records. lk-aeff7a80 (art. 62) untouched; lk-e6ceefdf only references it."
+}

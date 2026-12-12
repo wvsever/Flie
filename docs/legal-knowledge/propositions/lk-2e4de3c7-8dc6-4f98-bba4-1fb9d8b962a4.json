@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2e4de3c7-8dc6-4f98-bba4-1fb9d8b962a4",
+  "kind": "obligation",
+  "title": "General-purpose AI integration documentation for downstream providers",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-fadc0a40596e164454f75198",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "informatie en documentatie opstellen, up-to-date houden en beschikbaar stellen voor aanbieders van AI-systemen die het AI-model voor algemene doeleinden in hun AI-systemen willen integreren."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-fadc0a40596e164454f75198",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "aanbieders van AI-systemen inzicht geven in de capaciteiten en beperkingen van het AI-model voor algemene doeleinden en ze in staat te stellen aan hun verplichtingen uit hoofde van deze verordening te voldoen, en"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-fadc0a40596e164454f75198",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ten minste de in bijlage XII uiteengezette elementen bevatten;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-fadc0a40596e164454f75198",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze uitzondering is niet van toepassing op AI-modellen voor algemene doeleinden met systeemrisico's."
+    }
+  ],
+  "actor": {
+    "text": "General-purpose AI model providers.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Prepare, maintain and make integration documentation available to downstream AI system providers, explaining model capabilities and limitations and covering Annex XII.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Article 53(2) has a qualifying open-source exception to points (a) and (b), unavailable for systemic-risk models; verify the full exception criteria.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived consolidated text of 27 July 2026; check authentic Official Journal acts, article 113 application dates, role and classification before applying. Integrating a third-party model is not automatically equivalent to providing that model.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not an executable rule. Empty arrays do not establish absence of other conditions or exceptions."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
+    "propositionSha256": "fa0a5849f34f1a650358a86a8ff5855abad3b853a0d710d7fc512c40d8534698",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Art. 53(1) to (3) of the AI Act was read in full and point (b) and the open-source exception are stated correctly. It binds the provider of the general-purpose model behind an AI agent and tells the project what documentation an integrator may expect."
+  }
+}

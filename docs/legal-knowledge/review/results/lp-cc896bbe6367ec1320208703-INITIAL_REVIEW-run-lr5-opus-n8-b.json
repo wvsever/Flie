@@ -1,0 +1,512 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-cc896bbe6367ec1320208703",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n8-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "af6e0ad798968b7672ba40946b71bd18228b7838",
+  "startedAt": "2026-12-11T00:54:50Z",
+  "completedAt": "2026-12-11T00:57:18Z",
+  "assigned": [
+    "lk-c8c515f1-816c-4cf3-a29f-dc94af2c4540",
+    "lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f",
+    "lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf",
+    "lk-d903f986-3746-4669-bc38-cacc8d055bae",
+    "lk-e5a82fcf-b442-4590-aa33-4793d119ba12",
+    "lk-e890b0f8-e0f2-4e19-b9e2-eee79e67dd11",
+    "lk-ea87c840-c361-49fd-ae1a-709eaf4a720a",
+    "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+    "lk-f5c99bb7-c589-4512-a9a2-9de865c8881c",
+    "lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c8c515f1-816c-4cf3-a29f-dc94af2c4540",
+      "inputSha256": "26ab8ce441efedccea67535e662b20ee724f2f0754a6567209e4f6fb1284809d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-580ccf2ae5512c0da658a840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023",
+        "PC 124 decision on collective building holiday dates (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "26ab8ce441efedccea67535e662b20ee724f2f0754a6567209e4f6fb1284809d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 63 sits in title IV (common provisions) and applies to every Belgian employer, including construction companies under PC 124.",
+        "blind": true
+      },
+      "notes": "Cascade joint committee > works council > employer with union delegation or workers > individual agreement matches art. 63; 'may' modality kept; Minister-notification deadline correct. Binding force of PC 124 dates correctly left unverified."
+    },
+    {
+      "propositionId": "lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f",
+      "inputSha256": "463e429ac5b05eb3ed3d5ad3ad4da9778a132fc5fa21c5f47ab66e441bf56df7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b91f1a86835650338c6caeba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03cfc7f53187f9f1dea30a03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023",
+        "Implementing rules of art. 23 of the act of 29 June 1981 defining the contribution base"
+      ],
+      "attestation": {
+        "propositionSha256": "463e429ac5b05eb3ed3d5ad3ad4da9778a132fc5fa21c5f47ab66e441bf56df7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 38bis is in title III, chapter I, section I (white-collar ordinary holiday pay) and applies to construction companies' white-collar staff.",
+        "blind": true
+      },
+      "notes": "Exclusion of non-contribution-base pay and of the crisis working-time supplement matches art. 38bis; the supplement applies only during periods of temporary crisis working-time adjustment, which the action implies by naming it. Contribution-base content (art. 23 of the 1981 act) correctly left open."
+    },
+    {
+      "propositionId": "lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf",
+      "inputSha256": "cb762b07639783cb3d41185481af8ea247701521c3d83300b4ccebf2b32c4489",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. 36 and the art. 35 table are in title II, chapter III (manual workers). For white-collar workers the duration is set by art. 60 (two days per month of work or assimilated interruption, max four weeks) and assimilation by art. 61 (by reference to arts. 41 to 44). The limitation presents art. 35 as the day-count table without saying it is the manual-worker rule. Art. 2 also reserves sector-specific derogations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In the limitation, say art. 35/36 apply to manual workers and that arts. 60-61 govern white-collar duration and assimilation; mention the art. 2 sector reservation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3947e53321173d3d4dc5a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4e6139391e95c7e14a58e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dea5fa6fff1957683c97cf1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "cb762b07639783cb3d41185481af8ea247701521c3d83300b4ccebf2b32c4489",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3 is a general provision (title I) for all employees; art. 36 applies to manual workers, including PC 124 construction workers.",
+        "blind": true
+      },
+      "notes": "Art. 3 pro-rata rule and holiday service year definition (with 2023 carry-over sentence) correct; art. 36 condition correctly labelled manual-worker and includes construction catch-up rest days. Read arts. 60-61 in the archived text for the white-collar counterpart."
+    },
+    {
+      "propositionId": "lk-d903f986-3746-4669-bc38-cacc8d055bae",
+      "inputSha256": "f098eb4a767bdc08e00d73fb41495c57f45eb9796c5192fd65f4d7918ee55095",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 3bis, para. 1, 1°, second sub-paragraph defines 'aanvatten van een activiteit' narrowly: a worker employed for the first time in the general employee scheme, and only until the worker has been able to enjoy four weeks of holiday in proportion to the work regime. Condition 0 says only 'an activity with one or more employers is started or resumed', which reads as any new hire (e.g. a worker moving from another employer) and so overstates eligibility for supplementary holiday. The resumption definition is summarised but the start definition is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Add, quoting the passage: 'starting an activity' means being employed for the first time in the general employee scheme with one or more employers, until the worker has been able to take four weeks of holiday in proportion to the regime when taking the days; a change of employer alone is neither a start nor a resumption.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim says resumption also runs until the end of the following year, but e5 quotes only the sentence about 'aanvatting'; the separate sentence 'De hervatting van een activiteit loopt tot het einde van het jaar ...' is not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an evidence quote for the resumption sentence of the same passage.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5b3a3f2ffee5294af38ca8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "f098eb4a767bdc08e00d73fb41495c57f45eb9796c5192fd65f4d7918ee55095",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3bis is a general provision (title I) on supplementary holiday applying to manual and white-collar workers of Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Run-up period, art. 3 exhaustion and para. 2 part-time rules correct; definition of 'starting an activity' (first employment in the general scheme) omitted, which overstates eligibility."
+    },
+    {
+      "propositionId": "lk-e5a82fcf-b442-4590-aa33-4793d119ba12",
+      "inputSha256": "ceacd65fc2bf15ef209d9d999d66e0c2b8eddd483bbb674f53e940256cf17dc6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58dd5f4cd45ca801a01a3195",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "ceacd65fc2bf15ef209d9d999d66e0c2b8eddd483bbb674f53e940256cf17dc6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 64 is in title IV (common provisions) and covers manual and white-collar workers of construction employers.",
+        "blind": true
+      },
+      "notes": "Checked art. 16 items 1-4, 15, 18, 19, 22, 24 and art. 41 items 1-4, 13, 15, 16, 21, 23 in the archived text: the cause mapping (accident/occupational disease, illness, maternity rest, paternity and birth leave, prophylactic leave, adoption, foster care, foster-parent leave) is correct. 'Must' modality, 24 months after the end of the holiday year and 1 January 2023 annotation correct."
+    },
+    {
+      "propositionId": "lk-e890b0f8-e0f2-4e19-b9e2-eee79e67dd11",
+      "inputSha256": "b767679372d2ee09c4559517164277fe0cb110f1c7ca44ab52e02d79977bbc6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says 'Art. 17 was not read', but art. 17 is the neighbouring passage p-c896042ce189fc3f784bbadd: interruption days listed in art. 16 are treated as normal work days (not assimilated) for holiday pay where the employer must declare their pay for contributions. The exception claim depends on it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace the note with the art. 17 content (employer-declared pay makes the days normal work days, outside the art. 18 limits) and cite the passage.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60178956327fef8678741b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c896042ce189fc3f784bbadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7f62625578fea8ae7a1b4e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "b767679372d2ee09c4559517164277fe0cb110f1c7ca44ab52e02d79977bbc6e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 18 is in title II (manual workers) and governs assimilation for PC 124 manual construction workers.",
+        "blind": true
+      },
+      "notes": "Twelve-month limits for illness and non-work accident, total incapacity and 66% partial-incapacity rule with the art. 34/art. 23 carve-out, and the 14-day relapse rule (stated for both accident and illness) match art. 18."
+    },
+    {
+      "propositionId": "lk-ea87c840-c361-49fd-ae1a-709eaf4a720a",
+      "inputSha256": "4d2987bbb572685b5a3664e7accba4db20b817e3b5689d703d1f91da24db8e27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c29d8b7ca7f840b0151338a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4600dedc07860508b9071ada",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9931ca088087dbd3792716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d75249462be063d36f05ae14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023",
+        "Authentic Gazette text and post-2026-02-26 amendments of the coordinated laws of 28 June 1971"
+      ],
+      "attestation": {
+        "propositionSha256": "4d2987bbb572685b5a3664e7accba4db20b817e3b5689d703d1f91da24db8e27",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 24 governs payment by the RJV or special holiday funds of a deceased manual worker's holiday pay, including construction workers; no employer action.",
+        "blind": true
+      },
+      "notes": "Five-rank order, ex officio payment to ranks 1 and 2, application to RJV or fund for others, one-year forfeiture period from death or later notice match art. 24 and the art. 9bis delegation. Limited product relevance correctly stated."
+    },
+    {
+      "propositionId": "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+      "inputSha256": "4334ae6073a4a54372b462a73ffb587ebfa6f90f11998353fadbab0c2ed86b4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Para. 5 of art. 48 caps the deductions: they may not exceed the holiday pay the current employer would owe for the work done with other employers in the service year had it been done in its service. The limitation says the cap is 'not summarised'; a financial proposition on the 90% deduction should state its ceiling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the para. 5 ceiling to quantities with a quote from p-fd9a290e39acb66cf66f57fe.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb1c4824bccd0468c942afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "4334ae6073a4a54372b462a73ffb587ebfa6f90f11998353fadbab0c2ed86b4c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 48 is in title III (white-collar workers) and applies to construction companies hiring white-collar staff with a departure-holiday certificate.",
+        "blind": true
+      },
+      "notes": "Certificate hand-over, 90% flat deduction, December/contract-end correction, actual per-day deduction option, explanation on request and overpayment as cash advance match the 2023 replacement text (in force 1 January 2023 per annotation)."
+    },
+    {
+      "propositionId": "lk-f5c99bb7-c589-4512-a9a2-9de865c8881c",
+      "inputSha256": "8945e1e7b5f36150e9212389938a66404d4eaa99b49f71fc568701faba1764a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac12092e720cf7628d87a75d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d6747837059091324eb5b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a3df87a90e91d87bb53f14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "8945e1e7b5f36150e9212389938a66404d4eaa99b49f71fc568701faba1764a3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 62ter is in title III, chapter III (white-collar supplementary holiday) and applies to construction companies' white-collar staff.",
+        "blind": true
+      },
+      "notes": "Deduction of art. 62bis pay from later art. 38, 2° double holiday pay of the following year, or from art. 46 departure pay, matches the text. The limitation saying art. 62bis was not in the package is outdated (it is the neighbouring passage: normal pay for supplementary days); not material."
+    },
+    {
+      "propositionId": "lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54",
+      "inputSha256": "c7f803c214565025b8ccabf98568e0ede57ad8df51935bd55fb0baa5c4ce0f16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f3f42e3e4a06e79e0f13e73f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713efade2b2108166422b111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da397854cb62fbaab4e2f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5672cab91f1014977e01cf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5b3a3f2ffee5294af38ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac81728172f63823068fcd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce43c2d256dfac7a6f19a66a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publications and any amendments after the archived Justel consolidation of 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "c7f803c214565025b8ccabf98568e0ede57ad8df51935bd55fb0baa5c4ce0f16",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 37undecies and 37duodecies are in title II, chapter V (manual workers) and apply to PC 124 manual construction workers.",
+        "blind": true
+      },
+      "notes": "Length = art. 35 minus art. 3 days; art. 16 days (per arts. 17-21), art. 35 holiday and supplementary holiday count as work days; art. 3 exhaustion condition and 1 April 2012 annotation correct. Reference period correctly flagged as the agent's reading. The cross-reference 'lk-cf94bf78' in the limitations is a truncated ID."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

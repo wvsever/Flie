@@ -1,0 +1,1163 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-a20426bbf371a61103b148cf",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Fable",
+    "sessionId": "run-7fb50773-3433-4929-8843-eb5f9f3a532f",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "722200c400466da4dfb0e74e53050550120808ce",
+  "startedAt": "2026-12-10T14:51:38Z",
+  "completedAt": "2026-12-10T14:57:21Z",
+  "assigned": [
+    "lk-6269f266-f26d-419c-bed4-074fe42cdc1a",
+    "lk-88603477-78d9-4482-abd9-18294a907d8b",
+    "lk-f682adab-6315-450e-861c-cbc032975fc4",
+    "lk-2927c93f-04ea-4a12-93be-570ac89d159b",
+    "lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7",
+    "lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7",
+    "lk-f5e54d43-dbcb-40fd-afbd-ca420f59cb62",
+    "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+    "lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601",
+    "lk-c0e7023b-c66d-43d7-90de-1431aba539ee",
+    "lk-b0fc10b2-0065-42e5-afa8-65c686772a74",
+    "lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9",
+    "lk-f45d1b85-8dcf-4814-b437-3e7268af4f73"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6269f266-f26d-419c-bed4-074fe42cdc1a",
+      "inputSha256": "cfa2ecefe51dab63fd0e68e83c3c545c27a4976d5122cd8e51e7cb2d7e7421e7",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "The proposition is kind 'obligation', RESEARCH_REVIEWED with applicabilityChecked true, but its only evidence is a parliamentary bill text (DOC 55 3697/016), which is preparatory work. The enacted text is archived (programme-act-2023-12-22 art. 65) and so is the current consolidation (royal-decree-38-1967 art. 15/1, where § 4 was replaced and §§ 5-6 repointed by the Programme Act of 30 May 2026, in force 11 June 2026). I compared the bill wording of §§ 1, 6, 7 and art. 77 with the enacted text: no difference in substance, so the bill adds no claim of its own. An obligation should rest on the binding text, and the same obligation is already stated from it in lk-851bdea3 (enacted act), lk-9fc8bb3d and lk-839a70e4 (consolidated § 6), lk-06568953 / lk-581d76b9 (debt exclusions) and lk-c64ce158 (art. 77).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e13"],
+          "proposedCorrection": "Mark this record as historical/superseded by the enacted-text propositions (successor lk-851bdea3; related lk-9fc8bb3d, lk-839a70e4, lk-06568953, lk-c64ce158), or reduce it to a 'reference' record stating only that the bill text equals the enacted art. 65; move the cross-check limitations to the surviving record.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "One record carries the withholding duty, the definition-level exclusions from 'social debts' (threshold, payment plan, concurrent 30bis/30ter and art. 55 debt), the King's power to raise the threshold and the commencement article. These are independently amendable (art. 15/1 § 1, § 6, § 7 and art. 77) and are separate propositions elsewhere.",
+          "resolution": "OPEN",
+          "proposedCorrection": "If kept, split along those provisions or point to the existing separate records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Quotes are line fragments of a two-column PDF ('5.000 euros.', 'à des fins strictement privées.', 'et au plus tard le 1er juillet 2024.'); each is in the cited passage, but none entails its claim without the surrounding passage. I read the full passages: the claims are supported (15 p.c. excl. VAT, 'ne dépasse pas' 558,55 = not counted at or below the amount, '30bis ou 30ter ... et ... article 55' cumulative with art. 55).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e13", "e14"],
+          "proposedCorrection": "Quote the full sentence (as lk-851bdea3 does from the enacted text).",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/14",
+          "explanation": "The 'Correction (Fable review 2026-12-08)' line refers to 'earlier lines' that said the exclusion 'does not by itself produce a general cap'; those lines are no longer in the record (limitation 5 already carries the corrected text), so the note repeats limitation 5 and points at text that is gone. Several other cross-check lines are repeated verbatim across this record and lk-851bdea3.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Drop the correction line or fold it into limitation 5.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f5",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities/1",
+          "explanation": "Checked: the King's power is 'porter le montant visé au 5° à maximum 5.000 euros' by decree deliberated in the Council of Ministers; the record omits the Council-of-Ministers formality but states the amount correctly. The 30 October 2026 weekday inference in the limitations is arithmetically right (1 October 2026 is a Thursday; last Thursday 29 October; Friday 30 October).",
+          "resolution": "OPEN"
+        }
+      ],
+      "successorIds": ["lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99"],
+      "passages": [
+        {
+          "passageId": "p-4307e124d7401a8f385d0332",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a66669a822ecf0bcc6a42ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-169532ea13f046bce463d23d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfbc04ee146ef954f413a8fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ee618b92314c00ff015a8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6f861203debf6a589c6288b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f1e437d7a7b659584568368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-731628bbe9427abb932b7bc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63dbac2ff78a45335d6b3d19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafef239d69172a4a4724e39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-670b44710ce965783bc79c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10da2878bd40374dde5947e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c83d87bf8b9a7f4a7eb2a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28253fe061a8c8c6475fb8fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Bill text and enacted text compared passage by passage; the claims are accurate for the bill. Superseded as evidence by the enacted and consolidated texts already carried by other records."
+    },
+    {
+      "propositionId": "lk-88603477-78d9-4482-abd9-18294a907d8b",
+      "inputSha256": "18b644e8963f9045b2458de30e2e86e408a5af2a39f93819cc33100cd2755b4d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity (and the action's 'negative amount ... equal to the applicable percentage') restates circular 2020/C/38 FAQ 21: a negative amount equal to 3/6/18 per cent of the eligible taxable remuneration. The binding rule is art. 95-2 KB/WIB 92, read in the archived FisconetPlus version (itc-royal-decree-art-95-2-income-2027): since pay from 1 April 2022, § 3, c), 7°/4 sets the negative amount at the LOWER of (a) 18 % of the taxable remuneration under art. 31, second paragraph, 1° and 2°, of the § 5 workers, excluding premiums, double holiday pay, end-of-year bonus and arrears, and (b) the withholding tax withheld on that remuneration that would otherwise have been paid over. The structured claim therefore overstates the amount whenever the tax withheld is below 18 % and omits the excluded pay elements; this is only in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Restate the quantity from art. 95-2, § 3, c), 7°/4 (lower-of rule, excluded pay elements) with that passage as evidence, and keep the circular's 3/6/18 % as the historical guidance wording for 2018-2020.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action and title say 'two returns' in the present tense. Art. 95-2, § 1, first paragraph, as amended by the royal decree of 20 November 2026 for pay from 1 January 2027, requires 'drie afzonderlijke aangiften' (§§ 2, 3 and 3/1; the third carries the correction-factor adjustment). I read that wording in the archived text. The record flags this only as a 'Contradiction' limitation; three weeks before the change the main claim should carry the date boundary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing claim: two returns for pay up to 31 December 2026, three returns (third return under § 3/1) for pay from 1 January 2027; adjust the title.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Kind 'obligation' is evidenced only by a circular (guidance), although the limitations themselves establish that the duty to file separate returns and the code come from art. 95-2 KB/WIB 92 and annex IIIbis (both archived). The obligation should cite the decree; the circular can stay as the administration's explanation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add evidence items from itc-royal-decree-art-95-2-* (§ 1, third paragraph, 5°, e); § 3, c), 7°/4) and itc-royal-decree-annex-iiibis-income-2026 (code 57).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitations 1, 2 and 9 still say that the amending acts, the current wording of art. 95-2 and the instrument that added code 57 are 'not archived'; later lines in the same array say they are archived and were read. The array contradicts itself and has to be read to the end to know the state.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consolidate the limitations into the current state.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d30da88df3cd0277dbb441b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b48bf6f85b557ca01570ac17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "itc-royal-decree-art-95-2-historical and itc-royal-decree-annex-iiibis-income-2026: not opened by me; the limitations' statements about them were not re-verified",
+        "Authentic Belgian Official Gazette texts of the royal decrees of 19 May 2022 and 20 November 2026: only FisconetPlus/Justel copies exist in the archive"
+      ],
+      "notes": "FAQ 21 of circular 2020/C/38 is quoted correctly; the defect is that the structured claim stops at the 2020 guidance while the binding text (read by me in legal-sources/itc-royal-decree-art-95-2-income-2027.html, extracted lines for § 1, § 3 c) 7°/4 and § 3/1) differs on the amount since 1 April 2022 and on the number of returns from 1 January 2027."
+    },
+    {
+      "propositionId": "lk-f682adab-6315-450e-861c-cbc032975fc4",
+      "inputSha256": "a48bb7faee63f05932f618974c2c1474d35715fe5f4085697f69c813f26f9bd9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Every claim matches the circular's paragraph on art. 51 WMGI (day-to-day directors, fault under art. 1382, rebuttable presumption on repeated non-payment of 2 quarters or 3 months within one year, no presumption in reorganisation/bankruptcy/judicial dissolution, registered notice, one month before court action). The statute itself (art. 51 of the Recovery Code, as amended by the Act of 20 December 2021) is not in the archive (only arts. 13, 14, 21 and 53-59), so statutory details the circular does not reproduce (which legal persons and size, former or de facto managers, art. 51 § 6 on the insolvency court) could not be checked. The title is correctly labelled 'Circular'.",
+          "resolution": "OPEN",
+          "missingSource": "Recovery Code (WMGI) art. 51, consolidated text",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/regulatoryIds",
+          "explanation": "Directors' liability for unpaid payroll withholding tax and VAT is not an invoice-withholding or contractor joint-liability rule; the link to the 'invoice withholding and joint liability' register entry is loose. The second register entry (employment/payroll) fits better.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-950077a29a96b647d6073019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89207f8ef0750ee1e1cf35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6941ea32d7abbe0d6bbf18b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bd4c416454a698eb72b4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d3ce98d33e035a5ebb2501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f63c4180d63457e5a650094",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Recovery Code art. 51 (not archived)"],
+      "notes": "No formal review on record (review null). Guidance summary is faithful; PASS as a guidance record, not as a statement of art. 51 itself."
+    },
+    {
+      "propositionId": "lk-2927c93f-04ea-4a12-93be-570ac89d159b",
+      "inputSha256": "d4cb1b325867a2d4ad2b79b18a23b6033700adc1c1e4e530737d320ab03b6c5b",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty and no limitation mentions it, but the same RSVZ page states in the passage right after the cited one ('Wat is de inhoudingsplicht?', p-9bddda8c5a96cc9e748a5eaf): 'De inhoudingsplicht geldt niet voor particulieren die werken laten uitvoeren uitsluitend voor privédoeleinden', which is art. 15/1, § 7 of royal decree no. 38 (natural-person principal, exclusively private purposes). The record also cites the law for other points, so the omission is not a guidance-only limit. As written, the obligation reads as applying to every client.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add the § 7 exception (cite royal-decree-38-1967 art. 15/1 § 7 and the RSVZ passage). Also name the 'not social debts' exclusions of § 1 (threshold, term not expired, respected payment plan, concurrent 30bis/30ter and art. 55 debt) or point to lk-581d76b9.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Same claim as lk-67bbe499-47ca-4496-aae6-fbfbfd282967 ('RSVZ withholding: from 30 October 2026 principals and contractors of immovable works withhold 15% of the invoice (excl. VAT) ...'), which takes it from the French INASTI page of the same authority and already carries the private-purpose exception and the pay-over to RSVZ. The dated commentary here (DLPA, Liantis, OECCBB, art. 77, art. 142) repeats lk-e93bd9f2-6752-4fd0-bff9-e8e309675362 almost item for item. I read both other records. Two records for one guidance statement, one of them without the exception, is a consistency risk.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Merge into lk-67bbe499 (add the Dutch rsvz-withholding passage as second evidence there) and leave the start-date commentary in lk-e93bd9f2.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Seven timing items mix the guidance start date, the legal commencement (art. 77; Justel notes 1 July 2024 and 11 June 2026) and three private commentaries. The legal commencement and the guidance date are separate questions already held in lk-c64ce158 and lk-e93bd9f2.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action stops at 'withhold'; art. 15/1, § 6 requires withholding and paying over to RSVZ ('in te houden en te storten'). The RSVZ sentence quoted (e3) only says 'in te houden', so the quote is faithful but the duty is half stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the pay-over, citing § 6.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'Clients and contractors that have activities carried out in the construction and cleaning sectors' follows the guidance wording; in law the trigger is the nature of the works (art. 30bis, § 1, 1°, a) works), whatever the payer's sector. Acceptable as a guidance paraphrase, but it reads as a sector test.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'works within art. 30bis, § 1, 1°, a) (construction and cleaning), whatever the payer's own sector'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1240245f018e3618a0ddb72c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5769e094b53bee7945bbdfe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c1d5dff22339172a4742dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c8a5fd6c24fb30cebeb275",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42e1640fab4bce60885bc4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9225c39e4c3c859b1bd8a4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30d77c2f99fc61e4d60d94c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d1f0c9994b16001a0e3ea78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3fc03a5300664c21c6d5630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bddda8c5a96cc9e748a5eaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d3df61857b34ccc5971cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68630e150f3dac5bd771768c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74d8ff1a3571aa807755d5f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d216b62af9b6c4206b22a63f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234261845802ecc2b5a7d0f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1c29d4f3fec3af9eb3cc400",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911c7fd057dff04ae445d016",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb0607041ddfbbee386cc898",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Neighbouring passages of the Liantis, OECCBB and DLPA sources other than those shown as cited or listed in passages: not read",
+        "rsvz-withholding-start-2026-10-30: registered but no copy exists (existence unconfirmed), so no legal instrument for the date could be read"
+      ],
+      "notes": "MERGE target: lk-67bbe499-47ca-4496-aae6-fbfbfd282967; dated commentary overlaps lk-e93bd9f2-6752-4fd0-bff9-e8e309675362. All quotes checked against their passages and correct; the 30 October 2026 date is correctly presented as guidance with no identified instrument. No formal review on record (review null)."
+    },
+    {
+      "propositionId": "lk-83e47a15-41ec-4d33-92b6-3e3ff30298a7",
+      "inputSha256": "e718e3da2a03a46e5eb222fa5f38216ad13cca4114a7e13740d07ba58e0b8ecc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The five-year maximum is a rule of law (royal decree no. 38 art. 15/1, § 2, second paragraph: 'Deze gegevens worden maximaal vijf jaar bewaard in de gegevensbank', read by me in the archived consolidation), yet the evidence is only the Report to the King and a DPA advice; the binding sentence is mentioned in limitations but not cited. The title is honest about this ('Report to the King').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 15/1 § 2 sentence as evidence so the threshold rests on the binding text.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'including invoice data' and 'personal data' come from the Report only. The law's 'deze gegevens' refers to the social debts of contractors and subcontractors held in the database; it does not mention invoice data. The limitation of 9 December says so; the title still presents the extension without the caveat.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Title: '... at most five years (law); the Report to the King says the database also holds invoice data'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "Both 'conditions' are descriptions (database content; what the DPA asked), not prerequisites of the retention limit. The start of the five years is undefined in the law text, as the record says.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6103db8a5140ebf49e5a18b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c28070fc8a285fe5845d6974",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a05a4fff5edb6230f38cdfd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5ec7d25df20e7e7089cc217",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86851764edbdfa73b35a76b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3448ccad51169ac9e0470095",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Report passage, DPA advice paragraph 38 and art. 15/1 § 2 read; the claims are correct and bounded. Concerns RSVZ's own database only."
+    },
+    {
+      "propositionId": "lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7",
+      "inputSha256": "46979f7c1b7c60b9c62642b7fb58b409174ac8e4943a7e853e29d702142a1412",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Title, action and quantity give the fine as '15% of the total invoice amount'. That is the wording of the INASTI page and of Embuild, but the binding text (royal decree no. 38 art. 17bis, § 1quinquies, read in the archived consolidation) sets the fine at 'het bedrag bedoeld in artikel 15/1, § 6' per established infringement, i.e. 15 % of the amount owed EXCLUDING VAT, capped at EUR 2,232.14 indexed. 'Total invoice amount' reads as VAT-inclusive, a different base where VAT is charged. The record knows this (limitation 4) but leaves the guidance base as the structured amount; where guidance and law differ on an amount, the law's base must be the claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "State the amount as the art. 15/1, § 6 amount (15 % of the amount owed excluding VAT) per infringement, capped at the indexed EUR 2,232.14 (EUR 10,578.23 for 2026 per RSVZ guidance and the 676,50/142,75 fraction), citing art. 17bis, § 1quinquies; keep 'montant total de la facture' as the guidance wording in a labelled note. Or merge into lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea, which already states the statutory fine.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title does not say the figures come from guidance ('RSVZ guidance:' is used on sibling records). The 2026 cap is not in any legal text as a figure; it follows from indexation (2,232.14 x 676.50/142.75 = 10,578.23, recomputed by me) and is published only by RSVZ.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Prefix the title with the source level.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 17bis, § 2 (reduction down to 40 % of the amount for mitigating circumstances) and § 2/1 (double the § 6 amount on repetition within a year, no cap stated) change the amount and appear only in limitations. Also the statutory breach is not making the transfer ('de ... storting niet verricht heeft'), which is narrower than the guidance's 'not having withheld'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add them as quantities/conditions with the art. 17bis passages, or rely on lk-bbe539e2.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Overlaps lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea (statutory fine, read by me) and lk-38572eb4 (not read). The only content unique to this record is the guidance statement that the fine can lead to a red status.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Link the records; consider keeping here only the red-status consequence.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9abccf9af6f20288f620af35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76fa335e298d15b4d7d190f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d1f1c72098520b1cefc4554",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80441ba2c5f1825b1d9f9567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3d029fc6cad0cc67570d7b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["lk-38572eb4 (related proposition) not read"],
+      "notes": "Quotes match the INASTI page and the Embuild item. Art. 17bis §§ 1quinquies, 2 and 2/1 and art. 15/1 § 1, 5° were read in legal-sources/royal-decree-38-1967.pdf. The 'may' modality and the red-status consequence are guidance; that a fine under the decree counts as a social debt follows from art. 15/1, § 1, 5°, first indent, subject to the threshold and the § 4 notice."
+    },
+    {
+      "propositionId": "lk-f5e54d43-dbcb-40fd-afbd-ca420f59cb62",
+      "inputSha256": "7904945bce9092dadfa597e8888e3fe4646ec39ef74cc036285ed11431fa2bfd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'sixty days apply for recognised healthcare providers' can be read as referring to the service provider; the text concerns contracts placed by contracting authorities that provide healthcare and are specifically recognised for it, only for services linked to that activity. The exceptions field states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Title: 'sixty days for contracts placed by recognised healthcare contracting authorities'.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action appends the Report to the King's remark that 'its last paragraph set the maximum period where no verification was provided' (e7). That comment explains the 2013 wording; art. 160 as replaced from 1 January 2025 has no such last paragraph (its last paragraph is the suspension rule). The action labels it as the 2013 version, so it does not mislead, but it is historical commentary inside the operative claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move e6/e7 to a limitation or drop e7.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Limitations 2 and 3 are two versions of the same scope note; the older one says 'many provisions may be derogated from in the contract documents under art. 9', which for art. 160 is wrong in tendency: art. 9, § 2 forbids derogating from the art. 160 period except under four cumulative conditions (read by me; the newer limitation states them correctly).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the older scope line.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "Checked arts. 5, 6 and 9: art. 5 (not below EUR 30,000, without prejudice to art. 6 § 5), art. 6 § 4 (art. 160 not applicable to public enterprises under title 3) and art. 9 §§ 2 and 3/1 are as the limitation says. Not mentioned: under art. 6 § 2 art. 160 does apply to the contracts otherwise excluded by art. 6 § 1, 1° to 6°. The thirty days in the two exception cases run from the end of the services; for healthcare authorities the text gives no separate figure for those cases.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-687e9c41fa71a29389a3f9d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8d94b8db659348fe40e5df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-331119b4c763d37c1ad1606e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-626479b47b613f99a8d9c3cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b07fee028369b1d79dd3ff01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f377fdc4b252bf4071ff07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 (amending instrument) itself: not read, only the consolidated article",
+        "Any amendment after the archived Justel consolidation: not verifiable from the archive"
+      ],
+      "notes": "Art. 160 (replaced by RD 12 August 2024, in force 1 January 2025), the Report passage and arts. 5, 6, 9 read in the archived Justel text. Thirty/sixty days are calendar days ('dagen', no working-day qualifier). Later amendments after the Justel update date were not checkable."
+    },
+    {
+      "propositionId": "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+      "inputSha256": "bf717bf2b5126e9ecac25ab032a6b2f40615c8167033e1db61994eeb129ab3ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "Evidence is art. 65 of the Programme Act as enacted: § 6 refers to the public database 'bedoeld in paragraaf 2'. In the current consolidation (royal-decree-38-1967, read by me) § 6 refers to the database 'bedoeld in paragraaf 4', a database with evidential value in which a debtor is listed only after notice and fifteen calendar days (Programme Act of 30 May 2026 art. 142, in force 11 June 2026). The claim texts are worded generally and stay true, but the quote is no longer the wording in force and the listing precondition is absent from the conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the consolidated § 6 / § 4 passage as evidence or a condition, or point to lk-9fc8bb3d / lk-839a70e4 which carry it.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitation 2 still says 'check later amendments of Royal Decree no. 38'; the review notes and later limitations show this was done (art. 142). Stale instruction.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace by the result of the check.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "§ 8 (the article keeps applying in bankruptcy, other concurrence of creditors, assignment, garnishment, pledge, giving in payment, direct action) is a rule on continued application, not a prerequisite of the duty; filed as a condition it reads as if one of those events were required.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move to a separate claim or to the action as 'also applies when ...'.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Overlaps lk-9fc8bb3d (principal, consolidated text; read by me) and lk-839a70e4 (contractor, consolidated text; title read only), and the bill-text record lk-6269f266. This record combines both payers; the two consolidated records split them.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Record the relation; decide which set is canonical.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "Checked: 15 pct. excl. VAT, 'at that payment', payment to RSVZ under rules set by the King, § 7 exception for the natural-person principal acting exclusively for private purposes are all as quoted. The definition-level exclusions from 'social debts' (§ 1, 5°) are not repeated here and live in lk-06568953 / lk-581d76b9; the limitation on absence of joint liability is correct on the text of art. 15/1 and art. 17bis.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-094699b71f8780533071e873",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Meaning right on the enacted and on the consolidated text. The second paragraph of § 6 (contractor paying subcontractor) says 'een voor het publiek toegankelijke gegevensbank' without a paragraph reference, in both versions."
+    },
+    {
+      "propositionId": "lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601",
+      "inputSha256": "28bd91a8052c622accce6f7b58dbc63ffc7d630f01b9d22295366ece83120d6c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Two independently amendable provisions with different actors and consequences are in one record: art. 77 (commencement of the whole chapter: date set by the King after deliberation in the Council of Ministers, at the latest 1 July 2024; addressee: everyone under the chapter) and art. 78 (transitional duty of a company with working partners, § 1, and of a self-employed person with helpers, § 2, to send the art. 23bis/1 and 23bis/2 information before the end of the semester of entry into force). The actor field itself lists three groups. A change to the transitional duty would not touch the commencement rule and vice versa, and the commencement is reused by the withholding records while the transitional duty concerns only the partner/helper register.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) deadline/commencement: art. 77, with the Justel 1 July 2024 note from royal-decree-38-1967 as cross-evidence; (b) obligation: art. 78 §§ 1-2, actor company / self-employed person, deadline before the end of the semester in which art. 23bis/1 or 23bis/2 enters into force (on a 1 July 2024 commencement: before the end of the second half of 2024, which is an inference to label as such).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'by the end of that semester' / 'before the end of the semester': the text says 'vóór het einde van het semester' (before the end), and the semester is that of the entry into force of art. 23bis/1 or 23bis/2 respectively, not of the chapter as such (the same date here, but the text ties it to those articles). The action states it correctly; the title shortens it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Title: 'before the end of the semester in which arts. 23bis/1 and 23bis/2 enter into force'.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "The Justel header's list of entry-into-force dates for the whole act does not contain 1 July 2024 and ends with 'onbepaald'; the 1 July 2024 date for this chapter comes from the Justel notes in the consolidated royal decree no. 38 (footnote (1) to art. 15/1, read by me), not from a royal decree fixing an earlier date. No such decree is in the packet; the outcome 'at the latest 1 July 2024' therefore applied by operation of art. 77 as far as the archive shows.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-211107564e0fbc6000025f15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd19196207bd85e22342d353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e0263a4951bd59815820056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3417b297e75d58c3d33c75b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Arts. 77 and 78 read in full; every statement in the record is accurate. The disposition is about granularity only."
+    },
+    {
+      "propositionId": "lk-c0e7023b-c66d-43d7-90de-1431aba539ee",
+      "inputSha256": "2f1bb7400e4fdf844cd26410a3c3fe84fcb7d714506db7b7b6651fb2d0706ac3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The second 'condition' is an interpretive note (what a 'geldig detacheringsbewijs' may be, by reference to arts. 19(2) and 5(1) of Regulation 987/2009), not a prerequisite in art. 30bis, § 4. It is correctly marked as interpretation, and art. 5(1) is correctly limited to binding the institutions of other Member States; but as a condition it could be read as part of the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move to limitations or to a separate 'reference' record.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Limitation 4 ends 'Review reset to null because the proposition changed', while the record now carries a review of 10 December 2026. Stale process note.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the sentence.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The text says 'Wanneer de aannemer een niet in België gevestigde werkgever is'. The record keeps 'contractor' for the payee and names both a principal and a contractor as payer; whether a subcontractor paid by a contractor is covered rests on reading 'aannemer' through § 1, 3° (each subcontractor is a contractor towards the following ones) or as the payee of the paragraph generally. The text does not settle it and the record does not claim more than the text. The three conditions are cumulative (not established in Belgium, no social debts in Belgium, ALL workers hold a valid posting certificate), as stated. The exemption concerns the § 4 withholdings only.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "'The future-law version repeats this': confirmed, the sentence is identical in the cited future-law passage (p-607c26f11d8a3271ab153e8c). I did not read the neighbouring passages of the future-law version.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b02ff427c2d6dc39768c825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36c34636f9d88308efa9443d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93fd83e93895bed1a9c6843",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9124c6b9bb36647270697171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b88cb44ccd58ff269ed13e40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce93b4a0d284cbe75a4ed617",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Future-law neighbouring passages p-8899f3390ee9a107ba7d658a and p-932230bae82cddc3a1f7442d: not read",
+        "RSZ instruction on what it accepts as a valid posting certificate: not in the packet, not read",
+        "Art. 30ter and Recovery Code art. 55 for a parallel exemption: not checked"
+      ],
+      "notes": "Art. 30bis § 4 (current) read in full with §§ 3, 3/1, 3/2 and 5; future-law sentence compared; arts. 19 and 5 of Regulation 987/2009 read."
+    },
+    {
+      "propositionId": "lk-b0fc10b2-0065-42e5-afa8-65c686772a74",
+      "inputSha256": "5a8a64828ab120ae9fcf1d6141aacf45dd41f79941baade557667a41c12c9587",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Text: no offence was sanctioned 'voor de laatste vier kalenderjaren die het kalenderjaar voorafgaan waarin de nieuwe overtreding moet worden bestraft' (the year in which the new offence MUST be sanctioned). The record says 'is sanctioned'. Small shift, same look-back in practice. 'Geen enkele overtreding' covers any sanctioned offence, not only category B ones; the record's 'No offence' matches.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Use 'is to be sanctioned'.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Art. 11's scale covers offences against the Recovery Code 'evenals van de ter uitvoering ervan genomen besluiten'; the actor text names only the Code. The actor ('administration setting the fine') is not named in art. 12 itself, which is in the passive; it is an inference from the fine regime, harmless here. Art. 11 amounts (category B: 50, 125, 250, 625, 1,250 euro; category C: 1,250 euro) and art. 13 were read and match the limitation. The stray closing quotation mark after art. 13 in the archived text does not mean arts. 11-13 are inserted into another decree: chapter 5 is this decree's own.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e89e9c6ca7c708e2a610d93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9ed53316e1749c472f80593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f39d30424f9eaacd8f03d30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidation date of the FisconetPlus copy and amendments after it: not verifiable from the archive"
+      ],
+      "notes": "Arts. 4-6, 11-13 and 18-23 of the archived FisconetPlus text read. The FisconetPlus note that chapter 2 was replaced by the royal decree of 17 December 2024 (in force 1 February 2025) is present in the archived text; chapter 5 carries no amendment note."
+    },
+    {
+      "propositionId": "lk-f4abdc05-40aa-4d7a-81c8-d9e8b702e9b9",
+      "inputSha256": "55a9928868f51b3b82d80f76c79b95eabf4e9ecbf6c3939f8c66b5268d35a289",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The RSVZ statement that the withholding is phased in by size of the aggregate debt (largest first) is a separate, guidance-only claim about roll-out, placed in a record about a statutory threshold. It is labelled 'not law', but it is independently changeable and unrelated to the amount.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Move the phasing claim to lk-e93bd9f2 (phase-in) or a record of its own.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The same threshold, indexation and raising power are stated in lk-06568953 (from the enacted act) and as a condition in lk-581d76b9 (both read by me); lk-7de305a5 and lk-9dc20ce4 (titles only) give the 2026 figure from guidance. This record is the one on the consolidated text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Record the relations and choose a canonical threshold record.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities/0",
+          "explanation": "Checked: 'niet meer bedraagt dan 558,55 euro' means amounts up to and including the threshold are not social debts (the record's 'does not exceed' is right); the amount the King may raise is 'het bedrag bedoeld in 5°', to at most EUR 5,000, by decree deliberated in the Council of Ministers; 558.55 x 676.50/142.75 = 2,646.9988, i.e. EUR 2,647.00, recomputed. Art. 14, § 1 as quoted names the amounts of arts. 11, 12, 13, 13bis and 12 § 1bis; that its fraction also indexes the art. 15/1 amount is an inference from 'gekoppeld aan het indexcijfer bedoeld in artikel 14, § 1', which the record states as unconfirmed by text. The 2026 fraction is set 'for the contributions due for 2026', and the art. 15/1 adjustment is 'on 1 January of each year'.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52c3e95f94f083526d91b76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc4f6ce8d1e9452c02bf26cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c60dc189dfb88b64912cfc3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1840598dd2c9adf71bd16672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36536957895e4e7b599e5155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0efdaa1f225394d0a34901c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3affbc604c201fc2c9a6870d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afb09957dc88331aaa99ce81",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Art. 15/1 § 1, art. 14 § 1 and the index decree read; all claims supported."
+    },
+    {
+      "propositionId": "lk-f45d1b85-8dcf-4814-b437-3e7268af4f73",
+      "inputSha256": "48099a0828b512775ea828356c1c39d8e312f2720a3478144d646f0f59f73cab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "One 'reference' record holds five separate guidance statements: how to request access, the use restriction on the data, the pre-integration steps and simulation-before-production rule, the 200-identifier limit, and the no-certification warning, plus the absence of tax-side payment preparation. All are operational RSZ instructions that can change independently.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Acceptable for a reference record; split if any of these becomes a product rule (the use restriction is the one with a legal flavour).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title does not say these are RSZ guidance/technical instructions; the fields do. The use restriction ('beperkt tot de wettelijke bepalingen ... elk gebruik voor financiële doeleinden, prospectie, of exploitatie is uitgesloten') is stated by RSZ without a legal reference; the record correctly does not attribute it to a statute.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Prefix the title 'RSZ guidance:'.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Two access routes appear in the sources: the FAQ and overview say to request access by e-mail to RSZ, while the webservice page lists self-service steps (portal registration, main access manager, REST channel in Chaman, access token) and gives the e-mail address 'for more information'. The record reports both without saying which governs; the sources do not say either. 'paymentPreparations only when a social withholding duty exists' (e12) is in the passage after the cited one's page break and was read.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c00c41618dffb79526fc1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd0292d3d485ef0ff2ee2896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8e5d5bed9e29a4b4d006591",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94870ab999be59ff36fb1076",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27d3370f8a41abf19cc4e381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35832b4e63e93450a7f186d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd351af719a370b01b85c3c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb9ee599f330198ee10332e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1ced54e6049655dedad040e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e98e921627d5e7089f18a3f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a3b15b50716df0abe7c7c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-039bf7209f2c87cc5e06d2a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fed2588a6f6b5177ef4b467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-049b972e0a347bb548a6d6f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "REST Documentation website (Chaman, token request): not archived",
+        "rsz-withholding-billretainment-rest-openapi-v2 YAML: not opened by me"
+      ],
+      "notes": "All fourteen quotes found in their passages. Guidance and technical documentation only; nothing here is a legal duty beyond what the cited statutes impose."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "pdftotext -layout legal-sources/royal-decree-38-1967.pdf (read arts. 15/1 and 17bis)",
+      "result": "PASS",
+      "detail": "Text extraction for reading only; output kept in the scratchpad."
+    },
+    {
+      "command": "python3 HTML-to-text extraction of legal-sources/royal-decree-2019-12-20.html, itc-royal-decree-art-95-2-income-2027.html, procurement-execution-rules-2013.html",
+      "result": "PASS",
+      "detail": "Text extraction for reading only."
+    }
+  ],
+  "effort": {
+    "wallSeconds": 343.0
+  },
+  "notes": "Independent reading; other reviewers' results and the earlier second-opinion reports were not opened. Besides the packet passages I read, outside the packets: royal-decree-38-1967 arts. 15/1 and 17bis (consolidated PDF); itc-royal-decree-art-95-2-income-2027 § 1, § 3 c) 7°/4, § 3/1; procurement-execution-rules-2013 arts. 5, 6, 9; royal-decree-2019-12-20 arts. 4-6, 11-13, 18-23; and the related propositions lk-67bbe499, lk-e93bd9f2, lk-bbe539e2, lk-9fc8bb3d, lk-06568953, lk-581d76b9. These extra passages are not listed under 'passages' because I did not resolve their passage IDs. Cross-cutting observation: the RSVZ withholding is carried by many overlapping records (bill, enacted act, consolidated text, NL and FR guidance), and long cross-check limitations are copied verbatim between them; a change has to be made in several places."
+}

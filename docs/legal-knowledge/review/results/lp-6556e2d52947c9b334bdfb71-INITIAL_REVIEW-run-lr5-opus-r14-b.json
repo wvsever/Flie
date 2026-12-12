@@ -1,0 +1,739 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-6556e2d52947c9b334bdfb71",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r14-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "92b826e246fae977c0f49d1a105991652f8511db",
+  "startedAt": "2026-12-10T22:31:02Z",
+  "completedAt": "2026-12-10T22:35:16Z",
+  "assigned": [
+    "lk-80abac44-1556-497d-8a44-b0268160292a",
+    "lk-00229757-866c-4d48-a32f-7686e41437c6",
+    "lk-d5c2dd93-8b00-4ae4-9c76-e7c907ad545b",
+    "lk-2db04352-87d9-4450-ab73-014b4bb1a78b",
+    "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5",
+    "lk-0f3b885e-c3f3-425e-85b4-ee98087bbd00",
+    "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+    "lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a",
+    "lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f",
+    "lk-6bb085be-f14a-4607-8377-04acd857dc07"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-80abac44-1556-497d-8a44-b0268160292a",
+      "inputSha256": "6c644b253e01e3dd2a174db87c4c26ecc24c45a88f6dea480dcf715863ba98b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/timing/2",
+          "explanation": "The sheet's '10 days after publication of the Royal Decree' wording differs from art. 32 of the Act of 5 December 1968 (decree takes effect from the CLA's entry into force, at most one year back). The record correctly keeps art. 32 as the operative rule and the sheet's wording as attributed guidance only, consistent with D-047877e9 (guidance never changes the default).",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e3", "e5", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Arts. 19, 25, 26, 31 and 32 read in the archived Justel consolidation match the action, exception and timing claims (art. 26 binds other employers within the remit and the agreement's scope, unless a written contrary clause in the individual contract, fifteen days after the art. 25 notice; art. 31 has no such reservation). The archived consolidation carries no recorded update date; later amendments of these articles were not checked, and the Posting Act of 5 March 2002, which ties posted workers to generally binding CLAs, was not read (already stated in the limitations).",
+          "resolution": "BOUNDED",
+          "missingSource": "posting act of 5 March 2002 (not read)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5dea6e057fdb7de714848e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05aefb71ec58ed02c94b975c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd61114ab1988eb647552089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1449039ae2819a1b117a7c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42bfffb6c627a48ed5c92ca3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7c2d9a5af38a3a91bca6f70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 March 2002 on posting (Posting Act): not read; claim on posted workers is attributed to the sheet and bounded in the limitations",
+        "The individual PC 124 CLAs and their Gazette notices: not read; notice dates unknown as stated"
+      ],
+      "attestation": {
+        "propositionSha256": "6c644b253e01e3dd2a174db87c4c26ecc24c45a88f6dea480dcf715863ba98b2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is the construction joint committee; the CLA binding rules of the 1968 Act apply to Belgian construction employers and the sheet addresses employers posting to Belgium.",
+        "blind": true
+      },
+      "notes": "Arts. 19, 26, 31, 32 of the 1968 Act and the FPS sheet read; the art. 26 correction (non-member employers bound by individual clauses without a royal decree) is supported. Guidance 10-day wording correctly attributed, not used as law."
+    },
+    {
+      "propositionId": "lk-00229757-866c-4d48-a32f-7686e41437c6",
+      "inputSha256": "a5301c0117ea762ec4d65954d6239e211e1e9e813b15e5aa7ba70345cf2292a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/legalValidity/transitional/0",
+          "explanation": "The pre-2026 wording ('de in § 4 bedoelde verplichting', 'de gegevens bedoeld in paragraaf 2') was verified against the archived Programme Act of 22 December 2023, art. 65 (programme-act-2023-12-22, passage p-79932ee0d71129741260fe12). The transitional note cites only the Justel footnote (e4); the 2023 text could be added as evidence, but the statement is correct.",
+          "resolution": "DISMISSED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2db04352-87d9-4450-ab73-014b4bb1a78b": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86"
+      },
+      "attestation": {
+        "propositionSha256": "a5301c0117ea762ec4d65954d6239e211e1e9e813b15e5aa7ba70345cf2292a8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15/1 covers principals and contractors of works of art. 30bis § 1, 1°, a) of the Act of 27 June 1969, i.e. construction works; a construction company as principal or contractor is within it.",
+        "blind": true
+      },
+      "notes": "§ 5 is an entitlement ('kan ... nagaan'), correctly recorded as such; the § 7 exclusion and the 2026 reference change are accurate. Dependency lk-2db04352 bound at its current digest."
+    },
+    {
+      "propositionId": "lk-d5c2dd93-8b00-4ae4-9c76-e7c907ad545b",
+      "inputSha256": "e40725fe91e32a217d05f929874d00e06f4694e7b5a7f95743a9a03bc636e2a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-103226921c23b343abb9c61a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a55e93fc9d656e6b85cd8355",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d43a10e8a58d8962a95c339",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e40725fe91e32a217d05f929874d00e06f4694e7b5a7f95743a9a03bc636e2a7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The actor is the self-employed social insurance funds, not the construction company; the record states that it only explains the origin of the data a construction principal relies on for the § 6 withholding.",
+        "blind": true
+      },
+      "notes": "§ 3 wording, five working days and the art. 20 § 1 fourth paragraph c) reference verified; § 3 unchanged between the 2023 text (programme-act-2023-12-22, art. 65) and the 2026 consolidation."
+    },
+    {
+      "propositionId": "lk-2db04352-87d9-4450-ab73-014b4bb1a78b",
+      "inputSha256": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The listing determines whether a construction principal or contractor must withhold under § 6 when paying a (sub)contractor for works of art. 30bis § 1, 1°, a).",
+        "blind": true
+      },
+      "notes": "§§ 2 and 4 claims (notice, fifteen calendar days, listing with evidential value, delisting) match the consolidated text; the transitional statement on the 2023 wording ('bedoeld in paragraaf 2') was verified against programme-act-2023-12-22 art. 65. Application date left UNKNOWN in law, correctly."
+    },
+    {
+      "propositionId": "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5",
+      "inputSha256": "cbd2bc4e479c9a2da1a2f00e6d9e9cf89106386d298aad13d7b3e8828428375c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The record joins duties of two actors: the contractor's liability and subcontractor constraints (art. 12 §§ 1 to 3) and the contracting authority's duty to refer to Civil Code art. 1798 in the contract documents of a works contract (art. 12 § 4). The actor field names both and the claims are each correctly stated, so nothing is misread, but § 4 is an independently amendable requirement with its own currency question (art. 1798 replaced from 1 September 2027).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "At the next edit, move the art. 12 § 4 reference to Civil Code art. 1798 (authority's duty) into its own record and keep this record on the contractor's duties under art. 12 §§ 1 to 3."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02f587b72371cba856ebadbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f7eb757a5509d7280571874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27506ea65a4fbecc23218acd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-353c8434811d0f53ec748a8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d6d76be744f709a12f22b49",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees on placement in classic sectors (18 April 2017), special sectors and defence and security: not archived; referenced articles not read, as stated",
+        "Act of 22 July 2026 replacing Civil Code works-contract provisions: not read; effect on the art. 1798 reference from 1 September 2027 bounded in the limitations"
+      ],
+      "attestation": {
+        "propositionSha256": "cbd2bc4e479c9a2da1a2f00e6d9e9cf89106386d298aad13d7b3e8828428375c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company performing a public works contract at or above EUR 30,000 is a contractor under the royal decree of 14 January 2013.",
+        "blind": true
+      },
+      "notes": "The improver's correction is supported: the prior-consent sentence sits in § 2 after the two cases, the selection-reliance case is limited to educational/professional qualifications or relevant experience, and the report to the King is attributed as guidance. Art. 5 (EUR 30,000) and art. 9 checked. Only a MINOR atomicity point remains."
+    },
+    {
+      "propositionId": "lk-0f3b885e-c3f3-425e-85b4-ee98087bbd00",
+      "inputSha256": "1fc8c4b185e60d4014bda1454880f7492b9315b62905128c3821868a8e15a99c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Confirmed that Regulation (EU) 2026/2359 contains no amendment of art. 6 of Regulation 987/2009 (it amends art. 5 and replaces art. 16 paragraphs 1 to 3, and art. 6 reads the same in regulation-987-2009-consolidated-2026-11-01, passage p-5c495aaed4046d71e77a5324); the new art. 97 keeps entry into force on 1 May 2010 and sets 2 November 2028 for a group of amended provisions. Citing the 2018 consolidation for art. 16 as current wording is consistent with that.",
+          "resolution": "DISMISSED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-600a581b14f26c68031ffba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-715bb64ee0b37e69eef44b58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7114633553b51a97f22a24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd48f146e30ee87d600803c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03efcfb653f1483a0a809f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36c34636f9d88308efa9443d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce93b4a0d284cbe75a4ed617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-beb98dd5eabd6d0c668f0245",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee6bec69bc0253d4e5cd211f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fb49c2744268ccbae96b5ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62c913933a359c7ada178db1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1fc8c4b185e60d4014bda1454880f7492b9315b62905128c3821868a8e15a99c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable EU regulation; relevant to a Belgian construction company whose workers are posted or work in two or more Member States, whose social security affiliation may be provisional.",
+        "blind": true
+      },
+      "notes": "Art. 6(1) order uses the M2 wording of the current consolidation; the art. 6(1) reservation and the art. 16(2)-(4) procedure are correctly stated; both retroactivity dates of art. 6(4) are present; 2026/2359 entry into force (1 November 2026) verified."
+    },
+    {
+      "propositionId": "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+      "inputSha256": "35987d2c3337414a75cf878061538197d42a85d3e16d31756ab0911a0dead9ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-041a695ad852bd4638844e55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94cd42a1a71ea52b01e0aabf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Public Procurement Act of 17 June 2016, arts. 67 to 70 (exclusion grounds): not read, as stated in the limitations"
+      ],
+      "attestation": {
+        "propositionSha256": "35987d2c3337414a75cf878061538197d42a85d3e16d31756ab0911a0dead9ad",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every public works contract is a contract in a fraud-sensitive sector under art. 2, 25°, a); a Belgian construction company as contractor of such a contract is bound by the replacement duty and penalty of art. 12/2.",
+        "blind": true
+      },
+      "notes": "Mandatory/optional check, mandatory replacement request for arts. 67-68 and optional for art. 69, fifteen-day period, regularisation, once-only regularisation, defence exception and the 0.2 percent daily penalty with EUR 5,000/10,000 caps all match art. 12/2; the art. 2, 25° definition is accurately added."
+    },
+    {
+      "propositionId": "lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a",
+      "inputSha256": "380dbf8ef848142e2065985530fac7968c5043caa8fc02ba5b13dd9d38fad954",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "Art. 78/1, to which the extra subcontracting level is subject ('Onverminderd artikel 78/1'), is archived in the same source (passage p-923296e35a741f9d43760a8d): in works contracts placed by a contracting authority every subcontractor in the chain must meet the recognition legislation in proportion to its share. The record says it was not read; it does not change the stated rule and could be cited at the next edit.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-041a695ad852bd4638844e55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94cd42a1a71ea52b01e0aabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7395662c4aeb2fd583ec1204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 26 September 1991 (categories and subcategories of works) and Act of 10 April 1990 art. 2 § 3bis: not read, as stated"
+      ],
+      "attestation": {
+        "propositionSha256": "380dbf8ef848142e2065985530fac7968c5043caa8fc02ba5b13dd9d38fad954",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public works contracts are fraud-sensitive contracts, so the chain limits and whole-share ban bind construction contractors and subcontractors in public works placed by contracting authorities.",
+        "blind": true
+      },
+      "notes": "Whole-share and coordination-only ban, three/two/two level limits, extra level (unforeseeable circumstances notified within thirty days, or prior written agreement), recognition certificate, non-subcontractor list and penalty all match art. 12/3."
+    },
+    {
+      "propositionId": "lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f",
+      "inputSha256": "ab099c49a5dc8787bfebd2a05e67a43a80240b6e6bd7261e3a14f676ce2bb26c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c0c73a3fc3b838cfec5c04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2321aedffdbf42a43692c929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-303342de4410c2021ee7d6a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bf0dde166c587516efb2c62b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-081bf695a782c16c38659bec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7080302f5b36cc869bd9aa0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Public Procurement Act of 17 June 2016, arts. 67 and 70: not read, as stated"
+      ],
+      "attestation": {
+        "propositionSha256": "ab099c49a5dc8787bfebd2a05e67a43a80240b6e6bd7261e3a14f676ce2bb26c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as contractor of a public contract within the decree's scope when it subcontracts.",
+        "blind": true
+      },
+      "notes": "Five cases of art. 13, the art. 70 reliability exception for points 3° and 4° only, the ban on participation in direction or supervision and the ex officio measure match the text; art. 62, first paragraph, 2° to 4° correctly stated and 1° correctly excluded."
+    },
+    {
+      "propositionId": "lk-6bb085be-f14a-4607-8377-04acd857dc07",
+      "inputSha256": "29fba71d844a8009537034ceeb82bce947662ae7d561320ec4e4fe29d0aedb1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 337/1 § 1, 3° excludes ambulance services and the transport of persons with a disability from the transport sector, and 4° covers cleaning activities only where not already within 1°. The actor states 'transport for third parties' and 'cleaning activities' without these limits (e17 is truncated before the exclusion). Not material for construction, which is under 1°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17"],
+          "rootCause": "OVERGENERALISED",
+          "proposedCorrection": "Add to the actor: 'transport of goods or persons for third parties, except ambulance services and the transport of persons with a disability; cleaning activities within the joint committee for cleaning not already covered by 1°'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7108203ffceec1c9d0494415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36b798a508a2a69aa05bf051",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ea0ab9f4a550c0ddaf3a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99ed02cb476a0226e91e353f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-71c9f12b0696dcd733a5e372",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9eb04eef86ec9d283eeb5a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0f8836e7f8069299c1bf02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f41d707a3b87d586a891fcb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d321e1b3a0b0cca9f045b3",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-06af2bb9e340670d7f591f89",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-71e905d61bbc49066f9a951c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7703eab45d89716f788bdc62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda8de635dd50658c7f425a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46bc135223c6fec54420a15c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc00b2de2b37863536feddda",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 18 May 1973, 4 March 1975, 5 July 1978 and 13 March 1985 (joint committee scopes): not archived, as stated",
+        "Royal decrees with specific criteria for security, transport and cleaning: not read, as stated"
+      ],
+      "attestation": {
+        "propositionSha256": "29fba71d844a8009537034ceeb82bce947662ae7d561320ec4e4fe29d0aedb1b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 337/1 § 1, 1° covers works of art. 20 § 2 RD No. 1 (construction), and the royal decree of 7 June 2013 replaces the criteria for construction relationships within its art. 1 § 2.",
+        "blind": true
+      },
+      "notes": "Nine criteria, both rebuttable presumptions, family exclusion, art. 335 procedure versus the § 2 extension procedure, art. 343 entry into force with the King's power to advance it, and the 2013 decree's scope (only art. 1, 1) of the 1985 decree) all verified. Only a MINOR sector-scope omission outside construction."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; no errors; no warnings for the ten assigned propositions; 6202 propositions checked on 2026-12-10"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6202 records, 105 edges: 0 error(s), 0 warning(s), 0 dependency cycle(s), 0 unresolved dependenc(ies); register errors 0, warnings 0"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  },
+  "notes": "Blind initial review by Opus session run-lr5-opus-r14-b. All ten propositions PASS; two MINOR open findings (atomicity of lk-dcd39e1f, transport/cleaning scope of lk-6bb085be) are recommended edits, not blocking. The bundle file had a .json name but Markdown content; it was read as Markdown."
+}

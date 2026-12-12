@@ -18,8 +18,8 @@ Generated article context is misleading for annexes after Article 113 (AI Act) a
 | `rq-1c3e38d775e90b4121cc68c222a066d9` | PARTIAL | 17 | 17 | 20 |
 | `rq-d296955911385cba6eb3af3a9f80b082` | PARTIAL | 18 | 18 | 20 |
 | `rq-0dc9f49ddac1617e153960f5bd432ee2` | PARTIAL | 20 | 20 | 20 |
-| `rq-06f0690f4e0e6ab1375576874e36d2f3` | PARTIAL | 1 | 1 | 20 |
-| `rq-c87743ee9c8abe0afd3c0e0d50ce6676` | PARTIAL | 2 | 2 | 20 |
+| `rq-06f0690f4e0e6ab1375576874e36d2f3` | PARTIAL | 21 | 20 | 20 |
+| `rq-c87743ee9c8abe0afd3c0e0d50ce6676` | PARTIAL | 22 | 20 | 20 |
 
 ## Proposed records
 
@@ -199,7 +199,7 @@ PR #87 merged after applicable CI passed. This follow-up adds 17 unreviewed rese
 
 ## CLP Annex I health hazard documentation — stage 8
 
-PR #97 merged after applicable CI passed. This follow-up adds 18 unreviewed research records. Total proposed records: 154; distinct assigned passages cited: 143 of 185. Eighth package: 20 of 20 cited. Passage coverage is not exhaustive signal coverage. Specialist toxicological assessment is distinct from workplace risk assessment; no executable classification or exposure calculations are derived. All packages remain partial. New records await CI.
+PR #97 merged after applicable CI passed. This follow-up adds 18 unreviewed research records. Total proposed records: 154; distinct assigned passages cited: 143 of 185. Eighth package: 20 of 20 cited. Passage coverage is not exhaustive signal coverage. Specialist toxicological assessment is distinct from workplace risk assessment; no executable classification or exposure calculations are derived. All packages remain partial. New records passed legal-only CI in PR #106 before merge.
 
 - [CLP Annex I 3.3.3.3.4.1: special care for eye hazard mixtures](lk-d58a4a01-6b93-4c85-a8d4-5ec852de4f00.json) — `p-2badf32b04757d45c65b3390`
 - [CLP Annex I 3.4.2.2.1.3: skin sensitisation evidence](lk-d58a4a02-6b93-4c85-a8d4-5ec852de4f01.json) — `p-8a53c3f6ffdc59c8a3c98b38`
@@ -219,3 +219,48 @@ PR #97 merged after applicable CI passed. This follow-up adds 18 unreviewed rese
 - [CLP Annex I 3.9.2.3: repeated-exposure expert assessment](lk-d58a4a10-6b93-4c85-a8d4-5ec852de4f0f.json) — `p-c1c902b8579efc06c042f9b6`
 - [CLP Annex I 3.9.2.9.2: relevance of repeated-exposure effects](lk-d58a4a11-6b93-4c85-a8d4-5ec852de4f10.json) — `p-ab5f781be78079bdecd9f9d5`
 - [CLP Annex I 3.9.2.9.5: duration context of classification guidance](lk-d58a4a12-6b93-4c85-a8d4-5ec852de4f11.json) — `p-ab48bd2ea9d138e753be331d`
+
+## CLP environmental hazards, supplementary labelling and precautionary statements — stage 9
+
+PR #106 merged after applicable CI passed. This follow-up adds 40 unreviewed research records. Total proposed records: 194; distinct assigned passages cited: 180 of 185. Ninth and tenth package coverage: 20 of 20, 20 of 20. The five uncited fragmented diagrams in packages 6 and 7 remain outstanding for original-diagram and specialist review. Passage coverage is not exhaustive signal coverage. Construction-related cement, isocyanate, packaging and concrete delivery requirements must be checked against operative texts and application dates before implementation. All packages remain partial. New records await CI.
+
+- [CLP Annex I 3.9.4.1: repeated-exposure target organ label elements](lk-e69b5b01-7c94-4d96-b9e5-4fd963ef5000.json) — `p-6bc7e291cf9ca9767e659e84`
+- [CLP Annex I 3.10.1.3: aspiration hazard](lk-e69b5b02-7c94-4d96-b9e5-4fd963ef5001.json) — `p-6ddde2d322ae7d5e9a70d0ff`
+- [CLP Annex I 3.10.3.1: aspiration mixture evidence](lk-e69b5b03-7c94-4d96-b9e5-4fd963ef5002.json) — `p-d1cad31b3385f64c2201e3f4`
+- [CLP Annex I 3.11.1.2.2: endocrine disruptor cross-class evidence](lk-e69b5b04-7c94-4d96-b9e5-4fd963ef5003.json) — `p-ad000ee568c187e4a62d2744`
+- [CLP Annex I 3.11.2.3.1: endocrine disruptor evidence assessment](lk-e69b5b05-7c94-4d96-b9e5-4fd963ef5004.json) — `p-24414755f55fe4fb69110694`
+- [CLP Annex I 3.11.3.2.1: endocrine disruption mixture documentation](lk-e69b5b06-7c94-4d96-b9e5-4fd963ef5005.json) — `p-78eabc3c9c249102542f8d2e`
+- [CLP Annex I 3.11 mixture table note: SDS on request](lk-e69b5b07-7c94-4d96-b9e5-4fd963ef5006.json) — `p-78eabc3c9c249102542f8d2e`
+- [CLP Annex I 4.1.1.1: acute aquatic toxicity](lk-e69b5b08-7c94-4d96-b9e5-4fd963ef5007.json) — `p-278f2f9bc1ffc1fc8aeb3b1c`
+- [CLP Annex I 4.1.2.1: aquatic hazard time horizons](lk-e69b5b09-7c94-4d96-b9e5-4fd963ef5008.json) — `p-a5da1ef971fb17cf8841a5d9`
+- [CLP Annex I 4.1.2.6: aquatic classification table](lk-e69b5b0a-7c94-4d96-b9e5-4fd963ef5009.json) — `p-862e6ed9177d66d9c0555b8c`
+- [CLP Annex I 4.2.1.2.2: environmental endocrine disruption evidence](lk-e69b5b0b-7c94-4d96-b9e5-4fd963ef500a.json) — `p-f041befdcb8b12069cfb8f0f`
+- [CLP Annex I 4.2.3.2: environmental endocrine disruption mixture documentation](lk-e69b5b0c-7c94-4d96-b9e5-4fd963ef500b.json) — `p-38ebcd2024b08b45db52df28`
+- [CLP Annex I 4.2.4.1: environmental endocrine disruption labels](lk-e69b5b0d-7c94-4d96-b9e5-4fd963ef500c.json) — `p-9c950b060ede42e4f8eccea9`
+- [CLP Annex I 4.3.2: PBT and vPvB specialist assessment](lk-e69b5b0e-7c94-4d96-b9e5-4fd963ef500d.json) — `p-6a2c87f1cfec80310d85acbf`
+- [CLP Annex I 4.3.2.3: PBT and vPvB evidence scope](lk-e69b5b0f-7c94-4d96-b9e5-4fd963ef500e.json) — `p-e6c80efbabc198c2f7866e5e`
+- [CLP Annex I 4.3.3.2: PBT and vPvB mixture transition](lk-e69b5b10-7c94-4d96-b9e5-4fd963ef500f.json) — `p-6897d85eed5ceb3f05afce46`
+- [CLP Annex I 4.3.4.1: PBT and vPvB label elements](lk-e69b5b11-7c94-4d96-b9e5-4fd963ef5010.json) — `p-c068a7f1465d4125135a13c5`
+- [CLP Annex I 4.4.2.3: PMT and vPvM relevant components](lk-e69b5b12-7c94-4d96-b9e5-4fd963ef5011.json) — `p-eea41afa63e161e93c088b21`
+- [CLP Annex I 4.4.2.3.2: mobility evidence](lk-e69b5b13-7c94-4d96-b9e5-4fd963ef5012.json) — `p-9a2093f126e25ee3f4e59ff0`
+- [CLP Annex I 4.4.4.1: PMT and vPvM label elements](lk-e69b5b14-7c94-4d96-b9e5-4fd963ef5013.json) — `p-1ab5be143e9220eee8f5cdea`
+- [CLP Annex II Part 1: supplementary hazard statement scope](lk-e69b5b15-7c94-4d96-b9e5-4fd963ef5014.json) — `p-bb86ebb53a2fbf949d5983c7`
+- [CLP Annex II 1.2.4: EUH066 skin warning](lk-e69b5b16-7c94-4d96-b9e5-4fd963ef5015.json) — `p-106f9f5a605d16125a55633d`
+- [CLP Annex II 2.3: cement chromium-reduction packaging information](lk-e69b5b17-7c94-4d96-b9e5-4fd963ef5016.json) — `p-ffc0f3590158c7e51d0f438d`
+- [CLP Annex II 2.3: supplementary cement allergy warning](lk-e69b5b18-7c94-4d96-b9e5-4fd963ef5017.json) — `p-ffc0f3590158c7e51d0f438d`
+- [CLP Annex II 2.4: isocyanate supplementary warning](lk-e69b5b19-7c94-4d96-b9e5-4fd963ef5018.json) — `p-ffc0f3590158c7e51d0f438d`
+- [CLP Annex II 2.8: sensitising substances supplementary labelling](lk-e69b5b1a-7c94-4d96-b9e5-4fd963ef5019.json) — `p-899ba0dd3f34f17e0d10ad56`
+- [CLP Annex II 3.1.1.1: consumer child-resistant closures](lk-e69b5b1b-7c94-4d96-b9e5-4fd963ef501a.json) — `p-422e63348700ece691271dbb`
+- [CLP Annex II 3.2.2: tactile hazard warning standard](lk-e69b5b1c-7c94-4d96-b9e5-4fd963ef501b.json) — `p-6b8ea47cc88403690847a9d8`
+- [CLP Annex II 3.4: refill point label requirements](lk-e69b5b1d-7c94-4d96-b9e5-4fd963ef501c.json) — `p-4b8b7c00486c831863dcdf1e`
+- [CLP Annex II Part 5: ready-mixed cement and wet concrete label copy](lk-e69b5b1e-7c94-4d96-b9e5-4fd963ef501d.json) — `p-405745b0e3832d4c8d0ce39b`
+- [CLP Annex III: Dutch lead warning wording](lk-e69b5b1f-7c94-4d96-b9e5-4fd963ef501e.json) — `p-fff14ff085951ee329b2d473`
+- [CLP Annex III: French cyanoacrylate warning wording](lk-e69b5b20-7c94-4d96-b9e5-4fd963ef501f.json) — `p-6175e4918db0aae39a98f2b5`
+- [CLP Annex IV: P251 aerosol precaution](lk-e69b5b21-7c94-4d96-b9e5-4fd963ef5020.json) — `p-3c19dad646279121077cda98`
+- [CLP Annex IV: P211 aerosol precaution](lk-e69b5b22-7c94-4d96-b9e5-4fd963ef5021.json) — `p-7c946bf293af6800b68d8551`
+- [CLP Annex IV: P223 water-contact precaution](lk-e69b5b23-7c94-4d96-b9e5-4fd963ef5022.json) — `p-ca1832bf6e0daeaaa5becd1f`
+- [CLP Annex IV: P270 hygiene precaution](lk-e69b5b24-7c94-4d96-b9e5-4fd963ef5023.json) — `p-017c1742d269b2140b8e8841`
+- [CLP Annex IV: supplier specification of protective equipment](lk-e69b5b25-7c94-4d96-b9e5-4fd963ef5024.json) — `p-4e0cb3aaa7e42c5d94519f43`
+- [CLP Annex IV Table 6.3: response statement structure](lk-e69b5b26-7c94-4d96-b9e5-4fd963ef5025.json) — `p-8059c4014a72371ac2c05d87`
+- [CLP Annex IV: P310 emergency advice source](lk-e69b5b27-7c94-4d96-b9e5-4fd963ef5026.json) — `p-7087a1f822f460abb6f42631`
+- [CLP Annex IV: P314 medical advice precaution](lk-e69b5b28-7c94-4d96-b9e5-4fd963ef5027.json) — `p-a0b3355eee7dfeec6b5a7846`

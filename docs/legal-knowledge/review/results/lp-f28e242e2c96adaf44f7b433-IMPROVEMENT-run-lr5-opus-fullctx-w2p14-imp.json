@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f28e242e2c96adaf44f7b433",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p14-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:07:57Z",
+  "completedAt": "2026-12-11T23:10:01Z",
+  "assigned": ["lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2"],
+  "items": [
+    {
+      "propositionId": "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+      "inputSha256": "5bcea126b9b7ada1904f0f87e94dcad6ece0142d0e98abe503bd0f1e88cae464",
+      "outputSha256": "54f7c8ea55f1b91db73f8911d332600e1d35cc40a1a7786d00fb9a6a93e95370",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f1] Art. 131 of the same Act (as amended by the Act of 15 May 2024, art. 140, in force 01-04-2025) adds the art. 39ter, § 1 budget to the amounts indexed each year to the conventional-wage index, new amounts taking effect on 1 January after publication. The record presents EUR 1,800 as fixed (only noting that the King may change it).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: the EUR 1,800 is indexed annually under art. 131 (new amounts published in the Belgian Official Gazette, in force 1 January); the current indexed amount is unknown in the archive.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 131 of the Employment Contracts Act (consolidated, p-64839e5c2bc0c718cd0ff6dd): since the Act of 15 May 2024, art. 140 (in force 1 April 2025), the budget determined by or under art. 39ter, § 1, is adjusted yearly to the third-quarter index of white-collar conventional wages, published in the Belgian Gazette and in force on 1 January of the following year. Title now says EUR 1,800 base amount, indexed yearly; quantities split into the base amount/financing entry and a yearly-indexation entry quoting art. 131 (e8-e11). The FOD WASO page (guidance, not law, e12) giving EUR 1,840 from 1 January 2026 is recorded as guidance only; the Gazette notice it cites is not archived, so the indexed amount in a legal instrument stays unknown. Consistent with sibling record lk-5f44f4fe. Review set to null.",
+          "resolutionEvidence": [
+            "p-64839e5c2bc0c718cd0ff6dd",
+            "p-bd059509e72943d64bc8bb43",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The record states the budget as a fixed EUR 1,800 (title and quantity). Art. 131 of the same Act, as amended by the Act of 15 May 2024, art. 140 (in force 1 April 2025), indexes the budget every year to the index of conventional salaries, the new amount in force on 1 January of the following year. The archived FOD WASO page gives EUR 1,840 from 1 January 2026. EUR 1,800 is only the base amount.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State EUR 1,800 as the base amount in art. 39ter, § 1, indexed every year under art. 131 (as amended by the Act of 15 May 2024, art. 140, in force 1 April 2025), with the indexed amount published in the Belgian Official Gazette and in force on 1 January of the next year; cite art. 131 (p-64839e5c2bc0c718cd0ff6dd) and note the FOD WASO figure of EUR 1,840 from 1 January 2026 as guidance pending the Gazette publication. Drop the fixed amount from the title or mark it as the base amount.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 131 of the Employment Contracts Act (consolidated, p-64839e5c2bc0c718cd0ff6dd): since the Act of 15 May 2024, art. 140 (in force 1 April 2025), the budget determined by or under art. 39ter, § 1, is adjusted yearly to the third-quarter index of white-collar conventional wages, published in the Belgian Gazette and in force on 1 January of the following year. Title now says EUR 1,800 base amount, indexed yearly; quantities split into the base amount/financing entry and a yearly-indexation entry quoting art. 131 (e8-e11). The FOD WASO page (guidance, not law, e12) giving EUR 1,840 from 1 January 2026 is recorded as guidance only; the Gazette notice it cites is not archived, so the indexed amount in a legal instrument stays unknown. Consistent with sibling record lk-5f44f4fe. Review set to null.",
+          "resolutionEvidence": [
+            "p-64839e5c2bc0c718cd0ff6dd",
+            "p-bd059509e72943d64bc8bb43",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title says the budget is financed by contributions on 'the last third of notice'. § 2 sets the financed part as the theoretical notice beyond two thirds, with a minimum of 26 weeks (for a 30-week notice: the last 4 weeks, not the last 10).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'employer contributions on the part of the theoretical notice beyond two thirds of it, and in any case beyond 26 weeks'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title now reads 'on the part of the theoretical notice beyond two thirds of it and in any case beyond 26 weeks'; quantities give the 30-week example (part beyond 26 weeks, 4 weeks), per art. 39ter, § 2.",
+          "resolutionEvidence": ["e2", "p-20783b362f9a378287671cab"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8edb3763b03a3aeaf9a89a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Gazette notice of 13 November 2025 publishing the indexed amounts from 1 January 2026 (not archived; only FOD WASO guidance gives EUR 1,840)",
+        "Royal decrees setting the request modalities under art. 39ter, § 3 and the RVA reimbursement under art. 7, § 1, third paragraph, zh) of the decree-law of 28 December 1944 (not archived)"
+      ],
+      "notes": "EUR 1,800 restated as base amount indexed yearly under art. 131; FOD WASO EUR 1,840 from 1 January 2026 noted as guidance; title financing corrected to the part beyond two thirds and at least beyond 26 weeks; timing says 'replaced' by the 2024 Act and records the Act of 18 May 2026, art. 10 (from 11 June 2026). Review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 18
+  }
+}

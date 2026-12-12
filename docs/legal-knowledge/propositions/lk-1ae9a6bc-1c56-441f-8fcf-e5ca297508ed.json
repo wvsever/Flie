@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-1ae9a6bc-1c56-441f-8fcf-e5ca297508ed",
+  "kind": "threshold",
+  "title": "Directive: A-weighted sound power reporting",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-71d07508087de5c8675431d7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het A-gewogen niveau van het door de machine uitgestraalde geluidsvermogen, indien het niveau van de A-gewogen geluidsemissiedruk op de werkplekken hoger is dan 80 dB(A)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-a8cf2320dd6bf00fd05b0266",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de machine zeer grote afmetingen heeft, kan de aanduiding van het A-gewogen geluidsvermogen worden vervangen door de aanduiding van de A-gewogen niveaus van de geluidsemissiedruk op gespecificeerde plaatsen rondom de machine."
+    }
+  ],
+  "actor": {
+    "text": "Manufacturer or authorised representative within the scope of the cited machinery directive provision",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Report A-weighted sound power emitted by machinery where A-weighted emission sound pressure at workplaces exceeds 80 dB(A).",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Workplace A-weighted emission sound pressure exceeds threshold.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "For very large machinery, the A-weighted sound power may be replaced by A-weighted emission sound pressure levels at specified positions around the machine.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Above 80 dB(A); emission reporting threshold, not worker exposure limit.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+    "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
+    "propositionSha256": "56dac4f1b9ffc197b7ae7d99fef1c022f85b4928a36edc6c7a41185be4df5794",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Annex I point 1.7.4.2 (u) was read with the paragraphs after it; the proposition now also quotes the very-large-machine alternative. The 80 dB(A) value is an instruction-reporting threshold. It is a manufacturer's design or information duty under Directive 2006/42/EC, which Regulation (EU) 2023/1230 art. 51 repeals from 20 January 2027, and matters for machinery the company buys or modifies, not as an employer inspection duty."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
+}

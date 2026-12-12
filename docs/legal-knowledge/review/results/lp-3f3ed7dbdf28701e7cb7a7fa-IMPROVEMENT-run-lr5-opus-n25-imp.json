@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3f3ed7dbdf28701e7cb7a7fa",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n25-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "be48f55f880af26e27fda6267733e789f3f28b19",
+  "startedAt": "2026-12-11T02:27:34Z",
+  "completedAt": "2026-12-11T02:31:11Z",
+  "assigned": [
+    "lk-61abf022-af54-4387-833c-667afbb277c7",
+    "lk-980fb672-e4d9-44be-a863-e2d8476f7a6a"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19,
+      "detail": "exit 0; 6224 propositions; version-status warnings only, none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1,
+      "detail": "332 valid result files, 0 invalid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6224 records, 136 edges: 0 errors, 1 warning (unrelated lk-65cd6283), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1,
+      "detail": "guard: ok; 477 changed files checked"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "notes": "Claim fence 265. Edited only lk-61abf022 and lk-980fb672. Open-question register not edited; an entry on whether the PC 124 06:00-19:00 limits bind from 1 June 2026 may be warranted.",
+  "items": [
+    {
+      "propositionId": "lk-61abf022-af54-4387-833c-667afbb277c7",
+      "inputSha256": "7705b9e4f7015824c689a3e60b6567e25e8d465164c91b9d30c51326479ef19f",
+      "outputSha256": "31636fc8aa4f536548e2cef687df0ce395d4b88a8c83f6c9eae5d99ddf376793",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 55, § 1 is a derogation from art. 4 of the Act of 6 April 1960. The archived Act of 18 May 2026 (labour-act-2026-05-18, art. 19) repealed art. 4, 1° of the 1960 Act and art. 20 repealed art. 4bis, from 1 June 2026 (annotation in construction-works-act-1960). The title and action still present a current permission 'by derogation' with empty timing; the post-1 June 2026 effect is only flagged in a limitation as unsettled. From that date the clause either has no statutory counterpart or acts as the agreement's own limit, which changes the modality.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Bound the derogation reading to 31 May 2026 in timing and title; state that from 1 June 2026 whether the agreement's 06:00-19:00 limits still bind as a sectoral limit is unknown (record in the open-question register as an open legal question, default unknown); keep Flie to a note, never a block. Cite labour-act-2026-05-18 art. 19 and 20 as evidence.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in the archive: labour-act-2026-05-18 art. 19 ('In artikel 4 van de wet van 6 april 1960 betreffende de uitvoering van bouwwerken wordt de bepaling onder 1° opgeheven'), art. 20 ('Artikel 4bis van dezelfde wet ... wordt opgeheven') and art. 27 ('De afdelingen 1, 2, en 4 treden in werking op 1 juni 2026'; arts. 19-20 sit in section 4, subsection 4); the consolidated construction-works-act-1960 notes both repeals with 'Inwerkingtreding : 01-06-2026' and leaves art. 4, 2° to 4° on Saturdays, Sundays and public holidays. Title, action and timing now limit the derogation reading to periods up to 31 May 2026 and state that whether the 06:00-19:00 limits bind from 1 June 2026 is unknown, without inferring either way; the 'note, never a block' limitation is qualified. The pre-repeal wording of art. 4, 1° and 4bis stays unread. Evidence e4-e10 added; no evidence removed. The open-question register was not edited; an entry may be warranted.",
+          "resolutionEvidence": [
+            "p-f3bbac31fd30bbde2ace9ece",
+            "p-85e756603e1922d816b60b99",
+            "p-c7941fd8be18b89d8707f501",
+            "p-986609faabbe7913c762783c",
+            "p-971950b6d9bd33b7075df9f9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Title and action present art. 55 as a current permission 'by derogation from art. 4 of the Act of 6 April 1960', with empty timing. Art. 4, 1° of that Act was repealed from 1 June 2026 by the Act of 18 May 2026, art. 19 (construction-works-act-1960 consolidated text; labour-act-2026-05-18 arts. 19, 20 and 27); art. 4, 2° to 4° concern only Saturdays, Sundays and public holidays. Since 1 June 2026 the derogation has no rule to derogate from for the hours of the day, and whether art. 55 still binds as a self-standing sectoral limit is not settled by any saved text. The limitation note records this but the claim itself is undated and reads as current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: the derogation operated against art. 4, 1° of the 1960 Act until 31 May 2026; from 1 June 2026 its effect is unknown (art. 4, 1° and 4bis repealed by the Act of 18 May 2026, arts. 19-20, in force 1 June 2026 per art. 27). Cite construction-works-act-1960 and labour-act-2026-05-18 as evidence, reword the title so it does not state a current permission, and drop or qualify the 'Flie may show a note' limitation accordingly.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in the archive: labour-act-2026-05-18 art. 19 ('In artikel 4 van de wet van 6 april 1960 betreffende de uitvoering van bouwwerken wordt de bepaling onder 1° opgeheven'), art. 20 ('Artikel 4bis van dezelfde wet ... wordt opgeheven') and art. 27 ('De afdelingen 1, 2, en 4 treden in werking op 1 juni 2026'; arts. 19-20 sit in section 4, subsection 4); the consolidated construction-works-act-1960 notes both repeals with 'Inwerkingtreding : 01-06-2026' and leaves art. 4, 2° to 4° on Saturdays, Sundays and public holidays. Title, action and timing now limit the derogation reading to periods up to 31 May 2026 and state that whether the 06:00-19:00 limits bind from 1 June 2026 is unknown, without inferring either way; the 'note, never a block' limitation is qualified. The pre-repeal wording of art. 4, 1° and 4bis stays unread. Evidence e4-e10 added; no evidence removed. The open-question register was not edited; an entry may be warranted.",
+          "resolutionEvidence": [
+            "p-f3bbac31fd30bbde2ace9ece",
+            "p-85e756603e1922d816b60b99",
+            "p-c7941fd8be18b89d8707f501",
+            "p-986609faabbe7913c762783c",
+            "p-971950b6d9bd33b7075df9f9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5be6f579d881e0acb628296a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3bbac31fd30bbde2ace9ece",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e756603e1922d816b60b99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Wording of art. 4, 1° and art. 4bis of the Act of 6 April 1960 before their repeal on 1 June 2026 (not archived)",
+        "Royal decree of 30 May 1960 and the royal decree of 17 January 2002 making the agreement binding, as to whether the limits bind from 1 June 2026 (not checked)"
+      ],
+      "notes": "Both reviews' MAJOR CURRENCY finding upheld on the archived texts; derogation reading bounded to 31 May 2026, position from 1 June 2026 unknown."
+    },
+    {
+      "propositionId": "lk-980fb672-e4d9-44be-a863-e2d8476f7a6a",
+      "inputSha256": "f186eb0a9999082cd639a3eb6772b76327f126a0eb085eb69e7feb97a1002731",
+      "outputSha256": "4678b962c25235ba1fa3f531adc4e0309abc6b808c7b70616b973698b8b9f307",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Title, action and quantity state that the accession procedure raises the internal limit of Labour Act art. 26bis, § 1bis from 91 to 143 hours. In the archived Labour Act, § 1bis has set the internal limit at 143 hours since 1 February 2017 (Act of 5 March 2017, art. 5), and only a generally binding agreement can raise it further; the accession under arts. 4 and 5 therefore no longer changes the § 1bis limit. Only the § 2bis non-recovery quota still starts at 91 hours 'per kalenderjaar', raisable to 130 or 143 by the King's procedures. The limitation mentions this but the claim is stated as current; the instrument in force sets the default.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Restrict the current claim to the § 2bis quota (91 to at most 143 hours for overtime under Labour Act art. 25 or 26, § 1, 3°, art. 5, § 1); state that the § 1bis internal-limit part (art. 4 and the 'limite interne' in art. 5) has had no effect since 1 February 2017 because the Act itself sets 143 hours, citing labour-act-1971 art. 26bis § 1bis and § 2bis. Update the title accordingly.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Decided from the archived labour-act-1971 art. 26bis, not by vote (review A passed, review B found a defect). § 1bis reads 'overschrijden met meer dan 143 uren' and 'Een collectieve arbeidsovereenkomst die door de Koning algemeen verbindend verklaard is, kan die grens van 143 uren verhogen', in the wording from 'W 2017-03-05/03, art. 5 ... Inwerkingtreding : 01-02-2017'. So the agreement's accession, which is not a generally binding agreement raising the limit, adds nothing to the § 1bis internal limit; review A's PASS overlooked that the claim was stated as current. § 2bis keeps 91 hours per calendar year raisable to 130 or 143 hours by procedures set by the King. Title, action, timing and quantities now restrict the current claim to the § 2bis quota and keep the § 1bis part as overtaken. The paragraph of § 1bis removed from 1 April 2026 by W 2026-05-18/09, art. 3 (not archived; the archived labour-act-2026-05-18 is /10) and the royal decree of 11 September 2013 stay unknown. Evidence e7-e12 added; review set to null.",
+          "resolutionEvidence": ["p-121770d601780853e9c32a7a", "p-b1b2620b0375fa0dd3c87764"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] The limitation says it is unknown whether 91/143 run per calendar or recovery year. For the statutory quota, Labour Act art. 26bis, § 2bis says 91 hours per calendar year; only the agreement's own 'par année' is open.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Note that § 2bis counts 91 hours per calendar year, and keep 'unknown' only for how the agreement's 143 is counted.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Labour Act art. 26bis, § 2bis: 'Op vraag van de werknemer worden 91 uren per kalenderjaar, gepresteerd overeenkomstig artikel 25 of artikel 26, ...'. The limitation now says the statutory quota counts per calendar year and keeps 'unknown' only for how the agreement's 'par année' 143 hours are counted; the earlier wording is kept verbatim in that limitation.",
+          "resolutionEvidence": ["p-121770d601780853e9c32a7a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecf352347b17665de72d9bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c21055c6a4dd16c3420fcb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 18 May 2026 numbered 2026-05-18/09, art. 3 (removed a paragraph of art. 26bis § 1bis from 1 April 2026; not archived)",
+        "Royal decree of 11 September 2013 on the procedures for raising the art. 26bis limits (not archived)",
+        "Wording of art. 26bis § 1bis before 1 February 2017 (not archived)"
+      ],
+      "notes": "Review B upheld over review A's PASS on the archived art. 26bis text; claim restricted to the § 2bis quota."
+    }
+  ]
+}

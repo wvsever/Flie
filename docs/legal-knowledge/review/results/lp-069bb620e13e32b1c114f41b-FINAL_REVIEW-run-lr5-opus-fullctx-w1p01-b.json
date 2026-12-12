@@ -1,0 +1,629 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-069bb620e13e32b1c114f41b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p01-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:40:51Z",
+  "completedAt": "2026-12-11T22:43:39Z",
+  "assigned": [
+    "lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c",
+    "lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1",
+    "lk-028a8ada-23fe-4866-8297-3fb23e6ae0f3",
+    "lk-1673d337-3395-40c6-9cfb-76b3098aa811",
+    "lk-18ad57c9-a428-46a0-b930-8283186da39b",
+    "lk-2434d398-bac0-4e10-bbdb-5d6a9989fa79",
+    "lk-2d8cc420-cf7a-487d-b880-c3fef7f466ef",
+    "lk-392afdcd-1838-4160-a53c-d79728e68e4e",
+    "lk-3d5b81a2-d57b-4f18-bb1f-5579f5402d0b",
+    "lk-3f6511ca-9903-4a0f-bfef-b31444533253"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c",
+      "inputSha256": "df586e6e1ed8362d73576ad5840cd65daa4247cb75d3a552c0d1f5c9771063ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4600dedc07860508b9071ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7931a8303aa0c13ee5d5d658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73ac4397e4e0c80ead390c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df586e6e1ed8362d73576ad5840cd65daa4247cb75d3a552c0d1f5c9771063ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Delegation of power under the coordinated holiday laws that applies to all employees, including manual and white-collar workers of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Arts. 10 and 11 read whole; art. 63 (prior advice) and art. 2bis (working-time definitions) checked; no derogation found that changes the delegation. Whether a construction derogation under art. 10, second paragraph, exists stays open as the record says."
+    },
+    {
+      "propositionId": "lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1",
+      "inputSha256": "3ebc1a35762d97289648d8d62d7a6843df2197e47a570fabc76da0cf71c51786",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The last paragraph of art. 46bis (same cited passage) says the benefit of these limitation periods cannot be waived and that a registered letter interrupts the limitation, the interruption can be renewed, and an interruption against the National Holiday Office or a special holiday fund applies to all holiday funds. The record omits this, although it changes when a recovery is actually time-barred.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to timing or exceptions: 'The limitation cannot be waived; a registered letter interrupts it, the interruption may be renewed, and an interruption against the National Holiday Office or a special holiday fund counts for all funds (art. 46bis, last paragraph).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f8ecbcefe86d33fed61fba10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5ba60d7d03478dd87bfd251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 27 December 2005 (art. 129), amending art. 46bis: not archived; consolidated text used instead."
+      ],
+      "attestation": {
+        "propositionSha256": "3ebc1a35762d97289648d8d62d7a6843df2197e47a570fabc76da0cf71c51786",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to recovery of holiday pay paid by the holiday funds to manual workers, which includes construction manual workers.",
+        "blind": true
+      },
+      "notes": "Periods (3 years, 2 for fund error, 5 for fraud) and the three-month appeal verified against the whole article; only the interruption/no-waiver paragraph is missing."
+    },
+    {
+      "propositionId": "lk-028a8ada-23fe-4866-8297-3fb23e6ae0f3",
+      "inputSha256": "e32c18db33923affe205f2d1115bff89f7c9d65acf0df8d77b07262165af553c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Royal decree of 8 February 2023 (holiday-royal-decree-2023-02-08), art. 9: 'heeft uitwerking met ingang van 1 januari 2023 en is voor de eerste keer van toepassing op het vakantiejaar 2024, vakantiedienstjaar 2023.' The record gives art. 67bis only as 'in force 1 January 2023 per annotation'. The 24-month carry-over payment under art. 67bis therefore applies from holiday year 2024, not to untaken days of holiday year 2023. No current-year effect, so not material today.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace with: 'Art. 67bis was inserted by the royal decree of 8 February 2023, which took effect on 1 January 2023 and applies for the first time to holiday year 2024 (service year 2023) (art. 9 of that decree).'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says untaken white-collar holiday 'is paid by 31 December', but art. 67 applies only where it was impossible for the worker to take the holiday (1°) or impossible because of a suspension not covered by art. 46 (2°). The conditions field says so, but the title alone suggests that any untaken holiday is paid out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: 'Royal decree 30 March 1967 arts. 67 and 67bis: white-collar holiday that the worker could not take by the end of the holiday year is paid by 31 December'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfcfd92d92c59867cd9450c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ba48c78433638cc862e43df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0e0d908d8fa23046b9e859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e32c18db33923affe205f2d1115bff89f7c9d65acf0df8d77b07262165af553c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to white-collar workers (bedienden) of a Belgian construction company, who are paid holiday pay by the employer.",
+        "blind": true
+      },
+      "notes": "Arts. 67, 67bis, 64 1°/1, 66 and 68 read; amounts, deadline and the 92% supplement verified. Only timing of 67bis and title breadth need an edit."
+    },
+    {
+      "propositionId": "lk-1673d337-3395-40c6-9cfb-76b3098aa811",
+      "inputSha256": "7999e3372f39540ec85ccd1510619a0295b1769a90f891cd0aaafb56d42f36a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7ee548cc312a08296f8ac7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774c94e04414badb26e18144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9b0845db93614fff882821",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb1c4824bccd0468c942afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d48fdc9b893a024b32ece90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d4334e48577c8559e3f01d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fb0cad2dc58da9692e1136",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7999e3372f39540ec85ccd1510619a0295b1769a90f891cd0aaafb56d42f36a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers of white-collar workers who leave or start a suspension listed in art. 46, para. 1, including construction companies.",
+        "blind": true
+      },
+      "notes": "All nine items of art. 46, para. 2, verified against the archived text, including 9° added by the royal decree of 28 September 2023 (read). Agency-worker timing correct. The art. 23bis link is labelled as a reading. No later amendment found in the archived Programme Act of 30 May 2026."
+    },
+    {
+      "propositionId": "lk-18ad57c9-a428-46a0-b930-8283186da39b",
+      "inputSha256": "5f7cee8719fd27a09acfa008e7cc564b3c966c93087f81e57764d57fa817e6fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-70a7ce9f545d6f1cfdfd9b95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9931ca088087dbd3792716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c29d8b7ca7f840b0151338a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Organic decrees of the special holiday funds (including the construction fund) referred to in art. 23, para. 3: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "5f7cee8719fd27a09acfa008e7cc564b3c966c93087f81e57764d57fa817e6fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to manual workers of a construction company and their employer's notice to the holiday fund.",
+        "blind": true
+      },
+      "notes": "Art. 23 read whole with arts. 2, 22, 24 and 37decies; 2 May and six-week notice verified. The limitation correctly bounds possible special-fund rules."
+    },
+    {
+      "propositionId": "lk-2434d398-bac0-4e10-bbdb-5d6a9989fa79",
+      "inputSha256": "c49a9a0a1b724a63a6465d7ca23e92f25c04687a8c447d6dda6a283ea00b8e07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8dee4d4e4755a7f6c1fe4d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72b21b0eedad62f37b63d4b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b345445c098451124d5f48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c49a9a0a1b724a63a6465d7ca23e92f25c04687a8c447d6dda6a283ea00b8e07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday pay of manual workers, including construction manual workers, paid by the holiday fund.",
+        "blind": true
+      },
+      "notes": "Art. 14 read whole with arts. 15, 17, 33 and 35. 15.38%, art. 33 reserve and crisis-supplement exclusion verified. The 1% holdback of art. 15 is a deduction from the pay, not a change to the 15.38% rate."
+    },
+    {
+      "propositionId": "lk-2d8cc420-cf7a-487d-b880-c3fef7f466ef",
+      "inputSha256": "8d077b838d04d80cc9b94f9ce0dd4840107dde1a1965f5a5a6e7a289e4e76355",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Royal decree of 8 February 2023 (holiday-royal-decree-2023-02-08), art. 9: 'heeft uitwerking met ingang van 1 januari 2023 en is voor de eerste keer van toepassing op het vakantiejaar 2024, vakantiedienstjaar 2023.' The record says 'the carry-over exception applies from 1 January 2023'; the exception to the four-week cap first applies to holiday year 2024.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "'...; the carry-over exception was inserted with effect from 1 January 2023 and applies for the first time to holiday year 2024 (service year 2023), per art. 9 of the royal decree of 8 February 2023.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5b3a3f2ffee5294af38ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135c3e974ac2e183399bf239",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5e541b622e6949e066ea435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5987d035575725f53a15fb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f19a68b6d080a1efd497222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3947e53321173d3d4dc5a2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dea5fa6fff1957683c97cf1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8d077b838d04d80cc9b94f9ce0dd4840107dde1a1965f5a5a6e7a289e4e76355",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday length of manual workers, including construction manual workers; art. 36 expressly counts construction catch-up rest days.",
+        "blind": true
+      },
+      "notes": "Table, formula, rounding and four-week cap verified against arts. 35 and 36. White-collar rule (art. 60: two days per month) differs, as the record's limitation leaves open."
+    },
+    {
+      "propositionId": "lk-392afdcd-1838-4160-a53c-d79728e68e4e",
+      "inputSha256": "7e2feabda546c6484108bbd7a526c061b4f8ddcc037796aa77757d5a5674d329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Royal decree of 8 February 2023 (holiday-royal-decree-2023-02-08), art. 9: 'heeft uitwerking met ingang van 1 januari 2023 en is voor de eerste keer van toepassing op het vakantiejaar 2024, vakantiedienstjaar 2023.' The record gives the replaced item 2° only as 'in force 1 January 2023 per annotation'. The new 2° (illness and the other 2° a) causes never counted as holiday, even when they arise during the holiday) applies from holiday year 2024.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "'Item 2° was replaced by the royal decree of 8 February 2023, with effect from 1 January 2023 and first applied to holiday year 2024 (service year 2023) (art. 9 of that decree).'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "For incapacity from illness or accident that occurs during annual holiday, art. 31/2 of the Employment Contracts Act, inserted by the Act of 17 July 2023 (holiday-illness-act-2023-07-17, in force 1 January 2024), requires the worker to tell the employer the residence address and always provide a medical certificate, and to ask by then to keep the holiday days. The employer pays normal wages for those days. The record does not link this companion rule, which governs how 2° a) works in practice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation or a DEPENDS_ON link: 'For illness or accident during holiday, see art. 31/2 of the Act of 3 July 1978 (Act of 17 July 2023, in force 1 January 2024): medical certificate always required, request to keep holiday days, normal wages paid by the employer for those days.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f0e0d908d8fa23046b9e859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e6e9490249a872a6830db26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de9e5a1463245a42a8635da7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03ae110d663997c6f25dc841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c92ba8e9e1be5de3745497c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3947e53321173d3d4dc5a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dea5fa6fff1957683c97cf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25a33495559ec3f574892572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf4d18eb7e13ac06d74edd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18b1afbbe19005a9824aa27f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9078123cf091b07423159527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf155da8b0086aeb7d82a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7668ae8917c1e83b797a9110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2161587aef55eb3f40638313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75b8351e8a59cd332aa751e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a799a0cff7b7e811fd45088",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b28de64fe9fb24b0f15740e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f939b22492849e6ce8a6ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1241ae30d7caee5f46bf4e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-rest-days-royal-decree-2025-12-19 (archived, not read here; it sets the dates only).",
+        "Sector collective agreements that set the six PC 124 agreement rest days after 2022: not read."
+      ],
+      "attestation": {
+        "propositionSha256": "7e2feabda546c6484108bbd7a526c061b4f8ddcc037796aa77757d5a5674d329",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the counting of holiday days of a construction company's workers; the construction rest-day reading is labelled as an agent's reading and kept open.",
+        "blind": true
+      },
+      "notes": "Art. 68 verified, including the 2023 lists in 2° a) and b). The construction rest-day analysis is properly labelled as an agent's reading with guidance kept distinct from law. Only timing and the companion rule for illness during holiday need an edit."
+    },
+    {
+      "propositionId": "lk-3d5b81a2-d57b-4f18-bb1f-5579f5402d0b",
+      "inputSha256": "f22c38b7ccc041777f8f9b12e68eca91dad00cd4614e1b3a227c590352d0b024",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7ee548cc312a08296f8ac7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-774c94e04414badb26e18144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9b0845db93614fff882821",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d48fdc9b893a024b32ece90c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d4334e48577c8559e3f01d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60fb0cad2dc58da9692e1136",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f22c38b7ccc041777f8f9b12e68eca91dad00cd4614e1b3a227c590352d0b024",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Departure holiday pay owed by the employer of a white-collar worker of a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 46, para. 1, verified; the royal decree of 28 September 2023 (read) changed para. 2 and art. 48, not the 15.34% rate. Art. 23bis split 7.67% + 7.67% verified."
+    },
+    {
+      "propositionId": "lk-3f6511ca-9903-4a0f-bfef-b31444533253",
+      "inputSha256": "49d2b3de7dc2d5c48341772310f8d7ed423ee698d42b7096fac8a7470f3aa421",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b1c7894082b53cdb63c9edbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1667f3c115106c9eb61dc4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c896042ce189fc3f784bbadd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "49d2b3de7dc2d5c48341772310f8d7ed423ee698d42b7096fac8a7470f3aa421",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Assimilated days for manual workers' holiday pay, which covers construction manual workers.",
+        "blind": true
+      },
+      "notes": "Items 17° to 24° verified; art. 17 (treated as work days when wages are declared), arts. 18 and 19 noted in the record. The bad-weather question is correctly left open."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

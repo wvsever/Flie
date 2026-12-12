@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ac060ea5-a2e0-4342-960d-3a3a47a8a8c5",
+  "kind": "exception",
+  "title": "Withholding tax that an employer was exempted from paying over (for example under the overtime or construction team-work exemptions) may not be included in the investment-deduction base of fixed assets the business builds itself with those wages (Income Tax Code art. 68 as supplemented by the Act of 12 May 2024, assets from 1 January 2025)",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "REG-f8914123-76ae-408a-ad42-755998d8c635"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-6ae75c8fc9e0f5bdad3b4388",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer evenwel in de aanschaffingswaarde of beleggingswaarde van de vaste activa die in nieuwe staat tot stand worden gebracht, bezoldigingen zijn begrepen, waarvan de werkgever in toepassing van titel 6, hoofdstuk 1, afdeling 4, onderafdeling 3, een deel of het geheel van de bedrijfsvoorheffing niet in de Schatkist heeft gestort, mag deze niet doorgestorte bedrijfsvoorheffing niet in de berekeningsbasis van de investeringsaftrek worden opgenomen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-71ee8c68a67ce870175d79c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 3 tot 17 en 20 zijn van toepassing op vanaf 1 januari 2025 verkregen of tot stand gebrachte vaste activa."
+    },
+    {
+      "id": "e3",
+      "sourceId": "various-fiscal-provisions-act-2024-05-12",
+      "sourceSha256": "655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285",
+      "passageId": "p-2e52c0e755d75f1cb22e805e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1 januari 2025 (Art.19) (Art.2) (Art.20) (Art.3-Art.17)"
+    }
+  ],
+  "actor": {
+    "text": "Employer that creates new fixed assets itself and whose wage costs in those assets benefited from an exemption from paying over payroll withholding tax.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Excludes the withholding tax not paid over to the Treasury from the base on which the investment deduction is calculated.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The wages are included in the acquisition or investment value of newly created fixed assets, and the employer did not pay over part or all of the withholding tax under Income Tax Code title 6, chapter 1, section 4, subsection 3 (the exemptions from paying over withholding tax).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Applies to fixed assets acquired or created from 1 January 2025.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-d496edc4bf8cd9af906c0fe50a9dba69 (context passage p-6ae75c8fc9e0f5bdad3b4388, art. 3, outside the package but in the same chapter).",
+    "Source: Act of 12 May 2024 on various fiscal provisions (various-fiscal-provisions-act-2024-05-12), Justel consolidated Dutch text with updates to 27 February 2026. The passages have no version ID; force on the research date (8 December 2026) and later amendments of the Income Tax Code were not verified against the Belgian Official Gazette. The Income Tax Code 1992 itself is not archived in consolidated form, so the amended articles were read only as quoted by this act.",
+    "That subsection 3 covers arts. 275/1 to 275/12 (including the overtime and construction team-work exemptions) is the usual numbering but was not verified against the Code here.",
+    "For Flie: hours recorded on a company's own construction of fixed assets would matter to its accountant; no product rule.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "a40baf9e18aec261afbde274713358c70aeeb5165c47df4e9e36d0e1964a439f",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: arts. 3 and 21 of the Act of 12 May 2024 (Income Tax Code art. 68) were read; withholding tax not paid over stays out of the investment-deduction base for assets created from 1 January 2025, which concerns a company that builds its own assets with exempted wages."
+  }
+}

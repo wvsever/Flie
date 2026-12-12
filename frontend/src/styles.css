@@ -349,6 +349,9 @@ main:focus {
 
 .page {
   display: grid;
+  /* One column that never grows past the screen. An automatic column takes the widest content's
+     minimum, and a select's minimum is its longest option, which widened pages on phones. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   max-width: 44rem;
   margin: 0 auto;
@@ -357,6 +360,7 @@ main:focus {
 
 .col {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   align-content: start;
   min-width: 0;
@@ -514,6 +518,7 @@ main:focus {
 
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 

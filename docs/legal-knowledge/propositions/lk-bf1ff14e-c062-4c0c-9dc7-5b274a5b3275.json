@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-bf1ff14e-c062-4c0c-9dc7-5b274a5b3275",
+  "kind": "definition",
+  "title": "Peppol BIS Billing 3.0 (not law): invoice type codes are a subset of UNTDID 1001, including 380 commercial invoice, 386 prepayment invoice and the construction codes 875 partial construction invoice, 876 partial final construction invoice and 877 final construction invoice; all can be processed as 380, credit notes (381, 396, 81, 83, 532) as 381; 326, 384 and 389 are limited to German (384 also Slovak) parties",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0a4926765eb50aeccb157b6b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "all invoice types valid in this profile can be processed as a commercial invoice (380) and all credit note types as Commercial credit note (381)."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-38f4c37dba6605c5e3d318d8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "875\nPartial construction invoice\nPartial invoice in the context of a specific construction project."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-38f4c37dba6605c5e3d318d8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "876\nPartial final construction invoice\nInvoice concluding all previous partial construction invoices of a completed partial rendered service in the context of a specific construction project."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-38f4c37dba6605c5e3d318d8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "877\nFinal construction invoice\nInvoice concluding all previous partial invoices and partial final construction invoices in the context of a specific construction project."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-0836480bfc45f6590b8391bb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "386\nPrepayment invoice\nAn invoice to pay amounts for goods and services in advance; these amounts will be subtracted from the final invoice."
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-6f1ae4e184e32e1690263922",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "not($profile = ('01','02')) or (some $code in tokenize('71 80 82 84 102 218 219 326 331 380 382 383 384 386 388 393 395 553 575 623 780 817 870 875 876 877', '\\s') satisfies normalize-space(text()) = $code)"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-6f1ae4e184e32e1690263922",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "not($profile = ('01','02')) or (some $code in tokenize('381 396 81 83 532', '\\s') satisfies normalize-space(text()) = $code)"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b98bbea7c51f80e57efaae50",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[PEPPOL-EN16931-P0112]-Invoice type codes 326 and 389 are only allowed when both buyer and seller are German organizations. Invoice type code 384 is only allowed when both buyer and seller are German organizations or both are Slovak organizations."
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ae688854793488c11436beb6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "875 (Partial construction invoice), 876 (Partial final construction invoice), 877 (Final construction invoice)."
+    }
+  ],
+  "actor": {
+    "text": "Seller choosing the invoice or credit note type code in a Peppol BIS Billing 3.0 document (profiles 01 and 02).",
+    "evidenceIds": ["e6"]
+  },
+  "action": {
+    "text": "Use an invoice type code from the listed subset (for example 380, 386, 875, 876, 877) and a credit note type code from 381, 396, 81, 83 or 532; receivers may process every invoice type as 380 and every credit note type as 381.",
+    "evidenceIds": ["e6", "e7", "e1", "e2", "e3", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "The German national rule DE-R-017 lists 875, 876 and 877 among the recommended codes for German parties.",
+      "evidenceIds": ["e9"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Codes 326 (partial invoice) and 389 (self-billed) only between German organisations; 384 (corrected invoice) only between German or between Slovak organisations.",
+      "evidenceIds": ["e8"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-bf571df94abdbd878e0b12b2bebca4c3.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-3c37fff0eedea319c2092e0e078245f1 and rq-24673657938076960505361bb4a1b08b and the context code-list table are also cited.",
+    "Using a construction code does not change Belgian VAT rules on progress or final invoices (royal decree no. 1, art. 5, § 1, 11°: reference to earlier documents, recorded in REG-019a5498). Since receivers may treat 875-877 as 380, the reference to earlier invoices must still be filled where the law requires it.",
+    "For Flie: progress invoices for a construction project could use 875, a closing invoice 877, and an advance 386; the choice is the company's.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "ae8142ad78de9894bbb0651f8cbecee8102aaee713dadd7d891cad6a03f5ac39",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the invoice type code table and rules P0100, P0101, P0112 and DE-R-017 of Peppol BIS Billing 3.0.22 support the codes, including the construction codes 875 to 877. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
+}

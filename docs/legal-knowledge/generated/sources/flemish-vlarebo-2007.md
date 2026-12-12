@@ -17,6 +17,7 @@ Explicit source-ID mentions in regulatory register: [REG-1cc2f949-a294-424f-92f2
 
 Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
 
+- Future Codex versions (ToekomstigeArtikelVersies) follow the current ones; a start of 2900-01-01 is the publisher's placeholder for a date still to be set by the government or minister.
 - Codex version IDs/dates are publisher metadata; date conditions and linked annexes are not interpreted.
 
 | Passage | Article context | Paragraph context | Heading / kind | Original locator |
@@ -651,3 +652,12 @@ Navigation only. Article and paragraph labels are mechanical candidates, not ver
 | <a id="p-ce427f07557b031792203344"></a>p-ce427f07557b031792203344 | Unnumbered Codex item; version 1540451 (2019-04-01T00:00:00 to ?) |  | text-range | JSON /Inhoud/ArtikelVersies/331/ArtikelVersie/Tekst block 41 — JSON /Inhoud/ArtikelVersies/331/ArtikelVersie/Tekst block 60 |
 | <a id="p-241032ecd55b56e1cd20f96f"></a>p-241032ecd55b56e1cd20f96f | Unnumbered Codex item; version 1540451 (2019-04-01T00:00:00 to ?) |  | text-range | JSON /Inhoud/ArtikelVersies/331/ArtikelVersie/Tekst block 61 — JSON /Inhoud/ArtikelVersies/331/ArtikelVersie/Tekst block 80 |
 | <a id="p-3cd2049d10a34e66593de49b"></a>p-3cd2049d10a34e66593de49b | Unnumbered Codex item; version 1540451 (2019-04-01T00:00:00 to ?) |  | text-range | JSON /Inhoud/ArtikelVersies/331/ArtikelVersie/Tekst block 81 — JSON /Inhoud/ArtikelVersies/331/ArtikelVersie/Tekst block 96 |
+| <a id="p-7c728a530bf1d49eef8e78a9"></a>p-7c728a530bf1d49eef8e78a9 | Art. 62; version 1553778 (2026-12-06T00:00:00 to ?) |  | codex-article-version | JSON /Inhoud/ToekomstigeArtikelVersies/0/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/0/Tekst block 7 |
+| <a id="p-045fe57661a60ca50b4c3485"></a>p-045fe57661a60ca50b4c3485 | Art. 135; version 1553779 (2026-12-06T00:00:00 to ?) |  | codex-article-version | JSON /Inhoud/ToekomstigeArtikelVersies/1/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/1/Tekst block 3 |
+| <a id="p-e41b3aeca2665c86f0063618"></a>p-e41b3aeca2665c86f0063618 | Art. 137; version 1553780 (2026-12-06T00:00:00 to ?) |  | codex-article-version | JSON /Inhoud/ToekomstigeArtikelVersies/2/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/2/Tekst block 3 |
+| <a id="p-529dfc6fc5716972f44ea88e"></a>p-529dfc6fc5716972f44ea88e | Art. 140; version 1553781 (2026-12-06T00:00:00 to ?) |  | codex-article-version | JSON /Inhoud/ToekomstigeArtikelVersies/3/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/3/Tekst block 3 |
+| <a id="p-75af1c5c13def7fb2fd219d2"></a>p-75af1c5c13def7fb2fd219d2 | Art. 155; version 1553782 (2026-12-06T00:00:00 to ?) |  | codex-article-version | JSON /Inhoud/ToekomstigeArtikelVersies/4/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/4/Tekst block 2 |
+| <a id="p-68c032014a9a49031703c04c"></a>p-68c032014a9a49031703c04c | Art. 157/1; version 1553783 (2026-12-06T00:00:00 to ?) |  | codex-article-version | JSON /Inhoud/ToekomstigeArtikelVersies/5/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/5/Tekst block 5 |
+| <a id="p-2af85cd190e3f6b0c045a78d"></a>p-2af85cd190e3f6b0c045a78d | Art. 157/2; version 1553784 (2026-12-06T00:00:00 to ?) |  | codex-article-version | JSON /Inhoud/ToekomstigeArtikelVersies/6/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/6/Tekst block 3 |
+| <a id="p-09747c0604f598c2358fe659"></a>p-09747c0604f598c2358fe659 | Art. 211; version 1553785 (2026-12-06T00:00:00 to ?) |  | codex-article-version | JSON /Inhoud/ToekomstigeArtikelVersies/7/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/7/Tekst block 2 |
+| <a id="p-415691e1b0145691d7336cde"></a>p-415691e1b0145691d7336cde | Art. 212; version 1553786 (2026-12-06T00:00:00 to ?) |  | codex-article-version | JSON /Inhoud/ToekomstigeArtikelVersies/8/Tekst block 1 — JSON /Inhoud/ToekomstigeArtikelVersies/8/Tekst block 7 |

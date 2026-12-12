@@ -2,234 +2,209 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-c0da8d91e53eecd9b02ecfaf`
+Batch identity: `rb-55ca1a2bb8d9ecfc846655be`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-## rq-2299672f85cf8425021da08c8aef8f70
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
-- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
+## rq-f10d76934de47d81aea5f02bfb0c5093
+
+- Source: [joint-committees-royal-decree-1978-07-05](../generated/sources/joint-committees-royal-decree-1978-07-05.md)
+- Archived SHA-256: `5b27be55f2d34422023e2d82530df27ae19848c3276e13a3df193d235f13641a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 45
-
-Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
+- Passages: 4; candidate signals: 5
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-120f489bdeb1e37b8fc8a222`
-- `p-78fd528f80ce1d5b31667e46`
-- `p-f95041b4bbecaeecf851181f`
-- `p-78cf807b12ae9e723ade648c`
-- `p-e3f4bcc572918ba9f82f6900`
-- `p-8b1cca36901f74757164611e`
-- `p-aae824452949aaeec6ecaabd`
-- `p-005202eb9e2657ac24c6fa4b`
-- `p-3a4ee5e43443bec7bfe7b9e6`
-- `p-dde3de913814a60e32dc29c9`
-- `p-f11d0fd032623ccd3c642808`
-- `p-1e04cf8be18bef98e72b7f47`
-- `p-d1abfe09d3a4af2fab94860d`
-- `p-0e8b0163b22a036a61d42bfe`
-- `p-82ea0b16dba12b98b051cb82`
-- `p-5b95021fc584b1fb16826969`
-- `p-1506f3f2f41a4feb48356fb3`
-- `p-a3072da62238f5d93ba0d415`
-- `p-b75ba64123f15e0dc5f9bb08`
-- `p-50d000f0ffc96f7fac247bd5`
+- `p-1a210aa2abe5c51bc357dee0`
+- `p-64d886f52bb30a8074e1d8a5`
+- `p-7ff9f68555b0c56ba9b7fc67`
+- `p-cfcb18e556d3b82a5da9efbf`
 
-## rq-23862da16ce23ae2905b07554c5b80e3
+## rq-759204a4789dbdd9c30b27da9c16311d
 
-- Source: [gas-safety-royal-decree-1971](../generated/sources/gas-safety-royal-decree-1971.md)
-- Archived SHA-256: `7bb802df263082c7985b203fd58e81c28b78907ad3a05d40f6d1999dcd91120d`
+- Source: [joint-subcommittees-royal-decree-1985-03-13](../generated/sources/joint-subcommittees-royal-decree-1985-03-13.md)
+- Archived SHA-256: `49e9e34c1cb87be19d4053b673a01cad7703de2b5b7902f694c2afd755442bfa`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 30
-
-Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
+- Passages: 4; candidate signals: 8
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-9d69532d897f55981025ccdb`
-- `p-a77e0b7c389212e7cf1885ec`
-- `p-1d2233b59afc82839217c048`
-- `p-5edfba3f0b1517cd7b577b0a`
-- `p-3e15001d067ccb05c968fad2`
-- `p-87af055f6b07505e1a3abc03`
-- `p-fca9651d7519e620b8d23205`
-- `p-8b8ad8138b4e495503e01508`
-- `p-58f98c7ceb662941c85b4f8e`
-- `p-36c018bbefa6feca598cb4a6`
-- `p-de713b4357602c7c66d95fcf`
-- `p-90d236ce14bd85bd84629bc0`
-- `p-2483df021192f6f5ec437385`
-- `p-a213dd3728c9ac3a9b43da44`
+- `p-2327a7a3c7d0038eac9ca1f1`
+- `p-8965a4b8e62645e9a98440ca`
+- `p-6ed01121a9eb340ab3b83468`
+- `p-5e291e932b6dd5fbb5179260`
 
-## rq-8854f16543b7c8fec40a8d3418e3dbdd
+## rq-df157c5cafebf3a8317995c298221c72
 
-- Source: [ghent-lez-price-regulation-2025-12-17](../generated/sources/ghent-lez-price-regulation-2025-12-17.md)
-- Archived SHA-256: `c45b921a08cddf71bff5a2aa0b5d7c4575a049d67650cb858887b823c10cfe2a`
+- Source: [labour-act-1971](../generated/sources/labour-act-1971.md)
+- Archived SHA-256: `d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 7
-
-Topic hints: REG-a369e077-a654-4e3f-b307-d2831aaaa87f.
+- Passages: 20; candidate signals: 26
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-277c3e4ec3dd551f8d059b58`
-- `p-d86e2155567e28ac703e97e2`
-- `p-3336bf12d6708f70779b5713`
-- `p-cc6d8401fffea3a3e8403ecf`
-- `p-ad8fdc20788c08cbbaef6367`
+- `p-4a567d99d653ffd71646fd5b`
+- `p-49fa5a726db7296a8e9e8175`
+- `p-9750a6422e6c01288594319b`
+- `p-49d2c55b00b7b22d26329226`
+- `p-53488fb97c44ec986dabbc3b`
+- `p-29ef78eef8252f46b3edde87`
+- `p-da84d9a4abf30d18d7ad2a71`
+- `p-acccf52ffe4885341e123dc1`
+- `p-626d808980b2b76dd667d38b`
+- `p-5902472b397e218566836e43`
+- `p-78061031b662ab4677c1253c`
+- `p-e8bf93b0d12c17b860d261b7`
+- `p-c62f72c79dc28680c1e51f52`
+- `p-65c485e814289e2bfdea58c7`
+- `p-09db5cdadd125c259465466a`
+- `p-dd3a64de64dbd7a7f1c84725`
+- `p-de1a8164b8024812ccc65f55`
+- `p-5b4383735ceb2220dd60863b`
+- `p-fee552451d211ac92e752561`
+- `p-0fe9a535654c563261a0b008`
 
-## rq-6f8e1e4f5591c9161782e96a19139ddf
+## rq-ce9f491687628e8d7dd80535a6db6fad
 
-- Source: [national-register-act-1983](../generated/sources/national-register-act-1983.md)
-- Archived SHA-256: `876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa`
+- Source: [labour-act-1971](../generated/sources/labour-act-1971.md)
+- Archived SHA-256: `d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 82
-
-Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
+- Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-52f1f8fc4ff02af5c647ee61`
-- `p-227d6bb58d6d20f187d1817c`
-- `p-9ed38778ff66b89c11200ffc`
-- `p-3109142a3a04c0cd78627841`
-- `p-f8a4fe869f5e3ea81905620a`
-- `p-dda0818effcc4db74f98263e`
-- `p-bcbe3bad8953a363be502f44`
-- `p-d7b5c6602e47833e44800cee`
-- `p-364baf1bda95b33a450cb9f3`
-- `p-41a4b9d26c084b5e4c38f865`
-- `p-436e79c4c146aa770bf01d32`
-- `p-a81cb54316900c8187af69f9`
-- `p-82254d01597b7b72bd945013`
-- `p-f7abdda0a01e8590ba4d95d9`
-- `p-8203a9d727b8732655c06688`
-- `p-ed894a002a53462446ca02c9`
-- `p-941ec1f47b1e649351559737`
-- `p-8200ecbf54e386a0e95771fe`
-- `p-d1ae896c7a5dd45c283148fa`
-- `p-2bea69a8507c0c88b56fc73d`
+- `p-de86a0e7d2fcaf2061bddbec`
+- `p-0caa5459f5b3309f7532f80d`
+- `p-859cd72a5332ddaf32c69d31`
+- `p-dc7862084523992b76d447dc`
+- `p-1c1aa5f9cdfd7bbb7db4ce61`
+- `p-5d0a561bb84f5e46f9d4566b`
+- `p-732901de47fb9a9845ea42ae`
+- `p-89d4f0389f29a19cc1a11f78`
+- `p-9f7469cc6cb38d950e3de93f`
+- `p-9ff48c2827cfa21a54d20e86`
+- `p-5b67f18852dfb00ca8b013dd`
+- `p-c41018141022578d322ead46`
+- `p-cb2041321b97f068b281ac6e`
+- `p-a78e32927b256e29166ba5f4`
+- `p-a6e78a280b8b4f7b594cffef`
+- `p-30572a674f52503287340477`
+- `p-486dd6ab912ed2a5e57e6811`
+- `p-9489352f5707f2246a382bf7`
+- `p-1e130b79a7a83599013f3b5a`
+- `p-795b506a007f075e003e403d`
 
-## rq-e90fe510e9d9a4492ac5e61cbfb7f622
+## rq-482f5d4914c2bd4f45726a2a1e22fbb2
 
-- Source: [national-register-act-1983](../generated/sources/national-register-act-1983.md)
-- Archived SHA-256: `876f6ccc8af19e80eda1c6d06bfe1189bee9fede3be6d2159dacbf36385879aa`
+- Source: [labour-act-1971](../generated/sources/labour-act-1971.md)
+- Archived SHA-256: `d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 5
-
-Topic hints: REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd.
+- Passages: 20; candidate signals: 41
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-07adfb0cbc8ecdb541d2301d`
-- `p-002d0511596aa1b6b006c170`
+- `p-bc84b747fc77c93d041603fe`
+- `p-aed6f064a130d2550d5d5ae8`
+- `p-e680b244339027f674172ea0`
+- `p-46e096d631cc5f1c5a58fbb5`
+- `p-a588de5e5dd15054a87adbce`
+- `p-d9190caa9eae66e3b8b1bee8`
+- `p-556855eba5bccfe33a59db75`
+- `p-cfefbe4c84cc587e828a584e`
+- `p-203d21970c6b22301ebedd20`
+- `p-6a2b66894f96f54910a726e9`
+- `p-3b0e14f2a77104df2593620e`
+- `p-fef20dec84c804978e1f5308`
+- `p-4d8d2dd7b7f08360e2fab129`
+- `p-56ef7561d29a4a536fc882e5`
+- `p-01d72f19ef5dc42781efb2d5`
+- `p-eae23364cd1a91315848ad16`
+- `p-c4c876eccc388ce23a582207`
+- `p-d2c35cf8404657f0265ab4b9`
+- `p-cc3fbdf7e7ab32e7bded26c0`
+- `p-14c0d9746ea2d2b1dc0542da`
 
-## rq-db55a3128572d8dc77957cdf3948dbde
+## rq-1d5df6b9c9bfcbd5e8779d0af869d507
 
-- Source: [ores-gas-connection-regulation-2014](../generated/sources/ores-gas-connection-regulation-2014.md)
-- Archived SHA-256: `6dceb5d87eb5e1a57986a80ae5d7bdd26891434d61b58eb199d0bd858edd557b`
-- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
-- Passages: 5; candidate signals: 6
-
-Topic hints: REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-dd66060e7b8de78a6274b179`
-- `p-682bc5b0c9a804e7902e3e51`
-- `p-5eb0c6403010cf4fe4a17475`
-- `p-f43d01376d94eb182f431c36`
-- `p-694052d3f507798eba390fb3`
-
-## rq-a6283c148e637e42f346527e594ab8ef
-
-- Source: [pc124-agency-work-binding-2015-10-26](../generated/sources/pc124-agency-work-binding-2015-10-26.md)
-- Archived SHA-256: `3489cac67ed7e17fd3bbfd997a5a94ed6d71d92159806ccf90c5fbc0829d025a`
+- Source: [labour-act-1971](../generated/sources/labour-act-1971.md)
+- Archived SHA-256: `d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 11
-
-Topic hints: REG-f8914123-76ae-408a-ad42-755998d8c635.
+- Passages: 9; candidate signals: 13
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-63336353d48f250131c92cca`
-- `p-e699a9bfa05b207e91682a74`
-- `p-df21f1cf70ab7f9226add393`
-- `p-eddb7dfe007bab49258fe4d4`
-- `p-885245650cdeb31b65484f99`
-- `p-f22077f6985fe543f1326528`
-- `p-8948372cbdd1714f4734e43e`
-- `p-8f31fbdc11c6f97d4e641d8a`
-- `p-2eddfc6f108e84c0434cd3f5`
-- `p-f5954f81477001ba9dd045d4`
+- `p-e883bc37d9fc53c9228f5d00`
+- `p-ff44c5735fdd08a798959557`
+- `p-b50971050216b5c0858cde9e`
+- `p-522c3e2655948b46077fdd6b`
+- `p-84e3bd57253653bb3ab68372`
+- `p-47240130bc211c9e9654880e`
+- `p-9e292b1a9f52109d9f35549e`
+- `p-f716fe177b57b6da229669f2`
+- `p-be9ca3d85e5bfe313c317e59`
 
-## rq-7bc9cf5409491e3a65b59139d5199402
+## rq-1dab0053211e2578891ed687eeec1401
 
-- Source: [pc124-conditions-cao-2011-binding-2012-09-20-a](../generated/sources/pc124-conditions-cao-2011-binding-2012-09-20-a.md)
-- Archived SHA-256: `63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24`
+- Source: [limosa-royal-decree-2007-03-20](../generated/sources/limosa-royal-decree-2007-03-20.md)
+- Archived SHA-256: `583ce7a2125a0384511ed572bd613f0f961b693b842edb75f3df394b619c9caa`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 30
-
-Topic hints: REG-f8914123-76ae-408a-ad42-755998d8c635.
+- Passages: 17; candidate signals: 32
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d48b0ff3e2349efc67b77c9a`
-- `p-f570259461c14d93bcf677e9`
-- `p-801aaba49d1d31ea97643de5`
-- `p-a2740c39a6fd8e047bba761b`
-- `p-b0568dcc185d4c86a3d400bb`
-- `p-9bf0845b30ceb160c39d9220`
-- `p-e28030bc32444f3c75cea52a`
-- `p-7208015949fd6abbad10d3d6`
-- `p-57a3981b8a3fa0ab127feb5b`
-- `p-176325024dd1390703c07732`
-- `p-0da39344a29de0f7ba4b84e5`
-- `p-5a4c6686859b3277ec313438`
-- `p-d42f739d805879027d05de2a`
-- `p-db2ffcd567559c7af30d92b1`
-- `p-414354f98a09699c78d9c0b5`
-- `p-3bf616e3bddf2bc95d306af7`
-- `p-90c779544b3dee3c80f784c6`
-- `p-f2508cdd54ddf66605b8e6a5`
-- `p-3fe03841ddcede5f989af9e3`
-- `p-a767ecdbd12bc9b418962c83`
+- `p-d2535897c9c04dde9c4b3280`
+- `p-15e0a93c2735a945a8df770a`
+- `p-21961193017d453e27abae81`
+- `p-33a20ccffeca2ab946a4ff73`
+- `p-3ce913fdb589965d704d949f`
+- `p-f17a6adfa887a3bc73625a64`
+- `p-c774539dfdc38d6fb8efb672`
+- `p-93a16bef2647f78f880e1c1b`
+- `p-cc76e9ff358ad7a842bb5fb3`
+- `p-e8d59d5776f7ae5a0ed74da0`
+- `p-a586049302fe52c81436b91d`
+- `p-deb3343e0bfa15f26c86c1d4`
+- `p-4da786a5027e916a0f7d9fb8`
+- `p-0108df35d890517257c9833b`
+- `p-05f43cefe037edfcc55114da`
+- `p-6c6ba673e4983c8e6296bbea`
+- `p-d2bf3105e1e480993f7c513b`
 
-## rq-3206fe7c4dfec257ebdc9930beff2138
+## rq-7e2ee4c02b59ecb074d4bf84a2cd2736
 
-- Source: [pc124-conditions-cao-2011-binding-2012-09-20-a](../generated/sources/pc124-conditions-cao-2011-binding-2012-09-20-a.md)
-- Archived SHA-256: `63bc29bc8b5cfdb44a47a3eb307779ad1e0b002791d21ba3c1b490d3dc088d24`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 5; candidate signals: 8
-
-Topic hints: REG-f8914123-76ae-408a-ad42-755998d8c635.
+- Source: [limosa-rsz-instructions-belgian-client](../generated/sources/limosa-rsz-instructions-belgian-client.md)
+- Archived SHA-256: `5e1cea596228cfe51a56cdc8a5759f00ac388fade61b5a1c565c6a8a9f997ceb`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-be043455fcbd2833cd980f64`
-- `p-99259751474a5a78caf73956`
-- `p-678ef1314d89a07e1761b99f`
-- `p-9c80802500f02a3c75c49c3c`
-- `p-68550cecf3f2c69f0b4e8c77`
+- `p-3aea0e8899ea904cc43f0012`
+- `p-dc3c41365cc30e0ee1586472`
 
-## rq-57eb0d5f721893b4e19a83d1d9d102f8
+## rq-21e9629de4ad3978df30771ba3ff1dd6
 
-- Source: [pc124-economic-unemployment-royal-decree-2010](../generated/sources/pc124-economic-unemployment-royal-decree-2010.md)
-- Archived SHA-256: `81b58ca72bb6b9c3ca300996c5d42fa57f08fb63ecb7946c4c2230d8ae4643c8`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 9
-
-Topic hints: REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd.
+- Source: [limosa-rsz-instructions-declaration](../generated/sources/limosa-rsz-instructions-declaration.md)
+- Archived SHA-256: `95888824695cf2f53e2ef1ea8bd986e9d99976d189d19d0f14c5fad89d13c63e`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-930efdebe82a3efa07d66f7a`
-- `p-9caaef7af09dd9cb99d5bb2b`
-- `p-7a3402840c7199f4b1e01110`
-- `p-68f45fba816c17bac0bfe17e`
-- `p-4acfbb25dc46a4c863219571`
-- `p-3598becaf51159b90410ff08`
+- `p-96bd871026f0d34c6b516d57`
+- `p-13d70c374b595009ea866629`
+
+## rq-50d4c87c0c22f94ff9e31b9b7145168a
+
+- Source: [limosa-rsz-instructions-exceptions](../generated/sources/limosa-rsz-instructions-exceptions.md)
+- Archived SHA-256: `607ce0ef0bcf0cf67bdf30f3fe0d8d6261da949b18108027ad737e72209f5e7d`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 2
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-9ffad6253e8e88ad681a3d1b`
+- `p-74dbf14181f97dee915c0d16`

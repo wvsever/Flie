@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-4d9c0391-97ac-45d9-a0ed-932d2a000c44",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): an invoice must carry a buyer reference ('Your ref') or a purchase order reference (PEPPOL-EN16931-R003, fatal); a reference the customer gave must be used in the right element; an invoiced object (e.g. a meter or vehicle) may be identified with document type 130, at most one per line",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-15bb4e8befbcf629342d2a2b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "An invoice shall have either the buyer reference or the order reference"
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-15bb4e8befbcf629342d2a2b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "If neither buyer reference nor a reference to an order is supplied by the customer, the name of the person ordering or appointed for the customer can be supplied in buyer reference if known by the supplier.\nWhen reference is provided by the customer, the correct element shall contain the provided reference."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-b98bbea7c51f80e57efaae50",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[PEPPOL-EN16931-R003]-A buyer reference or purchase order reference MUST be provided."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4a76704772b658bf53a8bf22",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A buyer reference or purchase order reference shall be provided."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-d5bb915c3eee479b3b324609",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The customer will issue an order with a unique order number. This unique purchase order number should be supplied as the order reference on the invoice."
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-9311e41a50d148920e596539",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The invoiced object identifier is the identifier for an object on which the invoice is based, given by the Seller. Examples may be a subscription number, telephone number, meter point, vehicle, person etc., as applicable."
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-9311e41a50d148920e596539",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The invoiced object reference is provided by using the element cac:AdditionalDocumentReference with the document type code = 130"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-a7b4a1a30eaa24afb4b8e4ed",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The invoiced object identifier scheme shall be from UN/CEFACT code list 1153, D.16B"
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-189ab52c630f4cb09dd34918",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[PEPPOL-EN16931-R100]-Only one invoiced object is allowed pr line"
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-189ab52c630f4cb09dd34918",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "[PEPPOL-EN16931-R080]-Only one project reference is allowed on document level"
+    }
+  ],
+  "actor": {
+    "text": "Seller issuing a Peppol BIS Billing 3.0 invoice.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Include the buyer reference or the purchase order reference, using the reference the customer supplied in the matching element; without one, the name of the person who ordered may be given as buyer reference.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "An invoiced object identifier given by the seller uses an additional document reference with type code 130, a UNCL 1153 scheme where needed, and at most one per line.",
+      "evidenceIds": ["e6", "e7", "e8", "e9"]
+    },
+    {
+      "text": "At most one project reference at document level (rule stated for credit notes).",
+      "evidenceIds": ["e10"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-d93148dbf4fbba63885d28e17a2c3088.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-3c37fff0eedea319c2092e0e078245f1, rq-24673657938076960505361bb4a1b08b and rq-bf571df94abdbd878e0b12b2bebca4c3 are also cited.",
+    "For Flie: a work order or project can store the client's order number or 'your reference' so that the invoice can fill it; if the office has neither, the invoice would fail Peppol validation.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "ab8d7945a0c01fe216faebc84ef4c0db0a4131db31baf548a78ef49ca7763f34",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the reference sections and rules R003, R080 and R100 of Peppol BIS Billing 3.0.22 support the buyer or order reference and the invoiced object rules. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
+}

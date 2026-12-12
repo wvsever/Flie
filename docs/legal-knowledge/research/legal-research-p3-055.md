@@ -2,256 +2,295 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-bd1b42b675425dee84273b3e`
+Batch identity: `rb-ecec216479a15e2530e47b68`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Site safety, basic safety training, coordination, accidents and asbestos at work.
 
-## rq-b8a7793d3c272b43760622fd06de1d57
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [crossroads-bank-act-1990](../generated/sources/crossroads-bank-act-1990.md)
-- Archived SHA-256: `1455511700a7970f48596cac48cc82b9cdd816289dacb924184e63fc37b6b253`
+## rq-4c34d278baee32263a74cbfa07e6aa74
+
+- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
+- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 35
+- Passages: 20; candidate signals: 30
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-988da7a3a37574623fdc1ab2`
-- `p-ca6312cd9771bc9671ce8ed3`
-- `p-070157699053dc76086b2837`
-- `p-8d959de894e9daaaea152b5a`
-- `p-5b9b235ce7ecc3c3c6cf909b`
-- `p-747e52f63d8266a8f625689b`
-- `p-9f71aad4e5a8cf2651cb4d64`
-- `p-61579db4acd6e6b57f049c52`
-- `p-bba4f11efa27601b82672739`
-- `p-76538a28ea27b9f540d8f374`
-- `p-c5b1e960d611834c91f24f0c`
-- `p-f852d9d7dd557e8e1195e152`
-- `p-e5d7d79afd1db3e564a68e54`
-- `p-fad4acb94648015bc93a4670`
-- `p-b0509984d0868ddc25145ccb`
-- `p-71e1ca23adf0f0b0b02c951f`
-- `p-f731f711049ae92ae44f3d29`
-- `p-6c2be0cafccd7c23d8d3de54`
-- `p-807d204e549ebe9a1bd64c9f`
-- `p-d6f3d29d49a43073ba6b146d`
+- `p-bd8952a61b39d0a9a69b3aa2`
+- `p-4b833a85d9909079572903ca`
+- `p-65ba9cf78de208b49daf81b6`
+- `p-7832e4ab324e27d99db48d1e`
+- `p-bde87da76e165325b1b7ac62`
+- `p-b30b87456fe7d63f300025b9`
+- `p-71f07e8ee5da76e2df7ad9bd`
+- `p-8088231354044027ef620ef3`
+- `p-2c2c3f7998ba2fb780926b7b`
+- `p-62c30803470e390b26a7785b`
+- `p-055abd0d5f9930a34842e20e`
+- `p-f2042ffa65ee825f04446a2e`
+- `p-96cfc7adaa206191eca9a7a3`
+- `p-255094571c99c7f6c8d25e10`
+- `p-d4f962010369aee679837a64`
+- `p-0934d4ca3e4225ecc96d77c0`
+- `p-a1e447dba3260d1b77f39340`
+- `p-67b0d41893e6f2b8d1e8e58b`
+- `p-d6bf3407f6b3563e162b3287`
+- `p-19d69d4f6919e3456a673d60`
 
-## rq-9c3effe3712c3aea9b05890c7dbab4ab
+## rq-c45fd23f6a906402448ad650b5c515df
 
-- Source: [cwape-gas-connection-regulation-2015-250m3](../generated/sources/cwape-gas-connection-regulation-2015-250m3.md)
-- Archived SHA-256: `4a7b8d7d4e260da25904ca7e248d8de6af519d766c81beabe4b772113127c32b`
-- Authority: TECHNICAL_SPEC; extraction: EXTRACTED
-- Passages: 5; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-27f88043a27e6f24f491be5e`
-- `p-5ce754adbc86e409f2eadabd`
-- `p-4d0c93c76cf12b5fdc54bb8a`
-- `p-69b6c227825ae11a7c2d0481`
-- `p-3c208382b045bcc819b7d6e7`
-
-## rq-a9eff47f89b0e00362b6b4afd3d23d4d
-
-- Source: [dimona-royal-decree-2002](../generated/sources/dimona-royal-decree-2002.md)
-- Archived SHA-256: `7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32`
+- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
+- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 87
+- Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d93ca141082d29ed0b6226da`
-- `p-7c570a8517829f409cf29556`
-- `p-f2dd700c303d2f16d5b26686`
-- `p-8c4e42c6a046347415171e2b`
-- `p-7a74a8b64ee6b3c6634498dc`
-- `p-c1c55af286f7a8dcd260bde3`
-- `p-877d8b7b91f529ec136909e7`
-- `p-54f1db756e22d6cabebb690c`
-- `p-32293333ff4e353386df3bd8`
-- `p-d2c80bb76d8701858e8d451f`
-- `p-637d76a352a16fd09b16a8c4`
-- `p-9da2fa795c9dced0061bb348`
-- `p-ab1b07d6d360e4e5b819fcb8`
-- `p-fb209e0e3006eae1a6e01b1e`
-- `p-cb5fed4974108b53302c68de`
-- `p-e2065431f26a0d48fc7dde59`
-- `p-d3c39f5d951b9639cf9a23fe`
-- `p-8c72551f8e1aff97d8e968c1`
-- `p-23ee406f7dfdf156c4475a1a`
-- `p-df488782640fee1bf1dbb84f`
+- `p-a5b0ce7d02f3b78ee947e8b7`
+- `p-a87f6e48182b0d70fb84687e`
+- `p-644fad4a3b0bb577afe95117`
+- `p-56dd293acd0efdd22b7529ae`
+- `p-6cd3d9f0567ace7562466753`
+- `p-6d73510e2459950b46ff1b30`
+- `p-81a004abce7feb5aca2d3c8d`
+- `p-b49083d6ebc67e1ddb6f6c5f`
+- `p-d3b004e1ab151490adc1c667`
+- `p-779f193527c02b276dc2b602`
+- `p-692737ce463eba701069fc8a`
+- `p-0dc46fa3b4f003fef2802e07`
+- `p-4748f5be96b782e1db471881`
+- `p-33473f7fa482f42920bdcbe0`
+- `p-fd27312152f83e440c7424aa`
+- `p-8c1d31203c99b5f9b2d28e56`
+- `p-8ae825204d1a7aa846ce0439`
+- `p-bc8310875522ef3bcea8481b`
+- `p-b8ea2f964374b7dad2e0b86b`
+- `p-4c4f195cb5b9b3c697127bad`
 
-## rq-419ae0cc11353716d20bedb5dcac9568
+## rq-3414a5c86a8a9f8262204f7a312b59fc
 
-- Source: [dimona-royal-decree-2002](../generated/sources/dimona-royal-decree-2002.md)
-- Archived SHA-256: `7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32`
+- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
+- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 10; candidate signals: 14
+- Passages: 20; candidate signals: 68
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6c1e111815a9cc647d72a4f7`
-- `p-e239e6e98f296aad5dfaad76`
-- `p-7744be163d22f8d3dce2fd99`
-- `p-e0bb6c7987a9c2e01262733d`
-- `p-37ba5816df1c4358de781aa8`
-- `p-ceebf788a16547c797f1671e`
-- `p-42f6d97c4543a8d4f272cd41`
-- `p-b62e0ae0b0787761aac143ad`
-- `p-c0041b05376932cb6988833a`
-- `p-e3eef171d6647f6b5f056d0e`
+- `p-e2ec9ad838dd4c69a257e8b2`
+- `p-7985bb57406b3351fcb0090e`
+- `p-ad174458d5a317071ed3249b`
+- `p-9feb1f7d8c1829c3f01998f1`
+- `p-b9632b9222accd2c8c46e34c`
+- `p-4088651546a9d9667f4643df`
+- `p-8aed54635b7f81528392c265`
+- `p-e8f95c7194d40eae7e49cb27`
+- `p-339778fe3192c901481f11f3`
+- `p-d8919dc1c0c81555db9cadb4`
+- `p-fd58771d2eff8f8c5d5849a5`
+- `p-47634b600e5998c07f35c260`
+- `p-759e811ed8ffedaf490a8bdf`
+- `p-bb4e7f7beed70527d71dfcf8`
+- `p-6263a1c24ffb720b4dcc4962`
+- `p-7539432177eda8ac7b5ef42b`
+- `p-31dc5e51323b004ac8ffea5e`
+- `p-b56017ffacfee893bed5746b`
+- `p-a6ad5b1a05a36a780ab74d84`
+- `p-0bd94333ce3284fcebfb48f2`
 
-## rq-c6f397314f497c48b55e82b0bdef9afa
+## rq-0e59ce3bbeffef54f218cb6bb38b538b
 
-- Source: [e-invoicing-act-2024-02-06](../generated/sources/e-invoicing-act-2024-02-06.md)
-- Archived SHA-256: `987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40`
+- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
+- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 8
+- Passages: 20; candidate signals: 50
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7e61555a40374f30c1c95611`
-- `p-28bd21a33330d9311024c8e6`
-- `p-6758c2981f3d704b99430445`
-- `p-ed3e26511ad1190c5c3b8317`
-- `p-cdb45f336a50b1ec11c7c9fe`
-- `p-e170a4554de73e6f41a2b130`
+- `p-36c57e24d53232c2e5a06e3f`
+- `p-bf0c3515befbaf1c2ba7af1f`
+- `p-1e77ab4128f3d83f938c894a`
+- `p-0373747d51a8a9d409566d1d`
+- `p-17e023384f688c0bcde3f409`
+- `p-a612aed0590a42a8c19ba4f5`
+- `p-9c0e9a50ba7e154d1a0df0e5`
+- `p-665a81faea33e9a971827e2f`
+- `p-af04955c32c5cc1055562f13`
+- `p-6a2a9a2fe3d055374500d2b0`
+- `p-721e5fba00af27b0f15368d4`
+- `p-472bd60e32a9d6ceb15202f3`
+- `p-3031e120f5b697bd58e632f6`
+- `p-df35c5beb1e92af5d96d9160`
+- `p-eec43a44e628fa8480a096d5`
+- `p-9980687cec1f2040c117d7ca`
+- `p-d69d4f9dff0449e2d535919f`
+- `p-caf16be21a8675f3b111cbbd`
+- `p-1b0805082c252349fa6f396e`
+- `p-e2ae8ef631628a7b1a0b7977`
 
-## rq-50a32dfb73a7152cb4b45c74c0c52f24
+## rq-0135c07199165425e65dfe0438ad9ebb
 
-- Source: [e-invoicing-public-procurement-royal-decree-2022](../generated/sources/e-invoicing-public-procurement-royal-decree-2022.md)
-- Archived SHA-256: `44f7b4c95b36e04dfb8f8abaeecb7bd8a7e39163b7e52399a49ebaf57060f338`
+- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
+- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 20
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c44242ae10c6fbec3eb9e0dd`
-- `p-b9c52176bf7a38c65868b57b`
-- `p-718bb590f1515bed62e45ee8`
-- `p-0c71a679d886f7a2caf3ea2a`
-- `p-ba965535245aab8f1d28ed83`
-- `p-e5fa7ac974d9e7eb28439c8d`
-- `p-dffeebdf42f130db84428352`
-- `p-d7e503c75f422d98a1da9b7a`
+- `p-3cde262b418c5fff2a2eac48`
+- `p-012f158ff2f50cbf10b6f666`
+- `p-e463b83dc54e997f4ef6c0fd`
+- `p-e9bec85bc898f2f67e733070`
+- `p-871e1f9ff9b41b90897ea000`
+- `p-4f8673f402699afedd00c433`
+- `p-fced7bcfe4a7605cdd0dec7f`
+- `p-bbc455f518a73c389dcce9b0`
+- `p-a7abdb092e3ba8fdb7d226ee`
+- `p-96558cd9ea6c3b5295872637`
+- `p-f2d666b9c4879a6429b7dbc2`
+- `p-4220c85cc386f564e30bd4a9`
+- `p-f022dcd12b61a7557fff0e68`
+- `p-323a5cc0eec3bc095af2f808`
+- `p-7c57104147c170d3d61bbc24`
+- `p-33ed8c72b4046a62f6dd7f6b`
+- `p-00768e36157140baf9e7f1e6`
+- `p-d02e46b10ed425ff37ece0f3`
+- `p-b7c0de5da9cb5d1c1c56b176`
+- `p-14d69b77ca0539da07f86173`
 
-## rq-0a2d78fc4e9009bea63af0b29422d6c4
+## rq-4ad50972379a1b21338e690b088efea5
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
+- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 22
+- Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-466a90d7cf102fce280c07e6`
-- `p-4a915e326abaf4b1bdf1c87d`
-- `p-7ddb09dd32da7b4135a9e1b6`
-- `p-f291c90ae4d789c6e45846ea`
-- `p-e40f6b7337a4e7cac9f3d4c8`
-- `p-1246903804dda840f748081a`
-- `p-22c9ecd01c2ea39d1489e4b6`
-- `p-2eec740b7fa8e61834e083ee`
-- `p-473c184562310199a0e887c6`
-- `p-d55e4edb58043ac80bb0ea72`
-- `p-803c5bacd34bdd4d77637cb3`
-- `p-7bad6c4b08400023a0c883d2`
-- `p-69001b62c4f8feead530ae61`
-- `p-f4948b96c064d5e9547c83e0`
-- `p-b21b8e99e3ac0589aa38cb5d`
-- `p-1037f602765dd7e2ed22c0c0`
-- `p-e1b8c9d8b759310f943ed5f1`
-- `p-e885abecba2b2728a8946efd`
-- `p-368cd6b43aa50a0fe7938a7d`
-- `p-4ffcc332f7f6c1ba0d303ecf`
+- `p-d99a27a4acba9f0a32c26d30`
+- `p-4f1e1daf8e64aefdd558d25f`
+- `p-239205aef275915e2edf2334`
+- `p-8240f2ddfa580b9545d9f6e8`
+- `p-8e5a07d94d7281be81d74abb`
+- `p-fd1aaa280cbb346bc9dcdd75`
+- `p-b5adb6cd46780f78f2a0bd40`
+- `p-4f0a0753587d12b8fa397e2d`
+- `p-f390c661ad82aabe92dc08a7`
+- `p-4df52d09b8c453d274afee49`
+- `p-5fe88c19e1578663092a0651`
+- `p-881c549c43934831b0a5159c`
+- `p-a8b59b5bc9d4a373098342c4`
+- `p-7b07b0022eb8d3aa97077cf8`
+- `p-acdf605ff686c40e030f86b3`
+- `p-93e0b564759025c5218bafca`
+- `p-adf73e9492408e118bb73fcb`
+- `p-60267084e562c3e2a29c67f8`
+- `p-b6c49241c4edcebdf3bb9d82`
+- `p-65f701d9b9cb30a504674285`
 
-## rq-1e7f8d1fb920ab9c69090ea8b5686221
+## rq-e7c55872eaa7590c26e40a6d25f6b5f6
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [welfare-act-1996](../generated/sources/welfare-act-1996.md)
+- Archived SHA-256: `8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 6; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bdeda8ed859e9761a81afa35`
-- `p-697e320eb77498d135352aae`
-- `p-c362944d4c289158e0e536d3`
-- `p-171f047b1f9c2714c4b37417`
-- `p-51b1f1d2ab439d3f26333d8f`
-- `p-49c4e59576f1234389180235`
-- `p-fb75ae0a1ae87a1178352c1f`
-- `p-78828abb04814085140a41b4`
-- `p-0bb4848a365e055a4c52992e`
-- `p-44b4af5729fd012ea576e576`
-- `p-73dc0eb0c3c36934fd2fe77e`
-- `p-cec699bb7856d19bbe18537e`
-- `p-5f40da68c8ed1487d792fb3f`
-- `p-5848c8690646c9db0780691e`
-- `p-c7561b4f77de06752ef45865`
-- `p-b995e7cf984e940625784fd0`
-- `p-0a3bb4fe2086baa122f64d78`
-- `p-71ffc6b223c1b3e38b2452b1`
-- `p-e03d12c7c612d0f2673dcf36`
-- `p-d0c897356297072d99b60cff`
+- `p-2b3a9bfcbfb79ab5210747ac`
+- `p-21ae815092a44b18272de5ed`
+- `p-6bcea3418e5f38dc5d54386b`
+- `p-388743e58a22f1bc8bcdb98f`
+- `p-517af451a2d327cf230f0f5b`
+- `p-58d47721646ab0a598ada710`
 
-## rq-e1c194eda9b9ffb923b01cec09e3dc7e
+## rq-9dfccd3b8f087efcf761c164463bbbde
 
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ec0beecab3687e2f0091569d`
-- `p-23c4c1cfe249e29ec5ba4c6c`
-- `p-77a631c1bbf704894ab52b32`
-- `p-a76a3245b8ea22b8eb6d4425`
-- `p-ec0931f8445ed9e2bab39d1f`
-- `p-acc230003846607a2881e1f2`
-- `p-d84305b2439418ec93b4dc42`
-- `p-bedf60a09521ca06e1536c0d`
-- `p-07b8aebcdba71ec439fd4b89`
-- `p-6fd4a3dfaee4f14f2871cc7e`
-- `p-c31a78092938324dcf3d924a`
-- `p-f33eeb4fb686186191cdc261`
-- `p-f5575bd10073bf8df696e216`
-- `p-485c4cbb67076e3040c9fe36`
-- `p-3b0a548682eafb13f94eabf7`
-- `p-65e9b81ff040b7d0ab397d32`
-- `p-1ada231796fcf681fec4509e`
-- `p-5d33552a099e645fe8b26a25`
-- `p-75524de5501afda2dd9243fe`
-- `p-50426c9564819ed69817eb99`
-
-## rq-2fa5eb209fd31d3b00f63efbe847f695
-
-- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
-- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
+- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e8d28746fb52050f62daceb8`
-- `p-9572d2a952a4d53a9a6d10f3`
-- `p-607a5655dc7a1ebbc18a11b0`
-- `p-145ef95011623015c834dec9`
-- `p-b0645006fa8153166bf66146`
-- `p-987e641a7b16917c25b8ad7c`
-- `p-78e8038082c359f0fb78a06c`
-- `p-92ec94a5b3010350ce168db8`
-- `p-7352c57f9392c1e3f38e9816`
-- `p-844125d42076ad15fd1d33f0`
-- `p-211961e1b71baa0bbb4b1f15`
-- `p-efc74991959e7971ef7bf809`
-- `p-b88a74317e2db19c34b64005`
-- `p-952086142c34479e5749d151`
-- `p-f20d9733c154cab6c4c668da`
-- `p-f5c1ae4bff28cf79b6bdbadb`
-- `p-e32ddbac653dceb4161c83e3`
-- `p-972095ce72507961cc50e9aa`
-- `p-97aa0ed7a5b62c1a8c7c7a7c`
-- `p-5b384687ecda8f324c320e6f`
+- `p-f9a305942204443a7b04b614`
+- `p-cbc6f02f8a09ab99d15008ed`
+- `p-f082c2c830c7157f699efe3a`
+- `p-f8b3ea494c8158182af6cc9f`
+- `p-2d3496b427bca3761f375b4a`
+- `p-92107e8ea107005cf4d7bd37`
+- `p-b3b9f136df462d4fef8c4329`
+- `p-60ce7264a3a47922d98919ca`
+- `p-77ad2ad3804cde0b46f52de1`
+- `p-b1b39d5835dc665cac665548`
+- `p-7ebd158f94646c9ee9cc8f9e`
+- `p-de28c2370711af408d3529d2`
+- `p-9eb83f751c11e1b570c47852`
+- `p-59a859db026e2dca89573c56`
+- `p-af768388142c5c06c76167f9`
+- `p-ae6cc7cc8fdbfebbc7e10284`
+- `p-73fca53bb6c16535e069e4d1`
+- `p-b633ec7e03c04c95dff39b17`
+- `p-463525574ffbdc6bd9a27a21`
+- `p-8a891316de3ce9004c0c3f98`
+
+## rq-a0ec896ef99b518c2344d1af209b4f41
+
+- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
+- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 20
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-07600d58b71b7565983dd22e`
+- `p-e1cc4dff08e6a9c0f6e26198`
+- `p-a3b0f5777861557a80a9f986`
+- `p-e79051408afab1984760fb4a`
+- `p-cb955061d8d18f814d7b607b`
+- `p-3f8bfcc11413dae32d0b5e79`
+- `p-f9bedd4383fc2962e1a03b57`
+- `p-acc0859674c2b7a517e4dc86`
+- `p-8cfec8d2c8e211673c74bfeb`
+- `p-84991c6d1d35857cf7b854f0`
+- `p-4fa47cd221838ab356e30547`
+- `p-32c8638a15f69c5ec7d300b4`
+- `p-ff747fa31bd0b6990cced5c5`
+- `p-2ae3dc8faa4750275e80802b`
+- `p-90a328315bd216bccc3507b2`
+- `p-bf380cdf62f7bf9962e3dc7b`
+- `p-ed012d4541713e1b4a275819`
+- `p-3b012df27001d53df81e9670`
+- `p-0fe45896b56ce12e88e184c3`
+- `p-103481bff60d93a8b9c8f03e`
+
+## rq-02082be0cd2c7646aa43048ceb8d381e
+
+- Source: [wellbeing-at-work-code-2017](../generated/sources/wellbeing-at-work-code-2017.md)
+- Archived SHA-256: `797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f414df1a62679d727005a1e6`
+- `p-ffa93175824fe9b4a85afa7a`
+- `p-7f99d1c657afdd7188749a86`
+- `p-f5834d3f94991706ea20fead`
+- `p-efd4ef785f8357ff5917602a`
+- `p-f936f9646e76d408f7ce3522`
+- `p-b6e27c31d7de8172fff880f0`
+- `p-3650c5c7baf2e08995995a55`
+- `p-e248b218c69d9193f3f643cd`
+- `p-9135026e71bc4e283d56cf70`
+- `p-dfc8555aee56cb4755bcb61f`
+- `p-c9e5e522dcd81164d8222709`
+- `p-45bc115c383afdd8d7f55a7b`
+- `p-90ce058814332ccea64011f1`
+- `p-3262d7e4c8a7747639e799ee`
+- `p-01ebd0ad1c5e04bdcd9c3b15`
+- `p-ad9a7094c2f1695d0a5d8a6c`
+- `p-e947027461a3fae95bffbae5`
+- `p-2a9c4ef80d82a5da288049e0`
+- `p-775c76ca384827fe1736e28b`

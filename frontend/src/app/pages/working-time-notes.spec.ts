@@ -108,6 +108,13 @@ describe('WorkingTimeNotes (BC22)', () => {
     expect(root.textContent).toContain(
       "the worker's voluntary written agreement, signed by worker",
     );
+    // Act of 6 April 1960, art. 5 (owner decision, 8 December 2026,
+    // D-470ba215-7ab8-42d4-859a-212bd28412c4): the notice and the work rules on site.
+    expect(root.textContent).toContain('de Minister tot wiens bevoegdheid de arbeid behoort');
+    expect(root.textContent).toContain('the social inspector of the district');
+    expect(root.textContent).toContain(
+      'An employer without work rules available at the place of the works cannot rely on these derogations',
+    );
   });
 
   it('says there is nothing to note for an ordinary week', async () => {
