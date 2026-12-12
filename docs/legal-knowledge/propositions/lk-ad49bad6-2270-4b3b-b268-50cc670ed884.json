@@ -45,6 +45,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Hoofdstuk 4 van dit besluit treedt in werking op 1 januari 2026."
+    },
+    {
+      "id": "e5",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-5d92e9d8e6bb36917069d1f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste lid, treedt artikel 11 in werking op de dag van de bekendmaking van dit besluit in het Belgisch Staatsblad."
+    },
+    {
+      "id": "e6",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-764c6c3b3c9ace797186c718",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Publicatie: 31 december 2025"
+    },
+    {
+      "id": "e7",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-1818cdd815e78e481c157441",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 4 van het koninklijk besluit van 8 juli 2025 tot wijziging van de koninklijke besluiten nrs. 1, 8 en 44 met betrekking tot de belasting over de toegevoegde waarde wat gestructureerde elektronische facturen betreft wordt opgeheven."
+    },
+    {
+      "id": "e8",
+      "sourceId": "e-invoicing-royal-decree-2025-07-08",
+      "sourceSha256": "d8232483ab8910f9db367b4cb71afe91f7149aea9b2edbe7af2101366a79b130",
+      "passageId": "p-71399a57e858cec7c46288aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit besluit treedt in werking op 1 januari 2026."
     }
   ],
   "actor": {
@@ -52,15 +92,15 @@
     "evidenceIds": ["e3"]
   },
   "action": {
-    "text": "The original explanatory report describes total-VAT rather than line-level rounding for conforming structured invoices; the archive marks article 4 repealed, so this is historical explanation. The current rule is royal decree no. 8, art. 1, fourth paragraph, added by the royal decree of 17 December 2025, art. 10: structured electronic invoices issued under VAT Code art. 53, § 2bis follow the rounding rules that form part of the standards referred to in art. 13ter of royal decree no. 1.",
-    "evidenceIds": ["e1", "e3"]
+    "text": "The original explanatory report describes total-VAT rather than line-level rounding for conforming structured invoices. Article 4 of the royal decree of 8 July 2025, which the report explains, never applied: article 11 of the royal decree of 17 December 2025 repealed it before the decree of 8 July 2025 entered into force on 1 January 2026, so the report is explanation of a provision that was never in force. The current rule is royal decree no. 8, art. 1, fourth paragraph, added by the royal decree of 17 December 2025, art. 10: structured electronic invoices issued under VAT Code art. 53, § 2bis follow the rounding rules that form part of the standards referred to in art. 13ter of royal decree no. 1.",
+    "evidenceIds": ["e1", "e7", "e8", "e3"]
   },
   "conditions": [],
   "exceptions": [],
   "timing": [
     {
-      "text": "Repeal marker states effect on 1 January 2026.",
-      "evidenceIds": ["e2"]
+      "text": "The repeal of article 4 by article 11 of the royal decree of 17 December 2025 enters into force on the day that decree is published in the Belgian Official Gazette (art. 33, second paragraph), which is 31 December 2025. The Justel annotation on article 4 gives 1 January 2026 instead; the decree's own text governs. Either date is no later than 1 January 2026, when the royal decree of 8 July 2025 enters into force, so article 4 never applied.",
+      "evidenceIds": ["e5", "e6", "e2", "e8"]
     },
     {
       "text": "Chapter 4 of the royal decree of 17 December 2025, which includes art. 10, enters into force on 1 January 2026.",
@@ -71,7 +111,8 @@
   "limitations": [
     "Archived explanatory report and amendment marker. The current rule is read from the amending royal decree of 17 December 2025 (vat-royal-decree-2025-12-17); a consolidated text of royal decree no. 8 is not archived. Rounding rules inside EN 16931 and Peppol BIS are not archived.",
     "Research proposition reviewed by Fable against the saved texts, not validated; no executable rule. Empty arrays do not establish absence of other conditions or exceptions.",
-    "LR5 improvement 2026-12-11: after review run-lr5-opus-p102-a, the 'verify' note was replaced by a pointer to the current rule (royal decree no. 8, art. 1, fourth paragraph, inserted by the royal decree of 17 December 2025, art. 10, from 1 January 2026) and the actor changed from 'Researcher' to the taxable person."
+    "LR5 improvement 2026-12-11: after review run-lr5-opus-p102-a, the 'verify' note was replaced by a pointer to the current rule (royal decree no. 8, art. 1, fourth paragraph, inserted by the royal decree of 17 December 2025, art. 10, from 1 January 2026) and the actor changed from 'Researcher' to the taxable person.",
+    "Remote factory improvement 2026-12-12 (session claude-p1-002-pilot): after reviews run-lr5-opus-r82-a and -b, the repeal date now follows art. 33, second paragraph, of the royal decree of 17 December 2025 (publication day, 31 December 2025) instead of the Justel annotation (1 January 2026), and article 4 is described as never having applied. The difference between the two dates changes no behaviour, because both precede or coincide with the decree's commencement; it is recorded here and in lk-d7e5b888 as documentation only."
   ],
   "review": null
 }
