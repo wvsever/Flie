@@ -14,6 +14,7 @@ import { I18n } from '../i18n/i18n.service';
 import type { AbsenceCategory } from '../shared/absences';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import type { CalendarEntry } from '../shared/calendar';
+import { replacedHolidayDates } from '../shared/replacement-days';
 import { localToday, mondayOf, shiftDays } from '../shared/today';
 import {
   catchUpLedger,
@@ -66,7 +67,7 @@ const PLAN_SPAN = 62;
               <div class="row-main">
                 <span class="row-title">{{ line.workerName }} · {{ worked(line) }}</span>
                 <span class="row-meta">{{ owed(line) }}</span>
-                @if (line.state !== 'granted') {
+                @if (line.state !== 'granted' && line.state !== 'unsettled') {
                   <span class="row-meta">{{ i18n.t('catchUp.next') }}</span>
                 }
               </div>
@@ -130,8 +131,10 @@ export class CatchUpRestPage implements OnInit {
             this.api.get<{ absences: PlanAbsence[] }>(`/plan?from=${from}&to=${to}`),
           ),
         ),
+        // About two months either side, so a replacement day outside the weeks read still shows
+        // that a holiday in them is replaced.
         this.api.get<{ entries: CalendarEntry[] }>(
-          `/calendar?from=${first}&to=${shiftDays(thisMonday, 6)}`,
+          `/calendar?from=${shiftDays(first, -62)}&to=${shiftDays(thisMonday, 6 + 62)}`,
         ),
       ]);
       const holidays = new Map<string, string>();
@@ -149,7 +152,9 @@ export class CatchUpRestPage implements OnInit {
         .map((a) => ({ workerId: a.workerId, date: a.date }));
       // A rest day split in parts is one day.
       const unique = [...new Map(restDays.map((r) => [`${r.workerId} ${r.date}`, r])).values()];
-      this.lines.set(catchUpLedger({ weeks, holidays, restDays: unique, today }));
+      const years = new Set([Number(first.slice(0, 4)), Number(today.slice(0, 4))]);
+      const replacedHolidays = replacedHolidayDates(years, calendar.entries);
+      this.lines.set(catchUpLedger({ weeks, holidays, replacedHolidays, restDays: unique, today }));
     } catch (error: unknown) {
       this.error.set(this.i18n.t(error instanceof ApiError ? error.messageKey() : 'error.generic'));
     }
@@ -183,6 +188,7 @@ export class CatchUpRestPage implements OnInit {
   }
 
   protected owed(line: RestOwed): string {
+    if (line.state === 'unsettled') return this.i18n.t('workingTime.next.holidayReplaced');
     const params = { date: this.day(line.dueBy) };
     if (line.kind === 'sunday')
       return this.i18n.t(
@@ -196,6 +202,7 @@ export class CatchUpRestPage implements OnInit {
   }
 
   protected stateLabel(line: RestOwed): string {
+    if (line.state === 'unsettled') return this.i18n.t('catchUp.unsettled');
     return line.grantedOn === null
       ? this.i18n.t(line.state === 'overdue' ? 'catchUp.overdue' : 'catchUp.open')
       : this.i18n.t('catchUp.granted', { date: this.i18n.formatLocalDate(line.grantedOn) });

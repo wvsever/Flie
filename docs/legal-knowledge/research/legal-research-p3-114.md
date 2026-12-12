@@ -2,294 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-1175fd6c8ebce0e741b640c2`
+Batch identity: `rb-12dd9c8f85d750621981c81a`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-b7bc5dfe59b09ce2a840427d9045d1e4
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [programme-act-2006-12-27](../generated/sources/programme-act-2006-12-27.md)
-- Archived SHA-256: `bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5`
+## rq-c74f800e93459fa721d0c3210f9488c2
+
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 60
+- Passages: 20; candidate signals: 33
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8d190249cb4f5980695d09c9`
-- `p-f5f4f63f9d185b3e0de2a659`
-- `p-da54c5c05832aa2b888b24bf`
-- `p-ef2bd3388b627947cefab07b`
-- `p-fbb7a9dd7aab92f4d7790515`
-- `p-62ea9e1cfd2b743e1ff9543a`
-- `p-b107e101ff5aad96986d1305`
-- `p-2542891bfe8e68a5d419cf3b`
-- `p-736657f412beaebc455f0103`
-- `p-3b853d853a8a4245f4c60a82`
-- `p-3f533448b4e01e8ec882d35f`
-- `p-7108203ffceec1c9d0494415`
-- `p-99ed02cb476a0226e91e353f`
-- `p-1430a8f80e4bea84dc4ec71f`
-- `p-3f2fc78f822792bc2c4349c8`
-- `p-a690e7c4c6308bb6105d4bc2`
-- `p-f20ca682e30b7b8e0ae92f71`
-- `p-98f73fbe39a54473a27a9efb`
-- `p-1736615a4b0c36a4c5a8fde9`
-- `p-71c9f12b0696dcd733a5e372`
+- `p-84a09400e8459a1f142fe345`
+- `p-533c157799dbfa2c2b52e089`
+- `p-7b05c995d9109de45cf6cb67`
+- `p-f45ec9a0449c1631d5c90628`
+- `p-962f95ec863b32572ca96044`
+- `p-d8811c4dad1347cb18a0990f`
+- `p-be8b712d76e5cd19e975ceb5`
+- `p-5590c03599178c3dc16690d9`
+- `p-02dba289de22425da877732f`
+- `p-76a04918042b18905ffe5312`
+- `p-ec489b55ed86f9cbde70ceb5`
+- `p-982b390da712a64ac05b1fa1`
+- `p-095b2c46ff383e9c8d8f88ff`
+- `p-17b859c4a1a4e87cb70d6b22`
+- `p-881dd9f3445144291c800ac1`
+- `p-ed90f48cc4f2028fe8d99979`
+- `p-ce5b88dfc848fe614d5abcd1`
+- `p-526671bbf451ef5da8c29001`
+- `p-03dde870ea165adf6d037168`
+- `p-1a56ff29755eaa896956b39a`
 
-## rq-e1e3f1b55427c517966979071e149305
+## rq-31b5ee266390ef53e9f9ee6bbb062df7
 
-- Source: [programme-act-2006-12-27](../generated/sources/programme-act-2006-12-27.md)
-- Archived SHA-256: `bddc08c53a1f308757f03ed1eb8d97c9c6be29313feb50d8a6bc7f99fb3f62e5`
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 13
+- Passages: 20; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-dd0f8836e7f8069299c1bf02`
-- `p-729aed524434b964b8a93cd8`
-- `p-9572684eee2a64a9217b031a`
-- `p-d8032f92796633e840348578`
-- `p-0cd119bd1e4474dd294c137f`
-- `p-64fc7d574da0eee8479dd19c`
-- `p-4e5358e5f8799f52b4e81445`
+- `p-f0a7b747b123247b0ea62468`
+- `p-4e68f97b5fa88d202b4e44f3`
+- `p-909a00b74130c1a2a5a9ffdf`
+- `p-40028ebbd9679da721fb4e53`
+- `p-62fcdc85d4cff6cc5c70c68b`
+- `p-70a83d3b2fd9d73e15975549`
+- `p-abc99b0bf73345e908805823`
+- `p-dd745cd3735ef1bcaf5985c9`
+- `p-3f1cffee5c8d194989ae4476`
+- `p-eec2ad052dbafda238832ce7`
+- `p-72528fdd820da1f543acdbd9`
+- `p-5a464491be4d3e05619264aa`
+- `p-d19022aca5d1c04acfb2c9bd`
+- `p-100294155f2b98be7b770dd7`
+- `p-0e73e5744d59000ae3b51faa`
+- `p-510b19931631855a1baeadac`
+- `p-079bc4c65fc5ce01aed5cec9`
+- `p-3881f84fe792b36d9a4fa637`
+- `p-0e4b88b55fbf2a2cac19cb55`
+- `p-e13d658a1efc84f5cea55334`
 
-## rq-f2a48ae7a96eb3eb06be3e5290f7718b
+## rq-373e020691c7fd3e39c4ec9dbe953302
 
-- Source: [programme-act-2022-12-26](../generated/sources/programme-act-2022-12-26.md)
-- Archived SHA-256: `2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee`
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 65
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-316963e752eb448308563db5`
+- `p-9dfc3fd51946eaa1f8a8c9c2`
+- `p-de06fa62f48cadeb63245d09`
+- `p-b8cdc3ef80e723c1b20dc955`
+- `p-b0460f71c1d11f072990569d`
+- `p-511c0ecba5829af1ca281234`
+- `p-905cd498eaf74c25dfce5462`
+- `p-722f4645b7e18f86b191fe31`
+- `p-8ff3938452f82238a63a8c3b`
+- `p-8cabdbe32b6dde3d2c0eb6a8`
+- `p-11c113cf014f4a8549b3f31b`
+- `p-06f362854435c4ea4c2e91c6`
+- `p-71efa4dcc18c21931a1b34a8`
+- `p-fd5b6958c9930709d951ef67`
+- `p-8c152bc1b139cf6c7dab4fac`
+- `p-ab524dfb3d430a1f24d06901`
+- `p-ef6f8c92a75a2f09c1405c92`
+- `p-219f32dfad8e42979eff7c12`
+- `p-78bedc680d61c4c9754dfab5`
+- `p-1adf97950fd0e3309b69b770`
+
+## rq-ac870f53cef9dab48a3fe1d254040294
+
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 37
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-91295281c75b2577d69d9783`
+- `p-faf86ecb892f783fd410db75`
+- `p-644ac1f12a95d82bbb64611d`
+- `p-cc4c57af0c9b0ef95384bb8e`
+- `p-5d0309d8a560f9858408022a`
+- `p-ffda17bf7c62e663de57f5aa`
+- `p-e815e3561a37a52f1ca94ee6`
+- `p-7b6d72a4626144fd8ccb324c`
+- `p-1a5b99b578f3d65a6c30d1bd`
+- `p-9444edcb361553e22c8238be`
+- `p-524d7a074034f1f028ebffd2`
+- `p-348ed7203f828266933f1f9a`
+- `p-fb05d835d4d53a365688aec3`
+- `p-214c07f88b3ad9b29f9cba92`
+- `p-db3e4256f479c0eb6825bfb7`
+- `p-ecf97870b8b071336c222538`
+- `p-68905e82e3f7c60a124b22dd`
+- `p-03fd63c6bcea01d8a92e0ffe`
+- `p-4317f0705707b1cf2012cc81`
+- `p-b5d750091902c81cb6c2cbcf`
+
+## rq-a597f76f1aa52d37767cc2575dd69f76
+
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 79
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0215b7f2fe910c9ce3749b07`
+- `p-4b94d65be350a19c2bcd7cfa`
+- `p-ac7dee404be2b055992d41cb`
+- `p-2730b21dcd6ba1718db58980`
+- `p-2b8484b491e8a48acc322fd3`
+- `p-84e1fa08dcc3c9cc20d7e497`
+- `p-5158c549cb08bcd90aada0cc`
+- `p-4b53b2218e496e354b9f7b2a`
+- `p-25126e1cecbe8b4bf6f5a13b`
+- `p-873c1541d0910f5849f5bcca`
+- `p-38cb71405f0a2f138e15ee73`
+- `p-b7ba8d6577246631302da99f`
+- `p-5884a13477ae4aa013b9b43a`
+- `p-363a543f7919be6a385ec321`
+- `p-c85568023ac068b6db95c6a0`
+- `p-c65536a4383cbf703f3549bd`
+- `p-56659a1b4b54429669d0239f`
+- `p-4e0ed4258955d722c02b6b2f`
+- `p-b6b1635575d32d6ce3d3a079`
+- `p-41b46f1da8cdceaa283a777d`
+
+## rq-2ec2b90ef743c9eeb7935a78686ee18e
+
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 97
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b4d52673e721849be759b6bc`
+- `p-4f242a587af51271ec7aefdb`
+- `p-c08148ab6b1142b29daab438`
+- `p-138bc3af5f9b3a2f31d76aa8`
+- `p-634d9abd4a1b71d7a40033e2`
+- `p-cb1aad347c0e92d51817b9dc`
+- `p-b812aea51b0adf02f6147459`
+- `p-f1c54cfde337b1e9e92afcdd`
+- `p-fb17f6109015036a6a89e246`
+- `p-00ff314f8991fd7ca0c4ea1a`
+- `p-a9da6d471962425c547ba1f2`
+- `p-0efb19eb7a7ca6ce23c0660a`
+- `p-571a30a0cc1ca501bc3bbe34`
+- `p-93a49e5b64765dcb231ea370`
+- `p-fced9e7b4129a08bfef7389f`
+- `p-4e38c5ebe4c00ac2c960f183`
+- `p-d25b6bda86d564c951148ae2`
+- `p-a5b9766e2c6308a1f84f576d`
+- `p-726dd2b2b68e8fe592601e96`
+- `p-ff52ee37de32c536cd29b355`
+
+## rq-9a80e0536a5234beb4f7e5ac816d3553
+
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 26
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-2906aa1c2d88c1c6c89588fd`
+- `p-4cc8ca25cc546910b6d46943`
+- `p-b5fa2db44b72400f9169ab46`
+- `p-6b4945b30f7a1aed0f9e8cdb`
+- `p-ce4c14ef175855e53bb591f7`
+- `p-c2d36684006a12aa60dc75d9`
+- `p-8a13dec1231ab47f113ebf85`
+- `p-0d84e8c9cef87728f3ca6eb7`
+- `p-5b111b60bbad8c8bc97936df`
+- `p-946060ff0b10713fe911efdb`
+- `p-12538ea72d4cf51a3991fd96`
+- `p-8a9b636c56e375b473996649`
+- `p-2c81b3b1e707620da241c8da`
+- `p-b870dc6e863e8bf144a19eb5`
+- `p-ab75a419d8c3f41cc9ae3fcf`
+- `p-231ef817d903c40618398c9d`
+- `p-556cbc36ae0090775cd9d6b9`
+- `p-5bfd43ef5ab498ce0a80017f`
+- `p-f76464197b08d7c46c8fa936`
+- `p-850eb6abe0218cf633ad6f06`
+
+## rq-24a628336cb51bb62de992282de54bac
+
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-99f3ea38ab470effa7b5780a`
-- `p-ee4aea487a9549b774b3eb77`
-- `p-085c02b2571ef6d3fe1e38df`
-- `p-962c0fe42b20bec89640ecb0`
-- `p-459946d119f2479420c7bfa6`
-- `p-206b08ae3067c41696edff57`
-- `p-a94edeb47469fdcf182a095c`
-- `p-7fbd445157e9aa34b005fce2`
-- `p-4f2d9f65b6337b766f0d23e8`
-- `p-6c875fdcffb38d508d533fd2`
-- `p-661f2f4966d6f0d167a0250a`
-- `p-a203fb0e562fdb5d74a83b13`
-- `p-651ff0ab1dc5249e2d509820`
-- `p-f4fdedadd375447f7fc25652`
-- `p-786f4df730d1276f49494791`
-- `p-4ef08f5c8a51996c82f76a76`
-- `p-84a1aa8d9b816580f276c55f`
-- `p-5069823c027b1199d9158adf`
-- `p-0e09154e3b3419dd8c0d273a`
-- `p-bbf6b840f1809ff098846aff`
+- `p-558d656f96fac58c9a2f5d98`
+- `p-89e31ba8433bf38c4e99a24c`
+- `p-43034d5c9aed7f640c2687f8`
+- `p-17c4ea249467b44ad0e971d0`
+- `p-c7b42561e40dcd1f3d4049ca`
+- `p-ec3eb618cfd0c8e462ce4616`
+- `p-ea9ef933716a763d3c4f924f`
+- `p-50cce217ab258abfa22c9e55`
+- `p-5575cd104edbe02e915bb524`
+- `p-34039162f08b25e699a6a84b`
+- `p-20fbad1ba4947c3f0fb36b8f`
+- `p-1e4dcea180bc2167529beb35`
+- `p-f0c9713428de0b6873dd206a`
+- `p-df6f2ead7ed011c551c932a7`
+- `p-69590121f13f82713245b265`
+- `p-783f0d27c42cb29899c4c67e`
+- `p-e730c3df41886611fc78dce4`
+- `p-3f12954c2f8dad30169b97fe`
+- `p-d7ec622f6aeeec206833afff`
+- `p-f7567985bd9efab089d2e8ad`
 
-## rq-2a192fef8a827e1b7dfb5655c1cfb3e8
+## rq-16fe24c4db9ad4a41dd65173abfcbdde
 
-- Source: [programme-act-2022-12-26](../generated/sources/programme-act-2022-12-26.md)
-- Archived SHA-256: `2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee`
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7e2fb3bb25b34e6f251108ac`
-- `p-ff91d5ac100752a63f3dbd3a`
-- `p-d8e35e00bf93f982e15408cd`
-- `p-0b2d85ca89fa08fe7abd3324`
-- `p-a31f345e8db4aa709d6ab243`
-- `p-dd074387f1e5b4ac4694c2f6`
-- `p-5fd1919e101bcad9f50c4a91`
-- `p-ee155172441e3dcc91412dc5`
-- `p-91573794e2f0be389aea9955`
-- `p-06500c04a356f04a6d3ed7bc`
-- `p-c1bba436d340684148bb5a0e`
-- `p-b5425b0c636f6d69a38a6a59`
-- `p-1ba938540234044273d19adb`
-- `p-6c8749d1f7bfbffb28bb14e7`
-- `p-badcba6db3c7339744e3bf4d`
-- `p-31e972619f4a493e99330cbc`
-- `p-10e517076285b195d083afa9`
-- `p-5bcead3047f5c6aa29b96eae`
-- `p-332aef24e4be89dd6f2596f1`
-- `p-332ae91c6f052116a85786f2`
+- `p-79406f4d93aff9f7dc8d3eaf`
+- `p-28e289f9214a1d5c185194f6`
+- `p-231f3bf6b06621a1f0e228d0`
+- `p-1cf0a390da2c8de1320aeb2f`
+- `p-7e0774444cf407de33d894fc`
+- `p-ec858c386ff5dcb91d96bbfb`
+- `p-d3112e45c15f61680c5f8aa0`
+- `p-024b8890c7ff70fa83148d17`
+- `p-2eca393b2f9b2e99337bf29d`
+- `p-11b0c73139ba9b176f06ccd5`
+- `p-c96f6dd8011af372a63db3e1`
+- `p-4d567c1b53f10dcafe027191`
+- `p-80f605c8f30747fdb37e1435`
+- `p-054fb9b322d69a38f83341c0`
+- `p-feab504540ef692cec9eb406`
+- `p-4f0f31a0d120b4dd70120d54`
+- `p-6ddfb4a7720d4ab94ee076a7`
+- `p-294ee174b2bd8443448d80ec`
+- `p-537257e11e4d7a205684fed6`
+- `p-36c070368d551030640c3100`
 
-## rq-1ae4fd9161868af1f4d052522770aece
+## rq-b8f3505884e7dd07c0d3791b66010ce1
 
-- Source: [programme-act-2022-12-26](../generated/sources/programme-act-2022-12-26.md)
-- Archived SHA-256: `2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee`
+- Source: [flemish-lez-annex-gazette-2017-05-09](../generated/sources/flemish-lez-annex-gazette-2017-05-09.md)
+- Archived SHA-256: `2788a896316a0dfb1416a0db083ada8cf61c15adf5080d52a10419cc19b2fc53`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
+- Passages: 20; candidate signals: 33
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c18f64659add2971581b4bfa`
-- `p-6a072cb9e62a9f064a0643c4`
-- `p-6cae58fcceae13589ed38a94`
-- `p-f324cd76a41c2a8e818ad44b`
-- `p-414140102e3310a6281271d3`
-- `p-0d635360e7347a1ae29c93e9`
-- `p-c7168d82c513cf6b2d2cb889`
-- `p-44783198923558470dd51e27`
-- `p-a97a44aad516742e71ba9b44`
-- `p-a3dbdf8bf66b7c7680beb609`
-- `p-739f1d2e670a0becd4fe7abc`
-- `p-580a1a68173404da25a0fa49`
-- `p-e30728983fa7d6a6ec076332`
-- `p-f8bf6e61b07274c58d7e1cfd`
-- `p-50166acaf73a1921fec1f5c7`
-- `p-f26f4cfe1a13415cf41dd4d1`
-- `p-8fb3a424d457624b0251a26b`
-- `p-43a7e3fdda2a627a1d1be9cf`
-- `p-f83a783aea575ee3198ef8ab`
-- `p-ffef81c468526d2dc863d286`
-
-## rq-ab50c8a7f9b54f73c0db27a23e528d0c
-
-- Source: [programme-act-2022-12-26](../generated/sources/programme-act-2022-12-26.md)
-- Archived SHA-256: `2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f2354291648bdc969fc90b3f`
-- `p-8e70818375ad99ef41af18b6`
-- `p-74affb36bdbe05ef0d76b32e`
-- `p-83aa90a4a76c3d0f64d0946d`
-- `p-e3f4d650ec2c895586f8eb7b`
-- `p-61fcc29ad5a9637f7980468c`
-- `p-bf715cd1be4f02f92f713207`
-- `p-47d842d78faf3e49813b2b4c`
-- `p-3424aa85c65b73e8cf6f05ac`
-- `p-9c3213b15b69c402c0b1c9a0`
-- `p-e7b3b4d83e174f88d5f7410c`
-- `p-cdea2011957dd91be1548b29`
-- `p-de9aad5e2b91767fcb878a67`
-- `p-ab102adab40786cd5886c428`
-- `p-8acfa88428e3d25757b2a56e`
-- `p-6a8a3c02dabdff288511d865`
-- `p-dbd42297ac036d1ef1eb47c2`
-- `p-e7f74a8eed657ea93f6caa9a`
-- `p-a24543d3386813bcf16af0b1`
-- `p-b6da6a215bbc61bc49ddd18b`
-
-## rq-f9ce233e4712c1492f60c575c78156ca
-
-- Source: [programme-act-2022-12-26](../generated/sources/programme-act-2022-12-26.md)
-- Archived SHA-256: `2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 34
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-900a8d5a53b15b2940605630`
-- `p-f12b746d8fbfa38856221a49`
-- `p-de91c1ca977ba00341c250a0`
-- `p-e92fd72b9ef3f7a32b3ea259`
-- `p-c9b58da7ac03b97ef49a3731`
-- `p-e558f2f12912675deb75e99e`
-- `p-d79a64bd7c5090b94c3bcb11`
-- `p-51df98d37098fcc0520769cf`
-- `p-bbcf118df9b24a5b59c0f5c8`
-- `p-9a2dae6812f50d33e1573ff2`
-- `p-16e4db9d962572064f59cfc8`
-- `p-bdd642f9c34a3560b2d572f4`
-- `p-9deac68098942ea7b3880653`
-- `p-ad6a9e4778773eeef6c16ec1`
-- `p-07c70096e43de0bf6a681149`
-- `p-f02aec543115a9681c03f77d`
-- `p-805a50fb285f01f191b39fa1`
-- `p-50d406c71b179b1e5aae55da`
-- `p-17272e34d033eea532e88234`
-- `p-5d2010ef41ae9773487102f3`
-
-## rq-9518ceda8c0eb3e4298580b653362616
-
-- Source: [programme-act-2022-12-26](../generated/sources/programme-act-2022-12-26.md)
-- Archived SHA-256: `2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-1375375d684e8ad93bb2f23e`
-- `p-a7d96bbf0b5867d464604d0e`
-- `p-800d66ec6630d5f01c97a0a1`
-- `p-5e3d089523667a473a77568f`
-- `p-36a8443e6251bdc6c9a52069`
-- `p-f456e99a9c83b409c09799f6`
-- `p-df98e0635a0002978e29035e`
-- `p-f3cbc17791b078651095c489`
-- `p-b16239fa7e5b7dacb5f8046a`
-- `p-07c15ba6bd7cd876368ff73a`
-- `p-7a8ba394d30c01cd4d4566f6`
-- `p-43d4c4a22fcd32381611ec58`
-- `p-62be14c5f6fd6727c6ce4bb3`
-- `p-3763d4943f490eacf25d3347`
-- `p-a6f1cf9efffaf50b8edbdd93`
-- `p-6d311cecdd0f71971e2263d6`
-- `p-63bfc0831ceebbe3c3c790cf`
-- `p-9e2f13afb8ba9725839187ef`
-- `p-27cb870173d7974c2e43d2a2`
-- `p-f59134d98dec5d3bc03ee646`
-
-## rq-3b45f59b0efda36293992cd6f0c9dea1
-
-- Source: [programme-act-2022-12-26](../generated/sources/programme-act-2022-12-26.md)
-- Archived SHA-256: `2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 36
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-59316c77483e80d51645d05e`
-- `p-2751d491bbf7b924a6bd4afb`
-- `p-4f0bd50622b2b476eb55b328`
-- `p-9c3ebe1c323398280066b5aa`
-- `p-e4eeb2ebe7d9cf77f0f8af24`
-- `p-9213b97581477015bd48a2cb`
-- `p-b23ffae6ef52ccdc458f84e8`
-- `p-7aa2beed8e080ff40780d6cc`
-- `p-6f7024ac2cd65b8803f54abb`
-- `p-f23f216d2d13cc5e1339e347`
-- `p-59cf8f860b553f2a8f22cb78`
-- `p-3fa735715a1446e553a163e5`
-- `p-c28a3e551c967e4aefa3c33b`
-- `p-f4f15dab669051f51fce9d5c`
-- `p-36b661254f04bc3e4ae18ae3`
-- `p-c063407a7488a35f0b3d830b`
-- `p-3ec24afa8316709d2ee531ca`
-- `p-77065a996c0972f21bb44533`
-- `p-411ee519bab0eaf14bb01c58`
-- `p-fe2f49738896a16dd544c934`
-
-## rq-f6eb02dc539b3725e48db8f02998b946
-
-- Source: [programme-act-2022-12-26](../generated/sources/programme-act-2022-12-26.md)
-- Archived SHA-256: `2ac14017f09ec9f1ded80679980e483f376a8fcc1d48c6230817603fc100f0ee`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 70
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-313a52c237d0efb5c14c30e3`
-- `p-778c71ce2b2e0630993d2079`
-- `p-168029ca6689c514bfb9446f`
-- `p-09d612e3c4f6de9e718f4ea1`
-- `p-12b776f67e2e7493d2760b07`
-- `p-ce8c444340660f5aaa30e6f3`
-- `p-f2d5da59ed9278dc507b153d`
-- `p-c84e1b7d7346f4ffcba93d32`
-- `p-a3f4f1085ed8e9c622a81ef8`
-- `p-580e0cc19d1f254ec48d0eca`
-- `p-1bff43f48a3326d370fed413`
-- `p-2c9a901d1412bddd17bb9134`
-- `p-6a9ff00d3ffcbced1ed8c7e7`
-- `p-777de8046d067baaf96d08b8`
-- `p-9337ebe508bc1d32eef9d353`
-- `p-66f44b258cfaca3ae15f6577`
-- `p-1f8d7ff37ae7da2acf07e5f2`
-- `p-1dd62e84346e4c876caf9fa9`
-- `p-700fb1b6794445c78808145b`
-- `p-398fc9cbb7fa3aa57a56e0fd`
+- `p-3b993ebac9eba573b6ba5dca`
+- `p-4593466469a4287c09fed021`
+- `p-193930124950a21955f72bb6`
+- `p-f5b8f22c4ab0906b6131b01b`
+- `p-6d9fa225ec437d2c3574f87e`
+- `p-d802a508cc211f7c04f939eb`
+- `p-29ea3a51329591e50e3d5be5`
+- `p-62b56b1392a98103728271a0`
+- `p-8d4a68a66d0f0d27556e0813`
+- `p-1633e24b53e87aa6e7807675`
+- `p-e2ec7a5cb6c490079e838e6c`
+- `p-b3621626aa4e537f5972bcd2`
+- `p-4c07775a4c22449b20470dae`
+- `p-8c55b4fcac59a7688416804f`
+- `p-5c760b26556d0e8862cfa106`
+- `p-3d6843622100f5e0545e09fb`
+- `p-4894443f9f233f097425badb`
+- `p-c52ac34b0dc6cea356a1b497`
+- `p-6b375ad1fada983561549475`
+- `p-8bdec5f776dfed4292a61808`

@@ -2,273 +2,274 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-f754f513e7ea80781cf90230`
+Batch identity: `rb-5822f6638083ac266fe0ae91`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-## rq-c17a087d37029c88399b2bd3fcfa7832
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+## rq-711322c00aa487186075e9e3c3a74687
+
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Passages: 20; candidate signals: 40
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-cf4b349da8686ed820f2d608`
-- `p-8bf8f8fb635504c4554536e2`
-- `p-bb87f17091eb93ccba397925`
-- `p-169285fdcee2a844e164d227`
-- `p-8a3be1eaf73150155f8a0984`
-- `p-78bc6c1cfcd5a2e728a9cc23`
-- `p-162bf34a2bc841a33d83cde1`
-- `p-df63167a31cb39abe1a42abb`
-- `p-0a56bddb99ff11bee5d6ffd7`
-- `p-c665b2ace6b835749ec60012`
-- `p-d0726a6ed63d438545aba2dc`
-- `p-31f70025fd4ad02e3212a76b`
-- `p-f8b5252aaeb3d93927964c74`
-- `p-5fdd31994d3c90dd7c1933c7`
-- `p-b904319e4fddef41ab5e3426`
-- `p-27436ddc79bacfdf909d0ba4`
-- `p-e8ca14cf3188b9d12d8d428a`
-- `p-ffb0ea626239733b5b525b69`
-- `p-c1f9307111e1d37a02490cda`
-- `p-8a6b704ea17238afc93dc23a`
+- `p-17d53c6297fbb40e06b63c5b`
+- `p-45b78460adf13790589b5532`
+- `p-bfd51b3244a2340e25fa920d`
+- `p-d09310e450ba4290581a0568`
+- `p-e4c41570ac6046f041091d11`
+- `p-3131339ad727fd1b9b81e856`
+- `p-1dd09cd5a8626903d6b1f4d6`
+- `p-7d10bfaca546a753b6bb5e01`
+- `p-08ed2314e63dfc14258a579b`
+- `p-6311613697afc3d73781bb69`
+- `p-95c815264e0fb59f2e4dd6ee`
+- `p-8a9512e7e364e0ca538f77e3`
+- `p-5cdc249e0d93afc57c3041c8`
+- `p-d437d6a8e4d0b8edc2f9dc10`
+- `p-1b43e771fcb0daa52f02e4f5`
+- `p-af4dcb7cb73f44fa1ec4e9a3`
+- `p-9cad5f85ba8b1c68c89cc968`
+- `p-7c6f5f365195e126c46b348d`
+- `p-cd003af1477e4c0cd0438c72`
+- `p-34e8df84680b23d50b38d9f0`
 
-## rq-6f84e03d4380bef28f713b42cb7c4132
+## rq-2072f1cab54a4646a05779bc2ac2e904
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 30
+- Passages: 20; candidate signals: 48
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-be6f0a8cba66bd702492529a`
-- `p-14cfc6feae6aea3989d451f6`
-- `p-4903384faa799169570c3c12`
-- `p-097db65be6beb078329a8fd7`
-- `p-79325875148916547648a51a`
-- `p-75e2f5d6dd9fc295a1a1e737`
-- `p-2286e3a9815373df1cca3e03`
-- `p-a36c79dc62e8591e3b1035f5`
-- `p-a1033996c0aba2ff6ac4a727`
-- `p-5803978c585e91f619d37a6a`
-- `p-05cb21f91dbceee6efedfb0d`
-- `p-a6769a5e4991a5b0aa61ca9e`
-- `p-6a3c7728e5c45097e716befb`
-- `p-0730d0b3dad349930d038e05`
-- `p-878815d1bb36fe8b13366c76`
-- `p-018ec58506e337ec7743d211`
-- `p-a1e199dd23228b5e10d980d5`
-- `p-5dfd098e9e334f60bc60b92b`
-- `p-ac16bbbe409aa2122c997c0c`
-- `p-bb4c75bad7616c10b19243ed`
+- `p-8c72f12bc088407cda5863e6`
+- `p-e2849bf12993a0cbd2207c12`
+- `p-fbe2916c625bca145c0c89cc`
+- `p-6341c551d06b2089d3a4d5d2`
+- `p-7819339e720fba8fc6d5d724`
+- `p-887e44b7f4e326977743904a`
+- `p-b6c5bc5f5845b74e2f296087`
+- `p-195e4d52e6061289fc0e5ce4`
+- `p-c7d236d09e664b4a74ead3d3`
+- `p-bf00e0a2a04e0a7d8212dc63`
+- `p-e16059be218153b206e12822`
+- `p-b6a84540097d7e3680033cd9`
+- `p-1b582f56398771903604a60c`
+- `p-6700f758c8422795975fbdff`
+- `p-550add6057b9b83c315ac0bd`
+- `p-09dab29d8ebfbbd93a7f81fb`
+- `p-075cfbba322c9d3ced2f60ba`
+- `p-b0fd380ac1b7eaa67331477e`
+- `p-d847d5dccbb00d83be9f0bd9`
+- `p-ce1da9a9a20f01a5deb5958c`
 
-## rq-c0d09c4f29ba1b7da04ba7aebf945d92
+## rq-cf34e809888c54a5c36e414b325b5c51
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 53
+- Passages: 20; candidate signals: 45
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-dcd07d5a86d01d8f52669a61`
-- `p-790d86eb0ce9f3cc86569457`
-- `p-9770de4a37d70a9604fce31e`
-- `p-a0110f345838c32b426610c6`
-- `p-d2fb1e55fc6c24482218b76b`
-- `p-e1aaadfa7fecbff8e5405bd1`
-- `p-2c42c22a24076c181de1e4cf`
-- `p-f96a6d271d91ba1c1768d11a`
-- `p-6ba3a3d6ffa949faa0ba568b`
-- `p-689393b972d8511d16194551`
-- `p-6e57bf7e84d1d9c39f166946`
-- `p-4fc151bcb5c1fea91b816cae`
-- `p-fca607b669dd94ac6447e14c`
-- `p-72f1aa70552e5fcd8ce0f7c3`
-- `p-f1fc3f6a45a6c6c61d8a1a8c`
-- `p-bdeb2f48919da99fc4ab2909`
-- `p-a21b174f9ed1d63316f7f2b3`
-- `p-bd0defc1951767d4f5b9f0a0`
-- `p-458473d7cb87c6d3335101ad`
-- `p-40532a955e18e70da12e7009`
+- `p-3e88b0ee6d0de72482483145`
+- `p-78161d71e43525f9ed1bbc7a`
+- `p-c36df4ea738fdbc56f1adcee`
+- `p-e220353ebab06fa9c2878aad`
+- `p-526503919916827b8d554cf7`
+- `p-bbc9a9bcac3b8117a265a657`
+- `p-840101392d0786dfc7cc370d`
+- `p-709335be44fca2b353520e76`
+- `p-5adde1d007f2244672105aea`
+- `p-8b31cd083d750ae9f7ff486b`
+- `p-03804f4075f2922f6a346012`
+- `p-30370945e9d5524bddeb9e9a`
+- `p-3cc4a1503486eea9b6e8efe6`
+- `p-7825a8634c12bf03654d0b5d`
+- `p-8f121473d9add230a74c6142`
+- `p-e4697fb058bb0ee1c15c3c66`
+- `p-8aacbb2e08b9d550e99d7970`
+- `p-c8dc74f40e8243c3b57e74a7`
+- `p-7ce9a3031f0ce58a2010394a`
+- `p-e326c80f9c73232043344a96`
 
-## rq-c3c10bd0208f35b07c1920f0bc1516fc
+## rq-d10691710ef0ae10c39669c04d7748df
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
+- Source: [social-penal-code-2010](../generated/sources/social-penal-code-2010.md)
+- Archived SHA-256: `099aa98e5fecdf72ae55ba9dc767f2d843246b2dfe8833a62d1d1e91ae996b99`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
+- Passages: 12; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-95851a7229bcdf3fb9129fb1`
-- `p-bbf2316e41d42e7d72dc7303`
-- `p-29eb096c3b2e89874a60e918`
-- `p-f0085fcf9efab74499939129`
-- `p-1c3758ae1524a9e0a5b41b58`
-- `p-8e8b612bb3bb16c8781f7cb2`
-- `p-1a20b5594c390eb37010747b`
-- `p-73cc4ddc153392f45314d721`
-- `p-098ee02c20b3fb8f30a78029`
-- `p-6d4fdc6c27abf68f9c446a40`
-- `p-4ae70632b6a517e343036ff7`
-- `p-818fda7ed81020257547c4b5`
-- `p-c53d78411e8069713e3051bb`
-- `p-deb779b91e7e9928a9cd8fff`
-- `p-2895e0e9748c130822a6882b`
-- `p-826783caa4ea41685d5cd1b3`
-- `p-5f0ccda7e479471f80a5e30b`
-- `p-bb78b773983bf3dcc0a6491d`
-- `p-48c7306977e1c2d801efcc18`
-- `p-2e15d516c762d3de37ac2ac4`
+- `p-a16320018968adeabedc8c48`
+- `p-849d25b0853d5228ebf286ab`
+- `p-aec54f8ae180164c752c5cfe`
+- `p-3717c323f3a674f730bda84f`
+- `p-b3089e820e93d0d978526937`
+- `p-11a118c78cfe10f1f02372c0`
+- `p-d7683ef9a4b9dd9ff110e5f4`
+- `p-260ed91b9849a34e6929c7ab`
+- `p-f81562b8b90cfe7a3b476e1d`
+- `p-c9aeca03352b8d7896c26247`
+- `p-93b9ffca7b15b31aed083644`
+- `p-6594f791e123571f84e02478`
 
-## rq-f998e48c4c2fe4aed41e440db9a29bd8
+## rq-a10185bbab2c0c6b4fb2575671e71537
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 49
+- Source: [socialsecurity-temporary-unemployment-application-about](../generated/sources/socialsecurity-temporary-unemployment-application-about.md)
+- Archived SHA-256: `3fbd65c461123d6f26e05531fe52cbe2e4a4886934130a458f473fe340fe3889`
+- Authority: INSTRUCTION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-66b63e1eeefe8c8d9b9e994d`
-- `p-dd75e1802cded8d2b4e8bb78`
-- `p-64565ede2a75080e1ed517ce`
-- `p-69c171f3b17788da0e79e660`
-- `p-509c9ae790dce777dfdb9d79`
-- `p-0815367b7b2ecb8a1b95ec18`
-- `p-5847a2fbbb09cd862d771b1c`
-- `p-4028addba306e06ba266125e`
-- `p-52e6930192c08011b4bcea04`
-- `p-54811b7b1ff6d08e0ff37b42`
-- `p-21e46209e72f7c1662c4f02e`
-- `p-ea5a7de2ac69eae2b261dcf7`
-- `p-0ceb121f1530f32e3ec226b6`
-- `p-895e27bbd2db2a0ffab607e7`
-- `p-1d2438f8a400b3022746f98b`
-- `p-1cde34aefb1c2e3fcad791b7`
-- `p-0aa52440517086ddedf3b3c4`
-- `p-ff9eba88ba1d5e5eb5f3ac30`
-- `p-35f96c82de33408b6c893217`
-- `p-5b48f8d02300f9195bee2ce8`
+- `p-ba19dab183b29b6ad449355b`
+- `p-2d9eda2380390bbf5bbf14fb`
 
-## rq-42e37dfac016f141d21e29cba10bec14
+## rq-14cc92346ce2fa3e83174bdadca0e03f
 
-- Source: [brussels-lez-gazette-2022-07-11](../generated/sources/brussels-lez-gazette-2022-07-11.md)
-- Archived SHA-256: `3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 41
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-91d3bb3dc844fb069cf4d525`
-- `p-531f735e9ffff82e1542e0c5`
-- `p-f5a55cad986d88851e7f56b3`
-- `p-d46ee525f241bc0a571ec371`
-- `p-5934056d4b03886d229cbc9e`
-- `p-323c882fb24954ff269a809e`
-- `p-924d405712e2b65f58e37db7`
-- `p-7340a922ec86457be44bf262`
-- `p-1c0fa10a9ea67b0034755125`
-- `p-650d42446ae422bd34b88616`
-- `p-577807b56ddb5f3a72a19c51`
-- `p-734133c3fd5ef853c3c9a520`
-- `p-db34c62d9d589476c2f339a9`
-- `p-81460357306b5bb252fabf56`
-- `p-f4d734b7f356f1f05313c237`
-- `p-9caa6baa600f32d97af79538`
-- `p-bb783b6bca5b077a547fe12d`
-- `p-60b68fa29f69fa6b96686e6b`
-
-## rq-671e5e6d618d2de8c6646b316e90fd98
-
-- Source: [brussels-lez-ordinance-2025-03-21](../generated/sources/brussels-lez-ordinance-2025-03-21.md)
-- Archived SHA-256: `2e29c20ab6852eee969a9f95fa15f2b6848a2ac8ad47fba94ce3daf72537d39e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9cd365b98dd1a444f7377003`
-- `p-e297c9a3f49c0c1eaddaa44d`
-- `p-4d86b39003497a98e289f280`
-- `p-989a15bc80f1781a78a842de`
-
-## rq-66fabd40cac35b4c5926f56d54bd689e
-
-- Source: [brussels-lez-postponement-ordinance-2024-10-17](../generated/sources/brussels-lez-postponement-ordinance-2024-10-17.md)
-- Archived SHA-256: `d065abcae519197d9e5ff7b7802de65b1f6d14269576dbee4992c223d401b115`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f9cd308c482b707e87874d09`
-- `p-877546c31862994a74bdc3ec`
-- `p-499b552dfe31a0d2e8662ddf`
-- `p-9d255a26f8fabfe444bfeeb7`
-
-## rq-7e98bb410f94fc9d7c1cafdb1606f3de
-
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [temporary-work-act-1987](../generated/sources/temporary-work-act-1987.md)
+- Archived SHA-256: `feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0927d19b35d1f59cf8623c7d`
-- `p-358a2c96390272c045d0c9f0`
-- `p-64aa2569cc17a0ab89a78e58`
-- `p-a626d8bc33389caaf4070d8a`
-- `p-59426a40f5c2cc9a674480b8`
-- `p-7f755f654b1e73d807e5cf30`
-- `p-5e27189239fba726a2ba0ac8`
-- `p-648bb4aaed7cf423364c58b9`
-- `p-bcef2672276fe13744f9600e`
-- `p-6955fb7645797a0770413d15`
-- `p-f5adcef8ac57af1ca17a6282`
-- `p-64c362183f27f4b15016374d`
-- `p-133ec63d0d6a2450d9bf75ce`
-- `p-88f555c8d876651137aea417`
-- `p-27c7d563f210954e29380138`
-- `p-fb92e7e580eb6d74f751c228`
-- `p-35e46e77f5cb4a70747cf219`
-- `p-215c8ae901d9d1497f8796a9`
-- `p-48f43b18690af0a881b0021e`
-- `p-e76b4c25e644786fa64682d8`
+- `p-c2410bb252254ad2ab12277f`
+- `p-96fb522ff3db30aeca7462a7`
+- `p-c63804ded0d37f780227a4af`
+- `p-bb6c9fc10691085ce0ed4849`
+- `p-12e57efe95da659daff8ae81`
+- `p-8f3e0df2980335cbd80f4c32`
+- `p-5a3b081b5a7f340a0a1597bf`
+- `p-676d32fb37ea4b905324bc99`
+- `p-dc8fb566bb4b7d5ac8725ce3`
+- `p-dae82a41b2e0a0aaddb3e25e`
+- `p-38e036689ee7fd01eaceff4a`
+- `p-97baf07ebe6452ba7ad896b4`
+- `p-b30d57b597105b5d01ad3e0d`
+- `p-fe59a8667d93bbcc616bf7cc`
+- `p-bc489619570cbd4d34568a9a`
+- `p-d65d69ac830ee3c45649a1aa`
+- `p-fa87d1d7761cf035ecb47f2e`
+- `p-f7a6a338cfed5fa8ede1a8a4`
+- `p-5e6dd55c3438e9e5ac0e2235`
+- `p-004a668fe9eaa50f9aba4cb3`
 
-## rq-62c50ff55e1837a1588c1cf2a15b6deb
+## rq-e4df3544a0a8f6dcce549226139617d1
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [temporary-work-act-1987](../generated/sources/temporary-work-act-1987.md)
+- Archived SHA-256: `feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 63
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7a9fc93e6cefcc431efdb4f3`
+- `p-684fa00386efa7d123d2bdda`
+- `p-5a3291174f1be0719739b8c2`
+- `p-ec9736e0e062a0560d9ca04b`
+- `p-fc06f506f0299ed63b7d6473`
+- `p-e58adcbb4e3ad1f76b2dec2d`
+- `p-ac1e616cc3feb3af6a925d08`
+- `p-dc163c61e34c4e951ebec789`
+- `p-a31bbc9bbc5890e622724305`
+- `p-b100980d1bb68465bf25387c`
+- `p-b858f872628cb4aeb931be0b`
+- `p-3d8acd343d8d7c544c1f571a`
+- `p-934fa48c4ec980a711b230f1`
+- `p-6f94ab59acce796599eea509`
+- `p-754620cc7a6914494f350ea6`
+- `p-de0b9bfabb4cc8a410724506`
+- `p-34539025c77c717d0e404e2e`
+- `p-f914504b1cec07cd157e38a9`
+- `p-d7fe685a8e7048ab89bf0fb9`
+- `p-38e0a452cda44045f758fe1d`
+
+## rq-145cea61b49217f9bdf53e2f48031ce3
+
+- Source: [temporary-work-act-1987](../generated/sources/temporary-work-act-1987.md)
+- Archived SHA-256: `feedfa2337f1a985519df4ac40e61252e20cc47cb000a46e7e92a20cda0a9323`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 11; candidate signals: 29
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5e949c4acc9b066d7e513d66`
+- `p-a60bdc19ed91328cb085cbba`
+- `p-10ccfafc356a1b9d555674fd`
+- `p-d18c94537d8a6e92008ea7b0`
+- `p-45fb5aaba0185286bbc67f01`
+- `p-f02766144271d0929796b1ea`
+- `p-3debbf99200cf6c380d6449b`
+- `p-f7ec67e7617a8897704e564c`
+- `p-3808c0fc91bd4e5b655fb59f`
+- `p-32f474a618e9292e37250699`
+- `p-717faa25dbcf98b749eccb07`
+
+## rq-3d5648ded10a07abcc393321bd085ba3
+
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 22
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ebace9fe65616326821bd787`
+- `p-eb9a8bf60cbf00e08310a383`
+- `p-1cb7bd9671289cc287503709`
+- `p-c411f4abc9587c7b91158465`
+- `p-e081ff2b90b847114ba4d6b2`
+- `p-a7296f2e008a67095b7a4541`
+- `p-bf9b9a948bc80f9a4c789c2e`
+- `p-4d8d81840e13bc0b797b8ba9`
+- `p-4cf6c3842600740fba8463f5`
+- `p-eb11d04521bac1ad9ca02eee`
+- `p-7d79b906bfcff318a34d530f`
+- `p-92b12cb3f642d58a10db8647`
+- `p-84830cd519370daf9754d231`
+- `p-de9f2a48f11bb44bbb0ca8f6`
+- `p-ba236ede9120f3e2cbbcff34`
+- `p-5cbbf0baf6c326b3fb2f2066`
+- `p-c28f6f793b2478d5b5a8a4fe`
+- `p-064d2cb28477d58d762dfa4f`
+- `p-437f1355f05533b2c7549a33`
+- `p-e12a35aa3ef57a7f9f009fd1`
+
+## rq-96a7e103d7f2ddc422fdc32fcdab8616
+
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c482554a42f63acdb527a0e4`
-- `p-1db36c3d90063473dcdcdd42`
-- `p-80ab78be0b79e20cdbd70688`
-- `p-5d4cd5cfcf17ecd6a158fc10`
-- `p-df76070d588845f704a4f87d`
-- `p-87b3f6ea73d3ff05b5572f98`
-- `p-196e06bbef20fc16fb2c113e`
-- `p-390e65159f69d22d407012cd`
-- `p-f5248b4f724d27ba3885fba0`
-- `p-0a069cf8ef58f9237dccc46f`
-- `p-bece716e48b3c9dea99fceeb`
-- `p-37ffb29ed0cc913f643cccc5`
-- `p-a6ed5b7179bc714f6cc045cf`
-- `p-3ec11e0e5f76a2a54309eef0`
-- `p-1a93c16bf03e3644d82cf03c`
-- `p-61e699ba94101a07c41f7993`
-- `p-36f46ccbcb39b760c39da69b`
-- `p-d0b1f256aa63b47ca559cbfc`
-- `p-8cd08fbf5d704cc1dbaef219`
-- `p-c15180acbf432df6407d72e0`
+- `p-853cbbfcb23a5651028cb50d`
+- `p-aa9a678bf2118d190a75b888`
+- `p-abe0710bd76bd508d4307d25`
+- `p-b37a4561a871a730d425207d`
+- `p-e71f2fb7bff3576b18c1e525`
+- `p-d98580f43c57865c76f3eb71`
+- `p-281d80fa3ddc37414dc4eb05`
+- `p-bc665bdfb4d80f10477d52fe`
+- `p-98f19435c8ddd0ff6bb6727c`
+- `p-2032ad70a2693cf3304b5c33`
+- `p-cf79d3f9ecbbb0119147092e`
+- `p-9fdb22aa69235da9c8a1c38f`
+- `p-6ca7ee92bc712cff79f795a0`
+- `p-39e2ab4fb5dd101cf0bec0fe`
+- `p-6f5f7f905219e42a12d65b7a`
+- `p-f8879d7f265f660bfac1b5fe`
+- `p-e9795bf0a709aee384826086`
+- `p-96abc1efdacf5247527f4d24`
+- `p-036f26904a069ae7bef2a3c3`
+- `p-1d64ceca0bc3b4b7af1648e6`

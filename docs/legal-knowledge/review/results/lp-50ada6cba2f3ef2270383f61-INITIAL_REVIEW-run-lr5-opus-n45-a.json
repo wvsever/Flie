@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-50ada6cba2f3ef2270383f61",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n45-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e5283ed8ebd3fb1ec7afe4ec2e504be124d6b986",
+  "startedAt": "2026-12-11T04:15:52Z",
+  "completedAt": "2026-12-11T04:18:34Z",
+  "assigned": [
+    "lk-09753673-97e8-42d0-9b61-b2e2c6b43fb3",
+    "lk-19cc09b7-12ff-4a99-83c2-ef6017fb68c6",
+    "lk-2a6e913a-fe01-4e3d-84bb-299d11ed6b00",
+    "lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998",
+    "lk-3175bff1-bdcc-4f3a-80e0-ae809a540c48",
+    "lk-37d86984-9c5d-49f4-96f7-635737d0743f",
+    "lk-3a39f16c-9f8b-4dbc-973a-335b25682558",
+    "lk-47888a71-8740-498c-8e8b-e25fb4cfd131",
+    "lk-52e05ac6-9365-4576-908b-53c657fbc87d",
+    "lk-63c980e7-bc52-41cc-9b94-653dd26fd52c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09753673-97e8-42d0-9b61-b2e2c6b43fb3",
+      "inputSha256": "968e81be1ed94d1360580ebf566de799ae7ff10a524274d8b236cfa3b4be452c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b1f6ab38ed1a1124151de6cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c7b8a0ff32d6c0975115112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78a71a83cdbefd7dd0a3fb1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe705578bd3ff753e5f654f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85a5f402b8226627ffab9503",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "968e81be1ed94d1360580ebf566de799ae7ff10a524274d8b236cfa3b4be452c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Art. 46 §§ 1-2 read with arts. 45, 47, 49 and 53; 12 months from the art. 49 annex and the 80-hour minimum by derogation from art. 20 § 2 match both language columns. Term extended to 31 Dec 2026 by the binding agreement of 5 Feb 2026 (art. 4 § 2 replaces art. 82 § 1; it only adds art. 42/1 otherwise, art. 46 unchanged)."
+    },
+    {
+      "propositionId": "lk-19cc09b7-12ff-4a99-83c2-ef6017fb68c6",
+      "inputSha256": "38f3b85ef3cc9841606168c5061ad3816fcd187af96c7e2423a87b40fb964c46",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the premium CAO referred to in art. 62 § 1 was not identified. It is archived as pc124-cao-2023-06-26-training-premium (181720/CO/124, extended to 31 Dec 2026 by art. 6 of the agreement of 5 Feb 2026). Its arts. 5-7 set the conditions that art. 43 incorporates: training followed at the employer's request (Saturday), followed in full and completed successfully, Saturday training days of at least 8 hours and evening sessions of at least 4 hours. The refund amount and cap are correct; the eligibility prerequisites are only referenced, not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace the limitation with a reference to pc124-cao-2023-06-26-training-premium arts. 5-7 and add the worker-side conditions (full and successful completion of the module; Saturday day of at least 8 h, evening of at least 4 h; Saturday training at the employer's request) as conditions with evidence from that source, or record them in a linked proposition with a DEPENDS_ON edge.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ea5d14514e0f96309eba9e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90efbdffb4f90a9ffee76686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f573d1c050b8c169596ca4b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbfec413fa25ba73c7918f57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "38f3b85ef3cc9841606168c5061ad3816fcd187af96c7e2423a87b40fb964c46",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Art. 43 §§ 1-2 matches (EUR 10 per hour, evening cap 40 h per 1 Sep-31 Aug year); not amended by the 2025-2026 extension agreements. One MINOR completeness finding on the premium CAO conditions."
+    },
+    {
+      "propositionId": "lk-2a6e913a-fe01-4e3d-84bb-299d11ed6b00",
+      "inputSha256": "11d1656abe1c2ff8b4f0f22c653b95d4d25103c660afc93eb042c4de107f0185",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e70c505d1ebf27a9aeb4366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56375bf9e2c1c74657e012ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17462de56474b17cf070df18",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "11d1656abe1c2ff8b4f0f22c653b95d4d25103c660afc93eb042c4de107f0185",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Erratum page read in both columns: Dutch art. 13 § 1 and art. 48 § 2 corrected, second French chapter 4 renumbered 5 (master-mentor chapter, consistent with art. 44 § 2 'ce Chapitre 5'), 'Section 1' deleted in Title IV chapter 2. Decision date illegible, disclosed."
+    },
+    {
+      "propositionId": "lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998",
+      "inputSha256": "8a40ac26af975360f8c44d14a474d444d4661eab722a9ac9386ce8877f4b1a24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a7997c632725b28a88f3fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-305310cd15881806304c1f95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53a808f4efa22ff7308ad4c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bc6f18d92d2fd75a790d9b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab6c7e8bd6c849da226292c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f4bc26d834f223de491dff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a40ac26af975360f8c44d14a474d444d4661eab722a9ac9386ce8877f4b1a24",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Art. 40 §§ 1 and 3 match, with partner list and the Constructiv-recognition alternative. Debtor exclusions of arts. 38 § 3, 39 § 2 and 40 § 2 belong to the intervention itself and are outside this atomic centre requirement."
+    },
+    {
+      "propositionId": "lk-3175bff1-bdcc-4f3a-80e0-ae809a540c48",
+      "inputSha256": "bbdd28b3823e49f128aa2d37a71c3bd3aa931aa01e0c7c2c160f2fc9f66f4bd2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58891b24c28186e374293b86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6612c2d5ba609ca04a2348d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 3 October 2022 on various labour provisions (chapter 12, arts. 49-55, individual training right), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "bbdd28b3823e49f128aa2d37a71c3bd3aa931aa01e0c7c2c160f2fc9f66f4bd2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Art. 17 § 2 growth path matches exactly (2.5 days 2023-2025, then 3, 3.5, 4, 4.5, 5 from 2030); indefinite under art. 82 § 2 and untouched by the extension agreements. The underlying statutory provisions (arts. 50 and 53 of the Act of 3 October 2022) are not archived; the proposition discloses this limitation."
+    },
+    {
+      "propositionId": "lk-37d86984-9c5d-49f4-96f7-635737d0743f",
+      "inputSha256": "0f29f6f48e4f35889dd990ced27818caf11db0c7de67cc6e5b01b8a6e1e43235",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-40f80d4047e43b653c037575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a3b4cb9c00da0c05eb9edbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4e8b006b9176edf44b0bbd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3f45edcd44a48d541398ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0f29f6f48e4f35889dd990ced27818caf11db0c7de67cc6e5b01b8a6e1e43235",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Art. 49 §§ 1-2 match: annex within 30 days of the start, signed by employer, worker and Constructiv, minimum contents. The art. 46 / art. 49 start-date tension is correctly left unresolved."
+    },
+    {
+      "propositionId": "lk-3a39f16c-9f8b-4dbc-973a-335b25682558",
+      "inputSha256": "f566d788102227fe6d7f0606b838801fb903d6caf976dd049e2d76780c7e1f14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-98453b9a1e91ce56dc999ca0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dabdee13073a6c10f3b053",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53ed9a995914087194b61d69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dac5eb6c15a6c2c38837a111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f566d788102227fe6d7f0606b838801fb903d6caf976dd049e2d76780c7e1f14",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Art. 34 §§ 1-2 match (8 h minimum, parts of at least 2 h, by derogation from art. 20 § 2; only conforming short trainings get arts. 38-39 support)."
+    },
+    {
+      "propositionId": "lk-47888a71-8740-498c-8e8b-e25fb4cfd131",
+      "inputSha256": "d404341bd2e35aa2eeb5a637c70bcc81d6b3518a25d20ae932254e68bd1f4eaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-987325190c97d83b04c6a1a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded9b5eb292f45718be15b14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ed54a9738a3b105bcadc87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7b1831519e8a916faa80ac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-293f072ba508debef4e15918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40d05c4e233a3084d6f07582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d404341bd2e35aa2eeb5a637c70bcc81d6b3518a25d20ae932254e68bd1f4eaf",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Art. 21 cap of 140 h per worker per 1 Sep-31 Aug year and art. 20 § 2 programme bounds of 4-140 h match; art. 22 context correctly attributed."
+    },
+    {
+      "propositionId": "lk-52e05ac6-9365-4576-908b-53c657fbc87d",
+      "inputSha256": "1d557032cde17e56bb1fb606c20d3b97266ff1eef77b211bb5b30a84f705ea70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd21b38d336f5a72df6f8f96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-578c11adc30f2f026e0cd908",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-722e8be5285667509d901cf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b9cdf98b703bb32d339ba3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-874edf3fb28c304322bf1ac0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76ac2562f622e59c80c1413a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1d557032cde17e56bb1fb606c20d3b97266ff1eef77b211bb5b30a84f705ea70",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Art. 6 §§ 1-2 and 4 match: training table compulsory to access the schemes, first application assimilated, returned via a local employers' organisation to the Constructiv regional manager; union consultation shown as context."
+    },
+    {
+      "propositionId": "lk-63c980e7-bc52-41cc-9b94-653dd26fd52c",
+      "inputSha256": "bf213f291d46b62a8434d846486b17ee1a16d52b7e9beb1d8ad40b4e0985f869",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-111b0a2835a309c10601b91a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8da58a11db1ffa490d618585",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c3905ee5bfae91ddbb233f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-283e85980cab99394e63c678",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c04deb2cd7f9796c69db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f69a1b81527a627d3ce11ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 3 October 2022 on various labour provisions (chapter 12, arts. 49-55, individual training right), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "bf213f291d46b62a8434d846486b17ee1a16d52b7e9beb1d8ad40b4e0985f869",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source is a PC 124 (construction) collective agreement applying to employers and blue-collar workers of the joint committee (art. 1), extended to 31 December 2026 by the binding agreement of 5 February 2026.",
+        "blind": true
+      },
+      "notes": "Art. 17 § 1 and art. 82 § 2 match: companies with at least 20 workers, threshold under art. 50 § 2 of the Act, indefinite from 1 Jan 2023. The Act itself is not archived and its later amendments could not be checked; the proposition states this limitation. The Title III schemes through which the right is applied expire on 31 Dec 2026, which the limitation also discloses."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

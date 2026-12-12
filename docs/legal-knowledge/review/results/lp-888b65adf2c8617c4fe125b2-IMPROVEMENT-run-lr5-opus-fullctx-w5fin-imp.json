@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-888b65adf2c8617c4fe125b2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5fin-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a64a8cecfd2f215895af01e796766f4d1c6b4c22",
+  "startedAt": "2026-12-12T00:30:32Z",
+  "completedAt": "2026-12-12T00:35:10Z",
+  "assigned": [
+    "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab",
+    "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6ce41995-21dc-4c74-928d-dd8c5fe727ab",
+      "inputSha256": "ac9bee48d4f41e02decf7a2c6230c29d3619f4ab3c3e77735f2214b969bb86de",
+      "outputSha256": "c15dffe02332123812c8b1822f778650f3ec2e771511cc26ceb203f0f8ed2639",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5fin-a] Title and actor say only 'employers of part-time workers'. Act of 24 July 1987 on temporary work (temporary-work-act-1987), art. 19, second paragraph: while a temporary agency worker works at the user, the user is responsible for applying the provisions on the monitoring of part-time workers' performance 'zoals bepaald in de artikelen 157 tot 169 van de programmawet van 22 december 1989', which are deemed provisions applicable at the place of work (the King may allocate the obligations between user and agency; no such decree was read). For part-time agency workers placed with a construction company, the art. 160 deviation document duty therefore rests on that company as user, not only on the agency-employer; a company reading this record would assume the agency keeps the document.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the actor (and a condition or limitation) with evidence from temporary-work-act-1987 art. 19 (p-fc06f506f0299ed63b7d6473): during the placement the user is responsible for applying arts. 157 to 169 of the Programme Act of 22 December 1989 for temporary agency workers; note that no royal decree allocating the duties between user and agency was read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in temporary-work-act-1987 art. 19 (p-fc06f506f0299ed63b7d6473): during the placement the user is responsible for the place-of-work provisions, which the second paragraph (in force 5 August 2012) defines to include arts. 157 to 169 of the Programme Act of 22 December 1989; art. 32, § 4 (p-598b965f8dfca25343727884) extends this to workers made available. Actor, title and a new condition updated; no royal decree under art. 19, third paragraph, 2°, allocating duties between user and agency is archived, recorded as unknown.",
+          "resolutionEvidence": [
+            "p-fc06f506f0299ed63b7d6473",
+            "p-598b965f8dfca25343727884",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "MAJOR resolved: user company responsible for the art. 160 deviation document during an agency worker's placement (Temporary Work Act art. 19, art. 32 § 4); allocation decree unknown.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f7c2908a-5cb4-44cf-9d7c-944567e369f5",
+      "inputSha256": "c353acc03455622aeacc8236ae9aa7aaea22b15301d2f92871a159eac3ae8b4a",
+      "outputSha256": "09fa22948dacf17af9793c33ac493c42e0fe8c6743dcd1f6b488950176a31057",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5fin-a] Title and actor say only 'employers of part-time workers'. Act of 24 July 1987 on temporary work (temporary-work-act-1987), art. 19, second paragraph: while a temporary agency worker works at the user, the user is responsible for applying the provisions on the monitoring of part-time workers' performance 'zoals bepaald in de artikelen 157 tot 169 van de programmawet van 22 december 1989', which are deemed provisions applicable at the place of work (the King may allocate the obligations between user and agency; no such decree was read). For part-time agency workers, publishing the schedules (art. 157 copy/extract, art. 159 written notice and keeping) is the user company's responsibility during the placement; the record would lead a construction company to leave it to the agency.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Add to the actor (and a condition or limitation) with evidence from temporary-work-act-1987 art. 19 (p-fc06f506f0299ed63b7d6473): for temporary agency workers the user applies arts. 157 to 169 during the placement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in temporary-work-act-1987 art. 19 (p-fc06f506f0299ed63b7d6473): during the placement the user is responsible for the place-of-work provisions, which the second paragraph (in force 5 August 2012) defines to include arts. 157 to 169 of the Programme Act of 22 December 1989; art. 32, § 4 (p-598b965f8dfca25343727884) extends this to workers made available. Actor, title (keeping and notice duties of arts. 157 and 159) and a new condition updated; no royal decree under art. 19, third paragraph, 2°, allocating duties between user and agency is archived, recorded as unknown.",
+          "resolutionEvidence": [
+            "p-fc06f506f0299ed63b7d6473",
+            "p-598b965f8dfca25343727884",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5fin-a] Art. 159, second paragraph, last sentence, also requires the notified schedule of a worker outside the Work Rules Act to fall within the daily time window and days previously communicated by the employer; the condition paraphrases only the notice term.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add that, for workers outside the Work Rules Act, the notified schedule must lie within the previously communicated daily window and days of the week (art. 159, second paragraph, last sentence); for others the work rules set that frame (Work Rules Act art. 6, § 1, 1°, third paragraph, a) and b)).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Confirmed in art. 159, second paragraph, last sentence (p-9c57d7855b9ae9b715355012); new condition with evidence e31. The work-rules content on the frame (art. 6, § 1, 1°) is not recorded and is said so.",
+          "resolutionEvidence": ["p-9c57d7855b9ae9b715355012", "e31"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c57d7855b9ae9b715355012",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "MAJOR resolved: user company responsible for arts. 157-159 publication duties during placement; MINOR resolved: art. 159 schedule window condition added.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

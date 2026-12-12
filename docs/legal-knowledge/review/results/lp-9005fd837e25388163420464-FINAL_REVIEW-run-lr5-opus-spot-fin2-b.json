@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9005fd837e25388163420464",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-fin2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2b713a375366cda83c81890e7e7dbc6ddeea5b58",
+  "startedAt": "2026-12-11T18:22:14Z",
+  "completedAt": "2026-12-11T18:24:43Z",
+  "assigned": [
+    "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+    "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61",
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+      "inputSha256": "c5127bd9495ecd38ccf77e5b5f372717141ad45be8b545bc697f131bc07bdbbb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3"
+      },
+      "unreadSources": [
+        "Commencement royal decree under programme-act-2022-12-26 art. 48 (not located; record keeps force uncertified)"
+      ],
+      "attestation": {
+        "propositionSha256": "c5127bd9495ecd38ccf77e5b5f372717141ad45be8b545bc697f131bc07bdbbb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 23, 2 binds a construction company only where it itself performs art. 22, 2 cleaning/maintenance activities as contractor or subcontractor, which the actor, condition and negative scenario now state.",
+        "blind": true
+      },
+      "notes": "Art. 37 first paragraph read with arts. 22-24 and 36-38. Actor now limited to the art. 23, 2 employer; DEPENDS_ON scope record bound at its current digest (verified). Sanction line confirmed in social-penal-code-2010 art. 137/3, 2 (level 3, per person; in force 1 January 2024 per Justel). Paragraphs 2-4 are in sibling lk-bf9ea381; no overlap. Non-material: art. 22, 6 counts a party making workers available as a subcontractor; not needed for this duty."
+    },
+    {
+      "propositionId": "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61",
+      "inputSha256": "dfa2fcb3bc85644492c73faa76a6f877d92dfbb981a99708e3f8f87a42bd9aa1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The transferred duties exist only within the chapter's scope (art. 23, 2), which the scope limitation describes in text by naming lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8, but unlike its sibling lk-d140d99d the record has no typed DEPENDS_ON edge to that scope record (DEPENDENCY_COMPLETENESS probe). Content is correct; only the graph link is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a DEPENDS_ON relationship to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8 citing programme-act-2022-12-26 art. 23 (p-b4dba33c250c01ca9294a416).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Commencement royal decree under programme-act-2022-12-26 art. 48 (not located)"
+      ],
+      "attestation": {
+        "propositionSha256": "dfa2fcb3bc85644492c73faa76a6f877d92dfbb981a99708e3f8f87a42bd9aa1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company using temporary agency workers bears the transferred duties only for cleaning/maintenance activities within art. 23, 2, as the scope limitation and negative scenario state.",
+        "blind": true
+      },
+      "notes": "Art. 39 read with temporary-work-act-1987 art. 19 and Social Penal Code art. 137/3 (no line for art. 39, correctly flagged as unverified). Place-based reading removed; actor, condition (period at the user) and limitations match the text. Open points (coverage of making-available outside agency work, sanction of the user) are stated as unknown."
+    },
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 24 of the deposited agreement 117345 (p-47f50c9971774ba4fd72f2c4) gives entry into force on 1 September 2013 for an indefinite period, replacing the CLA of 13 September 2007; the record leaves timing empty and says the effective period is unverified, although the start date is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add a timing item or limitation: agreement in force from 1 September 2013, indefinite duration, terminable with two years' notice (art. 24, p-47f50c9971774ba4fd72f2c4); generally binding by royal decree of 28 April 2014.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e55bd029939f86d6572bca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d49c0ced609616351d8ab96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-09ce2ace8ac3091c69eb5092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1d96d38dc79a178d98b200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current OPOC/Constructiv contribution instructions (not archived): current rate not cross-checked beyond the FPS sheet of 13/10/2026"
+      ],
+      "attestation": {
+        "propositionSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers and agencies placing temporary agency workers with them owe the 9.12% on DmfA gross pay of manual and agency workers under deposited agreement 117345 art. 1, 2 and 4, generally binding by royal decree of 28 April 2014.",
+        "blind": true
+      },
+      "notes": "Rate 9.12% (9% + 0.12%) now rests on deposited agreement art. 2; base 100% of gross pay of manual and temporary agency workers on the quarterly DmfA (art. 4 § 1); art. 4 § 2 alternative pointed to lk-74da4b98; student-contract exclusion of art. 1 § 1 confirmed in the deposited text. Amendment 151099 art. 2 replaces only art. 1 § 2 (foreign employers), leaving the rate and base unchanged. Foreign-employer exemption handled in sibling records. EN sheet art. 10 wrongly says bad-weather stamps; not relied on for the rate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.1,
+      "detail": "run once by the orchestrator at 2b713a375366cda83c81890e7e7dbc6ddeea5b58 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 2b713a375366cda83c81890e7e7dbc6ddeea5b58 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

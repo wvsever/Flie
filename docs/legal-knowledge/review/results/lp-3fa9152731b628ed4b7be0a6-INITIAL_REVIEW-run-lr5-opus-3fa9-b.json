@@ -1,0 +1,587 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3fa9152731b628ed4b7be0a6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-3fa9-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b3403218319f7c37393cf7124e5bb1c1ddc65f6f",
+  "startedAt": "2026-12-10T23:36:55Z",
+  "completedAt": "2026-12-10T23:40:54Z",
+  "assigned": [
+    "lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977",
+    "lk-2375598e-871e-4bff-9d72-627d3a613591",
+    "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+    "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+    "lk-79bdd972-b103-424d-9f7f-8ff6df0160b6",
+    "lk-a720aeae-8271-4660-a27d-9f77632bcf5e",
+    "lk-b0f8e333-f0d2-41ee-80bc-1c4f661c8b62",
+    "lk-c5716e97-8b27-4189-a163-01d381b5eccd",
+    "lk-d02b083e-d338-4f40-a180-af9fa5196491",
+    "lk-e98271ec-97f0-479c-a613-8a82f1a326f9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977",
+      "inputSha256": "52695d9f7b24ce30ea4d92810076d1283517107e7c065bb31f871566fb293233",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action states as fact the FOD page's reading that arts. 54 and 55 WMGI apply to claims 'die ontstaan vanaf 1 januari 2020'. Circular 2024/C/88 (p-0e84475b42870701e04c209e) gives a different transitional test, citing art. 138 of the Act of 13 April 2019: the WMGI does not apply where an enforceable title already existed before 1 January 2020, and art. 54 § 4 (p-f0ba965b5ddf336a82b0af03) covers debts existing at the conclusion of the contract 'ongeacht hun datum van vestiging'. The limitations record this, but the action reads as settled law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Attribute the date test in the action to the FOD Financiën page ('according to the FOD page') and keep the transitional rule (art. 138 Act of 13.04.2019, not archived) as unverified.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7d838e7c02ce790e2544281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c3fd352d27f06f7df8e8f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b50ed69d921c8af6751f898",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "52695d9f7b24ce30ea4d92810076d1283517107e7c065bb31f871566fb293233",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies act as principals and contractors for works under art. 20 § 2 of VAT royal decree no. 1, which the cited regime covers.",
+        "blind": true
+      },
+      "notes": "Quotes exact; reference claims correctly attributed to FOD guidance in the title. Checked against recovery-code-art-54 (entry into force 01.01.2020, § 4) and circular-2024-c-88 IV. Transitional art. 138 of the Act of 13.04.2019 is not archived.",
+      "unreadSources": ["Act of 13 April 2019, art. 138 (transitional rule)"]
+    },
+    {
+      "propositionId": "lk-2375598e-871e-4bff-9d72-627d3a613591",
+      "inputSha256": "4688166e9bffd0a7d6b26eb418f813e254e5a11d7e08fd36ce4421c93d48008d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Only the agricultural exclusion is listed. Art. 58 WMGI (recovery-code-art-58, p-54dfe4105857b24085801843) states that arts. 54 and 55 do not apply to a natural-person principal having works carried out for purely private purposes; the actor 'principals' is otherwise unqualified. The exclusion never benefits a construction company acting as principal or contractor, so it does not change the company's duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 58 WMGI exclusion of natural-person principals acting for purely private purposes, cited from recovery-code-art-58.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb3016ab7e89cad74bd79a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fbf3cbd2e44a7e37db5de97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39168b501d50d68e112c51c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b369cdfc92fec052536787f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d275ac1bae4cd3b1dfdf15d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59fec9d82d85eaa7892ee225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e68feaa3cde47573efd4cb06",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4688166e9bffd0a7d6b26eb418f813e254e5a11d7e08fd36ce4421c93d48008d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies act as principals and contractors for works under art. 20 § 2 of VAT royal decree no. 1, which the cited regime covers.",
+        "blind": true
+      },
+      "notes": "Guidance summary faithfully rendered and labelled as guidance; sectors match recovery-code-art-53 (works, ready-mix concrete, agricultural exclusions). Statutory rate and trigger (art. 55 §§ 1-3, 5) checked; consistent with the limitations."
+    },
+    {
+      "propositionId": "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+      "inputSha256": "036cce2d351540265c32a294fc3418e893b1675d66f73dff494aede8bf8283e1",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition 'the contractor or subcontractor has debts under the self-employed social status' is the report's summary and is broader than art. 15/1. Under § 6 (p-b318df032fa7a5a808cf9e5c) the duty arises only where, at the moment of payment, the public database referred to in § 4 shows the co-contractor as having social debts; under § 4 (p-128cadafd96d426933a3f9ca) a contractor is listed only after RSVZ notified it and it neither paid nor agreed a payment plan within fifteen calendar days; and § 1 (p-598ed73ca5f65638c93131da) excludes from 'social debts' amounts totalling no more than EUR 558.55 (indexed yearly), amounts not yet due, amounts under a correctly respected payment plan, and amounts of a debtor who already has a debt under arts. 30bis or 30ter of the Act of 27 June 1969 and art. 55 WMGI. As stated, the condition would trigger withholding the statute does not require.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace the condition with art. 15/1 § 6 and § 4: the co-contractor is shown as a debtor of social debts in the public database at the moment of payment (listing after notification and 15 calendar days without payment or payment plan); cite § 1, 5° and its second paragraph for what counts as social debts, including the EUR 558.55 indexed floor and the exclusion where a debt under arts. 30bis/30ter or art. 55 WMGI already exists.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 15/1 § 7 (p-d12402609870d65fa559f543, in the bundle) excludes a natural-person principal having the works carried out purely for private purposes; exceptions is empty. Does not affect a construction company as payer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the § 7 exception with royal-decree-38-1967 p-d12402609870d65fa559f543 as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Quantity 0 and the title say 15% of the 'invoice amount due', while quantity 1 and § 6 say 15% of the amount owed excluding VAT. The two quantity claims are inconsistent on the VAT basis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Mark quantity 0 as the report's wording, or drop it, and state the base as the amount owed excluding VAT in the title.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The archived consolidated art. 15/1 carries the note '(1)<Ingevoegd bij W 2023-12-22/06, art. 65, 098; Inwerkingtreding : 01-07-2024>' and '(2)<W 2026-05-30/01, art. 142, 100; Inwerkingtreding : 11-06-2026>' for the amended §§ 4 to 6 (p-d1fd1bc5f33efbce48d7361d). The proposition says the start date is unfound without citing this Justel annotation; under D-047877e9 an annotation is not itself the instrument, but it should be recorded with conflict 4, as should the 2026 amendment of the database wording.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation quoting the Justel insertion note (in force 01-07-2024) and the Act of 30 May 2026 art. 142 amendment (in force 11-06-2026), and link them to conflict 4 of Q-e694eb3e without settling it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6103db8a5140ebf49e5a18b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a05a4fff5edb6230f38cdfd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5ec7d25df20e7e7089cc217",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecee34de15814329a7994ff8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f992c62a2b92c740ee55c643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-181609fd1262ce9958ac057a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-336c6516056c7f964822f266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40118ea9112b643eccb7f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f42a146fc079ef5174cdaa99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-672c8645bcf0dc854d00719b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-461586df1deccabf0f24ccc9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "036cce2d351540265c32a294fc3418e893b1675d66f73dff494aede8bf8283e1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies act as principals and contractors for works under art. 20 § 2 of VAT royal decree no. 1, which the cited regime covers.",
+        "blind": true
+      },
+      "notes": "Read art. 15/1 §§ 1, 2, 4-8 in royal-decree-38-1967. The no-cap claim is supported (no limiting clause; § 6 third paragraph provides refund of any excess). Start date stays with conflict 4 (Q-e694eb3e); not resolved here."
+    },
+    {
+      "propositionId": "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+      "inputSha256": "c55674ccd3a1d09fdd62a2a192159de1144e8e3c5d12811a235b8b5e41a37317",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6103db8a5140ebf49e5a18b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a05a4fff5edb6230f38cdfd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5ec7d25df20e7e7089cc217",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f74c44234cc9d2c4ca5141a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14ec21b06fe5f3fd655e0a8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63a94b85a4fd3b9b39b2dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f278c9966f292b5c90a2b93c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c55674ccd3a1d09fdd62a2a192159de1144e8e3c5d12811a235b8b5e41a37317",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The proposition allocates a GDPR role to RSVZ only and imposes nothing on a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/5 (inserted in the general regulation of 19.12.1967 by art. 2 of the royal decree of 17.07.2024) names RSVZ as controller for arts. 15/1, 17bis §§ 1ter-1quinquies and 23bis/1-23bis/3; DPA advice correctly marked as secondary. The report to the King's reference to 'artikel 53bis/4' is an error in the report, not in the proposition."
+    },
+    {
+      "propositionId": "lk-79bdd972-b103-424d-9f7f-8ff6df0160b6",
+      "inputSha256": "f33846d62e59b91a4d22764c219f65df8e05439f8fd40df05b226db272f1d905",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f33846d62e59b91a4d22764c219f65df8e05439f8fd40df05b226db272f1d905",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies act as principals and contractors for works under art. 20 § 2 of VAT royal decree no. 1, which the cited regime covers.",
+        "blind": true
+      },
+      "notes": "Matches royal-decree-2019-12-20 art. 4 (simultaneous payment, transfer or deposit only, invoice copy at the same time). Account-number conflict correctly recorded as unsettled guidance."
+    },
+    {
+      "propositionId": "lk-a720aeae-8271-4660-a27d-9f77632bcf5e",
+      "inputSha256": "b38c36e1de4aa828ab309a9995637a4371def413efe5e306c2c4293e2bac5bdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b38c36e1de4aa828ab309a9995637a4371def413efe5e306c2c4293e2bac5bdd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies act as principals and contractors for works under art. 20 § 2 of VAT royal decree no. 1, which the cited regime covers.",
+        "blind": true
+      },
+      "notes": "Circular wording rendered exactly and labelled guidance. Compared with recovery-code-art-55 §§ 3 and 5: statute says 'hoger dan of gelijk aan 7.143 euro' without a VAT basis and triggers full withholding on the co-contractor's confirmation or missing certificate; the 'automatic' rule below the threshold is the administration's reading. All three divergences are recorded in the limitations."
+    },
+    {
+      "propositionId": "lk-b0f8e333-f0d2-41ee-80bc-1c4f661c8b62",
+      "inputSha256": "5cbeeb0f27e371bce742ab4a82ee09db8df34942fb4c8c5719fcf294f46c5ebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4bd4c416454a698eb72b4e2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5cbeeb0f27e371bce742ab4a82ee09db8df34942fb4c8c5719fcf294f46c5ebe",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies act as principals and contractors for works under art. 20 § 2 of VAT royal decree no. 1, which the cited regime covers.",
+        "blind": true
+      },
+      "notes": "Matches recovery-code-art-53, first paragraph 5° and second paragraph (p-8bce7cf4f3abf43d13f95723), including the payment-plan and judicial-reorganisation exclusions."
+    },
+    {
+      "propositionId": "lk-c5716e97-8b27-4189-a163-01d381b5eccd",
+      "inputSha256": "2d474c8b58d2a78312631136794467c9a53e6be118ec99c97d436071e9d727b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty; art. 58 WMGI (recovery-code-art-58, p-54dfe4105857b24085801843) disapplies art. 55 for a natural-person principal having works done for purely private purposes. The circular mentions this exclusion only under joint liability. It never benefits a construction company as payer.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 58 WMGI exclusion as an exception, cited from recovery-code-art-58.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4bd4c416454a698eb72b4e2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2d474c8b58d2a78312631136794467c9a53e6be118ec99c97d436071e9d727b4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies act as principals and contractors for works under art. 20 § 2 of VAT royal decree no. 1, which the cited regime covers.",
+        "blind": true
+      },
+      "notes": "Matches recovery-code-art-55 §§ 1-3 and § 5 (database with evidential value)."
+    },
+    {
+      "propositionId": "lk-d02b083e-d338-4f40-a180-af9fa5196491",
+      "inputSha256": "2a1f0492a28a2c35b2fe516645276d7bbc333ba84c363e23b5493853e15008c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bf09dcbef8f6d0cbfc4c9197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5fe00181dcba254b3b80b76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa542fcaaa259e6c97bcb17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d3fe1afccd2b7157a348e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16b8466e6f22d1f21a8b972",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec9e3d73822eb870615ac46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8131525375e21e3b25595c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526a66afa5ff75d12cb5fc96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55f03d994f878d8f689f7b06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a695e5d8a0fb85475bd896d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2a1f0492a28a2c35b2fe516645276d7bbc333ba84c363e23b5493853e15008c4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies act as principals and contractors for works under art. 20 § 2 of VAT royal decree no. 1, which the cited regime covers.",
+        "blind": true
+      },
+      "notes": "Circular paraphrase accurate and labelled guidance; WMGI arts. 15 to 15/2 not archived, as the limitations state. The 'condition' on the fine is a consequence rather than a prerequisite; not material.",
+      "unreadSources": ["WMGI arts. 15 to 15/2 and 84"]
+    },
+    {
+      "propositionId": "lk-e98271ec-97f0-479c-a613-8a82f1a326f9",
+      "inputSha256": "b1c5a28155b07e5ab61e03d045afbc6eb18fde552b9d4b7bd20e273cace3b35c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 54 § 8 (p-db38d9a6a5ee242177fc6071) triggers the cascade when the sums claimed from a subcontractor under joint liability (§§ 1 and 2) were not or not fully paid; the subcontractor's failure to withhold is the circular's explanation of why that subcontractor was liable, not the statutory trigger. 'Subsidiary' in the title implies non-payment, so the defect is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the condition that the sums claimed from the subcontractor under art. 54 §§ 1-2 WMGI were not or not fully paid, citing recovery-code-art-54 § 8.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b1c5a28155b07e5ab61e03d045afbc6eb18fde552b9d4b7bd20e273cace3b35c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies act as principals and contractors for works under art. 20 § 2 of VAT royal decree no. 1, which the cited regime covers.",
+        "blind": true
+      },
+      "notes": "Cascade order and 30-day writ period match art. 54 § 8."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

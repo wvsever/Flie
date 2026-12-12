@@ -7,6 +7,7 @@ import { Session } from '../session/session.service';
 import type { MessageKey } from '../i18n/messages';
 import { belgianPublicHolidays } from '../shared/belgian-holidays';
 import type { CalendarEntry } from '../shared/calendar';
+import { replacedHolidayDates } from '../shared/replacement-days';
 import { shiftDays } from '../shared/today';
 import {
   arrangementsFor,
@@ -15,6 +16,9 @@ import {
   type TimeEntry,
   type WorkingTimeNote,
 } from '../shared/working-time';
+
+/** Days read either side of the week for replacement days (11 November 2028 → 26 December 2028). */
+const REPLACEMENT_REACH = 62;
 
 interface Line {
   readonly kind: WorkingTimeNote['kind'];
@@ -110,10 +114,15 @@ export class WorkingTimeNotes {
         // counts as no time.
         this.entries(shiftDays(week, -7)).catch(() => ({ entries: [] })),
         // Administrators read the company calendar, with its replacement days; others get the
-        // statutory holidays only.
+        // statutory holidays only. Read about two months either side, so a replacement day
+        // outside the week still shows that a holiday in it is replaced.
         this.session.isAdmin()
           ? this.api
-              .get<{ entries: CalendarEntry[] }>(`/calendar?from=${week}&to=${sunday}`)
+              .get<{
+                entries: CalendarEntry[];
+              }>(
+                `/calendar?from=${shiftDays(week, -REPLACEMENT_REACH)}&to=${shiftDays(sunday, REPLACEMENT_REACH)}`,
+              )
               .catch(() => ({ entries: [] as CalendarEntry[] }))
           : Promise.resolve({ entries: [] as CalendarEntry[] }),
         // The company's arrangements word the notes; supervisors get the company's choices only,
@@ -131,12 +140,14 @@ export class WorkingTimeNotes {
         for (let day = entry.startsOn; day <= entry.endsOn; day = shiftDays(day, 1))
           holidays.set(day, entry.name);
       }
+      const years = new Set([Number(week.slice(0, 4)), Number(sunday.slice(0, 4))]);
       const notes = weekNotes({
         monday: week,
         entries: current.entries,
         before: before.entries,
         timeZone: this.company.timeZone(),
         holidays,
+        replacedHolidays: replacedHolidayDates(years, calendar.entries),
         arrangements: arrangementsFor(arranged.arrangements, this.workerId()),
       });
       if (week === this.week()) {
@@ -262,7 +273,10 @@ export class WorkingTimeNotes {
             hours: this.hours(note.ms),
             name: note.name,
           }),
-          next: t('workingTime.next.holiday', { date: this.i18n.formatLocalDate(note.restBy) }),
+          next:
+            note.replaced === true
+              ? t('workingTime.next.holidayReplaced')
+              : t('workingTime.next.holiday', { date: this.i18n.formatLocalDate(note.restBy) }),
         };
       case 'night':
         return {

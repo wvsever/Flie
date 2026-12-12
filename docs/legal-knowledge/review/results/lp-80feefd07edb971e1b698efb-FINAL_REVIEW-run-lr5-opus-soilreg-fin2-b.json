@@ -1,0 +1,1494 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-80feefd07edb971e1b698efb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-soilreg-fin2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "64d1711c60e47d5c0ff282752e561598754b9752",
+  "startedAt": "2026-12-11T18:10:52Z",
+  "completedAt": "2026-12-11T18:13:35Z",
+  "assigned": [
+    "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+    "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+    "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+    "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+    "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+    "lk-69be970e-051f-4b55-9686-10cc7b21b855",
+    "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+    "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+    "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+    "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+    "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+    "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+    "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+    "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23",
+    "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+    "lk-da941e86-a9af-44d6-a9c1-d05515fed7a7",
+    "lk-dc2eae13-080c-4203-b654-dd5ad382d744",
+    "lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16",
+    "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+    "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+      "inputSha256": "cc50c4279beaedc71b05dc47366e7be9b7426444d5647b83633f936570cc7201",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says 'rechtsvoorganger' is not defined in the passages read, but art. 2, 27° (archived, version from 22 June 2024, passage p-e287476522d8097d5552494e, quoted in lk-77a36117) defines it narrowly as a legal person linked by legal succession, merger, split, contribution or transfer of a universality or branch of activity. Without it a reader may take the art. 23, § 3 limit to cover any previous owner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace the note with a reference to the art. 2, 27° definition (legal-person succession links only), as lk-56844d6f does.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "cc50c4279beaedc71b05dc47366e7be9b7426444d5647b83633f936570cc7201",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Art. 22 last paragraph and art. 23 exemptions and § 3 limit read correctly; actor, condition and revival of OVAM's power entailed."
+    },
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "7e81702cbe63254f12c9c8be3ca536f70708ebb0c21bdc0745855b4baf3a7000",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts",
+        "Amending act behind the future Codex versions 1429109-1429135 (commencement 'DateToBeDeterminedByFlemishGovernment')",
+        "Versions of Soil Decree arts. 154 and 155 before 20 August 2026 and any Flemish Government rules on appeal documents or digital procedures (art. 4, § 2; art. 154, § 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e81702cbe63254f12c9c8be3ca536f70708ebb0c21bdc0745855b4baf3a7000",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Appeal under art. 11 with arts. 153, 154 § 1 and 4 § 1 correctly stated; pre-20 August 2026 versions and digital route kept unknown."
+    },
+    {
+      "propositionId": "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+      "inputSha256": "03e5bb67eaf1ed36d7875dd16447f217f8b7082863828b4c5e54f23a8fe98f83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c997bb60f1c5e309e620a24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts",
+        "Amending act behind the future Codex versions 1429109-1429135 (commencement 'DateToBeDeterminedByFlemishGovernment')",
+        "Versions of Soil Decree arts. 154 and 155 before 20 August 2026 and any Flemish Government rules on appeal documents or digital procedures (art. 4, § 2; art. 154, § 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "03e5bb67eaf1ed36d7875dd16447f217f8b7082863828b4c5e54f23a8fe98f83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Appeal under art. 12 § 4 with art. 155 § 1 full-appeal scope correct; future '....' not read as repeal."
+    },
+    {
+      "propositionId": "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+      "inputSha256": "989388e6efcb3877c4ca04697ff0e8cd676fe05b7dbabe340f176995572e2391",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Art. 22, 3° turns on the operator's and user's exemption under art. 23, § 1 (records lk-56844d6f and lk-bf4f2fb3), but the record has no DEPENDS_ON edges, unlike the parallel new-contamination record lk-638cdfd5, so a change to those records would not mark this one stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add DEPENDS_ON edges to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf and lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d with evidence e2 and bind their digests."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "989388e6efcb3877c4ca04697ff0e8cd676fe05b7dbabe340f176995572e2391",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Owner cascade under art. 22, 3° and art. 23 § 2 exemptions (incl. pre-1993 private use and partial exemption) entailed; future art. 23 § 2 checked identical."
+    },
+    {
+      "propositionId": "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+      "inputSha256": "6a61245172816af1ca8c04c4f2c5acdbdf16f7a9b17f035d63e94c372a063f70",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23": "df311191894e12d927fe9ae1b434ff5dd5eebfa1247e4e733e98d26fa0652873"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "6a61245172816af1ca8c04c4f2c5acdbdf16f7a9b17f035d63e94c372a063f70",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Operator exemption art. 23 § 1 cumulative conditions and § 3 limit correct; dependency bound."
+    },
+    {
+      "propositionId": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+      "inputSha256": "0076c77e7b0803ea7b0497ac12b314dfe3ffb9b9edf0e163f5c2a24562883b3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "359d0aff9d6530b6acdfe1cb954c9e66a4e2192df798495dcf3880b70d468575",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "4e258d2d4eaa7eb07f9a58b389634d9c71c22d23db502f1ad9c1c9d813480819"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "0076c77e7b0803ea7b0497ac12b314dfe3ffb9b9edf0e163f5c2a24562883b3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Owner duty under art. 11, 3° correct; mixed case kept unknown; dependencies bound."
+    },
+    {
+      "propositionId": "lk-69be970e-051f-4b55-9686-10cc7b21b855",
+      "inputSha256": "c3fe17d11df63115525c7e3e327908ca6affeec7110e64c780a5c1b57b1612cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "c3fe17d11df63115525c7e3e327908ca6affeec7110e64c780a5c1b57b1612cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "OVAM's discretionary term power under art. 22 second paragraph correctly stated; no fixed days."
+    },
+    {
+      "propositionId": "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+      "inputSha256": "ff360592ab9841974efcea7c951525812976784e24b39942bc0a07d3a9cecf02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "359d0aff9d6530b6acdfe1cb954c9e66a4e2192df798495dcf3880b70d468575",
+        "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04": "0595fdfda73e3ea6628e07799536830de7d15e9f03da43acfad5818bc84b4d33",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "4e258d2d4eaa7eb07f9a58b389634d9c71c22d23db502f1ad9c1c9d813480819"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "ff360592ab9841974efcea7c951525812976784e24b39942bc0a07d3a9cecf02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 3 and art. 2, 27° definition correctly combined; negative scenario sound."
+    },
+    {
+      "propositionId": "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+      "inputSha256": "1006fcc610ed18cb746c3b6bfedc488dd3a20139a80118dedb377c88dfbb5455",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f8216975785347a3ad5c7212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-266d10bbe0f0f19cfcd7d3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de7875164d08857e122c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts",
+        "Amending act behind the future Codex versions 1429109-1429135 (commencement 'DateToBeDeterminedByFlemishGovernment')"
+      ],
+      "attestation": {
+        "propositionSha256": "1006fcc610ed18cb746c3b6bfedc488dd3a20139a80118dedb377c88dfbb5455",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Pending future amendment affecting the appeal route of a construction company in Flanders as operator, user or owner; commencement unknown, not current law.",
+        "blind": true
+      },
+      "notes": "Removal of art. 22 appeal paragraph in future version verified by comparing p-b456 and p-266d; commencement and later amendments kept unknown."
+    },
+    {
+      "propositionId": "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+      "inputSha256": "bd83ede6c829f8e1bd51f872eda2ddfd2e2aaa6730f3788dea9bdb48757f92de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Art. 22, 2° shifts the summons to the user when the operator is exempted under art. 23, § 1 (record lk-56844d6f), but the record has no DEPENDS_ON edge, unlike the parallel new-contamination record lk-da6c82f9.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-56844d6f-1f54-4af3-a418-7cb377ecacdf with evidence e2 and bind its digest."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "bd83ede6c829f8e1bd51f872eda2ddfd2e2aaa6730f3788dea9bdb48757f92de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "User cascade under art. 22, 2° and user definition art. 2, 17° correct."
+    },
+    {
+      "propositionId": "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+      "inputSha256": "a9a272ad317f8196ef64db3bf2b24a7b95d697d0175dc754397097797979d7a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92dd74a43c0e9dfe587778da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfc966c107c479403edefab8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d52ebd4676ffa99bbb35f11c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts",
+        "DABM classification list (indelingslijst, VLAREM II annex) and earlier DABM art. 5.1.1 versions"
+      ],
+      "attestation": {
+        "propositionSha256": "a9a272ad317f8196ef64db3bf2b24a7b95d697d0175dc754397097797979d7a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Operator duty under art. 11, 1° with art. 9 triggers and DABM exploitant definition correct; contractor status kept unknown."
+    },
+    {
+      "propositionId": "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+      "inputSha256": "e8d73da893e00e4c04c12873d0c7f4c32e8161e7c4683605456c4490244a63d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Unlike its sibling appeal records lk-1a606400 and lk-4d4ab8b5, this record does not state that art. 4, § 2 may allow a digital route for notifications and procedures under rules the Flemish Government sets (passage p-a237270a7b9f6297d0ff84d7 is listed as context only), so the registered-letter condition reads as exhaustive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the art. 4, § 2 condition with its implementing rules unread, worded as in lk-1a606400."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts",
+        "Amending act behind the future Codex versions 1429109-1429135 (commencement 'DateToBeDeterminedByFlemishGovernment')",
+        "Versions of Soil Decree arts. 154 and 155 before 20 August 2026 and any Flemish Government rules on appeal documents or digital procedures (art. 4, § 2; art. 154, § 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "e8d73da893e00e4c04c12873d0c7f4c32e8161e7c4683605456c4490244a63d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Appeal under art. 22 third paragraph correct; scope of review stated as reading, unknown."
+    },
+    {
+      "propositionId": "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+      "inputSha256": "5f5b15a52514850b4cae3f985d91aea7891cd542656b3f7c9e0d6e79cb3d544c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8bb33908-f61d-4dad-b179-d3ffab6be519": "bd83ede6c829f8e1bd51f872eda2ddfd2e2aaa6730f3788dea9bdb48757f92de"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "5f5b15a52514850b4cae3f985d91aea7891cd542656b3f7c9e0d6e79cb3d544c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "User exemption by corresponding application of art. 23 § 1 correct; dependency bound."
+    },
+    {
+      "propositionId": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+      "inputSha256": "359d0aff9d6530b6acdfe1cb954c9e66a4e2192df798495dcf3880b70d468575",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3": "a9a272ad317f8196ef64db3bf2b24a7b95d697d0175dc754397097797979d7a0"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "359d0aff9d6530b6acdfe1cb954c9e66a4e2192df798495dcf3880b70d468575",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Operator exemption art. 12 § 1 correct; dependency bound."
+    },
+    {
+      "propositionId": "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23",
+      "inputSha256": "df311191894e12d927fe9ae1b434ff5dd5eebfa1247e4e733e98d26fa0652873",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c997bb60f1c5e309e620a24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa21fcb5abc9e7848961a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b6e341ccf1ce13227159a0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4ae7e49f97483b568cafa2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts",
+        "DABM classification list (indelingslijst, VLAREM II annex) and earlier DABM art. 5.1.1 versions"
+      ],
+      "attestation": {
+        "propositionSha256": "df311191894e12d927fe9ae1b434ff5dd5eebfa1247e4e733e98d26fa0652873",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Operator summons under art. 22, 1° with art. 19 triggers and DABM definition correct."
+    },
+    {
+      "propositionId": "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+      "inputSha256": "a3a0f22dbd5f1e6cce31b4018dbd90345f6cd5dbc6585cf9f0f5ace7e178dea2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "359d0aff9d6530b6acdfe1cb954c9e66a4e2192df798495dcf3880b70d468575"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "a3a0f22dbd5f1e6cce31b4018dbd90345f6cd5dbc6585cf9f0f5ace7e178dea2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "User duty under art. 11, 2° correct; dependency bound."
+    },
+    {
+      "propositionId": "lk-da941e86-a9af-44d6-a9c1-d05515fed7a7",
+      "inputSha256": "20df4f53c9504057216c4265fc30e8df5c96564574e62b4b79f2228c69dcabef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The sibling amendment record lk-7dec08d7 notes that arts. 154 and 155 received later current versions from 20 August 2026 (Codex 1548629, 1548630, publisher end 2999-12-31) and that art. 132 from 6 December 2026 still refers to arts. 153-155, so whether the pending removal (future Codex 1429133-1429135, lower IDs) will still commence in full is unknown. This record omits that caution.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the same limitation as lk-7dec08d7 on later current versions and the uncertain fate of the pending removal.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dcc5634e87353ca68ec8ae67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2934b95aff06195bb0e011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8216975785347a3ad5c7212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-266d10bbe0f0f19cfcd7d3b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93c40f6af05e1eb8a4f2ccb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts",
+        "Amending act behind the future Codex versions 1429109-1429135 (commencement 'DateToBeDeterminedByFlemishGovernment')"
+      ],
+      "attestation": {
+        "propositionSha256": "20df4f53c9504057216c4265fc30e8df5c96564574e62b4b79f2228c69dcabef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Pending future amendment affecting the appeal route of a construction company in Flanders as operator, user or owner; commencement unknown, not current law.",
+        "blind": true
+      },
+      "notes": "Future art. 12 § 4 '....' and arts. 153-155 '...' correctly described; commencement unknown."
+    },
+    {
+      "propositionId": "lk-dc2eae13-080c-4203-b654-dd5ad382d744",
+      "inputSha256": "003d1976194e5fcb9fd311caebfdcf69815b101d331b3394b173b3120e03df4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "003d1976194e5fcb9fd311caebfdcf69815b101d331b3394b173b3120e03df4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "OVAM's power under art. 11 second paragraph first sentence correctly stated."
+    },
+    {
+      "propositionId": "lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16",
+      "inputSha256": "da8a42e9dc79fad351502cfc0b3661cf1e783bc9bccf1c716b4d534eb86bbee7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The sibling amendment record lk-7dec08d7 notes that arts. 154 and 155 received later current versions from 20 August 2026 (Codex 1548629, 1548630, publisher end 2999-12-31) and that art. 132 from 6 December 2026 still refers to arts. 153-155, so whether the pending removal (future Codex 1429133-1429135, lower IDs) will still commence in full is unknown. This record omits that caution.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the same limitation as lk-7dec08d7 on later current versions and the uncertain fate of the pending removal.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a385de98be01e3602c599bc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b922d947a552bccd23824377",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1af77cb8f3329521a605975",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts",
+        "Amending act behind the future Codex versions 1429109-1429135 (commencement 'DateToBeDeterminedByFlemishGovernment')"
+      ],
+      "attestation": {
+        "propositionSha256": "da8a42e9dc79fad351502cfc0b3661cf1e783bc9bccf1c716b4d534eb86bbee7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Pending future amendment affecting the appeal route of a construction company in Flanders as operator, user or owner; commencement unknown, not current law.",
+        "blind": true
+      },
+      "notes": "Future art. 11 drops the appeal sentence; verified against p-0d15 and p-b922."
+    },
+    {
+      "propositionId": "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+      "inputSha256": "0595fdfda73e3ea6628e07799536830de7d15e9f03da43acfad5818bc84b4d33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db81d485ae02e4900589b970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8969f1c5ffec58f557c8391",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-402347c1d482ed3b0251cdc7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8": "0076c77e7b0803ea7b0497ac12b314dfe3ffb9b9edf0e163f5c2a24562883b3f"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "0595fdfda73e3ea6628e07799536830de7d15e9f03da43acfad5818bc84b4d33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "Owner exemption art. 12 § 2 three cumulative conditions, VLAREBO art. 50 elements and § 3 limit correct; dependency bound."
+    },
+    {
+      "propositionId": "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f",
+      "inputSha256": "4e258d2d4eaa7eb07f9a58b389634d9c71c22d23db502f1ad9c1c9d813480819",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-da6c82f9-9a21-4419-bb85-14a427d6982b": "a3a0f22dbd5f1e6cce31b4018dbd90345f6cd5dbc6585cf9f0f5ace7e178dea2"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette (Belgisch Staatsblad) text of the Soil Decree and its amending acts"
+      ],
+      "attestation": {
+        "propositionSha256": "4e258d2d4eaa7eb07f9a58b389634d9c71c22d23db502f1ad9c1c9d813480819",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish Soil Decree provision that reaches a Belgian construction company in Flanders as operator, user or owner of its own yard, depot or land, or as addressee of OVAM's decisions; contractor-on-client-land status stays unknown.",
+        "blind": true
+      },
+      "notes": "User exemption art. 12 § 1 third paragraph correct; dependency bound."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 43.4,
+      "detail": "run once by the orchestrator at 64d1711c60e47d5c0ff282752e561598754b9752 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at 64d1711c60e47d5c0ff282752e561598754b9752 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

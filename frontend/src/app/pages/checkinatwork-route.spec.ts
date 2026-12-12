@@ -25,7 +25,7 @@ describe('CheckinatworkRoute', () => {
     expect(new URL(CHECKINATWORK_URL).hostname).toBe('checkinatwork.socialsecurity.be');
     expect(link?.getAttribute('target')).toBe('_blank');
     expect(link?.getAttribute('rel')).toContain('noopener');
-    expect(root.textContent).toContain('before work begins');
+    expect(root.textContent).toContain('each day before they enter the site');
     expect(root.textContent).toContain('Flie sends nothing there');
   });
 

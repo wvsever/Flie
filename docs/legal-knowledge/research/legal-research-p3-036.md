@@ -2,307 +2,294 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-66a9df8084a5d57bfd2f7800`
+Batch identity: `rb-22b9d4616b481cde0e3dc0db`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-## rq-6015230a88d2658061d89b25cc2f14c2
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+## rq-fe9ea3fb049fc072a7c227620512efb7
+
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 22
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1d41385cf517217ba33e4dc3`
-- `p-5589b282c8cd4f832842f87f`
-- `p-294e91e86919360450a2e9d1`
-- `p-6c8b282315cf85e43719b1e2`
-- `p-6ad23ac7a3ab7eb0b2191d22`
-- `p-5e1b4797c3a12ca9158f565d`
-- `p-ee2cbb69e98fad6e5f16eafb`
-- `p-6d0a5e99f3a492b6800fe2fb`
-- `p-a810992c04a65f57dc5b006b`
-- `p-a75e6a02eb36f946a89700af`
-- `p-d53d4e7823cc2c13d012eb23`
-- `p-b98c727de9052d1fa9724def`
-- `p-0812ba1ce9c416e21ab51dda`
-- `p-d8b7e94b0b23fab8e3859e37`
-- `p-e822d908040dd567988bc414`
-- `p-1c21aad4d57f72e9607a2dd2`
-- `p-d80b585025d13bdb662a057b`
-- `p-c14881992c0db483d6cd4b62`
-- `p-f7582d308b117d3e40b50306`
-- `p-f17555019b89a6e5fe5efd75`
+- `p-a989c01deef58851675d9958`
+- `p-f37d6ee1144f433b8779ff50`
+- `p-d4127866e5dc13961dae7def`
+- `p-eedb9ed18ee1596ff4f00852`
+- `p-a811488de571687df6929538`
+- `p-f1ddad4694ba79d69975a586`
+- `p-e03a7cc121325e52cd065878`
+- `p-23c5aea796ca837acca63046`
+- `p-eef2c35be92d145e20065633`
+- `p-4bd9730aa1d3f75e51605e21`
+- `p-7d24c322fc2381c52f06add6`
+- `p-955feaa5825e4109e5457155`
+- `p-b3ffa60b06787ee8f13a205f`
+- `p-0e906c84be4e0d88f4146226`
+- `p-75c907f39bb75779d8d01e80`
+- `p-4b0dbe1888eb19000a6652e5`
+- `p-880407091d7f1f47aaf9c4f6`
+- `p-d718ae367d9a90cae8e43c3f`
+- `p-997eadd41a9a4c6dba875e97`
+- `p-cf01f8d18ce2128f758462e5`
 
-## rq-231ddf533bc3c80c1559a6a517994463
+## rq-2b7ab3c667cffd5d1a1767b41121aba0
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 34
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-50cf2209670cbea1e76288d4`
-- `p-9f026fcc85efe01b03e37b39`
-- `p-514827df13784be158ec3ef3`
-- `p-66e874bdad03ceb1781bc185`
-- `p-83cf534c625f8c0ec9febb3e`
-- `p-c7895616ab041fa9bd15ef11`
-- `p-56a4e6bc752677cb0c57c668`
-- `p-4bf924ed4be3c15ceda55950`
-- `p-d0cce2a74abdd3d71a7d2c3d`
-- `p-cdb49948e6d956877fdc4c87`
-- `p-53edbcd44ffcaf4a681359fb`
-- `p-bd142fd41f7b846b23d545ab`
-- `p-67097e277176b43883c7c52d`
-- `p-2b6476dfb19aee47077176b0`
-- `p-53034178a0bd5b10e68d4cd7`
-- `p-5914c77e082effca0abd12a9`
-- `p-5f3062e23ef74d1fc20ca37b`
-- `p-c03e0f659611d4fce596a25c`
-- `p-c704f43e4fe7a35563277ab0`
-- `p-6a4755460a702046c0a1239d`
+- `p-7d0000eb5b3e56234520bf12`
+- `p-6a684a4ebab8f2e8a15fb806`
+- `p-a577d534362daa35ffc0e0d7`
+- `p-f23fcd215b7925a9d315cb95`
+- `p-0a4458fdebb6a955f7884682`
+- `p-b15befd7bd6e18c0c4021e85`
+- `p-c1bb857d9cf8250e89a89307`
+- `p-c81f86b576ac1f1a36e3cdab`
+- `p-3a3e0671d2b723a3e13242b4`
+- `p-82894acc4c9cf3d26ea0b399`
+- `p-1c90ca96591b56ec16767de0`
+- `p-d527275c8e5b2032cafd5d74`
+- `p-0ce75d3db6993f0e6fe6d736`
+- `p-d45a84c5ec15640a90614062`
+- `p-5bfc42d07fa36498b544bd6d`
+- `p-a59f97c8797503c5eef16644`
+- `p-f645838a857e4dd334747c8a`
+- `p-9ebeb46707a1dee0cb9b2598`
+- `p-109c2d6b799197692bb843fc`
+- `p-e37c2b9735f84dced17c08fc`
 
-## rq-17ff97aab73c4bce466ace42d3e0125f
+## rq-79fb5ef8f5ad29c4992751aa9ceda321
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 21
+- Passages: 20; candidate signals: 90
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5df98850ac2ea31d49a4a2ee`
-- `p-5e07b33c220173fa0da141b2`
-- `p-a0b023388f1599020f9dd519`
-- `p-87119d5867224b68fa71a2ad`
-- `p-07054bb7aec3fe2eb8e76a45`
-- `p-6bb05cd873eab14ea948bfd7`
-- `p-0c384ef9be2c676aaa55fd7e`
-- `p-7a51639e80a1b48a99b1b9c3`
-- `p-f5be6cecf060a97c74a1ccaa`
-- `p-c95883cd7caf2d2f56b4da72`
-- `p-5ddf900a7a9b08715fa0d89c`
-- `p-c46b4e5b85235f20667772ba`
-- `p-3bb167f50cdace0df97136bc`
-- `p-65bb392d93f6213cb0892c6a`
-- `p-523831b8b5e3c3820e769145`
-- `p-b2da5260e90539dbc60d854d`
-- `p-0a5fc17496c8661e0c255cd3`
-- `p-fefde9085ed61fb310161d7a`
-- `p-1bfe80260a7251dd34d891d9`
-- `p-000b7ff8114d7c7475d1a94d`
+- `p-42c8e023f893a2749fe02593`
+- `p-a514e24578aed4adfbe1eecf`
+- `p-693646ba411353af8f53357d`
+- `p-d366be9e2eaa8c6e2dfea556`
+- `p-9f73cddaf97e2fe0b62beba5`
+- `p-1f8d684b1eff3e931ea4053a`
+- `p-b53f540b097dfaea3bfb3692`
+- `p-f7c9c3cd28d1d8e2fcfd8a46`
+- `p-4d3cc8d4c7d076c12e25573c`
+- `p-547fe6500b55acaf9ba760a5`
+- `p-c9faba6655ada2982482704f`
+- `p-874426532a6b1fafebd749d5`
+- `p-61fcc159e358d4a319ffbb44`
+- `p-786cafd17b9a85fb46bc64f8`
+- `p-f87761847ad3575499adfa34`
+- `p-e3b593d63dcfe3c99f45bae5`
+- `p-600bc8fe60f80f9db1548183`
+- `p-add60e56b7bf423fbb068397`
+- `p-d34b96d371323ae958f715d4`
+- `p-da61ad052a841dc53f8a322d`
 
-## rq-9b0bf3bdbd4c4225bb5cf5ddbe876c3c
+## rq-659da362ed266cb35e235905a2fd35b9
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 74
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-730e35671aef6ac356be974a`
-- `p-ca3cdd6a86960ca3605ce3fe`
-- `p-db46b279971734bce8be3835`
-- `p-add550d23c23dadaf43fdc05`
-- `p-be7d84a93e0b4bc10bead208`
-- `p-52affa71ba247d888df15652`
-- `p-b42e82c5b98df308017b7325`
-- `p-8cac6f3e35d7b1ca62337a74`
-- `p-67c6f3fe9b4756f58986fcca`
-- `p-9cb87e69a63abe3d98073d79`
-- `p-66709a0728fa1d1e1417bed3`
-- `p-6448b13a6b4f5e0b4dd91934`
-- `p-0bf06099894a45dfb8d765c2`
-- `p-c29f92f6d6126fd6536cdca2`
-- `p-82d5c44288275f23f9e7d57c`
-- `p-c9e02243b63076fa54f8a3a7`
-- `p-f23da56083b56d70c925c2b2`
-- `p-2a48baa166f0f8c88721f225`
-- `p-c7dd7a3237f7b4c6214932af`
-- `p-556fc0144b2fcd3fceac829c`
+- `p-ad824186f22202cae0ad4d51`
+- `p-91ca336f898d1309dc37b3c6`
+- `p-145af015f50c2b846f46d071`
+- `p-fc3a9502768c8b100693f879`
+- `p-f220f5c7f128c631956b2cda`
+- `p-66a1ec8a420b5b91584dcf33`
+- `p-ae8779dc25c0b4adcddaad6a`
+- `p-94f5c05ae0656c9f494f1443`
+- `p-7ca8cf1784f7e5a8fdca5010`
+- `p-49acd28e5b9ab201e88e2401`
+- `p-db317484bacce15e1444e876`
+- `p-451495f46411e70c7053a775`
+- `p-ed116c9de5de76434c28145d`
+- `p-d0eca7cccef9032ed4fb8ca0`
+- `p-807cc1441d20d77b54aacf99`
+- `p-f5ac3933e5bff1fc6d63969e`
+- `p-4639dc9fbbf5a4ce41d49c0a`
+- `p-5b3ce546fc68806f3a441570`
+- `p-c4cba4d9faaa8773bf0e4547`
+- `p-90d74e777d6d396cfcae833f`
 
-## rq-964568170575ffaf9026746fde12144b
+## rq-e98bf417a31ca2205d59b16d0bdd628d
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 61
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-41bb11d78c85789b6b97d23f`
-- `p-f8c0938775925779494d12f8`
-- `p-b5b09178cd044a6bb9295d4d`
-- `p-c041f7211f72c3440ed5b675`
-- `p-29270c1503dcf5b6c484ab09`
-- `p-a2cee186247cd79e17c5baf6`
-- `p-e42c76f0e59d74408c1ef92e`
-- `p-c506c92e77d657cf8cb34394`
-- `p-32d76824f76951bf28613bfd`
-- `p-a92afbdb3e592a07af866208`
-- `p-b82f1d64d8ee1bd8b1ad6f8c`
-- `p-0fad49234aac94a19e3a9500`
-- `p-433fecf43c46d715342cd8e8`
-- `p-45eab8f18edcd35e64bec8a8`
-- `p-0df586561b6eafc4f37a2055`
-- `p-b050c6e84485beaebc8e7d27`
-- `p-8ba08d90a716e9e35220edd0`
-- `p-0205493a1cfe5e8f575a5fd1`
-- `p-e74d4c7b1044a6a6f8d05a26`
-- `p-7470daa8b2382337479c4a72`
+- `p-f95d1f164f52e5be384ec55c`
+- `p-5b34800a32d527c6eb797597`
+- `p-c614232537c68e4ef81e0f82`
+- `p-c49317550afbacaef5162ff7`
+- `p-f43dc0f373214818f5fb9c49`
+- `p-93c112a88912c5d94eb74b44`
+- `p-ef295a9a81008e652d719790`
+- `p-d2f1e064e42830a43ce243e0`
+- `p-84d1dd5a1ed0dfc0fe0f572e`
+- `p-1fafe2f78a23b33d5b92142d`
+- `p-0d7a28815f6213382ef475ef`
+- `p-6181108e8766bb6c8fe7cd24`
+- `p-010dd0236a64d9c09a98dfc6`
+- `p-c80fff2ceb43430d71b0e6a6`
+- `p-94fed5b7a59e9830e9b30740`
+- `p-e3c2d1bda6b2354af902dff5`
+- `p-b3b725230d26dbc8df0f3b77`
+- `p-0aa962a83e4b51226bb37faa`
+- `p-ef96d2db9f73d6c4b32e6317`
+- `p-a647ea1a1e91a46448a73b9c`
 
-## rq-8e737db18f513f07a09a3070a4290099
+## rq-34470a981cfc05416f1f739c6b395ea7
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-b14788385c0f52a3e2f13ddf`
-- `p-6a9d127e383a4a0d488d07fb`
-- `p-34f40abd93b6d3a8ef813722`
-- `p-ddfcdf9f040b3a7f1ca1bb8a`
-- `p-c6b30bccc42ba67e661c747d`
-- `p-c88c19c5d830c70af1ab9a91`
-- `p-9efc9465f12091454abd4bc3`
-- `p-8231181f483ce3e7cc365155`
-- `p-7d0b92617c7176625588c065`
-- `p-ea273c55bf0cba2065545fce`
-- `p-23edfb89e2cab6693f3a4203`
-- `p-39ee369cce252e7301eb1aac`
-- `p-42a0d1c6760581fe2c3fccc2`
-- `p-3c4f791791bd02c0db3547a9`
-- `p-852978645678332aead80aa4`
-- `p-ce94f758ea099d83442d090c`
-- `p-14e6d086e150a68441272eea`
-- `p-8f7da7b63c3105443e8134f4`
-- `p-965c047bfe08d3c8650d308f`
-- `p-691768baacef978d06319e3a`
+- `p-95b2a045c1ace91ab0ac2159`
+- `p-89d8ac88c232e05d48a5d32e`
+- `p-b601f9541df3cbfb722e0b31`
+- `p-80cfbebe20ce301393ac1bb3`
+- `p-9cf7aa43f099b0aed3b554f0`
+- `p-45872c99fe9e1f630ab5f401`
+- `p-af0882811cb0e349a2f2c61c`
+- `p-1c77f8cfffc2cd6cbca37e2b`
+- `p-0f64b4524c540085770e86c7`
+- `p-fd21821b9d84f0af9c602968`
+- `p-77df9294a8ae80d2b5d2a24d`
+- `p-937ca5d52f59930dbce3ae92`
+- `p-0a3b7bb1ccd2f74fa88a7b42`
+- `p-e8487d9a2dea5f7e7c1b66da`
+- `p-12712a6c9e23de6d3276bce0`
+- `p-22ed6b5cc1bd0c96110b68c3`
+- `p-cbc9eaa02a78641661cc7888`
+- `p-7b02e8faae158af5d26a9640`
+- `p-c04d8cb9651f170eacc6aa3f`
+- `p-6613fca1a4da6f5b3699b708`
 
-## rq-1b6e6e9d5599ab662e19b83f851fedb9
+## rq-726a9eb1bc2f56c73e9ba645c0e8479b
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 44
+- Passages: 20; candidate signals: 56
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-57fb1e7a9ec350325a95a584`
-- `p-7ae92b4ec2476e2c36046d21`
-- `p-a3a539a108f35d2f6c973289`
-- `p-ae5823db14942ba3fc8ad45b`
-- `p-306bc32d01b63b0a8f903037`
-- `p-348c60dfca0784b0324c19bc`
-- `p-6e9b8d6fd4ede6a47be7c840`
-- `p-500c91f452d4e1d501bfb0a3`
-- `p-46388da339e439e98bb83795`
-- `p-1ae77f135483178c44d7a8e3`
-- `p-12f0dff278bc0137c973fd23`
-- `p-e02ba712b08bdbdc73e7524d`
-- `p-39020d2ce052e04771f16e99`
-- `p-47c8da4c593b7646bfe9397a`
-- `p-c258eab79dbc1c78f9e1e3cf`
-- `p-14a72276589e34ba0b37bf61`
-- `p-88ff36e3533da5aa1953986b`
-- `p-52a396a4be4259ce5dba8855`
-- `p-aeaac3687aef4568d7bd671d`
-- `p-58db42dc8beeca92f3a51549`
+- `p-99cb6f76546bb550f447f382`
+- `p-a01f84a2ef156f7dfafcf5af`
+- `p-cc3933abc4d02f78aa6d70f4`
+- `p-cd41158864a9c06e5c42b0a8`
+- `p-4b3fd2bdf70af1226cbb3f35`
+- `p-b411e7b8c53a3c70aa0db990`
+- `p-48425f3c91e5634f2631bb8e`
+- `p-76a8d427dfa981d23dab5dbe`
+- `p-952ee0ac7d63fa7d6c270b7b`
+- `p-4b50bcafde434c180a2bb3dc`
+- `p-57916093eae115780a5115b5`
+- `p-cdc7f3fe174462c882a20fe2`
+- `p-abf31dfe7c79a4653075c4cb`
+- `p-97a7fe4325a6c5ef52f512ac`
+- `p-5bc6ca419b5de0bc3c5589c9`
+- `p-a30e8406400ce401ad592046`
+- `p-868098c6b36d47c62c13ea4c`
+- `p-15fe817e26d12e7499313360`
+- `p-07584b8e55df43f3b0eb8f4b`
+- `p-8918ac31f03d230a990f10e2`
 
-## rq-8b467b3ddedab30520661f39a78ee7cf
+## rq-a41d7e04bbbbf8f00b5fa08e949b872a
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 76
+- Passages: 20; candidate signals: 75
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3d3984c9d000fa2bcb1b9b04`
-- `p-84186d5fbbb3dd1c8bb9820d`
-- `p-c3369d9793bb964c3ddaa435`
-- `p-df9c117bc309e85448e01f4c`
-- `p-17c48b2e1f84d1f306eb743b`
-- `p-83e8c18cd6e6fdde4f0e9edb`
-- `p-6c936c369d9e8fff54e09f3c`
-- `p-f3275056ed633033f1e303fb`
-- `p-5d1f1630dd18243b5f3205d2`
-- `p-b9004f8b2453047da1007c9e`
-- `p-82cc94fda7125f37985bb1f1`
-- `p-3a4b0aba823d5974f3fc6d39`
-- `p-b71451e029b31f442b5b7f56`
-- `p-3f0ed1a74d8f1adbbde84308`
-- `p-688c8543811f844b9841dc31`
-- `p-3781422fe2c01e71c2016e4d`
-- `p-2340762e8a2882e55658a179`
-- `p-580d75a8b4a1a5b0d53e80f8`
-- `p-92f76ab051e1c1f1d67bdd4f`
-- `p-7973f49c5a8988d6d1bae32d`
+- `p-36dd0edf6e4af9d9a8ce9b83`
+- `p-c393c08b21194333576c68f4`
+- `p-a1815e14e2fa6ca4fda0fe20`
+- `p-36b0764f03ea7bd68916c42b`
+- `p-1ab7abc0a1dbe7655ddbd9a5`
+- `p-ef423af5246aee3405a27100`
+- `p-979bdaa5bf9bed98020ae17b`
+- `p-403d0f500bcda252e5dbd41a`
+- `p-07f37db99e100de42f7f5ff5`
+- `p-109c529bb8b4abe95b4dc4da`
+- `p-557ab57ebb49a58375857ce3`
+- `p-55ad432748fc3bfd6551aa3e`
+- `p-aab530b77954c36a0f6c1663`
+- `p-3d60703cccfafac25e01ebbc`
+- `p-c9e0b7e19a897412e1537fa4`
+- `p-ba28b07349fb8d77d9b0bc38`
+- `p-91e9bf31cc57b11dc916253f`
+- `p-bbf5a8fe7dfa6afcde4a9e7c`
+- `p-a744e2d1d7dd6b461031f7ea`
+- `p-676fc9455dbf2f3bf2411de1`
 
-## rq-41460c8a4e3b2a488455946b0bc33e7c
+## rq-f27b8a2b5e06b17e885ad2b7c89f9224
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 51
+- Passages: 20; candidate signals: 60
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c1600025aa43bc6586bc7cd6`
-- `p-53d6ebe30bf4c6d1a8c6e266`
-- `p-2879c828a8ea13e09e36bb4f`
-- `p-6f43e848320c82768a0c5b83`
-- `p-c1cb8d994215e78fd1303a4d`
-- `p-d15857fc871f6b99e96ee081`
-- `p-67fd7d87e63aaf65da883116`
-- `p-c7cd93c626594e0ad4dc2b5d`
-- `p-6e66808f9b7e9e4f3797169d`
-- `p-97e7e225a8b84371b4e46383`
-- `p-fd73a1c69040f77c27a9a518`
-- `p-deee4b9730f66ac561933356`
-- `p-5d3f748d11be80d70af62d46`
-- `p-0e824d3df50ac87bf9cd1768`
-- `p-a2bdec002ea172f515062474`
-- `p-faf985048e4864ba4ef3b5a4`
-- `p-f3e629603afc68726bf6cb78`
-- `p-e12c83a2bff0095b8f711002`
-- `p-3f3936efb36d26b4f6ad76b3`
-- `p-01d74eef7ce5ce4ad89c09f1`
+- `p-65e39b4fce75a8b353bb0bc7`
+- `p-cc5ef8b2b4ed165ff6cbaac2`
+- `p-229d19c394d8a621d0662948`
+- `p-7acb0a5c7bc98aeb1f83c951`
+- `p-7914273c525b612174648a22`
+- `p-5282976d04ab5f9249f37cd7`
+- `p-5106b56c884a9c36034a646e`
+- `p-d51f767409ed340caaec95f5`
+- `p-418d3848d5332cf45878a9a9`
+- `p-1bd1652007ba15b5870d428f`
+- `p-33b5f46c5a92b063cb7988c0`
+- `p-c21cabcae94cfb6a441f5798`
+- `p-9a8960cdfd84aa7e6c9f0802`
+- `p-77381ed4ddb01770f7b05b6b`
+- `p-2a1dfe60a885a1b0ff39dcda`
+- `p-0ea90b2c1df8c83452f2785d`
+- `p-fac0d45bcee83f674831de33`
+- `p-f47aa965c36bf63297a0715a`
+- `p-647396993652867848b98780`
+- `p-f59d7d1ffea14988d5d3f683`
 
-## rq-9b40ccf57361f2e4b63c6a00739a2f8c
+## rq-08d95f65406e5834de3d5294ba08b3ca
 
-- Source: [brussels-planning-code-cobat-2004](../generated/sources/brussels-planning-code-cobat-2004.md)
-- Archived SHA-256: `35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 37
+- Passages: 5; candidate signals: 12
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bf2a0e6bd9e0496e3252c715`
-- `p-f7b8d68f59e5ffc369efd21f`
-- `p-d524ccdf11df5bb67fcbadb5`
-- `p-29837b3efabb0ff838650dde`
-- `p-71851d38bff82db361af27d8`
-- `p-c9dffdc9bd975c8cca81bc9f`
-- `p-a1c13a3440d0dc9a22192c3c`
-- `p-c3575087d700b65dc709af5c`
-- `p-e3fef03ea85c14a1ac47ba0f`
-- `p-125f5ff961668356f3780dcc`
-- `p-97badcdda9ce50d9e517b778`
-- `p-0a7d9e43e837bf3bc029c3dd`
-- `p-e94ad661772265b50be8b9bc`
-- `p-8893e17bb0afc6aec25d11d7`
-- `p-a5e19d89a16980d5e9751aee`
-- `p-b470dc72157a0af79d9b4c41`
-- `p-9f5c2b0fcaa9460dfb14ed68`
-- `p-ea3efb4e23e528998757822f`
-- `p-f206b6a77e0f19539c2f9fbd`
-- `p-89f75408087652c4faf724ff`
+- `p-dd275b2b6f5f67c4307b11f2`
+- `p-0c627db89a376a86dfd3b0b2`
+- `p-dc6b42f55c0b4a944fe4ab0f`
+- `p-b372431a234937430a0447f8`
+- `p-d0be78e998226e00ece653cc`

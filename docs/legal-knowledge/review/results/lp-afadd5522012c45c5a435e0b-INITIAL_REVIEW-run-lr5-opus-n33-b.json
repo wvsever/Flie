@@ -1,0 +1,503 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-afadd5522012c45c5a435e0b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n33-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6d96761acd45421d946719ec3acc4d8b1a6a06b2",
+  "startedAt": "2026-12-11T02:58:39Z",
+  "completedAt": "2026-12-11T03:01:18Z",
+  "assigned": [
+    "lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73",
+    "lk-c72c620b-67d4-4732-90b2-9849d7377dd4",
+    "lk-cc1b5fb5-fa42-4def-bc2a-f3f842cc351c",
+    "lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6",
+    "lk-d42723d8-a053-4efa-a1dd-b5f4099ef4ca",
+    "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
+    "lk-e8a8e493-9a64-4ef9-ba45-18260654f134",
+    "lk-ed5bad6d-bb63-4c77-af89-711451fc92ff",
+    "lk-ed91f1e9-eb94-4abc-b344-6aa30b390664",
+    "lk-ef8569e4-da70-46ef-9dd8-be269ff4d8b3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73",
+      "inputSha256": "d30a4cf24cdec19c7cddbcf1c5d37784040298f69ba6620033a8eb13b8e55bf8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 40bis § 1 applies the presumption only to a worker 'wiens werkgever op de hoogte is van haar zwangerschap of bevalling', and § 2 only to a worker 'die zijn werkgever in kennis heeft gesteld van de omzetting van het moederschapsverlof'. conditions is empty and actor/action describe any pregnant worker or one who took converted leave, so the employer's knowledge or notification, which triggers the presumption, the burden of proof and the three-month indemnity, is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add conditions: (§ 1) the employer knows of the pregnancy or birth; (§ 2) the worker notified the employer of the conversion of maternity leave under art. 39; and (both) a fixed-term or temporary-work contract is not renewed. Quote the opening words of § 1 ('wiens werkgever op de hoogte is van haar zwangerschap of bevalling') and of § 2 ('die zijn werkgever in kennis heeft gesteld van de omzetting').",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action states that the employer gives the reasons in writing on request, but no evidence quote contains 'Op verzoek van de werkneemster stelt de werkgever haar schriftelijk in kennis van de redenen voor de niet-hernieuwing'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that sentence (and its § 2 equivalent) as evidence for the action."
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The article creates a rebuttable presumption, a burden of proof and a lump-sum indemnity, not an express prohibition of non-renewal; kind 'prohibition' overstates the modality.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Use a kind that fits a presumption with a financial consequence (e.g. obligation/consequence), or say in the action that non-renewal is not prohibited but presumed linked."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0465b9ea7747191e34329882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b8107523ffe4cde0dd8232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d30a4cf24cdec19c7cddbcf1c5d37784040298f69ba6620033a8eb13b8e55bf8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Text, three-month indemnity, user-as-employer rule and in-force date 10-11-2022 verified; missing trigger condition (employer awareness / notification of conversion)."
+    },
+    {
+      "propositionId": "lk-c72c620b-67d4-4732-90b2-9849d7377dd4",
+      "inputSha256": "fc231ceec9e33599c594f2bdc6c2dbab0d63bfeee24ae488bd607ad1b2569870",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 27 § 5 (Directive 2003/88/EC is not affected) is a saving clause, not a prerequisite for the 11 h/50 h limit; as a condition it reads as if the limit applied only under it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the § 5 statement to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02f08231cffd1fe35e64f302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46e096d631cc5f1c5a58fbb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Labour Act arts. 22 and 26 (archived but not part of this bundle; the cases they cover were not re-read)",
+        "Royal decree no. 213 and PC 124 working-time agreements (not cited)"
+      ],
+      "attestation": {
+        "propositionSha256": "fc231ceec9e33599c594f2bdc6c2dbab0d63bfeee24ae488bd607ad1b2569870",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Limits, exceptions and night-worker rule match art. 27 §§ 1-5 as consolidated to 1 June 2026; no later amendment shown."
+    },
+    {
+      "propositionId": "lk-cc1b5fb5-fa42-4def-bc2a-f3f842cc351c",
+      "inputSha256": "32afa138e8fdc9bab8a6b12c35f05ee76be4165a4d8525bff7f78aadd1b2db56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f2c99baac6e50da0355314b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd885806e7bf645e3bb084c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5afdba6443e432595376d7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["PC 124 collective agreement on breaks, if any (not archived/checked)"],
+      "attestation": {
+        "propositionSha256": "32afa138e8fdc9bab8a6b12c35f05ee76be4165a4d8525bff7f78aadd1b2db56",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Matches art. 38quater §§ 1-4; art. 34 (checked in the archive) is the young-worker break rule (30 min after 4.5 h, 1 h after 6 h), so the art. 34 reservation is correctly stated."
+    },
+    {
+      "propositionId": "lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6",
+      "inputSha256": "9347d1f5eb24a99125cc6d4671c2d4f55e7cf20ad57922b918898a779c8c7127",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cc64248a0e5facaae025e8a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-486dd6ab912ed2a5e57e6811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9489352f5707f2246a382bf7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree under art. 19 of the Labour Act defining time at the employer's disposal (not archived; also listed as missing in the open-question register)"
+      ],
+      "attestation": {
+        "propositionSha256": "9347d1f5eb24a99125cc6d4671c2d4f55e7cf20ad57922b918898a779c8c7127",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "8 h/40 h limits and definition of working time match art. 19; the King's power is a delegation rather than an exception, acceptable as worded."
+    },
+    {
+      "propositionId": "lk-d42723d8-a053-4efa-a1dd-b5f4099ef4ca",
+      "inputSha256": "e98e684f29bb42296e1fa7e75729cf0bf51762ce561cebd1d01023ee7eb9b6d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1182be0002e35ce54b3fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2468476d92d8240d8cc36be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e98e684f29bb42296e1fa7e75729cf0bf51762ce561cebd1d01023ee7eb9b6d2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Art. 34ter (12 consecutive hours) sits in Afdeling 3 on young workers' working time; no derogation in the article. The 2026 amendment note concerns the following night-work heading only."
+    },
+    {
+      "propositionId": "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
+      "inputSha256": "185573ed2cc7057b5551343ae3488bf1f46d92edc79c04be334430f42df07978",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The only condition combines art. 8 (separate prohibition of underground work in mines, quarries and pits) and art. 10 (King's power over dangerous or unhealthy work). Neither is a prerequisite of the art. 9 prohibition, which applies to every young worker without condition; recording them as conditions misstates the Boolean structure and would narrow the art. 9 prohibition for a consumer reading conditions as prerequisites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Empty conditions for art. 9; move art. 8 to its own proposition (or a related-rule note in limitations) and record art. 10 as a delegation in limitations.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title does not name the article (Labour Act art. 9) unlike the other propositions, and the actor omits the art. 2, second paragraph power to extend young-worker rules to workers aged 18 to 21 (only in limitations).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Prefix the title with 'Labour Act art. 9:'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b2d06475906bdde298fe879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b67f18852dfb00ca8b013dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c41018141022578d322ead46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a456173ae86363327de67984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees/welfare-code rules listing work prohibited for young workers (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "185573ed2cc7057b5551343ae3488bf1f46d92edc79c04be334430f42df07978",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Art. 9 and art. 2 definition quoted exactly and still in the 1 June 2026 consolidation; structure defect in conditions."
+    },
+    {
+      "propositionId": "lk-e8a8e493-9a64-4ef9-ba45-18260654f134",
+      "inputSha256": "3b83ab451a8ad7e1e6ca98d7ef375803063c574a3a245c99f33984246134a961",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 28 § 2 (King may reduce working time below 40 h in unhealthy, dangerous or arduous sectors) is a further power to lower limits, not an exception to § 1 or § 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move § 2 into the action or limitations as an additional way limits may be lowered."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02f08231cffd1fe35e64f302",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["PC 124 working-time agreements and royal decree no. 213 (not cited)"],
+      "attestation": {
+        "propositionSha256": "3b83ab451a8ad7e1e6ca98d7ef375803063c574a3a245c99f33984246134a961",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Matches art. 28 §§ 1-4; the overtime note is consistent with art. 29 § 2 (context passage)."
+    },
+    {
+      "propositionId": "lk-ed5bad6d-bb63-4c77-af89-711451fc92ff",
+      "inputSha256": "9ff1584a6926a427ca35e84c31f6d347daaf4ea5f5dc945c9d45b18bc053af3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The § 9 protection against detrimental treatment and dismissal is a separate employer duty, not a prerequisite of the agreement, refusal and retention duties; likewise the one-year retention of the § 2 agreement is listed as an exception though it is a further retention duty. The proposition bundles several independently amendable duties of art. 20quater §§ 4-6 and 9.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Move the § 9 protection to the action (or a separate proposition) and the § 2 retention into quantities/action; leave conditions and exceptions for real prerequisites and derogations.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee216fdfa4c29a5937de6588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cbac2e29f3698bfaeef673f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e130b79a7a83599013f3b5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58b64eeb717814fbde42e44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ff1584a6926a427ca35e84c31f6d347daaf4ea5f5dc945c9d45b18bc053af3f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Refusal within a month in writing, agreement by start of cycle with dates (max six months), two weeks' notice, 5-year/1-year retention and § 7 counting verified against art. 20quater (in force 20-11-2022)."
+    },
+    {
+      "propositionId": "lk-ed91f1e9-eb94-4abc-b344-6aa30b390664",
+      "inputSha256": "44c5083fb054798c7da5ac702a8fe486e452e440631b34257c5f7cdf3e9b1949",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a588de5e5dd15054a87adbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NAR collective agreements on accompanying measures for night work (e.g. no. 46) and the royal decree defining a night-work regime (not archived in this source)"
+      ],
+      "attestation": {
+        "propositionSha256": "44c5083fb054798c7da5ac702a8fe486e452e440631b34257c5f7cdf3e9b1949",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Art. 38 §§ 1-5 as replaced from 1 June 2026 (W 2026-05-18) read; prior consultation, all-unions agreement or work-rules route, NAR condition and distribution/e-commerce derogations correctly stated. Art. 37 repealed from the same date does not affect this."
+    },
+    {
+      "propositionId": "lk-ef8569e4-da70-46ef-9dd8-be269ff4d8b3",
+      "inputSha256": "fac1fa3d5a4965a43d84e51920b25dcd3c5874b1e84a58f7b22cb3b309fa4069",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee216fdfa4c29a5937de6588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cbac2e29f3698bfaeef673f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e130b79a7a83599013f3b5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58b64eeb717814fbde42e44",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["PC 124 working-time agreements and royal decree no. 213 (not cited)"],
+      "attestation": {
+        "propositionSha256": "fac1fa3d5a4965a43d84e51920b25dcd3c5874b1e84a58f7b22cb3b309fa4069",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in the private sector, including Belgian construction employers (PC 124), read in the consolidation updated to 1 June 2026.",
+        "blind": true
+      },
+      "notes": "Two-week cycle, four weeks in the third quarter or after an unforeseen event, 9 h/45 h ceilings in the work rules, art. 25/25bis/26 overrides and six-month renewable request verified against art. 20quater (inserted 20-11-2022)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Flie legal research proposition 1.0.0",
+  "title": "Flie legal research proposition 1.1.0",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -22,7 +22,7 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "id": {
       "type": "string",
@@ -61,7 +61,16 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "sourceId", "sourceSha256", "passageId", "versionId", "quote"],
+        "required": [
+          "id",
+          "sourceId",
+          "sourceSha256",
+          "passageId",
+          "versionId",
+          "versionStart",
+          "versionEnd",
+          "quote"
+        ],
         "properties": {
           "id": {
             "type": "string",
@@ -81,6 +90,16 @@
           },
           "versionId": {
             "type": "string"
+          },
+          "versionStart": {
+            "description": "First day of the archived text version the quotation stands on, as the publisher dates it; empty when undated. Written by legal-review.py fill and checked against the archive. Not legal applicability.",
+            "type": "string",
+            "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+          },
+          "versionEnd": {
+            "description": "Last day of that version; empty when open-ended or undated.",
+            "type": "string",
+            "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"
           },
           "quote": {
             "type": "string",
@@ -113,6 +132,33 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "secondOpinions": {
+      "description": "Optional advisory second readings, oldest first, such as Fable's review against the saved texts. They are not a review decision and do not change the status.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["reviewer", "reviewedOn", "verdict", "report"],
+        "properties": {
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewedOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "verdict": {
+            "enum": ["OK", "CORRECTED", "NEEDS_HUMAN", "REJECT_RECOMMENDED"]
+          },
+          "report": {
+            "type": "string",
+            "pattern": "^docs/legal-knowledge/research-results/[^#]+\\.md(#[a-z0-9-]+)?$"
+          }
+        }
       }
     },
     "review": {

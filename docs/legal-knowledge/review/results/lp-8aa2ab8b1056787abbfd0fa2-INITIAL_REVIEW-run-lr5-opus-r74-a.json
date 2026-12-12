@@ -1,0 +1,515 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8aa2ab8b1056787abbfd0fa2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r74-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "68fa9bd498805543555945c640dfe0bb3a640656",
+  "startedAt": "2026-12-11T07:14:12Z",
+  "completedAt": "2026-12-11T07:18:42Z",
+  "assigned": [
+    "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+    "lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a",
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-c262bc5d-131c-4f9a-beb4-cc456398b539"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+      "inputSha256": "b7f56b7f248b81856a4c550abf5de7b7d344a8a4c770c6976f1d975465864ef4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition paraphrases all three powers of art. 20 (a: forbid non-legal units in some sectors; b: require calibration of other instruments; c: impose special instruments) and the procedure, but e4 quotes only point c). Points a) and b), the prior advice of the National Labour Council and the King's power to set the calibration method are not quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add quotes from p-18ec40f5ac68970a4e5c5856 for art. 20, first paragraph, a) and b), and 'na advies van de Nationale Arbeidsraad', or narrow the condition text to point c).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2463e37a1f35e143bfa7c2ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18ec40f5ac68970a4e5c5856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ec43794bc4c2929648b4bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5064abaf3bc68fe3275e1cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 16 June 1970 on units, standards and measuring instruments, and whether it was repealed or replaced by Book VIII of the Code of Economic Law (not archived; the archived Code does not mention it)",
+        "Royal decrees under art. 20 of the Wage Protection Act (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b7f56b7f248b81856a4c550abf5de7b7d344a8a4c770c6976f1d975465864ef4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 19 and 20 of the Wage Protection Act (Justel consolidated text to 14 April 2026, no repeal annotation) apply to every employer, including a Belgian construction employer paying by measured quantities such as square metres.",
+        "blind": true
+      },
+      "notes": "Arts. 19-22 read in the consolidated text; quotes match. The art. 22 supervision right is clearly marked as a related right of another actor; the unknown status of the Act of 16 June 1970 is stated as a limitation, not as a claim. No relationships; no open-question entry cited."
+    },
+    {
+      "propositionId": "lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a",
+      "inputSha256": "41270ce2c4ed5b4e3a8cb63a309d9683ed80c2db612438c7c8e0570fdc1b1c85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 2.2-point increase of § 3/1 is stated for 'full-continuous systems' without its statutory definition (category-1 workers in at least four teams of at least two workers doing the same work, continuous occupation during the whole week and weekend, no interruption, overlap at most a quarter of the daily task, all receiving a shift premium, operating time at least 160 hours a week; interruptions of 15 minutes or less disregarded). The 15-minute tolerance of § 1/1, third paragraph, is also not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add a condition quoting § 3/1, second and third paragraphs (p-ce7a91921537576f1d789f95) and § 1/1, third paragraph (p-669bc7eac53eb13a42f1e380), on which the 2.2 points and the shift-work definition depend.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity",
+          "explanation": "The regime applies to pay paid or granted from 1 January 2021 (art. 70) and only up to 31 December 2026 (§ 1/1 and § 3/1 last paragraphs, confirmed in the FisconetPlus income 2027 text), which ends in less than three weeks from the review date; the proposition has no legalValidity block, so the check reports it as UNDATED rather than ENDS_SOON.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e11", "e24"],
+          "proposedCorrection": "Record legalValidity with applicationFrom 2021-01-01 (art. 70) and applicationUntil 2026-12-31 (§ 1/1, last paragraph), with verifiedOn.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-669bc7eac53eb13a42f1e380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce7a91921537576f1d789f95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c93b481944861e8ddfd25b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb7f7468de9a91c314bde179",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29315a0fe98fff43446d9474",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6930b21064ceb01fa18d0ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c413117258a104c27d2b409b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7909b514d3e8858d6b7fedfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-984ae1230d80c9093816ac1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d63e7a5d0687b55d01687ccd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54f596b7fda72274795960da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-943d61f6c2fe23976457d5ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-729ab7c24610479472b812b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c54750abdbe317b99fc03bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ddb6a41b98cf86ba71cdfda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82f7bd926ac983d912eac507",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e708ee3c0dc9ad5bb8633cef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f34896eaaf494faac37ad699",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9814058d4def4008c22d110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48fff13907a9a90434f252a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40c70b9709b8fb3954d018d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-95fdd50a-94cc-44d2-9a97-2f2ce8a383af": "c894661f07f7f8e226f21cd98f98ca7747f90b89719bed22e7a1a91e529d8952"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette text of the Act of 12 May 2024 (Justel consolidation read)",
+        "Royal decree on the modalities of the employer's proof under § 1/1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "41270ce2c4ed5b4e3a8cb63a309d9683ed80c2db612438c7c8e0570fdc1b1c85",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "§ 1/1 applies to any private-sector undertaking, a construction company included, whose category-1 workers do shift work as defined and receive a shift premium, for pay paid or granted up to 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Quotes and figures (22.8%, one-third norm, 2.2 points, exclusions, non-cumulation with §§ 1-5, 1 January 2021 to 31 December 2026) checked against art. 68-70 of the Act of 12 May 2024 and the FisconetPlus texts for income 2025-2027. Programme Act of 30 May 2026: art. 34 replaces § 1, seventh paragraph, from 1 June 2026 (art. 35); art. 24 (correction factor, in force 1 January 2027 by art. 33) amends §§ 1-5 only, not § 1/1. Constitutional Court 74/2026 concerns § 2, 1° (sic, consecutive shifts) for assessment year 2018 and finds no violation. The inference on the night-premium assimilation is correctly marked as inference. DEPENDS_ON edge to lk-95fdd50a is supported by e17/e20."
+    },
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "f10e1060f16a8897dc85fa30e49cba765204c32de33ef29ae951ebf05c9650d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 143 of the Act of 15 May 2024 (p-576f7660a80cc9ea97f6c8cf) makes the chapter apply 'op de ontslagen die zich voordoen vanaf die datum' (1 April 2025). The transitional rule is only in the limitations; the timing entry gives the entry into force but not that dismissals before 1 April 2025 stay under the former regime.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to the timing entry, with a quote from art. 143, that the replaced art. 39ter applies to dismissals occurring from 1 April 2025.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The 'History' entry says the 2013 art. 39ter (sectoral packages by 1 January 2019) was replaced by the flat budget in 2024, but art. 139 replaces art. 39ter 'laatstelijk gewijzigd bij de wet van 3 oktober 2022' and art. 142 replaces art. 38, § 3vicies bis, of the Act of 29 June 1981 'ingevoegd bij de wet van 3 oktober 2022'; the intermediate 2022 regime is not mentioned. History is also not a condition of the entitlement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Move the history to limitations and state that the version replaced in 2024 was the one last amended by the Act of 3 October 2022 (not archived).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "'the part above two thirds of the notice or above 26 weeks, whichever of the two is longer' can be read as choosing the longer part, whereas art. 39ter, § 2, finances the part of the notice beyond the higher of the two thresholds (two thirds of the notice, at least 26 weeks), which is the shorter part (e.g. 30 weeks notice: threshold 26 weeks, 4 weeks financed).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write: 'the part of the theoretical notice beyond the threshold of two thirds of the notice, that threshold being at least 26 weeks'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feaec25a417a101fad006eb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1deed6bd109dfc19ea25614a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ae8874e7bd71226e0701f79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8edb3763b03a3aeaf9a89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8625fb7fc8534d711469c8a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b11c385528a7dd98e713336d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddc45b91d0859e2734a95fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07f0e0b3e3757836f9cc3007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1716dd217ba265e7c67b0859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-133366f3c17fbe7a268d210a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-576f7660a80cc9ea97f6c8cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-230115811614637416317aae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 3 October 2022 on various labour provisions (former art. 39ter version; not archived)",
+        "Belgian Official Gazette notice of the indexed budget amount under art. 131 (not archived; the FOD WASO EUR 1,840 figure is guidance and correctly not used as the value)",
+        "Royal decrees implementing art. 39ter, § 3, and art. 7, § 1, third paragraph, zh), of the decree-law of 28 December 1944 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f10e1060f16a8897dc85fa30e49cba765204c32de33ef29ae951ebf05c9650d3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 39ter applies to every employee dismissed by an employer with a theoretical notice of at least 30 weeks, so also to construction workers and employees of a Belgian construction company, except restructuring dismissals.",
+        "blind": true
+      },
+      "notes": "Consolidated art. 39ter (Justel to 15 June 2026) matches the 2024 wording except the art. 10 changes of the Act of 18 May 2026, which the timing entry records correctly. Art. 131 indexation and the unknown current amount are handled under the company-value rule (instrument value as base, guidance figure not adopted). The notice-periods Act of 3 June 2026 replaces only the art. 37/2 scales below five years and does not touch art. 39ter. No open-question entry cited."
+    },
+    {
+      "propositionId": "lk-c262bc5d-131c-4f9a-beb4-cc456398b539",
+      "inputSha256": "7d522cf363f567d631752b6848371d9b64aba37792116d401b72e214386c3e82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title names only the withholding of the employee contribution and quarterly payment, while the exceptions now carry the employer holiday-contribution rates (15.84 pct., 10.27/8.27 pct., 6 pct. for construction subsistence-fund employers). The rates are context for the scope of the yearly-payment exception (in the art. 65, § 2, case no 10.27 pct. part remains), but they are independently amendable financial claims and are already recorded in lk-94810186-055a-4d8a-a7c7-746f658d6a32.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e13", "e20", "e21"],
+          "proposedCorrection": "Mention in the title the yearly payment of the 10.27 pct. part of the manual workers' holiday contribution as an exception to quarterly payment, and keep the rates as scope context or move them to a separate financial proposition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The archived PC 124 CAO of 30 June 2016 on the Constructiv statutes (constructiv-statutes-cao-2016, p-07bbb4237d6e59c0e094eba1, § 3, 3°) states that the fund finances 'een deel van het wettelijk vakantiegeld, zoals bepaald in artikel 65, § 2' of the annual holidays laws. This sector instrument indicates that the art. 65, § 2, mechanism is used in construction; it is not the royal decree itself, so the 'unknown' for the 6 p.c. remains correct, but the context should be recorded. Art. 65 of the annual holidays laws still refers to 'artikel 3, § 4, vierde lid' of the decree-law, a reference made stale by the 2023 replacement of art. 3.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation citing the Constructiv statutes reference as context (not as proof of the royal decree) and note the stale cross-reference in art. 65 of the annual holidays laws.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8b14b157371f09d0516f504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-559b6ef63bb67b0fb5541810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad8c4ad75043c7a378639488",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b887e2b013bf7a148b829bc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55fc8a3e786fbe58d706d3a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf85679bcf39073977dd561e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d297c1dd06f51a184825ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc097c730202681e7bde402c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5837831c730289f5e058f5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d4abcb6c44a7d59ff4c1d85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b89f17a6307951b405bd32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-860b323202ab71e1337e612e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72683a7678a26b353292b6ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ff1001e8a92d80c756ea288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b2555e2867fd05ad9698a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ab24d4b209466e0e18d27b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-236b7dc551bd03967a8ef356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-135c3e974ac2e183399bf239",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07bbb4237d6e59c0e094eba1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b": "a5ba28137966279c092dc09685a64fca90e1a1a39f4d9375205e67563072c296",
+        "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e": "829ef03b1339d4c3a7e707dcbb3e42feb172f6c542469ebd335be4f838c3f47c",
+        "lk-94810186-055a-4d8a-a7c7-746f658d6a32": "97922d05eccac0dddc60fa67b4f1383500ace90b6df29bc715037f7725e9428d"
+      },
+      "unreadSources": [
+        "Royal decree using the art. 65, § 2, power of the annual holidays laws for construction subsistence-fund employers (not archived; decides whether the 6 p.c. rate applies)",
+        "Royal decree fixing the yearly payment date of the 10.27 pct. part (not archived)",
+        "Dutch consolidated text of art. 3 of the decree-law of 28 December 1944 and the amending Act of 5 November 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7d522cf363f567d631752b6848371d9b64aba37792116d401b72e214386c3e82",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 23 of the Act of 27 June 1969, art. 38, § 3, 8°, of the Act of 29 June 1981 and art. 3 of the decree-law of 28 December 1944 apply to every employer of manual workers, with a specific case for PC 124 employers contributing to the construction subsistence fund.",
+        "blind": true
+      },
+      "notes": "Quotes and rates checked: art. 23 (Justel to 2 July 2026), art. 38, § 3, 8° (16.27 replaced stepwise to 15.84 pct. from Q1 2018, KB 7 June 2015, in force 1 April 2015; 10.27 pct. part paid yearly), decree-law art. 3 (replaced by L 5 November 2023, art. 13, in force 1 April 2015; § 2 b-d and § 3). Art. 65, § 2, of the annual holidays laws read: the King may disapply the 10.27 pct. part for construction subsistence-fund employers, consistent with 6 = 16.27 - 10.27. The 6 p.c. stays unknown for a given employer, in line with the company-value rule (no instrument showing the power used is archived). The 1969 percentages are correctly labelled historical. Relationships to lk-00bdb5bb, lk-0745d4b2 and lk-94810186 are supported. No open-question entry cited."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 6252 propositions; warnings only, none for the four assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6252 records, 169 edges: 0 errors, 4 warnings (none for the assigned propositions), 0 cycles; register 0 errors"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  },
+  "notes": "Claim fence 446. Blind: results, research-results and pilot folders were not opened; no git history commands were run."
+}

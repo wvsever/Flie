@@ -15,9 +15,13 @@ export type OfficialProviderId = 'ciaw' | 'ciao';
 
 /** What the provider registers for that activity. */
 export type RegistrationModel =
-  /** CIAW: one presence per person, declaration and day, made before work begins. */
+  /** CIAW: one presence per person, declaration and day, made before the person enters the site. */
   | 'daily-presence'
-  /** CIaO construction: IN on each arrival and OUT on each departure; breaks are not registered. */
+  /**
+   * CIaO construction: IN on each arrival and OUT on each departure (Welfare Act art. 31ter, § 2,
+   * 6°, as amended by the Programme Act of 30 May 2026, art. 124). A break taken on the site is not
+   * registered; a break that leaves the site is a departure and a new arrival.
+   */
   | 'arrival-departure'
   /** CIaO cleaning: start, end and rest breaks. */
   | 'start-end-breaks';
@@ -139,8 +143,12 @@ export function resolveProvider(input: ApplicabilityInput): Applicability {
   if (input.ciaoStartDate === null) return { kind: 'review', reason: 'start-date-unknown' };
   if (input.date >= input.ciaoStartDate)
     return { kind: 'provider', provider: 'ciao', model: 'arrival-departure' };
-  // Before the start, concrete deliveries are newly covered only from the start date; whether
-  // CIAW applies to a given delivery is not settled by the public documents.
+  // The saved texts have counted a place where ready-mixed concrete is delivered as a site since
+  // 1 April 2019 (Welfare Act art. 31bis, § 2, read with art. 30bis, § 1, 1°, a), of the Act of
+  // 27 June 1969 as amended by the Act of 21 December 2018, art. 45); the 2026 Programme Act and
+  // the royal decree of 16 September 2026 say nothing new on concrete. Whether a deliverer is a
+  // contractor that must register in CIAW (Welfare Act art. 3, § 1, 11°) is not said, so before
+  // the CIaO start a person decides (Fable review, 7 December 2026).
   if (activity === 'ready-mixed-concrete')
     return { kind: 'review', reason: 'concrete-before-ciao-start' };
   return { kind: 'provider', provider: 'ciaw', model: 'daily-presence' };

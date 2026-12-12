@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-02134273e517dfde6417e8a9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p27-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "612580d355c70007d8a7f6ca9d0ea61421a2e601",
+  "startedAt": "2026-12-11T23:26:48Z",
+  "completedAt": "2026-12-11T23:28:49Z",
+  "assigned": ["lk-fc876204-834e-4308-a492-f7c53de4dfde"],
+  "items": [
+    {
+      "propositionId": "lk-fc876204-834e-4308-a492-f7c53de4dfde",
+      "inputSha256": "7ae062bf78f56f8ccc23ab06c69c204a39257b7e73cd08dfca636e7fb24c87cf",
+      "outputSha256": "ea25733fb951b409bcbfde80047254fd26ba1b9c7a0cd2495e3a39b6f70513df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record lists exclusions from art. 25bis (career-reduction workers, part-timers) but omits two restrictions on art. 25bis in other articles of the same Act: art. 20bis/1, § 3 (inserted by the Act of 3 October 2022, in force 20 November 2022): a full-time worker on a four-day week cannot do art. 25bis voluntary overtime on the other days of the week; and art. 20quater, § 8: art. 25bis is allowed only in the weeks in which the alternating schedule exceeds the normal weekly working time. A company relying on this record would allow voluntary overtime the Act forbids.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to exceptions, citing labour-act-1971 arts. 20bis/1 § 3 and 20quater § 8, with a negative scenario (four-day-week worker asking voluntary overtime on the fifth day: not allowed).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived labour-act-1971 text (passages p-66070b577cdd04f21eae9bf8, labelled 'Art. 20bis' but anchored as art. 20bis/1 in the HTML, and p-8cbac2e29f3698bfaeef673f, art. 20quater). Added evidence e14-e17 with verbatim quotations and insertion notes (Act of 3 October 2022, in force 20 November 2022) and two exceptions, the first with the negative scenario, cross-referencing records lk-03457308-3e95-4256-86b9-7162b3060927 and lk-ef8569e4-da70-46ef-9dd8-be269ff4d8b3. Art. 20ter, § 4 was checked and adds no restriction. Dated LR5 limitation added; review stays null.",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-66070b577cdd04f21eae9bf8",
+            "p-8cbac2e29f3698bfaeef673f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Other provisions limit or change the 360-hour rule and are not cross-referenced: Labour Act art. 20bis/1, § 3 (four-day week), art. 20quater, § 8 (alternating weeks), and Act of 16 November 2015 art. 31/1 (450 hours for PC 302 hospitality employers with a registered cash system). None changes the rule for a typical PC 124 employer, but the title reads as a general cap.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception or limitation naming Labour Act arts. 20bis § 3 and 20quater § 8 and flexi-job Act art. 31/1 (450 hours, PC 302 only), with links to existing records where they exist.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Arts. 20bis/1 § 3 and 20quater § 8 added as in f1; flexi-job Act art. 31/1 (p-df8bf2bbf90f3a6131585f5e) added as evidence e18-e19 and a third exception (450 hours for PC 302 employers or users with a registered cash system, as amended from 1 April 2026), noted as not relevant to a typical PC 124 employer. Title left unchanged; the exceptions bound it.",
+          "resolutionEvidence": ["e18", "e19", "p-df8bf2bbf90f3a6131585f5e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9752298e6496306b6c58778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abe38a8be61fbd4d86700f45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cbac2e29f3698bfaeef673f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8bf2bbf90f3a6131585f5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e130b79a7a83599013f3b5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Both findings verified against the archived Labour Act and flexi-job Act; three exceptions with verbatim evidence and a dated LR5 limitation added; review null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}

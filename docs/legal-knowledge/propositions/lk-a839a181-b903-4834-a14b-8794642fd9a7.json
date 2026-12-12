@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a839a181-b903-4834-a14b-8794642fd9a7",
+  "kind": "definition",
+  "title": "Besluit Vlaamse Codex Wonen van 2021, art. 5.186 (title 3, chapter 1, premium for renovating or improving an existing dwelling or realising a new one, version from 1 July 2022): the application date is the date of digital submission at the single desk (uniek loket) of the decree of 4 February 2022; the applicant is the private holder of a real right in the premium dwelling applying in the name of the occupant, or the landlord; the landlord is an adult private person or a company that lets the premium dwelling for at least nine years to a housing company (woonmaatschappij) for subletting; common parts are the parts of an apartment building outside the private part of the premium dwelling",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-0022a405b68319ea46e11655",
+      "versionId": "1448046",
+      "versionStart": "2022-07-01",
+      "versionEnd": "",
+      "quote": "1° aanvraagdatum: de datum van de digitale indiening van het aanvraagformulier bij het unieke loket;\n2° aanvrager:\na) de particulier, houder van het zakelijk recht van de premiewoning, die de aanvraag indient in naam van de bewoner;\nb) de verhuurder, vermeld in punt 8° ;\n3° bewoner: de particulier, houder van het zakelijk recht over de premiewoning, die de premiewoning op de aanvraagdatum volgens het bevolkingsregister als hoofdverblijfplaats bewoont;\n4° gemeenschappelijke delen: de delen van een appartementsgebouw die niet tot het privatieve gedeelte van de premiewoning behoren;\n5° het unieke loket: het unieke loket dat is opgericht bij het besluit van de Vlaamse Regering van 4 februari 2022 tot oprichting van een uniek loket voor de aanvraag en behandeling van bepaalde woon- en energiepremies"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-0022a405b68319ea46e11655",
+      "versionId": "1448046",
+      "versionStart": "2022-07-01",
+      "versionEnd": "",
+      "quote": "8° verhuurder: de meerderjarige particulier of vennootschap die de premiewoning op de aanvraagdatum voor de duur van minstens negen jaar verhuurt aan een woonmaatschappij met het oog op de onderverhuring ervan."
+    }
+  ],
+  "actor": {
+    "text": "Applicants for the premium of title 3, chapter 1: a private holder of a real right applying for the occupant, or a landlord letting to a housing company.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Defines application date, applicant, occupant, common parts, single desk and landlord for that chapter.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The occupant is a private holder of a real right who has the premium dwelling as main residence according to the population register on the application date.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "A landlord qualifies when, on the application date, it lets the premium dwelling for at least nine years to a housing company for subletting; it may be an adult private person or a company.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The application date is the date of digital submission of the form at the single desk.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Lease to the housing company of at least nine years.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…3d1d32f); art. 5.186 is shown in its version from 1 July 2022 with no end date. Whether this is still the current definition on 9 December 2026 was not verified.",
+    "Only the definitions are covered here. The income categories, eligible works, minimum amounts, invoice rules and application terms of the same chapter (arts. 5.187 to 5.195) are assigned to another research batch and are summarised in docs/legal-sources.md ('Mijn VerbouwPremie'); the income definition (art. 5.186, 6°-7°) was read but is a client-side matter.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
+  ],
+  "review": null
+}

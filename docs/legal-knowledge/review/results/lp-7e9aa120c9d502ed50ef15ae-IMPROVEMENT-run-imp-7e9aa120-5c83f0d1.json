@@ -1,0 +1,1280 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-imp-7e9aa120-5c83f0d1",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "ad1cbf14e8619768747ca98b8ebf3047d51fae9e",
+  "finalCommit": "029e0d4f0be3dcdb1d7eeb6235bbd84eacf4ee59",
+  "startedAt": "2026-12-10T14:59:00Z",
+  "completedAt": "2026-12-10T15:11:52Z",
+  "assigned": [
+    "lk-a6906751-21df-4b23-bc15-a6a134413e14",
+    "lk-f9bf7acb-87bd-4654-9972-b0dad6a92d07",
+    "lk-fc89900f-73c2-4a9a-aa86-b35699005c90",
+    "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+    "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+    "lk-0c189256-cd1e-469b-989d-e667ebd481ed",
+    "lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4",
+    "lk-fff87989-8275-4cd8-a142-e807c5cdade3",
+    "lk-267340fe-3146-4f8f-91cf-41c97bdad85f",
+    "lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9",
+    "lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1",
+    "lk-5c0e2bc1-055e-4280-9c14-292e8f242ea4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a6906751-21df-4b23-bc15-a6a134413e14",
+      "inputSha256": "27321a34acdacec84b779fe98b6bcd2ad8ff30bcba5257234ea7c5b45aaac9b2",
+      "outputSha256": "cc3ee6c0a6719c451e16b27ed4ffe319ad419564b609e56ebf1fc526fdaec116",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Fable] The actor field names an activity, not a party, and cites 'article 22, 2' where art. 49 says 'artikel 22, eerste lid, 2°'. Art. 22, 2° (read in the archived Act) defines the activity as cleaning and/or maintenance within art. 1 § 1 fifth paragraph of the royal decree of 9 February 1971 that is also work in immovable property under VAT Code art. 19 § 2, 2°, third paragraph and is subject to a declaration under art. 30bis § 7. Improver: Actor text now says art. 49 names no party and cites art. 22, first paragraph, 2°.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State the affected party (the contractor, or assimilated person, who must declare works consisting of cleaning and/or maintenance as defined in art. 22, first paragraph, 2°) or mark the actor as 'not applicable: amending provision', and cite 'art. 22, first paragraph, 2°'.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "explanation": "[Fable] Art. 52 leaves commencement of art. 49 to the King; no archived legal text sets the date and the consolidated art. 30bis shows the art. 49 wording only in the future-law version. The proposition says so in the title, timing and limitations; whether a commencement decree was adopted after 15 October 2025 remains unknown. Improver: Kept as stated in title, timing and limitations; commencement remains unknown.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2"],
+          "missingSource": "A royal decree bringing art. 49 of the Programme Act of 26 December 2022 into force (none archived; existence unknown)"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "[Fable] The limitation correctly notes that the consolidated future wording of art. 30bis § 9 ('onderhouds- en/of reinigingsactiviteiten', without the reference to art. 22) differs from art. 49 as amended by the Act of 5 November 2023 ('activiteiten van reiniging en/of onderhoud, zoals gedefinieerd in artikel 22, eerste lid, 2°'). I confirmed both wordings in the archive; the consolidation appears to show the pre-2023 wording. Improver: Wording difference already in a limitation; no change.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus] The actor text cites 'article 22, 2'; the definition is in art. 22, first paragraph, 2° (the amended art. 49 wording reads 'artikel 22, eerste lid, 2°'). The actor field also names activities, not a responsible party; the amendment has no actor of its own. Improver: Actor text corrected to art. 22, first paragraph, 2°; actor field rewritten.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write 'article 22, first paragraph, 2°' and describe the actor as 'not applicable (amendment of art. 30bis § 9 concerning cleaning and/or maintenance activities)' or similar.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "[Opus] Art. 22, first paragraph, 2° (Programme Act 2022, passage p-c5fc14d2c5c093cce4712085) defines a cleaning/maintenance activity as one 'subject to a declaration under art. 30bis § 7', so the art. 49 carve-out from the § 9 limitation is partly circular with the definition it relies on; also, the consolidated future § 9 omits the reference to art. 22. This does not change the claims (art. 49 not in force) but should be noted for any later rule once art. 49 commences. Improver: Circularity of the art. 22 definition with § 7 added as a limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27cb870173d7974c2e43d2a2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 49 and its amendment annotation"
+        },
+        {
+          "passageId": "p-2751d491bbf7b924a6bd4afb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 52 commencement by the King"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48: commencement of chapter 1, a different chapter"
+        },
+        {
+          "passageId": "p-f59134d98dec5d3bc03ee646",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 50 funeral sector"
+        },
+        {
+          "passageId": "p-59316c77483e80d51645d05e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 51 (limitation period seven to ten years) - not about art. 49"
+        },
+        {
+          "passageId": "p-d259e16e615a1422b00fd75e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Future-law art. 30bis § 9 showing the inserted sentences"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "In-force art. 30bis § 9 without the sentences"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 22 definitions"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Current art. 30bis § 9 first paragraph"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Footnote 14: art. 49 'Inwerkingtreding : onbepaald'"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated RD 2007 art. 31 thresholds"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f9bf7acb-87bd-4654-9972-b0dad6a92d07",
+      "inputSha256": "306cf122cc5b5dd590525aa8552d234ed396e5ea15d58fc52e68a99a1586bef3",
+      "outputSha256": "e6c533f11cb461fc7be97f1d79baa0926a6206f8a365ed9f8d112279f25d0a28",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/7",
+          "explanation": "[Fable] Stale note: the 'Contradiction' limitation says the actor and timing texts call the second paragraph 'added' or 'inserted' and asks to read them as 'replaced'. The actor ('reworded in 2026') and timing ('replaced (not inserted)') already say so, so the note now describes a defect that no longer exists. Improver: Stale limitation rewritten as a resolved contradiction.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Reword as a resolved history note or remove the instruction to re-read the timing text.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Fable] Stale note: 'verify the amending law and its publication' is superseded by the later limitation recording that the Act of 16 March 2026 art. 60 is archived and was read. Improver: Stale verify-the-amending-law note replaced: the Act is archived and was read.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Drop the verification request or point to the later note.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/1/text",
+          "explanation": "[Fable] The 11 April 2026 date rests on the Justel annotation only; the Act of 16 March 2026 sets no specific date for art. 60 (per the proposition's own check of art. 64, which I did not re-read). The date is consistent with the ordinary rule of the tenth day after publication on 1 April 2026, which is my inference, not a text in the archive. The proposition already attributes the date to the annotation. Improver: Date stays attributed to the Justel annotation; no change.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "[Fable] Art. 23, 1° assimilates to employees, among others, posted self-employed persons and self-employed persons and their helpers (art. 23, 1°, b and g), so the 'workers' duty to register start, end and rest breaks also covers those persons. The actor text says 'employees and assimilated persons', which is accurate; the title's 'Workers' is a fair shorthand. Improver: Shorthand accepted; limitation on assimilated persons added.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus] 'Cleaning/maintenance workplace' is narrower than it reads: art. 22, first paragraph, 2° and 3° and art. 23 limit the chapter to cleaning and/or maintenance activities that are works in immovable property and subject to an art. 30bis § 7 declaration (so the RD 2007 art. 31 thresholds indirectly bound the regime). The proposition records no scope condition and does not link the scope proposition lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8. Improver: Scope limitation added and DEPENDS_ON edge to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a scope condition or a limitation pointing to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8 (arts. 22-23) and to the art. 22, 2° definition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[Opus] Art. 23, 1° 'werknemers' includes assimilated persons, among them self-employed persons and their helpers (g), who therefore register start, end and breaks rather than arrival and departure. 'Employees and assimilated persons' is correct but a reader may not realise self-employed workers fall under the first paragraph. Improver: Covered by the new scope limitation.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Optionally mention that self-employed persons and helpers are assimilated under art. 23, 1°, g).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 38 both paragraphs and annotation"
+        },
+        {
+          "passageId": "p-635972b9950236b8a8a65ea2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Act of 16 March 2026 art. 60 replaces art. 38 second paragraph with identical wording"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 37"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 39: employer duties fall on the user for temporary agency work"
+        },
+        {
+          "passageId": "p-fe518561b9b366156288bdec",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5e7e1850bf7d548cee05140b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 22 definitions"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 23 persons and scope"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-fc89900f-73c2-4a9a-aa86-b35699005c90",
+      "inputSha256": "33802ee774d60f8faaa3e6928fe4317f8391554d05b0e634159ac4ee787f805b",
+      "outputSha256": "f9ba2e1cb48e21be06e72a79d2682d70d8b10cecc23b263755951836869a4997",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/evidenceIds",
+          "explanation": "[Fable] The action lists six data elements but quotes exist only for 1° (e1), 3° (e2) and 6° (e3). Elements 2° (address or geographic description), 4° (employer identification) and 5° (principal of a self-employed person) are in the same cited passage and are correctly rendered, but have no quote. Improver: Quotes added for items 2, 4 and 5 (e8 to e10).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add quotes for art. 25 § 1, 2°, 4° and 5°.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Fable] The classification as social personal data and the transmission to the RSZ database are legal characterisations and a consequence, not prerequisites for the duty to show the data. Improver: Recorded as a limitation: classification and transmission are consequences, not prerequisites.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Move to the action or a separate statement; leave conditions empty.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "[Fable] Correctly stated as a power of the King (art. 25 § 3, 6°), not as an exemption in force; whether and how the royal decree of 15 May 2024 uses it (arts. 9 and 10 per the limitation) was not re-read by me. Improver: No change.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus] The action lists six data elements but quotes support only items 1°, 3° and 6° of art. 25 § 1; the workplace address (2°), employer identification (4°) and principal of a self-employed person (5°) are unquoted although present in the cited passage. Improver: Quotes added for items 2, 4 and 5 (e8 to e10).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add quotes for art. 25 § 1, 2°, 4° and 5°.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f5",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus] Classification as social personal data (art. 25 § 2) and transmission to the RSZ database (art. 26) are not conditions of the display requirement; they are separate consequences/facts. Listing them as conditions may be misread as prerequisites. Improver: Recorded as a limitation, conditions kept to avoid reshaping the record.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move to limitations or a separate related claim.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f6",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[Opus] The actor is a system, not a legal person; the provision is descriptive ('geven ... weer'). Fine as a data-content claim, but the duty-bearer for registration lies in arts. 24, 37 and 38. Improver: Limitation records that the duty-bearer is not named in this article.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c7148898fa1096b613572df",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 25 §§ 1 to 3"
+        },
+        {
+          "passageId": "p-800d66ec6630d5f01c97a0a1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 26 first paragraph"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 24 registration system and equivalent method"
+        },
+        {
+          "passageId": "p-5e3d089523667a473a77568f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 27 purposes"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8d0d007c-fcb1-432b-9199-299fdf755dfe",
+      "inputSha256": "01252c9a7998a05f62ce81c892cdb1dd6fc2cec87c283c07d3da1d2cee256e77",
+      "outputSha256": "1ffed023c1df3b3d96fb071ccd864b3bd20210500bf80c82bae71672a06e775f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Fable] No condition states the scope of the section the amended article belongs to. Welfare Act art. 31bis § 2 (read in the archived consolidation) applies the section only to temporary or mobile sites where works within art. 30bis § 1, 1°, a) of the Act of 27 June 1969 are carried out for a total amount of EUR 500,000 or more excluding VAT (inclusive boundary: 'gelijk is aan of hoger is dan'). The threshold appears in the limitations only as part of a description of a Liantis article. Improver: Scope condition and EUR 500,000 quantity added with a Welfare Act art. 31bis § 2 quote (e6).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition: the site falls under Welfare Act art. 31bis § 2 (works of at least EUR 500,000 excluding VAT), with a quote from welfare-act-1996 art. 31bis.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Fable] 'New third paragraph' and the bare 'data are immediately transmitted': art. 126, 2° replaces an existing third paragraph (its earlier wording is not in the archive), and the first paragraph, as consolidated, makes each contractor and each subcontractor ensure that the art. 31ter § 2 data relating to its own undertaking are actually and correctly registered and immediately transmitted; the action does not name that duty holder or the 'own undertaking' limit. Improver: Action now names the duty holder and the own-undertaking limit (art. 31quinquies first paragraph, e4 and e5) and no longer says new third paragraph.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Say 'replaced third paragraph' and 'each contractor and subcontractor ensures that the data relating to its undertaking are ... immediately transmitted', citing welfare-act-1996 p-d8919dc1c0c81555db9cadb4.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "explanation": "[Fable] The claim (date set by the King, at the latest 1 January 2027) matches art. 129. The limitations record that royal-decree-2026-09-16 art. 8 sets 1 January 2027 while RSZ, Beswic and Liantis guidance says 1 April 2027; I confirmed art. 8 in the archived Gazette PDF. This is a law-versus-guidance conflict already in the open-question register; the proposition defaults to the legal instrument, as required. Improver: Commencement stays as claimed; guidance conflict stays in the limitations.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "[Fable] The limitations are very long (cross-check logs on parliamentary documents, erratum, REST guide); they are accurate as far as I checked but bury the two scope facts a reader needs (EUR 500,000 threshold, 1 January 2027). Improver: Limitations not restructured to limit churn.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus] Two requirements in different paragraphs of art. 31quinquies are combined: third paragraph (measures so each person can register before entering or leaving) and first paragraph (each contractor and subcontractor ensures data concerning its undertaking are actually and correctly registered and immediately transmitted). The 'immediately' part omits its actor and the 'relating to its undertaking' scope shown in consolidated welfare-act-1996 art. 31quinquies (p-d8919dc1c0c81555db9cadb4). Improver: Action now cites both paragraphs and the duty holder; the record is kept as the description of art. 126 (one amending article) rather than split.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State that under the first paragraph each contractor and subcontractor ensures that the art. 31ter § 2 data relating to its undertaking are registered and immediately transmitted, or split it into its own proposition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus] Conditions are empty, but the section applies only to temporary or mobile sites where works of art. 30bis § 1, 1°, a) totalling at least EUR 500,000 excluding VAT are carried out (welfare-act-1996 art. 31bis § 2, p-d03fc06e3dd6188a0260f476). This appears only indirectly in a guidance cross-check in limitations. Improver: Scope condition added (EUR 500,000, e6).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 31bis § 2 threshold (>= EUR 500,000 excl. VAT, inclusive) as a scope condition citing the law.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "[Opus] Timing gives only the long-stop date; the actual commencement of 1 January 2027 by royal-decree-2026-09-16 art. 8 (p-234af3c95525b1b18e73b4d0, verified) appears only in limitations. Not yet in force on the review date. Improver: Commencement stays as claimed.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add the RD 2026-09-16 art. 8 commencement to timing.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 126"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 129"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 125"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 127: 'at each arrival and departure'"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 130 Social Penal Code"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated art. 31quinquies read in the archived Welfare Act text (identified by the proposition's passage ID; I read the article text in the source file)"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated art. 31bis read in the source file for the EUR 500,000 scope"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2026-09-16 art. 8 read in the Gazette PDF: in force 1 January 2027"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+      "inputSha256": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+      "outputSha256": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "[Fable] EUR 25,000 is the first-publication amount only. The archived consolidated art. 31 (royal-decree-2007-12-27, read in the PDF dated 18 February 2026) reads 'lager is dan 30.000,00 EUR' and adds an exemption for contractors using one single subcontractor below EUR 5,000.00 excluding VAT, both by the royal decree of 21 December 2013, art. 3, in force 1 January 2014. The proposition is accurate for the 2007 text and already formally REJECTED as superseded; it must not be used as a current threshold. Improver: Formally REJECTED and now lifecycle SUPERSEDED with successor lk-a256f07f-419a-49f2-85e4-27c0093d0a9b; SUPERSEDES edge added on the successor. Claims of the rejected record are unchanged as history.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Keep as a historical record with the successor edge to lk-a256f07f-419a-49f2-85e4-27c0093d0a9b; no change to the claims.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Fable] Timing is empty although the limitations hold the period for which the amount applied (until replaced from 1 January 2014). The start date of the 2007 decree is not in the cited passage. Improver: Historical record frozen; its limitations hold the period.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add a timing entry: first-publication wording, replaced from 1 January 2014 by the royal decree of 21 December 2013 art. 3.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus] The EUR 25,000 threshold is the first-publication wording; the consolidated RD 2007 art. 31 (p-2846003fe10ab52a8ea7e457, footnote KB 2013-12-21 art. 3, in force 1 January 2014) sets EUR 30,000 without a subcontractor and EUR 5,000 with one single subcontractor. The proposition is already REJECTED and points to the successor, so the defect is bounded. Improver: Lifecycle SUPERSEDED with successor lk-a256f07f-419a-49f2-85e4-27c0093d0a9b; the successor carries the SUPERSEDES edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Keep as a historical record superseded by lk-a256f07f-419a-49f2-85e4-27c0093d0a9b; add a timing entry giving the version end (31 December 2013).",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus] The first limitation still says the current consolidated text and later amendments 'were not verified in this archive', which the second and fourth limitations contradict (the consolidated text is archived and read). Improver: Stale limitation left in the frozen REJECTED record (changing it would change the digest of a formally rejected record); the record is marked SUPERSEDED.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Remove or update the stale sentence.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 31 as first published; Dutch and French columns agree on 25.000,00 EUR, exclusive boundary ('lager dan'/'inférieur à'), excluding VAT"
+        },
+        {
+          "passageId": "p-2700ad5265b9272c50cc0d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated art. 31 read in the royal-decree-2007-12-27 PDF (passage ID as named in a sibling proposition's limitation)"
+        }
+      ],
+      "successorIds": ["lk-a256f07f-419a-49f2-85e4-27c0093d0a9b"],
+      "notes": "Record migrated to 1.2.0, lifecycle SUPERSEDED, claims, limitations and REJECTED review unchanged; lk-a256f07f carries the SUPERSEDES edge (its review is set to null because relationships change its digest; its claims are unchanged)."
+    },
+    {
+      "propositionId": "lk-0c189256-cd1e-469b-989d-e667ebd481ed",
+      "inputSha256": "9d3ee89661f2d197f05f072ea12884b219e99a73b8d60363e2bc1b24cf21a839",
+      "outputSha256": "e5a6c36dbb21a1732c6652f38820097690d99a9c979cbeeae1c95b99d1e8ebf9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0/text",
+          "explanation": "[Fable] The link between the seven years and art. 42, fourth paragraph, is the 2014 report's rationale and is no longer current: Programme Act of 26 December 2022 art. 51 replaced 'zeven' by 'tien' in art. 42, first and fourth paragraphs, in force 1 January 2023 (art. 52), and the archived consolidated art. 42 now reads 'tien jaar' in both places. Art. 6 of the decree still says seven years (not amended by the royal decree of 16 September 2026, whose arts. 1 to 7 touch arts. 1, 4, 7, 8, 9, 10 and 11 only). A reader could take the timing text to mean the fraud limitation period is still seven years. Improver: Timing now says the ten-year period since 1 January 2023 (Programme Act art. 51 and 52, art. 42 consolidated) and that art. 6 still says seven years; evidence e3 to e5.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add: 'historical rationale; the fraud period of art. 42 has been ten years since 1 January 2023 (Programme Act 26 December 2022, arts. 51 and 52), while art. 6 still provides seven years'.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "explanation": "[Fable] The proposition correctly labels the rationale as coming from the non-normative report to the King; the retention period itself is in the binding art. 6. Improver: No change.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/kind",
+          "explanation": "[Fable] Kind 'deadline' fits poorly: it is a retention guarantee by RSZ for the official database, not a deadline for a company. The limitation says so. Improver: Limitation already says so.",
+          "resolution": "BOUNDED",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus] The report to the King ties the seven years to the fraud limitation period of art. 42 of the Act of 27 June 1969. Since 1 January 2023 that period is ten years (Programme Act 2022 art. 51, in force 1 January 2023 under art. 52; consolidated art. 42 shows '[9 tien]9', social-security-act-1969 p-f1486ab62c6bdf8d735ea882). RD 2014 art. 6 still says seven years, so the claim's value is right, but the stated link no longer holds and may mislead. Improver: Same correction as the Fable finding.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the art. 42 fraud period became ten years from 1 January 2023 while art. 6 still says seven years, so the rationale is historical.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63490c14082e0a2dd21008eb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 6"
+        },
+        {
+          "passageId": "p-0aafb2282a5138a52bd43987",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Report to the King, rationale for seven years"
+        },
+        {
+          "passageId": "p-b17d1eb01de7807d48c45c01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05589211e3b61fe065fc616f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2130576541cb7e05585bb59a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30da703a363dee6b2ef88c77",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-59316c77483e80d51645d05e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "programme-act-2022-12-26 art. 51: 'zeven' replaced by 'tien' in art. 42"
+        },
+        {
+          "passageId": "p-2751d491bbf7b924a6bd4afb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "programme-act-2022-12-26 art. 52: arts. 50 and 51 in force 1 January 2023"
+        },
+        {
+          "passageId": "p-f1486ab62c6bdf8d735ea882",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated art. 42 of the 1969 Act"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4",
+      "inputSha256": "6009d6c1954c5bb2f2d3760e019aa1cd3b5681b7d181a0b9bafa3056cc9ea450",
+      "outputSha256": "6009d6c1954c5bb2f2d3760e019aa1cd3b5681b7d181a0b9bafa3056cc9ea450",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Fable] Alternative read as cumulative. Art. 16 says the device 'dient het mogelijk te maken te registreren via een van de in artikel 3, 1°, 2°, 4° en 5° bedoelde middelen': it must allow registration through one of those means (Belgian eID, electronic residence card, L1 receipt, other accepted official document). The action says the device 'must accept the means of art. 3, 1°, 2°, 4° and 5°', which reads as all four. The third sentence (may also allow the art. 3, 3° means) is rendered correctly. Improver: Split into lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b (duty to inform) and lk-79d6267b-5dee-412a-9b15-7b8944f007d2 (device); the device record says registration through one of the means.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "'the on-site device must allow registration through (at least) one of the means of art. 3, 1°, 2°, 4° and 5°, and may also allow the means of art. 3, 3°'.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Fable] The actor is given only by cross-reference. Welfare Act art. 31sexies § 2 (read in the archived consolidation) names the employer (for its workers) and the construction management in charge of execution, contractor or subcontractor engaging a self-employed person. The device requirement in the second sentence has no named duty holder in art. 16. Improver: Actors named from Welfare Act art. 31sexies § 2 (inform record) and art. 31quater § 2 (device record).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name those persons in the actor text and state that the device sentence names no duty holder.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "[Fable] The limitation on the new last paragraph of art. 31sexies § 2 (own registration means where the online application is used, from 1 January 2027) matches the consolidated text I read; the effect on art. 16 is correctly left open. Improver: Limitation kept in the successors.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus] Two independently amendable requirements with different duty-bearers are combined: (1) each person of welfare-act art. 31sexies § 2 (employer; construction management for execution, contractor or subcontractor engaging a self-employed person) contractually informs its co-contractor of the usable registration means; (2) the on-site registration device must allow registration with the means of RD art. 3, 1°, 2°, 4° and 5° and may allow 3°. The device requirement is attributed through the actor field to the art. 31sexies § 2 persons, whereas responsibility for the device lies with the persons of art. 31quater (delivery, placement and functioning of the device). Improver: Split by duty-bearer; the device requirement cites art. 31quater § 2.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into an information-duty proposition (actor: art. 31sexies § 2 persons) and a device-requirement proposition (subject: on-site registration device; link to art. 31quater duty-bearers).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus] 'Dient het mogelijk te maken te registreren via een van de in artikel 3, 1°, 2°, 4° en 5° bedoelde middelen' is read as 'must accept the means of 1°, 2°, 4° and 5°'. The Dutch can also be read as the device accepting any one of them; the French text is not archived. The stronger reading should be stated as an interpretation. Improver: Device record states the one-of reading and records the alternative reading and the missing French text as a limitation.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2"],
+          "missingSource": "French text of RD 11 February 2014 art. 16 (not archived)",
+          "proposedCorrection": "Record the interpretation and that the French text was not checked.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 16"
+        },
+        {
+          "passageId": "p-f912da2f754f71af75f9143b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6308b1783fcaa4e9c3dc3a29",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-71cb68001458447a03c3279a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RD art. 3 list of means"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated welfare-act art. 31sexies incl. 2027 last paragraph"
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Welfare Act art. 31quater: responsibility for the registration device"
+        }
+      ],
+      "successorIds": [
+        "lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b",
+        "lk-79d6267b-5dee-412a-9b15-7b8944f007d2"
+      ],
+      "notes": "Original kept unchanged with lifecycle SPLIT; successors cite their own quotes. The two reviewers differ on the main defect (Fable: cumulative reading of the means; Opus: two duty-bearers); both are resolved by the split."
+    },
+    {
+      "propositionId": "lk-fff87989-8275-4cd8-a142-e807c5cdade3",
+      "inputSha256": "dbdd5b69821f315e0e8eb8dbf8e29085a7f7634c2edfa54fbe2d7e03b6787932",
+      "outputSha256": "b6b805060c6df5b80013648fd2d8fafb7357db5c48710455755fadeb8021bf9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "[Fable] Art. 12 names the destination as 'de gegevensbank van de Federale Overheidsdienst Werkgelegenheid, Arbeid en Sociaal Overleg', while art. 6 has RSZ keep the data; the action says only 'the database', which avoids the point. 'Hun aanwezigheid' in the undertaking clause is ambiguous in the Dutch (own presence data or the subcontractors'); the proposition's reading (own data) is the natural one. Improver: Recorded as a limitation (database named in art. 12).",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "[Fable] The GDPR reference is the prescribed manner of the reminder ('en dit door hen te wijzen op ...'), rendered as 'referring to'; acceptable. Improver: No change.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus] 'Door zich er zelf toe te verbinden alle gegevens betreffende hun aanwezigheid ... te registreren en door te sturen' is rendered as the contractor undertaking to register 'its own' presence data. Grammatically the subject is the contractor, but 'hun aanwezigheid' echoes the earlier 'hun' referring to the subcontractors, so the undertaking may concern the subcontractors' presence data. Also the text names the database of the FPS Employment, not RSZ. The French text, which could settle this, is not archived. Improver: Limitation records both readings of hun aanwezigheid; the French text is not archived.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3"],
+          "missingSource": "French text of RD 11 February 2014 art. 12 (not archived)",
+          "proposedCorrection": "Note the ambiguity of 'hun aanwezigheid' and that the destination named is the FPS Employment database.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-824bdc24b496b64eb80dec5e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 12 with 2022 amendment note"
+        },
+        {
+          "passageId": "p-85048cb9293701581ed907fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 11 and chapter 3 heading (execution of art. 31quinquies, fourth paragraph)"
+        },
+        {
+          "passageId": "p-776dd9685320bc18838c81e8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-30da703a363dee6b2ef88c77",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Report to the King on arts. 12-14"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-267340fe-3146-4f8f-91cf-41c97bdad85f",
+      "inputSha256": "5c05bf5ba3a3a379a9d70d5d173d2186ec0cf7d2d32b5eeaec981f7cf099440f",
+      "outputSha256": "dc9d81358ce895f0d981eba0557a0223c191587a67ffd609efb423666970fdb5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Fable] Limb (a) is narrowed. The text reads 'de in § 1, 1°, a) bedoelde werken zelf uitvoert of laat uitvoeren voor eigen rekening om daarna dat onroerend goed geheel of gedeeltelijk te vervreemden': it covers a person who carries out the works or has them carried out. The action says only 'carrying out works for its own account', which drops the developer who builds nothing itself and has others build in order to sell - the main case of limb (a) and the one that separates it from limb (b) ('uitvoert' only). The quote e2 contains the words; the claim does not. Improver: Limb (a) now says carries out or has carried out; limb (b) cites its own quote (e8).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "'(a) a contractor that is its own principal, that is, one that carries out, or has carried out, the works of § 1, 1°, a) for its own account in order then to dispose of the property wholly or partly; (b) a contractor carrying out the works of § 1, 1°, a) for its own account'.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Fable] Limbs (a) and (b) are both limited to the works of § 1, 1°, a); the action states the works category only for limb (c). Improver: Works of § 1, 1°, a) stated for limbs (a) and (b).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add 'the works of § 1, 1°, a)' to (a) and (b).",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "[Fable] The list of excluded public bodies omits 'de federale instellingen van openbaar nut', and the cleaning/maintenance carve-out is given without its two cumulative qualifiers (activities within art. 1 § 1 sixth paragraph of the royal decree of 9 February 1971 that are also work in immovable property under VAT Code art. 19 § 2, 2°, third paragraph; the second is mentioned, the first is not). The qualifier 'without economic activity' attaches to 'other public-law legal persons' in the text; the proposition's wording is compatible with that. Improver: Federal public-interest institutions added; both cleaning/maintenance qualifiers added with quotes e9 and e10.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add federal public-interest institutions and the reference to the royal decree of 9 February 1971.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e3", "e4"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "explanation": "[Fable] 'Inwerkingtreding : 01-04-2022' for an Act of 15 May 2024 is a retroactive date taken from the Justel annotation, and the proposition attributes it to Justel. The amending Act's own commencement article was not read. Improver: Retroactive date stays attributed to the Justel annotation; limitation added.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e6"],
+          "missingSource": "Act of 15 May 2024 (W 2024-05-15/19) arts. 205 and its commencement provision"
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/exceptions/0/text",
+          "explanation": "[Fable] Art. 30bis § 7 b) refers to art. 1 § 1 'zesde lid' of the royal decree of 9 February 1971, whereas Programme Act 26 December 2022 art. 22, 2° (as amended in 2023) refers to 'vijfde lid' for the same notion. Both read in the archive; which paragraph is right cannot be settled without the 1971 decree. Improver: Fifth versus sixth paragraph discrepancy recorded as a limitation; the 1971 decree is not archived.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4"],
+          "missingSource": "Royal decree of 9 February 1971 establishing certain joint committees, art. 1 § 1"
+        },
+        {
+          "id": "f6",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus] Item (b) omits that the own-account works must be works of § 1, 1°, a), and the title omits that item (c) concerns only works of § 1, 1°, b). Improver: Works of § 1, 1°, a) stated for limbs (a) and (b).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Add 'works referred to in § 1, 1°, a)' to (b) and 'for works of § 1, 1°, b)' to the title.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f7",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus] The limitation says the amending footnotes for § 7/1 are outside the cited passages; footnote 16 (Act of 15 May 2024 art. 203, in force 1 January 2027) is in passage p-2cb6eaeb3ed75a7ea7fd01ac. § 7/1 (RSZ processing and maximum three-year retention of declaration data) takes effect in three weeks. Improver: Stale limitation on the footnotes corrected (footnote 16 in passage p-2cb6eaeb3ed75a7ea7fd01ac).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that § 7/1 applies from 1 January 2027 under footnote 16.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 7 fifth paragraph, in-force version"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Footnote 14"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Future-law § 7 keeps the assimilation, with § 7/1 added"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Future-law § 1 start"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Future-law footnotes 14-16"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8db5036b-ff9c-451d-a5b7-d5f02da12ed9",
+      "inputSha256": "d65d9ffefd906ef707b1d49ebcedb331468d6e4ebdc7b16f2a9ac550a826e96e",
+      "outputSha256": "d65d9ffefd906ef707b1d49ebcedb331468d6e4ebdc7b16f2a9ac550a826e96e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Fable] The proposition bundles several duties under 'conditions' that are not prerequisites: the contractor's prior notice of further subcontractors, the contractor's start/end-date and cancellation notices, a different actor's duty (each subcontractor engaging another subcontractor informs the contractor in writing beforehand and gives the information the King determines - sanctioned separately under § 8, second paragraph), and RSZ's duty to make copies available to FPS Finance and inspection services. Each statement is accurate, and all sit in § 7, so the meaning is right; the structure hides the subcontractor's own duty from a reader filtering by actor. Improver: Split into four atomic successors by duty-bearer and sanction.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optional split: (1) contractor's declaration and updates; (2) subcontractor's prior written notice to the contractor; (3) RSZ sharing. At least move these out of 'conditions'.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e2", "e3", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Fable] Exceptions are empty while the limitations record the royal-decree art. 31 exemptions (no § 7 duty for a contractor without subcontractor below EUR 30,000 excluding VAT, or with one single subcontractor below EUR 5,000 excluding VAT), which I confirmed in the consolidated PDF, and art. 30bis § 9, third paragraph, removes those limits for works of § 1, 1°, b) requiring a prior safety notice. Improver: Exemption limits recorded as exceptions on the contractor records lk-9f3491da-311e-4b14-8f67-4bf316ce87b3 and lk-ad4c56da-5959-454d-9734-5628d781e87a.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception entry citing royal-decree-2007-12-27 art. 31 and art. 30bis § 9, or a pointer to lk-a256f07f-419a-49f2-85e4-27c0093d0a9b and lk-b916c4ee-7cab-41c8-958e-2950d84803c7.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "[Fable] Persons assimilated to the contractor (§ 7, fifth paragraph) are covered by lk-267340fe-3146-4f8f-91cf-41c97bdad85f and not mentioned here. § 10 exempts only the natural-person principal acting for private purposes, not the contractor's declaration. Improver: The contractor declaration depends on lk-267340fe-3146-4f8f-91cf-41c97bdad85f (DEPENDS_ON).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/conditions/2/text",
+          "explanation": "[Fable] 'and to inspection services on request' rests on the sentence following e6 ('Deze meldingen worden ter beschikking gesteld van de inspectiediensten ... die er om vragen'), which is in the cited passage but not quoted. Improver: Inspection services clause now quoted in lk-e95ab155-b5e1-4728-994b-9bc65f1a8c12.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the quote.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus] The 'conditions' hold separate obligations with different actors and separate sanctions: the subcontractor's prior written notice to the contractor (§ 7, second paragraph, sanctioned separately by § 8, second paragraph), the contractor's start/end date and cancellation notices (§ 7, third and fourth paragraphs), and RSZ's forwarding of copies to FPS Finance and inspection services (actor RSZ). None is a prerequisite of the main declaration duty. Improver: Split into four atomic successors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into: contractor's prior declaration (§ 7 first paragraph); contractor's notice of new subcontractors; subcontractor's prior written notice to the contractor; start/end dates and cancellation notices; RSZ's sharing of declarations.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus] Exceptions are empty although § 9 with RD 2007 art. 31 (EUR 30,000 / EUR 5,000 excl. VAT, strict 'lager dan') exempts works from § 7, except works of § 1, 1°, b) needing a prior safety notice; these appear only in a limitation. The assimilated persons of § 7 (lk-267340fe) are not linked. Improver: Exemption limits and the § 9 third paragraph carve-out recorded as exceptions.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record the § 9 / RD art. 31 exemptions and the § 9 third-paragraph carve-out as exceptions, and link lk-267340fe-3146-4f8f-91cf-41c97bdad85f and lk-a256f07f-419a-49f2-85e4-27c0093d0a9b.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f7",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus] The title implies that start and end dates and cancellations are given before the works start; the law sets no such timing for the end date or for cancellations (the timing words of the cancellation clause were repealed, '[1 ...]1'). Improver: Title of the dates record no longer implies a deadline; limitation says the text sets none.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Limit 'before works start' to the initial declaration and new subcontractors.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 7 in-force version"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 7 future-law version, same wording, § 7/1 added"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 9 second to fourth paragraphs, §§ 10 and 11, footnotes"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2007-12-27 arts. 30 and 31 read in the consolidated PDF"
+        }
+      ],
+      "successorIds": [
+        "lk-9f3491da-311e-4b14-8f67-4bf316ce87b3",
+        "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04",
+        "lk-ad4c56da-5959-454d-9734-5628d781e87a",
+        "lk-e95ab155-b5e1-4728-994b-9bc65f1a8c12"
+      ],
+      "notes": "Original kept unchanged with lifecycle SPLIT into four atomic successors."
+    },
+    {
+      "propositionId": "lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1",
+      "inputSha256": "8e0f62ca09636cd421f2c28a2cc88522e2e491db2d6c8e945013043c82dc3955",
+      "outputSha256": "22db57532649e1eb5b8bd7656cd811117e55129e150b6f6065d82fa68a44eef4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Fable] The proposition gives the 5% sum without mentioning that it can be waived or reduced. Art. 30bis § 9, fourth paragraph (read in the neighbouring passage) lets the King set conditions for reduction or exemption, and royal-decree-2007-12-27 art. 29 (read in the consolidated PDF) lets RSZ exempt in case of justified force majeure or a first offence without related social-law infringements, and reduce the sum by up to 50% in exceptional cases where the other obligations are met. This relief has its own proposition (lk-d47495fe-b508-4f65-9416-4c7abe7e7631), so it is rated MINOR here, but a reader of this record alone would take 5% as fixed. Improver: Relief, reduction and appeal recorded as an exception with quotes e7 to e12, with a DEPENDS_ON edge to lk-d82a33bc-7b72-448f-a085-2f9567c19907.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception or limitation: 'RSZ may exempt or reduce by up to 50% under art. 30bis § 9, fourth paragraph, and royal decree of 27 December 2007 art. 29; see lk-d47495fe-b508-4f65-9416-4c7abe7e7631'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Fable] The title says a subcontractor 'breaches the declaration-of-works duty'. The subcontractor's breach under § 8, second paragraph, is of § 7, second paragraph: the duty to inform the contractor in writing beforehand when it engages another subcontractor; the declaration to RSZ is the contractor's. The actor and action texts state this correctly. Improver: Title now names § 7 first and second paragraph breaches.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Title: '... owed by a contractor that does not declare works, or by a subcontractor that does not inform the contractor of its own subcontractors (art. 30bis, § 8)'.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities/0/text",
+          "explanation": "[Fable] 5% ('5 pct.'), base 'totaal bedrag van de werken, exclusief de belasting over de toegevoegde waarde, die niet aan de Rijksdienst werden gemeld'; for the subcontractor, the works entrusted to its subcontractor(s). Both match in the in-force and future-law versions. The deduction applies to the amount actually paid by the subcontractor. Improver: No change.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2", "e5", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus] Exceptions are empty although the amount is subject to an exemption and reduction regime: § 9, fourth paragraph, lets the King set conditions for reducing or waiving the § 8 sum (three-month appeal limit); RD 2007 art. 29 (royal-decree-2007-12-27 p-6f180d02a8a4d740c76cd78a) lets RSZ waive it for justified force majeure or a first offence without related infringements, and reduce it by up to 50 % for exceptional non-compliance. The § 9 thresholds (RD art. 31) also take works out of §§ 7 and 8. For a financial proposition this changes the amount actually owed. The related proposition lk-d82a33bc-7b72-448f-a085-2f9567c19907 exists but is not linked. Improver: Relief and thresholds recorded as exceptions; DEPENDS_ON lk-d82a33bc-7b72-448f-a085-2f9567c19907 (the record exists) and on the new declaration records.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add exceptions citing § 9 fourth paragraph and RD 2007 art. 29 (link lk-d82a33bc-7b72-448f-a085-2f9567c19907) and the § 9 / RD art. 31 thresholds; state that the 5 % is the base amount before any RSZ reduction or waiver.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus] Contractor and subcontractor sums are distinct liabilities (different bases: undeclared works vs works entrusted to subcontractors); kept together only because of the deduction clause. Acceptable, but each could be amended independently. Improver: Kept together because of the deduction clause; stated in a limitation.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Consider splitting or making the two bases explicit in quantities.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 8 in-force version"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 8 future-law version"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 9 fourth paragraph: reduction or exemption conditions set by the King; appeal within three months"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Listed in the packet outline (future-law footnotes); text taken from the proposition a6906751 limitation, not read in full"
+        },
+        {
+          "passageId": "p-6f180d02a8a4d740c76cd78a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RD 2007 art. 29 exemption and up to 50 % reduction"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal decree 2007 art. 31"
+        }
+      ],
+      "notes": "Reduction extent differs between lk-d82a33bc (up to 50 percent) and lk-d47495fe (reads French as 50 percent); recorded as a limitation, records outside this package unchanged."
+    },
+    {
+      "propositionId": "lk-5c0e2bc1-055e-4280-9c14-292e8f242ea4",
+      "inputSha256": "70bd638e985f6dfd9d9895431aa77f771209a3fe33df4ad0060b79a435be89e0",
+      "outputSha256": "94a9fde359d843c911a35e5f35a8a7f3d5aca723ed8e095955633936724b4be4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/regulatoryIds/1",
+          "explanation": "[Fable] REG-8bdcdf61-234c-4ec6-9741-8523cefe7819 is the register entry 'Declaration of works and Catena' (RSZ, art. 30bis). The Walloon programming of works on roads and watercourses under the decree of 30 April 2009 is a different regime; nothing in the cited texts connects it with the RSZ declaration of works. Improver: Register link REG-8bdcdf61-234c-4ec6-9741-8523cefe7819 is the RSZ declaration-of-works entry, not the Walloon regime; register files are outside this package and are left unchanged, reported in notes.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Remove REG-8bdcdf61 unless the register entry explicitly covers regional road-works coordination; keep REG-21d350fa.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Fable] Timing is empty although the dates are known from the archive: the regulation is shown in force from 12 September 2015, and art. 10 of the decree (the programming duty the exemption relates to) entered into force on 1 June 2017 (decree art. 52, second paragraph, read in the archived text). They appear only in the limitations. Improver: Dates remain in the limitations; no quote added.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Add a timing entry with both dates and their sources.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e11"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "[Fable] The title's size ground omits 'zones préalablement définies par le Gouvernement' (present in the condition text) and the urgency condition shortens 'effondrement de berge menaçant un ouvrage, une voie de communication, un bâtiment ou portant atteinte à l'intégrité du cours d'eau' to 'bank collapse'; the list is illustrative ('notamment'). Logic checked: the three grounds are alternative; (c) requires being outside all three zone types, (d) being in any one of them; 500 m, 50 m and 5 m² are exclusive ('moins', 'inférieure à'), 5 m length inclusive ('maximale'). Improver: Bank collapse qualifier added with quote e14; zone wording made explicit in condition 3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "[Fable] Whether a later regulation replaced or amended the 2015 regulation is not verifiable from the archive (Wallex shows 'En vigueur du 12/09/2015 au ...'); the proposition says so. Improver: Currency unverifiable from the archive; limitation says so.",
+          "resolution": "BOUNDED",
+          "missingSource": "Any later Walloon technical regulation or amending order on exemptions under the decree of 30 April 2009"
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus] The three grounds (urgency; final court decision; type or limited size) and the sub-items a) to f) are alternatives, but the conditions array does not say so and the third condition joins its items with ';' and 'and', which can be read as cumulative. Improver: Conditions now state that the three grounds and items a) to f) are alternatives.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "State in the conditions that each ground and each sub-item a) to f) is sufficient on its own.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus] 'Bank collapse' omits the qualifier: only a bank collapse threatening a structure, a communication route or a building, or harming the integrity of the watercourse. Improver: Bank collapse qualifier added (e14).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the qualifier.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-389a2403576c4c06cd5d571e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Regulation art. 2"
+        },
+        {
+          "passageId": "p-4cb6e6d579029b9c49049193",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 1 definitions (dense zone)"
+        },
+        {
+          "passageId": "p-1f5e202213309991187fe091",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Decree art. 10"
+        },
+        {
+          "passageId": "p-4b3b0a137c1d49ce64da3cef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 coordination exemptions (parallel list, with an extra European Commission ground)"
+        },
+        {
+          "passageId": "p-877545d8c479ece2b5b89a66",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Listed in the packet; not relied on"
+        },
+        {
+          "passageId": "p-dbc1e8970bf3f3f996c1e4f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-347a9f9b5ef5a0062ec31dfe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Decree art. 11: programming sent at least annually; works not before six months"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py fill",
+      "result": "PASS",
+      "seconds": 3,
+      "detail": "filled 0 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "seconds": 17,
+      "detail": "exit 0; warnings concern other propositions"
+    },
+    {
+      "command": "graph.check_graph over docs/legal-knowledge/propositions",
+      "result": "PASS",
+      "seconds": 1,
+      "detail": "0 errors"
+    }
+  ],
+  "notes": "Register issue, not changed (outside the package): lk-5c0e2bc1 links REG-8bdcdf61-234c-4ec6-9741-8523cefe7819 (RSZ declaration of works and Catena) although the Walloon works-coordination regulation is a different regime; the register owners should add or choose a Walloon coordination entry. Unchanged propositions with open points recorded as limitations: lk-fff87989 now records both readings of hun aanwezigheid. Records changed in claims have review set to null and return to PROPOSED: all except lk-7b78e4c8, lk-c766ebe0, lk-8db5036b (formal reviews kept, lifecycle only). lk-a256f07f (not assigned in this package but the successor of lk-7b78e4c8) also changed: SUPERSEDES edge added, claims unchanged, review set to null."
+}

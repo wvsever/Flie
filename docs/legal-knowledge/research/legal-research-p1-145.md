@@ -2,236 +2,272 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-ebcd998bca5a4e9443d609d3`
+Batch identity: `rb-232242c2c52728d0a8039829`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
-## rq-4bf8a98f8f1feb3e007eab4d78d4d46d
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [walloon-premiums-ministerial-decree-2019-05-27](../generated/sources/walloon-premiums-ministerial-decree-2019-05-27.md)
-- Archived SHA-256: `320ed2ba1c770bae9d0baa807dc02bbd9cd126bffdb3188f1943461ef0a1c48a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 95
+## rq-3bb151044d9c945ba1710c5e61145dc6
 
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a22b14238242609778eba3a2`
-- `p-fa436c16297625efdef74959`
-- `p-7eed201e1d6438f5ba96e1a2`
-- `p-4f2d52d402833ac43a16ceba`
-- `p-9e3ede452ee4140796260ba8`
-- `p-f809063a18980101338605ef`
-- `p-cb6ca4cb2bdeccb9db2756b6`
-- `p-7137e12c6cde7fcf0314f434`
-- `p-2e519332298c8bc2045d2e6c`
-- `p-41349a269ce5fc130c4138a9`
-- `p-4790b0bbc94ce80ddac2ebab`
-- `p-578f7f3498b30943ddc0bfa3`
-- `p-aef673ec63429db289f2beab`
-- `p-8cd4a80f8815f07b89e14ba8`
-- `p-8a13da968eb1fcd36eb3de3f`
-- `p-3c28e76156f9bc5cbbef3b98`
-- `p-dd382df8b7a9e653ac79923e`
-- `p-43a241db3f6cd7004b6059e4`
-- `p-abca0a652d6914a8ac12ab46`
-- `p-901a9ebc0604faa94b30bcdb`
-
-## rq-68953fb05b1e29f7f7aa561f1837693d
-
-- Source: [walloon-premiums-ministerial-decree-2019-05-27](../generated/sources/walloon-premiums-ministerial-decree-2019-05-27.md)
-- Archived SHA-256: `320ed2ba1c770bae9d0baa807dc02bbd9cd126bffdb3188f1943461ef0a1c48a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 55
+- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
+- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
+- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-018ccd6c9d1ed01c2b45dc0a`
-- `p-c636073174463d103030f722`
-- `p-b700f4b88c444f3e5072767a`
-- `p-9f2867271f2fb444a54fc8e7`
-- `p-076958e066ad7daf862665df`
-- `p-5fd21c6eb559b3ef1193dfd2`
-- `p-08be9c557d90bed166e7de31`
-- `p-d10292035e099564b2dfaa3c`
-- `p-bc2ad55ee64202650af858ec`
-- `p-93ddaac2fa96bbf3916cbe1f`
-- `p-0692332859eb87e040ee9881`
-- `p-7a230b23df467a137889cb2a`
-- `p-a0daba56f415672ae6632acc`
-- `p-05f7210e8c014b3220dfc761`
-- `p-f166bacc4d0e1ad1c2e174bd`
-- `p-365cd1a416f2c49935a3745c`
-- `p-2764c15615a89a132147a504`
-- `p-4665f1a8ba297d767ed6812d`
-- `p-302dd3dce988ab94f9127716`
-- `p-c4d4f691c03250b8e535189f`
+- `p-5a9d7e03087db2c9aeba196b`
+- `p-911da9aaf206c8d1615a2249`
+- `p-4b6e9c5f77977bc8ad7aee30`
+- `p-80920c1743b9224c1dc9a5d9`
+- `p-6f1143ebfec70b367145d7a4`
+- `p-2d7f02e14b22ac23073075aa`
+- `p-10b877fac91c3552ab3e41fe`
+- `p-b070fc41df97682816b266a5`
+- `p-6457e6d9390c36acf3cb8f24`
+- `p-a33b576b2e6c03b820cf63d4`
+- `p-540f4fe8c296a2599459ea6b`
+- `p-eb0148c6c140c7e35713fe0a`
+- `p-4472dccf2a06c33042a0fb6b`
+- `p-cb22d1d82584d68bb116bf46`
+- `p-7430abdb3077e74cc5ea226f`
+- `p-d6203f37b16e9007fcea3c3f`
+- `p-871b66eb3189d0cb9bc43b28`
+- `p-23f17874189735d3e46d6cfe`
+- `p-5fd0f90ddbf250f3b43ac723`
+- `p-04bac5bb5e524415c242be12`
 
-## rq-7828e709d96c39a46cbf1be31f333b30
+## rq-29df8230971ddfa72e7c7e6d60221c44
 
-- Source: [walloon-premiums-ministerial-decree-2019-05-27](../generated/sources/walloon-premiums-ministerial-decree-2019-05-27.md)
-- Archived SHA-256: `320ed2ba1c770bae9d0baa807dc02bbd9cd126bffdb3188f1943461ef0a1c48a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 59
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-3e47516a65d835254151782a`
-- `p-a601623dae15bdce7d2c9a45`
-- `p-dbe6eed4e1750c2cfaa36a23`
-- `p-14fe90d767d27cb81e377a06`
-- `p-8c925fc510c1cb6a07f73428`
-- `p-a8af4fe31f26ca6d33da775d`
-- `p-91582ed97590b6afd9d40e68`
-- `p-51e972fd50adf2658c4a33fb`
-- `p-b48abd7b49d1510a60077f09`
-- `p-5cdf8216c540f5402fd76c48`
-- `p-7b83fe8157861c34d89dc260`
-- `p-2c69325b200cd5a7b0312233`
-- `p-f0d05ff25f5e83c98e4d8f59`
-- `p-7ef40d937b9f856968bc1c1b`
-- `p-33003e8de9af88c986c24f6e`
-- `p-c4741e86cb10bac5edba1fd5`
-- `p-42b284200ba4830dec49f0f8`
-
-## rq-5ec62b9943e23522cd8682b1e664ab7d
-
-- Source: [walloon-premiums-ministerial-decree-2025-03-31](../generated/sources/walloon-premiums-ministerial-decree-2025-03-31.md)
-- Archived SHA-256: `65a1e7533df0583152764d058164a47ad6265192a30ea642ce63a251612a8bbe`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 48
+- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
+- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
+- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 78
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4feafb78a74d874949a901fc`
-- `p-4a8bd2156a2c633545f4c158`
-- `p-e20c9e6a2e90bec2e8589e04`
-- `p-8061ec274dd0ac5fd89f7170`
-- `p-711a467098a8556506214821`
-- `p-9de44ce357553875a6d5d3df`
-- `p-8f068f946e60a2da09aec065`
+- `p-4fd3e23d36b9e9e9a3f1efb0`
+- `p-8db1c75588a73725b16558d1`
+- `p-1f42c68ccedb47670f4e0867`
+- `p-7a0ed4d11d2dcca55e91c88e`
+- `p-65a0a8d67ecdac7d0e47a2cc`
+- `p-b813ca7f9b56baa772254891`
+- `p-ae4a0b01ef9e67c689cab45e`
+- `p-91eb09985846fbfedc9493b2`
+- `p-12cad70f63b2461a0a665d9a`
+- `p-baa148473fb2ea0f046f0e4b`
+- `p-cfa5fbc3e7da621a45102d81`
+- `p-8255efa92a6d095f1e3d8b7b`
+- `p-84561be7c3a25bf8c9395730`
+- `p-4c87cdabb2d00a685930adf5`
+- `p-02336832cfbbc08a68192618`
+- `p-85f49482f320472c5693e723`
+- `p-bef4b4a0b8610e4742a204e4`
+- `p-4a533fe0516dab85a283cf56`
+- `p-3b96180f43aecead2500ee21`
+- `p-4e4168f0837d21afd90e1dc8`
 
-## rq-13b573990c16b2f91b7ea00da972922e
+## rq-0c5c5981953c1c61e19cd787f5953705
 
-- Source: [walloon-premiums-ministerial-decree-2026-09-24](../generated/sources/walloon-premiums-ministerial-decree-2026-09-24.md)
-- Archived SHA-256: `143241920d92ffcc3276b8adc39d622f2c8630d0a18246abc40addf4f01c0bb3`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6be13b92ff5d3ceee33f07c0`
-- `p-a17271ea6750fd5ca54ccf8e`
-- `p-807dcb6066c12483e62750f8`
-- `p-c9f194087ebf0dceffb89980`
-
-## rq-c9054f44bb8884ecf236ae90a43b484d
-
-- Source: [walloon-premiums-ministerial-decree-2026-11-10](../generated/sources/walloon-premiums-ministerial-decree-2026-11-10.md)
-- Archived SHA-256: `a1efabe40f00048436aa646be18da1ac3ef8cee0066b92ff9dc4f9299b3eb9c1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 6
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-7603895280fb88edd4a7ee69`
-
-## rq-e8350c3683071676c09f7a37ffff31d3
-
-- Source: [walloon-public-road-code-decree-2025](../generated/sources/walloon-public-road-code-decree-2025.md)
-- Archived SHA-256: `102d8a69fab43935fe004b7ce7b81b7b9010da5bc8fe197c6f984eb1e9b55c6a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 122
+- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
+- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
+- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 66
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2861047931bcb580ead06488`
-- `p-0f58f3cf637507ad89c1356c`
-- `p-0577f69a3b5e2be9f8692571`
-- `p-b9190dbee8965192f42debe4`
-- `p-153b9b8823c7af17404b7664`
-- `p-97040503745ab570db8725df`
-- `p-c997398db93bbacfbcc72d19`
-- `p-db907aba3d73ee2ced6ec22b`
-- `p-c0a785e0ff890cb0098e5760`
-- `p-99f341304d3c1a392862bf71`
-- `p-2771e8a0fc29569ee07f0061`
-- `p-825d548d5bc31f43e63dc076`
-- `p-f8d29c010950065f8dae3dbb`
-- `p-be19d519a645d640e6c73bda`
-- `p-aac2b10c0b188282ef5cf9d0`
-- `p-c83108755a0880eb6f96bfa7`
-- `p-434294a85864effc210d3ba7`
-- `p-1071d136943d087a08018e0f`
-- `p-005054f62c8f90d91b7feb68`
-- `p-c860ec28d50d86cc6389e760`
+- `p-88a9fe08ad6a8b619041456a`
+- `p-5bea1c8337e4609431d8b2ed`
+- `p-618cbf719ffa1c7412b44d67`
+- `p-6efa258251ca6ca8d0182004`
+- `p-a36efa90a0f52ecd190ec443`
+- `p-5256230346225ce574b95ecf`
+- `p-95869d9ccf5c09d520012711`
+- `p-24b53e35551385e7ff0104c9`
+- `p-1c8189c8f30e76bbca8e7327`
+- `p-3e1847de1ec27f0411d5c96b`
+- `p-939f2399e56a0287ac3b43d2`
+- `p-8dc84023192af18bfbff631c`
+- `p-92ddb43a53ca602cf88ca123`
+- `p-47c03df20fdfd33e1cac753e`
+- `p-6731ed752cb12c4d2e050b2d`
+- `p-01dcee0a4432f62ed348d31c`
+- `p-b818219a7ee8459778082e2f`
+- `p-cdc67197b1bfb8a2e3323adc`
+- `p-ea10ef679c0ffda93832f34e`
+- `p-c83adbdb22601973bd2ed337`
 
-## rq-8cee0b8bd0c8756eea81026bdb826737
+## rq-7e3d09d5af449d9a01380779d7486165
 
-- Source: [walloon-public-road-code-decree-2025](../generated/sources/walloon-public-road-code-decree-2025.md)
-- Archived SHA-256: `102d8a69fab43935fe004b7ce7b81b7b9010da5bc8fe197c6f984eb1e9b55c6a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 3; candidate signals: 29
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-56fda97ceeb9a032b755b9c2`
-- `p-e2971766ae46714b84c40b3d`
-- `p-ff59d7dfd403c46d0d01fe0f`
-
-## rq-79428b5b337c4d74553faeff17baa15e
-
-- Source: [walloon-public-road-code-decree-2025-fr](../generated/sources/walloon-public-road-code-decree-2025-fr.md)
-- Archived SHA-256: `36401f62953863d532cf8b424caf5b36a814905576e178da1354322f0f4f089e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 93
+- Source: [electrical-installations-book-1-v07-2026](../generated/sources/electrical-installations-book-1-v07-2026.md)
+- Archived SHA-256: `339f4869bb0b7d4ac424fcc5ea15f27c5d78fbf619091547111265670c28c335`
+- Authority: LEGISLATION; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 96
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-976ddcc61f358a803031634c`
-- `p-6c3a5842afaf80c6cec314aa`
-- `p-bbb00b2707c129170a1ef7d9`
-- `p-a63298f0edf40cc31d6d0f03`
-- `p-2995916b6002f5127e82026d`
-- `p-c7720ce06c696d01d02b7626`
-- `p-4abf8b8f0ed83e9d09533e65`
-- `p-466caaf676af37ab341b02ba`
-- `p-44d8f75e169fa06bc98bd309`
-- `p-5f1a7b0a3e4415b805fdcdd9`
-- `p-5da85bc68625dfb54272287a`
-- `p-6192c3307e9665419a1b1f3d`
-- `p-f058e7a2e391b36bdd914c2e`
-- `p-959e1e2ec0bf2ae64abe028a`
-- `p-d7c4cca4b66f951a11c3bcf1`
-- `p-b5d4228898254169cb6fd5fb`
-- `p-4382345165947dccc4471be4`
+- `p-008b0630ad08c0bd9b520e69`
+- `p-ca211a1faff750440e4155e5`
+- `p-0a53bd2a79e3ee389338e51f`
+- `p-9e2acc61b539eb9e06fb78f9`
+- `p-1cd86d5196bc6c7ee1ef6667`
+- `p-d20fce060ea2e768781404c3`
+- `p-e1996b4e5b92255a8529e507`
+- `p-71f1f1ed5ca8ba82334f81e3`
+- `p-778d1b188acf37d87b7edf3f`
+- `p-d9d6bf86e0b7961647bba10e`
+- `p-5858a7e014306a837f0184c0`
+- `p-4c920956604b3f2b59693ae8`
+- `p-0cb8e103a08627a8b6ac458f`
+- `p-ff91ea7b9e2a3cf1908b9258`
+- `p-75521c90f71a6c1c5ff3df87`
+- `p-fbaefba5438d134a6ab0e27c`
+- `p-4bfe55e9f1dc2b8d9efb4f33`
+- `p-24af29cb65a9adb52f5d29f5`
+- `p-4fd049387d325fbcaeba8d6a`
+- `p-78cdb2917d1872d0ee0005d2`
 
-## rq-24f2e8e64c05b537ad242e053ab391cd
+## rq-2a119da4cf4a1dcab4efc79a164dadd2
 
-- Source: [walloon-renopack-reduction-decree-2026-09-24](../generated/sources/walloon-renopack-reduction-decree-2026-09-24.md)
-- Archived SHA-256: `e56374d2619d721482f190e090bdfe1c3fe8af07221a5a689ad17fbe28c50f0e`
+- Source: [electrical-installations-royal-decree-2019](../generated/sources/electrical-installations-royal-decree-2019.md)
+- Archived SHA-256: `fb5635a8c5b69589357265e6742da709e5e7c4daa35e81bbfa98c3a96d946a71`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 60
+- Passages: 20; candidate signals: 190
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5c92921d2438aae03b497a13`
-- `p-c6655f1565087018e11e3866`
-- `p-bae1053c946767b685564e2b`
-- `p-486002e3396f42daf175a128`
-- `p-b1f83ef10f3c535c6f0de326`
-- `p-fd0bd1d111e6785f84997fc8`
-- `p-3df0087c33cefaf254098622`
-- `p-eefe5bf0fd24a3e3382a5cb1`
-- `p-d0bcce97405447134a78a1ad`
-- `p-b48bbfab6f92f9f954450449`
-- `p-58101f84370097f1c3d15538`
-- `p-90bfd3aafed3c8605b870305`
-- `p-da28852d59cf1071a8d27648`
-- `p-5282d5f934328d57d941dec1`
-- `p-2ba0614073eefb0197401f8a`
-- `p-9038df4a1aa02630ce49898d`
-- `p-2c1844e514a624c91944d39b`
-- `p-c2dd4481c91383204348e82c`
-- `p-5f79a155fbeca0ab381fae96`
-- `p-9d37b848b87b14421dd2fe3d`
+- `p-400bcd6a9269ba3562934b91`
+- `p-7df21d2caeeb7e23a9428656`
+- `p-f51fecfaf469788d3f0cf073`
+- `p-eb5b72b1fdf628ff22585a9a`
+- `p-b77d924b80f68e3cd5f94b86`
+- `p-7719590af8bff15620bba1b8`
+- `p-8b333bf9903cc70d43deeef8`
+- `p-fa4a924cd648ef7b1af5aebb`
+- `p-db7f38e7add440fae89dc941`
+- `p-0e245bb9cfcffd125ddccd55`
+- `p-8ce74af330e54483826ba045`
+- `p-874251fa678e5da174b29e4b`
+- `p-66fab6520b6a193f5cc40f8d`
+- `p-f24d2f035dbdfa334ab211c0`
+- `p-0083d8c6a05015ea80940290`
+- `p-24d07355ddf2dba020e0c3d3`
+- `p-7645b1d143ecbed6112c0c3a`
+- `p-0def7dd94bf79f0893cb743c`
+- `p-bd1ed371a34579404f0522a2`
+- `p-787351bfd9b03921d26042f3`
+
+## rq-12c1bb943d7dbf57824a57ae58f2ecab
+
+- Source: [electrical-installations-royal-decree-2019](../generated/sources/electrical-installations-royal-decree-2019.md)
+- Archived SHA-256: `fb5635a8c5b69589357265e6742da709e5e7c4daa35e81bbfa98c3a96d946a71`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 1; candidate signals: 4
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c6b9cc8e4915ccdf9476e4f8`
+
+## rq-a339671dba64e4dec0a9cb9ccd84ed71
+
+- Source: [eu-regulation-2020-683](../generated/sources/eu-regulation-2020-683.md)
+- Archived SHA-256: `c2dd7bead605f398e4ed124516a70fb62b45d0729f6758820a739371a2ec8989`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 57
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-a30738698c4835ecc477d1bf`
+- `p-bfab84a40a03285398063e68`
+- `p-092ca912e060aca796d23aad`
+- `p-7e7dee9785c8caf228c463cc`
+- `p-f19b3ece91b7f7ccf79158af`
+- `p-0274aac89fae5e7b6a603c9d`
+- `p-6c3c7a12f211f0ca0dd1d5af`
+- `p-241876c9cf89e3aff3138310`
+- `p-ccbdd1ab6f70a86844fbf0d8`
+- `p-a6994e9106a424a6f806a14b`
+- `p-30e01d16480b6ea2aaacdba7`
+- `p-afa3e3693d82f91459431fc8`
+- `p-e4df026d4384027e9de809c5`
+- `p-18d7a5f42a9e586ba995ebbb`
+- `p-88028b7d057deb9582ab9801`
+- `p-e9fe34b1edc45688a0f3a1bf`
+- `p-5af2f60548cf50621bad1f4e`
+- `p-12f6578c3a2315b04f853d93`
+- `p-9121a2bd766207b66f92f65a`
+- `p-cc8589b1cfb213ddefdea9ae`
+
+## rq-2c5d4c474e84875a10436a8a0ce9cbf1
+
+- Source: [eu-regulation-2020-683](../generated/sources/eu-regulation-2020-683.md)
+- Archived SHA-256: `c2dd7bead605f398e4ed124516a70fb62b45d0729f6758820a739371a2ec8989`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 57
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-0dbc0e2b69a27c3a82d150e3`
+- `p-4486b9a56a0e2a76d0bfed3f`
+- `p-8bf7edb567303d6cc3f676b5`
+- `p-fb9b3418d3bf06cfb5222085`
+- `p-ab35762b309e877fb6176df8`
+- `p-981ee8226a584f1dc7157a15`
+- `p-620524528ce87ee5d8c089e6`
+- `p-ac45dbf9a18f481af450ff5e`
+- `p-642499023c1bc7534a2dcebe`
+- `p-f8345c74bce9d9863b01df0f`
+- `p-7f7ab3ba2d9a05a5c3773959`
+- `p-ae7c268a7891eb9a53a05aad`
+- `p-f66ad63f3f43231f1ea806ae`
+- `p-ba1bbabaf6831a549b66093a`
+- `p-f49a525d49e6199571513e91`
+- `p-6bf1e56b420466ba240e7ffa`
+- `p-372921ee838f3c20158782bb`
+- `p-8f14e39f26328f78c4701f7a`
+- `p-ebac9a748c94e11c740b5b8d`
+- `p-3da2caf10c6caa62ae546958`
+
+## rq-56ef8fe4b7f5cacf9de02d52f450b3e5
+
+- Source: [eu-regulation-2020-683](../generated/sources/eu-regulation-2020-683.md)
+- Archived SHA-256: `c2dd7bead605f398e4ed124516a70fb62b45d0729f6758820a739371a2ec8989`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 8
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-80e5f429d1e5c7f50bbf2890`
+- `p-0eef4598c59b27c9190af998`
+
+## rq-bc6d608c8b97e97cc2c831b994bd7045
+
+- Source: [eu-regulation-2025-1706](../generated/sources/eu-regulation-2025-1706.md)
+- Archived SHA-256: `52ae4264729040a390d02e5a32f2f7e089ac8663d4acf4d7cb0a952e5f415d1f`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 85
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-96655508a441969a15309b9b`
+- `p-761d07af408d6933e16457f6`
+- `p-f6acc0d7ea83de3f58a9065b`
+- `p-c113e3208d5971c9b378a31a`
+- `p-d30f24edfa03f7a3c8970f9b`
+- `p-0f579bac43105829366920bb`
+- `p-32f094fc7913bedaa22baebe`
+- `p-d56b1df42219b23086a95ce6`
+- `p-0118b5643e33ea872fc690c8`
+- `p-43914fb598d64c3252d74208`
+- `p-e836c1b9122cf4b70bea17f6`
+- `p-fa3348f010718454578b65f6`
+- `p-43f97b23aee23dab1ba2a639`
+- `p-c7a14107e3e3660220222648`
+- `p-56e82514762c0b127c62bdc2`
+- `p-e8880aff7f5e748ef9f314ac`
+- `p-91e5416f3d64831f372e6934`
+- `p-244db408b1d713ea0a1941f4`
+- `p-63f1c847b4f3785c9146f167`
+- `p-29dbd5d0289a8868a6a75a7b`

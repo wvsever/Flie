@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4728498191446fff11c6770e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-f19d2c23-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cbf7a050475bc5881124bcbb9ddf7203ee85cd87",
+  "startedAt": "2026-12-11T18:04:23Z",
+  "completedAt": "2026-12-11T18:08:12Z",
+  "assigned": ["lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "items": [
+    {
+      "propositionId": "lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb",
+      "inputSha256": "c5c579d32194d06d817ff06fbdb6b3286e5b60d6d1803180309267e62f21e10c",
+      "outputSha256": "826514d1a0098bdb1fcd8fbcea574e0fb94d022ba02fb321ea1b49df4112a4b8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles three independently amendable duties with different duty bearers, triggers and sanctions: (a) art. 37 first paragraph, the employer delivers a compatible registration means to its employees (sanctioned at level 3 under Social Penal Code art. 137/3, 2, against the employer); (b) art. 37 second to fourth paragraphs, the contractor or subcontractor engaging a self-employed person verifies, supplies or contractually arranges the registration, and the contractor working personally bears responsibility for its own means (art. 137/3, 1, against contractors and subcontractors); (c) art. 39, the employer duties rest on the user of temporary or made-available workers via art. 19 of the Act of 24 July 1987 (a transfer of duty bearer, no own sanction line). No other proposition covers arts. 37 or 39, so the composite is the only record and cannot serve one actor and trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Retain this record as SPLIT and create three successors: (1) employer supplies compatible registration means to its employees (art. 37 first para; sanction art. 137/3, 2); (2) contractor/subcontractor engaging a self-employed person verifies a compatible means, otherwise supplies one or contractually provides registration via an art. 24 s.1, 2 method, and a contractor working personally is responsible for its own compatible means (art. 37 second to fourth paras; sanction art. 137/3, 1); (3) user of temporary or made-available workers bears the employer's presence-registration duties (art. 39 with temporary-work-act-1987 art. 19). Keep the compatibility royal-decree condition (art. 37 fifth para, executed by cleaning-attendance-royal-decree-2024 ch. IV art. 12) on (1) and (2).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against programme-act-2022-12-26 art. 37 (p-bfd190c47798070e3704145e) and art. 39 (p-43d4c4a22fcd32381611ec58) and social-penal-code-2010 art. 137/3 (p-f4757ca2ab640871041b1e6b): art. 137/3 sanctions the employer under 2° for art. 37 first paragraph and contractors/subcontractors under 1° for art. 37 second to fourth paragraphs; art. 39 is a separate transfer of employer duties to the user. Distinct duty bearers, triggers and sanction lines, so split under the ATOMICITY probe: lk-d140d99d-3fec-496c-8de5-c319a92e287b (employer, art. 37 first paragraph), lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef (contractor/subcontractor engaging a self-employed person and contractor working in person, art. 37 second to fourth paragraphs, kept together because they share duty bearer and sanction line) and lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61 (user for temporary agency workers, art. 39 with temporary-work-act-1987 art. 19, evidence added from p-fc06f506f0299ed63b7d6473). Each successor has a SPLIT_FROM edge, the original's regulatory links and quotations; the compatibility royal-decree condition sits on the first two. The original keeps its text and evidence, lifecycle SPLIT, schema 1.2.0, review set to null.",
+          "resolutionEvidence": [
+            "p-bfd190c47798070e3704145e",
+            "p-43d4c4a22fcd32381611ec58",
+            "p-f4757ca2ab640871041b1e6b",
+            "p-fc06f506f0299ed63b7d6473"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The actor lists the contractor personally performing the work (e4, art. 37 fourth paragraph) but the action never states its duty (responsibility for a compatible registration means).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the art. 37 fourth paragraph duty to the action of the contractor successor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The art. 37 fourth-paragraph duty (contractor working in person bears responsibility for a compatible registration means) is now stated in the action of lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef.",
+          "resolutionEvidence": ["e4", "p-bfd190c47798070e3704145e"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The actor names the contractor personally performing cleaning/maintenance work and cites e4 (art. 37 fourth paragraph), but the action omits that this contractor bears responsibility for its own compatible registration means.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the action: a contractor who personally performs cleaning and/or maintenance activities bears responsibility for a registration means compatible with the device used at the workplace (art. 37 fourth paragraph).",
+          "rootCause": "OTHER",
+          "resolutionNote": "The art. 37 fourth-paragraph duty (contractor working in person bears responsibility for a compatible registration means) is now stated in the action of lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef.",
+          "resolutionEvidence": ["e4", "p-bfd190c47798070e3704145e"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Four actors with distinct triggers are combined; art. 37 first paragraph (employer) is sanctioned under Social Penal Code art. 137/3, 2° and paragraphs two to four under 137/3, 1°, and art. 39 is a separate transfer rule. All claims are entailed, so this is non-material, but a split would let each be amended independently.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Consider splitting into (a) employer delivers compatible means (art. 37 §1), (b) contractor/subcontractor engaging a self-employed person and contractor working personally (art. 37 §§2-4), (c) user bears employer duties for temporary/made-available workers (art. 39).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against programme-act-2022-12-26 art. 37 (p-bfd190c47798070e3704145e) and art. 39 (p-43d4c4a22fcd32381611ec58) and social-penal-code-2010 art. 137/3 (p-f4757ca2ab640871041b1e6b): art. 137/3 sanctions the employer under 2° for art. 37 first paragraph and contractors/subcontractors under 1° for art. 37 second to fourth paragraphs; art. 39 is a separate transfer of employer duties to the user. Distinct duty bearers, triggers and sanction lines, so split under the ATOMICITY probe: lk-d140d99d-3fec-496c-8de5-c319a92e287b (employer, art. 37 first paragraph), lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef (contractor/subcontractor engaging a self-employed person and contractor working in person, art. 37 second to fourth paragraphs, kept together because they share duty bearer and sanction line) and lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61 (user for temporary agency workers, art. 39 with temporary-work-act-1987 art. 19, evidence added from p-fc06f506f0299ed63b7d6473). Each successor has a SPLIT_FROM edge, the original's regulatory links and quotations; the compatibility royal-decree condition sits on the first two. The original keeps its text and evidence, lifecycle SPLIT, schema 1.2.0, review set to null.",
+          "resolutionEvidence": [
+            "p-bfd190c47798070e3704145e",
+            "p-43d4c4a22fcd32381611ec58",
+            "p-f4757ca2ab640871041b1e6b",
+            "p-fc06f506f0299ed63b7d6473"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4757ca2ab640871041b1e6b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "social-penal-code-2010 art. 137/3: sanction lines recorded as limitations in the successors"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "temporary-work-act-1987 art. 19: condition of the art. 39 successor"
+        },
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "cleaning-attendance-royal-decree-2024 art. 12: compatibility, recorded in lk-3198b52c-6d13-4b68-8fe2-93a163b10c4d"
+        }
+      ],
+      "successorIds": [
+        "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+        "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+        "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61"
+      ],
+      "unreadSources": [
+        "Arts. 31-32 of temporary-work-act-1987 (making workers available outside temporary agency work) not read; whether art. 39 covers such workers is recorded as unknown",
+        "French text and Belgian Official Gazette originals of the Programme Act of 26 December 2022 not compared"
+      ],
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "REG-780d9ef1-f339-41fe-8732-1c158757b304"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: split into three successors with digests lk-d140d99d-3fec-496c-8de5-c319a92e287b 3d8a3c2dbf5b1a96aa8af8c37db104b0aecfb51431fdff692bcf206236b6a9ea, lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef 30b0b4c5fb9c1599346b1c4e428030f4f3ec949b14e1392253fff39c29ac3992, lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61 1d0121e34b346b91168da3e858cee8d7957c9fff3a4149fdfe2adb5efdfcd25d; original changed only by one limitation line, lifecycle SPLIT and review null."
+    }
+  ]
+}

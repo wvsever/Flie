@@ -267,6 +267,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }} # the guard needs the merge base
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -290,8 +291,41 @@ jobs:
       - name: Test legal knowledge candidate extraction
         run: python3 scripts/test-legal-knowledge.py
 
+      - name: Test legal context bundle
+        run: python3 scripts/test-legal-context.py
+
       - name: Test legal research review
         run: python3 scripts/test-legal-review.py
+
+      - name: Test legal review factory tooling
+        run: python3 scripts/test-legal-factory.py
+
+      - name: Test construction-dispute benchmark grader and fixtures
+        run: python3 scripts/test-dispute-benchmark.py
+
+      - name: Test legal review factory graph
+        run: python3 scripts/test-legal-factory-graph.py
+
+      - name: Test legal review protocol
+        run: python3 scripts/test-legal-factory-protocol.py
+
+      - name: Test legal review shared claim ledger
+        run: python3 scripts/test-legal-factory-ledger.py
+
+      - name: Test legal review change guard
+        run: python3 scripts/test-legal-factory-guard.py
+      - name: Test exclusive legal result publication
+        run: python3 scripts/test-legal-publish-result.py
+
+      - name: Test legal review graph, coverage and dashboard
+        run: python3 scripts/test-legal-factory-coverage.py
+
+      - name: Guard review history against rewrites and stale overwrites
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/legal-factory.py guard --base ${{ github.event.pull_request.base.sha }}
+
+      - name: Test legal pilot reconciliation
+        run: python3 scripts/test-legal-pilot.py
 
       - name: Test legal research assignment Markdown
         run: python3 scripts/test-legal-research-markdown.py
@@ -301,6 +335,15 @@ jobs:
 
       - name: Verify the generated navigation index
         run: python3 scripts/legal-index.py --check
+
+      - name: Test the archived-source personal data check
+        run: python3 scripts/test-legal-personal-data.py
+
+      - name: Test the DOCX property cleaner
+        run: python3 scripts/test-legal-docx-clean.py
+
+      - name: Reject personal data in archived legal sources
+        run: python3 scripts/legal-personal-data.py --check
 
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.

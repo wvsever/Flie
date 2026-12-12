@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-74177e823ca46dd817001f5c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-7417-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "32a26c5b5a90c3f2218b2ff8a816105caec29487",
+  "startedAt": "2026-12-10T23:54:41Z",
+  "completedAt": "2026-12-10T23:57:29Z",
+  "assigned": [
+    "lk-13b1c926-bba4-4a4f-a08b-6c931c884baa",
+    "lk-35e6632a-8382-4615-93ea-23d3f29f188b",
+    "lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7",
+    "lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a",
+    "lk-65e66af8-a945-4c58-936c-c090480c630d",
+    "lk-b0ce378a-fcee-42ec-80e2-80a47157d01c",
+    "lk-b2ea0eab-9db5-4de0-819a-5509c7a7b4c9",
+    "lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd",
+    "lk-c0967449-04f6-423b-aa68-e04ebfc27b0a",
+    "lk-c72a7d90-6745-4c83-a9c3-2003abb2a8d7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-13b1c926-bba4-4a4f-a08b-6c931c884baa",
+      "inputSha256": "d0edcd4f11dde00b6306eea6b92fb22a764b6b395557ab2bf1a170af9ae79a29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f3dc1cf59eaaa7a87db41d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42026e3cd2de244e09c79c0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d0edcd4f11dde00b6306eea6b92fb22a764b6b395557ab2bf1a170af9ae79a29",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference record for the decree executing the Recovery Code's contractor withholding rules (arts. 53 to 59), relevant to construction principals and contractors.",
+        "blind": true
+      },
+      "notes": "Publication (BS 24.12.2019, Numac 2019042912) and legal-basis citations match the preamble. Checked the archived text: arts. 4 to 6 sit in chapter 3, so the 2024 replacement of chapter 2 does not affect the sibling propositions. 'That it amends' rests on arts. 14 to 17, stated only in limitations."
+    },
+    {
+      "propositionId": "lk-35e6632a-8382-4615-93ea-23d3f29f188b",
+      "inputSha256": "d5bbd59189e9743bd96126b7246d83936a5e82e92fd52f57d69181ae77cc881d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The RSZ notice (INSTRUCTION) is recorded as an entry in conditions. It is correctly labelled as guidance that differs from the decree, but it is not a prerequisite of the art. 53bis/2 obligation, and a conditions entry can be read as a legal condition. Its quote e8 is cut before 'of RSVZ)', so the quote does not itself show that the social part includes RSVZ debts (the context passage's table row 'RSVZ 15%' does).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Move the guidance statement from conditions to limitations (or to a conflict/graph edge pointing at register conflict 24), and extend e8 so the quote includes 'of RSVZ)'.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "RSVZ's power to ask for more information or documents (art. 53bis/2, third paragraph) is a separate power of the authority, not a prerequisite of the withholder's duty to send the listed data.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Record it as a limitation or a related note (or a separate proposition), not as a condition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45b42e3806f7a33108c54560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-842ff44eb86faa0df38fb5f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3607327f989652af0f0cda81",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-85f1c8ef13552b5c7be1d1cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["rsz-withholding-billretainment-rest-openapi-v2"],
+      "attestation": {
+        "propositionSha256": "d5bbd59189e9743bd96126b7246d83936a5e82e92fd52f57d69181ae77cc881d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal rule on withholding for contractor social or tax debts, which reaches construction principals and contractors performing covered activities.",
+        "blind": true
+      },
+      "notes": "Actor, the three data items (enterprise number; invoice date, number and amount excluding VAT; invoice copy) and timing (simultaneous with the transfer) match art. 53bis/2, second paragraph. The law/guidance conflict (payment to RSZ's account, no invoice copy) and the unknown RSVZ start date are disclosed in limitations. Per D-047877e9 the decree is the default."
+    },
+    {
+      "propositionId": "lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7",
+      "inputSha256": "d8d92ac51ea37e9c673877c7b5df43afe07eeadd4aea56c3a2dfcf5b31c0009c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 3 of the decree (in the bundle as context) ties entry into force to chapter 1 of title 5 of the Programme Act of 22 December 2023, and the date from which RSVZ withholding applies is unconfirmed. The limitations do not say this, unlike the sibling lk-35e6632a.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the limitation about art. 3 and the unconfirmed RSVZ start date (register conflict 4) used in lk-35e6632a.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d8d92ac51ea37e9c673877c7b5df43afe07eeadd4aea56c3a2dfcf5b31c0009c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal rule on withholding for contractor social or tax debts, which reaches construction principals and contractors performing covered activities.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/4, § 2 is rendered correctly: 'as soon as possible and at the latest within two months' of a regularly submitted request; the term cannot start during a judicial investigation, criminal procedure or inspection investigation; payment goes to the account the applicant communicated."
+    },
+    {
+      "propositionId": "lk-5ee4c2a3-c56e-4236-9e6c-8f4f43ec013a",
+      "inputSha256": "32d750174b5af6d9cc3f2c28c7d1f3d62cce076c0323e7173a56b0ef0827cc86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The exception cites 'alinéa 5' (fifth paragraph) of art. 30bis § 2 ('Sans préjudice de l'alinéa 5'). The limitation links it to the consolidated art. 30bis § 5 (the surcharge for a missed social withholding), which is a different subdivision. This may mislead later readers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Reword: the referenced fifth paragraph of § 2 in its 2007 version was not traced; do not connect it to the current art. 30bis § 5. Optionally note that art. 3 replaced the publication rule from 1 January 2009 (publication on the KBO website, effect towards third parties from the next day).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71c0c934e4113550e7117225",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0a67699300c93bd898a795a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab08b8238093c1ca0ddcfa2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d44341ae971e779efdf791b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-933102734d68e99d9f6a885f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c6ae17513b97de301ebca88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c8144a57832b6f4f4aac1f2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "32d750174b5af6d9cc3f2c28c7d1f3d62cce076c0323e7173a56b0ef0827cc86",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical 2008-only publication rule for the contractor registration, which was abolished in 2012; no current obligation for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 2 (replacing paragraphs 10 to 12 of § 2) and art. 4 (in force 1 January 2008 to 31 December 2008) are read correctly. This is a historical text; registration was later abolished, as the limitations say. 'Decisions of contractor registration commissions' in actor is not quoted, but it is harmless."
+    },
+    {
+      "propositionId": "lk-65e66af8-a945-4c58-936c-c090480c630d",
+      "inputSha256": "bdf4a59afbc5443e565131e02f770ee050da74feb880bfe91ddb2ccbb5955cce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c1389f33d91131c4ceb912d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c27f516f8ba061fe80fedcee",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bdf4a59afbc5443e565131e02f770ee050da74feb880bfe91ddb2ccbb5955cce",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal rule on withholding for contractor social or tax debts, which reaches construction principals and contractors performing covered activities.",
+        "blind": true
+      },
+      "notes": "All six items of art. 26, § 3 are present and correctly attributed (art. 28 for surcharges and interest; arts. 28, 29, 29bis and 30; art. 38 § 3quater of the Act of 29 June 1981; court costs). Consolidated-text continuity is disclosed."
+    },
+    {
+      "propositionId": "lk-b0ce378a-fcee-42ec-80e2-80a47157d01c",
+      "inputSha256": "dcc072527ce2c51d6a74724da2135eef845452b601f489229cf67941241c6565",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f5c373016690ee52151dbea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-481fa43f0a11ad55bb956bfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e83170d74390b5bbea6b0c5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dcc072527ce2c51d6a74724da2135eef845452b601f489229cf67941241c6565",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal rule on withholding for contractor social or tax debts, which reaches construction principals and contractors performing covered activities.",
+        "blind": true
+      },
+      "notes": "Art. 6 § 1 is rendered correctly: the condition is full settlement of tax and non-tax arrears; the request goes to the art. 4 receiver on the prescribed form; 'inzonderheid' makes the content list non-exhaustive, which 'stating' does not contradict. Checked: art. 6 is in chapter 3, not in the chapter 2 replaced in 2024."
+    },
+    {
+      "propositionId": "lk-b2ea0eab-9db5-4de0-819a-5509c7a7b4c9",
+      "inputSha256": "efde5350d9b01caf57e573c49bdad46154ad7fdd594506604fadbd6b431d303a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12b6669db38da66f7694134d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61861b5da819039e74010f41",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "efde5350d9b01caf57e573c49bdad46154ad7fdd594506604fadbd6b431d303a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal rule on withholding for contractor social or tax debts, which reaches construction principals and contractors performing covered activities.",
+        "blind": true
+      },
+      "notes": "Art. 23, second paragraph: the certificate of art. 30bis § 4, sixth paragraph is valid for 20 days following its issue by RSZ. This matches the FR and NL columns, and the consolidated update is disclosed."
+    },
+    {
+      "propositionId": "lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd",
+      "inputSha256": "7f83fbe3acddb1e37bfc27b0bc8340310ab08c9bac59cd5d5b6af9109281f207",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 43 does not just defer arts. 2 § 5, 3 last paragraph and 9 § 1 last paragraph until the central registration commission exists. It makes them applicable only to applications submitted from the date of its creation ('ne sont applicables qu'aux demandes qui sont soumises à partir de la date de la création').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Reword: 'Articles 2 § 5, 3 last paragraph and 9 § 1 last paragraph apply only to applications submitted from the date the central registration commission is created.'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d988675a2a09a95dca765643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-519e4e20a2e6315a9192637c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e8e6aa417cb84dcd45ee53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-085febe83d7b63c5528017cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-72074cc781ccf3d378c7f784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c0bf1c7a18f217f8e15000b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c7f16d32d3806bef7ad35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4083216cfef2752be828b42f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a9e81f0586978d2b99b7617",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3c85a0304bc33e64fc0911be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7f83fbe3acddb1e37bfc27b0bc8340310ab08c9bac59cd5d5b6af9109281f207",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference for the implementing decree of the art. 30bis and art. 400 to 406 CIR withholding and joint-liability regime that applies to construction contractors; its title and parts were later amended.",
+        "blind": true
+      },
+      "notes": "The following are confirmed: the title as first published; signature at Châteauneuf-de-Grasse on 27.12.2007; the urgency invoked for 1 January 2008; art. 42 repealing the royal decree of 26 December 1998; art. 43 entry into force; art. 35 (earlier decisions remain valid); and art. 36 (pending files continue under the 1998 rules unless the new rules are more favourable). The gazette page (66275 vs Justel 66272) is disclosed as unconfirmed."
+    },
+    {
+      "propositionId": "lk-c0967449-04f6-423b-aa68-e04ebfc27b0a",
+      "inputSha256": "1146b69b86d19ee49f22ebeca6029f576b1621f9dd0250904253e2bab1ec5b77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 3 ties entry into force to chapter 1 of title 5 of the Programme Act of 22 December 2023, and the RSVZ start date is unconfirmed (register conflict 4). The limitations do not say this.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the same art. 3 / RSVZ start-date limitation as in lk-35e6632a.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1146b69b86d19ee49f22ebeca6029f576b1621f9dd0250904253e2bab1ec5b77",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Authority-side allocation rule; it gives context for the RSVZ withholding that construction principals apply, but creates no duty for them.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/3 is read correctly: one fund or several funds; if the amount is equal to or above the debts, each fund is paid up to its debt; if it is below, a single fund takes all and several funds share in proportion; 10 working days, extended by 10. The limitations correctly say there is no duty on the withholding party."
+    },
+    {
+      "propositionId": "lk-c72a7d90-6745-4c83-a9c3-2003abb2a8d7",
+      "inputSha256": "b4b29296bd55c4ab0d1807dc192bfda00473ef58cae93105fbf61f9f34506f26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-acdb6aca85fc273087f0f1d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ad200e11330f1427e0894f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdfa269947dca0a504f4077",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b4b29296bd55c4ab0d1807dc192bfda00473ef58cae93105fbf61f9f34506f26",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal rule on withholding for contractor social or tax debts, which reaches construction principals and contractors performing covered activities.",
+        "blind": true
+      },
+      "notes": "Art. 4 is read correctly: payment to the receiver in charge of arts. 53 to 59; at the same time as the payment to the contractor; only by deposit or transfer; the slip states, in order, the enterprise number, the invoice amount and date, and the contractor's name; invoice copies are sent at the same time. Art. 4 is in chapter 3, which the 2024 replacement of chapter 2 does not affect."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

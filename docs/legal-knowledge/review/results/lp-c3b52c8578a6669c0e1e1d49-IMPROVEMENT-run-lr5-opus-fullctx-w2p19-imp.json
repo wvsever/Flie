@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c3b52c8578a6669c0e1e1d49",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p19-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:07:57Z",
+  "completedAt": "2026-12-11T23:09:41Z",
+  "assigned": ["lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f"],
+  "items": [
+    {
+      "propositionId": "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f",
+      "inputSha256": "74cfa8aa2872172dc64f1891e43e4ee0f7817b6e7bf86c91a7351f14544f65a2",
+      "outputSha256": "b933400bf093e3832500c17fd9b5913e6be2b8b396abbff3673bc0d3b5a76029",
+      "changeKind": "SUBSTANTIVE",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] Art. 237 of the same royal decree of 3 July 1996, as amended by the royal decree of 12 November 2026 (KB 2026-11-12/07, art. 11, in force 1 September 2026, the same act that wrote the EUR 104.1568 into art. 223bis), lists 'artikel 223bis, § 1' among the amounts linked to the pivot index 103.14 of 1 June 1999 (base 1996 = 100) and raised or lowered under the Act of 2 August 1971. EUR 104.1568 is therefore an index-linked base amount, not the ceiling applied in euro from 1 September 2026; the applicable ceiling is that amount multiplied by the indexation coefficient in force, and art. 237, last paragraph, applies an index change only to beneficiaries whose reference period began before it. The title and quantity present EUR 104.1568 as the daily ceiling, which understates it materially.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Restate the ceiling as: the lost wage is counted up to a maximum whose base amount in art. 223bis, § 1 is EUR 104.1568 from 1 September 2026, linked to pivot index 103.14 (1 June 1999) and indexed under art. 237 of the same decree; the euro ceiling in force is unknown here (indexation coefficient not archived). Cite art. 237 (p-d750e1693af8e43dbc16d05f) and remove the euro figure from the title or mark it as the unindexed base amount.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title and quantities now state EUR 104.1568 as the art. 223bis, § 1 base amount linked to pivot index 103.14 (1 June 1999) and indexed under art. 237 (as amended by KB 2026-11-12/07, art. 11, in force 1 September 2026); indexed euro ceiling stated as unknown; art. 237 cited as evidence e10-e14, timing entry and limitation added; no existing record states art. 237, so the dependency is recorded as unresolved.",
+          "resolutionEvidence": [
+            "e4",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-d750e1693af8e43dbc16d05f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The title and quantity state that the lost wage is taken into account 'up to EUR 104.1568 a day from 1 September 2026', as if this were the ceiling actually applied. Art. 237 of the same royal decree (as amended by KB 2026-11-12/07, art. 11, in force 1 September 2026) says that the amounts in art. 223bis, § 1 (and arts. 212, 215noviesdecies, 219/1, 223ter, § 1, 223quinquies, § 1) are linked to the pivot index 103.14 in force on 1 June 1999 (base 1996 = 100) and are increased or decreased under the Act of 2 August 1971. EUR 104.1568 is therefore the base amount at the 1999 pivot index, not the ceiling payable in 2026; the ceiling applied is that amount multiplied by the indexation coefficient in force (not archived), and art. 237 also limits the index adjustment to beneficiaries whose reference period began before the adjustment date. A reader would understate the ceiling and the benefit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "State in the title and quantity that EUR 104.1568 (from 1 September 2026) is the amount linked to pivot index 103.14 (1 June 1999) under art. 237 of the royal decree of 3 July 1996 and is indexed under the Act of 2 August 1971, so the ceiling applied in euro is unknown here (the current index coefficient is not archived). Cite art. 237 (p-d750e1693af8e43dbc16d05f) as evidence and add a DEPENDS_ON or limitation for it.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title and quantities now state EUR 104.1568 as the art. 223bis, § 1 base amount linked to pivot index 103.14 (1 June 1999) and indexed under art. 237 (as amended by KB 2026-11-12/07, art. 11, in force 1 September 2026); indexed euro ceiling stated as unknown; art. 237 cited as evidence e10-e14, timing entry and limitation added; no existing record states art. 237, so the dependency is recorded as unresolved.",
+          "resolutionEvidence": [
+            "e4",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-d750e1693af8e43dbc16d05f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aee04f01c77c03989f35e77e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d750e1693af8e43dbc16d05f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 2 August 1971 (indexation; not archived)",
+        "royal decree of 12 November 2026 (KB 2026-11-12/07; not archived)",
+        "current indexation coefficient for social benefits (not archived)"
+      ],
+      "notes": "Verified art. 237 in the archived consolidated decree: art. 223bis, § 1 amounts are linked to pivot index 103.14 and indexed. Art. 30, § 2 Employment Contracts Act rechecked; consistent."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}
