@@ -1,0 +1,810 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-25c47cba7182998c788e8067",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p06-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:44:20Z",
+  "completedAt": "2026-12-11T22:46:49Z",
+  "assigned": [
+    "lk-e189757b-7e95-4fce-9edf-25a72672ec3d",
+    "lk-f492871d-6a9e-4376-95d2-131ee1a3cf58",
+    "lk-06dcbc67-54ba-4c67-bff5-e5abfce56883",
+    "lk-0b0d6e78-56cf-4318-8c5a-3b84443ff9cf",
+    "lk-2599975c-3933-4f88-8b47-508b49509d9b",
+    "lk-3c96b801-afdb-44a2-b792-8c48a0704b56",
+    "lk-c04b75c5-817c-4236-9627-4ad593b13db5",
+    "lk-cd667035-d177-4513-9c71-46c59c7edbbd",
+    "lk-ce39ac78-7502-4dae-aad1-46bd6cbd6f33",
+    "lk-da8edebf-af44-46a8-a617-c79fa71e159c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e189757b-7e95-4fce-9edf-25a72672ec3d",
+      "inputSha256": "ca2d09f3b3cfb852b3d03fa579bcfa043a05cd2ca2114c4181ae308236d78d67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76507b6c100c14bee1d42397",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4b9c33c995ecc837034a201",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ffbb7c5708966e81673bb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59626ab04e7a7dee8ad78758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23de368e6126f0c45a73ff37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebb2322823bcf68f99d07f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 20 December 1999 on the work bonus (consolidated text, not archived)",
+        "Implementing royal decree on the proportional work bonus (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ca2d09f3b3cfb852b3d03fa579bcfa043a05cd2ca2114c4181ae308236d78d67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The work bonus applies to employees with low wages, including construction manual workers, and the employer applies it in payroll.",
+        "blind": true
+      },
+      "notes": "Bill text (art. 179 of the bill, mechanically labelled art. 2) checked against the adopted Programme Act of 22 December 2023 art. 179 in the archived Justel text: point d) and the King's definitions match; in force 1 April 2024 (art. 180). No later archived amendment of point d) found (programme-act-2025-07-18 and the 2026 tax reform touch other provisions). Limitations already bound force and the missing royal decree."
+    },
+    {
+      "propositionId": "lk-f492871d-6a9e-4376-95d2-131ee1a3cf58",
+      "inputSha256": "8d4fad43260c6abc99646f40b10481c6d617daa60a149b33a2f300c3de8ef79c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The action and timing present the EUR 12,000 cap with only a start (assessment year 2025, i.e. income 2024) and no end. The limitations show that act-2025-12-18-various-tax arts. 19-21 replace it from income year 2025 by an indexed base amount of EUR 8,955 (EUR 18,000 for income 2025, EUR 18,440 for income 2026), and that the 'paragraphs 1 to 5' condition is changed from 1 July 2026 by the Act of 28 June 2026. The title flags 'Bill text' and the limitations say the EUR 12,000 is superseded, so no company would act on it wrongly in practice, and Flie computes no income tax; but the structured timing field still reads as open-ended.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6", "e7"],
+          "proposedCorrection": "Add a timing entry: the EUR 12,000 cap applied to income 2024 (assessment year 2025) only; from income year 2025 art. 38, § 1, first paragraph, 29° reads EUR 8,955, indexed under art. 178 WIB 92 (act-2025-12-18-various-tax arts. 19-21). Add that the 'article 2, § 1, paragraphs 1 to 5' condition applies to work before 1 July 2026 (flexi-job-amendment-act-2026-06-28 arts. 3, 16, 17).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b92ba72c58229b50c68b864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873f4d45fda5d8eae56cf8b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05571e295c126779c7552228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30bfe87f8d1686f5700f0148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d84c473d38438d0541db9695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9090003b91699e9c752e7500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc1db6f01598c29f5836815a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-853f19751695df6ce700191b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992 art. 38 consolidated (only via amending acts and FisconetPlus extracts)"
+      ],
+      "attestation": {
+        "propositionSha256": "8d4fad43260c6abc99646f40b10481c6d617daa60a149b33a2f300c3de8ef79c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "From 1 July 2026 PC 124 is within the flexi-job scope, so the tax treatment of flexi-job pay can concern a construction employer's payroll.",
+        "blind": true
+      },
+      "notes": "Bill text matches the adopted Programme Act art. 7 and 11 as the limitations state. Later amendments (2025 Act, 2026 flexi-job Act) are recorded at length in limitations; only a MINOR edit to the structured timing is proposed."
+    },
+    {
+      "propositionId": "lk-06dcbc67-54ba-4c67-bff5-e5abfce56883",
+      "inputSha256": "051e76e5e8184047f4c62d5ee7656a264c56f843065763cc0542bb555a40bef8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25af1a0f9166f7f0d871dec5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Live Justel text of the Act of 5 December 1968 after 27 January 2023 (archived consolidation stops there)",
+        "NAR CAO no. 32bis on transfer of undertakings (not researched; flagged in limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "051e76e5e8184047f4c62d5ee7656a264c56f843065763cc0542bb555a40bef8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company taking over all or part of an undertaking is the new employer under art. 20.",
+        "blind": true
+      },
+      "notes": "Art. 20 quoted exactly; art. 19 context correct. Scope exclusions of art. 2 § 3 concern public employers and do not touch construction. Arts. 56-61 that refer to art. 20 are penal provisions, mostly repealed; no derogation found."
+    },
+    {
+      "propositionId": "lk-0b0d6e78-56cf-4318-8c5a-3b84443ff9cf",
+      "inputSha256": "2548c3b3238ec0dba77db940032446791f0169c14ab0dd3f4ad6b0c935658f82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e64f2b303cd1218bcf6c32ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e4b22bcc9d54648c854b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c2d9a5af38a3a91bca6f70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Live Justel text of the Act of 5 December 1968 after 27 January 2023 (archived consolidation stops there)"
+      ],
+      "attestation": {
+        "propositionSha256": "2548c3b3238ec0dba77db940032446791f0169c14ab0dd3f4ad6b0c935658f82",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer whose individual contracts were tacitly modified by a collective agreement, including PC 124 employers.",
+        "blind": true
+      },
+      "notes": "Art. 23 quoted exactly; 'in de overeenkomst zelf' read as the collective agreement, which is the usual reading and consistent with the record."
+    },
+    {
+      "propositionId": "lk-2599975c-3933-4f88-8b47-508b49509d9b",
+      "inputSha256": "e587fdcc82e53a7d0b4fe9dad4c4f8180ced23df73d2561187002b00716ed91b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0515610c7e946541a576bd85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Live Justel text of the Act of 5 December 1968 after 27 January 2023 (archived consolidation stops there)",
+        "Royal decrees on deposit modalities under art. 18 § 3 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e587fdcc82e53a7d0b4fe9dad4c4f8180ced23df73d2561187002b00716ed91b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sector and company agreements are deposited under art. 18.",
+        "blind": true
+      },
+      "notes": "Art. 18 quoted exactly. The 'qualified electronic signature' wording is confirmed by art. 2 § 1, second paragraph, 6°, as amended by the Act of 26 December 2022 (in force 6 February 2023). Art. 18 itself is passive and names no depositor; actor wording acceptable."
+    },
+    {
+      "propositionId": "lk-3c96b801-afdb-44a2-b792-8c48a0704b56",
+      "inputSha256": "ec686a5cfa9fff401a4403970b7144b37d133aa380c345f3ae0fe7d99f728f64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23b8e09ba284f61f6ec9d16d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-322805a475836fc11b80d51f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737de68523fec37119a5d17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2031ebc62fea449af640983d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a835917f8a3f460e8d2d99c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-510004ed0c6a21c0c2078ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf3df1988690493e70ca831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7141e923b414266cf421027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d103fa7eb0fd0dfe3eb40964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb0fa1ec871c6f0fa68e8ce7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a55451a476d8bf4a01688b77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad492a1848842f83193deeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d9531bf87846732f48f85de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45832e2b742ea7f37a7887e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa62c8147e946f7cb029fb13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a82e3ae114d5c87239a4e63e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9d5d35cce2d9385c77b69ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b97260c142e946090724ad6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c9372cc4ca22bdb8ec441a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18d2c7d78f865b65be92e071",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Live Justel text of the Act of 5 December 1968 after 27 January 2023 (archived consolidation stops there)",
+        "Gazette deposit notices (art. 25) for 181718/CO/124 and 194542/CO/124 (not archived; flagged in limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "ec686a5cfa9fff401a4403970b7144b37d133aa380c345f3ae0fe7d99f728f64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The four decrees bind PC 124 construction employers and workers.",
+        "blind": true
+      },
+      "notes": "Arts. 19, 26, 31-33 quoted exactly. Dates verified in the archived Gazette pages: 96322 in force 1 Oct 2009, published 20 Aug 2010; 181718 in force 1 Jan 2023, published 13 Feb 2024; 194542 in force 1 Jan 2025, published 23 Jan 2026; 195667 in force 1 Jan 2026, published 16 Feb 2026. Art. 32 arithmetic correct; the day-count uncertainty is already disclosed."
+    },
+    {
+      "propositionId": "lk-c04b75c5-817c-4236-9627-4ad593b13db5",
+      "inputSha256": "8468864fc6a7c5ee9d7f24827b08978eb1565faad03317ca3e76dc7527594a6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 16 of agreement 80435 (p-5fcc4da260a6cd6853dee24f, flagged in the full context as referring to the target) provides that existing company-level agreements containing provisions at least globally equivalent to those of the agreement are not modified by it, and their validity may be extended during its period of validity. The record lists only the art. 26 exception. The case is narrow (company agreements existing in 2006), so it is not material for most employers, but it is an exception from the same instrument. Arts. 2 and 7 also frame the agreement as introducing new work regimes under the Act of 17 March 1987 and CAO no. 42 with direct effect and a prior information procedure; the record could say so in a limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e13"],
+          "proposedCorrection": "Add an exception: a company agreement existing when agreement 80435 entered into force (1 July 2006) that contains provisions at least globally equivalent is not modified by it (art. 16); whether such an agreement exists is a company fact. Optionally add to limitations that 80435 is a new-work-regimes agreement under the Act of 17 March 1987 and CAO no. 42 with direct effect (arts. 2 and 7).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf0392686f3f69cf4a84a08d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32a0d5a30f5087becd450d16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35fa68168764e509ddb298c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67c76f2de85f22a2a95fbd7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5888d9675434a7b370962362",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa9b2c03d4f202f9baf36b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2eec1abb943ba98d0b5dc51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df281f6ba77501ca2b2c453b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dc921eff98d1273d6002fc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b47f5b037d39ffd79706ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d730d0e1f06e8184c319173",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fcc4da260a6cd6853dee24f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74bd948084b565bc505d5fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62b69b07b8d14c2f459bd7fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acd2d8cfc34886f554f16d85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86bbe7b0ce133f95547b41a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68f439d28bc7cbd10352b8cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd76cd7cb0360c900aedb733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8b019ec8bb31274bada1a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa493a0d36f8041619027106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7992372b030b85a5940e165f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ec5df21883f33f8b677d52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e4aa98d8a98db856e7a15cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e3abba3a25342132e80ac79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-666ea0bd8932b84f56b5ad24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1704ad5484a9f18c80b6c444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7106f84ffa33bb2975393248",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6a8003232284f9638d4c1f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a93bbef6228a10cf6903ad8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7cddc7fb9cd4e9e696565c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cccc1acf11550cebf4167fb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6780e0cfdd15b51e9c38671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b426d513abefead95579bc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b770df28f2cecafbb0ed788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4c4a49c2fcce1687a6241e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7c2d9a5af38a3a91bca6f70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c6444b488166fbcc6140a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-920f95048c6992602c4a3b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f84901b25f47bcff4ec264d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bb5229775520e720cd4d5be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba2670475c88fdb75e3ad84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304f2149250b39257009546a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Live Justel text of the Act of 5 December 1968 after 27 January 2023 (archived consolidation stops there)",
+        "Royal decree declaring agreement 199091/CO/124 generally binding (requested, not found)",
+        "Amendments to agreement 80435 between 2009 and 2026 other than 199091 (not searched; flagged)"
+      ],
+      "attestation": {
+        "propositionSha256": "8468864fc6a7c5ee9d7f24827b08978eb1565faad03317ca3e76dc7527594a6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to manual workers and employers of PC 124 undertakings producing and/or supplying ready-mixed concrete.",
+        "blind": true
+      },
+      "notes": "Arts. 10 and 11 of 80435 and arts. 3-5 of 199091 read in the archived deposited texts; amounts and dates match. The posting sheet (guidance) is used only alongside the binding texts. Art. 32 and art. 26 applications checked: 3 July 2007 earliest general binding of 80435; 199091 art. 26 effect from fifteen days after the Gazette notice of 23 April 2026. The guidance is not stated as law."
+    },
+    {
+      "propositionId": "lk-cd667035-d177-4513-9c71-46c59c7edbbd",
+      "inputSha256": "a472684f4c6831a91c6f3ee849840f91575c433827a510087dcd83c01996f0d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-70eb1d9c62e2200d41a2baf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3db4a46db79635f21cedba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0515610c7e946541a576bd85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Live Justel text of the Act of 5 December 1968 after 27 January 2023 (archived consolidation stops there)"
+      ],
+      "attestation": {
+        "propositionSha256": "a472684f4c6831a91c6f3ee849840f91575c433827a510087dcd83c01996f0d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sector and company agreements must contain the art. 16 items, and Flie reads them as agreement metadata.",
+        "blind": true
+      },
+      "notes": "Art. 16 quoted exactly, with points 9 and 10 inserted in 2010 and 2012. The timing entry (entry into force on conclusion if no other date) is a reasonable reading of point 6. The action omits establishment unit numbers of point 9, second sentence; not material."
+    },
+    {
+      "propositionId": "lk-ce39ac78-7502-4dae-aad1-46bd6cbd6f33",
+      "inputSha256": "622d3d5b783b92f9decd63149ce313da965d64160e2c65b11d59d4bcfa3ee635",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7c2d9a5af38a3a91bca6f70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c6444b488166fbcc6140a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-920f95048c6992602c4a3b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f84901b25f47bcff4ec264d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Live Justel text of the Act of 5 December 1968 after 27 January 2023 (archived consolidation stops there)"
+      ],
+      "attestation": {
+        "propositionSha256": "622d3d5b783b92f9decd63149ce313da965d64160e2c65b11d59d4bcfa3ee635",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreements that are not generally binding reach non-member construction employers through art. 26.",
+        "blind": true
+      },
+      "notes": "Arts. 25, 26 and 51 quoted exactly; actor correctly limited to those not bound under art. 19; written contrary clause and art. 51 ranking correct."
+    },
+    {
+      "propositionId": "lk-da8edebf-af44-46a8-a617-c79fa71e159c",
+      "inputSha256": "bb1f0130c02a81e40ea32c27f78900de86ec459935ef0e23d7d3981362da447f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e3db4a46db79635f21cedba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0515610c7e946541a576bd85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Live Justel text of the Act of 5 December 1968 after 27 January 2023 (archived consolidation stops there)"
+      ],
+      "attestation": {
+        "propositionSha256": "bb1f0130c02a81e40ea32c27f78900de86ec459935ef0e23d7d3981362da447f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer or organisation may accede to a PC 124 or other agreement under art. 17.",
+        "blind": true
+      },
+      "notes": "Arts. 17 and 19, 2 quoted exactly; consent of all parties, written form on pain of nullity and the agreement's power to provide otherwise correctly recorded."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

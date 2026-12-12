@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-90461cfe1248035b52997211",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-5fb7257d-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cbf7a050475bc5881124bcbb9ddf7203ee85cd87",
+  "startedAt": "2026-12-11T18:04:22Z",
+  "completedAt": "2026-12-11T18:08:06Z",
+  "assigned": ["lk-d3319921-0c1f-48c2-86fe-a0f882072aff"],
+  "items": [
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "e6c46a655d12b98e68d716fa1305f047d43706884e571b83c5d9633b87ca5bd7",
+      "outputSha256": "1e9559006004578d1488af123788a9804419cb6762a407a3c93e6582d7f5db21",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 1 § 1 of agreement 117345 (unchanged by 151099) excludes student employment contracts (Title VII, Act of 3 July 1978); the sheet says the same (EN p-28515294c67895ae608f94b3). The record had empty exceptions, so student pay declared in the DmfA would wrongly count in the 9.12% base.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add an exception citing EN p-28515294c67895ae608f94b3 and the deposited agreement art. 1 § 1, with a negative scenario for a summer student.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in EN and FR sheets and deposited agreement 117345 art. 1 § 1; 151099 arts. 2-3 touch only § 2 and § 3. Added exception (e6, e7, e9) with a student negative scenario, title qualified, limitation added.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e9",
+            "p-28515294c67895ae608f94b3",
+            "p-dc807e46c9af2adbd467f22a",
+            "p-4559eda960173cb7f0cdb102",
+            "p-09f29ea23ef097b3738792f7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] The binding text and FR sheet say the base is gross pay 'à 100%' / 'aan 100%' of workers and temporary staff on the quarterly DmfA; the record said 'total gross salary'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State 100% of gross pay of manual workers and temporary agency workers declared in the quarterly DmfA; cite FR art. 4 § 1.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Condition 0 and title now say 100% of gross pay, citing FR sheet (e8) and deposited agreement art. 4 § 1 (e10). The 108% comparison is not in the cited texts and was not added.",
+          "resolutionEvidence": ["e8", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f3] Art. 4 § 2 (employer and worker not subject to the DmfA: special declaration to OPOC) is an alternative base not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Note art. 4 § 2 as an alternative computation basis or link the related foreign-employer propositions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added condition 1 restricting this record to the DmfA case and pointing to lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3 for the art. 4 § 2 alternative (e11). No typed relationship added: neither record depends on the other.",
+          "resolutionEvidence": ["e11", "p-b4947b76065dcd2c8b7536c4"]
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 4 § 2 gives an alternative base for employers not subject to the DmfA; the title states the DmfA base without qualification and neither qualifies it nor links lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3; the FR 'à 100%' is not carried.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Qualify the base as applying to employers subject to the quarterly DmfA, add 'at 100%', and point to lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as f2 and f3: 100% base, DmfA-only condition and pointer to lk-74da4b98.",
+          "resolutionEvidence": ["e8", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e55bd029939f86d6572bca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e95e3a7d1f0bdd36b33230ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Formal review set to null (digest changed). Related lk-74da4b98 (not edited) has the same gap: empty exceptions without the student-contract exclusion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

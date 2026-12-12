@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-04eb2201334f29447a1c79d6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-fin3-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "daf97a1787d92b2b843063411d83af016a6acf77",
+  "startedAt": "2026-12-11T23:50:02Z",
+  "completedAt": "2026-12-11T23:51:40Z",
+  "assigned": [
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-665d13f9-75c6-4b88-9208-f98b4789adad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "cf775ae067df0ef4e4f532ed8d0306ad1562d9d84c6d21fe647e64d509970da4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record dates the 2026 decree 'from 1 March 2026' (art. 9 entry into force) but its temporal scope is set by art. 8 of the ministerial decree of 25 February 2026 (archived, Codex version): the repealed decree of 26 June 2025 (art. 7) stays applicable to premium applications made before 1 March 2026. The cut-off is therefore the application date, not the installation or invoice date; the record states this only via the category page in a limitation and leaves timing empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26"],
+          "proposedCorrection": "Add a timing entry citing art. 8 (and art. 9) of the decree of 25 February 2026: the conditions apply to applications filed from 1 March 2026; applications filed before that date remain under the decree of 26 June 2025.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2ce736bf1a1c320abb08c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-542f259396ebc80ab4022127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2928962c9debe07e05ffe779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b0036df3de498e8edde146c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0239bd4a3f5e7803c12a6240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 813/2013",
+        "Regulation (EU) No 206/2012",
+        "Regulation (EU) No 626/2011",
+        "Regulation (EU) 2016/2281",
+        "EN 14511",
+        "RESCERT certification scheme"
+      ],
+      "attestation": {
+        "propositionSha256": "cf775ae067df0ef4e4f532ed8d0306ad1562d9d84c6d21fe647e64d509970da4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company installing a heat pump in a Flemish dwelling signs this contractor certificate for the owner's Mijn VerbouwPremie application.",
+        "blind": true
+      },
+      "notes": "Verified against the archived Codex JSON of the decree of 25 February 2026: art. 2, 1°, a)-i) (incl. i) 9)-11), 14)), art. 7-9 and annex 1 table cell by cell (geothermal A++/A++/150%, air-water A+/A+/123%, air-air A+/137%/137% with Ns=COP/2.5, 160% under 206/2012 without combination label, hybrid 110%), and Energiebesluit art. 8.5.1, § 1, 6°-7°. Form/guidance vs decree differences (COP/2.5 for all, 'option bought and installed') correctly kept as form wording with the decree as default. Effects of the unarchived EU regulations stated as limited."
+    },
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "7c01f2fa5fc183d3d8bed3aaec773573d5a4fe5df008e4613a888ed393e24395",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The cited decree of 26 June 2025, art. 3, 1°, also binds the installer certificate (h): certificate of competence of Energiebesluit art. 8.5.1, § 1, 6° or 7°; i) 10) and 16) number and declaration), the 55°C emission limit (g) and i) 13)) and the no-gas-grid declaration (i) 15)), yet the record states these only as form wording ('RESCERT installer', the 55°C declaration, the gas-grid question). The end date for non-residential applications rests on the category page, while the archived decree of 25 February 2026, arts. 7-8, repeals the 2025 decree and keeps it applicable to applications filed before 1 March 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e1", "e15", "e29"],
+          "proposedCorrection": "Add art. 3, 1°, g), h) and i) 10), 13), 15), 16) of the decree of 26 June 2025 as legislative basis for the certificate, 55°C and gas-grid items, and cite arts. 7-8 of the decree of 25 February 2026 for the 28 February 2026 application cut-off.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cfaff2a37f76a6460d4616f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b092572db96f23784b2c0091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c89aff7b2fd61f0b81d33df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d745bfdae347ea85bedc3c90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a8be6dfb13e8b591321e4e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057d70cc8161df5b2bdd5efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87a40191172b92bfbd487d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fecca6130abf4b5716ed4c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33fd99c215c92a09ee43d368",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4ba102efbf7ce21290d173",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-209096728ac1d75584593ac1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7adb0045d6fd0fea99bb4fd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 813/2013",
+        "Regulation (EU) No 206/2012",
+        "EN 14511",
+        "RESCERT certification scheme"
+      ],
+      "attestation": {
+        "propositionSha256": "7c01f2fa5fc183d3d8bed3aaec773573d5a4fe5df008e4613a888ed393e24395",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that installed a heat pump in a Flemish non-residential building signed this certificate for applications filed up to 28 February 2026 (historical).",
+        "blind": true
+      },
+      "notes": "Verified against the archived 2025 decree HTML: art. 3, 1°, a)-i), art. 7-8 and annex 2 (geothermal 150%, air-water 123% under 813/2013; air-air 160% <=12 kW under 206/2012, 137% above with Ns=COP/2.5; hybrid 110%), the 'in afwijking van 2°, c)' cross-reference as archived, and the 2026 decree arts. 7-8 for the cut-off. Values, cooling derogation (final invoice from 1 July 2022, sole central heating) and form-vs-decree handling are correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.0,
+      "detail": "run once by the orchestrator at daf97a1787d92b2b843063411d83af016a6acf77 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at daf97a1787d92b2b843063411d83af016a6acf77 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

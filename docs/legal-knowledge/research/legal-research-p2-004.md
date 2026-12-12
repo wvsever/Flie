@@ -2,12 +2,12 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-ea800c618fd5b3419183af86`
+Batch identity: `rb-b754f1a4f3f4608e3bd6b240`
 Packages: 10. Research priority: Structural signals.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
 ## rq-880a3b06a5aa5ea50977827943bb2bbb
 
@@ -22,12 +22,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-86632dc1df7f9bb0a7ec8abb`
 - `p-bfa4e1cfa8bb4ea0dd321576`
 
-## rq-3e20dd4c9d20efa8203a8676c09f79d6
+## rq-40ef06806b6d58b7d7bad3d8db90df29
 
 - Source: [flemish-enforcement-second-implementation-decree-2026](../generated/sources/flemish-enforcement-second-implementation-decree-2026.md)
 - Archived SHA-256: `0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 45
+- Passages: 20; candidate signals: 61
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
@@ -45,6 +45,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-b7c518322c34e2f1218eb127`
 - `p-eb61b9d33b28652c4506f88e`
 - `p-334c873324bb2d825de12c97`
+- `p-8de960815f6b3aedea9fc05e`
+- `p-72f4957d52cef2058026d617`
+- `p-b3c09282f74b2a7af9903fba`
+- `p-6914448ecc2630a008b7f618`
+- `p-21d35441a33c85a913e9928c`
+- `p-efa272570d2b812e74ab23a1`
 
 ## rq-5b08731c334158e6f845c1ce44d5e5d8
 

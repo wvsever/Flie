@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8a375678d619e494393b61f8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-fin-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "22c15b7ab2f109fa7ff538959585ed33d8f785f8",
+  "startedAt": "2026-12-11T18:18:14Z",
+  "completedAt": "2026-12-11T18:21:06Z",
+  "assigned": [
+    "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+    "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61",
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+      "inputSha256": "3d8a3c2dbf5b1a96aa8af8c37db104b0aecfb51431fdff692bcf206236b6a9ea",
+      "outputSha256": "c5127bd9495ecd38ccf77e5b5f372717141ad45be8b545bc697f131bc07bdbbb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus fin-b f1] SELF_CONTAINED / NEGATIVE_SCENARIO: the actor is 'the employer, towards its own employees who work at a workplace where cleaning and/or maintenance activities within the chapter are carried out', and the negative scenario makes location the trigger. Art. 23 (p-b4dba33c250c01ca9294a416, read in programme-act-2022-12-26) applies the chapter to employers that perform cleaning and/or maintenance activities as contractor or subcontractor (2°) and to employees who carry out tasks for those employers (1°). So the art. 37, first paragraph duty falls on the employer that itself performs art. 22, 2° activities, not on any employer whose staff happen to work at a building where another firm cleans or maintains. As written, a construction company renovating a building where a separate cleaning contractor works would wrongly appear bound. The limitation 'performs or engages' is also too broad for this employer duty: engaging a cleaning contractor does not make the client the employer-duty bearer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'An employer that, as contractor or subcontractor, performs cleaning and/or maintenance activities within art. 22, 2° (art. 23, 2°), towards its employees who carry out those tasks for it (art. 23, 1°).' Add a condition citing art. 23 (p-b4dba33c250c01ca9294a416) and art. 22, 2° (p-c5fc14d2c5c093cce4712085), or a DEPENDS_ON edge to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8 with its digest. Negative scenario: a construction company whose workers renovate a building where an unrelated firm performs the cleaning, and which itself performs no art. 22, 2° activity, is not bound by art. 37, first paragraph. In the scope limitation, replace 'performs or engages' with 'performs'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor narrowed to the employer that, as contractor or subcontractor, itself performs art. 22, 2° activities (art. 23, 2°), towards its employees carrying out those assignments (art. 23, 1°); art. 23 added as condition with evidence e3 (p-b4dba33c250c01ca9294a416) and a DEPENDS_ON edge to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8; 'performs or engages' replaced; negative scenario now the renovation-next-to-unrelated-cleaner case.",
+          "resolutionEvidence": ["e3", "p-b4dba33c250c01ca9294a416", "p-c5fc14d2c5c093cce4712085"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus fin-a f1] The actor ('the employer, towards its own employees who work at a workplace where cleaning and/or maintenance activities ... are carried out') and the negative scenario suggest that any employer whose employees are present at such a workplace is concerned. Under art. 23, 1° and 2° the chapter covers employers who, as contractor or subcontractor, perform cleaning and/or maintenance activities, and the employees carrying out assignments for them. The limitations already state that a construction company is concerned only where it performs or engages such activities, so the operative reading is preserved; the actor text should not be broader.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'An employer that, as contractor or subcontractor, performs cleaning and/or maintenance activities within art. 22, 2° (art. 23, 2°), towards its employees carrying out those assignments.' Negative scenario: a construction employer whose employees only do other work at a building where another firm does cleaning is not concerned.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor narrowed to the employer that, as contractor or subcontractor, itself performs art. 22, 2° activities (art. 23, 2°), towards its employees carrying out those assignments (art. 23, 1°); art. 23 added as condition with evidence e3 (p-b4dba33c250c01ca9294a416) and a DEPENDS_ON edge to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8; 'performs or engages' replaced; negative scenario now the renovation-next-to-unrelated-cleaner case.",
+          "resolutionEvidence": ["e3", "p-b4dba33c250c01ca9294a416", "p-c5fc14d2c5c093cce4712085"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: actor, scope limitation and negative scenario narrowed to employers performing art. 22, 2° activities as contractor or subcontractor (art. 23, 2°); art. 23 evidence and DEPENDS_ON edge added."
+    },
+    {
+      "propositionId": "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61",
+      "inputSha256": "1d0121e34b346b91168da3e858cee8d7957c9fff3a4149fdfe2adb5efdfcd25d",
+      "outputSha256": "dfa2fcb3bc85644492c73faa76a6f877d92dfbb981a99708e3f8f87a42bd9aa1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus fin-b f1] The negative scenario and the scope limitation ('performs or engages') treat the location as the trigger. Duties transferred by art. 39 are only those that rest on an employer under the chapter, i.e. an employer performing art. 22, 2° activities as contractor or subcontractor (art. 23, 2°). The action already carries this through 'under the chapter', so the defect is in the illustrative text only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Negative scenario: a construction company that uses temporary agency workers for renovation work in a building where an unrelated firm performs the cleaning is not concerned, because no presence-registration duty rests on an employer under the chapter for that work. Replace 'performs or engages' with 'performs'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor no longer place-based; 'performs or engages' replaced by the art. 23, 2° employer-duty condition; negative scenario now the agency-workers-renovating-next-to-unrelated-cleaner case.",
+          "resolutionEvidence": ["e1", "p-b4dba33c250c01ca9294a416"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: removed the place-based reading from actor, scope limitation and negative scenario; quotations unchanged."
+    },
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "1e9559006004578d1488af123788a9804419cb6762a407a3c93e6582d7f5db21",
+      "outputSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus fin-b f1] SELF_CONTAINED: the title says the 9.12% is due on '100% of the gross pay declared in the quarterly DmfA', but art. 4 § 1 of the deposited agreement (p-5e55bd029939f86d6572bca2) limits the base to the gross pay of the manual workers (ouvriers/arbeiders) and temporary agency workers on the DmfA, not white-collar employees' pay. The conditions state this correctly; only the title is broader.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Title: '... on 100% of the gross pay of manual workers and temporary agency workers declared in the quarterly DmfA ...'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title now limits the base to the gross pay of manual workers and temporary agency workers declared in the quarterly DmfA (art. 4 § 1).",
+          "resolutionEvidence": ["e10", "p-5e55bd029939f86d6572bca2"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus fin-a f1] The 9.12% rate (9% + 0.12%) is evidenced only from the FPS posting sheet (guidance), although the deposited agreement 117345 art. 2 (p-1fb56fdf832ee502b54b5b18, same source as e9/e10) states the same global contribution of 9,12%, of which 9% for fidelity stamps and 0,12% for management costs. The claim is correct, but the binding text is available and should carry the rate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add an evidence item quoting art. 2 of pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps (p-1fb56fdf832ee502b54b5b18), e.g. 'een globale bijdrage van 9,12 % verschuldigd,', and cite it in action and quantities.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added evidence e12 quoting art. 2 of the deposited agreement 117345 ('een globale bijdrage van 9,12 % verschuldigd,') and cited it in action and quantities.",
+          "resolutionEvidence": ["e12", "p-1fb56fdf832ee502b54b5b18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e55bd029939f86d6572bca2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: title base narrowed to manual and agency workers' pay; 9.12% rate now also cites deposited agreement art. 2 (e12)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.6,
+      "detail": "run once by the orchestrator at e9482a4cebb02d6742c9b876bf66853d383f0bb8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at e9482a4cebb02d6742c9b876bf66853d383f0bb8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

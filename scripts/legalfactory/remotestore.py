@@ -1,0 +1,123 @@
+"""Write-once file store on a dedicated git branch, for remote factory responses (ADR 0060).
+
+The same plumbing as the shared claim ledger (claims.GitBackend): fetch the branch, build a commit on a temporary
+index, push it without force. The working tree, the index and the current branch are never touched. A push that is
+not a fast-forward lost a race with another executor: the whole write is rebuilt on the new tip and tried again. A
+path that already exists is never replaced, so a response, once published, is immutable."""
+import os
+import pathlib
+import random
+import subprocess
+import tempfile
+import time
+
+from .claims import LedgerError, PushRejected
+
+IDENTITY = {"GIT_AUTHOR_NAME": "legal-factory", "GIT_AUTHOR_EMAIL": "legal-factory@example.invalid",
+            "GIT_COMMITTER_NAME": "legal-factory", "GIT_COMMITTER_EMAIL": "legal-factory@example.invalid"}
+
+
+class AlreadyExists(Exception):
+    """A write-once path is already on the branch."""
+
+    def __init__(self, path):
+        super().__init__(f"{path} already exists")
+        self.path = path
+
+
+def git_env(extra=None):
+    return dict(os.environ, LC_ALL="C", GIT_TERMINAL_PROMPT="0", **IDENTITY, **(extra or {}))
+
+
+def safe_path(path):
+    parts = path.split("/")
+    if (not path or path.startswith("/") or any(p in ("", ".", "..") for p in parts) or "\\" in path
+            or any(ord(c) < 32 for c in path) or ".git" in parts):
+        raise ValueError(f"unsafe store path {path!r}")
+    return path
+
+
+class Store:
+    def __init__(self, repo, remote="origin", branch="legal-factory/responses", sleep=time.sleep):
+        if not branch or branch.startswith("-") or " " in branch or not remote or remote.startswith("-"):
+            raise ValueError("bad store branch or remote")
+        self.repo, self.remote, self.branch, self.sleep = pathlib.Path(repo), remote, branch, sleep
+        self.tip = None
+        self._fetched = False
+
+    def git(self, *args, input=None, check=True, env=None):
+        done = subprocess.run(["git", *args], cwd=self.repo, input=input, capture_output=True, env=git_env(env))
+        if check and done.returncode:
+            raise LedgerError(f"git {args[0]} failed: {done.stderr.decode(errors='replace').strip()[:300]}")
+        return done
+
+    def refresh(self):
+        """Fetch the branch tip; an absent branch is an empty store."""
+        done = self.git("fetch", "--quiet", "--no-tags", self.remote, f"refs/heads/{self.branch}", check=False)
+        if done.returncode:
+            err = done.stderr.decode(errors="replace")
+            if "couldn't find remote ref" not in err:
+                raise LedgerError(f"git fetch failed: {err.strip()[:300]}")
+            self.tip = None
+        else:
+            self.tip = self.git("rev-parse", "FETCH_HEAD").stdout.decode().strip()
+        self._fetched = True
+        return self.tip
+
+    def _ensure(self):
+        if not self._fetched:
+            self.refresh()
+
+    def read(self, path):
+        """Bytes of path at the fetched tip, or None."""
+        self._ensure()
+        if self.tip is None:
+            return None
+        done = self.git("show", f"{self.tip}:{safe_path(path)}", check=False)
+        return done.stdout if done.returncode == 0 else None
+
+    def exists(self, path):
+        self._ensure()
+        if self.tip is None:
+            return False
+        return self.git("cat-file", "-e", f"{self.tip}:{safe_path(path)}", check=False).returncode == 0
+
+    def list(self, prefix):
+        self._ensure()
+        if self.tip is None:
+            return []
+        out = self.git("ls-tree", "-r", "--name-only", "-z", self.tip, "--", safe_path(prefix)).stdout
+        return [p for p in out.decode().split("\0") if p]
+
+    def write(self, files, message, attempts=8):
+        """Add every file in one commit. Raises AlreadyExists if any path is already on the branch (the first
+        writer wins and nothing of this write is stored)."""
+        files = {safe_path(p): bytes(b) for p, b in files.items()}
+        for attempt in range(attempts):
+            self.refresh()
+            for path in sorted(files):
+                if self.exists(path):
+                    raise AlreadyExists(path)
+            with tempfile.TemporaryDirectory() as temp:
+                env = {"GIT_INDEX_FILE": str(pathlib.Path(temp) / "index")}
+                if self.tip:
+                    self.git("read-tree", self.tip, env=env)
+                else:
+                    self.git("read-tree", "--empty", env=env)
+                for path, data in sorted(files.items()):
+                    blob = self.git("hash-object", "-w", "--stdin", input=data).stdout.decode().strip()
+                    self.git("update-index", "--add", "--cacheinfo", f"100644,{blob},{path}", env=env)
+                tree = self.git("write-tree", env=env).stdout.decode().strip()
+            commit = self.git("commit-tree", tree, *(["-p", self.tip] if self.tip else []), "-m",
+                              message).stdout.decode().strip()
+            done = self.git("push", "--quiet", self.remote, f"{commit}:refs/heads/{self.branch}", check=False)
+            if done.returncode == 0:
+                self.tip = commit
+                return commit
+            err = done.stderr.decode(errors="replace")
+            if not any(t in err for t in ("rejected", "non-fast-forward", "fetch first", "cannot lock ref",
+                                          "failed to update ref", "stale info")):
+                raise LedgerError(f"git push failed: {err.strip()[:300]}")
+            if attempt == attempts - 1:
+                raise PushRejected("the response branch kept changing while this write ran")
+            self.sleep(0.2 * (2 ** attempt) * (0.5 + random.random() / 2))

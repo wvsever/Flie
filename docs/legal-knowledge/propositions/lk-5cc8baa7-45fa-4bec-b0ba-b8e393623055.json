@@ -148,6 +148,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De Koning bepaalt de voorwaarden waaronder de elektronische mededeling, bedoeld in het vierde en het vijfde lid"
+    },
+    {
+      "id": "e15",
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61",
+      "passageId": "p-f76744394b2b52d6650bacea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet verricht worden de eerste dag van de werkelijke schorsing van de uitvoering van de arbeidsovereenkomst in geval van technische stoornis, na de periode van zeven dagen bedoeld bij artikel 49,"
+    },
+    {
+      "id": "e16",
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61",
+      "passageId": "p-f76744394b2b52d6650bacea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in elke kalendermaand of de werkdag die daarop volgt of, indien de werkgever met zekerheid weet dat de uitvoering van de arbeidsovereenkomst werkelijk geschorst zal worden, op de werkdag die voorafgaat aan de voormelde eerste dag."
+    },
+    {
+      "id": "e17",
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61",
+      "passageId": "p-f76744394b2b52d6650bacea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan de mededeling bedoeld bij het eerste lid eveneens gelden als mededeling in de zin van artikel 49,"
+    },
+    {
+      "id": "e18",
+      "sourceId": "rva-communications-royal-decree-2011",
+      "sourceSha256": "3bb1b331b68dea4a3ae9d4624ef11f53720a77235e1481b92a3d6c0640e13b61",
+      "passageId": "p-f76744394b2b52d6650bacea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(2)<KB 2014-02-03/20, art. 1, 003; Inwerkingtreding : 23-03-2014>"
     }
   ],
   "actor": {
@@ -155,8 +195,8 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Pays normal wages for seven days from the disruption; notifies RVA/ONEM electronically of the date and nature of the disruption and start of suspension, then the list of suspended workers; informs the works council or union delegation; reports the first day of actual suspension each calendar month.",
-    "evidenceIds": ["e1", "e2", "e3", "e5", "e7"]
+    "text": "Pays normal wages for seven days from the disruption; notifies RVA/ONEM electronically of the date and nature of the disruption and start of suspension, then the list of suspended workers; informs the works council or union delegation; reports, in each calendar month, the first day of actual suspension after the seven days of normal pay.",
+    "evidenceIds": ["e1", "e2", "e3", "e5", "e7", "e15"]
   },
   "conditions": [
     {
@@ -184,8 +224,16 @@
   ],
   "timing": [
     {
-      "text": "First notice by the first working day after the disruption; list within six days; council by the fourth day; monthly first-day notice immediately.",
+      "text": "First notice by the first working day after the disruption; list within six days; council by the fourth day; monthly first-day notice 'immediately' under the Act (§ 2).",
       "evidenceIds": ["e2", "e3", "e5", "e7"]
+    },
+    {
+      "text": "Royal decree of 14 November 2011, art. 1 (wording of the royal decree of 3 February 2014, in force 23 March 2014): the § 2 monthly notice concerns the first day of actual suspension after the seven-day period of § 1, first paragraph, in each calendar month; it is made on that day or the working day that follows, or, if the employer knows with certainty that the contract will actually be suspended, on the working day before that day. A notice on the following working day is therefore on time.",
+      "evidenceIds": ["e15", "e16", "e18"]
+    },
+    {
+      "text": "For the first month in which the worker is placed on unemployment for technical disruption, the monthly notice may also serve as the § 1, fifth-paragraph list notice (royal decree of 14 November 2011, art. 1, second paragraph).",
+      "evidenceIds": ["e17"]
     },
     {
       "text": "The interrupted working day paid under art. 27 counts as the first of the seven days of normal pay.",
@@ -195,13 +243,14 @@
   "quantities": [],
   "limitations": [
     "Research package rq-c40633f1c74f5c00fb08d289bf0d25dd; reading of the archived Justel consolidated text of the Act of 3 July 1978 on employment contracts (law), text updated to 15 June 2026.",
-    "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
+    "Amendments after 15 June 2026, implementing royal decrees other than the royal decree of 14 November 2011, art. 1 (consolidated, archived as rva-communications-royal-decree-2011), sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
     "The training-plan statement (§ 2, 2nd para.) has an undetermined entry into force. For Flie: mark these as official filings not made by Flie; never claim them filed.",
     "No executable rule; empty collections do not imply absence.",
     "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (wage stays with the employer when recognition is refused). No claim text changed.",
     "LR5 improvement 2026-12-10: reviews found the monthly-notice exemption of § 2, third paragraph, missing and the condition joining two unrelated triggers; the exemption was added (e9), the condition split into the notice sanction and the refusal of recognition, and a DEPENDS_ON link to art. 51bis (e10) added.",
     "Paragraph count for the § 2 cross-reference to '§ 1, zevende lid': § 1 reads (1) suspension and seven days' pay, (2) interrupted day, (3) refusal of replacement work, (4) first-working-day notice with points 1° and 2°, (5) six-day list, (6) director's refusal, (7) 'In dat geval blijft het loon ... voor de volledige duur van de schorsing', (8) six-day sanction, (9) works council, (10) registered letter. The eighth paragraph (1992) and the tenth (2011) both call the two notices the fourth and fifth paragraphs, which confirms this count; no count lands the seventh paragraph on the six-day sanction. The § 2 sanction (Act of 22 June 2012, in force 1 October 2012) is read accordingly. Its opening 'In dat geval' refers to the refusal of recognition, so the reference imports only the consequence. The Belgian Official Gazette text of the 2012 Act and its preparatory works are not archived; reading the reference as a drafting slip meaning the six-day sanction has no basis in the archived text. Art. 50 and art. 51 § 3quater likewise sanction a missing monthly notice with normal pay for the days actually suspended.",
-    "LR5 improvement 2026-12-10: reviews found the six-day sanction stated for all notices and the monthly-notice sanction missing; the six-day sanction was limited to the § 1 fourth and fifth paragraph notices (e13), a condition for the monthly notice added from § 2, last paragraph (e12, e14, e8), and the art. 27 interrupted day added as the first of the seven days (e11)."
+    "LR5 improvement 2026-12-10: reviews found the six-day sanction stated for all notices and the monthly-notice sanction missing; the six-day sanction was limited to the § 1 fourth and fifth paragraph notices (e13), a condition for the monthly notice added from § 2, last paragraph (e12, e14, e8), and the art. 27 interrupted day added as the first of the seven days (e11).",
+    "LR5 improvement 2026-12-12: reviews found the monthly first-day notice dated 'immediately' from the Act alone; the royal decree of 14 November 2011, art. 1 (e15 to e18) was added: the notice concerns the first day of actual suspension after the seven paid days, is due that day or the next working day (or the working day before if certain), and in the first month may also serve as the six-day list; a DEPENDS_ON link to lk-5773e314 was added."
   ],
   "review": null,
   "secondOpinions": [
@@ -218,6 +267,12 @@
       "target": "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219",
       "evidenceIds": ["e10"],
       "note": "Art. 51bis: a suspension under art. 49 is possible only after all full compensatory rest days due have been granted (target record)."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-5773e314-e4ff-483e-a247-4d7e4060ecfb",
+      "evidenceIds": ["e15", "e16"],
+      "note": "Royal decree of 14 November 2011, art. 1, implementing § 2 ('De Koning bepaalt de nadere regels betreffende deze mededeling'): day and window of the monthly first-day notice (target record)."
     }
   ]
 }

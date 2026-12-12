@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1142. Passage ranges: 150352.
+Sources: 1145. Passage ranges: 150401.
 
 ## Extraction status
 
-- EXTRACTED: 1117
+- EXTRACTED: 1120
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -37,6 +37,7 @@ Sources: 1142. Passage ranges: 150352.
 - [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (4 explicitly linked sources)
 - [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (2 explicitly linked sources)
 - [Flanders: soil movement (grondverzet) (P1)](topics/reg-1cc2f949-a294-424f-92f2-1da01744e317.md) (2 explicitly linked sources)
+- [Flanders: soil investigation and remediation duties (P2)](topics/reg-13bb05c1-4dc9-4261-abea-04c747b06c05.md) (0 explicitly linked sources)
 - [Wallonia: soil and excavated soil traceability (Walterre) (P1)](topics/reg-a72cab9c-7b96-411c-93f5-a0770ae45bca.md) (0 explicitly linked sources)
 - [Brussels: construction and demolition waste (P1)](topics/reg-c7c04735-ee42-4472-93d3-adda0b5d6c4a.md) (0 explicitly linked sources)
 - [Asbestos by region (P1)](topics/reg-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740.md) (0 explicitly linked sources)
@@ -420,6 +421,7 @@ Sources: 1142. Passage ranges: 150352.
 | [Belgian Official Gazette of 11 July 2022 with the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018, including the full text of annexes 1 and 2 as replaced (Justel shows them as images)](sources/brussels-lez-gazette-2022-07-11.md) | VERIFIED | EXTRACTED | 1108 |
 | [Brussels ordinance of 21 March 2025 allowing certain vehicles in the Brussels LEZ until 31 December 2026 (annulled by Constitutional Court ruling 174/2025)](sources/brussels-lez-ordinance-2025-03-21.md) | SUPERSEDED | EXTRACTED | 13 |
 | [Brussels ordinance of 17 October 2024 moving the next Brussels LEZ stage to 1 January 2027](sources/brussels-lez-postponement-ordinance-2024-10-17.md) | VERIFIED | EXTRACTED | 12 |
+| [Belgian Official Gazette of 13 October 2022, erratum to the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018 (act 2022/15259 of 11 July 2022): publishes the report to the government left out on 11 July 2022 (numac 2022033418), Dutch text](sources/brussels-lez-report-erratum-gazette-2022-10-13.md) | VERIFIED | EXTRACTED | 29 |
 | [Brussels government decree of 13 November 2008 setting the works exempt from an urban planning permit, from certain advice or from the cooperation of an architect, Justel consolidated text](sources/brussels-permit-architect-exemption-decree-2008-11-13.md) | VERIFIED | EXTRACTED | 291 |
 | [Brussels ordinance of 20 June 2013 on a use of pesticides compatible with the sustainable development of the Brussels-Capital Region, Justel consolidated text](sources/brussels-pesticides-ordinance-2013-06-20.md) | VERIFIED | EXTRACTED | 57 |
 | [Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training for the phytolicence, Justel consolidated text](sources/brussels-phytolicence-training-decree-2017-03-31.md) | VERIFIED | EXTRACTED | 42 |
@@ -623,6 +625,7 @@ Sources: 1142. Passage ranges: 150352.
 | [Flemish government decree of 27 November 2015 implementing the environmental permit decree of 25 April 2014 (Omgevingsvergunningsbesluit) (Codex Vlaanderen open data)](sources/flemish-permit-government-decree-2015.md) | VERIFIED | EXTRACTED | 1527 |
 | [Flemish programme decree of 19 December 2025 accompanying the 2026 budget (Gazette 30 December 2025, numac 2025009813), Codex text; arts. 86 and 87 amend art. 46 of the Materials Decree from 1 January 2026](sources/flemish-programme-decree-2026-budget-2025-12-19.md) | VERIFIED | EXTRACTED | 231 |
 | [Flemish government decree of 10 February 2023 on rainwater, Codex consolidation applicable on 7 December 2026](sources/flemish-rainwater-decree-2023.md) | VERIFIED | EXTRACTED | 102 |
+| [Flemish ministerial decree of 9 April 2021 amending various provisions of the ministerial decree of 11 October 1976 on the minimum dimensions and special placement conditions of road signs (numac 2021031392, Gazette 21 May 2021, in force 31 May 2021), Codex text](sources/flemish-road-signs-dimensions-amendment-ministerial-decree-2021-04-09.md) | VERIFIED | EXTRACTED | 10 |
 | [Flemish government decree of 21 February 2014 on discharging industrial wastewater onto a public sewage treatment plant (Codex Vlaanderen open data)](sources/flemish-sewage-plant-discharge-decree-2014.md) | VERIFIED | EXTRACTED | 40 |
 | [Flemish ministerial decree of 20 August 2012 establishing the code of good practice for the design and construction of sewer systems, Justel text](sources/flemish-sewer-code-ministerial-decree-2012-08-20.md) | VERIFIED | EXTRACTED | 13 |
 | [Flemish government decree of 4 February 2022 setting up a single desk for certain housing and energy premiums](sources/flemish-single-desk-premiums-decree-2022-02-04.md) | VERIFIED | EXTRACTED | 93 |
@@ -658,7 +661,7 @@ Sources: 1142. Passage ranges: 150352.
 | [VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), annex 5 to the Flemish government decree of 19 September 2008, as published in the Belgian Official Gazette of 27 January 2009, first edition, third part (excerpt: PDF pages 108 to 120, printed pages 4724 to 4736; scanned images without a text layer)](sources/flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-1.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), continued, Belgian Official Gazette of 27 January 2009, first edition, fourth part (excerpt: PDF pages 1 to 42, printed pages 4737 to 4778, the whole part; scanned images without a text layer)](sources/flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-2.md) | VERIFIED | EXTRACTED | 3 |
 | [VLAREM II annex 5.6.1 (separation distances for above-ground storage of flammable liquids), version from 1 June 2015, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-5-6-1-2015-06-01.md) | VERIFIED | EXTRACTED | 2 |
-| [VLAREM II art. 1.1.2 (definitions), version of 11 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-11.md) | FUTURE_EFFECTIVE | EXTRACTED | 57 |
+| [VLAREM II art. 1.1.2 (definitions), version of 11 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-11.md) | VERIFIED | EXTRACTED | 57 |
 | [VLAREM II art. 1.1.2 (definitions), version from 12 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-12.md) | FUTURE_EFFECTIVE | EXTRACTED | 57 |
 | [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III for the BAT conclusions on waste-gas treatment in the chemical sector (Gazette 25 November 2025, numac 2025008482), Codex text](sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 391 |
 | [Flemish government decree of 11 September 2026 amending VLAREM II as regards explosives (Gazette 2 October 2026, numac 2026007109, in force 3 November 2026), Codex text; the last amendment of VLAREM II annex 1 before the industrial emissions decree of 1 October 2026](sources/flemish-vlarem-ii-explosives-amendment-decree-2026-09-11.md) | VERIFIED | EXTRACTED | 5 |
@@ -743,6 +746,7 @@ Sources: 1142. Passage ranges: 150352.
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiibis-income-2026.md) | VERIFIED | EXTRACTED | 3 |
 | [Annex IIIter of the KB/WIB 92, all historical versions, FisconetPlus](sources/itc-royal-decree-annex-iiiter-historical.md) | VERIFIED | EXTRACTED | 107 |
 | [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2026.md) | VERIFIED | EXTRACTED | 10 |
+| [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2027, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2027.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 63/19 (overtime: withholding-tax reduction), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-63-19-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-95-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), historical versions, FisconetPlus](sources/itc-royal-decree-art-95-2-historical.md) | VERIFIED | EXTRACTED | 317 |

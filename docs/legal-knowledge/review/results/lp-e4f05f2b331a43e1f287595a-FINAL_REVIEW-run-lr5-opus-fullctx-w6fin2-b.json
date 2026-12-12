@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e4f05f2b331a43e1f287595a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6fin2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8007b33f4595164fe84ae9754ae67ce19166e246",
+  "startedAt": "2026-12-12T01:06:25Z",
+  "completedAt": "2026-12-12T01:07:57Z",
+  "assigned": ["lk-24ca045a-49c6-4a52-8e8b-182f70caabc7"],
+  "items": [
+    {
+      "propositionId": "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+      "inputSha256": "ddc3309c463e6b766c653e4738206206d4b393514d546ede228f3219b971c823",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The writing condition for a direct contract for temporary work cites only art. 4 § 1, first paragraph (writing by the start) and says 'failing such a writing' the open-ended rules apply. Art. 4 § 1, third paragraph, attaches that consequence to the absence of 'een geschrift overeenkomstig het eerste en tweede lid', so a writing must also state the reason and, where applicable, the duration and replacement reason (and, since 10 November 2022, the trial period). The limitation raises only the trial-period mention as unresolved; a written contract without the stated reason falls outside the writing on the text. The linked record lk-1a8dd339 states the full content rule, so this is not material, but the condition should say it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "In conditions[0], replace 'art. 4 § 1, first paragraph' with 'art. 4 § 1, first and second paragraphs (writing by the start stating the reason and, where applicable, the duration and replacement reason, and since 10 November 2022 the trial period)', and add evidence for the reason requirement (art. 4 § 1, second paragraph, first sentence).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6dd55c3438e9e5ac0e2235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5de4690e307dfe89bd5fd83",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62": "9011c593edb070386f6a58be7b7fa47cf740655cd9b9e9d67e69ae5b0fa097ba",
+        "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8"
+      },
+      "unreadSources": [
+        "Text of art. 8 § 2, first paragraph, and § 3, second paragraph, 1°, as in force before 11 June 2026 (repealed by the Act of 18 May 2026, art. 26; only the amending instruction is archived) - historical only",
+        "Joint Committee 322 collective agreements and the art. 8ter model contract CAO (interaction of art. 5 with open-ended agency contracts, flagged unresolved in the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "ddc3309c463e6b766c653e4738206206d4b393514d546ede228f3219b971c823",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that hires temporary workers directly (art. 2) or uses agency workers (art. 8) is within the Temporary Work Act's arts. 4, 5, 6 and 8.",
+        "blind": true
+      },
+      "notes": "Correction verified against the archived Justel text and Act of 18 May 2026 art. 26: art. 8 § 3 second paragraph disapplies the whole first paragraph (open-ended consequence and seven-day exit) when conditions 2°-4° hold, so art. 5 via art. 8 § 1 is not excluded; art. 6 opt-out limited to chapter I; electronic-signature rules of arts. 4 § 2 and 8 § 2 correctly stated; open points (repealed 1°, draft terms binding, art. 8ter) flagged as limits. No new error found; one minor completeness edit on the art. 4 writing content."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.9,
+      "detail": "run once by the orchestrator at 8007b33f4595164fe84ae9754ae67ce19166e246 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 8007b33f4595164fe84ae9754ae67ce19166e246 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

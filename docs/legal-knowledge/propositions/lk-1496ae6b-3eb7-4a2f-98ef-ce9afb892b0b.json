@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-1496ae6b-3eb7-4a2f-98ef-ce9afb892b0b",
   "kind": "obligation",
   "title": "Professional users of plant protection products, storage and registers (royal decree of 19 March 2013 on the sustainable use of plant protection products, arts. 24, 25, 27, 28 and 29, Justel text updated to 1 July 2025): products for professional use are stored in a dry, properly ventilated, clean and locked room or cabinet whose entrance shows 'no entry for unauthorised persons' with an equivalent symbol and the identity, phytolicence number and contact details of its manager, a P2 or P3 licence holder; no medicines, food, feed or other products for human or animal consumption are stored there; it is accessible only to P1, P2 or P3 licence holders, or to others in the presence of one; when the user is absent at delivery, unopened products may be left for at most seventy-two hours in another lockable room or cabinet meeting most of the same conditions; professional users keep registers of the products as required by Regulation (EC) No 1107/2009, can name the person for whose account a product was used, keep the records for the period of that Regulation and show them on request, and regularly calibrate and check their application equipment",
@@ -214,7 +214,8 @@
     "Quoted from the Justel consolidation of the royal decree of 19 March 2013 on the sustainable use of plant protection products and adjuvants (source plant-protection-sustainable-use-royal-decree-2013-03-19, Dutch, text updated to 1 July 2025). Justel pages carry no version dates, so the check reports this proposition as UNDATED. The copy also holds 'TOEKOMSTIG RECHT' versions of art. 2 and art. 9/1 from the royal decree of 3 June 2025 (in force 1 January 2026: a definition of sprayers subject to inspection and a 75% drift-reduction minimum); they do not change the articles quoted here, and amendments after 1 July 2025 were not verified.",
     "The retention period of the registers and their content are set by Regulation (EC) No 1107/2009 (art. 67), which is not read here. The quote for the seventy-two hours ends before the word 'tweeënzeventig', whose diaeresis the extraction garbles; the number was read in the passage.",
     "For Flie: a company's store of weedkillers could be recorded with its manager's phytolicence, and a work order on which a product was applied could hold the product, the date and the customer, as the company's own register; whether that register meets the Regulation was not verified, and Flie never claims it does. See also lk-c592bb7c-e0ab-4769-a3cb-204779ac6a9b (who needs a licence).",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: split into three atomic successors: lk-1f0fa8a6-5424-40f0-92be-75198743443d (registers, art. 24, including the separate register of § 3), lk-df3eb193-1062-4d05-a58a-60b12efc2ff6 (calibration and technical checks, art. 25) and lk-4be84188-b0f6-4d44-9349-21caf578763f (storage, arts. 27 to 29 with the art. 28 delivery derogation stated exactly, plus arts. 30 and 30/1). This record's title says the delivery store meets 'most of the same conditions'; art. 28 names them: art. 27 § 1, 1° and 3° and § 2. This record keeps its text and history; read the successors for the current statement."
   ],
   "secondOpinions": [
     {
@@ -224,14 +225,14 @@
       "report": "docs/legal-knowledge/research-results/p1-111-115-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "8ba382fbaa7f5bc49ecd3dd1fba6aed79ff1a53e71030c2474069c77d9c1dba9",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read arts. 24, 25 and 27 to 29 of the royal decree of 19 March 2013; the locked store, its sign, the P2 or P3 manager, access, the seventy-two hours at delivery and the registers are as stated; the retention period is in Regulation (EC) No 1107/2009, not read. It applies to a company that stores and uses plant protection products for professional use."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three independently amendable obligations (storage, arts. 27 to 29; registers, art. 24; calibration, art. 25); two independent reviews. Original meaning kept unchanged.",
+    "successorIds": [
+      "lk-1f0fa8a6-5424-40f0-92be-75198743443d",
+      "lk-df3eb193-1062-4d05-a58a-60b12efc2ff6",
+      "lk-4be84188-b0f6-4d44-9349-21caf578763f"
+    ]
   }
 }

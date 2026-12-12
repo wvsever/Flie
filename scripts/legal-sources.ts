@@ -2556,6 +2556,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '3483117977a423515e97247516897082621c1847019cc1bdcec7b07810ac3b9c',
   },
   {
+    id: 'brussels-lez-report-erratum-gazette-2022-10-13',
+    title:
+      'Belgian Official Gazette of 13 October 2022, erratum to the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018 (act 2022/15259 of 11 July 2022): publishes the report to the government left out on 11 July 2022 (numac 2022033418), Dutch text',
+    url: 'https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=nl&caller=summary&pub_date=2022-10-13&numac=2022033418',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '10b30364bf3ae56ff1f265d71e486446e6658d0aea502ce59b2a41aef093e8d5',
+  },
+  {
     id: 'brussels-lez-decree-2024-03-14',
     title:
       'Brussels government decree of 14 March 2024 amending the LEZ decree of 25 January 2018; art. 7 changes one cell of annex 1 (Euro Ve to Euro VIe)',
@@ -9450,6 +9461,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'd82877eb788148e956689127cfe3b368b3ff4c13ab59ed1eddaf75a304b92d86',
   },
   {
+    id: 'itc-royal-decree-annex-iiiter-income-2027',
+    title:
+      'Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2027, FisconetPlus',
+    url: 'https://www.minfin.fgov.be/myminfin-rest/fisconetPlus/public/document/9bb12a94-0009-455d-b55a-4913b02b5e2d',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'fisconet',
+    sha256: 'd82877eb788148e956689127cfe3b368b3ff4c13ab59ed1eddaf75a304b92d86',
+  },
+  {
     id: 'income-tax-royal-decrees-amendment-2020-12-20',
     title:
       'Royal decree of 20 December 2020 amending various royal decrees on income taxes (art. 12: art. 95/2 KB/WIB 92 construction team work from 2018; art. 14: code 57 in annex IIIbis), Justel text',
@@ -11148,8 +11170,9 @@ const SOURCES: readonly LegalSource[] = [
     url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingArtikelVersie/1553446',
     how: 'fetch',
     authority: 'LEGISLATION',
-    status: 'FUTURE_EFFECTIVE',
+    status: 'VERIFIED',
     effectiveFrom: '2026-12-11',
+    effectiveTo: '2026-12-11',
     ext: 'json',
     sha256: 'aba42d1b1c19b1c185b6d8a49b3f4c93b778e4799cfd8c8d6742d8bf2a4abcea',
   },
@@ -11730,6 +11753,17 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '0e553316644fc85783afe5656a90cdcbf732c3f7d3308c2f8c71846113006ccc',
+  },
+  {
+    id: 'flemish-road-signs-dimensions-amendment-ministerial-decree-2021-04-09',
+    title:
+      'Flemish ministerial decree of 9 April 2021 amending various provisions of the ministerial decree of 11 October 1976 on the minimum dimensions and special placement conditions of road signs (numac 2021031392, Gazette 21 May 2021, in force 31 May 2021), Codex text',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1035572/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: 'ecd8e011ad029ae378dd764c7de84e1003d356c1e0ce7a16f2224f1b20fae848',
   },
   {
     id: 'road-discs-ministerial-decree-1975-12-01',

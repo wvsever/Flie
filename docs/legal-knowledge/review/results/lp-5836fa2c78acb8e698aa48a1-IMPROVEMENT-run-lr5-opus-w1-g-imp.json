@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5836fa2c78acb8e698aa48a1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-g-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "440a381990a58713d83b8b992014f654f845a136",
+  "startedAt": "2026-12-11T22:43:41Z",
+  "completedAt": "2026-12-11T22:46:00Z",
+  "assigned": ["lk-31d35d32-4684-4c76-8581-3f4028fef066"],
+  "items": [
+    {
+      "propositionId": "lk-31d35d32-4684-4c76-8581-3f4028fef066",
+      "inputSha256": "6d282ae7f701e99d6e89de54bf1cab663e822d113b80d72018462c1ab0c1e2e5",
+      "outputSha256": "c93eea62104f58fcae61a4ea25375fff5bbb03747debe762af70e9d8d5dfffc5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 66, § 2 reads 'Wanneer op bevel of door toedoen van de aanbesteder'. 'Door toedoen van' means caused by the contracting authority, not 'through its fault'; the record added a culpability requirement and so narrowed the contractor's entitlement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'through the fault of the contracting authority' by 'caused by the contracting authority (door toedoen van de aanbesteder)' in the title and condition; keep the negative scenario.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Title and condition now read 'by order of the contracting authority or caused by it (door toedoen van de aanbesteder)', stating that no fault is required; the negative scenario (suspension caused by the contractor) is kept.",
+          "resolutionEvidence": ["e1", "p-22363f1786abe4bff8dd9257"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f2] Art. 4 of the same decree (archived) makes periods in days calendar days unless expressly set in working days; the 'not checked' wording can be settled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the thirty days are calendar days under art. 4, citing its passage, and drop the 'not checked' wording.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now states calendar days under art. 4 of the decree, quoted as evidence e2 from the operative text (passage p-2243daaf7e88c9c65cd0a3bc); the 'not checked' wording is gone.",
+          "resolutionEvidence": ["e2", "p-2243daaf7e88c9c65cd0a3bc"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] Same point: art. 4 of the decree says periods in days are calendar days unless expressly set in working days.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the thirty days are calendar days under art. 4 of the decree, citing that passage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now states calendar days under art. 4 of the decree, quoted as evidence e2 from the operative text (passage p-2243daaf7e88c9c65cd0a3bc); the 'not checked' wording is gone.",
+          "resolutionEvidence": ["e2", "p-2243daaf7e88c9c65cd0a3bc"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] 'door toedoen van de aanbesteder' means caused by the authority; 'through the fault of' adds a culpability element the text does not require.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'through the fault of' with 'caused by (door toedoen van)' in the title and condition.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Title and condition now read 'by order of the contracting authority or caused by it (door toedoen van de aanbesteder)', stating that no fault is required; the negative scenario (suspension caused by the contractor) is kept.",
+          "resolutionEvidence": ["e1", "p-22363f1786abe4bff8dd9257"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580": "673b92efcc6de93ddb9fb0a597ae03745e1e52301ce29551716919eac88d46ae"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: 'door toedoen van' now rendered as 'caused by' (no fault required); thirty days stated as calendar days under art. 4 (new evidence e2). No French text of the decree is archived.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}
