@@ -1,0 +1,669 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-184eb10a-b6c1-4f90-b156-36f00427b159",
+  "sessionId": "chatgpt-p1-007-20261212-0951",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 8,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a982cd672f642b6bc8320c80",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-p1-007-20261212-0951"
+      },
+      "baseCommit": "7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+      "startedAt": "2026-12-12T11:29:05Z",
+      "completedAt": "2026-12-12T11:29:05Z",
+      "sourceSnapshot": [
+        {
+          "sourceId": "eu-reach-regulation-1907-2006",
+          "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+        }
+      ],
+      "assigned": [
+        "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234",
+        "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+        "lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40",
+        "lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234",
+          "inputSha256": "a8ae95a99906488824022c920500a55fb2b8622341229f0612eb5c0479a541a0",
+          "outputSha256": "da7ce5079815c3bfd35acb65c4fa47f9cf45cc990cea1d9581cdf98053753aa2",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "severity": "MINOR",
+              "path": "/conditions",
+              "explanation": "The six-month deadline depends on Article 38 applying, but the structured conditions capture only receipt of registration number. The limitation references the exemption without its operative scope.",
+              "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added structured exception and quantity fields backed by the exact archived Article 38(5) text, with the specific-use threshold and Article 37(4)(c) override. The original trigger remains applicable only where the exception does not apply.",
+              "resolutionEvidence": [
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Article 39(2) is not a new six-month grace period after each change in already reported information; Article 38(3) requires updates without delay.",
+              "proposedCorrection": "Clarify the initial deadline versus prompt updates.",
+              "resolution": "RESOLVED",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Clarified that Article 39(2) is not a renewed grace period for Article 38(3) updates; the original update timing remains without delay.",
+              "resolutionEvidence": [
+                "p-687c240e00982f442c81be8f",
+                "p-f4a2eef3daa1605daeeef493"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-687c240e00982f442c81be8f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4a2eef3daa1605daeeef493",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-e571e655b5e613a0a76d0342",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ab8c8c096a20fac97f8fd66",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "registerLinks": [
+            "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+          ],
+          "unreadSources": [
+            "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+          ],
+          "notes": "Correction only; no independent PASS or readiness claim. Validated by remote request fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739. Prior review is preserved in Git history; its digest no longer attests to this substantive revision."
+        },
+        {
+          "propositionId": "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+          "inputSha256": "b958c245ab2c25d526864dbfe59374a1401196b35374a77052951ad55ea200d8",
+          "outputSha256": "586e72cea0f5e9f6dca576da89ed153f7f92d0063fbe326e8f836c1faec281b5",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Article 38(5) expressly exempts reporting under paragraphs 1–4 for specific uses below one tonne per year except where relying on Article 37(4)(c). This is only signposted, not structured or evidenced, and the omission may overstate reporting duties.",
+              "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added structured exception and quantity fields backed by the exact archived Article 38(5) text, with the specific-use threshold and Article 37(4)(c) override. The original trigger remains applicable only where the exception does not apply.",
+              "resolutionEvidence": [
+                "e4",
+                "e5"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-687c240e00982f442c81be8f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f4a2eef3daa1605daeeef493",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e571e655b5e613a0a76d0342",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-3ab8c8c096a20fac97f8fd66",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "registerLinks": [
+            "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+          ],
+          "unreadSources": [
+            "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+          ],
+          "notes": "Correction only; no independent PASS or readiness claim. Validated by remote request fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739. Prior review is preserved in Git history; its digest no longer attests to this substantive revision."
+        },
+        {
+          "propositionId": "lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40",
+          "inputSha256": "db1dca5ae43f7d20b412eb2c4593d547c360978d137b838517564c21d25115fc",
+          "outputSha256": "d8a8e3f1dd3f129d572118a98afb7ebdf3e0680812e64ff2732183abba92771a",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "The Article 38(3) update obligation is also within Article 38(5). A generic limitation is insufficient to encode the exception and its exception-to-exception.",
+              "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added structured exception and quantity fields backed by the exact archived Article 38(5) text, with the specific-use threshold and Article 37(4)(c) override. The original trigger remains applicable only where the exception does not apply.",
+              "resolutionEvidence": [
+                "e2",
+                "e3"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "TIME",
+              "severity": "MINOR",
+              "path": "/limitations/0",
+              "explanation": "Article 39(2) is not a new six-month grace period after each change in already reported information; Article 38(3) requires updates without delay.",
+              "proposedCorrection": "Clarify the initial deadline versus prompt updates.",
+              "resolution": "RESOLVED",
+              "rootCause": "MISSING_CONTEXT",
+              "resolutionNote": "Clarified that Article 39(2) is not a renewed grace period for Article 38(3) updates; the original update timing remains without delay.",
+              "resolutionEvidence": [
+                "p-687c240e00982f442c81be8f",
+                "p-f4a2eef3daa1605daeeef493"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-687c240e00982f442c81be8f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4a2eef3daa1605daeeef493",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e571e655b5e613a0a76d0342",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ab8c8c096a20fac97f8fd66",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "registerLinks": [
+            "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+          ],
+          "unreadSources": [
+            "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+          ],
+          "notes": "Correction only; no independent PASS or readiness claim. Validated by remote request fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739. Prior review is preserved in Git history; its digest no longer attests to this substantive revision."
+        },
+        {
+          "propositionId": "lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604",
+          "inputSha256": "08d113711a01c39f14946065d07870843002d1058585ca078e556d6c136957ca",
+          "outputSha256": "3d2291e99136833c3ed9d50852ea4d0dd6b213422d6a7a0191c896f736abba25",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "EXCEPTIONS",
+              "severity": "MAJOR",
+              "path": "/exceptions",
+              "explanation": "Article 38(4) classification reporting is expressly subject to Article 38(5), including the exception-to-exception. The empty exceptions field omits this material applicability limit.",
+              "proposedCorrection": "Add exact evidence from p-687c240e00982f442c81be8f and explicitly represent the per-specific-use annual threshold (<1 tonne), including the Article 37(4)(c) override. Preserve the underlying reporting trigger.",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "RESOLVED",
+              "resolutionNote": "Added structured exception and quantity fields backed by the exact archived Article 38(5) text, with the specific-use threshold and Article 37(4)(c) override. The original trigger remains applicable only where the exception does not apply.",
+              "resolutionEvidence": [
+                "e2",
+                "e3"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-687c240e00982f442c81be8f",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f4a2eef3daa1605daeeef493",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-e571e655b5e613a0a76d0342",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-3ab8c8c096a20fac97f8fd66",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "registerLinks": [
+            "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+          ],
+          "unreadSources": [
+            "Full current consolidated English text and complete intervening amendment chain not independently read in this pass."
+          ],
+          "notes": "Correction only; no independent PASS or readiness claim. Validated by remote request fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739. Prior review is preserved in Git history; its digest no longer attests to this substantive revision."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "kind": "EVIDENCE",
+          "command": "Factory validate.propositions fr-19d1a37c-64e9-4b54-b8f4-d28ad7a28739",
+          "result": "PASS",
+          "detail": "All four candidates validated against archived evidence and schema; executor d6d9fa18af05978ecbda3c087d79506221d20627."
+        }
+      ],
+      "notes": "Resolves findings in lp-9546c0d3efac3f7da8de4f35 INITIAL_REVIEW, staged submission fr-a36511fd-37e4-4a2d-b1d6-324ff7cb69bb, and explicitly routed to IMPROVE in fr-759ab369-53a5-4e2e-90e5-2a7c3fd5e173. Findings bundle request could not read staged results from main; read the accepted staged result and prior context directly. No self-review."
+    },
+    "propositions": {
+      "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-287b5fd2-d55a-43a8-9d8e-1f308a5d375d",
+        "kind": "obligation",
+        "title": "REACH Article 38(1) — downstream-user reporting triggers",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e571e655b5e613a0a76d0342",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Alvorens een downstreamgebruiker begint of doorgaat met een bepaald gebruik van een door een actor eerder in de toeleveringsketen overeenkomstig artikel 6 of 18 geregistreerde stof, deelt hij de in lid 2 van dit artikel genoemde informatie aan het Agentschap mee indien hij:"
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e571e655b5e613a0a76d0342",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "overeenkomstig artikel 37, lid 4, een chemischeveiligheidsrapport moet opstellen; of"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-e571e655b5e613a0a76d0342",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een beroep doet op de vrijstelling in artikel 37, lid 4, onder c) of onder f)."
+          },
+          {
+            "id": "e4",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De meldingsplicht van de leden 1 tot en met 4 van dit artikel geldt niet voor stoffen die de downstreamgebruiker als zodanig of in een"
+          },
+          {
+            "id": "e5",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in hoeveelheden van minder dan 1 ton per jaar voor dat specifieke gebruik gebruikt, tenzij de downstreamgebruiker gebruikmaakt van de uitzondering van artikel 37, lid 4, onder c)."
+          }
+        ],
+        "actor": {
+          "text": "Downstream user of a substance registered upstream under Article 6 or 18.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "action": {
+          "text": "Report the information specified in Article 38(2) to ECHA where one of the specified reporting triggers applies.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Chemical safety report required under Article 37(4), or reliance on Article 37(4)(c) or (f) exemption.",
+            "evidenceIds": [
+              "e1",
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Article 38(5): reporting under paragraphs 1–4 is not required for a substance, on its own or in a mixture, used in quantities strictly below one tonne per year for the particular use, unless the downstream user relies on Article 37(4)(c). This exception does not itself create a reporting trigger.",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Less than one tonne of the substance per year for the particular use; exactly one tonne is outside this exemption. Distinguish from the total annual use test in Article 37(4)(c).",
+            "evidenceIds": [
+              "e4",
+              "e5"
+            ]
+          }
+        ],
+        "limitations": [
+          "Article 38(1) initial reporting is subject to Article 38(5) and Article 39(2). The introductory wording is not a standalone deadline; verify when Article 39(2) applies.",
+          "Draft reading of archived Dutch consolidation of 22 June 2026; verify authentic text, amendments, scope, effective period and exceptions independently. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-8c9680c7-e9ca-45f4-996e-83c9990b5b40",
+        "kind": "obligation",
+        "title": "REACH Article 38(3) — update notified information",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien een wijziging optreedt in de overeenkomstig lid 1 gemelde informatie, past de downstreamgebruiker die informatie onverwijld aan."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De meldingsplicht van de leden 1 tot en met 4 van dit artikel geldt niet voor stoffen die de downstreamgebruiker als zodanig of in een"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in hoeveelheden van minder dan 1 ton per jaar voor dat specifieke gebruik gebruikt, tenzij de downstreamgebruiker gebruikmaakt van de uitzondering van artikel 37, lid 4, onder c)."
+          }
+        ],
+        "actor": {
+          "text": "Downstream user who has notified information under Article 38(1).",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Update the notified information when it changes.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Change in information previously notified under Article 38(1).",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Article 38(5): reporting under paragraphs 1–4 is not required for a substance, on its own or in a mixture, used in quantities strictly below one tonne per year for the particular use, unless the downstream user relies on Article 37(4)(c). This exception does not itself create a reporting trigger.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Without delay.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Less than one tonne of the substance per year for the particular use; exactly one tonne is outside this exemption. Distinguish from the total annual use test in Article 37(4)(c).",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "The update duty is without delay when information reported under Article 38(1) changes; the six-month Article 39(2) period is not a new grace period for each change. Article 38(5) applies.",
+          "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-de6d37ee-1aa1-4e5e-8ced-ab50ed21b604",
+        "kind": "obligation",
+        "title": "REACH Article 38(4) — different substance classification",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Indien zijn indeling van een stof afwijkt van die van zijn leverancier, meldt de downstreamgebruiker dat aan het Agentschap."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De meldingsplicht van de leden 1 tot en met 4 van dit artikel geldt niet voor stoffen die de downstreamgebruiker als zodanig of in een"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in hoeveelheden van minder dan 1 ton per jaar voor dat specifieke gebruik gebruikt, tenzij de downstreamgebruiker gebruikmaakt van de uitzondering van artikel 37, lid 4, onder c)."
+          }
+        ],
+        "actor": {
+          "text": "Downstream user whose substance classification differs from its supplier's.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Notify ECHA of the difference.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Classification differs from the supplier's classification.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Article 38(5): reporting under paragraphs 1–4 is not required for a substance, on its own or in a mixture, used in quantities strictly below one tonne per year for the particular use, unless the downstream user relies on Article 37(4)(c). This exception does not itself create a reporting trigger.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [],
+        "quantities": [
+          {
+            "text": "Less than one tonne of the substance per year for the particular use; exactly one tonne is outside this exemption. Distinguish from the total annual use test in Article 37(4)(c).",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "The reporting obligation concerns formal classification, not workplace observations. ECHA guidance addresses differences from all suppliers; do not treat guidance as an amendment to the binding text. Article 38(5) and Article 39(2) apply where relevant.",
+          "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      },
+      "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-08079669-03da-4a1f-9aa8-5a1bfbeb5234",
+        "kind": "deadline",
+        "title": "REACH Article 39(2) — downstream-user Article 38 deadline",
+        "jurisdiction": "EU",
+        "regulatoryIds": [
+          "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-f4a2eef3daa1605daeeef493",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Binnen zes maanden na ontvangst van een registratienummer dat hun door hun leveranciers in een veiligheidsinformatieblad wordt meegedeeld, moeten de downstreamgebruikers aan de voorschriften van artikel 38 voldoen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De meldingsplicht van de leden 1 tot en met 4 van dit artikel geldt niet voor stoffen die de downstreamgebruiker als zodanig of in een"
+          },
+          {
+            "id": "e3",
+            "sourceId": "eu-reach-regulation-1907-2006",
+            "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093",
+            "passageId": "p-687c240e00982f442c81be8f",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "in hoeveelheden van minder dan 1 ton per jaar voor dat specifieke gebruik gebruikt, tenzij de downstreamgebruiker gebruikmaakt van de uitzondering van artikel 37, lid 4, onder c)."
+          }
+        ],
+        "actor": {
+          "text": "Downstream user receiving a registration number via a supplier safety data sheet.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "action": {
+          "text": "Comply with Article 38 reporting requirements where applicable.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "Receipt of registration number communicated in the supplier safety data sheet.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "exceptions": [
+          {
+            "text": "Article 38(5): reporting under paragraphs 1–4 is not required for a substance, on its own or in a mixture, used in quantities strictly below one tonne per year for the particular use, unless the downstream user relies on Article 37(4)(c). This exception does not itself create a reporting trigger.",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "timing": [
+          {
+            "text": "Within six months of receipt.",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "quantities": [
+          {
+            "text": "Less than one tonne of the substance per year for the particular use; exactly one tonne is outside this exemption. Distinguish from the total annual use test in Article 37(4)(c).",
+            "evidenceIds": [
+              "e2",
+              "e3"
+            ]
+          }
+        ],
+        "limitations": [
+          "The six-month period after receipt of the registration number applies only to obligations triggered under Article 38; it does not restart for later changes to previously reported information (Article 38(3)).",
+          "Draft reading of the archived Dutch consolidation of 22 June 2026. Verify authentic publication, amendments, effective period, scope and exceptions independently. Empty arrays do not establish absence of conditions or exceptions. No executable rule."
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "7a6241cdaf13a2ad01d65254ddb75924d60009f4",
+  "createdAt": "2026-12-12T11:29:05Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
