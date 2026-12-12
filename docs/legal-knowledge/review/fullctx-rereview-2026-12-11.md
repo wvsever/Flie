@@ -2,7 +2,7 @@
 
 [Back to review index](README.md) · [Second spot-check](passed-spot-check-2-2026-12-11.md) · [Legal context bundle (ADR 0059)](../../adr/0059-legal-context-bundle.md)
 
-Status: complete on 12 December 2026, one PR per wave (seven waves). The two spot-checks of already-passed records found that about 3% to 8% of factory-ready P0 records still had a MAJOR error, almost always because another provision of the same or a linked instrument changes the rule. This re-review gives every factory-ready P0 record of the PC 124 and withholding registers that the spot-checks did not cover (738 records in 82 packages of up to 10, grouped by register and primary source) two more blind Opus FINAL_REVIEW sessions. Each reviewer gets the standard bundle plus the full legal context of `scripts/legal-context.py --proposition <id> --budget 40000` for every record, and is told what the spot-checks found. Every MAJOR is corrected by an Opus improver in its own git worktree and re-reviewed by two blind Opus sessions with the same context. Runs are logged with variant `full-context` in [runs/lr5-fullctx-2026-12-11.jsonl](runs/lr5-fullctx-2026-12-11.jsonl).
+Status: PC 124 and withholding complete on 12 December 2026 (seven waves); the other factory-ready P0 records in progress, one PR per wave. The two spot-checks of already-passed records found that about 3% to 8% of factory-ready P0 records still had a MAJOR error, almost always because another provision of the same or a linked instrument changes the rule. This re-review gives every factory-ready P0 record of the PC 124 and withholding registers that the spot-checks did not cover (738 records in 82 packages of up to 10, grouped by register and primary source) two more blind Opus FINAL_REVIEW sessions. Each reviewer gets the standard bundle plus the full legal context of `scripts/legal-context.py --proposition <id> --budget 40000` for every record, and is told what the spot-checks found. Every MAJOR is corrected by an Opus improver in its own git worktree and re-reviewed by two blind Opus sessions with the same context. Runs are logged with variant `full-context` in [runs/lr5-fullctx-2026-12-11.jsonl](runs/lr5-fullctx-2026-12-11.jsonl).
 
 ## Results by wave
 
@@ -119,3 +119,24 @@ Eight of the thirteen miss another provision of the same or a linked instrument;
 ## Conclusion
 
 The full-context re-review covered all 738 factory-ready PC 124 and withholding P0 records in 82 packages. 56 (7.6%, 95% Wilson interval 5.9% to 9.7%) had at least one MAJOR error that the earlier two-reviewer gate missed, a rate close to the upper end of the two spot-checks' estimate. Most defects are another provision of the same or a linked instrument that changes the rule, which the full-context bundle puts in front of the reviewer. All 56 records were corrected and passed two blind Opus re-reviews.
+
+## Other factory-ready P0 records
+
+From 12 December 2026 the same method covers the 503 other factory-ready P0 records that no full-context review had seen (records already reviewed with the bundle in the backlog waves are left out), in 51 packages of up to 10 records.
+
+| Wave | Packages | Records | Records with a MAJOR | Raised by both reviewers | After correction |
+|---|---:|---:|---:|---:|---|
+| 8 | 10 (accidents at work, PC 124 deposit notices, RSVZ withholding, presence-registration bill and decrees, recovery circulars, cleaning presence registration, temporary unemployment, Check in and out at work) | 100 | 5 (5.0%) | 0 | all 5 pass two blind re-reviews; 100 of 100 factory-ready |
+
+### Wave 8 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-2165a54e (small-works exemption from the declaration of works, bill) | EXCEPTIONS | Excluded every work needing a Welfare Act prior notice from the small-works limits; art. 30bis § 9 excludes only the § 1, 1°, b) works | Exception narrowed |
+| lk-121ae916 (180-hour overtime ceiling with registration, circulars) | CURRENCY | Presented the construction ceiling and the 50-hour combination as current; the Act of 15 July 2026, arts. 48 and 49, replaces them for overtime worked from 1 January 2026 | Marked historical (2021–2025), linked to the 2026 rule |
+| lk-c864e5b5 (registration means from 2027, RSZ guidance) | EXCEPTIONS | Stated the employer's duty to provide a registration means without the art. 31sexies, § 2 derogation for the online application | Exception added, title and action qualified |
+| lk-5cc8baa7 (technical disruption notice) | TIME | Gave the monthly notice as due "immediately"; art. 1 of the royal decree of 14 November 2011 sets the day after the seven paid days | Timing from the royal decree |
+| lk-c158fddb (bad-weather suspension) | CONDITIONS | Missed art. 51bis: no suspension before all compensatory rest days are granted | Condition and links added |
+
+All five miss another provision of the same or a linked instrument. The rate is lower than for PC 124 and withholding, as expected for records many of which already state their limits.
+
