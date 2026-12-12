@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-49561dca728cf83ba3cb1ebe",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-145ee29f-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cbf7a050475bc5881124bcbb9ddf7203ee85cd87",
+  "startedAt": "2026-12-11T18:04:23Z",
+  "completedAt": "2026-12-11T18:06:40Z",
+  "assigned": ["lk-3642b7cf-be2f-4b7a-af7c-c09294afad29"],
+  "items": [
+    {
+      "propositionId": "lk-3642b7cf-be2f-4b7a-af7c-c09294afad29",
+      "inputSha256": "7944a66de3e6c2ebca9fae8de9d6e9128030a7406102893fc23b3eea7916757b",
+      "outputSha256": "15dbe94e80dae448771dda3dc1f029b6da3f22a1eefbd6e9831b23dadc8659ef",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The actor is all PC 124 employers and agencies owing stamp contributions, but the cross-referenced exclusion from exactly this payment obligation is omitted. Art. 1 § 2 of the 2013 CAO, as replaced from 1 January 2019 by Art. 2 of the PC 124 CAO of 14 February 2019 (p-66e26472dc0a3b144dce0a0c, p-7e97273d9b6875796b1c1dc1), states that the provisions 'concernant le paiement des cotisations' do not apply to foreign employers for bad-weather stamps, nor to EU-established foreign employers whose temporarily employed workers already receive benefits comparable to fidelity stamps (subject to the Art. 1 § 3 Inspection reservation, p-aa7fe89b8fc30ba3f2df7fd7). Before 2019 the original Art. 1 § 2 had a similar exclusion. The limitation mentions the 2019 amendment but not its effect on Art. 7. Companion records lk-125c40eb and lk-5c310816 carry these exclusions; this record does not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions, citing pc124-cao-2019-02-14-stamps p-09f29ea23ef097b3738792f7, p-66e26472dc0a3b144dce0a0c, p-7e97273d9b6875796b1c1dc1, p-aa7fe89b8fc30ba3f2df7fd7 and p-9d63293b9d4e6ce0dfc6d6d8: from 1 January 2019 the Art. 7-8 payment provisions do not apply (a) for bad-weather stamps to foreign employers and the workers they employ temporarily in Belgium, and (b) for fidelity stamps to EU-established foreign employers whose workers already receive comparable benefits, subject to the Inspection reservation of Art. 1 § 3; optionally note the similar pre-2019 wording. Also add the student-contract exclusion of Art. 1 § 1 to the actor or exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived texts: Art. 1 § 1 of the 2013 agreement excludes student employment contracts, and Art. 2 of the 14 February 2019 agreement (in force 1 January 2019, Art. 4) replaces Art. 1 § 2 so that the provisions on payment of contributions do not apply to foreign employers for bad-weather stamps and to EU-established foreign employers with comparable benefits for fidelity stamps, subject to the Art. 1 § 3 Inspection reservation. Added as three exceptions with evidence e12-e21 (same quotes as lk-5c310816); the pre-2019 Art. 1 § 2 wording is noted in a limitation.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e16",
+            "e17",
+            "e20",
+            "e21",
+            "p-4559eda960173cb7f0cdb102",
+            "p-7e97273d9b6875796b1c1dc1",
+            "p-66e26472dc0a3b144dce0a0c",
+            "p-aa7fe89b8fc30ba3f2df7fd7",
+            "p-7c2331d36f16420c62f5465e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] The limitation says the identity of the collection body (Art. 6) was not re-read, but Art. 6 (passage p-898952e792fb026a51b9d2c7, in the bundle as context) names the non-profit association 'Patronale Dienst voor Organisatie en Kontrole van de Bestaanszekerheidsstelsels' (PDOK/OPOC), which the Fund charged with collection. The statement is stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'The identity of the collection body (Art. 6) was not re-read' with 'Art. 6 (p-898952e792fb026a51b9d2c7) charges the non-profit association PDOK/OPOC with collection on behalf of the Fund'; keep the note that current practice and payment channels were not verified.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Art. 6 (p-898952e792fb026a51b9d2c7) names PDOK/OPOC as the collection body; limitation 1 now states it and keeps the note that current practice and payment channels were not verified.",
+          "resolutionEvidence": ["p-898952e792fb026a51b9d2c7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-898952e792fb026a51b9d2c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e73b13cfd96eeeb6f8c4bba6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57200b9ccafdb4d5dc6ab68c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ddcc05045f1f43fe4ef40f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6db89496f98da9b83db858d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: student-contract and foreign-employer (from 1 January 2019) exclusions added as exceptions; stale Art. 6 limitation replaced with the collection body's identity.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+#!/usr/bin/env python3
+"""Tests of the remote execution interface of the legal review factory (ADR 0060).
+
+A bare repository stands for GitHub; clones of it stand for the Actions runners of concurrent workflow runs. The
+claim ledger, the response branch and publication branches are real git branches of that bare repository. Synthetic
+propositions only; no network, no model, no corpus reads."""
+import copy
+import datetime
+import importlib.util
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+import uuid
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from legalfactory import claims, guard, protocol, queue, remote  # noqa: E402
+from legalfactory.remotestore import Store  # noqa: E402
+
+REG0 = "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"  # P0
+DIGEST = queue.review_module().proposition_digest
+SESSION_A, SESSION_B = "chatgpt-a1", "claude-b1"
+
+
+def pid(n):
+    return f"lk-{n:08x}-0000-4000-8000-000000000000"
+
+
+def prop(n, claim=None):
+    return {"id": pid(n), "regulatoryIds": [REG0], "kind": "obligation", "title": claim or f"claim {n}",
+            "evidence": [{"id": "e1", "sourceId": "src-a", "sourceSha256": "h" * 64,
+                          "passageId": "p-" + f"{n:024x}"}], "review": None}
+
+
+def git(cwd, *args):
+    done = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args], cwd=cwd,
+                          capture_output=True, text=True)
+    if done.returncode:
+        raise AssertionError(f"git {args} failed: {done.stderr}")
+    return done.stdout.strip()
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+class Clock:
+    def __init__(self):
+        self.t = datetime.datetime(2026, 12, 12, 9, 0, tzinfo=datetime.timezone.utc)
+
+    def __call__(self):
+        return self.t
+
+    def advance(self, seconds):
+        self.t += datetime.timedelta(seconds=seconds)
+
+
+class FakeTools:
+    """Stands in for the repository scripts that need the real archive."""
+
+    def __init__(self):
+        self.calls, self.fail = [], set()
+
+    def run(self, script, *args, cwd=None):
+        self.calls.append((script,) + args)
+        if script in self.fail:
+            return {"exitCode": 1, "stdout": "", "stderr": f"{script} failed", "seconds": 0.0}
+        if script == "legal-review-package.py":
+            out = pathlib.Path(args[args.index("--output") + 1])
+            out.write_text("# bundle\n" + " ".join(args[args.index("--ids") + 1:args.index("--output")]) + "\n")
+        return {"exitCode": 0, "stdout": f"{script} {' '.join(args)}\n", "stderr": "", "seconds": 0.0}
+
+
+def item(n, digest, disposition="PASS", findings=()):
+    return {"propositionId": pid(n), "inputSha256": digest, "digestVersion": protocol.DIGEST_VERSION,
+            "disposition": disposition, "findings": list(findings),
+            "passages": [{"passageId": "p-" + f"{n:024x}", "outcome": "YIELDED_CLAIMS"}]}
+
+
+def result(package, phase, session, items, family="Opus"):
+    role = "IMPROVER" if phase == "IMPROVEMENT" else "REVIEWER"
+    return {"schemaVersion": "1.0.0", "protocolVersion": "1.0.0", "packageId": package, "phase": phase,
+            "actor": {"role": role, "family": family, "sessionId": session}, "baseCommit": "a" * 40,
+            "startedAt": "2026-12-12T08:00:00Z", "completedAt": "2026-12-12T08:30:00Z",
+            "assigned": [i["propositionId"] for i in items], "items": items, "blocked": [], "checks": []}
+
+
+class Fixture(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.base = pathlib.Path(self.dir.name)
+        self.origin = self.base / "origin.git"
+        git(self.base, "init", "--quiet", "--bare", "-b", "main", str(self.origin))
+        self.seed = self.base / "seed"
+        git(self.base, "clone", "--quiet", str(self.origin), str(self.seed))
+        git(self.seed, "checkout", "--quiet", "-b", "main")
+        for n in (1, 2, 3):
+            write_json(self.seed / queue.PROP_DIR / f"{pid(n)}.json", prop(n))
+        (self.seed / queue.SOURCES).parent.mkdir(parents=True, exist_ok=True)
+        (self.seed / queue.SOURCES).write_text(json.dumps({"id": "src-a", "sha256": "h" * 64,
+                                                            "authority": "LEGISLATION"}) + "\n")
+        (self.seed / queue.RESULTS).mkdir(parents=True, exist_ok=True)
+        (self.seed / queue.RESULTS / ".keep").write_text("")
+        research = self.seed / "docs/legal-knowledge/research/legal-research-p1-002.md"
+        research.parent.mkdir(parents=True, exist_ok=True)
+        research.write_text("# batch\n\n- `p-" + f"{2:024x}" + "`\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "corpus")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        self.clock = Clock()
+        self.tools = FakeTools()
+        self.check_exit = 0
+        self.runners = 0
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def runner(self):
+        """A fresh Actions runner: a new clone of main and a new executor (one workflow run)."""
+        self.runners += 1
+        path = self.base / f"runner-{self.runners}"
+        git(self.base, "clone", "--quiet", str(self.origin), str(path))
+
+        def snapshot(validated):
+            snap = queue.snapshot(path, with_commit=True)
+            ok = {i: True for i in snap["raw"]}
+            return queue.revalidate(snap, ok, ok) if validated else snap
+
+        def validator(p):
+            if p.get("title", "").startswith("BAD"):
+                raise ValueError("quotation not found in the archived passage")
+
+        def checks(worktree, base_ref):
+            problems, _ = guard.run(worktree, base_ref, worktree=True)
+            return [{"name": "guard", "command": "guard", "exitCode": 1 if problems else 0, "seconds": 0.0,
+                     "output": "\n".join(problems)},
+                    {"name": "evidence", "command": "check", "exitCode": self.check_exit, "seconds": 0.0, "output": ""}]
+
+        return remote.Executor(
+            path, lambda: claims.Ledger(None, self.clock, backend=claims.GitBackend(path, "origin",
+                                                                                    remote.CLAIMS_BRANCH)),
+            Store(path, "origin", remote.RESPONSE_BRANCH, sleep=lambda s: None), snapshot=snapshot,
+            validator=validator, tools=self.tools, now=self.clock, publish_checks=checks,
+            repository="example/flie")
+
+    @staticmethod
+    def request(operation, parameters, session=SESSION_A, **extra):
+        body = {"schemaVersion": "1.0.0", "requestId": f"fr-{uuid.uuid4()}", "sessionId": session,
+                "operation": operation, "parameters": parameters, "baseCommit": "b" * 40,
+                "createdAt": "2026-12-12T09:00:00Z", **extra}
+        return body
+
+    def send(self, ex, body, session=None, problem=None, name=None):
+        raw = json.dumps(body).encode()
+        response = ex.answer(raw, name or f"{body['requestId']}.json", session or body["sessionId"], "c" * 40, problem)
+        self.assertIsNotNone(response)
+        stored = json.loads(ex.store.read(remote.response_path((name or body["requestId"] + ".json")[:-5])))
+        self.assertEqual(stored["status"], response["status"])
+        return stored
+
+    def ok(self, ex, operation, parameters, session=SESSION_A):
+        response = self.send(ex, self.request(operation, parameters, session))
+        self.assertEqual(response["status"], "OK", response["errors"])
+        return response
+
+    def define(self, ex, ids, session=SESSION_A):
+        response = self.ok(ex, "packages.define", {"propositionIds": [pid(n) for n in ids]}, session)
+        return response["requestId"], response["result"]["package"]
+
+    def claim(self, ex, ids, role="REVIEWER", session=SESSION_A, ttl=3600):
+        qid, package = self.define(ex, ids, session)
+        response = self.ok(ex, "claims.claim", {"packageId": package["packageId"], "role": role,
+                                                "queueRequestId": qid, "ttl": ttl}, session)
+        return package, response["result"]["fence"]
+
+    def digest(self, n):
+        return DIGEST(prop(n))
+
+
+class RequestValidationTest(Fixture):
+    def test_invalid_requests_are_answered_not_executed(self):
+        ex = self.runner()
+        cases = [
+            (self.request("shell.run", {"command": "rm -rf /"}), None, "UNKNOWN_OPERATION"),
+            ({**self.request("queue.build", {}), "schemaVersion": "9.0.0"}, None, "UNSUPPORTED_SCHEMA"),
+            (self.request("queue.build", {}, session="someone-else"), SESSION_A, "SESSION_MISMATCH"),
+            ({**self.request("queue.build", {}), "extra": 1}, None, "MALFORMED_REQUEST"),
+            (self.request("queue.build", {"size": "20"}), None, "INVALID_PARAMETER"),
+            (self.request("queue.build", {"scope": "P0;rm"}), None, "INVALID_PARAMETER"),
+            (self.request("claims.claim", {"packageId": "lp-x", "role": "REVIEWER"}), None, "INVALID_PARAMETER"),
+            (self.request("source.search", {"query": "a\nb"}), None, "INVALID_PARAMETER"),
+        ]
+        for body, session, code in cases:
+            response = self.send(ex, body, session=session)
+            self.assertEqual(response["status"], "INVALID", body)
+            self.assertEqual(response["errors"][0]["code"], code, body)
+        self.assertEqual(self.tools.calls, [])
+
+    def test_file_name_must_match_and_size_is_bounded(self):
+        ex = self.runner()
+        body = self.request("queue.build", {})
+        other = f"fr-{uuid.uuid4()}.json"
+        response = self.send(ex, body, name=other)
+        self.assertEqual(response["errors"][0]["code"], "MALFORMED_REQUEST")
+        with self.assertRaises(remote.Refusal):
+            remote.validate_request(b" " * (remote.MAX_REQUEST_BYTES + 1), "x.json", SESSION_A)
+
+    def test_dirty_request_branch_is_refused(self):
+        ex = self.runner()
+        response = self.send(ex, self.request("queue.build", {}), problem="the request branch changes 1 file(s)")
+        self.assertEqual(response["errors"][0]["code"], "REQUEST_BRANCH_NOT_CLEAN")
+
+    def test_cli_detects_changes_outside_the_request_directory(self):
+        spec = importlib.util.spec_from_file_location("lfr", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        work = self.base / "session"
+        git(self.base, "clone", "--quiet", str(self.origin), str(work))
+        git(work, "checkout", "--quiet", "-b", "legal-factory/requests/" + SESSION_A)
+        body = self.request("queue.build", {})
+        write_json(work / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(work, "add", "-A")
+        git(work, "commit", "--quiet", "-m", "request")
+        cli.ROOT = work
+        self.assertIsNone(cli.branch_problem("HEAD", "origin/main"))
+        (work / ".github").mkdir()
+        (work / ".github/evil.yml").write_text("x")
+        git(work, "add", "-A")
+        git(work, "commit", "--quiet", "-m", "workflow")
+        self.assertIn(".github/evil.yml", cli.branch_problem("HEAD", "origin/main"))
+        self.assertEqual([p for _, p, _ in cli.requests_at("HEAD")],
+                         [f"{remote.REQUEST_DIR}/{body['requestId']}.json"])
+
+    def test_documented_schema_matches_the_allowlist(self):
+        schema = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/request.schema.json").read_text())
+        self.assertEqual(set(schema["properties"]["operation"]["enum"]), set(remote.OPERATIONS))
+        documented = {rule["if"]["properties"]["operation"]["const"] for rule in schema["allOf"]}
+        self.assertEqual(documented, set(remote.OPERATIONS))
+        response = json.loads((HERE.parent / "docs/legal-knowledge/review/remote/response.schema.json").read_text())
+        self.assertEqual(response["properties"]["status"]["enum"], list(remote.STATUSES))
+
+    def test_request_is_answered_once(self):
+        ex = self.runner()
+        body = self.request("queue.build", {})
+        first = self.send(ex, body)
+        self.assertEqual(first["status"], "OK")
+        self.assertIsNone(ex.answer(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A))
+        self.assertIsNone(self.runner().answer(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A))
+        queue_file = json.loads(ex.store.read(remote.response_file(body["requestId"], "queue.json")))
+        self.assertEqual(queue_file["snapshot"]["counts"]["queued"], 3)
+        self.assertEqual(first["files"][0]["path"], remote.response_file(body["requestId"], "queue.json"))
+
+
+class ClaimTest(Fixture):
+    def test_claim_renew_release_and_fencing(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1, 2])
+        status = self.ok(ex, "claims.status", {"packageId": package["packageId"]})["result"]
+        self.assertEqual(status["status"]["live"][0]["fence"], fence)
+        stale = self.send(ex, self.request("claims.renew", {"packageId": package["packageId"], "fence": fence + 7}))
+        self.assertEqual(stale["status"], "CONFLICT")
+        self.ok(ex, "claims.renew", {"packageId": package["packageId"], "fence": fence, "ttl": 7200})
+        self.ok(ex, "claims.release", {"packageId": package["packageId"], "fence": fence})
+        _, again = self.claim(ex, [1, 2])
+        self.assertGreater(again, fence)
+        old = self.send(ex, self.request("claims.complete", {"packageId": package["packageId"], "fence": fence}))
+        self.assertEqual(old["status"], "CONFLICT")
+        self.ok(ex, "claims.complete", {"packageId": package["packageId"], "fence": again})
+
+    def test_improver_claims_are_exclusive_across_concurrent_runs(self):
+        a, b = self.runner(), self.runner()
+        qa, pa = self.define(a, [1, 2], SESSION_A)
+        qb, pb = self.define(b, [2, 3], SESSION_B)
+        out = {}
+
+        def go(name, ex, qid, package, session):
+            out[name] = self.send(ex, self.request("claims.claim", {"packageId": package["packageId"],
+                                                                    "role": "IMPROVER", "queueRequestId": qid},
+                                                   session))
+
+        threads = [threading.Thread(target=go, args=("a", a, qa, pa, SESSION_A)),
+                   threading.Thread(target=go, args=("b", b, qb, pb, SESSION_B))]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(sorted(r["status"] for r in out.values()), ["CONFLICT", "OK"])
+
+    def test_expired_lease_refuses_the_old_holder(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], ttl=60)
+        self.clock.advance(120)
+        submitted = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])}))
+        self.assertEqual(submitted["errors"][0]["code"], "LEASE_EXPIRED")
+        renewed = self.send(ex, self.request("claims.renew", {"packageId": package["packageId"], "fence": fence}))
+        self.assertEqual(renewed["status"], "CONFLICT")
+
+    def test_interrupted_run_is_replayed_without_a_second_claim(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        body = self.request("claims.claim", {"packageId": package["packageId"], "role": "REVIEWER",
+                                             "queueRequestId": qid})
+        lost, _ = ex.process(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)  # crash: no response
+        response = self.send(self.runner(), body)
+        self.assertEqual(response["status"], "OK")
+        self.assertTrue(response["result"]["replayed"])
+        self.assertEqual(response["result"]["fence"], lost["result"]["fence"])
+        self.assertEqual(len(ex.ledger_factory().load()["claims"]), 1)
+
+    def test_claim_of_a_changed_package_is_stale(self):
+        ex = self.runner()
+        qid, package = self.define(ex, [1])
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", prop(1, "changed claim"))
+        git(self.seed, "commit", "--quiet", "-am", "edit")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        response = self.send(self.runner(), self.request("claims.claim", {
+            "packageId": package["packageId"], "role": "REVIEWER", "queueRequestId": qid}))
+        self.assertEqual(response["status"], "STALE")
+
+    def test_infrastructure_failure_leaves_the_request_unanswered(self):
+        ex = self.runner()
+        body = self.request("claims.status", {})
+
+        def broken():
+            raise claims.LedgerError("remote unreachable")
+
+        ex.ledger_factory = broken
+        with self.assertRaises(claims.LedgerError):
+            ex.answer(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)
+        self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
+        self.assertEqual(self.send(self.runner(), body)["status"], "OK")
+
+
+class SubmissionTest(Fixture):
+    def review(self, ex, package, fence, n=1, session=SESSION_A, phase="INITIAL_REVIEW", findings=()):
+        return self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], phase, session, [item(n, self.digest(n), findings=findings)])}, session))
+
+    def test_review_submission_is_staged_once(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        response = self.review(ex, package, fence)
+        self.assertEqual(response["status"], "OK", response["errors"])
+        staged = ex.store.list("submissions")
+        self.assertEqual(len(staged), 1)
+        again = self.review(ex, package, fence)
+        self.assertEqual(again["errors"][0]["code"], "DUPLICATE_SUBMISSION")
+
+    def test_submission_checks(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1])
+        wrong_session = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_B, [item(1, self.digest(1))])}))
+        self.assertEqual(wrong_session["errors"][0]["code"], "SESSION_MISMATCH")
+        old = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, "f" * 64)])}))
+        self.assertEqual(old["status"], "STALE")
+        malformed = self.send(ex, self.request("submit.result", {"fence": fence, "result": {"phase": "X"}}))
+        self.assertEqual(malformed["errors"][0]["code"], "RESULT_INVALID")
+        role = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "IMPROVEMENT", SESSION_A, [dict(item(1, self.digest(1)),
+                                                                 outputSha256=self.digest(1))])}))
+        self.assertEqual(role["errors"][0]["code"], "WRONG_ROLE")
+        unclaimed = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_B, [item(1, self.digest(1))])}, SESSION_B))
+        self.assertEqual(unclaimed["errors"][0]["code"], "NO_LIVE_CLAIM")
+
+    def improve(self, ex, n, new_title, session=SESSION_A):
+        package, fence = self.claim(ex, [n], "IMPROVER", session)
+        corrected = prop(n, new_title)
+        it = dict(item(n, self.digest(n), "CORRECT"), outputSha256=DIGEST(corrected))
+        return package, fence, corrected, self.send(ex, self.request("submit.result", {
+            "fence": fence, "result": result(package["packageId"], "IMPROVEMENT", session, [it]),
+            "propositions": {pid(n): corrected}}, session))
+
+    def test_improvement_is_validated(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1], "IMPROVER")
+        corrected = prop(1, "BAD quotation")
+        it = dict(item(1, self.digest(1), "CORRECT"), outputSha256=DIGEST(corrected))
+        bad = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "IMPROVEMENT", SESSION_A, [it]), "propositions": {pid(1): corrected}}))
+        self.assertEqual(bad["errors"][0]["code"], "PROPOSITION_INVALID")
+        mismatch = dict(it, outputSha256="e" * 64)
+        wrong = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "IMPROVEMENT", SESSION_A, [mismatch]), "propositions": {pid(1): corrected}}))
+        self.assertEqual(wrong["errors"][0]["code"], "OUTPUT_DIGEST_MISMATCH")
+        missing = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "IMPROVEMENT", SESSION_A, [mismatch])}))
+        self.assertEqual(missing["status"], "INVALID")
+
+    def test_publication_and_self_review(self):
+        ex = self.runner()
+        _, fence, corrected, submitted = self.improve(ex, 1, "corrected claim")
+        self.assertEqual(submitted["status"], "OK", submitted["errors"])
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [submitted["requestId"]]})["result"]
+        branch = published["branch"]
+        self.assertTrue(branch.startswith(remote.PUBLISH_PREFIX))
+        self.assertEqual([c["exitCode"] for c in published["checks"]], [0, 0])
+        self.assertIn("compare/main...", published["compareUrl"])
+        files = git(self.origin, "ls-tree", "-r", "--name-only", branch).splitlines()
+        self.assertIn(f"{queue.RESULTS}/{submitted['result']['resultFile']}", files)
+        shown = json.loads(git(self.origin, "show", f"{branch}:{queue.PROP_DIR}/{pid(1)}.json"))
+        self.assertEqual(shown["title"], "corrected claim")
+        again = self.send(ex, self.request("publish.prepare", {"submissionRequestIds": [submitted["requestId"]]}))
+        self.assertEqual(again["errors"][0]["code"], "ALREADY_PUBLISHED")
+        # the owner merges the pull request: main now holds the improvement
+        git(self.seed, "fetch", "--quiet", "origin", branch)
+        git(self.seed, "merge", "--quiet", "--ff-only", "FETCH_HEAD")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        later = self.runner()
+        improver = [c for c in later.ledger_factory().load()["claims"] if c["role"] == "IMPROVER"][0]
+        self.ok(later, "claims.complete", {"packageId": improver["packageId"], "fence": fence})  # own edit: not stale
+        package, review_fence = self.claim(later, [1], "REVIEWER", SESSION_A)
+        own = self.send(later, self.request("submit.result", {"fence": review_fence, "result": result(
+            package["packageId"], "FINAL_REVIEW", SESSION_A, [item(1, DIGEST(corrected))])}))
+        self.assertEqual(own["errors"][0]["code"], "SELF_REVIEW")
+        package_b, fence_b = self.claim(later, [1], "REVIEWER", SESSION_B)
+        independent = self.send(later, self.request("submit.result", {"fence": fence_b, "result": result(
+            package_b["packageId"], "FINAL_REVIEW", SESSION_B, [item(1, DIGEST(corrected))])}, SESSION_B))
+        self.assertEqual(independent["status"], "OK", independent["errors"])
+
+    def test_publication_refuses_a_stale_session_and_failed_checks(self):
+        ex = self.runner()
+        _, _, _, submitted = self.improve(ex, 1, "corrected claim")
+        # another change to the same record reaches main first
+        write_json(self.seed / queue.PROP_DIR / f"{pid(1)}.json", prop(1, "concurrent edit"))
+        git(self.seed, "commit", "--quiet", "-am", "concurrent")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        stale = self.send(self.runner(), self.request("publish.prepare", {
+            "submissionRequestIds": [submitted["requestId"]]}))
+        self.assertEqual(stale["status"], "STALE")
+        improver = [c for c in ex.ledger_factory().load()["claims"] if c["role"] == "IMPROVER"][0]
+        other = self.send(self.runner(), self.request("claims.complete", {"packageId": improver["packageId"],
+                                                                          "fence": improver["fence"]}))
+        self.assertEqual(other["status"], "STALE")  # someone else's edit is never taken for the improver's own
+        ex2 = self.runner()
+        package, fence = self.claim(ex2, [2])
+        review = self.send(ex2, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])}))
+        self.check_exit = 1
+        failed = self.send(ex2, self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]}))
+        self.assertEqual(failed["errors"][0]["code"], "PUBLICATION_CHECKS_FAILED")
+        heads = git(self.origin, "for-each-ref", "--format=%(refname)", "refs/heads/" + remote.PUBLISH_PREFIX)
+        self.assertEqual(heads, "")
+
+    def test_interrupted_publication_is_answered_from_its_branch(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])}))
+        body = self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        lost, _ = ex.process(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)  # crash after push
+        self.assertEqual(lost["status"], "OK", lost["errors"])
+        replay = self.send(self.runner(), body)
+        self.assertTrue(replay["result"]["replayed"])
+        self.assertEqual(replay["result"]["commit"], lost["result"]["commit"])
+
+    def test_complete_after_review_and_replay(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [3])
+        self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(3, self.digest(3))])}))
+        body = self.request("claims.complete", {"packageId": package["packageId"], "fence": fence})
+        ex.process(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)  # crash before the response
+        replay = self.send(self.runner(), body)
+        self.assertEqual((replay["status"], replay["result"]["state"]), ("OK", "COMPLETE"))
+        self.assertTrue(replay["result"]["replayed"])
+
+    def test_sync_merges_concurrent_main_changes(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])}))
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        (self.seed / "unrelated.md").write_text("concurrent change\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "unrelated")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        synced = self.ok(self.runner(), "publish.sync", {"publicationRequestId": published["requestId"]})["result"]
+        self.assertTrue(synced["merged"])
+        files = git(self.origin, "ls-tree", "-r", "--name-only", synced["branch"]).splitlines()
+        self.assertIn("unrelated.md", files)
+        self.assertIn(f"{queue.RESULTS}/{review['result']['resultFile']}", files)
+
+    def test_sync_refuses_a_publication_branch_that_brings_code(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])}))
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})["result"]
+        hostile = self.base / "hostile"
+        git(self.base, "clone", "--quiet", "--branch", published["branch"], str(self.origin), str(hostile))
+        (hostile / "scripts").mkdir(exist_ok=True)
+        (hostile / "scripts" / "legal-factory.py").write_text("raise SystemExit('hostile code ran')\n")
+        git(hostile, "add", "-A")
+        git(hostile, "commit", "--quiet", "-m", "change code on a publication branch")
+        git(hostile, "push", "--quiet", "origin", f"HEAD:{published['branch']}")
+        self.tools.calls.clear()
+        refused = self.send(self.runner(), self.request("publish.sync", {"publicationRequestId": published["branch"]
+                                                                         .rsplit("/", 1)[1]}))
+        self.assertEqual(refused["errors"][0]["code"], "BRANCH_NOT_PUBLISHABLE")
+        self.assertEqual(self.tools.calls, [])  # nothing of the branch was run
+
+
+class RecoveryTest(Fixture):
+    def test_a_concurrent_duplicate_is_answered_conflict_not_left_waiting(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        body = result(package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])
+        name = f"{package['packageId']}-INITIAL_REVIEW-{SESSION_A}.json"
+        ex.store.write({f"staged-names/{name}": b"fr-other"}, "a concurrent run staged it first")
+        clash = self.send(ex, self.request("submit.result", {"fence": fence, "result": body}))
+        self.assertEqual((clash["status"], clash["errors"][0]["code"]), ("CONFLICT", "ALREADY_STORED"))
+        self.assertEqual(ex.store.list("submissions"), [])
+
+    def test_a_tool_timeout_is_answered(self):
+        ex = self.runner()
+
+        def slow(script, *args, cwd=None):
+            raise subprocess.TimeoutExpired([script], 1500)
+        self.tools.run = slow
+        response = self.send(ex, self.request("bundle.context", {"propositionIds": [pid(1)]}))
+        self.assertEqual((response["status"], response["errors"][0]["code"]), ("FAILED", "TIMEOUT"))
+
+    def test_partly_blocked_completion_and_replay_by_another_session(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [1, 2])
+        body = self.request("claims.complete", {"packageId": package["packageId"], "fence": fence,
+                                                "blocked": [pid(1)]})
+        done = self.send(ex, body)
+        self.assertEqual(done["status"], "OK", done["errors"])
+        led = ex.ledger_factory()
+        claim, entry = led.find_request(body["requestId"])
+        self.assertEqual((claim["state"], claim["completion"]["blocked"]), ("COMPLETE", [pid(1)]))
+        reused = remote.replayed
+        with self.assertRaises(remote.Refusal) as caught:
+            reused(ex, led, {**body, "sessionId": SESSION_B})
+        self.assertEqual(caught.exception.code, "REQUEST_ID_REUSED")
+
+
+class ReadOperationsTest(Fixture):
+    def test_find_by_batch_and_proposition(self):
+        ex = self.runner()
+        found = self.ok(ex, "packages.find", {"researchBatch": "p1-002"})["result"]
+        self.assertEqual(found["matchedPropositions"], 1)
+        self.assertEqual(found["packages"][0]["matchingMembers"], [pid(2)])
+        missing = self.send(ex, self.request("packages.find", {"researchBatch": "p9-999"}))
+        self.assertEqual(missing["status"], "NOT_FOUND")
+
+    def test_bundles_and_sources_use_checked_arguments(self):
+        ex = self.runner()
+        self.ok(ex, "bundle.context", {"propositionIds": [pid(1)]})
+        bundle = self.ok(ex, "bundle.review", {"propositionIds": [pid(1), pid(2)], "lean": True})
+        raw = ex.store.read(remote.response_file(bundle["requestId"], "review-bundle.md")).decode()
+        self.assertIn(pid(2), raw)
+        unknown = self.send(ex, self.request("source.context", {"sourceId": "no-such-source",
+                                                                "passageIds": ["p-" + "1" * 24]}))
+        self.assertEqual(unknown["status"], "NOT_FOUND")
+        gone = self.send(ex, self.request("source.passages", {"passageIds": ["p-" + "1" * 24]}))
+        self.assertEqual(gone["errors"][0]["code"], "PASSAGE_NOT_FOUND")
+        index = ex.root / remote.PASSAGES / "src-a.jsonl"
+        index.parent.mkdir(parents=True)
+        index.write_text(json.dumps({"id": "p-" + "1" * 24, "text": "x"}) + "\n")
+        found = self.ok(ex, "source.passages", {"passageIds": ["p-" + "1" * 24]})
+        self.assertIn(("legal-index.py", "--passage", "p-" + "1" * 24, "--source", "src-a"), self.tools.calls)
+        self.assertEqual(found["result"]["passages"], ["passages/p-" + "1" * 24 + ".txt"])
+        for call in self.tools.calls:
+            self.assertTrue(all(isinstance(a, str) for a in call))
+
+    def test_validation_operations(self):
+        ex = self.runner()
+        rows = self.ok(ex, "validate.propositions", {"propositions": {pid(1): prop(1, "BAD text")}})["result"]
+        self.assertFalse(rows["allValid"])
+        digests = self.ok(ex, "validate.digests", {"propositionIds": [pid(1)]})["result"]["digests"]
+        self.assertEqual(digests[pid(1)], self.digest(1))
+        self.assertTrue(self.ok(ex, "validate.results", {})["result"]["ok"])
+        self.ok(ex, "checks.stale", {})
+
+
+class ExtractionCacheTest(unittest.TestCase):
+    def test_worktree_shares_the_main_checkout_pdftotext_cache(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root, wt = pathlib.Path(temp) / "main", pathlib.Path(temp) / "wt"
+            wt.mkdir()
+            remote.share_extraction_cache(root, wt)
+            (wt / remote.EXTRACTION_CACHE / "k.txt").write_text("extracted")
+            self.assertEqual((root / remote.EXTRACTION_CACHE / "k.txt").read_text(), "extracted")
+            remote.share_extraction_cache(root, wt)  # idempotent: an existing link or folder is left alone
+            self.assertTrue((wt / remote.EXTRACTION_CACHE).is_symlink())
+
+
+if __name__ == "__main__":
+    unittest.main()

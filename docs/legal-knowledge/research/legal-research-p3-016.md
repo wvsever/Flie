@@ -2,7 +2,7 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-2979f4f659a04c5887bd4356`
+Batch identity: `rb-c25c62261ca3759a26ec5d0c`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
@@ -229,16 +229,19 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-01b1d4fed1e9efc855287496`
 - `p-bd26639e541f2bacb98be2d3`
 
-## rq-c8e63f8660b1d9d88e80072193520576
+## rq-00e844057e0ad88499f3687a85e909ac
 
 - Source: [flemish-enforcement-second-implementation-decree-2026](../generated/sources/flemish-enforcement-second-implementation-decree-2026.md)
 - Archived SHA-256: `0ae68595297a6fa1dffd3d73503339af7b7668e5eccaf899d02e7ffa5330176f`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+- Passages: 4; candidate signals: 6
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-76d510056c3b97e6d5224613`
+- `p-ac9312fd0aea95166d25e973`
+- `p-0f083c739ce4ae17319efcc8`
+- `p-cf888580bdab81e3f848ddce`
 
 ## rq-a5fbb97b75cacb15df5492f6d0cb33a6
 

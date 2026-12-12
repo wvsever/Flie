@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-9517b58e-8d7f-4e36-9dbe-9b581faaeb9f",
   "kind": "obligation",
   "title": "Codex on well-being at work arts. V.4-3 and V.4-5: for every hyperbaric activity the employer carries out a risk analysis and sets prevention measures, including specific procedures for normal operation and for accidents or incidents, safe equipment, PPE under book IX title 2 and breathing gases meeting the quality standards of annex V.4-1 under permanent control",
@@ -73,6 +73,7 @@
     "Research package rq-2da7bac3cf0e7090712fdf281dc7b6e5 (wellbeing-at-work-code-2017). Assigned passages p-4cedee06916a7047087278aa, p-9693c674148b7477f0fa5d3c.",
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "Annex V.4-1 was not read.",
+    "LR5 improvement 2026-12-12: split into five atomic successors, each with the scope of book V title 4 (art. V.4-1: diving or compressed-air caisson work exposing workers to a hyperbaric environment; diving without breathing apparatus and diving in pressure-resistant equipment without the 100 hPa overpressure excluded) and a DEPENDS_ON link to the scope record lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb: lk-992d658b-5481-4e7d-8a74-050fe966a1ad (risk analysis, arts. V.4-3 and V.4-4), lk-d8b0ceaf-69e0-4292-8748-8185f897c941 (specific procedures, art. V.4-5, 1° with art. V.4-6), lk-c7a77374-1a4b-465d-9855-e4edbba66a74 (safe work equipment, 2°), lk-e0200a69-711f-4b64-a8b5-910c50a3e678 (PPE, 3°) and lk-66fdcd9c-02cc-4a5c-98e3-190083dca113 (breathing gases, 4°). This record omits the title scope; read the successors for the current rule.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -83,14 +84,16 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "4b1b97deedb5d6a9c907da0ee1b47ed82c6ed97b6d946b925b0bf5794ef88b64",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. V.4-3 and V.4-5 of the Codex were read in full and say the risk analysis and the four measures as stated; it applies only to a company with work in a hyperbaric environment."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the risk-analysis duty of art. V.4-3 with the four prevention duties of art. V.4-5, 1° to 4°, and omitting the title scope of art. V.4-1 and its two exclusions; two independent reviews. Original meaning kept unchanged.",
+    "successorIds": [
+      "lk-992d658b-5481-4e7d-8a74-050fe966a1ad",
+      "lk-d8b0ceaf-69e0-4292-8748-8185f897c941",
+      "lk-c7a77374-1a4b-465d-9855-e4edbba66a74",
+      "lk-e0200a69-711f-4b64-a8b5-910c50a3e678",
+      "lk-66fdcd9c-02cc-4a5c-98e3-190083dca113"
+    ]
   }
 }

@@ -431,6 +431,79 @@ class RunLog(unittest.TestCase):
                          "unknown")
 
 
+class RunLogFromUsage(unittest.TestCase):
+    IDS = {"runId": "run-0009", "packageId": package_for(1), "role": "REVIEWER", "family": "Opus", "slot": "A"}
+
+    def test_agent_usage_block_gives_only_the_total(self):
+        r = runs.record_from_usage("done\n<usage>subagent_tokens: 36760\ntool_uses: 3\nduration_ms: 4527</usage>",
+                                   model="claude-opus-5-5", **self.IDS)
+        self.assertEqual((r["totalTokens"], r["toolUses"], r["durationMs"], r["slot"]), (36760, 3, 4527, "A"))
+        self.assertNotIn("inputTokens", r)  # the split stays unknown, never zero
+        r = runs.record_from_usage("<usage>total_tokens: 5\n</usage>", model="m", **self.IDS)
+        self.assertEqual(r["totalTokens"], 5)
+        with self.assertRaises(runs.RunError):
+            runs.record_from_usage("<usage>tool_uses: 3</usage>", model="m", **self.IDS)
+
+    def test_cli_result_uses_model_usage_including_subagents(self):
+        report = {"type": "result", "duration_ms": 900, "usage": {"input_tokens": 1, "output_tokens": 1,
+                  "cache_read_input_tokens": 1, "cache_creation_input_tokens": 1},
+                  "modelUsage": {"claude-opus-5-5": {"inputTokens": 10, "outputTokens": 20, "cacheReadInputTokens": 300,
+                                                     "cacheCreationInputTokens": 40, "costUSD": 1.5}}}
+        r = runs.record_from_usage(json.dumps(report), **self.IDS)
+        self.assertEqual({k: r[k] for k in ("model", "inputTokens", "outputTokens", "cacheReadTokens", "cacheWriteTokens",
+                                            "totalTokens", "durationMs", "source")},
+                         {"model": "claude-opus-5-5", "inputTokens": 10, "outputTokens": 20, "cacheReadTokens": 300,
+                          "cacheWriteTokens": 40, "totalTokens": 370, "durationMs": 900, "source": "orchestrator"})
+        report["modelUsage"]["claude-haiku-5-5"] = dict(report["modelUsage"]["claude-opus-5-5"])
+        with self.assertRaises(runs.RunError):  # two models: the caller must say which one the run was
+            runs.record_from_usage(json.dumps(report), **self.IDS)
+        self.assertEqual(runs.record_from_usage(json.dumps(report), model="claude-opus-5-5", **self.IDS)["totalTokens"], 740)
+        with self.assertRaises(runs.RunError):
+            runs.record_from_usage(json.dumps(report), model="claude-sonnet-5-5", **self.IDS)
+
+    def test_api_message_and_missing_part(self):
+        usage = {"input_tokens": 3, "output_tokens": 4, "cache_read_input_tokens": 5, "cache_creation_input_tokens": 6}
+        r = runs.record_from_usage(json.dumps({"model": "m-1", "usage": usage}), **self.IDS)
+        self.assertEqual((r["model"], r["totalTokens"]), ("m-1", 18))
+        del usage["cache_creation_input_tokens"]
+        with self.assertRaises(runs.RunError):
+            runs.record_from_usage(json.dumps({"model": "m-1", "usage": usage}), **self.IDS)
+
+    def test_transcript_counts_each_message_once(self):
+        def line(mid, out, tools=0):
+            content = [{"type": "tool_use", "id": f"t{i}"} for i in range(tools)]
+            return json.dumps({"type": "assistant", "message": {"id": mid, "role": "assistant", "model": "m-2",
+                               "content": content, "usage": {"input_tokens": 2, "output_tokens": out,
+                                                             "cache_read_input_tokens": 100,
+                                                             "cache_creation_input_tokens": 10}}})
+        text = "\n".join([json.dumps({"type": "user", "message": {"role": "user", "content": "x"}}),
+                          line("a", 1), line("a", 7, tools=1), line("b", 3, tools=2)])
+        r = runs.record_from_usage(text, **self.IDS)
+        self.assertEqual((r["inputTokens"], r["outputTokens"], r["cacheReadTokens"], r["cacheWriteTokens"],
+                          r["totalTokens"], r["toolUses"], r["model"]), (4, 10, 200, 20, 234, 3, "m-2"))
+        with self.assertRaises(runs.RunError):
+            runs.record_from_usage("not a report", model="m", **self.IDS)
+
+    def test_append_refuses_duplicates_and_keeps_lines(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = pathlib.Path(d) / "lr5.jsonl"
+            log.write_text(json.dumps(run(1)))  # no trailing newline
+            record = runs.record_from_usage("<usage>total_tokens: 9</usage>", model="m", **self.IDS)
+            runs.append_run(log, record)
+            loaded, errors = runs.load_runs(d)
+            self.assertEqual(([r["runId"] for r in loaded], errors), (["run-0001", "run-0009"], []))
+            with self.assertRaises(runs.RunError):
+                runs.append_run(log, record)
+
+    def test_slot(self):
+        runs.validate_run(run(1, slot="FIN-A"))
+        for bad in ("", "a b", "-A", "X" * 17, 1):
+            with self.assertRaises(runs.RunError):
+                runs.validate_run(run(1, slot=bad))
+        s = runs.summarize([run(1, slot="A", totalTokens=5), run(2, slot="B", totalTokens=7), run(3, totalTokens=1)])
+        self.assertEqual({k: v["totalTokens"] for k, v in s["bySlot"].items()}, {"A": 5, "B": 7})
+
+
 class Precheck(unittest.TestCase):
     def test_entries_record_what_the_commands_returned(self):
         calls = []

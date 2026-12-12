@@ -1,0 +1,540 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-30fcd3ed4c3f9f77449ae55e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p73-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:12:02Z",
+  "completedAt": "2026-12-12T01:14:54Z",
+  "assigned": [
+    "lk-65e66af8-a945-4c58-936c-c090480c630d",
+    "lk-b2ea0eab-9db5-4de0-819a-5509c7a7b4c9",
+    "lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd",
+    "lk-13b1c926-bba4-4a4f-a08b-6c931c884baa",
+    "lk-b0ce378a-fcee-42ec-80e2-80a47157d01c",
+    "lk-c72a7d90-6745-4c83-a9c3-2003abb2a8d7",
+    "lk-35e6632a-8382-4615-93ea-23d3f29f188b",
+    "lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7",
+    "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+    "lk-c0967449-04f6-423b-aa68-e04ebfc27b0a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-65e66af8-a945-4c58-936c-c090480c630d",
+      "inputSha256": "bdf4a59afbc5443e565131e02f770ee050da74feb880bfe91ddb2ccbb5955cce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 30bis, § 3, of the Act of 27 June 1969 (social-security-act-1969-fr, consolidated) now itself defines own social debts as the sums an employer may owe to RSZ or to a Fund for Existence Security in its capacity as employer, and leaves the list to the King; art. 26, § 3, is that list. The record also lists art. 29bis of the Act, which the consolidated Act shows repealed by the Act of 20 July 2015 from 1 September 2015, while the decree still names it. Neither changes the six listed items, but a reader of this definition record does not learn the statutory frame or that one cross-reference is to a repealed article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a limitation: 'Art. 30bis, § 3, of the Act (consolidated) defines own social debts as sums owed to RSZ or a Fund for Existence Security as employer; art. 26, § 3, is the King's list. Art. 29bis of the Act, still named in the list, was repealed from 1 September 2015.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4f02a717c577e3790389c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1389f33d91131c4ceb912d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c27f516f8ba061fe80fedcee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Moniteur belge PDF page image (visual check of the two-column layout)"],
+      "attestation": {
+        "propositionSha256": "bdf4a59afbc5443e565131e02f770ee050da74feb880bfe91ddb2ccbb5955cce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Own social debts under art. 30bis of the Act of 27 June 1969 govern joint liability and withholding on construction works by Belgian contractors.",
+        "blind": true
+      },
+      "notes": "Gazette art. 26 §3 matches the consolidated text (unchanged; §§1, 2, 2/1 repealed from 1 April 2019). Statutory definition in Act art. 30bis §3 and repeal of Act art. 29bis worth recording."
+    },
+    {
+      "propositionId": "lk-b2ea0eab-9db5-4de0-819a-5509c7a7b4c9",
+      "inputSha256": "efde5350d9b01caf57e573c49bdad46154ad7fdd594506604fadbd6b431d303a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61861b5da819039e74010f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b6669db38da66f7694134d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "efde5350d9b01caf57e573c49bdad46154ad7fdd594506604fadbd6b431d303a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The certificate limits the RSZ withholding a Belgian construction principal or contractor applies to a debtor co-contractor's invoice.",
+        "blind": true
+      },
+      "notes": "Consolidated art. 23, second paragraph (KB 17 July 2013, from 1 September 2013) keeps twenty days and adds art. 30ter. Later change by KB 4 February 2026 (State account) affects only the first paragraph. Claims correct."
+    },
+    {
+      "propositionId": "lk-c044a2d8-f4bc-48e9-a55d-8cfe9aedb5bd",
+      "inputSha256": "7f83fbe3acddb1e37bfc27b0bc8340310ab08c9bac59cd5d5b6af9109281f207",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 43 says arts. 2 § 5, 3 last paragraph and 9 § 1 last paragraph apply only to applications submitted from the creation of the central registration commission, not that they 'apply only from' that date. Those are registration provisions; in the consolidated text arts. 2 and 3 now carry different content (meat-sector scope under art. 53 of the Recovery Code and art. 30ter), so the exception is historical only. Not material to a company today but could mislead a reader of the exception alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Reword the exception: 'Arts. 2 § 5, 3 last paragraph and 9 § 1 last paragraph (contractor registration, as first published) applied only to applications submitted from the creation of the central registration commission; those provisions have since been replaced and the exception is historical.'",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aae736c5d95667989f3d3104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d988675a2a09a95dca765643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72074cc781ccf3d378c7f784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189afc8ccc76624d88bdc10b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-599b4848b7d9479eb122ba17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0bf1c7a18f217f8e15000b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-519e4e20a2e6315a9192637c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7f16d32d3806bef7ad35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4083216cfef2752be828b42f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a9e81f0586978d2b99b7617",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e8e6aa417cb84dcd45ee53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-085febe83d7b63c5528017cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c85a0304bc33e64fc0911be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Moniteur belge PDF page image (NUMAC and first page, visual check)"],
+      "attestation": {
+        "propositionSha256": "7f83fbe3acddb1e37bfc27b0bc8340310ab08c9bac59cd5d5b6af9109281f207",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree executes the construction withholding and declaration-of-works rules that apply to Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. 35, 36, 42, 43 and the signature/urgency passages verified in the gazette and consolidated texts. Historical record; the exception names registration provisions since replaced."
+    },
+    {
+      "propositionId": "lk-13b1c926-bba4-4a4f-a08b-6c931c884baa",
+      "inputSha256": "d0edcd4f11dde00b6306eea6b92fb22a764b6b395557ab2bf1a170af9ae79a29",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f3dc1cf59eaaa7a87db41d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42026e3cd2de244e09c79c0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Moniteur belge of 24 December 2019 (authentic publication, not archived)"],
+      "attestation": {
+        "propositionSha256": "d0edcd4f11dde00b6306eea6b92fb22a764b6b395557ab2bf1a170af9ae79a29",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree sets the payment modalities of the fiscal withholding on construction invoices under arts. 53 to 59 of the Recovery Code.",
+        "blind": true
+      },
+      "notes": "Preamble, publication date and NUMAC match the archived FisconetPlus text; art. 22 in force 1 January 2020; arts. 14 to 17 amend the 2007 decree. Claims correct."
+    },
+    {
+      "propositionId": "lk-b0ce378a-fcee-42ec-80e2-80a47157d01c",
+      "inputSha256": "dcc072527ce2c51d6a74724da2135eef845452b601f489229cf67941241c6565",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-481fa43f0a11ad55bb956bfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5c373016690ee52151dbea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e83170d74390b5bbea6b0c5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Moniteur belge of 24 December 2019 (authentic publication, not archived)"],
+      "attestation": {
+        "propositionSha256": "dcc072527ce2c51d6a74724da2135eef845452b601f489229cf67941241c6565",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction contractor whose invoice suffered a 15% fiscal withholding under art. 55 of the Recovery Code may claim the surplus.",
+        "blind": true
+      },
+      "notes": "Art. 6 §1 read in full with §§2-3 and art. 55 of the Recovery Code; chapter 3 not touched by the 17 December 2024 replacement of chapter 2. Claims correct."
+    },
+    {
+      "propositionId": "lk-c72a7d90-6745-4c83-a9c3-2003abb2a8d7",
+      "inputSha256": "b4b29296bd55c4ab0d1807dc192bfda00473ef58cae93105fbf61f9f34506f26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ad200e11330f1427e0894f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdb6aca85fc273087f0f1d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbdfa269947dca0a504f4077",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Moniteur belge of 24 December 2019 (authentic publication, not archived)"],
+      "attestation": {
+        "propositionSha256": "b4b29296bd55c4ab0d1807dc192bfda00473ef58cae93105fbf61f9f34506f26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction principals and contractors paying a co-contractor with fiscal debts must pay the 15% withholding this way.",
+        "blind": true
+      },
+      "notes": "Art. 4 matches the archived text; art. 55 §§1, 2 and 5 of the Recovery Code checked for the trigger and certificate. Claims correct."
+    },
+    {
+      "propositionId": "lk-35e6632a-8382-4615-93ea-23d3f29f188b",
+      "inputSha256": "d5bbd59189e9743bd96126b7246d83936a5e82e92fd52f57d69181ae77cc881d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Both conditions are not prerequisites of the duty: the first (RSVZ may ask for more information) is a power of RSVZ, and the second is RSZ guidance (INSTRUCTION) that differs from the decree. Guidance is correctly labelled, but holding it under conditions can make a rule engine treat the notice's procedure as a legal condition. The sister record lk-61c5a639 moved comparable background into the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Move the RSZ-notice item to the limitations (keep it as guidance in conflict with the decree, register conflict 24) and recast the RSVZ request power as a separate consequence or limitation; keep the conditions array empty.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842ff44eb86faa0df38fb5f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3607327f989652af0f0cda81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b42e3806f7a33108c54560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f1c8ef13552b5c7be1d1cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "rsz-withholding-billretainment-rest-openapi-v2 (YAML not indexed)",
+        "Moniteur belge of 26 July 2024 (authentic publication)",
+        "RSVZ's own guidance on the channel"
+      ],
+      "attestation": {
+        "propositionSha256": "d5bbd59189e9743bd96126b7246d83936a5e82e92fd52f57d69181ae77cc881d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction principals and contractors withholding 15% for a co-contractor's RSVZ debts under art. 15/1 of royal decree no. 38 must give this information.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/2 quotes verified; RSZ guidance conflict correctly labelled. Programme Act 30 May 2026 art. 142 amends art. 15/1 §§4-6 (database) but not §6's withholding or art. 53bis/2. Guidance sits in conditions."
+    },
+    {
+      "propositionId": "lk-5605f8f5-3cf1-466e-914c-e56fc2ddb1d7",
+      "inputSha256": "d8d92ac51ea37e9c673877c7b5df43afe07eeadd4aea56c3a2dfcf5b31c0009c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Moniteur belge of 26 July 2024 (authentic publication)"],
+      "attestation": {
+        "propositionSha256": "d8d92ac51ea37e9c673877c7b5df43afe07eeadd4aea56c3a2dfcf5b31c0009c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction contractor or subcontractor subject to an RSVZ withholding may receive a refund of the surplus under this rule.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/4 §2 quoted exactly; the suspension wording ('kan niet aanvangen') is rendered correctly. No later amendment of chapter IIbis found in the archive. Claims correct."
+    },
+    {
+      "propositionId": "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+      "inputSha256": "f279d4585cbaa4e7928035e248d4e3de4be7877445d1a04c57535ec3b1310302",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a05a4fff5edb6230f38cdfd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6103db8a5140ebf49e5a18b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ec7d25df20e7e7089cc217",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ec21b06fe5f3fd655e0a8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74c44234cc9d2c4ca5141a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63a94b85a4fd3b9b39b2dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f278c9966f292b5c90a2b93c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-125f455513a26d5cf6a4e462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Moniteur belge of 26 July 2024 (authentic publication)"],
+      "attestation": {
+        "propositionSha256": "f279d4585cbaa4e7928035e248d4e3de4be7877445d1a04c57535ec3b1310302",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The data role matters to a Belgian construction company that checks RSVZ debts and pays withholdings, though the record allocates no role to it.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/5, report to the King, art. 3 of the decree and art. 77 of the Programme Act (in chapter 1 of title 5) verified; DPA advice kept as background. Claims correct."
+    },
+    {
+      "propositionId": "lk-c0967449-04f6-423b-aa68-e04ebfc27b0a",
+      "inputSha256": "1146b69b86d19ee49f22ebeca6029f576b1621f9dd0250904253e2bab1ec5b77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Moniteur belge of 26 July 2024 (authentic publication)"],
+      "attestation": {
+        "propositionSha256": "1146b69b86d19ee49f22ebeca6029f576b1621f9dd0250904253e2bab1ec5b77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Allocation of an RSVZ withholding paid by a Belgian construction principal or contractor; the record correctly creates no duty for the payer.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/3 §§1-3 quoted correctly; equal-or-more vs less, proportional split and 10 + 10 working days verified. Claims correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

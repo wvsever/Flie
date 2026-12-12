@@ -1,0 +1,362 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-429f07cf965b75312f660ec8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p48-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "748d4eacf01ba1e03ce2a0534e1e280d40914551",
+  "startedAt": "2026-12-12T00:21:26Z",
+  "completedAt": "2026-12-12T00:23:40Z",
+  "assigned": [
+    "lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f",
+    "lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14",
+    "lk-2e2aca63-c412-4f4c-877f-2a95b418d83a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f",
+      "inputSha256": "6b6f3c7291310fecc465e5fa908f5055e5b5e289c0643c0ac922bd9cb635d05c",
+      "outputSha256": "532367f97cdd8096ee49da4dd1110b84dc3e3f742b4027a50934fe51ddb45993",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23, passage p-0f3684be46b33186f3665cc8) lists an agreement concluded on 11 March 2026, subject 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)', 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026 for an indefinite period, registration 198967/CO/1260000 (printed under the PC 126 heading although 134425 is the PC 200 agreement). The record does not mention it and its first limitation states that no later agreement amending this one is archived, which is wrong against the archive. The text of 198967 is not archived, so the regime from 1 June 2026 is unknown; the sibling record lk-d1a0d09a already records this. A company relying on this record for a conversion decided by 31 October 2026 (effect 2027) would apply the 2016 conversion rules without being told that the agreement was amended from 1 June 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Add a timing entry and an unresolved DEPENDS_ON reference as in lk-d1a0d09a: amending agreement 198967 of 11 March 2026 (deposit notice of 23 April 2026), valid from 1 June 2026, text not archived; state that the conversion rules are confirmed only up to 31 May 2026; correct the sentence 'No later PC 200 agreement amending or replacing this one is archived'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the archived deposit notice (passage p-0f3684be46b33186f3665cc8) lists agreement 198967/CO/1260000 of 11 March 2026, 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)', 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026. Added evidence e27-e29 (same quotes as lk-d1a0d09a e37-e39), a timing entry, an unresolved DEPENDS_ON reference (schema 1.2.0), corrected the first limitation, named the amendment in the title; the conversion regime is confirmed only up to 31 May 2026 and unknown afterwards.",
+          "resolutionEvidence": ["e27", "e28", "e29", "p-0f3684be46b33186f3665cc8"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23, passage p-0f3684be46b33186f3665cc8) lists an agreement concluded 11 March 2026, registered 31 March 2026 under 198967/CO/1260000, whose subject is 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)' and which records 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026 for an indefinite period. 134425 is this PC 200 agreement (W: 134425/CO/200), although the notice prints it under the PC 126 heading with a PC 126 suffix. The record presents the 2016 regime as current without an end and its limitation says no later amending agreement is archived; it does not mention this listed amendment, whose text and any binding royal decree are not archived. The sibling record lk-d1a0d09a already records it as an unresolved DEPENDS_ON reference and confirms its regime only up to 31 May 2026. The conversion deadline of 31 October 2026 and any conversion taking effect in 2027 fall after 1 June 2026, so a company could rely on conversion rules that may have changed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add, as in lk-d1a0d09a, a timing entry and an unresolved DEPENDS_ON reference to agreement 198967/CO/1260000 of 11 March 2026 (deposit notice of 23 April 2026, quoting the notice), state that the conversion regime is confirmed only up to 31 May 2026 and unknown afterwards, note the PC 126 labelling inconsistency, and correct the first limitation ('No later PC 200 agreement amending or replacing this one is archived').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the archived deposit notice (passage p-0f3684be46b33186f3665cc8) lists agreement 198967/CO/1260000 of 11 March 2026, 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)', 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026. Added evidence e27-e29 (same quotes as lk-d1a0d09a e37-e39), a timing entry, an unresolved DEPENDS_ON reference (schema 1.2.0), corrected the first limitation, named the amendment in the title; the conversion regime is confirmed only up to 31 May 2026 and unknown afterwards.",
+          "resolutionEvidence": ["e27", "e28", "e29", "p-0f3684be46b33186f3665cc8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0507730ed4c77ccfa2a5e094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1f767dc75af3c58496caa06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-845a8fb1a69341c036f22bff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75c6aa91a65011fea1d540a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3684be46b33186f3665cc8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Agreement 198967/CO/1260000 of 11 March 2026 amending 134425 from 1 June 2026, and any royal decree making it generally binding (not archived; only listed in the Gazette deposit notice of 23 April 2026)"
+      ],
+      "notes": "Review set to null; needs re-review on the new digest. Consistent with lk-d1a0d09a (same notice quotes, timing wording and unresolved reference)."
+    },
+    {
+      "propositionId": "lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14",
+      "inputSha256": "77569ad8dbaaf9fcf6dd518a312afdac06c25e62cc5e57dbcfe89f637189f62a",
+      "outputSha256": "7277c2814c38b936015c5a0121f97f651da3f97f85590866b5191efd0737fc35",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23, passage p-0f3684be46b33186f3665cc8) lists an agreement concluded on 11 March 2026, subject 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)', 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026 for an indefinite period, registration 198967/CO/1260000 (printed under the PC 126 heading although 134425 is the PC 200 agreement). The record does not mention it and its first limitation states that no later agreement amending this one is archived, which is wrong against the archive. The text of 198967 is not archived, so the regime from 1 June 2026 is unknown; the sibling record lk-d1a0d09a already records this. For this reference record the title claims (in force 1 July 2016, indefinite, repeal of 95416) stay correct, so the defect is not material, but the limitation is factually wrong and the 'suggested download' should name 198967.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 'No later PC 200 agreement ... is archived' sentence with a note that the deposit notice of 23 April 2026 lists amending agreement 198967 from 1 June 2026 (text not archived), and name it in the suggested download.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified against passage p-0f3684be46b33186f3665cc8 of the archived deposit notice. Added evidence e21-e23, a timing entry, an unresolved DEPENDS_ON reference (schema 1.2.0), corrected the first limitation, named 198967 in the suggested download and the title; content from 1 June 2026 stated as unknown.",
+          "resolutionEvidence": ["e21", "e22", "e23", "p-0f3684be46b33186f3665cc8"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23, passage p-0f3684be46b33186f3665cc8) lists an agreement concluded 11 March 2026, registered 31 March 2026 under 198967/CO/1260000, whose subject is 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)' and which records 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026 for an indefinite period. 134425 is this PC 200 agreement (W: 134425/CO/200), although the notice prints it under the PC 126 heading with a PC 126 suffix. The record presents the 2016 regime as current without an end and its limitation says no later amending agreement is archived; it does not mention this listed amendment, whose text and any binding royal decree are not archived. The sibling record lk-d1a0d09a already records it as an unresolved DEPENDS_ON reference and confirms its regime only up to 31 May 2026. As the reference record for the instrument's status, it is the record a company would use to learn whether the 2016 text is still the applicable version; it now implies it is unamended.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry citing the deposit notice of 23 April 2026 (amending agreement 198967 of 11 March 2026, valid from 1 June 2026, labelled PC 126 although it names 134425) and an unresolved DEPENDS_ON reference; say the content from 1 June 2026 is unknown; correct the first limitation and the 'suggested download' line to name 198967.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against passage p-0f3684be46b33186f3665cc8 of the archived deposit notice. Added evidence e21-e23, a timing entry, an unresolved DEPENDS_ON reference (schema 1.2.0), corrected the first limitation, named 198967 in the suggested download and the title; content from 1 June 2026 stated as unknown.",
+          "resolutionEvidence": ["e21", "e22", "e23", "p-0f3684be46b33186f3665cc8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32ad89676890064fc8ccc54f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3684be46b33186f3665cc8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Agreement 198967/CO/1260000 of 11 March 2026 amending 134425 from 1 June 2026, and any royal decree making it generally binding (not archived; only listed in the Gazette deposit notice of 23 April 2026)"
+      ],
+      "notes": "Review set to null; needs re-review on the new digest. Consistent with lk-d1a0d09a (same notice quotes, timing wording and unresolved reference)."
+    },
+    {
+      "propositionId": "lk-2e2aca63-c412-4f4c-877f-2a95b418d83a",
+      "inputSha256": "5216f45fb38cebc2f93c3ab76d6865f6cdad9cce5bca31eae14117db53b8de3a",
+      "outputSha256": "c717e9b9b02952ea453288e0168d46cfd0acebdec4d187bf45f1ce8fd592005c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23, passage p-0f3684be46b33186f3665cc8) lists an agreement concluded on 11 March 2026, subject 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)', 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026 for an indefinite period, registration 198967/CO/1260000 (printed under the PC 126 heading although 134425 is the PC 200 agreement). The record does not mention it and its first limitation states that no later agreement amending this one is archived, which is wrong against the archive. The text of 198967 is not archived, so the regime from 1 June 2026 is unknown; the sibling record lk-d1a0d09a already records this. The record presents EUR 250 and the part-time bands as the current annual entitlement without any date limit; the amendment from 1 June 2026 falls before the June 2026 payment and may change amounts, bands or the scheme itself.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e17"],
+          "proposedCorrection": "Add a timing entry and unresolved DEPENDS_ON reference for agreement 198967 (from 1 June 2026, text not archived), state that the amounts are confirmed only up to 31 May 2026, and correct the 'no later agreement archived' sentence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against passage p-0f3684be46b33186f3665cc8 of the archived deposit notice. Added evidence e32-e34, a timing entry, an unresolved DEPENDS_ON reference (schema 1.2.0), corrected the first limitation and qualified the title: amounts, bands, face value and validity confirmed only up to 31 May 2026; whether the June 2026 payment follows them is unknown.",
+          "resolutionEvidence": ["e32", "e33", "e34", "p-0f3684be46b33186f3665cc8"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Title and action say the agreement 'grants every white-collar employee' eco-cheques, and exceptions is empty, but art. 5 § 1 makes the sector scheme suppletive where the company converted the eco-cheques in time into an equivalent benefit; this appears only in a limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Add an exception citing art. 5 § 1 (conversion by 31 October / 31 May, lk-138d7efb) and qualify the title ('unless converted in time').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception citing art. 5, § 1 (deposited text p-0507730ed4c77ccfa2a5e094 and binding-decree annex p-75c6aa91a65011fea1d540a9, new evidence e35-e40) cross-referencing lk-138d7efb, and qualified the title with 'unless the company converted them in time into an equivalent benefit'.",
+          "resolutionEvidence": [
+            "e35",
+            "e36",
+            "e37",
+            "e38",
+            "e39",
+            "e40",
+            "p-0507730ed4c77ccfa2a5e094"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23, passage p-0f3684be46b33186f3665cc8) lists an agreement concluded 11 March 2026, registered 31 March 2026 under 198967/CO/1260000, whose subject is 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)' and which records 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026 for an indefinite period. 134425 is this PC 200 agreement (W: 134425/CO/200), although the notice prints it under the PC 126 heading with a PC 126 suffix. The record presents the 2016 regime as current without an end and its limitation says no later amending agreement is archived; it does not mention this listed amendment, whose text and any binding royal decree are not archived. The sibling record lk-d1a0d09a already records it as an unresolved DEPENDS_ON reference and confirms its regime only up to 31 May 2026. The amounts and bands are payable each June; the June 2026 payment already falls on or after the 1 June 2026 start of the amendment, whose content (for example amounts, bands or reference period) is unknown, so a company could pay on superseded figures.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry and an unresolved DEPENDS_ON reference for agreement 198967/CO/1260000 (deposit notice of 23 April 2026), state that the amounts are confirmed only up to 31 May 2026, and correct the first limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against passage p-0f3684be46b33186f3665cc8 of the archived deposit notice. Added evidence e32-e34, a timing entry, an unresolved DEPENDS_ON reference (schema 1.2.0), corrected the first limitation and qualified the title: amounts, bands, face value and validity confirmed only up to 31 May 2026; whether the June 2026 payment follows them is unknown.",
+          "resolutionEvidence": ["e32", "e33", "e34", "p-0f3684be46b33186f3665cc8"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The action reads as an unconditional grant to every white-collar employee; art. 5 makes the sector scheme suppletive where the company validly converted the eco-cheques into an equivalent benefit. This is only in a limitation, while lk-d1a0d09a records it as an exception.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception cross-referencing lk-138d7efb (conversion by 31 October, new companies 31 May).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception citing art. 5, § 1 (deposited text p-0507730ed4c77ccfa2a5e094 and binding-decree annex p-75c6aa91a65011fea1d540a9, new evidence e35-e40) cross-referencing lk-138d7efb, and qualified the title with 'unless the company converted them in time into an equivalent benefit'.",
+          "resolutionEvidence": [
+            "e35",
+            "e36",
+            "e37",
+            "e38",
+            "e39",
+            "e40",
+            "p-0507730ed4c77ccfa2a5e094"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbd94f6f2dc338b837f2e146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e263e55a2519bdad64f3be83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-022e99ed5217fc9688fa2c07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b08698e057cea7fe9878f28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281206f842be34051628e8b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e4e7fdc6b2df345499ae8ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3925d694dc62d42db447b1f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb8cda3e69b10ece17808184",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3684be46b33186f3665cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0507730ed4c77ccfa2a5e094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75c6aa91a65011fea1d540a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Agreement 198967/CO/1260000 of 11 March 2026 amending 134425 from 1 June 2026, and any royal decree making it generally binding (not archived; only listed in the Gazette deposit notice of 23 April 2026)"
+      ],
+      "notes": "Review set to null; needs re-review on the new digest. Consistent with lk-d1a0d09a (same notice quotes, timing wording and unresolved reference)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

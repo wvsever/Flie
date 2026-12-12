@@ -1,0 +1,801 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dfd438a7c510f827fa9da049",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-dfd4-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d69372d74b0d34ab942b1ec72ab95c143ba6241a",
+  "startedAt": "2026-12-11T22:54:37Z",
+  "completedAt": "2026-12-11T22:58:34Z",
+  "assigned": [
+    "lk-0fb3477e-1155-485b-aac4-057b328f258f",
+    "lk-1496ae6b-3eb7-4a2f-98ef-ce9afb892b0b",
+    "lk-1c418de1-51d6-4750-963c-84a9276473ef",
+    "lk-23331ff6-a8e4-41e7-8153-1b02e210e4ee",
+    "lk-56637bd9-12f9-4482-8997-b5c8009cb75e",
+    "lk-58bc14d4-fb5c-4cf5-8f41-123d68f6c22d",
+    "lk-c592bb7c-e0ab-4769-a3cb-204779ac6a9b",
+    "lk-d756ee0c-d4ec-4833-bbdc-447092947c15",
+    "lk-f19008c7-178f-4d5e-aad1-cc72ce84406a",
+    "lk-f9fe26b9-3e07-4475-a3d3-9d41704b7209"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0fb3477e-1155-485b-aac4-057b328f258f",
+      "inputSha256": "8e417161c0f380ce4f72814a63e1ec089f493f4e1c8805ec561509432e33a4c3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Items 3 (escape routes), 4 (fire detection and fighting), 5 (ventilation) and 6 (exposure to particular risks / hazardous atmospheres) of annex III part A are separate, independently amendable requirements with different triggers. The record puts item 3 in 'action' and items 4 to 6 in 'conditions', although they are not prerequisites of the escape-route duty, which misstates the Boolean structure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e7", "e8", "e11"],
+          "proposedCorrection": "Split into one record per annex item (3, 4, 5, 6), each with its own action; keep art. 50 (e10) as the shared actor/scope evidence and the 'unless specific or stricter rules under the Act' proviso in each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Parts of the cited items are omitted without being listed in limitations: 3 b (rapid evacuation), 3 c (number and size of routes), 3 e (traffic routes and doors kept clear), 4 c (manual extinguishers accessible and marked), the second and third sentences of item 5 (ventilation device kept in working order, no harmful draughts, fault-warning system) and 6 a (harmful noise and external influences). Item 3 f requires safety lighting with sufficient intensity on power failure, not just lighting 'where needed'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "When splitting, cover the omitted sub-items or name them in limitations; describe 3 f as emergency (safety) lighting that works on power failure.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e0d77b090b8c33697bdc9024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac04420af2993712dc95de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f519b86564715c10bccb4358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce41d7961e53ed3187a6f99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6c5865e3cbdcb0910397dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 (Book III fire prevention and work-equipment rules that may be the 'specific or stricter' rules of art. 50, last paragraph; not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "8e417161c0f380ce4f72814a63e1ec089f493f4e1c8805ec561509432e33a4c3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex III part A applies through art. 50 to every contractor on a Belgian temporary or mobile construction site.",
+        "blind": true
+      },
+      "notes": "Wording matches annex III items 3 to 6; the record bundles four independently amendable annex items into one record and stores separate obligations as 'conditions'."
+    },
+    {
+      "propositionId": "lk-1496ae6b-3eb7-4a2f-98ef-ce9afb892b0b",
+      "inputSha256": "8ba382fbaa7f5bc49ecd3dd1fba6aed79ff1a53e71030c2474069c77d9c1dba9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action combines three independently amendable obligations with different triggers and actors: storage of professional products in a conforming store managed by a P2/P3 holder (arts. 27 to 29, with the art. 28 derogation), keeping and producing registers (art. 24) and regular calibration and technical checks of application equipment (art. 25). The register retention condition sits among storage conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e15"],
+          "proposedCorrection": "Split into (a) storage arts. 27 to 29 with the art. 28 72-hour derogation, (b) registers art. 24 §§ 1 to 4, (c) calibration art. 25.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 24 § 3 (a separate register kept by the 'Specifiek professioneel gebruik' holder for products reserved to that licence) and art. 30 (additional storage conditions in the product's authorisation act) are omitted; both qualify the rules stated. Art. 30/1 (location of the store shown on request) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e15"],
+          "proposedCorrection": "Add art. 24 § 3 to the register record and art. 30 / 30/1 to the storage record, or list them in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63d3d9deb5bcfcc82236f4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112e958d123bfbf6fdbf20b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dac543f03a668e62a3d844b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff4f1b7f73bf156b0f06d4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01737e112189c2e7b7b6987f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e73c67c514c20a207c977999",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f36198d10ba0f85ba77244a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d9509a3f0de662320da1776",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009 art. 67 (register content and retention period)"
+      ],
+      "attestation": {
+        "propositionSha256": "8ba382fbaa7f5bc49ecd3dd1fba6aed79ff1a53e71030c2474069c77d9c1dba9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any professional user of plant protection products, including a construction or landscaping company whose workers apply weedkillers.",
+        "blind": true
+      },
+      "notes": "Quotes are faithful; storage (arts. 27 to 29), registers (art. 24) and calibration (art. 25) are three independent obligations bundled into one record."
+    },
+    {
+      "propositionId": "lk-1c418de1-51d6-4750-963c-84a9276473ef",
+      "inputSha256": "392ab5ad9111b47b3aa25812be29101ce79dc664ac216f0b8321ffda0bfc4287",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title presents trenches > 1.20 m, quicksand/silt and falls ≥ 5 m as if they defined item 1°; art. 26 § 1, second paragraph says these are 'inzonderheid' (in particular) regarded as particularly increased hazards, so the list is non-exhaustive (the quantities field says so correctly). The title also says 'assembly' where item 10° covers assembly or disassembly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15", "e12"],
+          "proposedCorrection": "Say 'including in particular' in the title and 'assembly or disassembly'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "No negative scenario: coordinator sites outside § 1 and § 2 need a simplified plan or a written agreement under § 3 with arts. 27 § 2 and 29, and under art. 28 the plan required by § 1 on section II sites is a simplified plan (annex I part A section II). Item 3° still refers to the royal decree of 28 February 1963 on ionising radiation; whether that reference has been replaced was not checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e16"],
+          "proposedCorrection": "Add to limitations: art. 26 § 3 and arts. 27 to 29 decide which plan form applies; the art. 26 § 1, 3° reference to the 1963 decree is kept as written and was not updated.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee4d5393531a2aa2305ff2cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8cb313977550c4d27c88053",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-812995b097f33e6cce53d502",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd0c419931ba278b48d23e00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 28 February 1963 (ARBIS) and its successor on ionising radiation, referred to in art. 26 § 1, 3°"
+      ],
+      "attestation": {
+        "propositionSha256": "392ab5ad9111b47b3aa25812be29101ce79dc664ac216f0b8321ffda0bfc4287",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 26 § 1 applies to temporary or mobile construction sites for which a coordinator must be appointed, which covers many Belgian construction projects.",
+        "blind": true
+      },
+      "notes": "Correct reading of art. 26 § 1 including the 2005 amendments; minor clarifications only."
+    },
+    {
+      "propositionId": "lk-23331ff6-a8e4-41e7-8153-1b02e210e4ee",
+      "inputSha256": "34fdc9ba91528b60bb5078f4f028f5057c0d8ad015b3ba51480ed80457272953",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The art. 9 § 4 summary omits that the 'unwritten' sanction for an unreasoned derogation does not apply to an agreement signed by the parties, and that for contracts combining financing, design and execution the first and second paragraphs do not apply. Art. 79 now says 'aanbesteder' (contracting entity, amended in 2017), which is broader than 'contracting authority'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 9 § 4 carve-outs to the limitation and say 'contracting entity (aanbesteder)'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd7b29189fe7b1fd1a325b20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1f190eb72d80ea79be0ab48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd3b955d527804dc5742e70c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1438607b771a8319af2876aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-624b78c01a1364db6aa80839",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "34fdc9ba91528b60bb5078f4f028f5057c0d8ad015b3ba51480ed80457272953",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company acting as contractor on a public works contract within the scope of the royal decree of 14 January 2013.",
+        "blind": true
+      },
+      "notes": "Faithful to art. 79; the Report to the King is labelled as explanatory. Scope statements (arts. 5, 6, 9 § 4) checked against the operative text."
+    },
+    {
+      "propositionId": "lk-56637bd9-12f9-4482-8997-b5c8009cb75e",
+      "inputSha256": "9b3ac108b7c0c910af8c1dec3da770a32342cf5ab14077bb9673d0a1525f943e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 1 of the CAO limits it to PC 124 employers and the 'arbeiders' (blue-collar workers) they employ; 'PC 124 worker' could be read to include white-collar staff (PC 200).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Say 'blue-collar worker (arbeider) of a PC 124 employer'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a46e497f255a8a6d76c7e5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0de4de82c43787c4fa7cfe2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0456e8ae4afacef362f6435f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de3a6555acf30cc909a9f7a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9b3ac108b7c0c910af8c1dec3da770a32342cf5ab14077bb9673d0a1525f943e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The CAO, made generally binding by royal decree of 3 September 2026, applies to PC 124 employers and the blue-collar workers they employ.",
+        "blind": true
+      },
+      "notes": "Art. 11/2 § 1 and art. 11/1 § 4 read correctly against the PDF; generally binding royal decree verified in the archived Gazette text."
+    },
+    {
+      "propositionId": "lk-58bc14d4-fb5c-4cf5-8f41-123d68f6c22d",
+      "inputSha256": "a1106d42e22bea9c4e65265bd77033dbf68dc0de6b8944a647338810cab5931b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Eligibility for the grant (arts. 31 and 32), application content and change reporting (art. 34 §§ 2 and 7), validity and renewal (arts. 37, 34 §§ 4 and 5, 38) and withdrawal (art. 40) are independently amendable rules with different triggers and, for withdrawal, a different actor (the minister or delegated official).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e10", "e11", "e12", "e16"],
+          "proposedCorrection": "Split into (a) grant conditions arts. 31/32, (b) renewal: six-year validity, renewal at the latest 30 calendar days before expiry with proof of art. 38 training, (c) report changes within twenty calendar days, (d) withdrawal or warning arts. 39 § 2 and 40.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Withdrawal or a warning under art. 40 is a sanction, not an exception to the applicant's obligations. Art. 39 § 2 (withdrawal for invalid proof or failure to report changes under art. 34 § 7), art. 40 § 2 (withdrawal takes effect on the sixtieth calendar day; appeal within thirty calendar days) and art. 40 § 3 (immediate suspension) are omitted. Art. 50 (shorter or longer validity for licences applied for in the 2013 to 2015 transition) derogates from art. 37 § 1; it is historical but unmentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Move withdrawal to a separate consequence record covering arts. 39 § 2 and 40 §§ 1 to 3, and note art. 50 as a historical derogation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ea5fbe14f95ed6f482ec263",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b29656c30d8fcd8d5f76907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5284658070b2ae87342e7430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1745532dc5726ec5f5d50ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54236a3c751d516e19213135",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c07ca3dc599de29dace65f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a1106d42e22bea9c4e65265bd77033dbf68dc0de6b8944a647338810cab5931b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The phytolicence regime applies to workers of Belgian companies who use, sell or advise on plant protection products.",
+        "blind": true
+      },
+      "notes": "Quotes faithful; the record bundles eligibility, application content, validity, renewal deadline, change reporting and withdrawal into one 'deadline' record."
+    },
+    {
+      "propositionId": "lk-c592bb7c-e0ab-4769-a3cb-204779ac6a9b",
+      "inputSha256": "03d13498c40c73a97b161856beed284ba7498e0f1f305c3c50eadb2c5117c0ab",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record bundles rules with different actors: the professional user's licence duty (art. 20 §§ 1 and 3, art. 22), the P2/P3 holder's duty to draw up and sign the authority declaration and the ten-assistant cap (art. 21), and the distributor's sales restriction (art. 14 § 1), stored as a 'condition' of the user's duty although the distributor is the actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e8", "e10", "e12"],
+          "proposedCorrection": "Split into (a) who must hold which licence (arts. 20 and 22, with the art. 20 § 2 derogation), (b) the P1 authority relationship and declaration (art. 21), (c) sale only to P2/P3 holders (art. 14), actor distributor.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 21 § 2 (in agriculture and horticulture, a P1 holder may use the products only under a P2/P3 holder who manages the parcel or crop) is omitted; it is a further condition on P1 use, though of limited relevance to construction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add art. 21 § 2 to the P1 record or name it in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab38cf7e3fffe736e0c32668",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5925d8675fa9c3bf01c4863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecb8a2972fcdad0799fd35c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ef52f608b3e8f731040cd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2385c5aab363991831f34174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d12103bc62f336a7f13c58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-138507b0152a03c63b2b6479",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d3d9deb5bcfcc82236f4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939c7717cd1fed9448c3b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd44caf423fc9b4fbfdab3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65c939148b93528db4d4065",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33796a5c7216dbf0f80d8240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b600c202122cca67e32fc22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e818cb971c65570caa385e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "regional rules on pesticide use in Flanders and Wallonia (not archived/read)"
+      ],
+      "attestation": {
+        "propositionSha256": "03d13498c40c73a97b161856beed284ba7498e0f1f305c3c50eadb2c5117c0ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any professional user, including construction and field-service companies whose workers apply plant protection products.",
+        "blind": true
+      },
+      "notes": "Faithful quotes; the record mixes duties of different actors (user, P2/P3 supervisor, distributor)."
+    },
+    {
+      "propositionId": "lk-d756ee0c-d4ec-4833-bbdc-447092947c15",
+      "inputSha256": "158327c8c56660ce3a86fd2cca9fadcd40018fb5df884f92b24337bba3481d02",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty although the 2022 CAO, which this amendment inserts into, sets out how the obligation is met otherwise. Art. 6 says workers satisfy the basic safety training obligation if they prove a valid VCA certificate, a Constructiv-issued or validated certificate, at least five years of construction experience (in the last 10 years since the 2023 amendment, art. 4), a Constructiv-validated construction safety training, or the conditions of art. 3 of the temporary agency CAO of 4 December 2014. Art. 7 also treats training followed in another EU country as equivalent under conditions. Art. 8, third paragraph, which the 2023 CAO leaves in force, states that the rule does not affect art. 3 of the temporary agency CAO of 4 December 2014, which stays fully applicable. A sector entrant with a valid VCA certificate is therefore not caught by the one-month deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add exceptions: the art. 6 equivalences (as amended by art. 4 of the 2023 CAO) and the art. 7 EU equivalence; add a condition that art. 8, third paragraph keeps art. 3 of the temporary agency CAO of 4 December 2014 fully applicable. Note that the second paragraph replaced the July/August derogation (completion by 30 September), which no longer applies from 15 April 2023.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The French text says 'dans un délai d'un mois qui suit le début de leur occupation' without the Dutch 'op een bouwplaats'; the two language versions differ on what starts the period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Record both readings in limitations.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2726273ffb67ef35f507dc50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e9883341f0130ad1473d921",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124 temporary agency work CAO of 4 December 2014 (125614/CO/124) art. 3, kept applicable by art. 8, third paragraph"
+      ],
+      "attestation": {
+        "propositionSha256": "158327c8c56660ce3a86fd2cca9fadcd40018fb5df884f92b24337bba3481d02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The CAOs, made generally binding, apply to PC 124 employers and the blue-collar workers they employ; sector entrants are a defined group of them.",
+        "blind": true
+      },
+      "notes": "Timing rule read correctly; the record leaves out the art. 6 equivalences and the unchanged third paragraph of art. 8 of the 2022 CAO."
+    },
+    {
+      "propositionId": "lk-f19008c7-178f-4d5e-aad1-cc72ce84406a",
+      "inputSha256": "332ad5f3293f467d7686ce8e286ad0108b655065ae7488f1a2376ae91ba37de3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing field holds art. 34(2), a duty of the institution of the State where the accident happened to send medical certificates. That is a different actor and not a time rule for the declarant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move art. 34(2) to limitations or a separate institution-level record; keep timing to the 1 May 2010 application and art. 97 as replaced.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2aee2df6bd0260d31060a54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80f95feb08221d9fa39e9f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b96f2ba3c5fc995d3443384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d5425b180f77fa04e981c41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd48f146e30ee87d600803c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03efcfb653f1483a0a809f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f855b04f36f14c23623f72a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-705b0bf70ec5b9cf8ac465e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Accidents at Work Act and declaration royal decree (who declares, deadline, form)"
+      ],
+      "attestation": {
+        "propositionSha256": "332ad5f3293f467d7686ce8e286ad0108b655065ae7488f1a2376ae91ba37de3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a worker insured in Belgium (for example, posted to a site in another Member State) has an accident at work or a first diagnosis of an occupational disease abroad.",
+        "blind": true
+      },
+      "notes": "Art. 34(1) read correctly; confirmed that Regulation 2026/2359 replaces art. 34 of Regulation 883/2004, not art. 34 of Regulation 987/2009."
+    },
+    {
+      "propositionId": "lk-f9fe26b9-3e07-4475-a3d3-9d41704b7209",
+      "inputSha256": "b2a57b94fdd4b75b9aaf504790e3957036ab683f35e65009ad2f620048eef2c4",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11/1 § 4 says that obtaining a new VCA diploma is also a valid alternative to the mandatory refresher (passage p-0de4de82c43787c4fa7cfe2a, in the bundle). The record states an unconditional duty to follow a refresher and gives no exception or alternative. A deadline based on it would show a worker with a renewed VCA diploma as overdue. The record does not link the sibling definition lk-56637bd9-12f9-4482-8997-b5c8009cb75e either.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Add an exception or alternative: obtaining a new VCA diploma satisfies the refresher (art. 11/1 § 4). Reference lk-56637bd9-12f9-4482-8997-b5c8009cb75e for the content and minimum duration of 8 hours.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 1 covers the 'arbeiders' (blue-collar workers) of PC 124 employers only. 'Workers' could be read to include white-collar staff.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'blue-collar workers (arbeiders)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9c1dbb72ed187b97a391bc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c8db9108822a7fc4463fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb5fee3748cd0d2f04168e9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5493d6dd668d969204b44ab9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1d23ab0625e152f92765f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a46e497f255a8a6d76c7e5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0de4de82c43787c4fa7cfe2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0456e8ae4afacef362f6435f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de3a6555acf30cc909a9f7a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b2a57b94fdd4b75b9aaf504790e3957036ab683f35e65009ad2f620048eef2c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The CAO of 19 March 2026, made generally binding by royal decree of 3 September 2026, applies to PC 124 employers and the blue-collar workers they employ.",
+        "blind": true
+      },
+      "notes": "Timing rules of art. 11/1 §§ 1 to 3 read correctly; the § 4 alternative of a new VCA diploma is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22.1,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 44
+  }
+}

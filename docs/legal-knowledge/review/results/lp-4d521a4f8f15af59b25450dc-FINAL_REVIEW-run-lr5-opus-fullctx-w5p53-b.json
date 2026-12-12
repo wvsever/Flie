@@ -1,0 +1,738 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4d521a4f8f15af59b25450dc",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p53-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4fa7e800d88518a050a3980656499f58d63c5176",
+  "startedAt": "2026-12-12T00:17:10Z",
+  "completedAt": "2026-12-12T00:19:31Z",
+  "assigned": [
+    "lk-ab73aeef-314d-4919-ba48-1c6ebc06a9f1",
+    "lk-14f76993-3116-4502-9c21-5377d7196ed4",
+    "lk-1d1ce5e9-7f4d-4128-810d-30c019a9da7e",
+    "lk-4e4343ec-da0a-43b9-8482-2ca93f9730ba",
+    "lk-c7e77053-8c61-4952-bbf3-1abb50ff3f39",
+    "lk-d993ccb1-e6a9-4b31-9bed-ed0703845710",
+    "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+    "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
+    "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+    "lk-125e7a3c-5b54-40f5-9177-6df828745f37"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ab73aeef-314d-4919-ba48-1c6ebc06a9f1",
+      "inputSha256": "7b553f8b132254c47d23c6293686a0c5d67d7146900da55226677c47702c77a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The first condition reproduces only the code 1 list ('inhaalrust andere dan inhaalrust bouwbedrijf en inhaalrust in het kader van arbeidsduurvermindering'), so it reads as if all working-time-reduction rest days are excluded from code 1. The same RSZ instructions (code 20 in p-65da66fa58cbab6683f4e04a and the worker-services passages p-5ce85d3b6735a0c5001c4d2f and p-bcc293263721ab70ed8da14f) say that working-time-reduction rest paid when it is taken goes under code 1 (wage code 1), rest under the higher-hourly-wage system under code 20, and only construction (and diamond, fuel trade) fund-paid days under code 12. Not material for a PC 124 employer, whose rest days are code 12, but the condition is incomplete as written.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e23", "e26"],
+          "proposedCorrection": "Add to condition 1: 'working-time-reduction rest paid when taken is declared under code 1 (code 20 for the higher-hourly-wage system); only construction and the other listed sectors' fund-paid rest days go under code 12.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd695a8eae795d1f432dd1c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43dfaf5965ebda9f0d42810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bdb2fb244373b2d498e2086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953515024bae198dda712600",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf5e51f8197cad7508731cfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004fa27709c85edffa295ae3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bec057797486e0c5c4d87d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8254ca668eb2ae2fdf0c7b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7713c094591d0f1aace4ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-627a347b349d2ffca769b81d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae3ee8ae9f93118457099083",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ce85d3b6735a0c5001c4d2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-453fb25f6e1352098676098d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da04d50a4d342a35f339442b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3947e53321173d3d4dc5a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dea5fa6fff1957683c97cf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcc293263721ab70ed8da14f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afc91d7276e6cfc3a617924d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07887b5cc3591f2533e84a94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2161587aef55eb3f40638313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75b8351e8a59cd332aa751e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25a33495559ec3f574892572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf4d18eb7e13ac06d74edd46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9078123cf091b07423159527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf155da8b0086aeb7d82a8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7668ae8917c1e83b797a9110",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04495b5fb58aa3b3fdea716c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "DmfA legal basis: Act of 27 June 1969 implementing decrees on DmfA service codes and the DmfA glossary (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b553f8b132254c47d23c6293686a0c5d67d7146900da55226677c47702c77a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RSZ DmfA guidance applies to every Belgian employer; code 4 and code 12 construction entries apply to PC 124 employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Codes 1-4, 10, 12, 14, 16, 17 and indicative codes checked against both RSZ pages; art. 36 RD 1967 and the 2020 PC 124 CAO arts. 1, 2, 5 checked; 2026 RD 213 dates verified in pc124-rest-days-royal-decree-2025-12-19 (2027 dates in the 2026-10-04 RD do not affect the record). Guidance correctly labelled. One MINOR on code 1 vs ADV rest paid when taken."
+    },
+    {
+      "propositionId": "lk-14f76993-3116-4502-9c21-5377d7196ed4",
+      "inputSha256": "29a06fd80e6b3e61ba2d95058673945aa944569cf074dc9f7deb329b81041af8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc9a65f625a39ac31de4d5a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0554004cb249ebe2ca916014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc86ecf9ac0ce8338ea73792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08a05630b6aa10605fe3f154",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49aed2f0fe685be000c06c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc021509c7fef497ddff53a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02c4f78611e4566afe337b19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c8233c2371651663c90b01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c6d9c1ef4f168a90d1c2d2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498e993ec88d8c0ed4af380d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336-343 as amended (not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "29a06fd80e6b3e61ba2d95058673945aa944569cf074dc9f7deb329b81041af8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian private-sector employer, including a PC 124 construction company, that declares in the DmfA.",
+        "blind": true
+      },
+      "notes": "Codes, DBR periods, forfaits and the 'Voor 2026/3' block 90109 heading verified line by line in the archived text; block for 2026/3 correctly left unknown. Guidance labelled; Programme Act 2026 arts. 103-108 do not contradict."
+    },
+    {
+      "propositionId": "lk-1d1ce5e9-7f4d-4128-810d-30c019a9da7e",
+      "inputSha256": "1a726cb4d455fa43e877cd737f45732d29afc79a548154d228bfc6e03cc3a78c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "RSZ (p-c296d8562e725d52906fce08) allows an nth-worker right to be resumed after 12 months without n workers 'zolang de periode van 20 kwartalen niet verstreken zijn en er nog een saldo rechtopenende kwartalen beschikbaar is'. The exception and title keep only the 20-quarter limit and drop the remaining-balance condition, which matters for rights opened from 1 July 2026 (at most 12 quarters within 20).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add 'and quarters remain in its balance (for rights from 1 July 2026, at most 12 quarters within the 20)' to the exception and the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c296d8562e725d52906fce08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f853a046224e55715f4d22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42094ae3fe9bbe765188d735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a850e48d5dcf47b7a707de7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7db3218b2ecef5924e28cb03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336-343 as amended (not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1a726cb4d455fa43e877cd737f45732d29afc79a548154d228bfc6e03cc3a78c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian private-sector employer, including a PC 124 construction company, that declares in the DmfA.",
+        "blind": true
+      },
+      "notes": "Free choice of worker, non-overlap of employment lines, 1st-worker lapse and nth-worker 20-quarter rule verified (p-c296..., p-42094..., p-f3f8...). One MINOR on the remaining-balance condition."
+    },
+    {
+      "propositionId": "lk-4e4343ec-da0a-43b9-8482-2ca93f9730ba",
+      "inputSha256": "0abe32bcf0535eee5e4fc373762c8d38ef4a693d41c83b86e0c963eb7e9e615d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a850e48d5dcf47b7a707de7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c296d8562e725d52906fce08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f853a046224e55715f4d22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42094ae3fe9bbe765188d735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7db3218b2ecef5924e28cb03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8d478b836f940b5f2a1141",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75fcdde9e0566e50485630a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c17a150c55c9bf7536ce6b24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336-343 as amended (not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0abe32bcf0535eee5e4fc373762c8d38ef4a693d41c83b86e0c963eb7e9e615d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian private-sector employer, including a PC 124 construction company, that declares in the DmfA.",
+        "blind": true
+      },
+      "notes": "A/B replacement test, 5 tolerance days, one-month maintenance, simultaneous vs historical TBE rank rules and pre-2022 transitional rules verified; non-TBE application correctly left unknown."
+    },
+    {
+      "propositionId": "lk-c7e77053-8c61-4952-bbf3-1abb50ff3f39",
+      "inputSha256": "dab70a11ed7a9ed6bf2393cdd127ce4d9fc2e3160d605b752b967d425fa2dccb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48c21a68a699fcd695096989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a850e48d5dcf47b7a707de7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c296d8562e725d52906fce08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f853a046224e55715f4d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821dbb1eaacf0e73a035722e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78993d62a1de8d4d364c39c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9d09387da200dce30b8a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e4f8b45a5558ad840c3b83c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d55dcc8a4346241fd3c2485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17c1b122e772fb3a2ca20fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336-343 as amended (not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dab70a11ed7a9ed6bf2393cdd127ce4d9fc2e3160d605b752b967d425fa2dccb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian private-sector employer, including a PC 124 construction company, that declares in the DmfA.",
+        "blind": true
+      },
+      "notes": "New-employer tests for 1st and nth worker, ignored categories (incl. continuation in p-c8581...), TBE exclusions and 27.5% performance rule verified; PA 2026 art. 104 ('drie' to 'vijf') and art. 108 (1 July 2026) verified in programme-act-2026 and its Justel copy."
+    },
+    {
+      "propositionId": "lk-d993ccb1-e6a9-4b31-9bed-ed0703845710",
+      "inputSha256": "a1b8bae1917e317cf1ab17526ad901bf95d92d99c02ab1eb7e2a79b978f96944",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48c21a68a699fcd695096989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8d478b836f940b5f2a1141",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75fcdde9e0566e50485630a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9a65f625a39ac31de4d5a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc86ecf9ac0ce8338ea73792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a05630b6aa10605fe3f154",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49aed2f0fe685be000c06c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0554004cb249ebe2ca916014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-827740c8739e22977acf1fae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e4f8b45a5558ad840c3b83c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d55dcc8a4346241fd3c2485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821dbb1eaacf0e73a035722e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78993d62a1de8d4d364c39c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9d09387da200dce30b8a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4988cb4e2c1ba3be62a65321",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a351f5cecdbdf5ca2ce22461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6172c50c733d31659d1f3712",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb44317884cc484316403820",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d1a54234f232e4ce32116f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd4198166e307c838fa719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf83bba60092d4496a432a02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d90a055ab17c48ffafb6043",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7511aeba68caa1e34022c685",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336-343 as amended (not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a1b8bae1917e317cf1ab17526ad901bf95d92d99c02ab1eb7e2a79b978f96944",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian private-sector employer, including a PC 124 construction company, that declares in the DmfA.",
+        "blind": true
+      },
+      "notes": "Both RSZ amount tables (from and before 1 July 2026) and the 2026/3 DmfA table checked; G21 = EUR 2,000 confirmed in PA 2026 art. 103, entry into force art. 108, transitional RD left to the King (art. 107, not archived). Guidance-only basis for G1 and 12-of-20 correctly stated."
+    },
+    {
+      "propositionId": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+      "inputSha256": "a5ba28137966279c092dc09685a64fca90e1a1a39f4d9375205e67563072c296",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later ministerial adaptations or indexation of the RD 1969 amounts after the 17 July 2026 Justel consolidation (not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "a5ba28137966279c092dc09685a64fca90e1a1a39f4d9375205e67563072c296",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian private-sector employer, including a PC 124 construction company, that declares in the DmfA.",
+        "blind": true
+      },
+      "notes": "Art. 34 consolidated text read in full: due dates, K-2 EUR 4,000 threshold, 30/30/25 and 30/35/15%, EUR 450 from third worker, PC 124 Dimona art. 5 carve-out, reduction proviso with art. 54bis and balance deadline match; local-authority deadline variant not relevant."
+    },
+    {
+      "propositionId": "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
+      "inputSha256": "829ef03b1339d4c3a7e707dcbb3e42feb172f6c542469ebd335be4f838c3f47c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a4cf5427c1de6606bdf70f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later ministerial adaptations or indexation of the RD 1969 amounts after the 17 July 2026 Justel consolidation (not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "829ef03b1339d4c3a7e707dcbb3e42feb172f6c542469ebd335be4f838c3f47c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies specifically to employers under joint committee 124 (construction).",
+        "blind": true
+      },
+      "notes": "Art. 34bis §§ 1, 2, 2/1 and 3 read; one-amount vs per-worker wording in § 1 accurately flagged. Linked art. 30bis Social Security Act and RSZ withholding guidance cite unpaid 34bis advances as a withholding trigger for clients; a consequence, not a change to the rule."
+    },
+    {
+      "propositionId": "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+      "inputSha256": "c1c49113487037aa00829fb110fdcbf28d117a69f17e3e2b29a58f34b9954329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a93b8289a9fdd8bd129daeba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later ministerial adaptations or indexation of the RD 1969 amounts after the 17 July 2026 Justel consolidation (not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "c1c49113487037aa00829fb110fdcbf28d117a69f17e3e2b29a58f34b9954329",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian private-sector employer, including a PC 124 construction company, that declares in the DmfA.",
+        "blind": true
+      },
+      "notes": "Art. 54ter §§ 1-2 read: EUR 50 + EUR 4, 5% definitions, EUR 495.79 + 247.89 per 24,789.35 above 49,578.70 and the habitual-fault trigger match. A paragraph in § 2 is shown as '[2 ...]2' (KB 2018-03-18); its content is not visible in the archive."
+    },
+    {
+      "propositionId": "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+      "inputSha256": "f37bd55d2969029d4baeb7165b24ba12c31c14ad9cb7a01ec0c0a123baab89d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f18c1c947fd3f764a3caf647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd5fba816247e35e85bd6a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later ministerial adaptations or indexation of the RD 1969 amounts after the 17 July 2026 Justel consolidation (not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "f37bd55d2969029d4baeb7165b24ba12c31c14ad9cb7a01ec0c0a123baab89d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RSZ power that any Belgian employer, including a construction company, may invoke for its own surcharges and indemnities.",
+        "blind": true
+      },
+      "notes": "Art. 55 §§ 1-5 read: waiver before the end of the second month after the quarter, force majeure, 50%/25% reductions after payment of all contributions, § 3/1 100% case match; discretionary nature stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

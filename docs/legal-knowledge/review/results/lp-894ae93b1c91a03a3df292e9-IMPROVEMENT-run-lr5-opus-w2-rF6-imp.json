@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-894ae93b1c91a03a3df292e9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-rF6-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e71ecdc395252a0ae278037bc3c77f96477d5fe2",
+  "startedAt": "2026-12-11T23:31:00Z",
+  "completedAt": "2026-12-11T23:33:29Z",
+  "assigned": ["lk-431c47ac-671b-4d0b-ae3c-94c8781f690e"],
+  "items": [
+    {
+      "propositionId": "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+      "inputSha256": "62cd7f3e12918fa22e0e3eeca68f6df2901851d22e8403ada14d42f4f70e13ed",
+      "outputSha256": "cb6943175d8b9d914c78b2488037fed4650757a895996b7722d47b37aeffa824",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-lr5-opus-w2-finF6-a] The title and timing state flatly that a withdrawal takes effect on the sixtieth calendar day after the registered letter. Art. 40 § 2, 2° lets the delegated official annul the withdrawal if its reason has disappeared, and 3° lets the official, on reasoned request, extend that period at most until the end of the objection procedure of 4° and 5°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add the annulment and extension to title and timing; state that the minister decides on the objection (§ 2, 5°) and that the objection lies only against a withdrawal.",
+          "resolutionNote": "Confirmed in the archived art. 40 § 2, 2° ('Is inmiddels gebleken ... de beslissing tot intrekking annuleren') and 3° ('De voornoemde ambtenaar kan op gemotiveerd verzoek ... hoogstens verlengen tot afloop van de in 4° en 5° bedoelde procedure'). Quoted as e9 to e11 and added as two exceptions; title and timing/0 now qualify the day-sixty effect; timing/1 adds the minister's decision by registered letter (§ 2, 5°, e13) and that the objection lies against a withdrawal (e12).",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13", "p-54236a3c751d516e19213135"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w2-finF6-a] Art. 40 § 1 gives the power to the minister or the delegated official, but art. 39 § 2 gives it only to the delegated official; the title attributes both grounds to the minister or delegated official.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "rootCause": "OVERGENERALISED",
+          "proposedCorrection": "State that the art. 39 § 2 grounds are decided by the delegated official.",
+          "resolutionNote": "Confirmed: art. 39 § 2 reads 'kan de door de minister gemachtigde ambtenaar beslissen' (e3). Title, actor and action now give the art. 39 § 2 grounds to the delegated official only.",
+          "resolutionEvidence": ["e3", "p-1bb9359e2d99570ebfc866f9"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w2-finF6-b] Art. 40 § 2, 2° and 3° also allow annulment of a withdrawal whose reason has disappeared and extension of the sixty-day term on reasoned request; the objection right of 3° is against a withdrawal decision, not a warning.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add the extension and annulment to timing and say that the objection lies against a decision to withdraw.",
+          "resolutionNote": "Same correction as f1: exceptions added (e9 to e11); timing/1 and the title say the objection lies against a withdrawal ('beroep instellen tegen een beslissing tot intrekking', e12).",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54236a3c751d516e19213135",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c07ca3dc599de29dace65f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 28 February 1994, 14 January 1992 and 13 March 2011 and art. 55 of Regulation (EC) No 1107/2009 (other withdrawal grounds of art. 40 § 1), not read; amending royal decree of 27 February 2019 not archived"
+      ],
+      "notes": "Annulment and extension added as exceptions to the day-sixty effect; art. 39 § 2 power limited to the delegated official; objection against a withdrawal only, decided by the minister. One dated LR5 limitation line added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 9
+  }
+}

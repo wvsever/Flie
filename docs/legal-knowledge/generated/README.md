@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1143. Passage ranges: 150362.
+Sources: 1145. Passage ranges: 150401.
 
 ## Extraction status
 
-- EXTRACTED: 1118
+- EXTRACTED: 1120
 - EXTRACTED_WITH_GAPS: 13
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -37,6 +37,7 @@ Sources: 1143. Passage ranges: 150362.
 - [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (4 explicitly linked sources)
 - [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (2 explicitly linked sources)
 - [Flanders: soil movement (grondverzet) (P1)](topics/reg-1cc2f949-a294-424f-92f2-1da01744e317.md) (2 explicitly linked sources)
+- [Flanders: soil investigation and remediation duties (P2)](topics/reg-13bb05c1-4dc9-4261-abea-04c747b06c05.md) (0 explicitly linked sources)
 - [Wallonia: soil and excavated soil traceability (Walterre) (P1)](topics/reg-a72cab9c-7b96-411c-93f5-a0770ae45bca.md) (0 explicitly linked sources)
 - [Brussels: construction and demolition waste (P1)](topics/reg-c7c04735-ee42-4472-93d3-adda0b5d6c4a.md) (0 explicitly linked sources)
 - [Asbestos by region (P1)](topics/reg-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740.md) (0 explicitly linked sources)
@@ -420,6 +421,7 @@ Sources: 1143. Passage ranges: 150362.
 | [Belgian Official Gazette of 11 July 2022 with the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018, including the full text of annexes 1 and 2 as replaced (Justel shows them as images)](sources/brussels-lez-gazette-2022-07-11.md) | VERIFIED | EXTRACTED | 1108 |
 | [Brussels ordinance of 21 March 2025 allowing certain vehicles in the Brussels LEZ until 31 December 2026 (annulled by Constitutional Court ruling 174/2025)](sources/brussels-lez-ordinance-2025-03-21.md) | SUPERSEDED | EXTRACTED | 13 |
 | [Brussels ordinance of 17 October 2024 moving the next Brussels LEZ stage to 1 January 2027](sources/brussels-lez-postponement-ordinance-2024-10-17.md) | VERIFIED | EXTRACTED | 12 |
+| [Belgian Official Gazette of 13 October 2022, erratum to the Brussels government decree of 30 June 2022 amending the LEZ decree of 25 January 2018 (act 2022/15259 of 11 July 2022): publishes the report to the government left out on 11 July 2022 (numac 2022033418), Dutch text](sources/brussels-lez-report-erratum-gazette-2022-10-13.md) | VERIFIED | EXTRACTED | 29 |
 | [Brussels government decree of 13 November 2008 setting the works exempt from an urban planning permit, from certain advice or from the cooperation of an architect, Justel consolidated text](sources/brussels-permit-architect-exemption-decree-2008-11-13.md) | VERIFIED | EXTRACTED | 291 |
 | [Brussels ordinance of 20 June 2013 on a use of pesticides compatible with the sustainable development of the Brussels-Capital Region, Justel consolidated text](sources/brussels-pesticides-ordinance-2013-06-20.md) | VERIFIED | EXTRACTED | 57 |
 | [Brussels government decree of 31 March 2017 on the basic examination, initial training and continuing training for the phytolicence, Justel consolidated text](sources/brussels-phytolicence-training-decree-2017-03-31.md) | VERIFIED | EXTRACTED | 42 |
@@ -744,6 +746,7 @@ Sources: 1143. Passage ranges: 150362.
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92), annex IIIbis (codes of the second withholding-tax return, incl. the overtime codes and their special rules), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiibis-income-2026.md) | VERIFIED | EXTRACTED | 3 |
 | [Annex IIIter of the KB/WIB 92, all historical versions, FisconetPlus](sources/itc-royal-decree-annex-iiiter-historical.md) | VERIFIED | EXTRACTED | 107 |
 | [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2026.md) | VERIFIED | EXTRACTED | 10 |
+| [Annex IIIter KB/WIB 92 (proof modalities for exemptions from paying over withholding tax), version for income 2027, FisconetPlus](sources/itc-royal-decree-annex-iiiter-income-2027.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 63/19 (overtime: withholding-tax reduction), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-63-19-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Royal decree implementing the Income Tax Code 1992 (KB/WIB 92) art. 95/1 (overtime: exemption from paying over withholding tax), version for income 2026, FisconetPlus](sources/itc-royal-decree-art-95-1-income-2026.md) | VERIFIED | EXTRACTED | 1 |
 | [Art. 95² KB/WIB 92 (two withholding-tax returns for exemptions from paying over), historical versions, FisconetPlus](sources/itc-royal-decree-art-95-2-historical.md) | VERIFIED | EXTRACTED | 317 |

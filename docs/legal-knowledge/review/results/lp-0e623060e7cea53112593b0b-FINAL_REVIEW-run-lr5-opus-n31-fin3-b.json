@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e623060e7cea53112593b0b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-fin3-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ff5baff839d81eb46500223816c60bbf089bfc70",
+  "startedAt": "2026-12-11T17:02:02Z",
+  "completedAt": "2026-12-11T17:04:45Z",
+  "assigned": ["lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665"],
+  "items": [
+    {
+      "propositionId": "lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665",
+      "inputSha256": "77c55910bd20b62745f30a4aa74fae60dae627666f2ee5984229a0ea9bb06af5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6": "d543d2267d2b117d58c52a32efb024d67fa31950be46252af4c85389b6bbe841"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text and the amending act behind the publisher's 3000-01-01 future version (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "77c55910bd20b62745f30a4aa74fae60dae627666f2ee5984229a0ea9bb06af5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that applies for an urban-planning environmental permit in Flanders (own premises or developer-builder projects) is the applicant this paragraph addresses; for client permits it is context only, as the record's relevance note states.",
+        "blind": true
+      },
+      "notes": "Read art. 5.4.1 whole (version 1455665): paragraph count confirmed (third = nine exemptions per sixth-paragraph cross-reference; fifth = reuse rule). Quotes exact; AND of parcel and soil-intervention conditions and both excavation/report conditions correct. Future version 1513604 (3000-01-01) fifth paragraph identical; only 6° changes (art. 81 to 87). Subsection 7 = arts. 5.4.12-5.4.19 confirmed in archived structure. Parallel art. 5.4.2 correctly excluded. EXCEPTION_TO the current d29c1a7d digest (same article/version) is sound. Government Decree art. 5.4.x rule that deviating soil intervention voids the acknowledgement as authorisation is adjacent context, not a limit on reuse."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 26.6,
+      "detail": "run once by the orchestrator at ff5baff839d81eb46500223816c60bbf089bfc70 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at ff5baff839d81eb46500223816c60bbf089bfc70 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

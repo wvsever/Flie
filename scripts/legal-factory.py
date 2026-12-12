@@ -257,6 +257,25 @@ def cmd_runs(args):
     return 1 if errors else 0
 
 
+def cmd_run_log(args):
+    """Append one run to the run log from the usage report the platform produced (input, output, cache read and cache
+    write tokens are copied from it, never typed or estimated)."""
+    text = sys.stdin.read() if args.usage == "-" else pathlib.Path(args.usage).read_text(encoding="utf-8")
+    record = runs.record_from_usage(text, runId=args.run_id, packageId=args.package, role=args.role,
+                                    family=args.family, model=args.model, slot=args.slot, sessionId=args.session,
+                                    variant=args.variant, records=args.records, startedAt=args.started_at,
+                                    completedAt=args.completed_at)
+    log = pathlib.Path(args.log) if args.log else ROOT / runs.RUNS_DIR / f"lr5-{time.strftime('%Y-%m-%d', time.gmtime())}.jsonl"
+    if args.dry_run:
+        print(json.dumps(record, separators=(",", ":")))
+        return 0
+    runs.append_run(log, record)
+    split = ", ".join(f"{k} {record[k]}" for k in ("inputTokens", "outputTokens", "cacheReadTokens", "cacheWriteTokens")
+                      if k in record) or "split unknown (the report carries only a total)"
+    print(f"logged {record['runId']} in {log.name}: totalTokens {record.get('totalTokens', 'unknown')}; {split}")
+    return 0
+
+
 PRECHECKS = (("EVIDENCE", ["scripts/legal-review.py", "check", "--blind"]),
              ("GRAPH", ["scripts/legal-factory.py", "graph"]))
 
@@ -448,6 +467,22 @@ def main(argv=None):
     s.add_argument("--as-of")
     s = add("runs", cmd_runs, help="validate the orchestration run log")
     s.add_argument("--dir")
+    s = add("run-log", cmd_run_log, help="append one agent run to the run log from its usage report")
+    s.add_argument("--usage", required=True, help="usage report file, or - for stdin: a <usage> block, a Claude Code "
+                                                  "--output-format json result, an API message or a transcript")
+    s.add_argument("--run-id", required=True)
+    s.add_argument("--package", required=True, help="lp-... package ID")
+    s.add_argument("--role", required=True, choices=runs.ROLES)
+    s.add_argument("--family", required=True, choices=protocol.FAMILIES)
+    s.add_argument("--model", help="model ID; taken from the report when it names exactly one")
+    s.add_argument("--slot", help="place in the wave, such as A, B, FIX or FIN-A")
+    s.add_argument("--session", help="session ID of the result file the run produced")
+    s.add_argument("--variant")
+    s.add_argument("--records", type=int, help="propositions handed to the run")
+    s.add_argument("--started-at")
+    s.add_argument("--completed-at")
+    s.add_argument("--log", help="run log file (default: review/runs/lr5-<UTC date>.jsonl)")
+    s.add_argument("--dry-run", action="store_true", help="print the record instead of appending it")
     s = add("precheck", cmd_precheck, help="run the evidence and graph checks once for a review wave and write the "
                                           "check entries reviewers copy (LR5 cost trial)")
     s.add_argument("--output")

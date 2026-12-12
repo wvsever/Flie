@@ -1,0 +1,506 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-498c157968d8639d3c4cb02d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p12-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:54:44Z",
+  "completedAt": "2026-12-11T22:57:13Z",
+  "assigned": [
+    "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+    "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+    "lk-4d073ff5-da6b-4c99-aa0b-4e2d1675767e",
+    "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+    "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+    "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+    "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+    "lk-62bd095c-85dd-47b5-8420-9925fd0d1aea",
+    "lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b",
+    "lk-692207fa-08c8-4c5a-810c-3b04242065c2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+      "inputSha256": "40f5bf410112f3acc770c414cc0742d40c744717c846a8f1e5eaaa806fbd3a77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-91c08314f3d6bf195d33da22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8def1398d6ac545da0060126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58bedfbb236ee45cc052851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ccaa28238a67ee0cf50909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76265c08c8e65ebb78476e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "40f5bf410112f3acc770c414cc0742d40c744717c846a8f1e5eaaa806fbd3a77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title VI of the Act reaches only homeworkers (art. 119.1) not covered by the NAR telework agreement; a construction company is affected only for such staff, which the record bounds.",
+        "blind": true
+      },
+      "notes": "Art. 119.9 verified with art. 119.1 § 2 telework exclusion, art. 31 § 2 (the general rule it derogates from) and arts. 119.10/119.12. Claims match the text in force; no transitional or later amendment of art. 119.9 marked."
+    },
+    {
+      "propositionId": "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+      "inputSha256": "55d43585de9d1fcbae4006354d01ce73ca3decb3007ef8cfbc461d04999d899a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Art. 11quater (inserted by the Act of 20 March 2023, in force 8 May 2023; passage p-39e2e9df92a433190e7978c6) adds a cap the record misses: a chain without interruption attributable to the worker that combines one or more fixed-term or specific-work contracts with one or more replacement contracts may not exceed two years in total, otherwise open-ended conditions apply; once only, a replacement contract following successive fixed-term contracts justified under art. 10 is disregarded, provided the whole chain does not exceed three years. The record states the two-year limit only for a single replacement contract and for successive replacement contracts, so a company checking a replacement contract that follows fixed-term contracts would wrongly treat it as compliant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Add to quantities/limitations, with a quote from p-39e2e9df92a433190e7978c6: a chain mixing fixed-term or specific-work contracts and replacement contracts is capped at two years in total (art. 11quater, from 8 May 2023), with the one-time three-year exception for a replacement contract following justified successive fixed-term contracts; consequence: open-ended conditions. Alternatively create a separate record for art. 11quater and link it with EXCEPTION_TO.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 11ter §§ 2 and 3 extend the regime to replacing a statutory public servant who does not or only part-time exercises his office, and to replacing, for the hours not worked, an incapacitated worker doing adapted or other work under art. 31/1 (in force 15 February 2018). The actor 'replacement for a worker whose contract is suspended' omits the § 3 case, which matters for progressive resumption in construction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention art. 11ter § 3 (replacement of a worker in adapted or other work under art. 31/1 for the hours not worked) in the actor or conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e2e9df92a433190e7978c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "55d43585de9d1fcbae4006354d01ce73ca3decb3007ef8cfbc461d04999d899a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of a Belgian construction company's workers and employees, so this rule reaches such a company as employer.",
+        "blind": true
+      },
+      "notes": "Art. 11ter verified in full; art. 11quater found in the same instrument changes the duration cap for mixed chains."
+    },
+    {
+      "propositionId": "lk-4d073ff5-da6b-4c99-aa0b-4e2d1675767e",
+      "inputSha256": "0114ce44c1aa9b12969f80f5aa4b059feb04b0f715388df6f2a7497dc86f3def",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 10 (p-444497f8c536a59fe5c208af) is now in the bundle: outside the art. 10bis limits, successive fixed-term contracts are presumed open-ended unless the employer proves they were justified by the nature of the work or other legitimate reasons. The limitation 'Art. 10 not read' is stale and the title ('at most four') reads as an absolute cap. Art. 11quater (from 8 May 2023) also caps at two years a chain that mixes fixed-term and replacement contracts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the art. 10 limitation with its content (presumption of an open-ended contract, rebuttable by proof of legitimate reasons) and note art. 11quater for chains that include a replacement contract.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-444497f8c536a59fe5c208af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecfef1dc816c5105dbcf78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01e2236eda6aa43a6844a5cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0114ce44c1aa9b12969f80f5aa4b059feb04b0f715388df6f2a7497dc86f3def",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of a Belgian construction company's workers and employees, so this rule reaches such a company as employer.",
+        "blind": true
+      },
+      "notes": "Numbers (4 contracts, >= 3 months, 2 years; >= 6 months, 3 years with prior approval) match art. 10bis §§ 2-3. Separate § 2 and § 3 regimes correctly kept alternative."
+    },
+    {
+      "propositionId": "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+      "inputSha256": "615557faf04d4da8f0b899ecf6142d25387a918b312867bbec262737e34bb0d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing claim cites only art. 73/1 footnote 3; the same wording 'tijdens de periode van uitvoering' in art. 52 § 5 carries marker 8 (Act of 19 December 2025, art. 40, in force 1 January 2026).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that art. 52 § 5 was amended identically by the Act of 19 December 2025, art. 40, in force 1 January 2026 (p-e40b69505aba3fa2f9381171).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4588adc6f6c492c1cfe8cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f23e22860dc770fe9c88976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "615557faf04d4da8f0b899ecf6142d25387a918b312867bbec262737e34bb0d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of a Belgian construction company's workers and employees, so this rule reaches such a company as employer.",
+        "blind": true
+      },
+      "notes": "Arts. 52 § 5 and 73/1 verified; art. 31/1 (no suspension during adapted work) is consistent. No derogation found that restores employer liability."
+    },
+    {
+      "propositionId": "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+      "inputSha256": "e2dc0162735f666a79c4a11faa6ad90cb96f8c295bf9622d6192d828a22418e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b8d00c6820f4e740a4088899",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79d7e5f02b18b8787d0530d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd994e92c6b8e4c23f983959",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc7b51d1c3b2a050cdc2cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fbf286b61b3b41a9aec17d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0046eb510e0efb9291f79a08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current indexed art. 104 threshold for commercial representatives (Belgian Official Gazette notice), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e2dc0162735f666a79c4a11faa6ad90cb96f8c295bf9622d6192d828a22418e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only if the construction company employs commercial representatives under art. 4 of the Act; the record names that actor.",
+        "blind": true
+      },
+      "notes": "Arts. 104-106 verified. 'niet te boven gaat' correctly read as at or below; the six-month and dismissal cases read as in the text. The archived FOD WASO 2026 amounts page gives no representative threshold, so the current indexed amount stays unverified as the record says."
+    },
+    {
+      "propositionId": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+      "inputSha256": "823749dae936819714ee6e76d5fa73d5ef02775a92b31f924b83c403b479c5b8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 31/2 (inserted by the Act of 17 July 2023, in force 1 January 2024) derogates from art. 31 § 2, second paragraph, and § 2/1: when incapacity occurs during annual holidays the worker must always submit a medical certificate and immediately give his stay address if not at home. The record states the two certificate-free first days a year and the 'only if required or requested' certificate duty without this derogation, so an absence or holiday feature built on it would wrongly accept a certificate-free first day falling in a holiday. Homeworkers are also governed by art. 119.9 (certificate always required within two working days). An existing record lk-743f70c5-4d32-4360-8d6f-678420f71758 covers art. 31/2 but is not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Add an exception: 'Not during annual holidays: a certificate is always required (art. 31/2, from 1 January 2024); homeworkers follow art. 119.9.' Link lk-743f70c5-4d32-4360-8d6f-678420f71758 and lk-41b4413e-b2e0-4eb6-988c-dd250bb86702 with EXCEPTION_TO edges and bind their digests.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The two-working-day term applies 'behoudens in geval van overmacht'; the force-majeure qualifier is missing from the timing claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add 'save force majeure' to the certificate deadline.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e84e365305c5a137ed37b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "823749dae936819714ee6e76d5fa73d5ef02775a92b31f924b83c403b479c5b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of a Belgian construction company's workers and employees, so this rule reaches such a company as employer.",
+        "blind": true
+      },
+      "notes": "Art. 31 verified in full incl. §§ 2/1, 3, 3/1 and marker 3 (tweemaal, 1 January 2026). Art. 31/2 in the same instrument changes the certificate exception."
+    },
+    {
+      "propositionId": "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+      "inputSha256": "1d4cb33d1a68fb5750c6a93f497cbefb6f36419267c6a00caa0eb674e8ef4228",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-716c1f815dffb732a083133e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f0a8a41e4a3be370ccacd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a851ebcda6c7c46f0e521e57",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1d4cb33d1a68fb5750c6a93f497cbefb6f36419267c6a00caa0eb674e8ef4228",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of a Belgian construction company's workers and employees, so this rule reaches such a company as employer.",
+        "blind": true
+      },
+      "notes": "Art. 21/1 verified; inserted by the Act of 18 December 2023, in force 1 January 2024. No referring or derogating article found."
+    },
+    {
+      "propositionId": "lk-62bd095c-85dd-47b5-8420-9925fd0d1aea",
+      "inputSha256": "be03bfc100c4a44cf6b3b31129a7b5cac9e6d2491f220aee72f96cd8d263301d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e03c260d8c67bd2376e3bd1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c14a7f48a2970b475137b222",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "be03bfc100c4a44cf6b3b31129a7b5cac9e6d2491f220aee72f96cd8d263301d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of a Belgian construction company's workers and employees, so this rule reaches such a company as employer.",
+        "blind": true
+      },
+      "notes": "Arts. 52 § 4 (accident only) and 54 § 4 (accident or occupational disease) verified; the actor keeps that distinction. Litigation rules and the Accidents at Work Act recourse rules are bounded as unread."
+    },
+    {
+      "propositionId": "lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b",
+      "inputSha256": "d03ec0bcdd9fe87008a4dc3b8a308cd5bb88ff1c6fe6c09a48b6f28b93277a19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d03ec0bcdd9fe87008a4dc3b8a308cd5bb88ff1c6fe6c09a48b6f28b93277a19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Metadata record about the archived copy; it imposes nothing on a company.",
+        "blind": true
+      },
+      "notes": "Title block verified: publication 22 August 1978, entry into force 1 September 1978, consolidated to 15 June 2026, art. 3bis-3ter note."
+    },
+    {
+      "propositionId": "lk-692207fa-08c8-4c5a-810c-3b04242065c2",
+      "inputSha256": "9d84defa2496129ab8fefdf3041cc888a463677e2066f62670e0e73d3823b356",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The § 3 exclusions (paid-sport accident, serious fault) apply to 'het in § 1 bedoelde loon', the guaranteed wage for non-occupational illness or accident only; they do not affect the art. 54 wage after a work accident or occupational disease. The action says 'article 52 guaranteed wage' but the title says 'Blue-collar guaranteed wage' generally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: 'Blue-collar guaranteed wage for non-occupational incapacity (art. 52) excluded for ...'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d84defa2496129ab8fefdf3041cc888a463677e2066f62670e0e73d3823b356",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of a Belgian construction company's workers and employees, so this rule reaches such a company as employer.",
+        "blind": true
+      },
+      "notes": "Art. 52 §§ 3 and 7 verified with footnote 4 (1 January 2022)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
