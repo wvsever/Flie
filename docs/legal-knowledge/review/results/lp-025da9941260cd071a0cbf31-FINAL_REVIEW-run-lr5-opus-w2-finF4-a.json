@@ -1,0 +1,619 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-025da9941260cd071a0cbf31",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-finF4-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2083614e8b80ac263553a05a9a6ad876e07152b5",
+  "startedAt": "2026-12-11T23:23:08Z",
+  "completedAt": "2026-12-11T23:25:51Z",
+  "assigned": [
+    "lk-2d1e0ac2-398b-4963-84ab-3a7f0f53b266",
+    "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+    "lk-6929ff17-cd80-43ce-8598-e7a619a08e91",
+    "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
+    "lk-6c9d65b0-0f6d-40f0-b1a0-289ccab06364",
+    "lk-8c10d652-40d4-40f8-afaa-18ce60837312",
+    "lk-912eba7e-74d4-429e-89a9-fc3a44542d12",
+    "lk-e68b9f45-1fad-476c-b4b4-4363c182b943",
+    "lk-ee82e5af-d0e1-4174-8186-4e53d83d8099"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d1e0ac2-398b-4963-84ab-3a7f0f53b266",
+      "inputSha256": "1251240067fe4111ac5d37347b169dad2be7b15dc65640e990a07272fc246847",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17fb2c74c2ca80954a66d410",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eee5042d11f48e0212ca219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-137b6716a2c4b691c50b33d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b300ee527a0f6db5ae8b17b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7706679fe0ae2b58f54583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a60e0973410a639326d24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c39116abf9ef958b5eb5f68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8deed780c8130951ac16b2fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df5cffd76635044c13ceb83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd8986e39e69cf8f96d9bad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea710ca3a7ed2eac07b4f4c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fddcf9c3f713787d95b6f22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-513ce14a605cc44ec0284e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "OVAM code of good practice 'Veilig werken met asbestdaken en -gevels'",
+        "Asbestcharter voor dakaannemers"
+      ],
+      "attestation": {
+        "propositionSha256": "1251240067fe4111ac5d37347b169dad2be7b15dc65640e990a07272fc246847",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns duties of contractors or employers in Belgium (Flanders/Ghent where stated) that a Belgian construction company can bear.",
+        "blind": true
+      },
+      "notes": "Form, guidance and 2026 decree art. 3, 7 and art. 6, 7 match; RD 19.12.2025 VI.4-20 summary checked against archived text (in force 22.12.2025)."
+    },
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "7d9840dd567a178bb82eb46f793457ac2341606379ec43003c981a1c5c23972b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "The record applies the form's declaration 'minimum efficiency = COP/2.5 per EN 14511' to every heat pump type and pairs it with the category page's per-type Ns table, so it reads as if all non-residential heat pumps were assessed by COP/2.5. The binding instrument in force for these applications (ministerial decree of 26 June 2025, archived as flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26, effective 1 July 2025 to 28 February 2026; art. on heat pumps, 1 f) and annex 2) determines Ns per Regulation (EU) 813/2013 for geothermal and air-water heat pumps, per Regulation (EU) 206/2012 for air-air up to 12 kW, and as COP/2.5 (6 C wet bulb / 20 C, EN 14511) only for air-air above 12 kW; hybrids need the 110% package label. The form and the guidance page overstate the COP/2.5 method. The limitation that the legal basis was 'not read' is no longer adequate since the decree is archived and decides the point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e16", "e17"],
+          "proposedCorrection": "Cite annex 2 of the ministerial decree of 26 June 2025 (and its art. on heat pumps: f) annex 2 for non-residential buildings, g) 55 C, h) validator holding a certificate of competence under Energiebesluit art. 8.5.1 par. 1, 6 or 7, d) active cooling only where sole central heating, invoices from 1 July 2022) as the binding rule; state that COP/2.5 applies under that annex only to air-air heat pumps above 12 kW and that the other types are measured per Regulations 813/2013 and 206/2012; mark the form's and page's general COP/2.5 wording as a form/guidance statement that differs from the decree (decree governs); adjust title and quantities accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "The hybrid condition omits the form's sentence that a solar thermal system is not counted towards the 110% package efficiency, and the title's 'the contractor declares ... that an air-water heat pump is always the sole central heating' turns a form note (the sole-heating question always applies to air-water) into a declaration.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e19"],
+          "proposedCorrection": "Add 'a solar thermal system is not taken into account'; reword the title to 'the sole-central-heating requirement always applies to an air-water heat pump'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b092572db96f23784b2c0091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfaff2a37f76a6460d4616f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87a40191172b92bfbd487d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fecca6130abf4b5716ed4c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89aff7b2fd61f0b81d33df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "RESCERT certification scheme",
+        "EN 14511",
+        "Regulation (EU) 813/2013",
+        "Regulation (EU) 206/2012"
+      ],
+      "attestation": {
+        "propositionSha256": "7d9840dd567a178bb82eb46f793457ac2341606379ec43003c981a1c5c23972b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns duties of contractors or employers in Belgium (Flanders/Ghent where stated) that a Belgian construction company can bear.",
+        "blind": true
+      },
+      "notes": "Form record: form and guidance overstate COP/2.5; binding 2025 decree annex 2 archived and differs."
+    },
+    {
+      "propositionId": "lk-6929ff17-cd80-43ce-8598-e7a619a08e91",
+      "inputSha256": "ab85553e045181d73f9ede1180c766260be44c7eb8a252af58c3d7dd22c6960c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-548792ca6996d5c6362bd068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["SB 250"],
+      "attestation": {
+        "propositionSha256": "ab85553e045181d73f9ede1180c766260be44c7eb8a252af58c3d7dd22c6960c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns duties of contractors or employers in Belgium (Flanders/Ghent where stated) that a Belgian construction company can bear.",
+        "blind": true
+      },
+      "notes": "Art. 37.1 text accurately rendered; split is atomic."
+    },
+    {
+      "propositionId": "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
+      "inputSha256": "edf4f26506b5413a709db947fe2c4dc886c6f7cd954cbd8637e4cbadbdc76ae4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The twenty-worker threshold is stated without how workers are counted. Codex art. II.1-2 par. 2 (archived, wellbeing-at-work-code-2017) counts register calendar days over the four preceding quarters divided by 365, halving workers below three-quarter time, for the group classification that includes group D (fewer than 20, employer as adviser); and art. II.1-10 par. 3 sends certain tasks of group D employers always to an external service.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add a limitation pointing to Codex art. II.1-2 par. 2 for the headcount method (or the linked record) and to art. II.1-10 par. 3 for group D external tasks; note that whether the art. II.1-2 method also governs the art. 33 threshold is not stated.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-343bd386996623d75b888d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1417fed987003a33219b35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca01e2aafdc11f17a4ee43f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57285b082a58b1d144fba215",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0e9a50ba7e154d1a0df0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbb0806c816e7f7bc59102f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-665a81faea33e9a971827e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19dba27fa8bfc72eee4288d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af04955c32c5cc1055562f13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a2a9a2fe3d055374500d2b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "edf4f26506b5413a709db947fe2c4dc886c6f7cd954cbd8637e4cbadbdc76ae4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns duties of contractors or employers in Belgium (Flanders/Ghent where stated) that a Belgian construction company can bear.",
+        "blind": true
+      },
+      "notes": "Binding art. 33/37 correctly separated from guidance."
+    },
+    {
+      "propositionId": "lk-6c9d65b0-0f6d-40f0-b1a0-289ccab06364",
+      "inputSha256": "cccfbbcc815e5b78281acc11279628990798ec3443b58ee1821ed2275db4dec6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-548792ca6996d5c6362bd068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cccfbbcc815e5b78281acc11279628990798ec3443b58ee1821ed2275db4dec6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns duties of contractors or employers in Belgium (Flanders/Ghent where stated) that a Belgian construction company can bear.",
+        "blind": true
+      },
+      "notes": "Ghent supplementary road-marking rule correctly isolated; actor inference flagged."
+    },
+    {
+      "propositionId": "lk-8c10d652-40d4-40f8-afaa-18ce60837312",
+      "inputSha256": "31b73fcc56f64f928d814a3fba5b5a9b255bd637118a9077e3a5e065d7617ba0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8b58749c-7629-4e66-9b84-b9833325cadf": "6b8e624e2c095f79ca92bccb6a8977739c5bc0987f826410b458f0ed04cea002"
+      },
+      "unreadSources": ["training scheme 'herstel standaardbestrating puntwerken'"],
+      "attestation": {
+        "propositionSha256": "31b73fcc56f64f928d814a3fba5b5a9b255bd637118a9077e3a5e065d7617ba0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns duties of contractors or employers in Belgium (Flanders/Ghent where stated) that a Belgian construction company can bear.",
+        "blind": true
+      },
+      "notes": "Category 3 definition checked against art. 50.3 in the PDF."
+    },
+    {
+      "propositionId": "lk-912eba7e-74d4-429e-89a9-fc3a44542d12",
+      "inputSha256": "49dcc77f9e441a408839b4cde7d6269b4f435c7e2107d8ce1a0b34af42a905b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f7da4f0f49c8fdb77ba15e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4300126222e37ff993f940b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babe26c95dcfdd4dbb9d5758",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7535a3328916ade87a34162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5cf05cee75a39215fbbfed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b63cf62881737c1d618f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a911fe88016124f5a7b193a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "49dcc77f9e441a408839b4cde7d6269b4f435c7e2107d8ce1a0b34af42a905b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns duties of contractors or employers in Belgium (Flanders/Ghent where stated) that a Belgian construction company can bear.",
+        "blind": true
+      },
+      "notes": "Codex II.1-6 to II.1-10 correctly summarised; page lists marked as examples."
+    },
+    {
+      "propositionId": "lk-e68b9f45-1fad-476c-b4b4-4363c182b943",
+      "inputSha256": "7127a0e6f875ed618309763a0e94667c3f38b7e430ddda30f5d8793fb022f3e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f7da4f0f49c8fdb77ba15e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4300126222e37ff993f940b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3efe93665db50b16e59e7454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f652a7a51d176f772a0374",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42c791a6c365cf8cddaeafe4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08684a2605397fb155124b6a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7127a0e6f875ed618309763a0e94667c3f38b7e430ddda30f5d8793fb022f3e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns duties of contractors or employers in Belgium (Flanders/Ghent where stated) that a Belgian construction company can bear.",
+        "blind": true
+      },
+      "notes": "Codex II.1-2 construction thresholds correct; boundary ambiguity stated, not settled."
+    },
+    {
+      "propositionId": "lk-ee82e5af-d0e1-4174-8186-4e53d83d8099",
+      "inputSha256": "3059427d4c83ba8c1792ca4ea3a2f41e169cc4bc0f71ae3a431c7a47f44216f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ab675dc9057c9c005b2eacf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a29c377e5d78ef401b7ed96a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2414bb8ef83a297e808b92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca01e2aafdc11f17a4ee43f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0e9a50ba7e154d1a0df0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbb0806c816e7f7bc59102f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-665a81faea33e9a971827e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf2f955384873c0a55963590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19dba27fa8bfc72eee4288d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af04955c32c5cc1055562f13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a2a9a2fe3d055374500d2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e29a8f356207f6e46cebe7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3059427d4c83ba8c1792ca4ea3a2f41e169cc4bc0f71ae3a431c7a47f44216f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule concerns duties of contractors or employers in Belgium (Flanders/Ghent where stated) that a Belgian construction company can bear.",
+        "blind": true
+      },
+      "notes": "Arts. 33, 35, 38 correctly rendered; exceptions accurate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

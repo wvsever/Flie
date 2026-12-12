@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-92c4c905-8d17-4cfe-9291-8d4ade858ed7",
+  "kind": "financial",
+  "title": "Short-contract white-collar employee: seven days' wage after a work accident, commuting accident or occupational disease",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-b1bb079d828144efa40a1912",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bediende als bedoeld in artikel 71 heeft, in geval van arbeidsongeschiktheid wegens beroepsziekte, arbeidsongeval of ongeval op de weg naar of van het werk, recht op zijn (...) loon voor een periode van zeven dagen die aanvangt met de eerste dag van de arbeidsongeschiktheid."
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-b1bb079d828144efa40a1912",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van artikel 54, � 2, eerste en tweede lid, gelden voor dat loon."
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-b1bb079d828144efa40a1912",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De arbeidsdag die onderbroken wordt wegens beroepsziekte, arbeidsongeval of ongeval op de weg naar of van het werk en die aan de bediende wordt uitbetaald krachtens de bepalingen van artikel 27, moet worden beschouwd als de eerste dag van die periode."
+    }
+  ],
+  "actor": {
+    "text": "Employer of a white-collar employee referred to in article 71.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Pays the wage for seven days from the first day of incapacity caused by an occupational disease, work accident or commuting accident; art. 54 § 2 (insurer pays daily allowances to the employer) applies.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Seven days from the first day; the interrupted working day paid under art. 27 counts as the first day.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
+    "Article 72. Article 71 (which employees it covers) was not read.",
+    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence.",
+    "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (interrupted working day counts as the first day). No claim text changed. Article 71 is archived in passage p-4d23906ceec946edee0900ec: it covers employees hired for a fixed term or defined job of less than three months.",
+    "Review 2026-12-10 (Fable, against the saved texts): the proposition carried no register entry; REG-f8914123-76ae-408a-ad42-755998d8c635 (Employment, PC 124 and mobility) was added because it concerns pay kept after a work accident, which is part of the employment and payroll scope of that entry, as for the other propositions on this Act. No claim or quote changed."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "b40d879ac19110dcbf9ec28d792722942586a40b90786fcb199ea61e8eb6fdc8",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 72 was read in full, with art. 71 for the employees it covers, and supports the seven days of pay. It applies to an ordinary employer and its workers; the register entry was added at this review; not legal advice."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-employment-contracts-act-1978-financial-deadline-threshold-and-obligation-propositions"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
+}

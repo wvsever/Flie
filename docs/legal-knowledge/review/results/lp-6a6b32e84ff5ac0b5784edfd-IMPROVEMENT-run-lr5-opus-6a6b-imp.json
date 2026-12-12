@@ -1,0 +1,687 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-6a6b32e84ff5ac0b5784edfd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-6a6b-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b519954d9b409ab3985b793b8c60b577dea4731d",
+  "startedAt": "2026-12-11T00:08:07Z",
+  "completedAt": "2026-12-11T00:16:15Z",
+  "assigned": [
+    "lk-09e26db0-f0bc-462c-b461-385608a7dcd6",
+    "lk-0a6a177c-f1c1-483c-a511-6c40fd52a9ca",
+    "lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755",
+    "lk-1f4813a4-8299-4f50-bc48-7816f878108e",
+    "lk-33654d54-2488-4afc-979e-ba0b2b867810",
+    "lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248",
+    "lk-7f247b86-362f-4f86-a85e-ba9ee726a18b",
+    "lk-9416e834-8d1c-4d22-897a-88eddb4c3862",
+    "lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5",
+    "lk-e89abbb2-1201-48ea-80f7-3e1f67de779b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09e26db0-f0bc-462c-b461-385608a7dcd6",
+      "inputSha256": "8e381f5760f59c5e5dc9a6bef506eb366395576ba1aa331b73024b1141a271d3",
+      "outputSha256": "f80e86fc878015ba0f4db673705afa3a0584d2c9a4eb825c0273571e664297c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The limitation says an RSZ notice 'moves' the December 2026 update to 1 January 2027 and that exceptional dates may occur. The last Thursday of December 2026 is 31 December and 1 January 2027 is the following Friday, so the notice on rsz-withholding-overview (p-d1e19cd9b3e9dc0a6018bc3e) applies the ordinary rule on a public holiday; it is not an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Reword: 'RSZ's overview page confirms the December 2026 update on 1 January 2027, which is the Friday after the last Thursday (31 December 2026), a public holiday; cite rsz-withholding-overview p-d1e19cd9b3e9dc0a6018bc3e.'",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation rewritten and RSZ overview passage added as e4: the December 2026 update on 1 January 2027 is the ordinary Friday after the last Thursday (31 December 2026 is a Thursday).",
+          "resolutionEvidence": ["p-d1e19cd9b3e9dc0a6018bc3e"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] The limitation says the move of the December 2026 update to 1 January 2027 is 'not in the assigned passages'. It is archived in RSZ's overview page (rsz-withholding-overview p-d1e19cd9b3e9dc0a6018bc3e: 'voor de maand december 2026 zullen plaatsvinden op 1 januari 2027'), which falls inside the current period and departs from the Friday-after-last-Thursday rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite rsz-withholding-overview p-d1e19cd9b3e9dc0a6018bc3e and record the December 2026 publication on 1 January 2027 as a timing exception (guidance) instead of an unsourced limitation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Overview passage cited (e4). The reviewer's 'departs from the rule' is not adopted: 31 December 2026 is the last Thursday, so 1 January 2027 follows the ordinary rule; recorded in timing, not as an exception.",
+          "resolutionEvidence": ["p-d1e19cd9b3e9dc0a6018bc3e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: December 2026 publication date sourced and shown to follow the ordinary rule.",
+      "changeKind": "STALE_LIMITATION"
+    },
+    {
+      "propositionId": "lk-0a6a177c-f1c1-483c-a511-6c40fd52a9ca",
+      "inputSha256": "be5d798a4da61fab32a917c690bfa3c55b177f233064155173dbc7df09a3145a",
+      "outputSha256": "49b1c87201934401dd92ff1f4bcceaf75506de7420e01920a3fcac9c92ed7c1a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The conflicting RSZ guidance (pay the whole social part to 'Retenue Sociale Inhoudingen') is placed in conditions, which reads as a prerequisite of the law's obligation. It is a competing guidance reading (register conflict 24), not a condition; under D-047877e9 the default is art. 53bis/2 and art. 15/1, § 6 ('storten aan het Rijksinstituut').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Move the guidance text from conditions to limitations (or a conflict edge to lk-0dc2dc18), stating that the law text is the default and the account is a company value if built (Q-e694eb3e conflict 24).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Guidance removed from conditions; it is now a CONFLICTS_WITH edge to lk-0dc2dc18 (evidence e1 to e6) and an LR5 limitation citing register conflict 24, law text default.",
+          "resolutionEvidence": ["p-b9d6773462014da9695788aa", "p-45b42e3806f7a33108c54560"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] Limitation 2 and the 2026-12-10 follow-up say the RSVZ start is unfound/open. Register Q-e694eb3e conflict 4 was corrected on 10 December 2026: default is the law text, in force from 1 July 2024 at the latest (Programme Act of 22 December 2023, art. 77), the Justel footnote of art. 15/1 agrees, and the RSVZ date of 30 October 2026 is guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace with: 'Default start under register conflict 4: 1 July 2024 at the latest (law text); RSVZ's 30 October 2026 is guidance, a company value.'",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitations 2 and 8 now follow register conflict 4: law-text default, in force from 1 July 2024 at the latest; 30 October 2026 is guidance."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "[Opus a f3] Art. 53bis/2, second paragraph, also requires the payer to send RSVZ, simultaneously, the contractor's enterprise number, invoice date, number and amount excl. VAT and a copy of the invoice. Not part of this atomic claim; check that another proposition covers it.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1"],
+          "resolutionNote": "The information duty of art. 53bis/2, second paragraph, is carried by lk-35e6632a (as reviewer b notes); a pointer is added to the LR5 limitation.",
+          "resolutionEvidence": ["p-b9d6773462014da9695788aa"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The only 'condition' is RSZ guidance that conflicts with the law text; it is not a prerequisite of the art. 53bis/2 duty and could be read as one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Move the guidance conflict from conditions to limitations (with a link to register conflict 24), leaving conditions empty or stating the real trigger: an amount withheld under art. 15/1, § 6 of royal decree no. 38.",
+          "resolutionNote": "Same as a f1: guidance moved out of conditions into a CONFLICTS_WITH edge and a limitation; conditions now empty (the trigger is in the actor).",
+          "resolutionEvidence": ["p-b9d6773462014da9695788aa"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] Limitation 2 and the 2026-12-10 follow-up say the register still records the RSVZ start as unfound; register conflict 4 (Q-e694eb3e) now sets the company-value default to the law text, in force from 1 July 2024 at the latest (art. 77 Programme Act of 22 December 2023).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitation to cite register conflict 4's current default (law in force from 1 July 2024 at the latest; guidance's 30 October 2026 is not the default).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Start notes updated to register conflict 4's current default."
+        }
+      ],
+      "passages": [],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Guidance moved from conditions to a CONFLICTS_WITH edge (schema 1.2.0) and a limitation; start notes follow conflict 4. Law claims unchanged.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755",
+      "inputSha256": "20211c7b8e31bc5ca5cd8bbc22f0dbfcdb313d220c273de0884778fdf83299dd",
+      "outputSha256": "afd83cb258b0c9c50aa8601223f7d3f2b0f5ba1d12e5fbca34ae1bed1a87958a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] Kind 'obligation' with an action stating that the payer pays the RSVZ part to 'Retenue Sociale Inhoudingen' 'rather than directly to RSVZ' rests on RSZ guidance alone and contradicts the instrument in force: art. 53bis/2 ('uitsluitend door overschrijving op de bankrekening van het Rijksinstituut') and art. 15/1, § 6 of royal decree no. 38 ('storten aan het Rijksinstituut'). The protocol forbids inferring an obligation from guidance alone, and under D-047877e9 / Q-e694eb3e conflict 24 the law is the default and the account is a company value. The law text sits in conditions, as if it qualified the guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Reframe as a guidance reading: action 'RSZ's FAQ, notice and BillRetainment page instruct payers to pay the social part, RSVZ part included, to Retenue Sociale Inhoudingen (BE76 6790 0001 9295)'; state in limitations that the default under D-047877e9 is art. 53bis/2 and art. 15/1, § 6 (payment to RSVZ's account), that no archived text says whose account BE76 6790 0001 9295 is, and link register conflict 24; move the law text out of conditions (or into a CONFLICTS_WITH edge to lk-0a6a177c).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Recast as guidance: kind obligation -> reference; title, actor and action say what RSZ instructs; the action states that it departs from art. 53bis/2 ('uitsluitend door overschrijving op de bankrekening van het Rijksinstituut'); the law is no longer a condition; the conflict edge to lk-0a6a177c is stored there; account owner stays unknown; register conflict 24 cited, law default.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e4",
+            "p-b9d6773462014da9695788aa",
+            "p-978d12cecfdd5777c072eb8b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] Limitation 2 cites the RSVZ press release ('aan het RSVZ worden gestort') as a conflict source next to the law; the press release is guidance, so it supports the law's reading but is not a legal source.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Label the press release and RSVZ page as guidance agreeing with the law text; the conflict is law versus RSZ guidance.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Limitation 2 now labels the press release and RSVZ page as guidance agreeing with the law; the conflict is law against RSZ guidance."
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Recorded as an 'obligation' whose actor and action come only from RSZ guidance (FAQ, notice, BillRetainment page), while the binding text placed in 'conditions' says the opposite: art. 53bis/2 of the royal decree of 19 December 1967 (restored by the royal decree of 17 July 2024) requires payment 'uitsluitend door overschrijving op de bankrekening van het Rijksinstituut', and art. 15/1, § 6 of royal decree no. 38 requires the 15% to be paid 'aan het Rijksinstituut'. Under D-047877e9 and register conflict 24 the default is the instrument in force; guidance cannot be the obligation. The law is also not a 'condition' of the guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Recast as a guidance statement (actor: RSZ; action: RSZ's FAQ instructs payers to pay the whole social part, RSVZ part included, to 'Retenue Sociale Inhoudingen'), not as the payer's legal obligation; state that the default from the law in force is payment to RSVZ's account (art. 53bis/2; art. 15/1, § 6), that no archived text identifies the owner of BE76 6790 0001 9295, and that the company decides under register conflict 24. Alternatively merge it into lk-0a6a177c as the recorded guidance reading.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same correction as a f1 (recast as RSZ guidance with the law as default under conflict 24); not merged into lk-0a6a177c, the CONFLICTS_WITH edge links them.",
+          "resolutionEvidence": ["e1", "e2", "e4", "p-b9d6773462014da9695788aa"]
+        }
+      ],
+      "passages": [],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Guidance-as-law corrected: now an RSZ guidance reference that departs from art. 53bis/2; law default per conflict 24; account owner unknown.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-1f4813a4-8299-4f50-bc48-7816f878108e",
+      "inputSha256": "12447daf5957f18ac37fe221485cfc6b0a7ed11c0280c5d1d4ce5e47b94e8490",
+      "outputSha256": "6b5fdd806c7046d32b44abe27408623a9cca41257c0801d4328fcd614235f422",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The statutory definitions and the exclusion of a natural-person principal acting exclusively for private purposes (art. 30bis, § 10) are placed in conditions. § 10 is an exception to the article, not a prerequisite of the definition, and is absolute for art. 30bis (the notice's 'in het algemeen' is softer, as the limitation notes).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e10"],
+          "proposedCorrection": "Move the § 10 exclusion (and art. 15/1, § 7 of royal decree no. 38, same wording) into exceptions; keep the statutory definitions as the primary claim with the guidance as agreeing wording.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The art. 30bis, § 10 exclusion and the notice's softer wording moved from conditions to exceptions; definitions stay as conditions. Art. 15/1, § 7 of royal decree no. 38 was not added (the record is about the RSZ definitions).",
+          "resolutionEvidence": ["p-424476065e5497d5fae724d0", "p-f95d6ca468b7c394cc827a0a"]
+        }
+      ],
+      "passages": [],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Art. 30bis § 10 exclusion moved to exceptions.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-33654d54-2488-4afc-979e-ba0b2b867810",
+      "inputSha256": "c2831fbf1f771c223fe6c6a411dca40b608652e92e38dc97d87ce7888ddad5de",
+      "outputSha256": "06c9ce23fb18179b71c10fe69ca06ddbe832c488ef9b07b69fc81a83b3c730ea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The duty to consult 'at contract and before each payment' is guidance wording ('moet'); no archived law text imposes a consultation as such. The law ties joint liability to debts at the conclusion of the contract (art. 30bis, § 3) and withholding to debts at the moment of payment, established with the public database that has evidential force (art. 30bis, § 4; art. 15/1, § 6 royal decree no. 38). The claim is consistent with the law but should be anchored there.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Add the statutory anchors (social-security-act-1969 art. 30bis §§ 3-4; royal-decree-38-1967 art. 15/1 § 6, p-b318df032fa7a5a808cf9e5c) and state that the consultation is RSZ's practical instruction for establishing those moments.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Statutory anchors added as a separate timing claim (e13 to e18): art. 15/1 §§ 4-6 RD 38, art. 30bis §§ 3-4, Recovery Code art. 55 § 1; RSZ's consultation is stated as its practical instruction.",
+          "resolutionEvidence": [
+            "p-a8382f1f93e77579d87b517e",
+            "p-128cadafd96d426933a3f9ca",
+            "p-b318df032fa7a5a808cf9e5c",
+            "p-2e81f493b150b2b7a3791242",
+            "p-07a31f6a647d23be01194a45",
+            "p-0092b24d6492a5a0f04cfbbd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "[Opus b f1] Kind 'obligation' to consult at contract signature and before each invoice payment rests on RSZ guidance only. The archived law frames consultation as a permitted means, not a duty: art. 15/1, § 5 of royal decree no. 38 ('kan ... op elk moment nagaan'), and the database has probative force (art. 30bis, § 4, sixth paragraph; art. 15/1, § 4). The legal duties are joint liability for debts existing when the contract is concluded (art. 30bis, § 3; Recovery Code art. 54) and withholding at each payment to a payee with debts at that moment (art. 30bis, § 4; Recovery Code art. 55; art. 15/1, § 6). The protocol bars inferring an obligation from guidance alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Recast the timing claim as RSZ guidance ('RSZ instructs ...'), or change the kind and add the legal anchors: the withholding duty is assessed at each payment against the public database (art. 30bis, § 4; art. 15/1, § 6; Recovery Code art. 55), and contract-time debts trigger joint liability (art. 30bis, § 3; Recovery Code art. 54). State that consulting is the practical means and that the law (art. 15/1, § 5) says 'kan'.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: art. 15/1, § 5 says 'kan ... op elk moment nagaan'; no archived text imposes consultation. Kind obligation -> reference, title, action and timing labelled RSZ guidance ('moet'), and the legal duties at contract conclusion and at each payment cited (e13 to e18). Recovery Code art. 54 not cited.",
+          "resolutionEvidence": [
+            "p-a8382f1f93e77579d87b517e",
+            "p-2e81f493b150b2b7a3791242",
+            "p-07a31f6a647d23be01194a45",
+            "p-0092b24d6492a5a0f04cfbbd",
+            "p-b318df032fa7a5a808cf9e5c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Consultation duty recast as RSZ guidance; statutory moments and art. 15/1 § 5 'kan' cited.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248",
+      "inputSha256": "168af77fb406cf18398153eec8db231d03e39d2b744ee0c38dbd59fda1965865",
+      "outputSha256": "258730a5b9df0d029c42ea7c0a910eae53abb222aa4e3a075ce0f0dccbfc546d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The percentages are cited only from guidance although the statutes are archived and agree: 35% of the amount owed excl. VAT (art. 30bis, § 4, Act of 27 June 1969), 15% (Recovery Code art. 55, § 1, read in recovery-code-art-55) and 15% (art. 15/1, § 6, royal decree no. 38). A financial amount should rest on the binding text; the 50% cap rightly stays guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add statutory evidence for 35%, 15% (tax) and 15% (RSVZ), each of the amount owed per payment excl. VAT, and keep the 50% cap and the combined results as RSZ guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Statutory percentages added as the first quantity (e12 to e14): 35% art. 30bis § 4, 15% Recovery Code art. 55 § 1, 15% art. 15/1 § 6, each of the amount owed at the payment excl. VAT; RSZ figures and the 50% cap stay guidance.",
+          "resolutionEvidence": [
+            "p-07a31f6a647d23be01194a45",
+            "p-0092b24d6492a5a0f04cfbbd",
+            "p-b318df032fa7a5a808cf9e5c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] A threshold proposition on withholding percentages cites guidance only and leaves exceptions empty, although the binding texts are archived and qualify the percentages. (a) The base is the amount owed at that payment, excluding VAT, not 'the invoice' (art. 30bis, § 4; Recovery Code art. 55, §§ 1-2; art. 15/1, § 6). (b) The RSZ and tax withholdings are limited to the payee's debts at the time of payment (art. 30bis, § 4, third paragraph; Recovery Code art. 55, § 3), with the certificate route for invoices of EUR 7,143 or more. RSZ's notice says the RSVZ part has no such limitation. (c) Art. 30bis, § 4 excludes a non-established employer with no Belgian social debts whose workers all hold posting certificates. (d) Limitation 2 says no 50% cap appears in the statutory texts. That is right literally, but art. 15/1, § 1, 5°, fourth indent of royal decree no. 38 excludes self-employed debts where the debtor already has a debt under art. 30bis or 30ter and under art. 55 of the Recovery Code. This produces the '15% fiscal + 35% social' result the proposition attributes to guidance alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Add the statutory percentages with evidence (art. 30bis, § 4: 35%; Recovery Code art. 55: 15%; art. 15/1, § 6: 15%) and state the base as the amount owed at the payment, excl. VAT. Add exceptions for the limit to the payee's debts and the certificate route (RSZ and tax parts), and for the posted non-established employer. Replace limitation 2 with the art. 15/1, § 1, 5° mechanism and keep register conflict 56 for the residual guidance-only 'cap' wording.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the texts. Base stated as the amount owed at the payment excl. VAT; exceptions added: limitation to the payee's debts (art. 30bis § 4 third para; art. 55 § 3; none in art. 15/1 § 6), the EUR 7,143 certificate route, the posted non-established employer, and the art. 15/1 § 1 5° fourth-indent exclusion; limitation 2 rewritten to explain that this indent produces the 50% result, with the 'en' reading left open (lk-581d76b9) and a suggestion that the register owner revisit conflict 56.",
+          "resolutionEvidence": [
+            "p-07a31f6a647d23be01194a45",
+            "p-0092b24d6492a5a0f04cfbbd",
+            "p-ca666b97bb201a4a20e8cb9b",
+            "p-b318df032fa7a5a808cf9e5c",
+            "p-2568cc1f49a6be9966f4b97e",
+            "p-598ed73ca5f65638c93131da"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Statutory percentages, base and limits added; 50% result explained by art. 15/1 § 1 5° fourth indent; conflict 56 flagged for the owner.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7f247b86-362f-4f86-a85e-ba9ee726a18b",
+      "inputSha256": "08aeb1514adf0b0f773ad03c1a1355d87d59136b87da19cc5f33b821a215af3c",
+      "outputSha256": "e583dbf49339f7e8ebab34e51fc044d2bb1d427b704a459c04c76463e387e808",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] The action states as an obligation that the payer prepares the payment via checkinhoudingsplicht.be or BillRetainment and states the structured communication. The sources make preparation optional ('U kunt de betaling ... voorbereiden', 'kan u ... voorbereiden') and present the communication as advisable ('Waarom is het aangewezen ...': faster processing); only 'Vermeld de gestructureerde mededeling' is imperative, and that is guidance. What is mandatory is the payment itself, at the time of the invoice payment (art. 30bis, § 4; art. 53bis/2). An option recorded as a duty could become a blocking rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Rephrase: 'May prepare the social-part payment via checkinhoudingsplicht.be or BillRetainment, which returns a unique structured communication; RSZ asks that it be stated on the payment (guidance). For the tax part, FOD Financiën's attestation gives the communication.' Keep kind obligation only for the statutory payment, or change the kind.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified ('U kunt ... voorbereiden', 'Vermeld' is guidance). Kind obligation -> reference; the action says preparation is optional and the communication is RSZ's request; the LR5 limitation states that the law requires the payment at the time of the (sub)contractor's payment.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e6",
+            "p-c965d1374b1549b8d5246d64",
+            "p-b9d6773462014da9695788aa"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] For the RSVZ part the royal decree of 17 July 2024 (art. 53bis/2, second paragraph) requires sending RSVZ the enterprise number, invoice data and an invoice copy at the time of the transfer; the guidance procedure here does not mention it, and the certificate condition omits the notice's statement that the RSVZ rules provide no limitation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation pointing to art. 53bis/2, second paragraph, and to the notice's 'De wetgeving ... van zelfstandigen voorziet geen beperking' (p-336c6516056c7f964822f266).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation points to art. 53bis/2, second paragraph (lk-35e6632a); the certificate condition now quotes the notice's 'voorziet geen beperking' (e12).",
+          "resolutionEvidence": ["p-336c6516056c7f964822f266", "p-b9d6773462014da9695788aa"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Kind 'obligation' to pay with a unique structured communication rests on RSZ guidance only. It omits the binding payment content. Art. 23 of the royal decree of 27 December 2007 (royal-decree-2007-12-27, read directly) requires the RSZ transfer, made at the same time as the payment, to state the payee's name, enterprise number and, where applicable, address, the words 'Art. 30bis' (or 30ter), and the invoice date, reference and amount excl. VAT. For the RSVZ part, art. 53bis/2 requires the enterprise number, invoice date, number, amount and a copy of the invoice (see lk-35e6632a). The structured communication is RSZ's practical vehicle and has no legal source in the texts read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Recast as guidance ('RSZ instructs payers to ...') and add a limitation or link to the statutory content requirements: art. 23 of the royal decree of 27 December 2007 for 30bis/30ter, art. 53bis/2 for RSVZ (lk-35e6632a), and Recovery Code art. 55 with the FOD Financiën certificate for the tax part.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Recast as guidance (kind reference) and an LR5 limitation records the statutory content: art. 23 of the royal decree of 27 December 2007 (transfer to RSZ's State account at the same time as the payment with name, enterprise number, address where applicable, 'Art. 30bis'/'30ter', invoice date, reference and amount excl. VAT) and art. 53bis/2 for the RSVZ part (lk-35e6632a); whether the structured communication alone satisfies these is left unknown.",
+          "resolutionEvidence": ["p-c965d1374b1549b8d5246d64", "p-b9d6773462014da9695788aa"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The action combines three regimes (social-part preparation via RSZ, tax-part payment via the FOD Financiën certificate, notification of the payee). The certificate condition (e10, e11) omits that RSZ's notice says the RSVZ part cannot be limited ('voorziet geen beperking', p-336c6516056c7f964822f266).",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e5", "e10", "e11"],
+          "proposedCorrection": "Split the tax-part payment reference into its own proposition, or move it to a limitation; add to the certificate condition that it does not apply to the RSVZ part.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The RSVZ 'geen beperking' note is added to the certificate condition (e12). The tax-part sentence is kept in the action, labelled guidance, and not split; the limitation says so.",
+          "resolutionEvidence": ["p-336c6516056c7f964822f266"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-336c6516056c7f964822f266",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Optional preparation no longer stated as a duty; statutory payment content (RD 27 Dec 2007 art. 23; art. 53bis/2) recorded.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9416e834-8d1c-4d22-897a-88eddb4c3862",
+      "inputSha256": "5bd22e29b65c76bdba4f1e3a14192b161be34b70280a45b169b68ee113f84b78",
+      "outputSha256": "e91f1b162e8e80cdc855382e6fc3d6381a408c0016c270e00404edf6a1feb1c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] The proposition says no legal text for the cap or the neutralisation was found. Art. 15/1, § 1, 5°, fourth indent of royal decree no. 38 (archived; read directly) provides it: amounts are not social debts for art. 15/1 'voor zover er in hoofde van de schuldenaar reeds een schuld bestaat zoals bedoeld in de artikelen 30bis of 30ter ... en zoals bedoeld in artikel 55' of the Recovery Code. This yields exactly the test-scenario results (RSZ + RSVZ + tax: 15% + 35%; RSZ + RSVZ without tax: 50%). The law frames it as an exclusion from 'social debts' while the debtor has both debts, not as a 50% cap applied by an algorithm on a debt that 'remains owed'. The proposition therefore states the rule's authority wrongly and misdescribes how the law and guidance relate (register conflict 56 records 'no joint cap' in law).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6", "e7"],
+          "proposedCorrection": "Cite art. 15/1, § 1, 5°, fourth indent as the legal basis and state the condition in its terms (the RSVZ 15% does not apply while the payee has debts under art. 30bis/30ter and under art. 55 of the Recovery Code). Keep the 50% 'cap' and 'neutralisation' wording as RSZ guidance. Ask the register owner to revisit conflict 56's 'no joint cap' reading, which the analysis of 6 December 2026 already derives from art. 15/1, § 1, 5°.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 15/1, § 1, 5°, fourth indent excludes the self-employed debts while the debtor has a 30bis/30ter debt and an art. 55 debt; on the literal 'en' reading this yields every test-scenario row. Added as a law condition (e9 to e11), the guidance condition labelled, limitation 4 corrected, and an LR5 note says the law frames it as an exclusion, not a cap, leaves the 'en' reading open (lk-581d76b9) and suggests the register owner revisit conflict 56. Register not edited.",
+          "resolutionEvidence": [
+            "p-2568cc1f49a6be9966f4b97e",
+            "p-598ed73ca5f65638c93131da",
+            "p-6fed2588a6f6b5177ef4b467"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Art. 15/1 § 1 5° fourth indent added as the legal basis of the neutralisation result; conflict 56 should be revisited by the register owner (not edited).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5",
+      "inputSha256": "284a0c330746c50098ab8b933e387e36bb303967efdaa34efc3bf7f09a11ba9e",
+      "outputSha256": "f49543e9bf034f5fd138a7dede75a3aebd4488689321f973483c981566b9adb1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The timing attaches the press release's 'tenzij de inhoudingplicht eindigt en de status onmiddellijk wordt aangepast' to green and grey statuses. A green or grey status has no obligation that can end; the clause describes a red status changing, which RSZ's FAQ (e6) and overview (p-8bd92fb223d5ee0fb068a20a) state without any exception for green or grey.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Timing: 'Green and grey statuses remain valid until the next monthly update (RSZ overview, FAQ; RSVZ press release). A red status applies only at consultation and can change to green at any moment when the obligation ends.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Timing now says green and grey stay valid until the next update (RSZ FAQ e9, e10; release) and that the release's 'tenzij' clause can only describe a red status changing.",
+          "resolutionEvidence": ["p-3facccfc250e8073957717a1", "p-0a19892e5d747a06f79f40d9"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] The limitation says art. 15/1 of royal decree no. 38 and the start texts were not read; art. 15/1 is archived (royal-decree-38-1967) and the start is settled for Flie by register conflict 4 (law-text default, 1 July 2024 at the latest).",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Update to cite royal-decree-38-1967 art. 15/1, §§ 4 and 6, and register conflict 4.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation 1 rewritten: art. 15/1 § 4 read and cited; start follows register conflict 4.",
+          "resolutionEvidence": ["p-128cadafd96d426933a3f9ca"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The limitation says art. 15/1 of royal decree no. 38 was not read for this proposition. It is archived (royal-decree-38-1967). § 4, second and third paragraphs, supports the claims: listing in a public database with probative force, and removal as soon as the payee has no more social debts. This backs the claim that a red status can change at any moment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Cite art. 15/1, § 4 (royal-decree-38-1967) for the probative force of the database and the immediate removal once debts are cleared, and drop the 'none read' wording for art. 15/1.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Art. 15/1, § 4 (evidential force; removal once no more debts) added to the red-status condition (e8, e11); 'not read' wording dropped.",
+          "resolutionEvidence": ["p-128cadafd96d426933a3f9ca"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Release's 'tenzij' clause no longer attached to green/grey; art. 15/1 § 4 cited; start per conflict 4.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-e89abbb2-1201-48ea-80f7-3e1f67de779b",
+      "inputSha256": "5e4376a01a2f2cacb1d11f388ef39ecba8f0387eb6f41f0de1f18330f8a67628",
+      "outputSha256": "77c582c054510e7539e62734ca90f483f6336a00150ed85563df439a77127317",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] A P0 financial obligation is stated from an RSVZ press release only, while the binding text is archived and differs: art. 15/1, § 6 of royal decree no. 38 (royal-decree-38-1967, p-b318df032fa7a5a808cf9e5c) requires, at each payment of part or all of the price to a contractor found at that moment in the public database to have social debts, withholding 15% 'van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde' and paying it to RSVZ 'volgens de door de Koning bepaalde regels'. The release's '15 % van het factuurbedrag exclusief btw' and 'voor de betaling ... nagaan' misstate the base (amount owed per payment, not the invoice amount; matters for partial payments and advances) and the trigger (database status at payment).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 15/1, § 6 as primary evidence; restate action and quantity per the law (15% of the amount owed at each payment, excl. VAT, when the database shows social debts at that moment; payment to RSVZ per art. 53bis/2); keep the release's wording as a guidance reading in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Corrected in place: art. 15/1 § 6 is primary evidence (e4, e5); trigger = database listing at the moment of payment (§§ 4, 6); base = amount owed excl. VAT at each payment; payment to RSVZ (art. 53bis/2, conflict 24 law default); the release's wording kept as guidance. Not marked SUPERSEDED because the graph requires a SUPERSEDES back-edge on lk-851bdea3, outside this package; the limitation asks a later package to do it.",
+          "resolutionEvidence": ["p-b318df032fa7a5a808cf9e5c", "p-128cadafd96d426933a3f9ca"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] No exceptions recorded although art. 15/1 has them: § 7 natural-person principal for private purposes; § 1 excludes debts not exceeding the indexed threshold, debts not yet due, debts under a respected payment plan and debtors already listed under arts. 30bis/30ter or Recovery Code art. 55.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add these exceptions from royal-decree-38-1967 art. 15/1 (§ 1 and § 7).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions added: § 7 private natural-person principal (e7) and the § 1, 5° exclusions (e8 to e12).",
+          "resolutionEvidence": [
+            "p-d12402609870d65fa559f543",
+            "p-2568cc1f49a6be9966f4b97e",
+            "p-598ed73ca5f65638c93131da"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f3] Limitation 1 says art. 15/1 and any start text were not read; art. 15/1 is archived, and register Q-e694eb3e conflict 4 sets the default start as the law text's (1 July 2024 at the latest), with the release's 'eind oktober' as guidance.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitation and add the start reading with register conflict 4.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation 1 rewritten: art. 15/1 read; start per register conflict 4 (law default, 1 July 2024 at the latest; 'end of October' is guidance)."
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] An 'obligation' sourced only from an RSVZ press release, though the binding text is archived (art. 15/1, §§ 1, 4, 6 and 7 of royal decree no. 38; law-based proposition lk-851bdea3). The release's wording departs from the law on material points. Trigger: the law requires the payee to be listed in the public database at the time of payment (§ 6, after notice and 15 days, § 4), not merely to 'have social debts'. Base: 15% of the amount owed at that payment excl. VAT, not 'the invoice amount'. Exception: § 7 excludes a natural-person principal acting for private purposes, and § 1, 5° excludes certain debts. Payee: the release says 'aan het RSVZ', which matches the law, but the limitation leaves it 'unresolved' without saying the law sets the default (register conflict 24).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Supersede by or merge into lk-851bdea3 (law-based), or recast as 'RSVZ's press release describes ...' with the differences from art. 15/1, § 6 listed: database listing at payment, base = amount owed excl. VAT, § 7 exclusion. State that the payee default is RSVZ's account under art. 53bis/2 (register conflict 24).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same correction as a f1. Supersession by lk-851bdea3 (the reviewer's first option) could not be recorded without editing lk-851bdea3, outside this package; the record is corrected in place and flagged as a duplicate for later supersession.",
+          "resolutionEvidence": [
+            "p-b318df032fa7a5a808cf9e5c",
+            "p-128cadafd96d426933a3f9ca",
+            "p-d12402609870d65fa559f543"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: Corrected in place to the statutory rule (supersession blocked: back-edge on lk-851bdea3 is outside the package); duplicate of lk-851bdea3 flagged.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

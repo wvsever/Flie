@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a055e6b9-683b-4583-9f2b-67a887388519",
+  "kind": "exception",
+  "title": "VLAREM II annex 1, classification list, rubric 1.2 (version from 3 November 2026): a store of more than 5000 kg of bitumen (aardpek), tar, asphalt, pitch and similar substances is a class 2 installation with VLAREBO letter A; temporary storage on a building site (bouwplaats) is not classified",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-32a956e5f9a96d92793b5555",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Art. Rubriek 1 tot 2.3.4.1. (vanaf 2026-11-03)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-32a956e5f9a96d92793b5555",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "rubriek | omschrijving | klasse | opmer- kingen | coör- dinator | MBS | VLAREBO"
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-32a956e5f9a96d92793b5555",
+      "versionId": "",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "1.2. | opslagplaats voor aardpek, teer, asfalt, pek en dergelijke stoffen van meer dan 5000 kg uitzondering: de tijdelijke opslag op een bouwplaats is niet ingedeeld. | 2 | | | | A"
+    }
+  ],
+  "actor": {
+    "text": "A road-works or roofing contractor storing bitumen, tar, asphalt or pitch at a yard or on a building site.",
+    "evidenceIds": ["e3"]
+  },
+  "action": {
+    "text": "Treats a store of more than 5000 kg of such substances as a class 2 installation (VLAREBO A), but temporary storage on a building site as not classified.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The stored quantity exceeds 5000 kg.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Temporary storage on a building site is not classified.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Rubric block in its version from 3 November 2026.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "More than 5000 kg.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); the rubric block is headed 'Art. Rubriek 1 tot 2.3.4.1. (vanaf 2026-11-03)'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "The classification list (annex 1 to VLAREM II, 'BIJLAGE 1. INDELINGSLIJST') is extracted as table rows separated by '|' (rubric | description | class | remarks | coordinator | environmental management system | VLAREBO); the passage index mechanically labels these rows 'Art. 5.59.1.2 §3', which is an extraction artefact and not the legal locator. Empty cells and row breaks were read from the extraction and must be checked in the authentic annex.",
+    "'Temporary' is not defined in this rubric; the DABM definition of temporary installations linked to a construction site (at most one year, lk-52700450-…) may guide it but its application here was not verified.",
+    "Whether a classified installation of class 1 or 2 needs an environmental permit and one of class 3 a notification follows from the decree of 25 April 2014 and DABM, not from this passage; the class shown here is not by itself proof of permit status, and an existing permit may set other conditions.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "58a4b0bf51c4f53be5f393d3f40c7c357cc2eac95ff21c397fe21a207cb617a5",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the rubric 1.2 row, class 2 above 5000 kg and the exception for temporary storage on a building site, is quoted exactly. It concerns road-works and roofing contractors that store bitumen or asphalt at a yard."
+  }
+}

@@ -1,0 +1,1267 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-59074c0295acc0f843683f16",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r39-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e6194abca162843dd080403c71b6f02c72411c5e",
+  "startedAt": "2026-12-11T02:17:32Z",
+  "completedAt": "2026-12-11T02:22:28Z",
+  "assigned": [
+    "lk-21f41c43-76ff-4ee5-8a24-c0c1b420383d",
+    "lk-5c6e3d64-05e7-47b7-a494-1af97f74784c",
+    "lk-9408cb62-ece6-4817-b360-74149f2fa0da",
+    "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+    "lk-b18f1288-1abf-4994-9411-b8616a268719",
+    "lk-3f3ffb6b-3b3c-438b-8b3e-bdb5634ec455",
+    "lk-f3badd61-a25b-4f29-967c-11da79a2c61d",
+    "lk-7e8dda2f-9dca-40fd-b1d5-af1691495977",
+    "lk-28e482ad-0a19-4d5e-8b1c-74538a2bb8fe",
+    "lk-8e2f3c9f-817c-40c0-b600-7a73bbea178c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-21f41c43-76ff-4ee5-8a24-c0c1b420383d",
+      "inputSha256": "4cf78d6fb2d4a9bcffa7a6bd8c8f32ec1a30edbc55364736f1b67a05d5ef3a34",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Still a compound record: it bundles art. 5 § 1 (10 km threshold), § 2 (train rate), § 3 (table for other means), § 4 (commercial-vehicle table, independently replaced by CLA 181686 art. 3 from 1 September 2023), § 5 (staff-driver rate with the deferred effect of art. 12 § 4), § 6 (passenger fallback) and art. 6 (bicycle substitution, replaced by CLA 181686 art. 4). These are independently amendable rules with different triggers and amounts, and § 5/§ 6 duplicate the split successors lk-5c6e3d64-05e7-47b7-a494-1af97f74784c, lk-4c0758e1-a6d5-407f-b86e-24cff272902b and lk-4da50b71-aa03-4c62-a61d-d3dfbc2ae778, so the same amount is maintained in several active records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e13", "e14", "e17", "e23", "e24", "e25"],
+          "proposedCorrection": "Keep this record to art. 5 §§ 1-3 of CLA 156421 (10 km threshold, EUR 0.0870 train rate, EUR 0.0619-0.0868 table, art. 2 § 2 employer-vehicle condition). Move the § 4 commercial-vehicle table with its two periods (EUR 0.0650-0.0911 until 31 August 2023, EUR 0.1000-0.1261 from 1 September 2023) and the art. 6 bicycle substitution to separate successor records, and drop the staff-driver/passenger content in favour of lk-5c6e3d64, lk-4c0758e1 and lk-4da50b71 with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/3/text",
+          "explanation": "The staff-driver quantity still carries the withdrawn text 'Default: unknown which of the two amounts applies until the ceiling decree is read', contradicting the default EUR 0.1579 from 1 May 2020 set in the same entry and in /timing/2; a matching withdrawn sentence remains in /limitations/5. The archived royal decree of 26 March 2020 (in force 1 May 2020) settles it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e18", "e28", "e29", "e31"],
+          "proposedCorrection": "Remove the withdrawn sentences from the quantity text and limitations (history is kept in the record's lifecycle), or move this content to lk-5c6e3d64 under the split above.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73b71d22e5786f312ac47f5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32d54becb6ec94b15037052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-534c6f8dde347c1aa9361eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5329d98c176b1761ba1f84a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c8763cc0c3b461962e8f6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ebbe87a3f17046b8c70091a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1717f8aa7ed5e577ebda13dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d0869da185ecb95fbb67f2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9ff3f7b8a7be2851dc4f47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4819fc22911347f3652fb298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e44829585be2fbef060941d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aea565dda6372420894a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c40548867028329640005dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cced9b5fcab7ed9996a0ea7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa3cbef3ac35284d294b7b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89727b6d49ff2e7e3191202",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07202676326dc00d245a7580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b840e083428d4c78d360f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47a0d51bd5e07fe4c6e6d87e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e2cfa2094d9c720769c7c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49dfe9b21cff230147645817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f225974f6fee2172acb7043b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ca026f5264d89acb617943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-954001785c527da755c820e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f0a0db5d684e3ca911dec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c733c503a868bb4f127292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f10d37be0057b8e753a4cd24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0ba3728bb8fcf49808664c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82f062b942a2ee055a68b900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36155f2ea8f1a982378f3444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25408edea8ff105577f955e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fe001d779309b2ab134adfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47e28ac1dd737b6defdb2df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f7f6eeb8ab2ca0a992744a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd572bba56aa298adc8336a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "CLA 198496 of 5 February 2026 (binding force requested; amends arts. 1, 6 and 10 per the sheet)"
+      ],
+      "attestation": {
+        "propositionSha256": "4cf78d6fb2d4a9bcffa7a6bd8c8f32ec1a30edbc55364736f1b67a05d5ef3a34",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Travel CLA 156421 of PC 124, made generally binding by royal decree of 6 September 2020 and amended by CLA 181686 (binding royal decree of 1 September 2024), applies to Belgian construction employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Amounts, tables, train rate, threshold and dates verified against the binding Gazette texts and the ceiling decree; content correct, but still compound and partly duplicated by the split staff-driver records."
+    },
+    {
+      "propositionId": "lk-5c6e3d64-05e7-47b7-a494-1af97f74784c",
+      "inputSha256": "3f1cd212751ef7ac72cd38c10dd1d81b4f20ffe3ad450e37ff82c0d2bbd7ceb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-46c8763cc0c3b461962e8f6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ebbe87a3f17046b8c70091a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0ba3728bb8fcf49808664c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f4b942733390d437ec934c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36105d66673461f938e279f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfd84dab69d816a1898a07fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48e27f37cbe03af5d42046f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-264f6e03578ba20b36661db6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad7d129ea825d1542ad3d7ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a910bceff0f4254eb4fbd28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e70e0e4e2753fab4c9855d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82f062b942a2ee055a68b900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36155f2ea8f1a982378f3444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25408edea8ff105577f955e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47e28ac1dd737b6defdb2df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f7f6eeb8ab2ca0a992744a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd572bba56aa298adc8336a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["royal decree of 18 May 2024 raising the mobility-allowance ceiling"],
+      "attestation": {
+        "propositionSha256": "3f1cd212751ef7ac72cd38c10dd1d81b4f20ffe3ad450e37ff82c0d2bbd7ceb5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5 § 5 of PC 124 travel CLA 156421 (deposited text and binding royal decree of 6 September 2020) covers construction employers whose manual workers drive colleagues in an employer vehicle.",
+        "blind": true
+      },
+      "notes": "EUR 0.1579 from the first km for the whole journey verified in the deposited CLA, binding text and posting sheet; art. 12 § 4 condition met by the royal decree of 26 March 2020 (in force 1 May 2020); § 6 passenger fallback correct."
+    },
+    {
+      "propositionId": "lk-9408cb62-ece6-4817-b360-74149f2fa0da",
+      "inputSha256": "6c29c1238b00b2de4a0e1059faccff484c80bcfdbf737435f1c9ecdb7ba11fc1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record presents arts. 53, 53bis and 54 as the derogations to the compulsory Saturday rest of art. 8, and its limitation says the other regimes change only daily or weekly hours. But royal decree no. 213 art. 7 § 2 (archived, royal-decree-213-1983 p-20dca576856104e5d0c74265; also summarised on the posting sheet, section 2.2.5) allows Saturday work in PC 124 firms, by derogation from the Saturday ban of art. 4, 2° of the Act of 6 April 1960, for 96 hours per calendar year per worker, in three listed cases, with a 50% supplement, union-delegation agreement or accession protocol, and the worker's written voluntary agreement. Without it the record would still flag lawful Saturday work, the defect the LR5 improvement meant to fix.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception for royal decree no. 213 art. 7 § 2 (96 hours of Saturday work per calendar year per manual worker, limited cases, voluntary) citing p-20dca576856104e5d0c74265, link lk-de12268b-a577-454e-9707-0dfe146fd270 and the Act of 6 April 1960 ban record lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd, adjust the title ('subject to derogations including ...') and correct the limitation that says royal decree no. 213 only changes daily hours.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "explanation": "CLA 181723 art. 5 gives the category II minimum wage to workers who serve customers on Saturday and are employed in firms that actually deliver on Saturday; the record says 'workers of firms that actually deliver on Saturday', which is broader.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26"],
+          "proposedCorrection": "Write: 'workers serving customers on Saturday in firms that actually deliver on Saturday get at least the category II wage'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0e8a44a011b49a422cf011f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-453e541c5ea228bed0a9d6d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583fee2be53e569af42e5c0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f83f5e647cffb7f5041aec3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfd9a2b9f2ed8378dd703d34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e30c0204028d7a496562ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea9a12fc8486400494fa0966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-849202d769a2bd0bd21c1405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa00ea582478f59b5bb5fa7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbcdc2276a50940e23cfc77b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb175964a2c8a4ba378d5e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a96c0153c34f6189fde5f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c04d81409493c53a50f6ece7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7501ccc4566278d7b99bb676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140dbe4cb05ef28e3466cd5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cbb77b635638f7e296100605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcbce402e73e173f235012f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c3d1b2fc7316ae46e927bf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-149e2b740d8f833b8d880bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73ecbc01be3663b81e7fd2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 24 September 2006 declaring CLA 78810 generally binding",
+        "royal decree of 25 December 2023 declaring CLA 181723 generally binding"
+      ],
+      "attestation": {
+        "propositionSha256": "6c29c1238b00b2de4a0e1059faccff484c80bcfdbf737435f1c9ecdb7ba11fc1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLA 78810 of PC 124 (generally binding per the sheet) applies to full-time manual workers of Belgian construction firms.",
+        "blind": true
+      },
+      "notes": "Art. 5, 8, 53, 53bis (replaced from 1 July 2023 per CLA 181723 art. 8) and 54 verified in deposited texts; the RD 213 art. 7 § 2 Saturday-work derogation is missing."
+    },
+    {
+      "propositionId": "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+      "inputSha256": "95e4aa6fcb50fb94b279e5de6552f0ed992b07cb122ace942e40b128880d8d20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The aggregation rule (allowances of arts. 2 and 3 may be combined, but not within the same section, and never above 50% of the normal wage; posting sheet 2.2.7.6) caps amounts paid under this record when combined with unhealthy-work allowances, but the record only says it is not part of it and gives no link.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a relationship or limitation link to the record holding the 50% combination cap (lk-0ffcc0dc-3590-432a-ba7c-a409b4974031).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "'roof coverings on rolling windows' repeats the English sheet's literal rendering; the deposited CLA reads 'couvertures sur chassis a molettes' (headframe of a mine shaft) and 'tower roosters' is 'coqs d'eglise' (church cocks). 'Work inside the cornices is excluded' is placed under the plumbers-zinc workers item in all three language versions, so its scope is not general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e43"],
+          "proposedCorrection": "Use 'roof coverings on headframes (chassis a molettes)' and 'church weathercocks', and attach the cornice-interior exclusion to the plumbers-zinc item or state that its scope is unclear.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2d696b6c32661e6a9302ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8658bb3b52b325ce5f9e703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efeb48d26eea251dd724289",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba26a39cd2bad151751ca144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26408cc76ead80c6c0ca28d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54741bc3473ecff206aaf3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce7cd897d75a9acef860a983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6131614100eced0f8c37f81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-603d29b491623098dd2334a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deae41a2d0d4ff9a29aada56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d789a9db4cc7ab79bd51a0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efbf655ea85b73a369b7dbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0865510d3a91bc31d6fbe19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-131ff526bc2f37fdd94c22c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-260fefe7b37975f05dfcb867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdbf67a4dc461a13f79b000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7c493c57440a8a6299238d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13a197a1644c7280389ed4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73664ef86c0f47714baa8148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e52c3f4d3317dfed09b0e9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf37263c5a070647126622bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-857149795cfe569f168147c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d839e7c2edddee3bafef8f7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "CLA of 12 June 2014 (123049) on special-work allowances, made binding by royal decree of 10 April 2015"
+      ],
+      "attestation": {
+        "propositionSha256": "95e4aa6fcb50fb94b279e5de6552f0ed992b07cb122ace942e40b128880d8d20",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Special-work wage allowances of the PC 124 working-conditions CLAs apply to construction employers of manual workers; the current binding CLA 123049 is unread and stated as a limitation.",
+        "blind": true
+      },
+      "notes": "Items, rates and per-item conditions verified against EN/FR/NL sheet and deposited CLA 106851; CLA 123049 (current per sheet) not archived, limitation adequate."
+    },
+    {
+      "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+      "inputSha256": "89b58ee8a13cafe432fda16128e50ce725801ee161d2127143bd0de15fd6a28d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Limitation 4 ('Application requires the procedures ... not detailed in these passages') is superseded by the added conditions, as the LR5 note itself says. Art. 39 (accession for at least one and at most two 12-month application periods) is a material duration condition not recorded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete the stale limitation and add art. 39 (p-27762598926a4a6086a1fe8e) as a condition.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f3516436078da9655d7fa8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f994aea36f0b3fb7f786498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3dbf7067a2ca7d7b5ae579",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f688e26c6ad8890ce8c5ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44440f33bf8ec0b7fe32e8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dac06528176c6ee3041c7ed8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8afbcd50ed5009305b0cc396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf2f751f43d0143cd8c7a445",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-754ec217d2a1f4ba5a2c3ba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0d2593af847ed46c9083ad6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ababe5f83bce3283636483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c773676840b4835506e28fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4115ea9d46aa56f7158a392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a69b4039acd31f4d4a276269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3dc2c4bcb7313d4faed831d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b329a3d546e3e5d554a6434c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9193ac3896d8796b5a6f5c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13557efdf521117ee6a05f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f4ee4c3eddcd42a66f77c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d3123d63bc90c984f5ded3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b823c28ee12ee5dd86147b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-491c64f5ab751b917871e70c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a20fc9ad7ae77bdaffa6e630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a71aaa840cbd68dfb3dad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b86231c5b42aec4efa9d70cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27762598926a4a6086a1fe8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5361f062f926b56d3ab0dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac96c6fd42bc4b2bc5562810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff4fab2d9dc9040a3b4f4f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7926c6e52eb96b8d735a488d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b699af3c3138ed6b484961c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6c928bee848122efab82903",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9067ba0ac580f4270931905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f38561865cc3f8c9e2292f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c32737637b3f1b2b4519b300",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c90e93e41e1fa77bf18743b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5d66ea11cd43200b45c0dd7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 24 September 2006 declaring CLA 78810 generally binding",
+        "Labour Act of 16 March 1971 art. 26bis (current version)"
+      ],
+      "attestation": {
+        "propositionSha256": "89b58ee8a13cafe432fda16128e50ce725801ee161d2127143bd0de15fd6a28d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Sectoral flexible week of PC 124 CLA 78810 is available to Belgian construction employers that accede to it.",
+        "blind": true
+      },
+      "notes": "Arts. 14-20, 36, 38, 40 § 4, 45-50 verified against the deposited CLA 78810; art. 17 § 3 65-hour reference quoted as written and flagged open."
+    },
+    {
+      "propositionId": "lk-3f3ffb6b-3b3c-438b-8b3e-bdb5634ec455",
+      "inputSha256": "e9e410f09dff2974c6fbbd6242176a6b09c570aacec98427a856022832660719",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The limitation says the same rule is recorded in lk-6c05e5c3-b61b-4f1a-b156-03d38f59fb8d, which is also active, so the same rule is maintained twice without a graph edge.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Merge or supersede lk-6c05e5c3 into this successor, or record the duplication as a relationship.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1017e5ec3e182a13291f2a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afc637afbf97262feb9da9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090af73db45f2aab30209eb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c1e7e265e534f349cc5da8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b41ac51315f844bc06b6c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bedb022b48629b69219fe68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ba6f49fd6a07bba27b9ac7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d447cf6b7daa9813f1402742",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 10 April 2015 declaring CLA 123050 generally binding (not archived)",
+        "Labour Act of 16 March 1971 art. 26bis § 2bis (current version)"
+      ],
+      "attestation": {
+        "propositionSha256": "e9e410f09dff2974c6fbbd6242176a6b09c570aacec98427a856022832660719",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLA 123050 of PC 124 applies to construction employers whose manual workers work overtime.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 2 verified in the deposited bilingual CLA 123050, including the 180-hour maximum and the union delegation's competence."
+    },
+    {
+      "propositionId": "lk-f3badd61-a25b-4f29-967c-11da79a2c61d",
+      "inputSha256": "31a762cb3cec9e4d6e0f5287f0368b7f602323df5a680a9024787aa0af300c32",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The same periods are recorded in the active record lk-accad90c-c18d-4d1d-b9e5-b9cfd1d8ab5a without a graph edge.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Merge or supersede the duplicate, or record the duplication as a relationship.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-090af73db45f2aab30209eb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c1e7e265e534f349cc5da8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f00053dcf7bc9ceb56b3ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ea19936b25cfbdd08cf810b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba6f49fd6a07bba27b9ac7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d447cf6b7daa9813f1402742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-806bca6eb584aedca571d9e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45152e490aad215039e3c6a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 10 April 2015 declaring CLA 123050 generally binding (not archived)",
+        "Labour Act of 16 March 1971 art. 26bis (current version)"
+      ],
+      "attestation": {
+        "propositionSha256": "31a762cb3cec9e4d6e0f5287f0368b7f602323df5a680a9024787aa0af300c32",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLA 123050 art. 6 sets the overtime recovery year for PC 124 construction firms, with a separate year for HVAC and sanitary installers.",
+        "blind": true
+      },
+      "notes": "Art. 6 §§ 1-2 verified in the deposited CLA and the sheet."
+    },
+    {
+      "propositionId": "lk-7e8dda2f-9dca-40fd-b1d5-af1691495977",
+      "inputSha256": "0d8edbf92e19c6e4ea902e4a26e0e3d709cc8dadfc907f4c6a63058c31609897",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60c430b8dc87572d80e72ae3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db550060d42657aa20adf7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ae3f9f9a390be9435344e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45152e490aad215039e3c6a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acc7bbf57f64b7e2fda1c1e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-202bad0f8f3bc0762923070d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e531cf2d67ec3bc7c84428b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8adf89176f884dcb1eed993",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe7437c7a5d96fc606e52fd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e90d85483f36adb78f2e2c2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c71a18cc05c3e7fcdd88258d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1182da4cc16037ac6cd8124c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd70deb8bff18c17a1f207f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39e6e5878da28573cb26b6a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8b8171120786a44943da725",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2ca8b9298e38a1feaddaa38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7cc5943fd7a93f7153881a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119962e3159f3a08032b7d52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 10 April 2015 declaring CLA 123050 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0d8edbf92e19c6e4ea902e4a26e0e3d709cc8dadfc907f4c6a63058c31609897",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLA 123050 arts. 7 § 2 and 8 apply to PC 124 construction firms without union delegation and under 50 RSZ-declared workers.",
+        "blind": true
+      },
+      "notes": "Art. 7 § 2, art. 8, arts. 10-11 and the specimen form verified in the deposited CLA; duplicates are named in the limitations."
+    },
+    {
+      "propositionId": "lk-28e482ad-0a19-4d5e-8b1c-74538a2bb8fe",
+      "inputSha256": "ac1ed4e6f2b08f6d67ba00125cbc63e01906f285a4925ac80a148c1b42854c59",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-218ce7c8a39657b788575a02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c430b8dc87572d80e72ae3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db550060d42657aa20adf7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ae3f9f9a390be9435344e29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa258ca2f8430313c06eef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14733e0436cc99b12374fb3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acc7bbf57f64b7e2fda1c1e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-202bad0f8f3bc0762923070d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e531cf2d67ec3bc7c84428b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe7437c7a5d96fc606e52fd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bff2fb6029b164e38a19ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2b6d503811a773a397f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5ae952339f1b1ba10a2f6fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df649aa6ff5733ce7b86891",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a4e6bb684fc0f9040f26060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a3a759d24ed8328955d1db2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd70deb8bff18c17a1f207f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39e6e5878da28573cb26b6a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8b8171120786a44943da725",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2ca8b9298e38a1feaddaa38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7cc5943fd7a93f7153881a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119962e3159f3a08032b7d52",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 10 April 2015 declaring CLA 123050 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ac1ed4e6f2b08f6d67ba00125cbc63e01906f285a4925ac80a148c1b42854c59",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLA 123050 arts. 7 § 3 and 9 apply to the other PC 124 construction firms acceding to the 143-hour regime.",
+        "blind": true
+      },
+      "notes": "Art. 9 §§ 1-2 and arts. 10-11 verified in the deposited CLA; the complement reading of art. 7 § 3 is correctly flagged as inference."
+    },
+    {
+      "propositionId": "lk-8e2f3c9f-817c-40c0-b600-7a73bbea178c",
+      "inputSha256": "ea16f74db55675ef72a7ae37fd97f1ee4f7b2ac28bb64f808a3e0fa0a63deb86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60c430b8dc87572d80e72ae3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db550060d42657aa20adf7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ae3f9f9a390be9435344e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468099ae48adba3c5ff7690e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8795f01178adfceef4543460",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9312d0f34d49e3d22f6016d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81c238806e675d1f7dace39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-301c3bbbf3dc6d6510838935",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e822c27d997031aa10b6de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-202bad0f8f3bc0762923070d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e531cf2d67ec3bc7c84428b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8adf89176f884dcb1eed993",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 10 April 2015 declaring CLA 123050 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ea16f74db55675ef72a7ae37fd97f1ee4f7b2ac28bb64f808a3e0fa0a63deb86",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLA 123050 art. 8 third paragraph concerns workers of small PC 124 construction firms using the act of accession.",
+        "blind": true
+      },
+      "notes": "Modality 'peut/kan' verified against the deposited CLA and FR sheet; the EN 'shall' is correctly treated as a translation error; confidentiality sentence correctly bounded."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "Exit 0 on the second run; the first run (10 s) failed on lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8 (unused evidence), a record outside this package edited concurrently."
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.0,
+      "detail": "6222 records, 133 edges: 0 errors, 1 warning (unrelated DEPENDENCY_ON_INACTIVE), 0 cycles."
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "notes": "Blind initial review (claim fence 261). Judged from archived binding texts: travel CLA 156421 (deposited and Gazette), CLA 181686, royal decree of 26 March 2020, CLA 78810, 96322, 181723, 123592, 123050, 106851, royal decree no. 213, and the PC 124 posting sheets (EN/FR/NL)."
+}

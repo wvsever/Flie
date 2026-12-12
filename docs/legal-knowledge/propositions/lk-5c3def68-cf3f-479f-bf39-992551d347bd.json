@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-5c3def68-cf3f-479f-bf39-992551d347bd",
+  "kind": "deadline",
+  "title": "Temporary unemployment benefit dossier must reach the unemployment office within two months after the month concerned",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De uitbetalingsinstelling dient het dossier in bij het bevoegde werkloosheidsbureau"
+    },
+    {
+      "id": "e2",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien het een uitkeringsaanvraag betreft, dan moet het dossier toekomen op het werkloosheidsbureau binnen een termijn van twee maanden ingaande :"
+    },
+    {
+      "id": "e3",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in geval van tijdelijke werkloosheid, de eerste dag van de maand volgend op deze waarvoor de uitkeringen worden aangevraagd."
+    },
+    {
+      "id": "e4",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet het dossier slechts toekomen binnen de termijn van drie jaar ingaande de eerste dag van de maand volgend op deze waarvoor de uitkeringen worden aangevraagd, indien het een aanvraag betreft bedoeld in artikel 133"
+    },
+    {
+      "id": "e5",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet het dossier slechts toekomen binnen een termijn van zes maanden, ingaande de eerste dag van de maand volgend op deze waarvoor de uitkeringen worden aangevraagd, indien het een aanvraag betreft door een werknemer wiens werkloosheid het rechtstreekse of onrechtstreekse gevolg is van een staking of een lock-out."
+    },
+    {
+      "id": "e6",
+      "sourceId": "unemployment-ministerial-decree-1991",
+      "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+      "passageId": "p-4433ffbb6664d45953b28a42",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan zij het werkloosheidsbureau binnen deze termijn in kennis stellen van de identiteit van de werknemer en de datum vanaf dewelke uitkeringen worden aangevraagd. De voormelde indieningstermijn wordt in dat geval met"
+    }
+  ],
+  "actor": {
+    "text": "The payment institution (uitbetalingsinstelling) that files the benefit dossier with the competent unemployment office.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "For a benefit application for temporary unemployment, the dossier must reach the unemployment office within two months.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The dossier concerns a benefit application (uitkeringsaanvraag).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "A three-year period applies to applications under article 133 of the royal decree, points b) or d) referred to in the passage (not resolved here).",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "A six-month period applies where the unemployment is the direct or indirect result of a strike or lock-out.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "If the payment institution notifies the office within the period of the worker's identity and the start date of the requested benefits, the filing period is extended (by one month per the wording of paragraph 5).",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "The two-month period starts on the first day of the month following the month for which benefits are requested.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "The three-year and six-month periods start on the same day (first day of the following month).",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Two months (default); three years; six months (strike or lock-out).",
+      "evidenceIds": ["e2", "e4", "e5"]
+    }
+  ],
+  "limitations": [
+    "Archived consolidated Justel text of the ministerial decree of 26 November 1991 (text updated to 23-10-2026); the passage has no recorded versionId. Verify the current consolidated version, later amendments and transitional rules (including those of the Law of 18 July 2025 in force 1 March 2026) and the authentic Belgian Official Gazette publication before relying on it.",
+    "This is a deadline for the payment institution's filing of the worker's dossier, not an employer deadline; employer-side electronic declarations (DRS/ASR scenario 5) and the C3.2A rules are not in this passage.",
+    "The content of article 133, paragraph 1, 4°, b) and d) of the royal decree was not resolved; the extension wording continues with characters the archive could not render ('één maand').",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or deadlines."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
+    }
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "d5aa443cad9e6d61ca321b32660d0378b570b21d9b0e4eb4128d6e2a5d7c5dc1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 92 of the ministerial decree of 26 November 1991 was read in full and the filing periods are quoted correctly, but they bind the payment institution filing the worker's dossier. Rejected as of no use: no duty for the employer or its workers."
+  }
+}

@@ -1,0 +1,617 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b931d1fe5142c6859b72a9c8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-finF1-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "06966a5ccb0234683725b23e3a848f45e865bc48",
+  "startedAt": "2026-12-12T00:31:18Z",
+  "completedAt": "2026-12-12T00:33:37Z",
+  "assigned": [
+    "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+    "lk-0785a505-3094-4340-92d2-c7e59897953d",
+    "lk-155e4abe-fba5-47bf-a697-a030e3e1e4c4",
+    "lk-2bdb7536-a34e-4f18-bdd1-35fd8984a4ab",
+    "lk-5f184a42-834c-4094-8cb8-daa01eb30c70",
+    "lk-7bae5884-aa12-4459-9f73-46528e5d138c",
+    "lk-9ea127fc-f29c-4c0c-9bd6-d8defdd7144f",
+    "lk-ce9fe105-5271-4f7c-b52a-b0f0dda61673",
+    "lk-e6ceefdf-35d3-486c-952b-56b2733a9568"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+      "inputSha256": "4519690de08b3c4381c369579a1e4dc4ae4249a65358e2cfd8d70b50d1461386",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ec848d7ab797b6a719cd3fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e325e04964bd41b4c885f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c62e0e260c501edf0148dd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a545146ec549bf21584f589",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c4f6adfe5819ce0e4f2fa7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e70205fe247a97fd48f6f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffee88d255a6d55f8f7113ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ee2ab23a2726cfe9afaa036",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce786cd48f2f790a090c1543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aa6f72235f2b6fa595c84bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-505b2baa3a161f6dea333327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ede9cd6a4fbd3862c7893911",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4519690de08b3c4381c369579a1e4dc4ae4249a65358e2cfd8d70b50d1461386",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer keeping social data in electronic systems, including cloud systems abroad or not managed by it, is subject to art. 31 access.",
+        "blind": true
+      },
+      "notes": "Art. 31 §§ 1-3 verified against the archived Code; art. 24 § 4 exclusion, art. 36 labelled as a related power and the 2024 actor wording are accurate. Atomic for art. 31."
+    },
+    {
+      "propositionId": "lk-0785a505-3094-4340-92d2-c7e59897953d",
+      "inputSha256": "d38ad61edf3c6e9b695e4a9e91de23f0f45ecd9a4bbd3da49d8d6539511b6084",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Annex III part B opens with an 'Inleidende opmerking': 'Indien specifieke omstandigheden zulks vereisen, moet de indeling van de minimumvoorschriften in twee afdelingen, zoals hierna is gedaan, niet bindend worden geacht.' The record presents section II (outdoor workplaces) as a scope condition without this note, so it may read as excluding indoor workplaces on the site where specific circumstances call for the same measure. Not material to the core duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the section II condition: under the introductory remark to annex III part B, the split into section I (indoor) and section II (outdoor) is not to be regarded as binding where specific circumstances so require.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6edb3788e87485e275df4164",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89f0d91d81cd087e70755f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f0b898f680ba95dd56852c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d38ad61edf3c6e9b695e4a9e91de23f0f45ecd9a4bbd3da49d8d6539511b6084",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors on Belgian temporary or mobile construction sites apply annex III under art. 50.",
+        "blind": true
+      },
+      "notes": "Item 2 a-c matches the archived annex text; atomic successor of the split record; actor and art. 50 subsidiarity correct."
+    },
+    {
+      "propositionId": "lk-155e4abe-fba5-47bf-a697-a030e3e1e4c4",
+      "inputSha256": "617012853080d6c99ab9c03399ee1dcdc79fcfd3d56fd0769bb48189842fd7a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb065cb3a6f50879a877b606",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89167555e318ddef9da461a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a00b55500cef7f4a45f94d4e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "617012853080d6c99ab9c03399ee1dcdc79fcfd3d56fd0769bb48189842fd7a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer, including construction companies, subject to well-being-at-work supervision.",
+        "blind": true
+      },
+      "notes": "Art. 45 § 2 stated atomically and accurately; cumulative conditions, alternative measures and the narrow term sentence are correct; §§ 1, 3, 4 correctly excluded."
+    },
+    {
+      "propositionId": "lk-2bdb7536-a34e-4f18-bdd1-35fd8984a4ab",
+      "inputSha256": "2e767fefc5d238fd411f53e0e50e1bd4539afc492c5f9025167e20f509890b74",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Annex III part B opens with an 'Inleidende opmerking': 'Indien specifieke omstandigheden zulks vereisen, moet de indeling van de minimumvoorschriften in twee afdelingen, zoals hierna is gedaan, niet bindend worden geacht.' The record presents section II (outdoor workplaces) as a scope condition without this note, so it may read as excluding indoor workplaces on the site where specific circumstances call for the same measure. Not material to the core duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the section II condition: under the introductory remark to annex III part B, the split into section I (indoor) and section II (outdoor) is not to be regarded as binding where specific circumstances so require.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a11fc943d23557ba34bcecac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f0b898f680ba95dd56852c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6edb3788e87485e275df4164",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2e767fefc5d238fd411f53e0e50e1bd4539afc492c5f9025167e20f509890b74",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Excavation and earthworks are core construction activities on temporary or mobile sites.",
+        "blind": true
+      },
+      "notes": "Item 10 a-d matches the archived text; 10 b correctly timed before earthworks; art. 26 § 1 1.20 m reference verified."
+    },
+    {
+      "propositionId": "lk-5f184a42-834c-4094-8cb8-daa01eb30c70",
+      "inputSha256": "df26f3ade2734a902e5530364d306ffbe0450695c6fb26dc0718db14274737fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e25f626e47d32f15ff6309f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb065cb3a6f50879a877b606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89167555e318ddef9da461a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df26f3ade2734a902e5530364d306ffbe0450695c6fb26dc0718db14274737fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer required to set up an internal prevention service, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 45 § 1 stated atomically and accurately; power modality explained in limitations."
+    },
+    {
+      "propositionId": "lk-7bae5884-aa12-4459-9f73-46528e5d138c",
+      "inputSha256": "59245f09cf80fd8350ca7249ff5873b6316af44744a1df54f9cbec1fdd210181",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The checklist (and art. 23 of the Code) let inspectors enter 'alle arbeidsplaatsen of plaatsen waarvan hij redelijkerwijze kan vermoeden dat daar personen werken'. The action's 'enter workplaces ... where they suspect people work' compresses the two alternatives and drops 'reasonably', so it can read as limiting entry into workplaces to cases of suspicion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Reword: 'may enter, without prior notice at any time of day or night, all workplaces and places where they can reasonably suspect that people work'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9a29f98e15786be182af802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40118a48c0d94df9b89f3f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16ac05fe3c1bdfd200400b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720647969289972a6c2edd04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc5364bbf258085d57dea5a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-073c66597db8ee58018adff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e5457fd1139901563bf8e1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c971b4213ad9a2f2b36bcfda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee93de0fd9f67172d9ab109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fea356e9abe17aa11a6d6035",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "59245f09cf80fd8350ca7249ff5873b6316af44744a1df54f9cbec1fdd210181",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The SIOD checklist is addressed to the construction sector; it is guidance, correctly marked as such and compared with art. 24 § 1 of the Code.",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled; the narrower inhabited-rooms statement is contrasted with the five cases of art. 24 § 1; the date inaccuracy is documented. Art. 23 and 26 of the Code were checked."
+    },
+    {
+      "propositionId": "lk-9ea127fc-f29c-4c0c-9bd6-d8defdd7144f",
+      "inputSha256": "1259b1b0fd24e6828d518bf07d530588ff2f7c1bca63d15bdc1c8de15f33c633",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Annex III part B opens with an 'Inleidende opmerking': 'Indien specifieke omstandigheden zulks vereisen, moet de indeling van de minimumvoorschriften in twee afdelingen, zoals hierna is gedaan, niet bindend worden geacht.' The record presents section II (outdoor workplaces) as a scope condition without this note, so it may read as excluding indoor workplaces on the site where specific circumstances call for the same measure. Not material to the core duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the section II condition: under the introductory remark to annex III part B, the split into section I (indoor) and section II (outdoor) is not to be regarded as binding where specific circumstances so require.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6edb3788e87485e275df4164",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89f0d91d81cd087e70755f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f0b898f680ba95dd56852c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1259b1b0fd24e6828d518bf07d530588ff2f7c1bca63d15bdc1c8de15f33c633",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors on Belgian temporary or mobile construction sites apply annex III under art. 50.",
+        "blind": true
+      },
+      "notes": "Item 3 stated atomically and accurately; no threshold invented."
+    },
+    {
+      "propositionId": "lk-ce9fe105-5271-4f7c-b52a-b0f0dda61673",
+      "inputSha256": "a4b1dbe9f791769e1d1c874319d57922efd5ab2fa8828a81bf934ddda64807dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4f77171c3a75f2a18bd8f873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88ce35842f9d6692666c258e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d7c36e1fae7b94acc23d946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ef710549dbb421bd71f71e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a4b1dbe9f791769e1d1c874319d57922efd5ab2fa8828a81bf934ddda64807dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definitions govern coordination documents on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Art. 3, 6° to 9° reproduced faithfully as definitions with no invented duty; references to arts. 29, 37 and 4sexies 7° verified."
+    },
+    {
+      "propositionId": "lk-e6ceefdf-35d3-486c-952b-56b2733a9568",
+      "inputSha256": "c55fb0f2060993d7e20ee4faa23d3dbbc044bb2b3aefd898be3ba449a4bad18c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The title reads as the full list of what coordinators on sites of 500 m² or more need, but art. 65 of the same subsection (in the archived text) additionally requires, except for persons under art. 56 § 2, proof of NBN EN ISO 17024 certification; the context bundle flags art. 65 as limiting art. 56. It is covered by lk-cbc4dc49-e196-4c10-8347-bb454f255ce8 but not referenced here.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation: 'Art. 65 also requires certification under NBN EN ISO 17024 (except persons under art. 56 § 2; art. 65ter exempts certain small sites); see lk-cbc4dc49-e196-4c10-8347-bb454f255ce8.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Art. 58 § 4, 5° a restricts admission to the level A specific exam to holders of an art. 56 § 1, 1° diploma, and § 4 last paragraph records the art. 60 restriction on the exam certificate as well; the condition states both only for the course. Also, limitations call arts. 63-64 'expired', but persons who qualified under those transitional rules keep the resulting exemption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26", "e27"],
+          "proposedCorrection": "State that the level A diploma restriction and the art. 60 certificate restriction apply to both the course and the specific exam (art. 58 § 3, 5° a and § 4, 5° a); describe arts. 63-64 as transitional rules whose application windows have closed, not restated here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6b91f0492a224ec7ee81bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36c7df92215318a0b2340204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8652ef41956138a4bb6fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fbf915404554cdec1ae1218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60684b45f8974e2452cc1a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207fa7f94e3ae5553902f13a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aae59c4d5fe83dc6b8132c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39bca72f7f93c4271247cd7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e7bbdad53f129b938f3c216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92952d5002751089d8aee3b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd93b461a2ff5fb15e5c8d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c558bdb11bcb0778b10aa0a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ed07ca00a39d36340bd96da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50830b2bd800c31dfcc1a8db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26bab6f7ae781f263688144a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dc5a8e266dad7e6fb41da6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b0ced39872dcafd6ed0587d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cb2071bf41fe9e9ee327f83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b6a8712294abc2b1d4bb171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-110deb7337bec291ee8e9523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95ec3769217bc522e570ce5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c55fb0f2060993d7e20ee4faa23d3dbbc044bb2b3aefd898be3ba449a4bad18c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a Belgian construction company's own staff act as safety and health coordinators on sites of 500 m² or more.",
+        "blind": true
+      },
+      "notes": "Arts. 55-60 and 58 § 8 verified against the archived text; years, levels, hours and alternatives are correct; two minor completeness points."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.9,
+      "detail": "run once by the orchestrator at 06966a5ccb0234683725b23e3a848f45e865bc48 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.5,
+      "detail": "run once by the orchestrator at 06966a5ccb0234683725b23e3a848f45e865bc48 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

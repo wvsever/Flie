@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-d1b3a5f8-73d2-48b6-9fa1-fc7ab2e10005",
   "kind": "exception",
   "title": "Optional national ready-mixed concrete delivery derogation category",
@@ -12,22 +12,34 @@
       "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
       "passageId": "p-97ac278373b7685ed5c1a7d8",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "voertuigen die worden gebruikt voor de levering van stortklaar beton."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-bc58449cd239f4a6ffd73dcd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mits geen afbreuk wordt gedaan aan de doelstellingen van artikel 1, mag elke lidstaat voor zijn eigen grondgebied of, met instemming van de betrokken staat, voor het grondgebied van een andere lidstaat uitzonderingen toestaan op de artikelen 5 tot en met 9, en deze uitzonderingen laten afhangen van bijzondere voorwaarden, voor vervoer dat wordt verricht met:"
     }
   ],
   "actor": {
     "text": "Member State",
-    "evidenceIds": ["e1"]
+    "evidenceIds": ["e1", "e2"]
   },
   "action": {
-    "text": "Article 13(1)(r) identifies vehicles delivering ready-mixed concrete as a category eligible for national derogation.",
-    "evidenceIds": ["e1"]
+    "text": "Article 13(1)(r) identifies vehicles delivering ready-mixed concrete as a category for which a Member State may grant derogations from Articles 5 to 9, subject to special conditions.",
+    "evidenceIds": ["e1", "e2"]
   },
   "conditions": [],
   "exceptions": [
     {
       "text": "This is a permitted national derogation category, not an automatic exemption. Verify Article 13(1) introductory text and actual Belgian adoption.",
-      "evidenceIds": ["e1"]
+      "evidenceIds": ["e1", "e2"]
     }
   ],
   "timing": [],
@@ -36,5 +48,22 @@
     "Check vehicle/operation scope, national derogations, AETR and later amendments; driving time is distinct from working time.",
     "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
+    "propositionSha256": "6372c97e30c0041165f083fa665f231552a16043af27b30406fdcf14b68d2bd2",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Art. 13(1) of Regulation 561/2006 read in full; after adding the introductory sentence as evidence, point r is shown as a category for which a Member State may grant derogations, not an automatic exemption, which is relevant to a construction company delivering ready-mixed concrete."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

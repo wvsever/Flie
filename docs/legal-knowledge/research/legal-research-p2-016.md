@@ -2,119 +2,119 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-98d57f844cd2e9809b1da6b4`
-Packages: 10. Research priority: Structural signals.
+Batch identity: `rb-bd08418ecbad867b9bdeba3b`
+Packages: 8. Withdrawn: 3. Research priority: Structural signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-5d647b882438b7788ddadd97e1633c3a
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [pc124-cao-2023-06-26-travel](../generated/sources/pc124-cao-2023-06-26-travel.md)
-- Archived SHA-256: `db370d29d99025e3aaa085a3d889ed015615d4e9b33b16f635aff83629536659`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
+## rq-bc652e3f149872d21782fd01ae8b2db8
 
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-c0c94abef20616faad8ff87c`
-
-## rq-b2adbe649b15216324996b9c46ce97db
-
-- Source: [pc124-cao-2023-09-14-basic-safety](../generated/sources/pc124-cao-2023-09-14-basic-safety.md)
-- Archived SHA-256: `89f30e7b1c7a47b78c814925be49395f13aaf18c639357ca012cfafec70d00be`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 2; candidate signals: 11
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 6; candidate signals: 35
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5333735d7b5b1e64ac8aee04`
-- `p-4e9883341f0130ad1473d921`
+- `p-81633fadf7d98fca866c97fa`
+- `p-a18f964b4d344be9d04bfbd6`
+- `p-aed7527b3f8c7a6ba3bfe946`
+- `p-c01b05e8adad44d0002f7310`
+- `p-85ccc7507aadb02b1ce2501f`
+- `p-0145de7b28555e6162b4cad6`
 
-## rq-8a815b4b7daecd806a9c4594e9f210d0
+## rq-e80a39c917d758e4e0a3bbb5ab955503
 
-- Source: [pc124-cao-2025-10-28-rest-days-2026](../generated/sources/pc124-cao-2025-10-28-rest-days-2026.md)
-- Archived SHA-256: `de99ba052de681329ff0560767967aeceab998adfa713e5e4242d90cd0e7d4dd`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 5
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-07eb2cd67a2076f555a9aba0`
-
-## rq-071d9807a3f5c64d25b6c7dde566caee
-
-- Source: [pc124-cao-2026-02-05-travel](../generated/sources/pc124-cao-2026-02-05-travel.md)
-- Archived SHA-256: `b8b13320b23229c1e35ffaaceca9afbef835eb9ed6075e61eb701e3dca4a1a0a`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
+- Source: [brussels-roadworks-delegation-ministerial-decree-2019-04-04](../generated/sources/brussels-roadworks-delegation-ministerial-decree-2019-04-04.md)
+- Archived SHA-256: `ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 4
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a371ed733b548acf050c5e94`
+- `p-6c8fe7553485afb497c37a37`
+- `p-1d1b5280e369e0b2e0b13704`
 
-## rq-15a8a82ab40b8cbef111886ea4c176f1
+## rq-1d7458873fb6974861f6d4b0e4724992
 
-- Source: [pc124-cao-2026-03-19-wage-scales](../generated/sources/pc124-cao-2026-03-19-wage-scales.md)
-- Archived SHA-256: `371bd140826ddfae852fbb248bc71fb4506624f18ff796c05731f653433561ed`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 2; candidate signals: 8
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-88cb85192d6c6d462b3ebea6`
-- `p-1f48dd69719f144b2775c294`
-
-## rq-07b71abe70f545fc5ce61fbe7660fc2f
-
-- Source: [pc124-cao-2026-07-02-rest-days](../generated/sources/pc124-cao-2026-07-02-rest-days.md)
-- Archived SHA-256: `a638bdabdbf92cc1738f10e9fb011b9d8752fa62caf48bd02b679a7f8ce59077`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4d0dd4d632b9d618a503e4f4`
-
-## rq-066118da1b169449d857c980e7384223
-
-- Source: [pc124-conditions-cao-2011-binding-2012-09-20-b](../generated/sources/pc124-conditions-cao-2011-binding-2012-09-20-b.md)
-- Archived SHA-256: `28c3335d1b9277d628893e6ea8e2a96423078656bb74ea134ba3f2043ebc7407`
+- Source: [brussels-waste-ordinance-2012](../generated/sources/brussels-waste-ordinance-2012.md)
+- Archived SHA-256: `8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-42f9ade7720ee7573a4f5030`
+- `p-a1540f3bf9348c4284ef3899`
 
-## rq-7b93daa91691e5f001b408befc3e8ea7
+## rq-e3ecb32cb784f4af524d81c816304597
 
-- Source: [pc124-economic-unemployment-notice-royal-decree-2011-03-13](../generated/sources/pc124-economic-unemployment-notice-royal-decree-2011-03-13.md)
-- Archived SHA-256: `9e873e07b3e8d5d759a960de589e8f3ba5ae31675a6cbf8efc6bb16d43a4de96`
+- Source: [flemish-accessibility-decree-2009](../generated/sources/flemish-accessibility-decree-2009.md)
+- Archived SHA-256: `6c5bf5bd655d18ab61db65a828ce1c3d2cb6f891632aeafcb6787acff31ae060`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 3; candidate signals: 7
+
+Topic hints: REG-c97f52f6-4ccc-48ef-b8f4-daafaef9bd62.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-c43ee1ccd896cd2993f45cab`
+- `p-40e10803913d8acf2bec4341`
+- `p-c54113ccce4a3602ca7e42ef`
+
+## rq-f00069344f51ad760e5f83aa5851d76d
+
+- Source: [flemish-energy-ministerial-decision](../generated/sources/flemish-energy-ministerial-decision.md)
+- Archived SHA-256: `c6b1c52a514b3b0f02f16d30b7e1289a624e705b42de253ed9025ccdea931c36`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 4; candidate signals: 8
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-58cdedbb6a1e4cc97a292646`
+- `p-a4550a2d74bbc9bb4e060e1b`
+- `p-ce29035c694675bea36db1c4`
+- `p-882d67afee2faff30f79f2ad`
+
+## rq-a46db433fcea29bea8237a3e6fd5908e
+
+- Source: [flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26](../generated/sources/flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26.md)
+- Archived SHA-256: `c4f09bd43101f68448dd6bb3b3647fabfb3453dbbf7eaa5c22a42ec651413eef`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 5
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-caf03d8689a4368b86adcbd1`
+- `p-56b1af6a0d609d6b5c4022f2`
+
+## rq-128e6fd4f0847f9003c335518f3aaa3e
+
+- Source: [flemish-energy-premiums-ministerial-decree-2022-05-20](../generated/sources/flemish-energy-premiums-ministerial-decree-2022-05-20.md)
+- Archived SHA-256: `bcfc65fa37d117d21593f603b3159cabfbecec6cd7a11779864adfff3e11a521`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 1; candidate signals: 3
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3cd1c4f2e4f5d73b731d9123`
+- `p-e184a5b1c8e5234db390731e`
 
-## rq-cb6250c3840dc435df9b709f340e84e5
+## rq-1cde514aa4d18f65509371643c5d4ce4
 
-- Source: [pc124-notice-repeal-royal-decree-2012-09-20](../generated/sources/pc124-notice-repeal-royal-decree-2012-09-20.md)
-- Archived SHA-256: `180494aff88b6139c3af2f5071563fa759bc7f9e11221a9c2ecfd0d77ef8ec2c`
+- Source: [flemish-exceptional-transport-road-protection-decree-2013](../generated/sources/flemish-exceptional-transport-road-protection-decree-2013.md)
+- Archived SHA-256: `4817eaa3ab3ffd499be8b8e79b4390de220a1f1cb9cab242f3d62f83a4068c7b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
+- Passages: 1; candidate signals: 2
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e394a853d1b4101fa69f29bc`
+- `p-2ddb2903bfaa5edeebd58c61`
 
-## rq-9458539a18ed47f017549ef65c3829ce
+## Withdrawn packages
 
-- Source: [pc124-training-employment-cao-2021-12-16](../generated/sources/pc124-training-employment-cao-2021-12-16.md)
-- Archived SHA-256: `eb4572ada4759af84ea181d046ed1099ceb5fa734e5e04dcf036fb34e6a93969`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 1; candidate signals: 1
+Withdrawn on 11 December 2026. The source `brussels-roadworks-decree-2019-gazette-annexes` was archived again on 10 December 2026 as a narrower excerpt with a new hash, so these package IDs no longer exist in the queue. The source's P2 packages now are `rq-bc652e3f149872d21782fd01ae8b2db8`, in [P2-016](legal-research-p2-016.md). Research reports and propositions written before then keep these IDs as history.
 
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bd57410c484aab436cae47c0`
+- `rq-f3315911b4af963533b75bf1a70c738b`
+- `rq-09efa775da13462b61b00fcee5bf2e07`
+- `rq-08f5a5c5bac9720224fec24cfadcd0e5`

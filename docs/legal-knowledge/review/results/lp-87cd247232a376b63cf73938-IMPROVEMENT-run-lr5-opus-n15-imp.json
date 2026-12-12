@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-87cd247232a376b63cf73938",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n15-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "afac2c161dde726179252340f40caed576d55645",
+  "startedAt": "2026-12-11T01:30:42Z",
+  "completedAt": "2026-12-11T01:32:33Z",
+  "assigned": ["lk-1632c950-82b8-460c-a6ee-a6130e87be84"],
+  "items": [
+    {
+      "propositionId": "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+      "inputSha256": "4397aa205023234980edea71cd8b3d4e1948fac78c2af692a83f4b33ab032634",
+      "outputSha256": "74ec7b77e48883cfc0fd8034722ca7d9a9f5ca332fb51325815276133afca6e3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The art. 70 entitlement is cut down by art. 73 of the same Act, which the proposition did not read: § 2 says the art. 70 wage is not owed for an accident during a paid sports competition or exhibition, or for an incapacity resulting from the employee's own serious fault (zware fout); § 1 says it is not owed again for a new non-occupational incapacity within the first eight weeks (words inserted by W 2025-12-19/20, art. 38, in force 1 January 2026) after a period for which it was paid, unless days of the thirty remain or a medical certificate shows another illness or accident; art. 73/1 excludes it during adapted or other work under art. 100 § 2 of the coordinated Health Insurance Act. The title ('except certain occasional workers') and the single exception present the entitlement as subject only to the art. 17 RD 1969 carve-out, which overstates a financial entitlement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the art. 73 § 2 exclusions (sports competition with paid participants; serious fault) and the art. 73/1 adapted-work exclusion as exceptions with quotes from art. 73 and 73/1 of employment-contracts-act-1978, and cross-reference the art. 73 § 1 relapse rule (eight weeks since 1 January 2026); or narrow the title and add a limitation that these exceptions exist and are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived consolidated text: art. 73 § 1 (relapse within the first eight weeks, with its two exceptions in the second paragraph, 1° and 2°), art. 73 § 2 (a) paid sports competition or exhibition accident, (b) employee's serious fault 'zware fout') and art. 73/1 (adapted or other work under art. 100 § 2 of the coordinated Health Insurance Act). Added as four exceptions with verbatim quotes e4-e12; the title now names arts. 70, 73 and 73/1 instead of 'except certain occasional workers'. The eight-week wording and the art. 73/1 change come from W 2025-12-19/20 (arts. 38 and 41, in force 1 January 2026 per the archived footnotes, quoted as e7 and e12); that Act and its transitional rules are not archived, so the former wording and the transition stay unknown (limitation added). Art. 73/1 is also covered by lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a (not edited).",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b501366fff4b81727ff0aaee",
+            "p-b4588adc6f6c492c1cfe8cb1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 73 of the same Act (read in the archive, p-b501366fff4b81727ff0aaee) limits the art. 70 wage: not owed again for a new non-occupational incapacity within the first eight weeks after an earlier guaranteed-wage period (unless days of the 30-day period remain or a medical certificate shows another illness or accident), and not owed for a paid-sports accident or an incapacity caused by the employee's serious fault. The title ('except certain occasional workers') reads as if the art. 70, third paragraph exception were the only one. The limitation says art. 73 was not read, so this is a coverage gap, not a misstatement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Drop 'except certain occasional workers' from the title or add 'subject to art. 73', and add a limitation or relationship naming art. 73 §§ 1-2 (eight-week relapse rule from 1 January 2026, paid-sport accidents, serious fault); the eight-week wording itself comes from the Act of 19 December 2025, which is not archived.",
+          "resolutionNote": "Verified in the archived consolidated text: art. 73 § 1 (relapse within the first eight weeks, with its two exceptions in the second paragraph, 1° and 2°), art. 73 § 2 (a) paid sports competition or exhibition accident, (b) employee's serious fault 'zware fout') and art. 73/1 (adapted or other work under art. 100 § 2 of the coordinated Health Insurance Act). Added as four exceptions with verbatim quotes e4-e12; the title now names arts. 70, 73 and 73/1 instead of 'except certain occasional workers'. The eight-week wording and the art. 73/1 change come from W 2025-12-19/20 (arts. 38 and 41, in force 1 January 2026 per the archived footnotes, quoted as e7 and e12); that Act and its transitional rules are not archived, so the former wording and the transition stay unknown (limitation added). Art. 73/1 is also covered by lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a (not edited).",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-b501366fff4b81727ff0aaee",
+            "p-b4588adc6f6c492c1cfe8cb1"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The art. 70, third paragraph exception applies only to a white-collar employee employed under art. 17 § 1, first paragraph, 1° and 3° to 7° of the royal decree of 28 November 1969 'and in compliance with all conditions of art. 17'; the exception text drops that cumulative condition, and quote e2 starts after it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "rootCause": "MISREAD_TEXT",
+          "proposedCorrection": "Add 'and meeting all conditions of art. 17 of that royal decree' to the exception text and extend quote e2 to include 'met naleving van alle voorwaarden bepaald in artikel 17'.",
+          "resolutionNote": "Art. 70, third paragraph requires employment under art. 17 § 1, first paragraph, 1° and 3° to 7° of the royal decree of 28 November 1969 'en met naleving van alle voorwaarden bepaald in artikel 17'. The exception text now states that condition; the condition is quoted as new evidence e3 and quote e2 is kept unchanged.",
+          "resolutionEvidence": ["e3", "p-41a4f362b8056ac07e725614"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4588adc6f6c492c1cfe8cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d23906ceec946edee0900ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 December 2025 (W 2025-12-19/20, arts. 38 and 41) that set the eight-week relapse window in art. 73 § 1 and amended art. 73/1 from 1 January 2026: not archived; former wording and transitional rules unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-11: art. 73 §§ 1-2 and art. 73/1 limits added as exceptions with verbatim quotes; art. 17 compliance condition stated; title fixed; transition of the 2025 Act marked unverified; review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

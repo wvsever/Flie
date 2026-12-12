@@ -62,7 +62,8 @@ class LegalJsonTests(unittest.TestCase):
             generated = root / "docs/legal-knowledge/generated"
             generated.mkdir(parents=True)
             (generated / "sources.jsonl").write_bytes(export.encoded(meta))
-            (generated / "search-index.jsonl").write_bytes(b"".join(export.encoded(r) for r in rows))
+            (generated / "passages").mkdir()
+            (generated / "passages" / (source["id"] + ".jsonl")).write_bytes(b"".join(export.encoded(r) for r in rows))
             with patch.object(export.index, "manifest", return_value=[source]), patch.object(export, "tool_fingerprint", return_value="test"):
                 out = root / "output"
                 first = export.build(root, out)

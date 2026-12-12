@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ebf0e9e026583a8f409b6c2d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p59-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c557593f3c108a44741afaa926fb08cac7174119",
+  "startedAt": "2026-12-12T00:55:15Z",
+  "completedAt": "2026-12-12T00:57:39Z",
+  "assigned": ["lk-24ca045a-49c6-4a52-8e8b-182f70caabc7"],
+  "items": [
+    {
+      "propositionId": "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+      "inputSha256": "ed7a6a4760997dce6d6d79795bac162aad0e136435fc5250a9f59ed7aae0be45",
+      "outputSha256": "902869280d3703c53807cccd15e718626e2ee8cdd13ab0251e0f13ccb566a385",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record states without limit that the first three working days are a trial period. Art. 4 § 1 (temporary-work contract) and art. 8 § 3 (agency contract) apply exclusively the open-ended contract rules when no writing exists by the start; art. 6 excludes chapter I, including art. 5, for a direct temporary-work contract when the parties opt for the general rules; since 10 November 2022 art. 4 § 1 requires the written contract to state the trial period's duration and rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Add the writing condition (arts. 4 § 1 and 8 §§ 2-3), the art. 6 opt-out, the art. 4 § 1 trial-period mention from 10 November 2022 and a negative scenario for an agency worker without a written contract.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Act: art. 4 § 1 (writing by the start; 'Deze overeenkomst vermeldt ook de duur en de nadere regels betreffende de proeftijd', W 2022-10-07/09 in force 10-11-2022; failing a writing, exclusively open-ended rules), art. 8 §§ 2-3 (same for agency contracts; the electronic-draft carve-out only removes the worker's seven-day exit) and art. 6 (chapter I inapplicable on opt-out; arts. 1-6 form chapter I). Added e8-e14, a writing condition, two exceptions (no writing; art. 6 opt-out, not reaching agency contracts), the trial-period mention condition, a negative scenario, DEPENDS_ON edges to the art. 4 and art. 8 writing records, narrowed title and actor, and a dated limitation recording the unresolved point whether a writing omitting the trial-period mention triggers the open-ended rules. Review set to null.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-d048651c742be8156407bc54",
+            "p-e04a92885deedab6ceea2b3f",
+            "p-eddad8ff3baf7756a324d0fa"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 6 makes chapter I (including art. 5) inapplicable to a direct temporary-work contract when the parties opt for the general rules; art. 4 § 1 (as amended 2022) requires the written contract to state the trial period, failing which open-ended rules apply. For agency contracts art. 8 § 1 applies art. 5 independently. Neither the opt-out nor the writing requirement is recorded.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 6 opt-out exception and the art. 4 § 1 writing condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved with f1: art. 6 opt-out exception (stated not to reach agency contracts) and art. 4 § 1 writing and trial-period mention added.",
+          "resolutionEvidence": ["e9", "e10", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1be59d853ac438320f9e79d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "General employment-contract rules on trial periods for open-ended contracts (Act of 3 July 1978) not read for this record",
+        "Joint Committee 322 collective agreements on agency-work trial periods not read"
+      ],
+      "notes": "Writing condition, art. 6 opt-out, 2022 trial-period mention, negative scenario and DEPENDS_ON edges to lk-1a8dd339 and lk-3d5fe835 added; title and actor narrowed; schema migrated to 1.2.0; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

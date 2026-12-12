@@ -33,11 +33,11 @@ import {
 const REASONS: readonly string[] = [
   'threshold-reached',
   'several-subcontractors',
-  'prior-notice-works',
   'engaged-subcontractor',
   'subcontractors-every-level',
   'activity-not-covered',
   'below-threshold',
+  'below-declaration-threshold',
   'before-cleaning-start',
   'before-ciao-start',
   'from-ciao-start',
@@ -62,6 +62,7 @@ const REASONS: readonly string[] = [
   'subcontractors-unknown',
   'subcontractor-count-unclear',
   'prior-notice-unknown',
+  'prior-notice-works',
 ];
 
 /**
@@ -351,7 +352,10 @@ const REASONS: readonly string[] = [
                         </ul>
                       </details>
                     }
-                    <flie-compliance-people [people]="site.people" />
+                    <flie-compliance-people
+                      [people]="site.people"
+                      [ciawRequired]="ciawRequired(site)"
+                    />
                     <flie-compliance-evidence [site]="site" [date]="o.date" (changed)="load()" />
                   </div>
                 }
@@ -476,6 +480,13 @@ export class ComplianceCard implements OnInit {
    */
   protected attention(site: SiteCompliance): ComplianceLine[] {
     return lines(siteOwn(site.evaluations)).filter((line) => line.state !== 'not-applicable');
+  }
+
+  /** Whether the company must register the site's people in CIAW on the day shown. */
+  protected ciawRequired(site: SiteCompliance): boolean {
+    return site.evaluations.some(
+      (row) => row.obligation === 'attendance-ciaw' && row.state === 'required',
+    );
   }
 
   protected quiet(site: SiteCompliance): readonly ComplianceEvaluation[] {

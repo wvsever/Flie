@@ -128,6 +128,12 @@ describe('InvoiceExportPage', () => {
     expect(root.querySelector('[data-archive]')?.textContent).toContain(
       'Flie is your company’s invoice archive',
     );
+    // D-470ba215-7ab8-42d4-859a-212bd28412c4: the later of the two years, with the reason.
+    const archive = root.querySelector('[data-archive]')?.textContent ?? '';
+    expect(archive).toContain(
+      'the later of the year they were paid and the year they were sent in, because the VAT Code counts from the invoice’s date',
+    );
+    expect(archive).not.toContain('needs its own check');
     expect(text()).toContain('The export holds what Flie has, either way.');
   });
 

@@ -1,0 +1,612 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-6cabaeb424ae3ef39dd492c4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n28-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "58d7efe5bd9bafa726525ada9290df6e627c0870",
+  "startedAt": "2026-12-11T02:38:24Z",
+  "completedAt": "2026-12-11T02:41:34Z",
+  "assigned": [
+    "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+    "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+    "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+    "lk-829e11ce-9176-4798-af73-aefd1c78b54d",
+    "lk-957d083e-260c-4089-bbe2-5cffb2587554",
+    "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+    "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+    "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+    "lk-ac60b371-5051-41d9-8176-9572107a1d0a",
+    "lk-b2072409-c6fe-4a83-93d1-021af40a2c79"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+      "inputSha256": "87d4cfcd03f0b5c93f6fb222c0a0fb34956942a92576c6c51da1e0c4ca6bf1b1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "OVERGENERALISED",
+          "explanation": "The title says the white-collar committees 'mirror the manual-worker scopes' and the action says the white-collar metal committee has the 'same definition and example list as the manual-worker metal committee'. The archived text differs materially: art. 1, § 1, 1 (p-c4853f5050fa1c3503282af3) adds logistics undertakings (KB 2003-01-10, KB 2007-05-07) and an express exclusion of port undertakings, undertakings whose main activity is metal trade and chemical-distribution undertakings, none of which appears in § 2, 1; § 2, 1 alone excludes persons under the committee for approved inspection bodies; and the lifting-work clause excludes, for manual workers, undertakings 'die ressorteren onder' PC 124 but, for white-collar staff, undertakings 'waarvan de arbeiders ressorteren onder' PC 124. The white-collar chemical committee (p-2d256f3b52ab01cb9aee596a) excludes medicines for humans or animals and excludes undertakings under the large-retail, department-store and multiple-food-branch committees, whereas the manual chemical committee includes medicine production and excludes pharmacies and medicine wholesalers.",
+          "proposedCorrection": "Drop 'mirror' and 'same definition and example list'. State that the white-collar metal committee uses a similar definition and example list but without the § 1 logistics extension and exclusion paragraph, with its own exclusion of persons under the committee for approved inspection bodies and with the lifting-work exclusion tied to whose manual workers fall under PC 124; state that the white-collar chemical committee excludes medicines and the retail committees listed."
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "explanation": "Title says 'each committee has 22 members'; art. 2 sets twenty-two full and twenty-two substitute members.",
+          "proposedCorrection": "Say 'twenty-two full and twenty-two substitute members' in the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ff9f68555b0c56ba9b7fc67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 5 July 1978 after 17 March 2015 (not archived; later amendments unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "87d4cfcd03f0b5c93f6fb222c0a0fb34956942a92576c6c51da1e0c4ca6bf1b1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree fixing joint-committee borders adjacent to the construction committee (PC 124), relevant to which committee a Belgian construction company or its neighbour falls under; current version beyond the archived consolidation is unverified.",
+        "blind": true
+      },
+      "notes": "Compared § 2 wording against § 1 (p-c4853f5050fa1c3503282af3, p-cd252bf94ee90b30bcd5f586) in the archived source; membership counts are correct."
+    },
+    {
+      "propositionId": "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+      "inputSha256": "f2644291227e5337b2bb278dcad56b49b8e7b4fd1c836918c7134a032198a8f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 18 May 1973 after 1 April 2021 (not archived)",
+        "Justel consolidation of the royal decree of 4 March 1975 (PC 124) after the archived version (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f2644291227e5337b2bb278dcad56b49b8e7b4fd1c836918c7134a032198a8f2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree fixing joint-committee borders adjacent to the construction committee (PC 124), relevant to which committee a Belgian construction company or its neighbour falls under; current version beyond the archived consolidation is unverified.",
+        "blind": true
+      },
+      "notes": "Art. 1, 3° quoted and rendered correctly (main-activity condition, PC 124 working conditions for manual workers fitting the objects); PC 124 art. 1 b) condition correctly cited; the unresolved border is stated as a limitation."
+    },
+    {
+      "propositionId": "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+      "inputSha256": "4b2e38314546e9977071745dccc8a4bf0be27a9942dec8e76a55252071035aa5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The same paragraph (p-22cbb9da7165a6ebeec5af82) states that the cleaning committee is not competent for activities under the construction committee and seven other committees; that exclusion is captured in sibling lk-b2072409-c6fe-4a83-93d1-021af40a2c79 but not linked, and the limitation 'the border depends on the undertaking's main activity' omits the express exclusion. The committee is in § 1 (manual workers), which the action does not say.",
+          "proposedCorrection": "Link lk-b2072409-c6fe-4a83-93d1-021af40a2c79 (EXCEPTION_TO) or mention in the limitation that activities under PC 124 are expressly outside the cleaning committee; state that it is a § 1 (manual-worker) committee."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 9 February 1971 after 29 June 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4b2e38314546e9977071745dccc8a4bf0be27a9942dec8e76a55252071035aa5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree fixing joint-committee borders adjacent to the construction committee (PC 124), relevant to which committee a Belgian construction company or its neighbour falls under; current version beyond the archived consolidation is unverified.",
+        "blind": true
+      },
+      "notes": "Definition, examples and the main-activity extensions match the archived text."
+    },
+    {
+      "propositionId": "lk-829e11ce-9176-4798-af73-aefd1c78b54d",
+      "inputSha256": "b7b4ea045b5bb27ccaf97921f9cf8320ed502a48e30f88374a328251a685eb37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Exceptions are empty although both definitions carry express exclusions: the manual chemical committee excludes undertakings under the committees for pharmacies and medicine wholesalers; the white-collar committee excludes medicines and undertakings under the large-retail, department-store and multiple-food-branch committees (p-2d256f3b52ab01cb9aee596a). Both cover synthetic-product processing only where no technique proper to another branch is needed. Not construction-critical.",
+          "proposedCorrection": "Add the two exclusion lists and the 'no technique proper to another branch' condition, or state in a limitation that they were left out."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 5 July 1978 after 17 March 2015 (not archived; later amendments unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "b7b4ea045b5bb27ccaf97921f9cf8320ed502a48e30f88374a328251a685eb37",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree fixing joint-committee borders adjacent to the construction committee (PC 124), relevant to which committee a Belgian construction company or its neighbour falls under; current version beyond the archived consolidation is unverified.",
+        "blind": true
+      },
+      "notes": "Example items (paint, sealants, building products, cleaning products, waste treatment, tank cleaning) are in both lists as quoted."
+    },
+    {
+      "propositionId": "lk-957d083e-260c-4089-bbe2-5cffb2587554",
+      "inputSha256": "48ea416b2bc29cc3af7deffac1767bc0912ecc5ee2aaf3a2855990eb33663436",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 5 July 1978 after 17 March 2015 (not archived; later amendments unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "48ea416b2bc29cc3af7deffac1767bc0912ecc5ee2aaf3a2855990eb33663436",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree fixing joint-committee borders adjacent to the construction committee (PC 124), relevant to which committee a Belgian construction company or its neighbour falls under; current version beyond the archived consolidation is unverified.",
+        "blind": true
+      },
+      "notes": "Cumulative test (own staff fit more than half of annual production AND site fitting more than 35% of all manual workers' hours), strict 'meer dan' boundaries and the unstated destination committee are rendered correctly."
+    },
+    {
+      "propositionId": "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+      "inputSha256": "471b889be2d37104466cf5c32c8574675e436c2b6f504117e91cf8dfd3d37c5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 5 July 1978 after 17 March 2015 (not archived; later amendments unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "471b889be2d37104466cf5c32c8574675e436c2b6f504117e91cf8dfd3d37c5a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree fixing joint-committee borders adjacent to the construction committee (PC 124), relevant to which committee a Belgian construction company or its neighbour falls under; current version beyond the archived consolidation is unverified.",
+        "blind": true
+      },
+      "notes": "Both clauses, their different PC 124 exclusions (undertaking vs its manual workers) and in-force dates 30-12-1991 and 31-01-1992 match the archived text."
+    },
+    {
+      "propositionId": "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+      "inputSha256": "6651311c792e7af5d38b60a494fa14aa16496f567176cad3d6a7505d04f8cd13",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Exceptions are empty, but art. 1, § 1, 1 (p-c4853f5050fa1c3503282af3, KB 2003-01-10 and KB 2007-05-07, in force 10 June 2007) expressly states that, contrary to the definition, undertakings under the port committee, undertakings whose main activity is metal trade, and chemical-committee undertakings distributing chemical products do not belong to this committee. No other proposition in the package or the corpus captures this exclusion, so the definition as stated overstates the committee's scope (for example for a metal trader that also works metal).",
+          "proposedCorrection": "Add the exclusion paragraph as an exception (port committee undertakings; undertakings whose main activity is metal trade; chemical-committee undertakings distributing chemical products), citing p-c4853f5050fa1c3503282af3."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "explanation": "The definition also covers undertakings whose main activity is storage or distribution for metal-committee undertakings (or foreign metal manufacturers) when that logistics is an inseparable part of a production activity; omitted. The timing entry gives only the 1978 entry into force although the current definition wording dates from amendments in force 1 February 2003 and 10 June 2007.",
+          "proposedCorrection": "Mention the logistics extension and note that the definition paragraph was amended (in force 1 February 2003 and 10 June 2007)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4fce7332db1b891ec9638fa3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-099029947e73c2df4240957d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-330d24306aef1e574e5d64db",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 5 July 1978 after 17 March 2015 (not archived; later amendments unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "6651311c792e7af5d38b60a494fa14aa16496f567176cad3d6a7505d04f8cd13",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree fixing joint-committee borders adjacent to the construction committee (PC 124), relevant to which committee a Belgian construction company or its neighbour falls under; current version beyond the archived consolidation is unverified.",
+        "blind": true
+      },
+      "notes": "Core definition and the quoted construction-adjacent examples are correct."
+    },
+    {
+      "propositionId": "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+      "inputSha256": "1749938750bf897e06f262533b86a28d7b4d493d89c953e39982459a6773d277",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8e206164221ad5974cb5c594",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1efa65323f79994d3c7b4805",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fa0354bc9dbc31022e7df61",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 9 February 1971 after 29 June 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1749938750bf897e06f262533b86a28d7b4d493d89c953e39982459a6773d277",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Structural reading of a Belgian royal decree whose committees (cleaning, quarries) border on construction; the three-group structure matches the archived text.",
+        "blind": true
+      },
+      "notes": "Three-group structure, the § 1 'expressly stated' extension to employees in general and the 1971 entry into force match the archived text."
+    },
+    {
+      "propositionId": "lk-ac60b371-5051-41d9-8176-9572107a1d0a",
+      "inputSha256": "7e4bcceb911dab35b28eb0ad18c7f5e7226ba0ba80c4446e0cf1b3e6b0a3f81d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The items are listed 'bij wijze van voorbeeld' under the general definition; the text says installers are examples when they make the material themselves, but 'only when' turns an example condition into an exclusive rule the decree does not state. The repair/maintenance item also excludes undertakings under the garage and commercial aviation committees, which the action omits. The limitation on the electricians' sub-committee is consistent with the archived decree of 13 March 1985, which excludes undertakings under the metal committee and under PC 124.",
+          "proposedCorrection": "Write 'are listed as examples of the metal committee's scope when ...' instead of 'only when', and add the garage and commercial-aviation exclusion to the repair item."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 5 July 1978 after 17 March 2015 (not archived; later amendments unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e4bcceb911dab35b28eb0ad18c7f5e7226ba0ba80c4446e0cf1b3e6b0a3f81d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree fixing joint-committee borders adjacent to the construction committee (PC 124), relevant to which committee a Belgian construction company or its neighbour falls under; current version beyond the archived consolidation is unverified.",
+        "blind": true
+      },
+      "notes": "Read art. 1, 1 of the royal decree of 13 March 1985 from the archive to check the limitation."
+    },
+    {
+      "propositionId": "lk-b2072409-c6fe-4a83-93d1-021af40a2c79",
+      "inputSha256": "0b2aeb2d762c2334268b809e652071c5962aee5c56cb97adcddd84e06d8c44f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidation of the royal decree of 9 February 1971 after 29 June 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0b2aeb2d762c2334268b809e652071c5962aee5c56cb97adcddd84e06d8c44f1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian royal decree fixing joint-committee borders adjacent to the construction committee (PC 124), relevant to which committee a Belgian construction company or its neighbour falls under; current version beyond the archived consolidation is unverified.",
+        "blind": true
+      },
+      "notes": "The exclusion of eight committees' activities (including PC 124), the container-collection exclusion and the door-to-door definition match the archived paragraph (KB 2007-05-07, in force 10 June 2007)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

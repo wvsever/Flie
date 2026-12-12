@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2375598e-871e-4bff-9d72-627d3a613591",
+  "kind": "obligation",
+  "title": "Tax withholding (FOD Financiën): principals and contractors in construction (incl. ready-mix concrete), security and meat sectors check tax debts of contractors and withhold and pay a percentage of the invoice",
+  "actor": {
+    "text": "Principals, contractors and subcontractors who carry out or have carried out activities in construction (including delivery of ready-mix concrete), security/surveillance services or the meat sector.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Per the FOD Financiën page (guidance): check whether their contractors or subcontractors have tax and non-tax debts (via checkinhoudingsplicht.be) and, if so, withhold a percentage of the invoice amount and pay it to FOD Financiën. The statute (art. 55 WMGI) imposes the withholding where the co-contractor has debts at the moment of payment and makes the FOD Financiën public database evidential for arts. 54 and 55; it does not itself state a separate duty to check. The page notes that a separate social security withholding obligation also exists.",
+    "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e9", "e10"]
+  },
+  "conditions": [
+    {
+      "text": "The contractor or subcontractor has tax or non-tax debts at the moment of payment (art. 55, § 1, WMGI; the page does not state the moment).",
+      "evidenceIds": ["e4", "e9"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Per the FOD Financiën page (guidance): certain agriculture, horticulture and forestry activities are excluded from the construction scope. The page gives no legal basis here; the scope of the works is set by art. 53, first paragraph, 1°, WMGI (see limitations).",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Arts. 54 and 55 WMGI do not apply to a natural-person principal in so far as he has the works of art. 53, first paragraph, 1°, carried out for purely private purposes (art. 58 WMGI).",
+      "evidenceIds": ["e8"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Law (art. 55, §§ 1 and 2, WMGI): 15 percent of the amount owed, excluding VAT. Where the invoice presented is equal to or above EUR 7,143, § 5 lets the payer ask for a certificate of the debt, which can limit the withholding to the debt (see lk-a720aeae-8271-4660-a27d-9f77632bcf5e). The page itself speaks only of 'een bepaald percentage van het factuurbedrag'.",
+      "evidenceIds": ["e11", "e12", "e13", "e4"]
+    }
+  ],
+  "limitations": [
+    "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
+    "FOD Financiën web page: administrative guidance, not law. The underlying law is arts. 53 to 55 of the Recovery Code (WMGI) of 13 April 2019, art. 393 of the Income Tax Code 1992 and the royal decree of 27 December 2007; read those texts, archived as recovery-code-art-53 to recovery-code-art-55, income-tax-code-art-393 (version 'inkomsten 2027') and royal-decree-2007-12-27.",
+    "The page does not state the rate; the 15% rate is in recovery-code-art-55 § 1 and § 2 (p-0092b24d6492a5a0f04cfbbd, p-0efd8e5d3aecc5d521db4e14). A separate social security withholding exists (RSZ, RSVZ); the footnote cites art. 55 WMGI and former art. 403 WIB 92.",
+    "Cross-check 2026-12-08: the social 35 percent withholding is in social-security-act-1969 art. 30bis § 4 (p-07a31f6a647d23be01194a45). The sectors on the page match recovery-code-art-53 (works under art. 20 § 2 of VAT royal decree no. 1 and ready-mix concrete, p-8e32324d6420a081a27645cc) and royal-decree-2007-12-27 arts. 1 and 2 (security and meat sectors, p-e66fe06fdaeab2b70c6c0a6d, p-01d0268de2b5560e05ca3ee9). Current force not certified.",
+    "Cross-check 2026-12-08: check-inhoudingsplicht-service (p-da377294603a9bb0e83d0da3, p-cdd7d06a747d6d00ebdd8a10), the FOD Financiën and RSZ check-service page (not law, undated), gives the same three areas (works in immovable property, guarding and surveillance services, certain meat-sector activities) and says the tax withholding covers non-fiscal debts whose collection is entrusted by law to FOD Financiën.",
+    "Cross-check 2026-12-08: dlpa-withholding-self-employed-2026-10-01 (private-sector commentary, not law and not an official RSVZ, RSZ or FOD Financiën position; it carries less weight than their guidance and none against the law text; p-a1c29d4f3fec3af9eb3cc400, p-234261845802ecc2b5a7d0f5) confirms that the RSVZ withholding comes on top of the existing tax and RSZ withholding, that an enterprise designated for both RSZ and tax debts is not also designated for RSVZ debts, and that total withholding across all regimes never exceeds 50% of the invoice excluding VAT; its table of combined percentages is an image not in the archived text, so it gives no tax percentage. securex-withholding-construction-cleaning-faq covers only the RSVZ part. Neither settles a point of the tax regime; the tax rate remains as in recovery-code-art-55.",
+    "LR5 improvement 2026-12-10: Art. 58 WMGI exclusion of a natural-person principal acting for purely private purposes added as an exception; the checking step labelled as the page's practical instruction and the condition tied to the moment of payment (art. 55, §§ 1 and 5, WMGI).",
+    "LR5 improvement 2026-12-10 (round 26): the 15% rate of art. 55, §§ 1 and 2, WMGI (e11, e12) and the EUR 7,143 certificate route of § 5 (e13) moved from the limitations into a quantity; the agriculture, horticulture and forestry exclusion labelled as the page's statement. Review set to null."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fod-withholding-summary",
+      "sourceSha256": "eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389",
+      "passageId": "p-bb3016ab7e89cad74bd79a03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in de bouwsector, met inbegrip van de levering van stortklaar beton1"
+    },
+    {
+      "id": "e2",
+      "sourceId": "fod-withholding-summary",
+      "sourceSha256": "eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389",
+      "passageId": "p-bb3016ab7e89cad74bd79a03",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in de sector van de bewakings- en/of toezichtsdiensten2,"
+    },
+    {
+      "id": "e3",
+      "sourceId": "fod-withholding-summary",
+      "sourceSha256": "eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389",
+      "passageId": "p-2fbf3cbd2e44a7e37db5de97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Die opdrachtgevers, aannemers en onderaannemers moeten nagaan of hun aannemers of onderaannemers fiscale en niet-fiscale schulden hebben."
+    },
+    {
+      "id": "e4",
+      "sourceId": "fod-withholding-summary",
+      "sourceSha256": "eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389",
+      "passageId": "p-2fbf3cbd2e44a7e37db5de97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als dat het geval is, moeten zij een bepaald percentage van het factuurbedrag inhouden en doorstorten aan de FOD Financiën4."
+    },
+    {
+      "id": "e5",
+      "sourceId": "fod-withholding-summary",
+      "sourceSha256": "eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389",
+      "passageId": "p-2fbf3cbd2e44a7e37db5de97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Opgelet: ook voor de Sociale Zekerheid bestaat er een inhoudingsplicht."
+    },
+    {
+      "id": "e6",
+      "sourceId": "fod-withholding-summary",
+      "sourceSha256": "eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389",
+      "passageId": "p-39168b501d50d68e112c51c8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ga na of de aannemer of de onderaannemer fiscale of niet-fiscale (of sociale) schulden heeft via checkinhoudingsplicht.be(externe link)."
+    },
+    {
+      "id": "e7",
+      "sourceId": "fod-withholding-summary",
+      "sourceSha256": "eed77adec665663f3bcef33739758a9ef1b4d5ea3f9d0246c1b356f79ffd0389",
+      "passageId": "p-b369cdfc92fec052536787f2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4 Artikel 55 WMGI en/of het artikel 403 WIB 92, oud."
+    },
+    {
+      "id": "e8",
+      "sourceId": "recovery-code-art-58",
+      "sourceSha256": "3e8a5765676ae5604429454adf35f422a7ae1832b315b017fac57d89522972c7",
+      "passageId": "p-54dfe4105857b24085801843",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De artikelen 54 en 55 zijn niet van toepassing op de opdrachtgever-natuurlijke persoon in de mate dat hij voor louter privédoeleinden"
+    },
+    {
+      "id": "e9",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-0092b24d6492a5a0f04cfbbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een aannemer die op het ogenblik van de betaling fiscale en niet-fiscale schulden heeft"
+    },
+    {
+      "id": "e10",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een gegevensbank ter beschikking van het publiek die bewijskracht heeft voor de toepassing van de artikelen 54 en 55"
+    },
+    {
+      "id": "e11",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-0092b24d6492a5a0f04cfbbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde"
+    },
+    {
+      "id": "e12",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-0efd8e5d3aecc5d521db4e14",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "is verplicht bij die betaling 15 percent van het door hem verschuldigde bedrag, exclusief belasting over de toegevoegde waarde"
+    },
+    {
+      "id": "e13",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer het bedrag van de factuur die hem is voorgelegd hoger is dan of gelijk aan 7.143 euro, nodigt hij zijn medecontractant uit om hem een attest over te leggen dat het bedrag van de schuld weergeeft"
+    }
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026"
+    }
+  ],
+  "review": null
+}

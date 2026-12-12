@@ -1,0 +1,320 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-e9b267ecaed86edaf954a218",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r85-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "23818ec664b149a1c2f1ee7be834c11c40b9eb13",
+  "startedAt": "2026-12-11T08:19:12Z",
+  "completedAt": "2026-12-11T08:22:11Z",
+  "assigned": [
+    "lk-2cada0c2-7d42-4fc9-aced-674722629877",
+    "lk-2f144c70-517c-4253-a53a-fb56b7bfbe31",
+    "lk-4c5494cb-c56a-4c2b-8abc-60ed1d4fb325",
+    "lk-d204e068-3004-4c49-8c0a-f7f94bdce068"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2cada0c2-7d42-4fc9-aced-674722629877",
+      "inputSha256": "94aee5fb8001344e414266f02b61b5e916ee1c0910ccb183269f7fc416d3a365",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4493c71b4f197abccc955524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c761a24f39888601f7be253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00b7ea88b44fd5a55ebd017e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed344d9089e6905671a5bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea0b4443176903dd517130e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a99bb19519c53a62f8a71d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bf0cbf8cfb65eea03c808c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef54fb3daefdd7055c62d2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c39c65d78d09bd5069bbd870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44c2f9c8784334f2c68d587c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EN 16931 CEN UBL Schematron (exact XPath context of UBL-DT-01; not archived)",
+        "Peppol release in force on the network in December 2026 (only 3.0.22 archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "94aee5fb8001344e414266f02b61b5e916ee1c0910ccb183269f7fc416d3a365",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 13ter of royal decree no. 1 (archived e-invoicing royal decree of 8 July 2025) makes Peppol BIS in UBL the default format for a Belgian taxable person's structured invoice, so these syntax rules reach a Belgian construction company issuing B2B invoices.",
+        "blind": true
+      },
+      "notes": "Quotes match the archived 3.0.22 text. Two-decimal rule correctly narrowed to the Amount type (7.2.1); 7.2.2-7.2.4 confirm no decimal limit for unit price, percentage and quantity; section 9 rounding (line net and document amounts to two decimals) is consistent. Fatal/warning split correctly stated; specification labelled not law. Schematron context of UBL-DT-01 not archived, as the limitation says."
+    },
+    {
+      "propositionId": "lk-2f144c70-517c-4253-a53a-fb56b7bfbe31",
+      "inputSha256": "ef785176f8e2b1b84417a687cbe294f3101695915a9120edf6fa81438cb38129",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty, but art. 5.191 of the Besluit Vlaamse Codex Wonen van 2021 (version 1536102 from 1 January 2026) has two alternatives a contractor will meet: § 1, second paragraph, 2° admits invoices for materials the applicant placed himself for category 5.189, § 2, first paragraph, 6°; and § 5 has the association of co-owners (or one investor with all owners' written consent) apply for works on the common parts of an apartment building, with all invoices for those works and the two-year limit counted from the association's application date, so the invoice is not in the name of the individual applicant. The action states only the § 1, 1° contractor route.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add two exceptions citing art. 5.191, § 1, second paragraph, 2° and § 5 (same JSON article version 1536102): self-placed materials in category 6° and the co-owners' application for common parts, with the two-year limit counted from that application date.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/18",
+          "explanation": "e19 and e20 quote Energiebesluit art. 6.4.1/6, § 5 in version 1527401, which ends on 31 December 2026 (check --blind reports ENDS_SOON). The archived version 1545978 from 1 January 2027 (p-340f1787b5a6bce02506ad24) repeats both sentences word for word; the limitation already says so but the evidence has not been added.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e20"],
+          "proposedCorrection": "Add evidence quoting the 24-month and EUR 1,000 per-category sentences from p-340f1787b5a6bce02506ad24 (version 1545978, from 2027-01-01) next to e19 and e20, and cite both in timing and quantities.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcfba12963b825e43414f559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bd16e53a7ef76b59c53ff96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae008a4f13c92912eeb01d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db05b827b639e0eb3d0a1483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-213f97515681c185d8ce8d02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3510e8d61cd7c3dcc8cf01e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f221693726ca0ee2ecfbe0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35edb1bf69889c5331b2f853",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial implementing decrees for Mijn VerbouwPremie (mvp-technical-ministerial-decree-2026 not read for invoice content requirements)",
+        "Agency web pages the information sheet points to for current information"
+      ],
+      "attestation": {
+        "propositionSha256": "ef785176f8e2b1b84417a687cbe294f3101695915a9120edf6fa81438cb38129",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors issue the invoices on which Flemish Mijn VerbouwPremie applications rest; the binding conditions are in the Flemish decrees cited, in force in the current versions.",
+        "blind": true
+      },
+      "notes": "Binding texts verified: art. 5.189, § 6 (EUR 1,000 excl. VAT per category, version from 2026-01-01, no later version archived), art. 5.191, § 1 (two years before, not after, the application date; contractor invoices under royal decree no. 1 with sufficient information) and Energiebesluit art. 6.4.1/6, § 5. Guidance correctly labelled not law and does not set the threshold. Actor reframing to the applicant is correct. Two MINOR findings only."
+    },
+    {
+      "propositionId": "lk-4c5494cb-c56a-4c2b-8abc-60ed1d4fb325",
+      "inputSha256": "7a20d21b47bf8347d18ce26f27f2a34257d99f82adb1fcdf0e133d3b37de0d26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-47a8038887a410109a94f3d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a71c85b952ff9f18c4eb1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c46d7a8347742dc586015e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EN 16931 Schematron and VATEX code list (not archived)",
+        "Peppol release in force on the network in December 2026 (only 3.0.22 archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7a20d21b47bf8347d18ce26f27f2a34257d99f82adb1fcdf0e133d3b37de0d26",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction work under art. 20 of royal decree no. 1 is invoiced with reverse charge, and art. 13ter makes Peppol BIS the default structured format, so the AE rules reach a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "BR-AE-01, -02, -05, -06, -08, -09 and -10 quoted exactly; code AE confirmed in the specification (PEPPOL-EN16931-P0107). Limitation on Belgian wording verified against archived art. 5, § 1, 9°bis ('Btw verlegd', version from 1 January 2025) and art. 20, § 3 (statement required where the customer has not given the § 1, second paragraph information, version from 1 January 2024). BR-AE-07 (charges rate 0) is not quoted but the action's general wording covers it; not worth an edit."
+    },
+    {
+      "propositionId": "lk-d204e068-3004-4c49-8c0a-f7f94bdce068",
+      "inputSha256": "05ea30ba0140ab8facebb208c0938a49dcfe424a9c9e174e86916a562e6bac81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a0ba7790339a75b17d2c9fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-175a7fcdf75b80abb337fa7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fdf329e8d0269e8a3b7b0b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459f016c239e29f1ee5d590b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3d6c5b09a9a1194818be622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e11a9af1062a0b84ab1bab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1912915b20b445aedaa71c88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 14 August 2021 (W 2021-08-14/12) itself: any transitional rule for contracts concluded before 1 February 2022 was not checked (the consolidation only shows art. 14 for the 2013 reform)",
+        "Belgian Official Gazette after the Justel consolidation (last amendment shown: royal decree of 18 April 2022, in force 11 June 2022)"
+      ],
+      "attestation": {
+        "propositionSha256": "05ea30ba0140ab8facebb208c0938a49dcfe424a9c9e174e86916a562e6bac81",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 2, 1 of the Act defines commercial transactions to include building and civil engineering works between undertakings, so art. 4, § 1 reaches a Belgian construction company and its business clients.",
+        "blind": true
+      },
+      "notes": "All quotes match art. 4 § 1 and § 3 and art. 7 of the consolidated text; 30-day default, 60-day cap deemed unwritten, sector derogation by the King, verification inside the term, invoice receipt date not fixable by contract and instalments are stated correctly; the art. 7 addition is accurate. Art. 3 public-debtor reservation is noted in limitations. Whether the 2021 Act's 60-day cap applies to contracts concluded earlier is unverified (unread source), not a finding."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19,
+      "detail": "exit 0, 0 errors; warning ENDS_SOON for lk-2f144c70 (Energiebesluit version ending 2026-12-31)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6256 records, 173 edges: 0 errors, 3 warnings (unrelated unresolved references), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  },
+  "notes": "Claim fence 493. No open-question register entries are cited by these propositions. Reviewer inadvertently ran a file count (ls | wc -l) on the results directory once; no file names or contents were seen."
+}

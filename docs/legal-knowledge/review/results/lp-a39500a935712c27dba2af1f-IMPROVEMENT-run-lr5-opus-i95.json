@@ -1,0 +1,1532 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-a39500a935712c27dba2af1f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i95",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "964f1cc6ff9bc94601c33fa546493eb39ed0ed4d",
+  "startedAt": "2026-12-11T09:32:06Z",
+  "completedAt": "2026-12-11T09:38:58Z",
+  "assigned": [
+    "lk-046879cd-4649-437c-b18c-0a3219cfb649",
+    "lk-0d5fa656-2cbc-4d84-8a74-4aa6e8160d7d",
+    "lk-253a81e8-61cd-470c-af0b-98a65d0cf544",
+    "lk-3ddd514a-7bfd-4465-88b3-f30b97998ffb",
+    "lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea",
+    "lk-5ed8cda8-5d99-47b7-b533-594df109662d",
+    "lk-6a934385-ad2a-46ab-b4c0-70b4427d3fa4",
+    "lk-98ad262f-656d-4eb8-ac3c-51ce98ae8c3e",
+    "lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e",
+    "lk-a245564b-46e0-4d9c-8d19-f45488971268",
+    "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+    "lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df",
+    "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+    "lk-d585f6e6-3fb0-4973-a90c-8367aad92561",
+    "lk-d77e4a19-48b0-4b57-9d02-7cb14afe8cef",
+    "lk-e42e3712-a434-4791-9bef-c9c32a96ee9d",
+    "lk-e9297f93-8386-4e3d-85b8-6c656bc67468",
+    "lk-f64d21e3-c05c-452a-a406-279fc0d93d6c",
+    "lk-fcfaffc0-65ac-4044-bf27-5381cf811a6f",
+    "lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 60
+  },
+  "items": [
+    {
+      "propositionId": "lk-046879cd-4649-437c-b18c-0a3219cfb649",
+      "inputSha256": "241b0db854e60cb8f990e7a7d867ab6df2086ab44079309a49834253643d167e",
+      "outputSha256": "2769a247a4e50b25515d82023169513c43b0b47390d65b7cff481d3456db44c4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 2.3.2.1, § 2 (same article version from 29 June 2024, passage p-b3e93b9f9c477fbc54db8730) derogates from § 1 for asphalt granulate, recycled bituminous granulate and asphalt screening sand: they need not meet the total concentration for mineral oil, and for PAH the totals of annex 2.3.2.A apply instead, tested with the PAK spray test. The proposition states the VLAREBO annex VI organic-compound limit as a general criterion with an empty exceptions array, so for one of the main recycled-aggregate streams in road and site work it gives the wrong limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception citing § 2 (passage p-b3e93b9f9c477fbc54db8730): asphalt granulate, recycled bituminous granulate and asphalt screening sand are exempt from the mineral-oil total and use the PAH totals of annex 2.3.2.A (annex not read); mention it in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added from art. 2.3.2.1, § 2: asphalt granulate, recycled bituminous granulates and asphalt screening sand need not meet the mineral-oil total; PAH totals of annex 2.3.2.A apply, assessed by pak-spray test (IR confirmation, GC-MS counter-test); title updated. Annex 2.3.2.A values not read and not restated.",
+          "resolutionEvidence": ["e7", "e8", "p-b3e93b9f9c477fbc54db8730"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Point 2° (metal totals of VLAREBO annex VI are binding values only for unmixed use as unshaped building material and mixed use in unshaped building material under 6.0 N/mm2), the extra leaching metals for incineration ash and metallurgy slags, and § 1/1 (cleanability study when metal values are exceeded, not required for recycled aggregates) are omitted, although the 7° exemption in the title only makes sense against 2°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add a condition for 2° and state that the 7° exemption is from that binding value; optionally note § 1/1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition for § 1, 2° (binding metal totals for unshaped use and mixed use under 6.0 N/mm2) added; 7° exemption now refers to it; ash/slag leaching metals and the § 1/1 cleanability study (not needed for recycled aggregates) added.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 2.3.2.1, § 2 (same article version, context passage p-b3e93b9f9c477fbc54db8730) derogates from § 1: asphalt granulate, recycled bituminous granulates and asphalt sieve sand need not meet the mineral-oil total concentration and are held to the PAH total concentrations of annex 2.3.2.A instead (pak-spray test, IR or GC-MS). The proposition states the VLAREBO annex VI organic-compound limit as a condition for every raw material and records no exception, which is wrong for a common construction material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception citing p-b3e93b9f9c477fbc54db8730: for asphalt granulate, recycled bituminous granulates and asphalt sieve sand the mineral-oil total concentration does not apply and the PAH total concentrations of annex 2.3.2.A apply, assessed with the pak-spray test (IR confirmation, GC-MS counter-test).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as Opus a f1: § 2 exception with pak-spray test added and cited.",
+          "resolutionEvidence": ["e7", "e8", "p-b3e93b9f9c477fbc54db8730"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] § 1, 2° (metal total concentrations of VLAREBO annex VI are binding only for unmixed use as non-shaped building material and mixed use in non-shaped building material below 6.0 N/mm2), the extra leaching metals for incineration ash and metallurgical slag in 3°, and § 1/1 (cleanability research) are omitted; the recycled-aggregate exemption from 'the metal total-concentration limit' is hard to read without 2°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "State § 1, 2° and its scope, mention the ash/slag leaching metals, and note § 1/1 in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as Opus a f2.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f267f988f1bab9d4fc88e74f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73413d8898837e054602045c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e93b9f9c477fbc54db8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528e52c232ea0807b93a792e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 3 of the same version is empty ('...')."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREMA annexes 2.3.2.A and 2.3.2.B and VLAREBO annexes V and VI (not shown in the excerpts read)",
+        "VLAREMA annexes 2.3.2.A and 2.3.2.B and VLAREBO annexes V and VI (limit values not read)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: § 2 asphalt exception, § 1, 2° metal-total scope, ash/slag leaching metals and § 1/1 added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0d5fa656-2cbc-4d84-8a74-4aa6e8160d7d",
+      "inputSha256": "ad100e7fac1da56c2cb407bed3a7270ba781efc354b4f862292dbe8255527006",
+      "outputSha256": "ad100e7fac1da56c2cb407bed3a7270ba781efc354b4f862292dbe8255527006",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-afbe236f1b26ffe8bb0b157e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6abe039b18d30bcf9ac223af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f47701733a2d40dbdadd7615",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff160017e4fe7cdd94711b66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-270648b9b1fac96c59be320f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e17037c1a653c7cacf7409",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3ed0c51279998d85a6ef18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5eb82931abe665c411d039b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-709125ebd270c58bde7f4280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc77f7408d24f10ad4a7288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4895cfdfd4bddcf0c4ddbb37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cb23d4c0184f4d73c072cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512e778690ac8240e2c423af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8de25c285c035e6d6f17772e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cadf1d041f5b2d3aad3710cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86aed881f92d52ad031b329a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fac31ca15e05925591276a7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Consolidated Codex art. VI.3-2 confirms 4° (0.002) and 4/1° (0.1 / 0.01) as inserted by KB 2025-12-19 art. 4, in force 22 December 2025."
+        },
+        {
+          "passageId": "p-6342c91d40bd3aaa9f4d9369",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Footnote: 4/1° repealed by art. 59 from 21 December 2029."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 May 2026 replacing annex VI.1-1 (read only through the consolidated Codex)",
+        "Directive (EU) 2023/2668",
+        "Royal decree of 25 May 2026 replacing Codex annex VI.1-1 (read only through the consolidated Codex)",
+        "Directive (EU) 2023/2668 (named by guidance only)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-253a81e8-61cd-470c-af0b-98a65d0cf544",
+      "inputSha256": "3d4013aaf0eabe6ec923cbb53e20cda2eba786177af31db9463802950312b14d",
+      "outputSha256": "8802b87e54472c67ee087bdd186c4b3bf577749b6e9e4fb1a775eb8e52e9c5da",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The title and action say holders of the certificate are 'recognised by right', but the same art. 32 limits that: the recognition starts only on the date its use is notified to the competent department with the annex 19 identification data (art. 32, § 2, second subparagraph, passage p-526068b0af03f07f67f4407e), and § 3 (p-3055dffbba9b9d5451d8814c) says recognition by right does not apply to persons who do not meet the general recognition conditions of art. 8 (no relevant environmental conviction in the last three years, no recognition revoked in the last two years). The notification requirement is mentioned only for foreign certificates. As written, a certificate alone is shown as giving recognised status.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "State that the recognition by right starts on notification of use with the annex 19 data (all holders, not only foreign ones) and does not apply to persons who fail the general conditions of art. 8 (art. 32, § 3); cite p-526068b0af03f07f67f4407e and p-3055dffbba9b9d5451d8814c.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition added: the recognition by right takes effect on notification of its use with the annex 19 data (art. 32, § 2, second subparagraph, all holders); exception added: § 3 excludes persons failing the art. 8 general conditions (quoted). Same wording in the art. 32 version from 1 January 2027 (p-4e9e00198ad5a2a7f8c7170b, p-f3fa961199e40ec881d162ff). Title and action updated.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "p-526068b0af03f07f67f4407e",
+            "p-3055dffbba9b9d5451d8814c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus a f2] Evidence e1 cites the art. 6 version that ended on 10 December 2026. The limitation shows that the wording is unchanged from 11 December 2026 (I checked p-9b5e68cee2f72f0f9e49c5c4), but the evidence should cite the version now in force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Point e1 at passage p-9b5e68cee2f72f0f9e49c5c4 (art. 6 version from 11 to 31 December 2026), or add it as evidence, and keep p-90dca65d0595dbe20a64e255 for 2027.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "e1 re-cited from the art. 6 version from 11 to 31 December 2026 (p-9b5e68cee2f72f0f9e49c5c4), identical wording; 2027 successor note kept.",
+          "resolutionEvidence": ["e1", "p-9b5e68cee2f72f0f9e49c5c4"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 32, § 2, second subparagraph (p-526068b0af03f07f67f4407e, same wording in the version from 2027-01-01) says the recognition by right of § 2, first subparagraph (including 7°, a) and b)) only takes effect ('gaat in') on the date its use is notified to the competent department and the annex 19 identification data are provided. The proposition presents holders of a certificate as recognised by right without this notification condition; the notification is mentioned only for foreign certificates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Add a condition: the recognition by right of a refrigeration technician (art. 32, § 2, 7°, a) and b)) starts only on the date the use of the recognition is notified to the competent department with the identification data of annex 19; quote the first sentence of art. 32, § 2, second subparagraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as Opus a f1 (notification condition quoted from art. 32, § 2, second subparagraph).",
+          "resolutionEvidence": ["e13", "p-526068b0af03f07f67f4407e"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The category scope relies on art. 3(2) and art. 4 of Implementing Regulation (EU) 2015/2067, which Implementing Regulation (EU) 2024/2215 repealed (art. 11, archived eu-fgas-certification-implementing-regulation-2024-2215); references are read through its concordance table (art. 3 to art. 3, art. 4 to art. 4). New art. 3(2) replaces categories I-IV with certificate types A1, A2, B (CO2), C (ammonia), D and E, so the VLAREL points 'art. 3, lid 2, c)/d)' for categories III and IV no longer designate the activities they did; art. 10 of 2024/2215 requires Member States to let holders of category I-IV certificates keep using them only after upgrading to A1, A2, D or E level. The limitation records only the repeal of Regulation 517/2014 and treats 2015/2067 as current.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4", "e6", "e7", "e12"],
+          "proposedCorrection": "Record in the limitations that 2015/2067 was repealed by 2024/2215 (concordance in its annex II) and that the activity scope per VLAREL category under current EU law is unknown until VLAREL is amended; do not state the category-to-activity mapping as current; consider an open question on how the Flemish references to repealed art. 3(2) are read.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in the archived 2024/2215: art. 11 repeals 2015/2067 and reads references via annex II (art. 3 to art. 3); art. 3(2) now lists A1, A2, B, C, D, E; art. 10 lets category I-IV holders keep using certificates only after upgrading to A1/A2/D/E. The category-to-activity mapping is now stated as VLAREL's wording under 2015/2067, and its reading under current EU law is marked unknown in the condition, title and limitation. No open-question register entry was added (registers not edited by this improver).",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "p-5d04eb0b383c6b31cff47666",
+            "p-05f1d5c0bc796a1f9906f534",
+            "p-fde56b28a1cff9f1f50d0f17"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus b f3] e1 quotes the art. 6 version from 2026-01-01 to 2026-12-10, which has ended (check --blind reports ENDED); the version from 2026-12-11 has the same 2°, e) wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Re-cite e1 from the art. 6 version from 2026-12-11 (passage p-9b5e68cee2f72f0f9e49c5c4) and keep the 2027 successor note.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same fix as Opus a f2.",
+          "resolutionEvidence": ["e1", "p-9b5e68cee2f72f0f9e49c5c4"]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f4] The paraphrase 'more than five years older than the exam date' misstates e9: the text requires an actualisation exam when the certificate is older than five years after the date the exam was passed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Reword: if more than five years have passed since the exam was passed, proof of a passed actualisation exam (or an accepted equivalent exam) is needed.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Condition reworded: more than five years since the exam was passed requires proof of a passed actualisation exam or an equivalent exam.",
+          "resolutionEvidence": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-418a79f396dce43d026840f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21e809de639142ac5015ab75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d664c85229c7e0f3cec31bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63cc7b45f86e0cae2ea3795a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bcfafe5ee0b32b7c9ec273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-973ef77545704b99a006f985",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2e52a9041e9e6698f0693f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d38b99ade3ee9fdcc16de03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed38ff61fc47a975f6c7f93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18698fe15aea237113d4cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c57a4c977ef2c4e79620047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eec6b26d15613f505dd4f0a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d04eb0b383c6b31cff47666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f1d5c0bc796a1f9906f534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde56b28a1cff9f1f50d0f17",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing Regulation (EU) 2015/2067 art. 3(2) activity lists (not reproduced in VLAREL)",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: Notification start and art. 8 exclusion added; category mapping bounded by the repeal of 2015/2067 (2024/2215) and marked unknown; e1 re-cited; five-year paraphrase fixed.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3ddd514a-7bfd-4465-88b3-f30b97998ffb",
+      "inputSha256": "beff5f6c0ab34b0c0a463994e31e550d598a521e0507f0850f18b38068ac2d6e",
+      "outputSha256": "beff5f6c0ab34b0c0a463994e31e550d598a521e0507f0850f18b38068ac2d6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e061048d245091fd77265e80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73e7686a3c03e67cd8bbc35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fab6b9f990ac15ace468fe25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f3d86b3f8a916990ed963d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3308133f00125722077959d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing Regulation (EU) 2015/2066",
+        "Regulation (EU) 2024/573 (not compared)",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea",
+      "inputSha256": "c0da5272717e2a0c51d1ba5450ca5f90d5d65c4205f19f8f4acab28a0e504820",
+      "outputSha256": "1e2cc3248330fe62ca6d3188ce8cfd31a4f6e0cb77e63b644fdfda312001d0f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The proposition is typed 'obligation', but art. 54, § 1 gives the authority a discretionary power ('kan ... schorsen of opheffen'). The first limitation says the proposition 'records only the effect on the certificates', but the title, actor, action and conditions also cover the grounds and the procedure (§§ 1, 2 and 4).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Describe it as the authority's power to suspend or revoke, plus the effect by right on certificates, and rewrite the first limitation so it matches the title.",
+          "rootCause": "OTHER",
+          "resolutionNote": "First limitation rewritten to match the title (power, procedure and effect on certificates) and to state that art. 54, § 1 is a discretionary power; kind kept as 'obligation' because the schema has no kind for a power (stated in the limitation).",
+          "resolutionEvidence": ["e1", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e30776d889927fab9d82cd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae1f52b55da279a3a17f2396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e0b26354211fc3aac84364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53bfc4f6df7696101519460c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372c0053abd539cade670461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e03ca736addc830c6cb9b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929aa433a5e0418aa5ada22d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a79116e49d42d1353fa1460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-374cb3122c23187ce7b96d3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb4a33de1209b7572b17229a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4fd8383f69e5caead85efd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: First limitation aligned with the title; discretionary power noted.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-5ed8cda8-5d99-47b7-b533-594df109662d",
+      "inputSha256": "6d94dc2503542c96df627182213478b96814df35dfc8a4b55e407b516cf06485",
+      "outputSha256": "93a4bc1e9e344a0c6c4122e052601e3a61434cd7cfe857ec80b5dbe4d43db54b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The title and action say the employer pays the contribution once Fedris finds an aggravated risk, with an empty exceptions array. The cited implementing decree, in passages the bundle shows, makes that conditional. Art. 2 (p-04840b2de67302517da556f9) only counts a risk as aggravated when the risk index in the last year and one other year of the observation period is at least twice the sector index and five times the private-sector index, with at least 2 accidents in each of those years and 6 in the period. Art. 2 also limits selection to a set number of undertakings per year (200 plus additions). Art. 4/1 (p-023c0d8484e8404dd0739f07) lets the employer file a reasoned objection before the payment date, which suspends collection until the management committee decides. The Act itself (art. 49bis, § 5, 3° and 9°) provides for this. The limitations disclaim these points, but the operative claim stays unconditional.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9", "e17", "e21"],
+          "proposedCorrection": "Add the art. 2 selection test (risk-index thresholds, minimum accident numbers, annual cap) as conditions and the art. 4/1 objection, which suspends collection, as an exception. Cite p-04840b2de67302517da556f9 and p-023c0d8484e8404dd0739f07. Alternatively, narrow the title to the Act's framework and drop 'the employer pays' as an unconditional consequence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Read the archived royal decree: A is right. The Act (art. 49bis) leaves the limit to the King, and art. 2 of the decree sets the selection test, so the unconditional consequence was incomplete. Added conditions for the risk-index test (twice sector, five times private sector, in the last and one other year; at least 2 accidents in each and 6 in the period; risk-index definition; accidents of 4+ days' incapacity or death) and the yearly cap, plus an exception for the art. 4/1 reasoned objection, which suspends collection until the committee's decision. Reviewer b's PASS overlooked these passages.",
+          "resolutionEvidence": [
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "p-04840b2de67302517da556f9",
+            "p-023c0d8484e8404dd0739f07"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c87e294c8664ceff8cd2f5ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3a03a2cce2cae62d70cb4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8130f520262c9c5c9d25bf14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7b22da85c8c694a815bd608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8963b9309a9d6d5923eed8f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac96cfce11ad9dedc2d639d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cc193505e32fac60374e7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04840b2de67302517da556f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce7e1e2dbb82c4bdd25920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55ca840ab0cb059c5067370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135cae1c22c2db7cb82d0f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023c0d8484e8404dd0739f07",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current indexed contribution amounts (not archived)",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: Art. 2 selection test and yearly cap added as conditions; art. 4/1 objection (suspends collection) added as exception.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6a934385-ad2a-46ab-b4c0-70b4427d3fa4",
+      "inputSha256": "1ae494c1d11d9f88277ce959f9e9977452f70d6f8966c3a67074db762c1e6785",
+      "outputSha256": "1ae494c1d11d9f88277ce959f9e9977452f70d6f8966c3a67074db762c1e6785",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-25cec757ed9375cc157ed7d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c87e294c8664ceff8cd2f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e3a03a2cce2cae62d70cb4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-98ad262f-656d-4eb8-ac3c-51ce98ae8c3e",
+      "inputSha256": "be2f05bb4da276a3899f00af0bfbcc52b81147bce3150b77424d94252a2e4d32",
+      "outputSha256": "be2f05bb4da276a3899f00af0bfbcc52b81147bce3150b77424d94252a2e4d32",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0dbf22e2fd2d1ced64dc92fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7dd50682a9d0171885dddd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c13b7483580916f302630d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 March 2003 (deadline, referred to other propositions)",
+        "Royal decree of 12 March 2003 on the accident declaration (deadlines; covered by other propositions)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e",
+      "inputSha256": "3e72d3f4ff81338820e0e3c58b6bafda6675b964b63d77fc0336dbfc1d8c44d1",
+      "outputSha256": "50b0ff3d2b65e341eea6d76e27751e2954b79975d036802aec086bdcbf377f4f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus a f1] Evidence e1 cites the art. 6 version that ended on 10 December 2026. I confirmed that art. 6, 7°, c) is unchanged from 11 December 2026 (p-0783415fc995ea87fa41d188) and from 1 January 2027 (p-62eea6bc0b13542b0a4da616), but the evidence should cite the version now in force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Point e1 at p-0783415fc995ea87fa41d188 (art. 6 version from 11 to 31 December 2026).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "e1 re-cited from the art. 6 version from 11 to 31 December 2026 (p-0783415fc995ea87fa41d188), identical wording.",
+          "resolutionEvidence": ["e1", "p-0783415fc995ea87fa41d188"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "[Opus b f1] e1 quotes the art. 6 version from 2026-01-01 to 2026-12-10, which has ended (check --blind reports ENDED); the version from 2026-12-11 has the same 7°, c) wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Re-cite e1 from the art. 6 version from 2026-12-11 (passage p-0783415fc995ea87fa41d188).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same fix as Opus a f1.",
+          "resolutionEvidence": ["e1", "p-0783415fc995ea87fa41d188"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] The five-year record also covers disposed gas quantities with date, carrier and destination (art. 53/8, 3°, c)), but e5 quotes only a) and b).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Extend e5 (or add a quote) with art. 53/8, 3°, c) from p-77599a0817932b03c4ed6fd3.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "e5 extended verbatim with art. 53/8, 3°, c) (disposed quantities with date, carrier and destination).",
+          "resolutionEvidence": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14aee1e494f1d917ca142080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ecd8b3f86c39cf703d3649",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97f81b3139c4262e6cef0788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a5a9eaff3948a206206839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ffc68ab9bf79a9f6f4888ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2027af0c9b7a886dbcdf122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d55ec38f3f2e31a3b01215",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77599a0817932b03c4ed6fd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ca61ecdd7a34bcb013a44d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743f7c4bdc979e7b19b4cbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2368ed913f4ad41ded6ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: e1 re-cited from the current art. 6 version; e5 extended with 53/8, 3°, c).",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-a245564b-46e0-4d9c-8d19-f45488971268",
+      "inputSha256": "6663812b6723ae4ffc982bf36be6aa44b60847953bee0053ae8668561cbfe0ce",
+      "outputSha256": "6663812b6723ae4ffc982bf36be6aa44b60847953bee0053ae8668561cbfe0ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd29d5b30661185851990903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e061048d245091fd77265e80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d73e7686a3c03e67cd8bbc35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f3d86b3f8a916990ed963d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6602274ca4bd4c996879389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3308133f00125722077959d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2024/573 (reference to 517/2014 not mapped)",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+      "inputSha256": "de5bfb2a952b786b7a261b2a93a588bfaf7f06bbfab4eab2e9541d21ad8fae00",
+      "outputSha256": "db51d44db033ee86a83b07bdb02be8919d7bcbfc7a71b967bcd60c34f56026b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] § 2, 1°, d) (certificate by competent experts on behalf of the manufacturer for pre-assembled monobloc parts) is omitted, although monobloc heat pumps are typical in construction work.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add § 2, 1°, d) to the action or conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "§ 2, 1°, d) (certificate by competent experts on the manufacturer's behalf for pre-assembled monobloc parts) added to the action, quoted.",
+          "resolutionEvidence": ["e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EN 378 (standard, not legislation)",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)",
+        "Standard EN 378 (not a legal source)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: § 2, 1°, d) monobloc certificate added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df",
+      "inputSha256": "6db758e6974abc740579cb70c122978fbf0ffa60638e040596ddd8f66913be0a",
+      "outputSha256": "820fc36094d864115616cb785521f88853ea74ebe30e971d5c96ddb5ed06d291",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The sampling package is labelled 'MA' in the title and action, following the extracted line 'MA. monsternemingen ...'. Arts. 25 and 48 of the same VLAREL copy list packages 'MA.1, MA.2, ... MA.7.2', so the sampling package is most likely MA.1, with the digit lost in extraction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Call the sampling package MA.1, noting that the archived extraction shows 'MA.'.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Sampling package named 'most likely MA.1' in title and action, citing art. 25 of the same copy, which lists MA.1 to MA.7.2; the limitation records that annex 3 shows 'MA.' and that the Official Gazette was not checked.",
+          "resolutionEvidence": ["e3", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a232e8b40c2c14e9d3dc819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4928544dceeba0615a6167bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966d1b0d196c38925b00da98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f58611f9ed97cc3aef096b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-931048c9a2dc51319926ef73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42191917017617e23ced8543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6214afad17e3b2bbd2f4c976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3b9d6178a4519e0beb64652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d8ea750ee6956fe4e2b8004",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb58e943dce870477415328a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e5d78a8932a1f2b447c6bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4190b689823f94bcacabdabe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2159a9688e74fe7b131d156",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: Sampling package named MA.1 with evidence from art. 25.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+      "inputSha256": "f968581ff89765cc048b3d32f4ed60a2efc4f28cf56df912c832d9a36ba2ca95",
+      "outputSha256": "ab0e6ff29a72009428b403e75589c8cd55edc46f435558a25751e4d51489a4ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The claims rest only on the SECONDARY FisconetPlus coordination. The archive also holds the amending royal decree of 17 December 2025 (LEGISLATION), whose art. 6 (p-f8accbbebd3b15bba74c3560) replaced art. 17, § 2, first subparagraph, with the single EUR 2,500,000 condition. It also holds a Justel consolidation of RD no. 1 (vat-royal-decree-1-1992, p-32b72a0c98fd312b8c980ca0) that still shows the pre-2026 wording with the EUR 250,000 sub-threshold for energy products, phones and computers, and vehicles. The proposition's reading is correct, but it does not cite the binding amendment and does not warn that the archived Justel copy is stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add evidence from vat-royal-decree-2025-12-17 art. 6. Add a limitation that the archived Justel consolidation of RD no. 1 still shows the former § 2 with the EUR 250,000 sector sub-threshold, which the 2025 decree removed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Evidence added from the royal decree of 17 December 2025, art. 6 (replacing art. 17, § 2, first subparagraph with the single EUR 2,500,000 condition), and its entry into force on 10 January 2026; limitation added that the archived Justel consolidation of royal decree no. 1 still shows the EUR 250,000 sector sub-threshold.",
+          "resolutionEvidence": ["e11", "e12", "p-32b72a0c98fd312b8c980ca0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24cfebfbd101468fbfd27562",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56fac0efda639e5cc344e921",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c965c874ccd40bb41c06dcb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f4d94814f4700d6b956fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-380a0c6f4d2bba3ab0964a3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a6f2a5c5cb5a534b9367233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbb7e0af0e8084dfad5670fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8accbbebd3b15bba74c3560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32b72a0c98fd312b8c980ca0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel RD no. 1 art. 17 (version from 1 January 2025, stale)."
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: Amending royal decree of 17 December 2025 art. 6 cited; stale Justel copy warned.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d585f6e6-3fb0-4973-a90c-8367aad92561",
+      "inputSha256": "276870257268f1e4467e7ae3d2d8e2bcdbd1eb5ee1c567707e9209982a020d02",
+      "outputSha256": "080fe2e9815c4297ca88eab0f40f63b1047f0eddc42bf9bdb29a3d152b295486",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title speaks of a 'non-EU buyer collecting the goods', but art. 5, § 2 concerns a buyer 'non établi en Belgique', as the condition text correctly says. Art. 6, the release from liability only on proof of export, is in section 2 (goods taken by the buyer) but is stated as a general rule. The art. 5, § 3 exclusion for equipping or provisioning private pleasure craft and aircraft is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Say 'buyer not established in Belgium' in the title, place the art. 6 proof rule under section 2, and add the art. 5, § 3 exclusion as an exception.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Title says 'buyer not established in Belgium'; the art. 6 release-from-liability rule is placed under section 2 (goods taken by the buyer) with art. 6's first sentence quoted; art. 5, § 3 exclusion added as an exception.",
+          "resolutionEvidence": ["e6", "e7", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b0ec020956ed4f50f028fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73704d7f73b7f7afd0ea514c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e65001b5711bb0a023caab04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e45624a085af6bf3ab5373d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1cc45076a04fa2bc87bf09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c6c6ff056dab4af6bbadce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a5fd6a0c16435c2da6ab860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-157e2210fd59adb9c5ce4ef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b71b7511ea9d3c0ab6b4fe71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d3d642375b976531dd7cdd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62ffd03d83b072d1c93620d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 39",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: Title fixed (buyer not established in Belgium); art. 6 placed under section 2; art. 5, § 3 exclusion added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d77e4a19-48b0-4b57-9d02-7cb14afe8cef",
+      "inputSha256": "76f25cf36b8cb3ccd9125f5109e870596a5d0d354085daffae2879357763a977",
+      "outputSha256": "76f25cf36b8cb3ccd9125f5109e870596a5d0d354085daffae2879357763a977",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a898c4b72e645f463a8586e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66cf00e097f7eae2814e1cb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b548f7d4759b29aae94b4c9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-759a7898e17573f34a617759",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4448df694a2f43afcaa1004d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b7e31a2318b41c376be7cd1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Justel RD no. 1 art. 4 has the same § 1 wording, confirming the secondary text."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VAT Code arts. 16, 17, 22 and 22bis"],
+      "notes": "LR5 improvement 2026-12-11: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-e42e3712-a434-4791-9bef-c9c32a96ee9d",
+      "inputSha256": "041e9ce0e9785b23e289ca7d64113a19985ef9a18b8c5a8f0c3ec747e7195166",
+      "outputSha256": "041e9ce0e9785b23e289ca7d64113a19985ef9a18b8c5a8f0c3ec747e7195166",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c2e52a9041e9e6698f0693f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d38b99ade3ee9fdcc16de03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11c21afcd42298f0121a4475",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74af18caec36e0f8648a9ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bb5697c77a526a3d608f02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-e9297f93-8386-4e3d-85b8-6c656bc67468",
+      "inputSha256": "ed1c1d31b60b2fe1c384575cfef78c3608b499b9849625ef52dc22e02a254134",
+      "outputSha256": "ed1c1d31b60b2fe1c384575cfef78c3608b499b9849625ef52dc22e02a254134",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e98813bd167c4d8b7d2fe68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22147075ed2c329a684fff45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00dac75f1624c9be75cba1d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 56ter (threshold amount)",
+        "Official text of RD no. 19 of 15 December 2024 (only the SECONDARY coordination is archived)",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)",
+        "VAT Code art. 56ter"
+      ],
+      "notes": "LR5 improvement 2026-12-11: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-f64d21e3-c05c-452a-a406-279fc0d93d6c",
+      "inputSha256": "71d87d2d9d1e0a4f97605fd9e2293b3f1186a6df5656616e2c0b1314f7f95b29",
+      "outputSha256": "09638b512e6f73bd8df3ddbcc720b365726aa182f1ad0eacbd5efebde177c4d5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f1] The limitation says the recognition categories 'are in VLAREL, which was not reviewed', but VLAREL is archived (flemish-vlarel-2010) and arts. 6, 2°, e), 17/1 and 40/1 are covered by other propositions in this package.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Update the limitation to cite flemish-vlarel-2010 arts. 6, 2°, e) and 17/1, or link the related propositions.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Stale limitation replaced: VLAREL categories cited from flemish-vlarel-2010 arts. 6, 2°, e) and 17/1 via lk-253a81e8.",
+          "resolutionEvidence": ["e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Implementing Regulation (EU) 2015/2067 was repealed by Implementing Regulation (EU) 2024/2215 (art. 11, concordance art. 3 to art. 3); the art. 3(3) condition is archived and carried over unchanged (brazing, soldering or welding under supervision of a certified person; recovery from WEEE equipment under 3 kg and 5 t CO2e). The limitations call it unread and VLAREL unreviewed, which is stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "State the art. 3(3) condition from 2024/2215 (via the concordance) in the exception and update the limitations.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Exception now states the art. 3(3) condition from Implementing Regulation (EU) 2024/2215 (brazing/soldering/welding under supervision; WEEE recovery under 3 kg and 5 t CO2e) through its art. 11 repeal and concordance (art. 3 to art. 3); limitations updated; whether Flanders reads its reference that way stays not assessed.",
+          "resolutionEvidence": ["e13", "e14", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d04eb0b383c6b31cff47666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45f54d5a7b59c6f3ec13ccfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05f1d5c0bc796a1f9906f534",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing Regulation (EU) 2015/2067 art. 3(3)",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: Art. 3(3) condition stated from 2024/2215; stale limitation replaced.",
+      "changeKind": "STALE_LIMITATION"
+    },
+    {
+      "propositionId": "lk-fcfaffc0-65ac-4044-bf27-5381cf811a6f",
+      "inputSha256": "4319e022dbb8afaa197e427408842e63c58e0cc793c6c7e5d9c35e54bbd0a421",
+      "outputSha256": "4319e022dbb8afaa197e427408842e63c58e0cc793c6c7e5d9c35e54bbd0a421",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1adb40d70a35f0db65aab5b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e01855f91ee971b24c3a694",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dea8ee0f9efb58f995dc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-509e548354252a29c5a33837",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e07e7db986409feabb09324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae63fa3c98a9543e65cad96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee65a37485e929d1ae2637f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1dd0ddc0f50a00950dc06c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90cc1d0dab3d9bc6fcc2bdec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96e874b8eadae16714a28cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8080415a72b90f6e983bdb6d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code arts. 77 and 79",
+        "Ministerial rules on the rectifying document",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1",
+      "inputSha256": "7e8f8b219d439d608385142c4d2a7fdb901590d09fee88e9bd1405cf0817a29d",
+      "outputSha256": "399e4afe146ba492ccde39d1aa399cdbb6691a941697b98be02955be7d61ab43",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title uses 'deed' (two years of the deed; valued at the date of the deed), but arts. 2 and 3 use 'convention' (agreement). The agreement date can differ from the notarial deed date. The timing and conditions arrays correctly say 'agreement'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Replace 'deed' with 'agreement' in the title.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "'deed' replaced by 'agreement' (convention) in the title, matching arts. 2 and 3.",
+          "resolutionEvidence": ["e2", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0270f2f019ed889b412d3b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13bdf0f603cae0d0e4e77d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-accfc0d00c00243a76a3e286",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef4770d559bd3226cdf2925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-507c80a4e37284e5b8d568b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413d1a0e22d470ab10de0eef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51d9f1e3b28e3b0cb8126f9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5a1680ec9f45b18ab3af1dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ddbf815dd976c1c9e706fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c00791ca0190187ba97f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8ad223fbad5e7172fd91195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-025f28cbc3956de3ec53443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b19bc9e1a46a8e061e9e88a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f0afa0903e42dd7193f21b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 59, § 2",
+        "Authentic Belgian Official Gazette text (not archived; consolidation used instead)",
+        "VAT Code art. 59 § 2"
+      ],
+      "notes": "LR5 improvement 2026-12-11: Title says agreement instead of deed.",
+      "changeKind": "NON_MATERIAL"
+    }
+  ]
+}

@@ -1283,6 +1283,8 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Owning detail** — [REG-8bdcdf61-234c-4ec6-9741-8523cefe7819](regulations-details.md#reg-8bdcdf61-234c-4ec6-9741-8523cefe7819), [legal sources](legal-sources.md#the-prior-notice-for-construction-sites)
 
+*Note, 8 December 2026:* for construction works below the declaration amounts with a recorded prior notice, the owner now shows *unknown* rather than *required* ([D-470ba215-7ab8-42d4-859a-212bd28412c4](#d-470ba215-7ab8-42d4-859a-212bd28412c4), item 179). The reading of the "other works" above is unchanged.
+
 ## D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2
 
 **Cleaning registration: chapter in force on 1 January 2024, registration from 1 September 2024**
@@ -1488,7 +1490,7 @@ The saved texts fix the legal start of the new presence registration for constru
 - **Item 139:** [BC41](belgian-construction-plan.md#ticket-bc41) joins the queue.
 - **Item 140:** the extensions from the third reading of 5 December 2026 to BC4, BC6, BC8, BC11, BC16, BC17, BC22, BC27, BC29 and BC30 are accepted, with two changes: BC29 uses the 6 December wording (the helper names no committee for office staff and says the social secretariat confirms it), and BC16 shows the signalling line on Flemish and Brussels sites only until 31 May 2027.
 - **Item 141:** the third-reading notes on [ADR 0023](adr/0023-payroll-mappings.md#update-5-december-2026-third-reading-and-law-check-scope-of-the-bad-weather-kind), [ADR 0031](adr/0031-subcontractor-dossier.md#update-5-december-2026-third-reading-who-is-liable-from-when-and-what-to-keep), [ADR 0036](adr/0036-site-permits.md#update-5-december-2026-third-reading-road-signalling-flanders-and-brussels-until-31-may-2027) and [ADR 0042](adr/0042-declaration-of-works-rule.md#update-5-december-2026-third-reading-the-flemish-chain-check-reuses-this-rule) are accepted; ADR 0036's heading now matches its own correction (Brussels too until 31 May 2027).
-- **Items 151 to 155:** [BC42](belgian-construction-plan.md#ticket-bc42) (P1) joins the queue, and its build waits for its gate: the royal decree of 20 September 2012 is not saved. [BC43](belgian-construction-plan.md#ticket-bc43) (P2) joins. [BC44](belgian-construction-plan.md#ticket-bc44) (P2) joins; "health surveillance applies" stays a single yes, no or unknown flag with no health data. [BC45](belgian-construction-plan.md#ticket-bc45) (P2) joins. [BC46](belgian-construction-plan.md#ticket-bc46) (P3) joins and is built last: the activities decree must be saved and a labour lawyer must confirm the day count first.
+- **Items 151 to 155:** [BC42](belgian-construction-plan.md#ticket-bc42) (P1) joins the queue, and its build waits for its gate: the royal decree of 20 September 2012 is not saved. *Corrected 11 December 2026:* the royal decree of 20 September 2012 is saved since 7 December 2026 (`pc124-notice-repeal-royal-decree-2012-09-20`); its arts. 1 to 5 amend the royal decree of 14 November 2011 on communications to the RVA (`rva-communications-royal-decree-2011`), its art. 6 repeals the PC 124 notice decree of 13 March 2011, and its art. 7 puts it in force on 1 October 2012. So the 2011 decree that applies is that of 14 November 2011, as amended; the gate's other parts (the RVA application's fields and a social secretariat's confirmation of the count) stay open. [BC43](belgian-construction-plan.md#ticket-bc43) (P2) joins. [BC44](belgian-construction-plan.md#ticket-bc44) (P2) joins; "health surveillance applies" stays a single yes, no or unknown flag with no health data. [BC45](belgian-construction-plan.md#ticket-bc45) (P2) joins. [BC46](belgian-construction-plan.md#ticket-bc46) (P3) joins and is built last: the activities decree must be saved and a labour lawyer must confirm the day count first.
 - **Item 156:** [BC47](belgian-construction-plan.md#ticket-bc47) is not a ticket of its own. It folds into [BC37](belgian-construction-plan.md#ticket-bc37) as an optional tick list in the site diary, with no temperature or WBGT number shown.
 - **Item 157:** accepted; the texts BC46 needs stay on the owner's list.
 - **Items 158 and 159:** closed for now. The regional versions of art. 23ter of the royal decree of 15 March 1968 are not needed unless Flie is later asked to compute an inspection interval; FOD WASO's WBGT method is needed only if a heat threshold is ever shown as a number.
@@ -1598,3 +1600,113 @@ The saved texts fix the legal start of the new presence registration for constru
 **Affected tickets** — BC26 ([ADR 0047](adr/0047-another-companys-crew.md)), BC23 ([ADR 0046](adr/0046-site-coordination.md)).
 
 **Owning detail** — the ADR amendments to ADRs 0046 and 0047.
+
+## D-470ba215-7ab8-42d4-859a-212bd28412c4
+
+**The owner accepts the recommendations on the Fable review's questions**
+
+**Status** — Decided by the project owner on 8 December 2026 ("accept the recommendations"), on the questions of the [Fable review of 7 December 2026](legal-sources.md#rule-check-review-7-december-2026), checklist items 179 to 190.
+
+**Decision and reason** — Where Fable marks a claim not settled, Flie shows it as unknown and says what is known ([D-d511adb2-9424-490a-a640-d6a153b274d6](#d-d511adb2-9424-490a-a640-d6a153b274d6), [D-9250cb00-9bef-487c-ad5d-1c6dd9ae7621](#d-9250cb00-9bef-487c-ad5d-1c6dd9ae7621)), and the advice leads to the careful choice without claiming it is law:
+
+- **179.** A construction work below the declaration amounts with a recorded prior notice reads *unknown*, not *required*. The reason says the saved texts do not settle it, what not declaring when due costs, and that the prior notice itself is due. This changes the owner's earlier reading under [D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed](#d-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed) for construction works only.
+- **180.** A basic safety training before 1 April 2022 gives an *unknown* PC 124 refresher, with 31 December 2035 (or ten years after a later entry) as the latest date if it counts under art. 6.
+- **181.** Site information is reminded for each new site, up to the worker's first day there; office screens only.
+- **182.** The agency-worker ground of art. 6 of the PC 124 agreement is offered among the exemption grounds.
+- **183.** The first-month line keeps reading *due*, with its warning that the month may have passed.
+- **184.** The invoice archive counts seven years from the later of the year paid and the year sent in, because the VAT Code counts from the invoice's date, which Flie does not record.
+- **185.** A Brussels lorry first registered from 1 October 1996 to 30 September 2001 keeps no estimate; the Gazette's erratum, if any, is added to the texts to download.
+- **186.** The EEA, Swiss and UK agreements are added to the texts to download; until saved, those A1 entries stay unverified.
+- **187.** Workers' screens do not show their own Checkinatwork duty; the office note stays.
+- **188.** The office's Saturday note adds what the Act of 6 April 1960 says on the notice and the work rules, as found in the saved copy.
+- **189.** For a company that recorded PC 124 for its manual workers, the PC 124 replacement day is the suggested default; it stays changeable.
+- **190.** The yearly hours of royal decree no. 213 show both counts, from 9 hours and from 8 hours, saying the texts do not settle which applies.
+
+**Conditions** — Advice only ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)); worker screens unchanged; the new wording is reviewed by Fable before it is called reviewed.
+
+**Alternatives considered** — Keeping *required* for item 179 as an openly careful choice; showing an assumed date for item 180; estimating Euro II for item 185.
+
+**Affected tickets** — ADRs 0033, 0037, 0039, 0042 and 0044.
+
+**Owning detail** — [Owner checklist](owner-decisions.md), [legal sources](legal-sources.md#rule-check-review-7-december-2026)
+
+## D-837fb9d3-b08d-4746-a4c2-f556658b28f7
+
+**The legal review factory uses a versioned, risk-based review policy with Opus and Sonnet, and no longer schedules Fable**
+
+**Status** — Decided by the project owner on 10 December 2026 when accepting the review factory pilot ("Do not use Fable. Token consumption is a major constraint."; "Authorize Sonnet's new review role explicitly").
+
+**Decision and reason** — Factory readiness of a proposition follows the policy file named in [ADR 0058's amendment](adr/0058-legal-review-factory.md#amendment-versioned-review-policy-and-lr5-rollout-accepted-by-the-agent-on-2026-12-10): P0 needs two independent Opus sessions; P1 a Sonnet review and a separate Opus verification; P2 and P3 a Sonnet review with a deterministic Opus audit of 10% and 5% of IDs. Sonnet may therefore make a qualifying factory review. Gates already met under the earlier policy stay met while the bound digest is unchanged, and Fable attestations are never removed.
+
+**Conditions** — Formal review decisions keep the rules of [D-17105b00-3bfb-4133-9f07-1270a1caa43b](#d-17105b00-3bfb-4133-9f07-1270a1caa43b) and [D-9583b168-c77c-49d4-9987-ef999f187fab](#d-9583b168-c77c-49d4-9987-ef999f187fab): only Fable or Opus write `review`. A factory-ready proposition is research reviewed by AI against the saved texts, never validated or legal advice, and becomes no executable rule outside [ADR 0025](adr/0025-compliance-engine.md). Two Opus sessions are not two model families. An unresolved CRITICAL or MAJOR finding blocks readiness; audit rates rise when audits find material defects.
+
+**Alternatives considered** — Keeping Fable and Opus on every P0 record (stopped by the owner for cost), or one Opus review for everything (no independent second reading of critical records).
+
+**Affected tickets** — LR5 and every ticket that relies on reviewed propositions.
+
+**Owning detail** — [review protocol](legal-knowledge/review/review-protocol.md)
+
+## D-047877e9-2593-41f5-8123-bc55b8264a28
+
+**Conflicts between legal sources are settled by the company, which can provide its own value**
+
+**Status** — Decided by the project owner on 8 December 2026 ("conflicts should be settled by the construction company. They should be able to provide a value"), after the cross-checks of legal research P1-021 to P1-025 ([cross-check page](legal-knowledge/research-results/p1-021-025-cross-check.md)).
+
+**Decision and reason** — Archived law texts, official guidance, press releases and parliamentary pages sometimes disagree on a value Flie's behaviour depends on: a start date, a threshold, an amount, or whether a case is included. The project cannot settle such a conflict for a company: it gives no legal advice and runs no service. So:
+
+- Every conflict found is recorded once, with both readings, their sources and passages, in the open-question register ([Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d](open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d)), and, where an authority can settle it, in the [questions for the authorities](questions-for-rsz.md).
+- Where Flie's behaviour depends on the conflicting value, the company's administrator provides the value the company applies, after consulting its own advisor (social secretariat, accountant or lawyer). Flie shows both readings with their sources. The default is the law text's value; where no law text gives a value, the default is *unknown*.
+- Flie records who set the value, when and, where given, on whose advice, in the audit trail. Flie never claims compliance because of the chosen value, and the value never blocks a worker's check-in or check-out.
+- A conflict that changes nothing in Flie's behaviour (a misdated page, a slip in a press release) is recorded as documentation only and gets no setting.
+- When a legal instrument settles the conflict, the open question is closed and the default follows it; Flie shows the company where its own value differs, and keeps the company's earlier value in its history. An authority's written answer is recorded and shown as a further reading; it may settle the company's practice, but it does not change the default.
+
+This generalises how the Check in and out at work start date is already handled ([question 5 for RSZ](questions-for-rsz.md#the-start-date-of-check-in-and-out-at-work)). Building each setting is separate roadmap work; no setting other than that date is claimed as built.
+
+**Clarified after the Fable review, 8 December 2026** — The read-only review of the conflict register ([cross-check page](legal-knowledge/research-results/p1-021-025-cross-check.md#fable-review-8-december-2026)) showed gaps in the wording above, now closed in line with the project's existing rules:
+
+- *The law text's value* is a value in a legal instrument that is in force. A consolidation annotation (such as a Justel "Inwerkingtreding" note) or a provision whose start is not set is not a law-text value; then the default is *unknown*.
+- A point an owner's decision already covers is not reopened as a company value (for example the cleaning dates and thresholds under [D-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2](#d-f3eae8fb-626e-410e-b9b2-6cd79af3f2e2)).
+- A company-provided value is shown as the company's own, unvalidated value in screens and exports, and never changes what Flie reports to a government service as fact: no guessed statutory payloads and no silent backdating.
+- A conflict whose value only a feature not yet built would use is marked *company value if built*; nothing is configurable until that feature exists.
+
+## D-17105b00-3bfb-4133-9f07-1270a1caa43b
+
+**Fable records the research review decision on legal propositions**
+
+**Status** — Decided by the project owner on 9 December 2026 ("No human can read all those texts and accept all those propositions"; "Yes Fable should record the review").
+
+**Decision and reason** — The research corpus holds thousands of propositions, each resting on quotes from the saved legal texts, and the owner has no human legal adviser to read them ([D-d511adb2-9424-490a-a640-d6a153b274d6](#d-d511adb2-9424-490a-a640-d6a153b274d6)). Fable, the project's specialist reviewer, therefore records the `review` decision of a proposition itself: `RESEARCH_REVIEWED` after it has read the cited passages and their context in the saved texts and checked that the proposition applies to a company running Flie, or `REJECTED`. The record names Fable as reviewer, the regulatory register entry the proposition belongs to and the proposition's SHA-256, as [the proposition rules](legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions) require; a later change to the proposition invalidates it.
+
+**Conditions** — Fable is not a lawyer and its decision is not legal advice: a reviewed proposition is "reviewed by Fable against the saved texts", never "validated". A proposition with an open question for a human, a conflict between sources, or no fitting register entry stays PROPOSED. `RESEARCH_REVIEWED` still authorises no application rule: an executable rule needs the separate process of [ADR 0025](adr/0025-compliance-engine.md) with dates, conditions, test cases and rule versions, and advice never blocks ([D-935cac80-74d5-4432-a859-66e6421db681](#d-935cac80-74d5-4432-a859-66e6421db681)). Conflicts that change Flie's behaviour are still settled by the company ([D-047877e9-2593-41f5-8123-bc55b8264a28](#d-047877e9-2593-41f5-8123-bc55b8264a28)).
+
+**Alternatives considered** — Keeping every proposition PROPOSED until a human reviews it, which the owner says will not happen; or treating Fable's second opinions as enough without a recorded decision, which leaves no proposition reviewed.
+
+**Affected tickets** — Legal research propositions (P1, P2 and P3 batches) and every ticket that relies on them.
+
+**Owning detail** — [legal knowledge rules](legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions)
+
+## D-9583b168-c77c-49d4-9987-ef999f187fab
+
+**Opus also records the research review decision on legal propositions**
+
+**Status** — Decided by the project owner on 10 December 2026 ("Use Opus"), after the account reached its Fable usage limit partway through the review of the remaining propositions.
+
+**Decision and reason** — Under the same rules and conditions as [D-17105b00-3bfb-4133-9f07-1270a1caa43b](#d-17105b00-3bfb-4133-9f07-1270a1caa43b), Opus may record the `review` decision of a proposition, so the review need not wait for the Fable limit to reset. The record names `"reviewer": "Opus"`, so it stays clear which model reviewed which proposition. Decisions already recorded by Fable stand.
+
+**Conditions** — A proposition reviewed by Opus is "reviewed by Opus against the saved texts", never "validated", and not legal advice. All conditions of [D-17105b00-3bfb-4133-9f07-1270a1caa43b](#d-17105b00-3bfb-4133-9f07-1270a1caa43b) apply unchanged, including the separate process of [ADR 0025](adr/0025-compliance-engine.md) for executable rules.
+
+**Alternatives considered** — Waiting until the Fable limit resets on 15 December 2026, or stopping the review where it stood.
+
+**Affected tickets** — Legal research propositions (P1, P2 and P3 batches).
+
+**Owning detail** — [legal knowledge rules](legal-knowledge/README.md#from-candidate-signals-to-reviewed-research-propositions)
+
+## D-71f11da7-5866-4d58-82a5-06cf4aeb631d
+
+**GPT-6.2 is an authorized legal research reviewer**
+
+**Status** — Decided by the project owner on 11 December 2026 ("You can add as GPT-6.2 as recognized reviewer").
+
+**Decision and reason** — Add GPT-6.2 to recognized review and formal research-review families in policy 2.1.0. It can provide independent review and material findings at any priority. It can occupy the ordinary review slot in P1, UNKNOWN, P2 and P3; P1 and UNKNOWN retain a separate Opus pass, and the existing deterministic Opus audit sample and rates are unchanged. P0 retains two blind independent Opus sessions pending a separate owner decision on replacement. GPT-6.2 may additionally review P0; open material objections still block. It may also act as an improver, but never approve a revision it wrote or authored. Automatic scheduling remains unchanged: an external GPT-6.2 review is assigned manually with a real, non-secret session identifier and pinned evidence. Policies 1.0.0 and 2.0.0 remain immutable and honoured.
+
+**Conditions** — Formal recording requires the same readiness, evidence, applicability, context and independence checks as before. No invented reviewer identity, blind attestation or test outcome. No retrospective approval of previous spot checks. This extends [D-837fb9d3-b08d-4746-a4c2-f556658b28f7](#d-837fb9d3-b08d-4746-a4c2-f556658b28f7) and the formal review authorization in [D-9583b168-c77c-49d4-9987-ef999f187fab](#d-9583b168-c77c-49d4-9987-ef999f187fab), only for the legal knowledge factory; no legal certification, compliance rule, runtime block or live integration.

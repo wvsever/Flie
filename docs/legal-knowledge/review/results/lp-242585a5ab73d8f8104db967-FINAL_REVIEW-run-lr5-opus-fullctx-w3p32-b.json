@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-242585a5ab73d8f8104db967",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p32-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:18:19Z",
+  "completedAt": "2026-12-11T23:20:57Z",
+  "assigned": [
+    "lk-beeeaf8e-832c-4e0d-afe2-508c519f9396",
+    "lk-d22cf733-6e6a-4910-9623-c402562fd82d",
+    "lk-2735bb1c-3c81-4de3-ace1-32452d976540",
+    "lk-c04bf0f5-75ac-45ea-b58e-a18a073c3092",
+    "lk-fd548e1d-ba45-4533-8685-b737b49715e9",
+    "lk-37729e04-d652-4635-9d60-c67f5b99ee87",
+    "lk-4cdca7b6-f3cc-464e-8882-cf817b56965f",
+    "lk-70ad6a97-ecfc-4846-b228-2d2211d54eed",
+    "lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9",
+    "lk-eb70b8c0-8ef3-4953-86a7-10193728baf3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-beeeaf8e-832c-4e0d-afe2-508c519f9396",
+      "inputSha256": "675a75eed018dbc8619a87b588e7c7d67f2cf83dcd7fb4aa9e13fd8f1b81d261",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the royal decree of 25 December 2023 (Gazette 23 January 2024) for the CAO of 26 June 2023 (181723) was 'not verified against the decrees', but that decree is archived (pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25) and its annexed art. 5 supplements art. 54 in the same words; under art. 32 of the 1968 Act it takes effect from 1 July 2023 (publication 23 January 2024, less than one year later). The context condition's date is therefore right; only the stale note needs updating.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e24"],
+          "proposedCorrection": "Replace the 'not verified' remark for the 2023 decree with a citation of pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25 (art. 5 annexed; effect 1 July 2023 under art. 32).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cbb77b635638f7e296100605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcbce402e73e173f235012f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3d1b2fc7316ae46e927bf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149e2b740d8f833b8d880bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23b8e09ba284f61f6ec9d16d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-322805a475836fc11b80d51f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737de68523fec37119a5d17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2031ebc62fea449af640983d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a835917f8a3f460e8d2d99c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "675a75eed018dbc8619a87b588e7c7d67f2cf83dcd7fb4aa9e13fd8f1b81d261",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 54 as replaced in 2009 checked against the 2009 CAO, the 2010 binding decree annex and the 2005 original; no later replacement found (2014 modernisation CAO and 2023 CAO only add/insert other paragraphs). Saturday ban in art. 4, 2° of the 1960 Act still in force after the 2026 amendment (which only removed art. 4, 1° and art. 4bis)."
+    },
+    {
+      "propositionId": "lk-d22cf733-6e6a-4910-9623-c402562fd82d",
+      "inputSha256": "8acec6c2ee77ce62171c0a01dea124f7f499b4f887115f7478981964ffa0a2fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ac0faafb8a5de6bd4f7f48a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7668530130a39db10013edce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eff2cf0878af2d4201320838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8067b2b2f3dadbe5e6c624b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdf6e9aff1e7d964f9ae0119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97667117f5b89efadaa3cc46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-962be97e12d8f45b9f0182ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18eebf43e349d77f253fba54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d4ca69b9258b6768cb1cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efbf655ea85b73a369b7dbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dea1eff90987b8f87f8804f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d696b6c32661e6a9302ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7b9c11f4cdc795d4be71d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-787f9032cfdcf1d377d914ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54741bc3473ecff206aaf3a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree binding the 30 September 2019 worker-categories amendment (155214) - only touches art. 5, not material here"
+      ],
+      "attestation": {
+        "propositionSha256": "8acec6c2ee77ce62171c0a01dea124f7f499b4f887115f7478981964ffa0a2fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "2011 art. 11 and 2014 art. 10 compared word for word with the 2015 binding decree annex; amendments of 2019, 2020 and 2022 touch arts. 5, 6 and add 11bis only. Modality (may / entitled, amount at employer's discretion, first moulders 'can be entitled') correctly kept; guidance looseness of the English posting sheet flagged."
+    },
+    {
+      "propositionId": "lk-2735bb1c-3c81-4de3-ace1-32452d976540",
+      "inputSha256": "ab6d72936ad4e6350392c282c802a705c32ca970ea418e7e8e80ae823971862e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0ac0d9e8a9b0ba3c39fd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9a894e8480564bd766f427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9a21578915f7b5af45d0d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab6d72936ad4e6350392c282c802a705c32ca970ea418e7e8e80ae823971862e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 24 (chapter 7) read with art. 1 scope and art. 6; the 2019 amendment changes only art. 1 §2-§3 (foreign employers) and does not alter this duty. Content of the instructions correctly flagged as not archived."
+    },
+    {
+      "propositionId": "lk-c04bf0f5-75ac-45ea-b58e-a18a073c3092",
+      "inputSha256": "66d34c0ebc3b0a323e539c4c6d5223a25ae4e5aefc6fe24f06b8a496a0441313",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fac020676ab1e47bab2a969e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eba264ac26e15e54d8017a3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-899aa20b7d039fd3d00875f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22e8117ab476a7242836c248",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-057cf4107e1ce7828284160a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "66d34c0ebc3b0a323e539c4c6d5223a25ae4e5aefc6fe24f06b8a496a0441313",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. 16 and 17 verified in both languages; the 'art. 14 dates' reference (art. 14 points back to the art. 13 dates) is correctly flagged. 45 days and six months match the text."
+    },
+    {
+      "propositionId": "lk-fd548e1d-ba45-4533-8685-b737b49715e9",
+      "inputSha256": "a0f635eee5cf0232970db0c7a830c8f964eab405acc90c0cef490bf9b1c26723",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-68b84edbd3256fabbaeca251",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7274968af4976245b559960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-898952e792fb026a51b9d2c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0f635eee5cf0232970db0c7a830c8f964eab405acc90c0cef490bf9b1c26723",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 5 matches; read with art. 4 §2 (special declaration) and art. 6 (collection body). No amendment of art. 5 found in the archived 2019 amendment."
+    },
+    {
+      "propositionId": "lk-37729e04-d652-4635-9d60-c67f5b99ee87",
+      "inputSha256": "44bdb14dd36b7bf86ca8e7ef33f02893f81ac04529fc2a3adc3c37d55f0367bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c0feb78f18b845b6f432a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec3c5dc9ce277027d7cfd9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a9757e52a3e8c61431a4ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e6888f673350d891241db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f91e917284f34772f988015d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e70e0e4e2753fab4c9855d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fa09f1af2612c418597140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82f062b942a2ee055a68b900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36155f2ea8f1a982378f3444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25408edea8ff105577f955e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47e28ac1dd737b6defdb2df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f7f6eeb8ab2ca0a992744a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd572bba56aa298adc8336a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fe001d779309b2ab134adfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc54708bb6529720269343e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a03dae56bd7061af2337cd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d305abe093f1e32819176b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e24172c63dd45c4a7977409e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d994aa9657e5de7c9726964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-485696c976d3466102fc50ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 index or rail-tariff scale documents of 2014-2019 other than the 11 February 2016 scales (not archived; flagged in the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "44bdb14dd36b7bf86ca8e7ef33f02893f81ac04529fc2a3adc3c37d55f0367bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "2014 art. 5 amounts and bands verified; 2019 art. 12 §4 continuation of EUR 0.1316 until the RD raising the ceiling (RD 26 March 2020, in force 1 May 2020) verified; 2019 art. 5 new bands confirm the passenger change on 1 December 2019. Scale B arithmetic checked (280 x 0.0723 = 20.244; 280 x 0.1316 = 36.848)."
+    },
+    {
+      "propositionId": "lk-4cdca7b6-f3cc-464e-8882-cf817b56965f",
+      "inputSha256": "d3ee1a67ac85e75eb248d4152225c2fd423b1fbb27f7b5db591bee5790041709",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-190af72816ebb5acbf75e08b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aafdf4872ab8939051bf44ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b15f19e5fb6ddd3504e932",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0370f71ff5bf31e05189b19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58ae6a35eb29b7e06bee24b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1afff080f2d15a104b222dca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e24172c63dd45c4a7977409e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d994aa9657e5de7c9726964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-485696c976d3466102fc50ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d3ee1a67ac85e75eb248d4152225c2fd423b1fbb27f7b5db591bee5790041709",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "2014 art. 9 and 2019 art. 9 compared; waiver and 30 September 2014 reconfirmation correct; 2016 amendment of art. 3 correctly recorded. Binding-decree effect date (1 July 2014) follows art. 32."
+    },
+    {
+      "propositionId": "lk-70ad6a97-ecfc-4846-b228-2d2211d54eed",
+      "inputSha256": "e276956b90248b2227ece0f52cba29a245e9e05bb117e876fecb998351db7725",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Scale B covers 'other means than the train', which on its face includes cycling, but art. 2 §2 and art. 6 of the same agreement give a cyclist a bicycle allowance (EUR 0.22/km) instead of the reimbursement and the mobility allowance; and where the employer provides a vehicle, the reimbursement covers only home to the pick-up point. Both are recorded in lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9 but not referenced here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception (or cross-reference to lk-8a076b7d) that cyclists receive the art. 6 bicycle allowance instead of the scale B reimbursement, and that with an employer vehicle the reimbursement covers only home to the agreed pick-up point (art. 2 §2).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0597d7b5821035a50f7fed70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ddd8d42ba98806af9fdeb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0feb78f18b845b6f432a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec3c5dc9ce277027d7cfd9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e24172c63dd45c4a7977409e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d994aa9657e5de7c9726964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-485696c976d3466102fc50ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 rail-tariff scale adaptation documents 2014-2019 other than the 11 February 2016 scales (not archived; flagged in the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "e276956b90248b2227ece0f52cba29a245e9e05bb117e876fecb998351db7725",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 4 (first km, scales A and B weekly, adaptation at rail-tariff changes, combined modes) verified; 2016 amendment and replacement from 1 December 2019 correct."
+    },
+    {
+      "propositionId": "lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9",
+      "inputSha256": "bd56fd9fdd076bae17faacbc3013b3f87f28fd0e0209b17aa40374698c24f4b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7b48f22c0e61087a1fe0bf73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75dc61cd48a8faeac3eb6436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e3e1c4b4a839d5e46623338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d16d0918e065840649fb6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0597d7b5821035a50f7fed70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e6888f673350d891241db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f91e917284f34772f988015d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48a2d0387d149e449c02f16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd56fd9fdd076bae17faacbc3013b3f87f28fd0e0209b17aa40374698c24f4b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 2 §1-§2 and art. 6 verified; employer-vehicle and bicycle variants correctly stated; the 2016 amendment does not touch arts. 2 or 6."
+    },
+    {
+      "propositionId": "lk-eb70b8c0-8ef3-4953-86a7-10193728baf3",
+      "inputSha256": "bb5b0d45d94a9574e81fa90e3d3ec7f4c40b1f8e956b1d45d74a6c8303519359",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Replaced from 1 December 2019' is correct for the agreement as a whole, but art. 12 §4 of the replacing agreement keeps the 2014 driver rules (EUR 0.1316 from the first km, two drivers above 2 hours, driver allowance for the whole trip) in force until the royal decree raising the ceiling took effect (1 May 2020). The record does not mention or link this partial continuation, which lk-37729e04-d652-4635-9d60-c67f5b99ee87 records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add to timing: by derogation (art. 12 §4 of the 2019 agreement) the driver rules of the 2014 art. 5 continued until 30 April 2020; see lk-37729e04.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f1435077f86f1b3a1164769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b48f22c0e61087a1fe0bf73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2915084e2999628771dc720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898cb4f327f3aeec17cd45a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb953e0223bae1ca12747afc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e24172c63dd45c4a7977409e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d994aa9657e5de7c9726964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-485696c976d3466102fc50ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb5b0d45d94a9574e81fa90e3d3ec7f4c40b1f8e956b1d45d74a6c8303519359",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns PC 124 (construction) employers and blue-collar workers, the sector of Flie's Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 11 (entry into force, replacement of chapter 15 of 106851, indefinite term, six months' notice) verified; 2019 art. 12 §1-§2 replacement verified; 2016 amendment correctly summarised."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

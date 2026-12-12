@@ -2,265 +2,283 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-4fe0392b143dc33098f9da97`
+Batch identity: `rb-84ab50e77448475231df207a`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-bd56fd49b2cc7f0748eaea3fe0f5d4fc
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [gdpr-2016-679](../generated/sources/gdpr-2016-679.md)
-- Archived SHA-256: `6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f`
+## rq-91f3b86f5038ed6a76db9c01fc9b2f2d
+
+- Source: [brussels-air-climate-energy-code-2013](../generated/sources/brussels-air-climate-energy-code-2013.md)
+- Archived SHA-256: `3ecf26aeb6a3df458d7984f0c115d23edb0ade012ba886fabe914afbf008a91a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 87
+- Passages: 7; candidate signals: 60
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-58edb8cc9e1eb49eb93b1fc9`
-- `p-c45ad11167847a99ab2867a3`
-- `p-228b43cb954c8193860f462e`
-- `p-aa7cda433e75185e5ca8c828`
-- `p-0b600878d9da485606fb7400`
-- `p-2ce6d20ddd6225878b309727`
-- `p-4b70cc6be82d8b3f882186c4`
-- `p-f77bb0579d13b221203b05dc`
-- `p-7e74b385b64091551650f5c9`
-- `p-5348d796a151a33d4e8b3b57`
-- `p-49768bc868be2156160767e0`
-- `p-bf71cfd6f749f4a82d74391f`
-- `p-11aab8da75cc8971a38d9694`
-- `p-194e1dc808954ffe655edc85`
-- `p-05e2187f5be3d8b0aa06f50b`
-- `p-b92227810ee17702c9d9d9c9`
-- `p-974ddbe718a738e1aba65024`
-- `p-f19d3ae34a2d7168472543f5`
-- `p-9bd474f9119dc66b1b8cff90`
-- `p-979f0adedb0d85383c3d2aca`
+- `p-2815a63eb762e11b567a1cfc`
+- `p-408f4dff9cc086ba98fe6eec`
+- `p-9b38c5966395625c0a15f969`
+- `p-c4e081732cb1019a5445fade`
+- `p-5369be22c8aada4a914f7689`
+- `p-e1c4461cf27ed2ff6dea0f3c`
+- `p-8230b467ff4b6eb6a6b4466e`
 
-## rq-09e73926aa09ac91a5950dc3ead80889
+## rq-88d124b51c94a43640070a9d02c25f2d
 
-- Source: [gdpr-2016-679](../generated/sources/gdpr-2016-679.md)
-- Archived SHA-256: `6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 82
+- Passages: 20; candidate signals: 89
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4d3006571ae3933897a56368`
-- `p-a49fd9d7e5a32a30ccf7a8c4`
-- `p-ac1e0bd09f2cf3701e730d06`
-- `p-3d97c35d47d756abe699d14d`
-- `p-f5a1c59951a9b775775f0720`
-- `p-1e69cc2be1cae2969d876645`
-- `p-11b195d896464807a0ace355`
-- `p-4e36b8bc3e1c39037e415844`
-- `p-82530e8d6c8fcb5907aadfbc`
-- `p-63fe17ce57351a312806a503`
-- `p-567edf5eea742265170865f8`
-- `p-9ede285b5f37386c9c734977`
-- `p-2765614f4442c9b786304290`
-- `p-d5bf80501ed258bb3a5b56ba`
-- `p-3c9fa3bd9d1048ff06e19e12`
-- `p-401360cd8502a29fefb25156`
-- `p-fca26c6cffebd7657704be85`
-- `p-28b81d5b0982b96f188cf310`
-- `p-2e0b2cf768f4e8be039d9687`
-- `p-b1b165200bf90dcbc3d1183c`
+- `p-4dfcdd07287c93158e825a6c`
+- `p-c1350c47b7ab2ecc45692085`
+- `p-7ab433abc97668e392cfe5ec`
+- `p-9c7ce398cca557a3ad03f919`
+- `p-8d5c30a57414b56fb17ec0c0`
+- `p-7014d11d38f98b9a4337408a`
+- `p-0c57958f912cae5e3441d6a4`
+- `p-9855cc938a84708e66073f74`
+- `p-3d1aff8e368e19fcb750dfea`
+- `p-c1b2878f5d5cd43d1e9545b5`
+- `p-df7fe47e7751657c053fc7f1`
+- `p-afa38d2b76823570915fa4bf`
+- `p-166128545a624c04513ef1a2`
+- `p-9f15bb63a21a2328625d8608`
+- `p-e08979b77fb30d2318d504b1`
+- `p-30fe7f592c425dc42da565d8`
+- `p-6b0aa86e8c4fece0bf102924`
+- `p-b80e27d3c56b0356e5029a37`
+- `p-e5f39b4144a9d2969a22b742`
+- `p-48bbe0ba5fda1f18867b70bb`
 
-## rq-08bebc13c16da4acf629115543134788
+## rq-99175cbfdc678a9954a4662161a60d92
 
-- Source: [gdpr-2016-679](../generated/sources/gdpr-2016-679.md)
-- Archived SHA-256: `6d6a0dd308f05ed0b4659d759e115d57bb20ae4cc0a4dff58863435921b3976f`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 71
+- Passages: 20; candidate signals: 88
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d916bb25daf5a8c2d6ddcfcf`
-- `p-22c37c55bdfbe494a2a83423`
-- `p-3e505d8935b7823dec99dbee`
-- `p-0ba6d3dca2e3f6e28ad50d2c`
-- `p-78a3114d1261f4004bbdbf94`
-- `p-6397e329b2e4caa1aaf3595b`
-- `p-99b57e5c732394fca20b3efd`
-- `p-1dc638bf19173ffe0ea61d07`
-- `p-418f012b73025b0112a69a73`
-- `p-f710403f45e316aab3d4813f`
-- `p-acd70ed30ffe5140c950e7aa`
-- `p-784d28333bac90c290734ec9`
-- `p-8731bbc619450c4968f23b57`
+- `p-3f5e4240aa74d19044ae7803`
+- `p-e4662429a8943aa4ceaf3f68`
+- `p-8d36fe9cbacadc3776b0d962`
+- `p-54b39d8d40d6abc49bf50bfa`
+- `p-dd906aad3004c01deb10285a`
+- `p-4de8a478e214af33f0b4fab1`
+- `p-2487574cb27f0e5913e08ad7`
+- `p-08fd3f6067e56df769ad8ca4`
+- `p-2a3d5502e353c6a8e3f4d0b6`
+- `p-d053e19d5764c719369389d9`
+- `p-e50e30cbadc796f4e7707316`
+- `p-ea58ddfe8ad96c245a56653e`
+- `p-9f618da71193fd4d41cad159`
+- `p-f695c177f254c8d00a310821`
+- `p-7a063e53130cc36ed72cf58f`
+- `p-0d4d8c0c57a7569489a638a5`
+- `p-48a5b01aeebbae2bae90e66f`
+- `p-b2e7bf6ce6861c880672ded8`
+- `p-6bdb158f188d2aeb454ed01b`
+- `p-f421d719b393c26b10d70750`
 
-## rq-093319d59302c59c898a636acd6476a9
+## rq-b0aeb34e914a264014ff7861f36b6d80
 
-- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
-- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 67
+- Passages: 20; candidate signals: 62
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-17f04bc6195222d412765ad5`
-- `p-662bdeecec8e0977830376ce`
-- `p-799f569c69d11f3f9b746be9`
-- `p-d40e7e740e2141fab3c5b627`
-- `p-7c1a42bba8555b215941cff1`
-- `p-de75be82bbcf7048db669568`
-- `p-bd5fffd0c56922dbb120a8fe`
-- `p-b229b762b6d4de838b74b80e`
-- `p-3b4196d25a73748592b0b1aa`
-- `p-3e68f243cafb35caf7ed2e5c`
-- `p-d8cf2337b0f8c551c6888da2`
-- `p-38a7b7e0c8341907e4b31121`
-- `p-3b1e3d70c06d26114e3d7582`
-- `p-a682c01fc41208d3c4a620ae`
-- `p-405af97d6c73737e2faddaec`
-- `p-a799b9851e60eeb5af609061`
-- `p-64a74abaa1357db01a8d1188`
-- `p-a82c3bf9e1480eeaedcb3d04`
-- `p-658c9df2648bbe28862d33cc`
-- `p-2c80f4f87d67fad0f638b61c`
+- `p-c19b45a194300bac0eea930f`
+- `p-12659eff4d14c02e3245fc7e`
+- `p-980583e815992e6f43620c8a`
+- `p-e63e22bc87e373510930a5ca`
+- `p-0ead107c6e1e3f9d55127dd9`
+- `p-f4c7539265146f3b8ab57126`
+- `p-0fb72fd1430e20494325497b`
+- `p-4e51c147e8afb6a3261a58f5`
+- `p-c6ac40f0cf252e5ac0fb15f7`
+- `p-2431a1842f2b3c7c16829f89`
+- `p-ea01141130e0427b08b7bc7c`
+- `p-0d8894b3dcea281030360687`
+- `p-7ba436140946a99c5711aa27`
+- `p-c0d3273504ea6897b00709f8`
+- `p-2a378ac381bc0c430d52b237`
+- `p-ecdb4148d66d1f930969745c`
+- `p-4cf5b3ba30078b1e516654f1`
+- `p-3be58421c6c74efb7d4d566c`
+- `p-e302bc4ca9b9896e7d099171`
+- `p-9f40b89a48e43d81c71d3eb6`
 
-## rq-16ea01c9d7750b1409cacd47540026bf
+## rq-97145189063456113a6739a2a92efa2f
 
-- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
-- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 60
+- Passages: 20; candidate signals: 71
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4109fff44837f8ca864f4dcd`
-- `p-b8372c142e7e0d48167e6889`
-- `p-95bfec469df38ba967146870`
-- `p-43fa6dcfc393807275b1174d`
-- `p-9964cea8d33fc4fb409e2fda`
-- `p-8dd6ec31b1ea17036b0fb38f`
-- `p-6650a80cce1ad5229db91567`
-- `p-89a183b981e86cae49c23ccf`
-- `p-28039aa2de438ee5a6885df8`
-- `p-42ddf2911ac1140e0c8f1c06`
-- `p-e0ae1eb4b1aa82a148163679`
-- `p-21bb3846f13cf40bf6396722`
-- `p-7683de519c08418c654d433f`
-- `p-ebf7f2dbc7f56f0ed74e3fbf`
-- `p-1bd6e7be8caecfab79431f39`
-- `p-4976ed2df784129f371f56a6`
-- `p-b7a89f0c957dd015d5487809`
-- `p-c780b2026f51ef4f22db87f0`
-- `p-7ef260ef3c287ae5df51e714`
-- `p-6d7c6a72b01f5aaf54291b50`
+- `p-845af12eb278a315391570bf`
+- `p-c9103f3a9ef1593f10f073f2`
+- `p-9f568a5211c52713f2850381`
+- `p-aa8d420cb36047f51d4053ec`
+- `p-1ab092fef8ce91d2938a8ec9`
+- `p-4734d655652fcc4fae0cbe1b`
+- `p-403f44af51ffdb9f7ff26855`
+- `p-8bdc6df1088263019fce81f8`
+- `p-6b51ba7687993a64173090cb`
+- `p-c875d6dc755d0f76a6fa7af6`
+- `p-491c557cdaa47a02309b82c6`
+- `p-e12be1904e689acfce4f75df`
+- `p-4a2d27a13547716f0fdba7a2`
+- `p-4628c905414d75facd6669e6`
+- `p-788b76a234172869df68d717`
+- `p-2243abd7947e152bbab5f553`
+- `p-6d713cbd9561fd5f91e8e088`
+- `p-09108d9157edd0424e38ad56`
+- `p-f6480217b69e525573532d8a`
+- `p-7747ef2999515141f34a33d4`
 
-## rq-11b7219b663dc958892f00b67412e15a
+## rq-33ae4014314b9538e3c1871fc61d6cbe
 
-- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
-- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 77
+- Passages: 20; candidate signals: 90
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-62f487df23fefa1bfcb408c2`
-- `p-b285d69e351670c4c9e74b50`
-- `p-2423092d1cfc36ffc3be8a5e`
-- `p-171393f550d1f238da220974`
-- `p-b1791cc18234c0bde984bcc9`
-- `p-7dc7c2dcf124da8d3150385f`
-- `p-6c1e0f77a7e8085b245b8288`
-- `p-011d392986bdc83267611a47`
-- `p-11fb3f72bd9ff76763bc360c`
-- `p-28cec38bca482112ca74ff2b`
-- `p-7e1a362b8fecd53ff19d749e`
-- `p-75986075d44efe85382a5c99`
-- `p-cce4afbed54507ca931e0766`
-- `p-9de581a0ae088f528ecc8275`
-- `p-7838b0f4d7fb1ee176e188a5`
-- `p-71ba7e7ffb082b70e2ef16be`
-- `p-28c65a554e44af7eabfbf693`
-- `p-40ebc12a29a94fcbca3a6684`
-- `p-b8cc7d3dc0d64284db57099c`
-- `p-953dbb5d48b889ab0c5b270a`
+- `p-05e60dcd546793525364c452`
+- `p-27769583c369bfd3b3db73b0`
+- `p-c5a30fa26404ddbd51dc4df9`
+- `p-5756e5e585a3eb8fa9e1a22e`
+- `p-da344e4a8db687faaa2292fa`
+- `p-3e7cb22a324b8c7f6f9c008c`
+- `p-8a8c23d6a792ded19845b76e`
+- `p-538c90e9d124f1e830b476d6`
+- `p-ee4a2acc01ab80436cbd042d`
+- `p-35bb9b56fae6932cff3054c9`
+- `p-6d005efae04b27143ff7d9e0`
+- `p-eb7c29a23be8c83be62a8a67`
+- `p-79a9a2f131b08065666c6324`
+- `p-aa38ffbd7c13443587ea824b`
+- `p-85085383ab87df77afb0cda8`
+- `p-522691f011987df7075f2308`
+- `p-a9f71fb40b36a35c0cec9c75`
+- `p-f49809a4a9935e7b2846ca14`
+- `p-4b6e2b8af912c9aba58a28e1`
+- `p-f3dfa3c53287423101393f33`
 
-## rq-b2adfe0f5a9458de744acac37675247a
+## rq-f4f8b7b540e8d0a5d8b10facd56f684f
 
-- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
-- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 73
+- Passages: 20; candidate signals: 97
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6de29d516c5dff88767ae988`
-- `p-473262deed4be2bba04bb28b`
-- `p-3e61319e3e1fd3cf2be8774a`
-- `p-e7ee5e766185cffe91d25eb0`
-- `p-1e110d704d3e559aaf3d3c72`
-- `p-94ad38c5ab092884d118f93c`
-- `p-e789c99e46220ebdef239407`
-- `p-8d2ee2828bee1ad8d386320a`
-- `p-e99c37bf6ca6f947fc35e56d`
-- `p-ce03bf0d03afec3152332bd0`
-- `p-fd1ebce99557eb0c366984ec`
-- `p-c914d788249cf4d83bbac424`
-- `p-134b1838ea9ecbd9fb564b8e`
-- `p-e0f39edfb71d9d823bef557e`
-- `p-ece3e1289db43e5bfc0e7295`
-- `p-de222bb58ad5cec47213e18b`
-- `p-8ee67488230df7cd2711eca4`
-- `p-780117298a180b816599db0f`
-- `p-d2aedf82bb520416c844e1b6`
-- `p-4e5115a820e0af03d567ebbe`
+- `p-8817661db8f6583c9e093963`
+- `p-4d2021114bff9c9e87de34ce`
+- `p-ad5ceb712a1683b7703a21f3`
+- `p-cfa3e4f155fbd605cc588b67`
+- `p-d1a652a2313efcdcbd8f8d7b`
+- `p-cdbe37d970800a0a57257cee`
+- `p-936f35c3a2ff094eeae3480e`
+- `p-9987e5fba7539a327dfe1a01`
+- `p-85e0f09d37b15c4b2fa5a710`
+- `p-c2eade9dd2748c7f88c2024b`
+- `p-bde4df66bc6ad8706cb6bf4a`
+- `p-4ffa1ba8d54dbf34d970cf74`
+- `p-d3deb7c83ab23c5f7427823c`
+- `p-f6447dcaec2f11a3301085d3`
+- `p-697d38be39cffbbb6bc97e51`
+- `p-474a308d3371ca1b6ae84fbd`
+- `p-8ba78ed7ddd2fb5e6a5d5f08`
+- `p-bbe2c8e462e190c4df8cdb62`
+- `p-dfcab7954e9911707f34284a`
+- `p-9920c89d2cd70928fd11a95a`
 
-## rq-09db6bf7a079c6103d95f15fc68b92f3
+## rq-ae65febfa28940308c8c67577df43fe1
 
-- Source: [ghent-infrastructure-works-regulation-2021](../generated/sources/ghent-infrastructure-works-regulation-2021.md)
-- Archived SHA-256: `907f63f1875181e793c466da00a364bd9b739b8ace63bda0682ba6cb7bc321d2`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 12; candidate signals: 25
+- Passages: 20; candidate signals: 132
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d1cfe907fdb9372241dc8396`
-- `p-e987cb01ddc1c9585b417abb`
-- `p-1b3a7fc699131a8d6edd6f5a`
-- `p-156e6df82dfb8a50f73d47f0`
-- `p-aa7fdc420d3fc0977f9c7a91`
-- `p-ced83d5701e6d405f71fa621`
-- `p-8a6e7707ab7cc4c4298a5711`
-- `p-a40fdfe94250776da4819ed5`
-- `p-091a92886ab9536122b2c69e`
-- `p-50ecfa17794aec7337e7f871`
-- `p-58061a16b7c2c842845af468`
-- `p-71377f919189b37521664418`
+- `p-cb92bfa4dc70fd03ef344897`
+- `p-a05b90ec1dfec4f20da8869e`
+- `p-384df4d7096ddf6fa47d9ad0`
+- `p-da308bf73cccebca6a315b96`
+- `p-8baa0b66dabab02b808bfdf4`
+- `p-56e607e51256dd90221e7800`
+- `p-cd9ffebf1d9b167c9c60f4c8`
+- `p-f5d6c9bdc6f3da60598c2f90`
+- `p-f6e3d84d7e142aca33780065`
+- `p-a9ffee90941c4e38821f1dcf`
+- `p-1029b029efc9e1b0f17d47be`
+- `p-d6ce4e4b5e7cae1f3917d08a`
+- `p-629900073ff8f03bb9a61375`
+- `p-ccb6731aa28e2d6ae7ea6e83`
+- `p-75c418666004f3329084786f`
+- `p-d4a2d8c219dc8884dff839d4`
+- `p-6b7a0c5a8a88b71ff1da288e`
+- `p-ffa04b194e33f2685d9064d1`
+- `p-988c73ae428f0b4152ed934a`
+- `p-f0f9987fce4c41dd4bedde18`
 
-## rq-84e007e123d7faebbd2e3b33932e15b6
+## rq-99f4f236a9e6c9a0cfcc4645473101a1
 
-- Source: [ghent-lez-annex-2-evidence](../generated/sources/ghent-lez-annex-2-evidence.md)
-- Archived SHA-256: `a39f4b3309cdaa146d337146af49916170e60bedfd76ef1395e980358b477bee`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 4
+- Passages: 20; candidate signals: 117
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d34b39df45f6c865891bbe91`
-- `p-e7b78063e5d503c1a0cf5b6c`
+- `p-6c6119eeb7a4a70e2a61e28b`
+- `p-acebd09b5b612318ffb3d40f`
+- `p-9479798557988f5e681afbaa`
+- `p-96bfe3910bfccad5f3425b61`
+- `p-c77c0eae39fb4654fbbd3719`
+- `p-1d3d10ec1a8544ac33988e87`
+- `p-ab2132c9a6196180a0d2af90`
+- `p-ef5ecd1f1d70991cfc21d3e0`
+- `p-ef9d29db7e7167192a2b30fb`
+- `p-8400a532ee589c8ceca2d5a8`
+- `p-067ce8fe470d4ee5255b07fe`
+- `p-d9808de8cebaeba70cb310f4`
+- `p-a5b24b84b838b0f9c136b737`
+- `p-894a6a635a0a14272fb854e2`
+- `p-672298096b2c5ae3b0be74e2`
+- `p-fa382d4d313919620bff90c8`
+- `p-895a0d6ef656bb76996426f5`
+- `p-22d6367c346d1230dc2b645c`
+- `p-d8133f9b5bb48f3aa4ca2009`
+- `p-ba8571f0fe4a2d315bd251b5`
 
-## rq-184be6fbd9a0490f091b20db54d3de0a
+## rq-729822eb3f82bac135b92d384d09a1c0
 
-- Source: [ghent-lez-regulation-2026](../generated/sources/ghent-lez-regulation-2026.md)
-- Archived SHA-256: `9bdd2c43da4dd821f30c8c2d11ece796f5090ccaf8bef434a30dd5e281b0e32d`
+- Source: [brussels-brudalex-2016](../generated/sources/brussels-brudalex-2016.md)
+- Archived SHA-256: `97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 45
+- Passages: 7; candidate signals: 49
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3bbfd3e14c9f560ae45554c7`
-- `p-29d300aa4e02604a7fa5b310`
-- `p-899123ec4736f127739e6ec4`
-- `p-a9661e9ce4d5372a45f7a01f`
-- `p-09474fae78369be42f8722ff`
-- `p-3dfc1bb7ebb86b24626f77af`
-- `p-960dfd1afa66b9dd98d32923`
-- `p-c09e05cc83d7de450a0261d7`
-- `p-6ac1284ad4d8438556e7d510`
-- `p-ceecd8acae1980b3ce55af06`
-- `p-66dcca1b39b6625165058dc0`
+- `p-6a381d9a3a012b9dc3cce794`
+- `p-7dd31382994bb1b5a799163f`
+- `p-9ce88e7f7a492fa2aa7e3b95`
+- `p-4a925b773632311443dfadba`
+- `p-d6852cc255838a7db26f94c3`
+- `p-399537f03865a96254ff067e`
+- `p-d1188c13c86ddf982a2e626c`
