@@ -117,6 +117,46 @@ def arrange(tier, values, order, batch_size):
     return batches
 
 
+
+def queue_drift(grouped, order):
+    """Report every discrepancy without changing the published assignment order."""
+    if order is None:
+        return []
+    problems = []
+    for tier in TIERS.values():
+        current = {p["packageId"] for p in grouped[tier]}
+        for number, batch in enumerate(order["frozen"].get(tier, []), 1):
+            missing = [pid for pid in batch["packageIds"] if pid not in current]
+            returned = [pid for pid in withdrawn_ids(batch) if pid in current]
+            if missing or returned:
+                problems.append({"tier": tier, "batchNumber": number,
+                                 "batchIdentity": batch["batchIdentity"],
+                                 "missingPackageIds": missing, "returnedPackageIds": returned})
+    return problems
+
+
+def require_current_order(grouped, order, report_path=None):
+    """Write all drift findings, then fail closed; never infer legal successors."""
+    problems = queue_drift(grouped, order)
+    if report_path is not None:
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report = {"schemaVersion": "1.0.0", "affectedBatchCount": len(problems),
+                  "missingPackageCount": sum(len(p["missingPackageIds"]) for p in problems),
+                  "returnedPackageCount": sum(len(p["returnedPackageIds"]) for p in problems),
+                  "batches": problems}
+        report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if problems:
+        lines = ["frozen batch drift: refresh research-order.json deliberately; "
+                 "no completion or review transfers to a replacement package"]
+        for p in problems:
+            label = f"{p['tier'].upper()}-{p['batchNumber']:03d} ({p['batchIdentity']})"
+            if p["missingPackageIds"]:
+                lines.append(f"{label}: missing {', '.join(p['missingPackageIds'])}")
+            if p["returnedPackageIds"]:
+                lines.append(f"{label}: withdrawn package in the queue again: {', '.join(p['returnedPackageIds'])}")
+        raise ValueError("\n".join(lines))
+
+
 def freeze(order, arranged):
     """Freeze every rendered batch, so that a later queue only adds batches after the last published one."""
     frozen = {}
@@ -132,7 +172,7 @@ def freeze(order, arranged):
     return {**order, "frozen": frozen}
 
 
-def build(queue, output, batch_size=10, index=None, check=False, order_path=None, freeze_order=False):
+def build(queue, output, batch_size=10, index=None, check=False, order_path=None, freeze_order=False, drift_report=None):
     if not 1 <= batch_size <= 25:
         raise ValueError("batch size must be 1..25")
     coverage = json.loads((queue / "coverage.json").read_bytes())
@@ -184,6 +224,7 @@ def build(queue, output, batch_size=10, index=None, check=False, order_path=None
     if (len(packages) != coverage["packageCount"] or len(passages) != coverage["matchedPassages"]
             or len(candidates) != coverage["candidateCount"] or counts != coverage["packagesByPriority"]):
         raise ValueError("incomplete review queue")
+    require_current_order(grouped, order, drift_report)
     arranged = {tier: arrange(tier, grouped[tier], order, batch_size) for tier in TIERS.values()}
     if freeze_order:
         if order is None or check:
@@ -309,11 +350,13 @@ def main():
     parser.add_argument("--batch-size", type=int, default=10)
     parser.add_argument("--order", type=pathlib.Path, default=ORDER,
                         help="research order with frozen batches and relevance groups")
+    parser.add_argument("--drift-report", type=pathlib.Path,
+                        help="write all frozen assignment discrepancies as JSON before failing closed")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--freeze", action="store_true",
                         help="after a deliberate refresh, freeze every rendered batch in the research order")
     args = parser.parse_args()
-    build(args.queue, args.output, args.batch_size, args.index, args.check, args.order, args.freeze)
+    build(args.queue, args.output, args.batch_size, args.index, args.check, args.order, args.freeze, args.drift_report)
 
 
 if __name__ == "__main__":
