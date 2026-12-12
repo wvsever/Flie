@@ -1,0 +1,466 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4a83456a58ad6a3b82198218",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-4a83-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d69372d74b0d34ab942b1ec72ab95c143ba6241a",
+  "startedAt": "2026-12-11T22:54:38Z",
+  "completedAt": "2026-12-11T22:57:33Z",
+  "assigned": [
+    "lk-3b102188-c037-49c3-877b-2961aa4166af",
+    "lk-3c1ab3a6-94b1-4427-b824-2b7feb65702f",
+    "lk-4477b684-159e-4e70-bf47-9667d3bf0e7a",
+    "lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d",
+    "lk-6f550ea3-3117-43ca-8134-3481e5497472",
+    "lk-768f278b-7864-45fe-bcca-b0b9298182d3",
+    "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+    "lk-b9a475b8-33e5-48ff-8abb-9f6bcd9380d5",
+    "lk-c1325838-7886-4c24-b5df-cbf601f3c681",
+    "lk-fafd84eb-d939-435e-84af-d1551e2fb517"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3b102188-c037-49c3-877b-2961aa4166af",
+      "inputSha256": "f4db7587d16717512107ce9ed1f9cfe96a959cc995be0aec23d6b4e308c6a0a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the statutory regime's own exemptions were not read, but it is archived: art. 50bis § 2, 2° of the royal decree of 25 January 2001 (inserted by the royal decree of 7 April 2023, in force 15 April 2023) presumes the training where the worker shows at least five years' experience in the last ten years 'door het uitvoeren van werkzaamheden op een tijdelijke of mobiele bouwplaats', narrower wording than the CAO's 'ervaring in de bouwsector'. The CAO amendment itself states it aligns with arts. 50bis-50septies. Construction-sector experience off site may satisfy the CAO bullet but not the statutory presumption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Replace the 'not read' limitation with: the statutory presumption (art. 50bis § 2, 2° royal decree 25 January 2001, from 15 April 2023) requires 5 years in the last 10 years of work on temporary or mobile sites; whether CAO sector experience off site also discharges the statutory obligation is unresolved and the company decides; Flie must not treat sector experience alone as statutory compliance.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3992c388a5891f083792ca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e9883341f0130ad1473d921",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f4db7587d16717512107ce9ed1f9cfe96a959cc995be0aec23d6b4e308c6a0a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral CAO (declared generally binding) on basic safety training of blue-collar construction workers, directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Action read with condition 2: this is one of several alternative art. 6 routes. Amendment, transitional § 2, in-force date and binding RD (21 Feb 2024, MB 6 Mar 2024) checked; Gazette text matches deposited copy."
+    },
+    {
+      "propositionId": "lk-3c1ab3a6-94b1-4427-b824-2b7feb65702f",
+      "inputSha256": "fe9d78dc50428a13f86b92b50cfb135d204b9f4180461b0cae6e29d832792f44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action lists the experience ground as '5 years' construction experience in the last 15 years', which is the version in force only from 1 April 2022 to 14 April 2023. The timing entry records the replacement by 5 in 10 from 15 April 2023, so the record is not wrong, but the action read alone states a superseded quantity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "In the action, state the experience ground as 'at least 5 years' construction-sector experience in the last 10 years (5 in 15 before 15 April 2023)'.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The statutory presumptions of art. 50bis § 2 royal decree 25 January 2001 (attest of other training acquiring the § 1 knowledge; 5 years in 10 of work on temporary or mobile sites) are archived and overlap the art. 6 grounds; they were not read. Art. 50quinquies allows a CAO to set exemption conditions only where the knowledge was acquired otherwise.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation citing art. 50bis § 2 and art. 50quinquies second paragraph of the royal decree of 25 January 2001 as the statutory presumptions alongside art. 6.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3992c388a5891f083792ca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fe9d78dc50428a13f86b92b50cfb135d204b9f4180461b0cae6e29d832792f44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral CAO (declared generally binding) on basic safety training of blue-collar construction workers, directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "All five grounds match the deposited text and the Gazette annex of the binding RD of 17 Feb 2023 (MB 24 Apr 2023). 2026 refresher CAO (art. 11/1 § 3) does not change the art. 6 grounds; it adds a refresher, as the limitation says."
+    },
+    {
+      "propositionId": "lk-4477b684-159e-4e70-bf47-9667d3bf0e7a",
+      "inputSha256": "dbf8de2e2dfc418c059d3732cccc53641c19222dfd28eba3ed28bf43c1036fe5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-96e3f835cf084d42042268c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f39a32b838f0dd035f7998a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03770896fc3d27b981ffc195",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dbf8de2e2dfc418c059d3732cccc53641c19222dfd28eba3ed28bf43c1036fe5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral CAO (declared generally binding) on basic safety training of blue-collar construction workers, directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Arts. 9-11 read whole; the six trade groups, 8 hours, 3-month decision, 1 January rule, art. 10 equivalence and art. 11 powers are stated accurately. No later amendment of arts. 9-11 found (2026 CAO art. 11/2 only refers to the art. 9 sub-sectors)."
+    },
+    {
+      "propositionId": "lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d",
+      "inputSha256": "612a28966bbe5f23ff4d0e5857a113731c715cf8deda761e836f2d89529e4594",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Since 15 April 2023 internal training is subject to statutory conditions in the archived royal decree of 25 January 2001 that the record leaves out and labels 'not verified': art. 50quater requires contractors to ensure the basic safety training is followed with organisers that apply a quality assurance system (the 2023 CAO added this only to art. 4 centres, not art. 5), and art. 50bis § 1 requires the training to meet five objectives (including basic knowledge of the roles of the actors and of organising cooperation on site) that the employer must be able to prove at any time, beyond the CAO art. 3 content. Presenting internal training with a Constructiv programme of at least 8 hours as sufficient overstates what a company may rely on.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add conditions: from 15 April 2023 the organiser of the (internal) training must apply a quality assurance system (art. 50quater RD 25 January 2001) and the training must meet the objectives of art. 50bis § 1, third paragraph, which the contractor must be able to prove at any time (art. 50bis § 1, fourth paragraph). Replace the 'not verified' limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The recognised-centre route is an alternative way of meeting the same obligation, not an exception, and the action is phrased as a permission ('May have') under kind 'obligation'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State the action as: the company provides the training either internally by a competent person with the Constructiv programme (at least 8 hours) or through a recognised training centre; move the centre route from exceptions into the action.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af66b3ce54dcd2c97c2f6831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5373ed3db9979cb66c970c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e145d9c047ccaa6c8c68ecc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "612a28966bbe5f23ff4d0e5857a113731c715cf8deda761e836f2d89529e4594",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral CAO (declared generally binding) on basic safety training of blue-collar construction workers, directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 5 read whole (deposited and Gazette annex of RD 17 Feb 2023 identical). Statutory overlay checked in the archived consolidated RD 25 Jan 2001."
+    },
+    {
+      "propositionId": "lk-6f550ea3-3117-43ca-8134-3481e5497472",
+      "inputSha256": "40bcae66bcfff298df88000edddb4bc53b7aa3fb944d09a6a25e157ba59e8964",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Since 15 April 2023 art. 50bis § 1 of the royal decree of 25 January 2001 sets statutory objectives for basic safety training (including roles of the actors and organisation of cooperation on site) and an 8-hour minimum; the CAO definition is narrower in content. Worth a limitation so the CAO definition is not read as the full content requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a limitation: the statutory objectives in art. 50bis § 1, third paragraph, RD 25 January 2001 (from 15 April 2023) also apply to the content of the training.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac14ef07f236cf588660c34a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "40bcae66bcfff298df88000edddb4bc53b7aa3fb944d09a6a25e157ba59e8964",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral CAO (declared generally binding) on basic safety training of blue-collar construction workers, directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Definition, 8-hour minimum and committee list role match art. 3; not amended by the 2023 or 2026 CAOs."
+    },
+    {
+      "propositionId": "lk-768f278b-7864-45fe-bcca-b0b9298182d3",
+      "inputSha256": "6770aafafc5c5f31caa11bdc4ebe27d907135305120e011b8a603de29169c35a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e8e1fcdf379eb6302e309f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cb1eaad4f7c6e38afeb1a0e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6770aafafc5c5f31caa11bdc4ebe27d907135305120e011b8a603de29169c35a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 transitional rule for basic safety training; applied to Belgian construction employers in 2022-2023 and is now historical.",
+        "blind": true
+      },
+      "notes": "Art. 13 read whole in deposited copy and Gazette annex; extension routes and the 31 March 2023 cap are accurate. Historical only, as stated."
+    },
+    {
+      "propositionId": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+      "inputSha256": "9bb612b26c4186fe4c219b7a88503db8192236107ccb8919c605dbd08087c1f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "'Exemptions and assimilations under arts. 6-7' does not make clear that a worker without training may start and has one month to follow it (art. 7 § 3; art. 8 as replaced from 15 April 2023 for sector entrants, 'if possible' before starting; art. 8bis 5 working days for Saturday students; statutory art. 50bis § 3 RD 25 January 2001). Read alone, art. 4 could be applied as a precondition to any site work.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exception referring to the training deadlines of art. 7 § 3, art. 8 and art. 8bis (separate propositions) and art. 50bis § 3 RD 25 January 2001.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0fa0685116ca1e8053f0f133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad9afc4f96ab8250a964f87c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9bb612b26c4186fe4c219b7a88503db8192236107ccb8919c605dbd08087c1f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral CAO (declared generally binding) on basic safety training of blue-collar construction workers, directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 4 and the 2023 QA paragraph (art. 3 CAO 14 Sep 2023, in force 15 Apr 2023) accurate. p-0fa0685116 is only a heading."
+    },
+    {
+      "propositionId": "lk-b9a475b8-33e5-48ff-8abb-9f6bcd9380d5",
+      "inputSha256": "68e5f692f8d032ad83ab07409ad5386916aa6cf3a27b9d17a5c7684c92dbd0b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation leaves the interplay with the royal decree 'unverified', but the archived art. 50bis § 3 RD 25 January 2001 (from 15 April 2023) gives the same outer limit: training if possible before starting and in any case within one month; art. 50bis § 4 additionally requires the employer to give and be able to prove risk and prevention information before the worker starts on site. The shorter 5-working-day deadline of art. 8bis for Saturday students is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace the limitation: the one-month outer limit matches art. 50bis § 3 RD 25 January 2001 ('if possible before starting'); art. 50bis § 4 requires prior risk information; Saturday students under art. 8bis have 5 working days (lk-fafd84eb-d939-435e-84af-d1551e2fb517).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b14f8248f188cd10de314836",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "68e5f692f8d032ad83ab07409ad5386916aa6cf3a27b9d17a5c7684c92dbd0b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral CAO (declared generally binding) on basic safety training of blue-collar construction workers, directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 7 read whole (§§ 1-3); actor and the three alternative triggers match § 3."
+    },
+    {
+      "propositionId": "lk-c1325838-7886-4c24-b5df-cbf601f3c681",
+      "inputSha256": "f133697b0c2b47cd62c85a7f0b28e7baf2e55e541dd0c116d82ed7cfff1d7885",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-069cab15d631b3b09edfecee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2726273ffb67ef35f507dc50",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f133697b0c2b47cd62c85a7f0b28e7baf2e55e541dd0c116d82ed7cfff1d7885",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral CAO (declared generally binding) on basic safety training of blue-collar construction workers, directly relevant to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 8 original and the 2023 replacement (second paragraph replaced, first lapsed 15 Apr 2023) checked in deposited copy and Gazette annex of RD 21 Feb 2024; the agency-work paragraph remains. Art. 8bis cross-referenced."
+    },
+    {
+      "propositionId": "lk-fafd84eb-d939-435e-84af-d1551e2fb517",
+      "inputSha256": "18f2c0e680d714e09464dfe74cc1f491a72e7520f5e77e8e3459fce3508406cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says whether this CAO was made generally binding was not verified, but the archived pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25 (royal decree of 25 December 2023, Official Gazette 23 January 2024) declares it generally binding and its annex reproduces art. 7 (art. 8bis) and art. 8 (in force 1 July 2023) with the same wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Replace the limitation: declared generally binding by royal decree of 25 December 2023 (MB 23 January 2024), archived as pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25; the date from which the binding effect runs was not analysed.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7ddbc5d0e4d0221750d8750",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e5b08b518595318aebcd1b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "18f2c0e680d714e09464dfe74cc1f491a72e7520f5e77e8e3459fce3508406cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 rule for Saturday students in construction undertakings, made generally binding; relevant to Belgian construction employers using student labour.",
+        "blind": true
+      },
+      "notes": "Art. 8bis wording, 'without prejudice' to RD 7 Apr 2023, and 1 July 2023 entry into force accurate. Start point of the 5 working days is not specified in the text; the record does not invent one."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22.1,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 23
+  }
+}

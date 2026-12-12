@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb",
   "kind": "definition",
-  "title": "Codex on well-being at work arts. V.4-1 and V.4-2: book V title 4 covers diving and compressed-air caisson work exposing workers to a hyperbaric environment (at least 100 hPa above local atmospheric pressure); caisson work is a temporary or mobile construction site; diving without breathing apparatus and diving in pressure-resistant equipment without such overpressure are excluded",
+  "title": "Codex on well-being at work arts. V.4-1 and V.4-2: book V title 4 covers diving and compressed-air caisson work exposing workers to a hyperbaric environment (at least 100 hPa above local atmospheric pressure); diving work is work in a hyperbaric environment by workers with breathing apparatus under the surface of a liquid; compressed-air caisson work means work in horizontal and vertical hyperbaric caissons that form a temporary or mobile construction site within art. 2, section 1 of the royal decree of 25 January 2001; diving without breathing apparatus and diving in pressure-resistant equipment without such overpressure are excluded",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
   "evidence": [
@@ -55,6 +55,26 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "en die een tijdelijke of mobiele bouwplaats vormen zoals bepaald in artikel 2,"
+    },
+    {
+      "id": "e6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0c04b582ad29de4d07eb17bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "werkzaamheden die verricht worden in horizontale, en verticale hyperbare caissons"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-0c04b582ad29de4d07eb17bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "duikwerkzaamheden: werkzaamheden die in een hyperbare omgeving door werknemers uitgerust met ademhalingsapparatuur onder een oppervlakte in een vloeistof worden uitgevoerd;"
     }
   ],
   "actor": {
@@ -62,20 +82,29 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Apply book V title 4 to work exposing workers to a hyperbaric environment; compressed-air caisson work is a temporary or mobile construction site.",
-    "evidenceIds": ["e1", "e4", "e5"]
+    "text": "Apply book V title 4 to activities in which workers are exposed to a hyperbaric environment in diving work or compressed-air caisson work, as those terms are defined in art. V.4-2.",
+    "evidenceIds": ["e1", "e4"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Diving work means work carried out in a hyperbaric environment by workers equipped with breathing apparatus under the surface of a liquid (art. V.4-2, 3).",
+      "evidenceIds": ["e7"]
+    },
+    {
+      "text": "Compressed-air caisson work means work in horizontal and vertical hyperbaric caissons that form a temporary or mobile construction site as determined in art. 2, section 1 of the royal decree of 25 January 2001 (art. V.4-2, 4). Forming such a construction site is a defining condition of the term, not a rule that makes all caisson work a construction site; caisson work that does not form such a site falls outside this definition.",
+      "evidenceIds": ["e6", "e5"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "Excluded: diving without breathing apparatus; diving in pressure-resistant bells or suits without exposure to at least 100 hPa overpressure.",
+      "text": "Excluded: diving work carried out without breathing apparatus; diving work in which workers use pressure-resistant diving bells or suits, or have pressure-resistant clothing, and are not exposed to a pressure greater than or equal to the atmospheric pressure (the text of art. V.4-1 does not say 'local' here, unlike the definition in art. V.4-2, 2) increased by at least 100 hPa.",
       "evidenceIds": ["e2", "e3"]
     }
   ],
   "timing": [],
   "quantities": [
     {
-      "text": "Hyperbaric environment: pressure at least 100 hPa above local atmospheric pressure.",
+      "text": "Hyperbaric environment: pressure greater than or equal to the local atmospheric pressure increased by at least 100 hPa.",
       "evidenceIds": ["e4"]
     }
   ],
@@ -84,6 +113,7 @@
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "Caisson work is defined by reference to art. 2 § 1 of the royal decree of 25 January 2001 (construction sites).",
     "Rare in small construction companies; recorded for completeness.",
+    "LR5 improvement 2026-12-12: two independent reviews found the title and action stated that caisson work 'is' a temporary or mobile construction site; art. V.4-2, 4 uses that as a defining condition of the term. Title and action corrected, the caisson and diving definitions added as conditions with quotes, and the exclusion reworded to keep the text's pressure references.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -94,14 +124,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "5af4fdbf52fef6df1d32633dbb5aaf398fa97819422fe9dc1fe7852f7a0d3c53",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. V.4-1 and V.4-2 of the Codex were read in full and support the scope, the exclusions and the 100 hPa definition. It applies to a company running Flie only if it does diving or compressed-air caisson work, which the text treats as a construction site."
-  }
+  "review": null
 }

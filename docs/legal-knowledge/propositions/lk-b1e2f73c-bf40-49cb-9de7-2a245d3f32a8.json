@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-b1e2f73c-bf40-49cb-9de7-2a245d3f32a8",
   "kind": "obligation",
   "title": "Codex on well-being at work arts. V.6-17 and V.6-21: workers exposed to optical radiation (book V title 6, artificial optical radiation) are under appropriate health surveillance unless the risk analysis shows no health risk; after exposure above the limit values, or a disease or harmful effect the occupational physician links to artificial optical radiation, the worker has a medical examination, is told the results, the employer is told significant findings with medical confidentiality, and the employer reviews the risk analysis and measures, takes account of advice and arranges continued surveillance and re-examination of similarly exposed workers",
@@ -141,6 +141,7 @@
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "For Flie: medical findings must not be stored; at most an office reminder of a review date.",
     "Book V title 6 covers artificial optical radiation only (art. V.6-3, read as context); art. V.6-17 itself says 'optische straling'. Sunlight on outdoor construction work is not covered by this title.",
+    "LR5 improvement 2026-12-12: split into lk-31e9f423-50f7-4704-9deb-c7f2f50ce294 (art. V.6-17 surveillance with the art. V.6-18 criteria and the art. V.6-19/V.6-20 references) and lk-e8755e95-e02d-40d8-9df2-70a240d62e2d (art. V.6-21 examination after over-limit exposure or a linked disease, and the employer's follow-up; the occupational physician's information to the worker recorded as a limitation). This record keeps its text, evidence and history; read the successors for the current rule.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -151,14 +152,13 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "52915ba075f0d03d5fdaf916b6719a43518800c862d6d876c836bfed5c2e7c12",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. V.6-17 and V.6-21 of the Codex were read in full; the surveillance, the examination after over-limit exposure and the employer's follow-up are quoted, and welding exposes workers to artificial optical radiation."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record combining the standing health surveillance of art. V.6-17 with the event-triggered examination and employer follow-up of art. V.6-21, with conditions that were duties of the occupational physician; two independent LR5 reviews (ATOMICITY, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-31e9f423-50f7-4704-9deb-c7f2f50ce294",
+      "lk-e8755e95-e02d-40d8-9df2-70a240d62e2d"
+    ]
   }
 }

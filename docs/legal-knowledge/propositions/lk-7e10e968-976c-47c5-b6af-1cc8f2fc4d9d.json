@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-7e10e968-976c-47c5-b6af-1cc8f2fc4d9d",
+  "kind": "obligation",
+  "title": "Without prejudice to art. I.2-21, the employer takes the necessary measures so that workers receive adequate specific training and all information for their own safety and that of colleagues and third parties, in accordance with Code book III title 5 (Code art. III.5-65, first sentence)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-e5a08be3da453993f01f47ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "neemt de werkgever de nodige maatregelen om ervoor te zorgen dat de werknemers een adequate specifieke vorming krijgen en alle inlichtingen ontvangen voor de eigen veiligheid, deze van medewerknemers en deze van derden"
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-9731886e2fcce40d31195b68",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op de opslagplaatsen van zeer licht ontvlambare, licht ontvlambare, ontvlambare en brandbare vloeistoffen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-e5a08be3da453993f01f47ce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onverminderd de bepalingen van artikel I.2-21,"
+    }
+  ],
+  "actor": {
+    "text": "Employer whose stores fall under Code book III title 5.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Without prejudice to the general training duty of art. I.2-21, takes the necessary measures so that workers receive adequate specific training and all information for their own safety, that of co-workers and that of third parties, in accordance with title 5.",
+    "evidenceIds": ["e3", "e1"]
+  },
+  "conditions": [
+    {
+      "text": "Applies within the scope of Code book III title 5: stores of extremely flammable, highly flammable, flammable and combustible liquids, subject to the thresholds and exclusions of art. III.5-1 and the storage definition of art. III.5-2.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-367fbf7031094c9a0da66b029070c2e4 (wellbeing-at-work-code-2017). Passages: p-7438188123880ecdfee8a591 (Art. III.5-63), p-e5a08be3da453993f01f47ce (Art. III.5-65).",
+    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 12 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
+    "The duty applies without prejudice to the general training duty of art. I.2-21 (recorded in lk-32193c22-fd30-45be-a27c-93517e34b6f8); 'without prejudice' leaves that duty in force and is not recorded as a dependency. Which workers must be trained (for example only those working at the stores) is not stated; any narrower reading is a reading. Relevance to Flie: a training record could list such specific training as the company's own entry.",
+    "LR5 improvement 2026-12-12: split from the compound record lk-3c89cc9a-931b-4e70-b92a-2d65bdb4a305, which recorded this duty as a condition of the maintenance duty of art. III.5-63 (now lk-04f27c3b-4b90-4374-8b07-d0b418bef9c9).",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-3c89cc9a-931b-4e70-b92a-2d65bdb4a305",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: specific training and information under art. III.5-65, first sentence."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493",
+      "evidenceIds": ["e2"],
+      "note": "Applies only within the title 5 scope, thresholds and exclusions recorded in the target (arts. III.5-1 and III.5-2)."
+    }
+  ],
+  "review": null
+}

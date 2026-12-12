@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c99d38d4-1d32-4373-9d09-4bf64e1fde32",
   "kind": "prohibition",
   "title": "Central heating appliances decree, art. 7, § 3 and art. 10, § 1: a new central heating appliance may only be put into use if the inspection report expressly allows it; without a report it is deemed not to comply and may not be used; if the report shows that the appliance, boiler room or flue must be altered, the owner alters it and proves this with a new inspection report before use",
@@ -58,6 +58,16 @@
       "versionStart": "2024-07-01",
       "versionEnd": "2026-12-10",
       "quote": "34° keuringsrapport: het rapport dat opgemaakt wordt na de keuring voor de eerste ingebruikname van het centrale stooktoestel;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flemish-central-heating-maintenance-decree-2006-12-08",
+      "sourceSha256": "33a9bae6faa56b1849f9e22376fcc80569bfab628b9372e97cfc6711f38b7ab3",
+      "passageId": "p-438ff8416e5252361bc1ca61",
+      "versionId": "",
+      "versionStart": "2014-10-04",
+      "versionEnd": "",
+      "quote": "In afwijking van het bepaalde in het eerste lid is de eigenaar van een nieuw centraal stooktoestel gevoed met gasvormige brandstof dat in gebruik werd genomen vóór 1 juni 2010, niet verplicht tot keuring voor eerste ingebruikname."
     }
   ],
   "actor": {
@@ -78,7 +88,12 @@
       "evidenceIds": ["e2"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "Art. 7, § 1, second paragraph: by derogation, the owner of a new gas-fired central heating appliance put into use before 1 June 2010 is not obliged to have the first-use inspection done, so the absence of an inspection report for such an appliance does not by itself show a breach. Recorded in lk-b7107d8b-423a-4a88-afda-413f114f4967.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "timing": [
     {
       "text": "Arts. 7 and 10 in this wording since 4 October 2014. No deadline is set for the alteration; the appliance simply may not be used until then.",
@@ -87,8 +102,11 @@
   ],
   "quantities": [],
   "limitations": [
+    "LR5 improvement 2026-12-11: added the art. 7, § 1, second-paragraph exemption for gas appliances put into use before 1 June 2010 (e6) with a DEPENDS_ON edge to lk-b7107d8b, an open point on its interplay with § 3, and a note explaining the joint record.",
     "Source: Flemish Government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for heating buildings or producing domestic hot water (Belgian Official Gazette 27 April 2007, numac 2007035507) as archived from Codex Vlaanderen open data on 9 December 2026 (SHA-256 33a9bae6…7b8ab3), plain text without version IDs. Codex dates the cited article versions as follows: arts. 7 and 10 from 4 October 2014; art. 2 from 1 July 2024 to 10 December 2026. The authentic Gazette texts of the decree and its amending acts, and any later amendment or correction, were not verified.",
     "For an installer, this means the commissioning workflow should not record a new appliance as 'in use' without a report that allows it; Flie must not infer that a report allows use, only record what the technician entered.",
+    "Open point: the text does not say how § 3 ('without a report the appliance is deemed not to comply and may not be put into use') applies to a gas appliance exempted by § 1, second paragraph. Since that appliance was already put into use before 1 June 2010, Flie should not mark it as non-compliant for lacking a report; this is a reading, not settled by the text.",
+    "Joint record: art. 7, § 3 (use only with a report that expressly allows it) and art. 10, § 1 (owner alters and proves with a new report) are kept together because art. 10, § 1 is the follow-up when the first-use report does not allow use; their actors differ (whoever puts the appliance into use versus the owner) and they may be split later if amended separately.",
     "Successor version: the saved Codex copy holds a new version of art. 2 from 11 December 2026 (passage p-69aadf019756ac9b460fd406). It changes only 5° (the supervisor; see lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13); definition 34° keep the same wording there. This proposition quotes the version from 1 July 2024 to 10 December 2026; the reading it records is unchanged from 11 December 2026 as far as the saved text shows.",
     "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, appliance, building or person is covered, nor that anyone complies. Empty arrays do not establish the absence of conditions or exceptions."
   ],
@@ -100,14 +118,13 @@
       "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "cd69212acd7f9ff9fe54225ca1b22319698edcb6d22c9647f8790f84daf3787a",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 7 § 3, art. 10 § 1 and art. 2, 34° of the Flemish central heating decree were read; no use without a report that expressly allows it, and alteration with a new report before use, are as quoted. The quoted art. 2 version ends on 10 December 2026; the version from 11 December 2026 was compared and differs only in point 5°."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-b7107d8b-423a-4a88-afda-413f114f4967",
+      "evidenceIds": ["e1", "e6"],
+      "note": "The inspection report of art. 7, § 3 is the report of the first-use inspection that art. 7, § 1 requires and from which its second paragraph exempts gas appliances put into use before 1 June 2010; the target records that duty and exemption."
+    }
+  ]
 }

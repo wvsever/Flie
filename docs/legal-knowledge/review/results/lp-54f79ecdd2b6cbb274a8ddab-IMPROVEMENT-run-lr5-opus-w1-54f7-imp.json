@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-54f79ecdd2b6cbb274a8ddab",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-54f7-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:15:41Z",
+  "completedAt": "2026-12-11T22:24:06Z",
+  "assigned": [
+    "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+    "lk-884cd71a-91c8-4413-bd5b-62d845624f71",
+    "lk-9414c3b6-9096-44a9-bbfe-e0fe263f151c",
+    "lk-f616dfe7-51f6-4e5a-a33f-733641d88e9b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+      "inputSha256": "84386da71198c99b170f18c9fe7bfe7e95c28131a580accb0693c91eae34ddd2",
+      "outputSha256": "9048025a46cec20b50705f7d0eecf3228d1ee7305a483da0d70bc6fe54ef1de7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] VLAREL art. 39/1 (from 1 January 2026, archived lines 3757-3766) adds that the expert follows the refresher every five years (6°) and that, where the art. 13/1, 3° certificate is older than five years after the issue date stated on the certificate (afgiftedatum), the refresher must be passed before the recognition by right of art. 32, § 2, 6° can be used. Art. 13/1 counts from the exam date; art. 39/1 from the issue date (issued within a month of the exam, art. 43/4, § 3). The record only gives the art. 13/1 reading, so it reads as a one-off refresher; the difference is small (at most about a month) but should be stated. Art. 39/1 is covered by lk-c614948d-42b8-4803-b319-b4a13aa78f78, which is not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation citing art. 39/1, 6° and last paragraph (recurring five-yearly refresher; issue-date reference before using the recognition by right), note the exam-date versus issue-date difference without choosing one, and link lk-c614948d-42b8-4803-b319-b4a13aa78f78.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition 1 now cites art. 39/1, 6° (refresher every five years) and its last paragraph (refresher before using the recognition by right when the certificate is older than five years after its issue date), stating both reference dates without choosing; lk-c614948d-42b8-4803-b319-b4a13aa78f78 is named in a limitation for the other art. 39/1 duties.",
+          "resolutionEvidence": ["p-75218895d2230b033e383519", "p-68ecd8b3f86c39cf703d3649"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus a f2] The annual supervision fee (annex 18, B, art. 54/1, § 2, 1°, art. 54/2) is a separate trigger and consequence from the recognition conditions and is amended independently (annex 18 has a new version from 1 January 2027). Kept as a quantity it is correct but bundled.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "Optionally move the supervision fee to its own record or link an existing fee record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Fee kept as a quantity of the same actor; a limitation records that it is amended independently (annex 18) and may move to its own record.",
+          "resolutionEvidence": ["p-671b168c3917a74eae75905a"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The record treats the refresher as a one-off condition of art. 13/1, 3° (certificate older than five years after the exam date). It omits VLAREL art. 39/1 (version from 1 January 2026, passage p-75218895d2230b033e383519, text lines 3757-3766), which in 6° obliges the recognised airco-energy expert to follow the refresher with exam every five years, and in its last paragraph makes the refresher a condition for using the recognition by right when the certificate is older than five years after the issue date stated on the certificate (afgiftedatum), a different reference date from the exam date in art. 13/1, 3°. The title 'with a refresher if it is older than five years' therefore understates a recurring condition that decides whether the recognition by right may be used, which is what Flie would track.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add a condition citing art. 39/1, 6°, and its last paragraph: the refresher with exam (at least 6 hours, annex 12, 2°) is due every five years, and the recognition by right may not be used while a certificate older than five years after its issue date lacks a passed refresher. Record both reference dates (exam date in art. 13/1, 3°; issue date on the certificate in art. 39/1) without choosing between them, and either mention or link the other art. 39/1 duties (inspection report to the building operator, data kept at least three years).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title, condition 1 and the refresher quantity now state the recurring five-yearly refresher of art. 39/1, 6° and the art. 39/1 last-paragraph condition on using the recognition by right, with both reference dates (exam date in art. 13/1, 3°; issue date on the certificate in art. 39/1) recorded without choosing; the other art. 39/1 duties are referred to lk-c614948d-42b8-4803-b319-b4a13aa78f78.",
+          "resolutionEvidence": ["p-75218895d2230b033e383519", "p-68ecd8b3f86c39cf703d3649"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus b f2] The yearly supervision fee (art. 54/1, § 2, 1°, annex 18, B) is an independently amended consequence bundled into a recognition-conditions record; acceptable for the same actor but better linked to a separate fee record.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "Keep the fee as a short cross-reference or move it to a separate VLAREL supervision-fee proposition.",
+          "resolutionNote": "Fee kept as a short quantity of the same actor; limitation notes the independent amendment of annex 18.",
+          "resolutionEvidence": ["p-671b168c3917a74eae75905a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c68374504d9888f251e54f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ecd8b3f86c39cf703d3649",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24c2252bf52bf39e24ac122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a232e8b40c2c14e9d3dc819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4928544dceeba0615a6167bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966d1b0d196c38925b00da98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02ef6a2b8a220e11af2219d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7f08c3ed3758e785c6f3f9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743f7c4bdc979e7b19b4cbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2368ed913f4ad41ded6ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25a282975625d7921b7f5234",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a50d54d2fddfcefb4c8a905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22dbcad7970e3eeb73072530",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-895d00158733ce28b7a9a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67247f086065dca14690e3ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43c656f01510132aba3e3a4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREM II art. 5.16.3.3, § 3 (inspection duty and 70 kW threshold) not read"
+      ],
+      "notes": "Added art. 39/1 refresher rules with both reference dates."
+    },
+    {
+      "propositionId": "lk-884cd71a-91c8-4413-bd5b-62d845624f71",
+      "inputSha256": "2cecfd78cedd5247c8bcddebe6c96b4c3234b66774c4a40d6bafbd4b0306c5a1",
+      "outputSha256": "01129cd635dedabea694610aca8e1fcbdb8e1adee236ea2515321cdfe74dcf19",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-1c0b2a14-f17b-46d5-8303-fb047a976144",
+        "lk-a564c093-0230-4da9-9a30-0441a5b38d3b",
+        "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles art. 49 (version from 1 January 2024: designation of RESCert, and of VEKA for category 8°, as certification bodies; actor = authority) with four separate candidate rules from art. 50 (version from 1 January 2019: all modules for a training certificate; category 8° module exception; category 2° exam prerequisite for 3°; basic professions for 6°; professional experience per category). The actors, triggers and consequences differ, and the two articles are amended independently (different version dates). The 'quantities' field holds non-quantitative prerequisites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. 49 certification bodies (RESCert; VEKA for 8°); (b) art. 50, first and second paragraphs, training-certificate module requirements incl. the 8° 1-hour / 7-hour rule; (c) art. 50 prerequisites for categories 3° and 6° and the per-category professional experience of art. 8.5.1, § 3, 3°. Keep this record as the composite with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-1c0b2a14-f17b-46d5-8303-fb047a976144, lk-a564c093-0230-4da9-9a30-0441a5b38d3b, lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e: art. 49 certification bodies; art. 50 first and second paragraphs (modules, category 8° derogation); art. 50 third to fifth paragraphs (category 3° prerequisite, category 6° basic professions, full experience list). This record is SPLIT with successor edges.",
+          "resolutionEvidence": ["p-6360c7f32d5c28681fcadee9", "p-26fb8f571955b6a483e69d28"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The limitation says the Energy Order was not read, but it is archived (art. 8.5.1, version from 8 January 2026). It lists categories 1° to 8° plus a new 1°/1, and § 3, 3° requires at least one month of relevant professional experience. Art. 50's experience list has no entry for categories 4° and 1°/1; that gap is not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite art. 8.5.1, §§ 1 and 3 from the archived Energy Order, and record that art. 50 lists no professional experience for categories 1°/1 and 4° (unknown, not 'none required').",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Successor lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e cites Energy Order art. 8.5.1, §§ 1 and 3 (version from 8 January 2026) and records that art. 50 has no experience entry for categories 1°/1 and 4° (unknown, not 'none required').",
+          "resolutionEvidence": ["p-5deac2a72663e3285c32b6ec", "p-81420ea41c11bbcbad85f728"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record bundles art. 49 (designation of the certification bodies RESCert and, for category 8°, the VEKA; version from 1 January 2024) with art. 50 (version from 1 January 2019) rules addressed to candidates: training-certificate modules, the category 3° prerequisite, the basic professions for category 6° and the accepted professional experience per category. These are different actors and independently amended provisions; the actor field already names two parties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. 49 certification bodies; (b) art. 50, first and second paragraphs, training-certificate modules (with the category 8° derogation); (c) art. 50, third to fifth paragraphs, category prerequisites, basic professions and accepted experience per category, quoting the full experience list. Keep successor edges from this record.",
+          "resolutionNote": "Split as proposed into lk-1c0b2a14-f17b-46d5-8303-fb047a976144, lk-a564c093-0230-4da9-9a30-0441a5b38d3b, lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e, each with one actor; the art. 50 experience list is quoted in full in lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e.",
+          "resolutionEvidence": ["p-6360c7f32d5c28681fcadee9", "p-26fb8f571955b6a483e69d28"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] The Energy Order art. 8.5.1, § 1 version from 8 January 2026 adds category 1°/1 (PV with storage and charge points); art. 50's experience list (version from 2019) names no experience for 1°/1 or 4°. The record does not say whether the ministerial decree covers 1°/1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a limitation that the experience list has no row for categories 1°/1 and 4° in the archived text, as an open point.",
+          "resolutionNote": "Condition added in lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e: no experience row for categories 1°/1 and 4°, left unknown.",
+          "resolutionEvidence": ["p-5deac2a72663e3285c32b6ec", "p-26fb8f571955b6a483e69d28"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456d5c676ff61eda832eaa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6360c7f32d5c28681fcadee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de27433c1db64ca22208715d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26fb8f571955b6a483e69d28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0ad90f9c6bf221344a0bca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into three atomic successors; original kept as SPLIT composite."
+    },
+    {
+      "propositionId": "lk-9414c3b6-9096-44a9-bbfe-e0fe263f151c",
+      "inputSha256": "531c020037d8d122972f7feee1bf83f5948fec4757c47214de1d81beb149d3bf",
+      "outputSha256": "81520f7d2329504b3b4ae93ef121aa163943f96f546647b128157cb9e12f8360",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-12a93317-035f-45da-97e2-b21706992adc",
+        "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+        "lk-95436492-a47d-419d-b285-34ff51bfdea3"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] One record covers five articles with three actors: the Institute (art. 3 § 2 exam frequency and registration certificate; art. 4 certificate of success), recognised training bodies (art. 7 initial-training certificate: attendance, 20-day issue, 3-year validity, two exam attempts; art. 8 § 1 and art. 9 § 1 continuing-training activity and certificate) and candidates. The triggers and consequences are independent, and the record is labelled 'deadline' although it mixes thresholds, attendance conditions and validity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e7", "e11", "e12"],
+          "proposedCorrection": "Split into (a) art. 3 § 2 and art. 4 (Institute: annual exam per type, registration certificate within 10 working days, 70% pass mark, certificate of success within 20 working days); (b) art. 7 (initial-training certificate: attendance by type, issue period, 3-year validity, two exam attempts); (c) arts. 8 § 1, 4° and 9 §§ 1-2 (continuing training: at least 3 hours, full attendance, certificate within 20 working days, no certificate for a module followed as part of initial training).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-12a93317-035f-45da-97e2-b21706992adc, lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a, lk-95436492-a47d-419d-b285-34ff51bfdea3: Institute (arts. 3, § 2 and 4), initial-training certificate (art. 7), continuing training (arts. 8, § 1 and 9, §§ 1-2).",
+          "resolutionEvidence": [
+            "p-ac447c49f46d5cd9ecf1655d",
+            "p-f6c5c56b5ad0e87c27fb7992",
+            "p-a6ab8d4e1896a9e6a5f322a3",
+            "p-c09771de859b43a1d18bf4c3",
+            "p-3774d72b41d857155048db51"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "[Opus a f2] Art. 7: the Dutch text says the initial-training certificate is issued 'binnen de 20 dagen'; the equally authentic French text says '20 jours ouvrables' (working days). The record gives '20 days' without noting the difference between the language versions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "State both language versions (NL 20 days, FR 20 working days) and do not compute a calendar deadline from either.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a quotes both language versions of art. 7 (NL 'binnen de 20 dagen', FR '20 jours ouvrables'), chooses neither and forbids computing a calendar deadline; recorded as documentation only under D-047877e9 since it changes no Flie behaviour.",
+          "resolutionEvidence": ["p-a6ab8d4e1896a9e6a5f322a3"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f3] Art. 9 § 2: no continuing-training certificate is issued to people who followed, as part of their initial training, a module that is also recognised as continuing training. Art. 9 § 3 adds a separate certificate of knowledge of Brussels legislation. Neither is mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add the art. 9 § 2 exception; mention or link the art. 9 § 3 certificate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-95436492-a47d-419d-b285-34ff51bfdea3 states the art. 9, § 2 exception and mentions the art. 9, § 3 certificate in a limitation.",
+          "resolutionEvidence": ["p-722f4645b7e18f86b191fe31", "p-3774d72b41d857155048db51"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/2",
+          "explanation": "[Opus b f1] Art. 7 is bilingual and both versions are authentic. The Dutch text says the initial-training certificate is issued 'binnen de 20 dagen na voltooiing van de opleiding' (also in the Justel copy), but the French text says 'dans les 20 jours ouvrables de la fin de la formation' (20 working days). The record gives only '20 days' in the title and timing, and the other deadlines of the decree are all working days. A deadline record must not present one reading as the deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "State both readings (Dutch: 20 days; French: 20 working days) with their quotes, mark the deadline as an unresolved language discrepancy, and do not compute a calendar-day deadline from it.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Successor lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a gives both readings with quotes (Dutch 20 days; French 20 working days), marks the discrepancy as unresolved and forbids computing a calendar-day deadline; the composite keeps a limitation that its '20 days' is only the Dutch reading.",
+          "resolutionEvidence": ["p-a6ab8d4e1896a9e6a5f322a3"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] One record bundles deadlines and conditions of different actors from five articles: the Institute (exam at least yearly, registration certificate within 10 working days, certificate of success within 20 working days, arts. 3 § 2 and 4), recognised training bodies (initial-training certificate attendance rules, issue deadline and 3-year validity, art. 7; continuing-training certificate, art. 9 § 1) and the content requirement for a continuing-training activity (art. 8 § 1). The actor field names the candidate although most deadlines bind the Institute or the training body.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e7", "e11", "e12"],
+          "proposedCorrection": "Split into: (a) Institute exam organisation and certificate deadlines (arts. 3 § 2, 4); (b) initial-training certificate: attendance, issue deadline (both language readings), 3-year validity and two exam attempts (art. 7); (c) continuing-training activity: minimum 3 hours and certificate on full attendance within 20 working days (arts. 8 § 1, 9 § 1). Name the bound party in each.",
+          "resolutionNote": "Split into lk-12a93317-035f-45da-97e2-b21706992adc, lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a, lk-95436492-a47d-419d-b285-34ff51bfdea3, each naming the bound party (Institute or training body).",
+          "resolutionEvidence": [
+            "p-ac447c49f46d5cd9ecf1655d",
+            "p-f6c5c56b5ad0e87c27fb7992",
+            "p-a6ab8d4e1896a9e6a5f322a3",
+            "p-3774d72b41d857155048db51"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f3] e1 quotes part of the definition of the 2013 ordinance and does not support who the candidate is; several quotes are column-extraction fragments ending mid-word ('betref-').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Cite art. 3 § 1 (persons admitted to the basic exam) for the candidate and quote whole clauses.",
+          "resolutionNote": "Successors no longer cite the art. 1 definition fragment for the actor; actors are the Institute or training body with art. 3, § 2, 7 or 9, § 1 quotes. The two-column PDF extraction only allows line fragments, so quotes stay line fragments.",
+          "resolutionEvidence": [
+            "p-ac447c49f46d5cd9ecf1655d",
+            "p-a6ab8d4e1896a9e6a5f322a3",
+            "p-3774d72b41d857155048db51"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-316963e752eb448308563db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f76b1bbfb0d604231478e79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dfc3fd51946eaa1f8a8c9c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cdc3ef80e723c1b20dc955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac447c49f46d5cd9ecf1655d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0460f71c1d11f072990569d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31293cb56a0fcef6f956d237",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c09771de859b43a1d18bf4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-905cd498eaf74c25dfce5462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43211bad58fa1485541da46b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3774d72b41d857155048db51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-722f4645b7e18f86b191fe31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels ordinance of 20 June 2013, arts. 13-16 (not read in this review)"
+      ],
+      "notes": "Split into three atomic successors; NL/FR art. 7 discrepancy kept as two readings."
+    },
+    {
+      "propositionId": "lk-f616dfe7-51f6-4e5a-a33f-733641d88e9b",
+      "inputSha256": "27117ab2af61a4d1e63ed8097b843ebc1d68d5c6fa3293ad95035d8d660e1c00",
+      "outputSha256": "246dc68252808e4ecd27769c572880f46acc6e45a2a6b8f6305534043a251e7a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] Art. 4, § 2, 1° requires 'steeds voldoende lage druk ... voor een vlotte afvoer' and, for natural draught, 'een druk van minstens -5 Pa'. The record renders this as 'draught of at least -5 Pa' / 'draught min. -5 Pa'. Read as a number, 'at least -5 Pa' includes 0 Pa or positive pressure, which contradicts the required low pressure; the purpose of the sentence indicates an underpressure of at least 5 Pa (a flue pressure of -5 Pa or lower). This is a threshold record and the limitations invite a Flie form to compare entered values with it, so the comparison direction matters.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Quote the literal wording 'een druk van minstens -5 Pa', state that in context it means an underpressure (draught) of at least 5 Pa, that is a measured flue pressure of -5 Pa or lower, flag this as the reading of the text rather than its literal arithmetic, and do not implement a '>= -5 Pa' comparison.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The draught value is quoted literally with the surrounding 'steeds voldoende lage druk' (new e14); condition and quantity state the contextual reading (underpressure of at least 5 Pa, i.e. -5 Pa or lower) and the literal arithmetic reading without choosing, and a limitation forbids implementing a '>= -5 Pa' comparison.",
+          "resolutionEvidence": ["p-710f9ce088fbe0488e3d5d0a"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Art. 4 is a deeming definition ('wordt geacht') addressed to no one; presenting the technician as actor is an inference from the maintenance and certificate provisions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Make the actor 'none (definition of good and safe working order)' and name the technician and user only as users of the definition.",
+          "resolutionNote": "Actor now 'none (deeming definition)', naming the technician and the user only as users of the definition.",
+          "resolutionEvidence": ["p-3574c89d072026b89fddfbe6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3d94733eea2e54e9ea2cb23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3574c89d072026b89fddfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-710f9ce088fbe0488e3d5d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-270d7e5e132af13c62853f59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8765eaa4f2818f1a69373fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c253d8e660cc2b3a493dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1ebba03d7c0f35c00e493f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f5340122ad94406b7018ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Code of good practice standards referred to by art. 2, 25° (not archived)"
+      ],
+      "notes": "Draught value quoted literally with both readings; actor made a definition."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

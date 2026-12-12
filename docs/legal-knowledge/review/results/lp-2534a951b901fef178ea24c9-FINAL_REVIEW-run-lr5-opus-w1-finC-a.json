@@ -1,0 +1,897 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2534a951b901fef178ea24c9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-finC-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8fbc4ecd5f135b3c7de97b414d67909186d8b5da",
+  "startedAt": "2026-12-11T22:28:28Z",
+  "completedAt": "2026-12-11T22:32:07Z",
+  "assigned": [
+    "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+    "lk-12a93317-035f-45da-97e2-b21706992adc",
+    "lk-1c0b2a14-f17b-46d5-8303-fb047a976144",
+    "lk-2c1925f8-e4ec-4bd8-820a-98f982952705",
+    "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e",
+    "lk-53efcf30-031b-4f9c-9e91-2fe8229b7bc6",
+    "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+    "lk-a564c093-0230-4da9-9a30-0441a5b38d3b",
+    "lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14",
+    "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28",
+    "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e",
+    "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+    "lk-f616dfe7-51f6-4e5a-a33f-733641d88e9b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00f1ceb3-848c-42d5-8ac9-3ca5a18ee94f",
+      "inputSha256": "9048025a46cec20b50705f7d0eecf3228d1ee7305a483da0d70bc6fe54ef1de7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "VLAREL art. 55, § 2 (versions 2025-01-01 to 2026-12-31 and from 2027-01-01, unchanged) makes the airco-energy expert's recognition lapse when the refresher is not followed or its exam not passed in time, and requires the refresher and exam before recognition can be granted again. The record states the five-yearly refresher (art. 39/1, 6°) but not this consequence. Art. 32, § 1 (recognition by right on an equivalent title) is also an alternative route not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Add to the refresher condition or limitations: under art. 55, § 2 the recognition lapses if the refresher is not followed or not passed in time, and the refresher and exam are then required before recognition is granted again; mention the art. 32, § 1 equivalent-title route as not covered.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The yearly supervision fee (annex 18, B; art. 54/1, § 2, 1°; art. 54/2) is a separate payment duty with its own trigger (31 May each year) and is amended independently of the recognition conditions. The record explains the non-split, so this is not blocking, but the title already bundles qualification, refresher and fee rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "Move the supervision fee to its own record linked to this one when the record is next edited.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c68374504d9888f251e54f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9fe6adf8511efc897f52738",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ecd8b3f86c39cf703d3649",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a24c2252bf52bf39e24ac122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a232e8b40c2c14e9d3dc819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4928544dceeba0615a6167bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966d1b0d196c38925b00da98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02ef6a2b8a220e11af2219d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7f08c3ed3758e785c6f3f9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16e9d3ca9cba3292df37f583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743f7c4bdc979e7b19b4cbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2368ed913f4ad41ded6ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25a282975625d7921b7f5234",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a50d54d2fddfcefb4c8a905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22dbcad7970e3eeb73072530",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-895d00158733ce28b7a9a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67247f086065dca14690e3ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43c656f01510132aba3e3a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75218895d2230b033e383519",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cafff3531c292a2941c89a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREM II art. 5.16.3.3"],
+      "attestation": {
+        "propositionSha256": "9048025a46cec20b50705f7d0eecf3228d1ee7305a483da0d70bc6fe54ef1de7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Applies to a company only if one of its workers acts as recognised airco-energy expert in Flanders; not established.",
+        "blind": true
+      },
+      "notes": "Checked arts. 6, 8, 13/1, 32, 39/1, 43/4, 54/1, 54/2, 55 and annexes 12, 13, 18 incl. 2027 versions; dual exam-date/issue-date reference correctly left open."
+    },
+    {
+      "propositionId": "lk-12a93317-035f-45da-97e2-b21706992adc",
+      "inputSha256": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation, copied from the parent record, describes the 3-hour rule and art. 8, § 1, 4° ('minstens 3 duur'), which this record (arts. 3, § 2 and 4) does not contain. The title's 'Bruxelles Environnement's Institute' is also awkward: the Institute is Bruxelles Environnement itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Drop the 3-hour remark from the limitation and write 'the Institute (Bruxelles Environnement)' in the title.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8cdc3ef80e723c1b20dc955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac447c49f46d5cd9ecf1655d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c5c56b5ad0e87c27fb7992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0460f71c1d11f072990569d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2bc9410c8c121db9ce7ffcd001b566a6447979a05cde068ee0e67e295f288a04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duties of Bruxelles Environnement, not of a construction company.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 3, 4 checked against Justel; deadlines and 70 % accurate."
+    },
+    {
+      "propositionId": "lk-1c0b2a14-f17b-46d5-8303-fb047a976144",
+      "inputSha256": "c3b8c0e5c10f85f6794eb87ea46d9481f22939c77dc321de4085dde1089c471e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 8.5.1, § 1 of the Energy Order introduces the certificate of competence 'op vrijwillige basis' (passage p-5deac2a72663e3285c32b6ec, read as context). The record does not say the certificate is voluntary, so a reader could take the designated bodies as issuing a mandatory installer licence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation: the certificate of competence is voluntary under art. 8.5.1, § 1; whether a premium or other scheme requires it is not covered here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456d5c676ff61eda832eaa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6360c7f32d5c28681fcadee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de27433c1db64ca22208715d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c3b8c0e5c10f85f6794eb87ea46d9481f22939c77dc321de4085dde1089c471e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Designation of certification bodies; a company is affected only indirectly through its workers' certificates.",
+        "blind": true
+      },
+      "notes": "Art. 49 single version; Energy Order art. 8.5.1 §§ 1-3 read."
+    },
+    {
+      "propositionId": "lk-2c1925f8-e4ec-4bd8-820a-98f982952705",
+      "inputSha256": "995f486c6e095a46c69a7d110aa18d8308c413c5361ca6b51b88a7abffdee914",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Introduced by the split: the first limitation says the source is the Accidents at Work Act of 10 April 1971 (accidents-at-work-act-1971), but every evidence item cites the royal decree of 23 December 2008 (aggravated-risk-royal-decree-2008-12-23). The title and the third limitation name the decree correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e27"],
+          "proposedCorrection": "Replace the first limitation with the royal decree of 23 December 2008 (aggravated-risk-royal-decree-2008-12-23), Justel consolidated Dutch text as archived; the Act is the legal basis (art. 49bis, § 5, 9°) only.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84a68b08db3e2bd92d097e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023c0d8484e8404dd0739f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce7e1e2dbb82c4bdd25920",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28": "3dd9e5c1a64be6423dc4bd91f0995cbf1d3acc71359bf60dc59aa5a56ab084b6"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "995f486c6e095a46c69a7d110aa18d8308c413c5361ca6b51b88a7abffdee914",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any Belgian employer, including a construction company, can be selected as an aggravated risk and use the objection.",
+        "blind": true
+      },
+      "notes": "Art. 4/1 and footnotes checked; grounds, proofs and three-month period accurate."
+    },
+    {
+      "propositionId": "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e",
+      "inputSha256": "4c842eb9237bf285ca692f1228b4ca89c67f9de283b25550314e908a6d24025b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The § 2 test procedure is summarised incompletely: the passage also provides that clear infrared peaks mean non-compliance and that qualitative infrared testing may be done without a prior pak-spray test; the record presents infrared only as an optional confirmation after an unclear colouring.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e13", "e14"],
+          "proposedCorrection": "Add: if infrared spectroscopy shows clear peaks the norms are deemed not met; infrared may also be used qualitatively without a prior pak-spray test; the unit regulation for recycled aggregates sets the pak-spray method.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f267f988f1bab9d4fc88e74f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73413d8898837e054602045c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e93b9f9c477fbc54db8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528e52c232ea0807b93a792e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREBO annexes V and VI", "VLAREMA annexes 2.2, 2.3.2.A and 2.3.2.B"],
+      "attestation": {
+        "propositionSha256": "4c842eb9237bf285ca692f1228b4ca89c67f9de283b25550314e908a6d24025b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Addressed to producers of recycled raw materials; a construction company is covered only if it produces such material.",
+        "blind": true
+      },
+      "notes": "Single article version 2024-06-29; 2026 VLAREMA amendment does not touch 2.3.2.1."
+    },
+    {
+      "propositionId": "lk-53efcf30-031b-4f9c-9e91-2fe8229b7bc6",
+      "inputSha256": "0df2f1c413ba2ef3dc6c68b0cc9319d01656a3fa6ba09f1a298cb150069cd556",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says a non-cleanable material 'may be processed only by a specific recipe'; the text says it 'kan ... verwerkt worden volgens een specifieke receptuur' (may be processed). 'Only' is an inference not in the text; the conditions entry correctly says 'may'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace 'may be processed only by a specific recipe' with 'may be processed by a specific recipe'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f267f988f1bab9d4fc88e74f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73413d8898837e054602045c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e93b9f9c477fbc54db8730",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e": "4c842eb9237bf285ca692f1228b4ca89c67f9de283b25550314e908a6d24025b"
+      },
+      "unreadSources": ["VLAREBO annex VI", "VLAREMA annex 2.3.2.B"],
+      "attestation": {
+        "propositionSha256": "0df2f1c413ba2ef3dc6c68b0cc9319d01656a3fa6ba09f1a298cb150069cd556",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Addressed to producers of recycled raw materials; a construction company is covered only if it produces such material.",
+        "blind": true
+      },
+      "notes": "§ 1/1 accurately reproduced apart from 'only' in title."
+    },
+    {
+      "propositionId": "lk-95436492-a47d-419d-b285-34ff51bfdea3",
+      "inputSha256": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c09771de859b43a1d18bf4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-905cd498eaf74c25dfce5462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43211bad58fa1485541da46b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3774d72b41d857155048db51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-722f4645b7e18f86b191fe31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37651a82e6e8ad0bc2c77f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "00d2b203dd8ed3ffe684480436bf0f68af27075a4029b3a6be24b4dec041a0c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duties of Brussels phytolicence training bodies, not of a construction company.",
+        "blind": true
+      },
+      "notes": "Arts. 8 and 9 checked; transitional art. 19 expired end 2018."
+    },
+    {
+      "propositionId": "lk-a564c093-0230-4da9-9a30-0441a5b38d3b",
+      "inputSha256": "8046239a840c668725509616a98f4baa4060d05b1f921e0362797640d021810f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de27433c1db64ca22208715d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26fb8f571955b6a483e69d28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0ad90f9c6bf221344a0bca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8046239a840c668725509616a98f4baa4060d05b1f921e0362797640d021810f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Concerns workers seeking a voluntary Flemish installer certificate; whether a company's workers do is a fact not established.",
+        "blind": true
+      },
+      "notes": "Art. 50 first two paragraphs and Energy Order art. 8.5.1 § 5 fifth paragraph checked."
+    },
+    {
+      "propositionId": "lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14",
+      "inputSha256": "c223fc546f0a1368e631bb1996d5e8417daa3bc13998484443b007d6e8acf845",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The title and action say 'the insurer may not refuse tacit renewal or terminate the contract because of a claim'. Art. 49ter, second paragraph is passive and actor-neutral ('kan ... deze overeenkomst niet het voorwerp zijn van een verzet tegen de stilzwijgende verlenging, noch opgezegd worden wegens het zich voordoen van een schadegeval'), and it derogates from rules that give both parties these rights: art. 49, third paragraph of the Act lets 'één der partijen' oppose tacit renewal, and art. 49 gives the policyholder the same right to terminate after a claim as the insurer (passage p-c87e294c8664ceff8cd2f5ce); Insurance Act arts. 85, § 1 and 86, § 1 are not archived. Limiting the bar to the insurer is a reading presented as settled, and it changes the employer's position (whether the employer may itself oppose renewal or terminate after a claim during the extension).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "State the rule as the text does: from Fedris' notification to the end of the statutory extension the contract may not be the object of an opposition to tacit renewal nor be terminated because a claim occurred. Add that whether this also binds the employer is not settled here because Insurance Act arts. 85 and 86 were not read, while art. 49 of the Act gives both parties these rights; adjust the actor to the insurer and the employer as parties to the contract.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8130f520262c9c5c9d25bf14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7b22da85c8c694a815bd608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8963b9309a9d6d5923eed8f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28": "3dd9e5c1a64be6423dc4bd91f0995cbf1d3acc71359bf60dc59aa5a56ab084b6"
+      },
+      "unreadSources": ["Insurance Act of 4 April 2014 (arts. 84, 85, 86)"],
+      "attestation": {
+        "propositionSha256": "c223fc546f0a1368e631bb1996d5e8417daa3bc13998484443b007d6e8acf845",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the accident-at-work insurance contract of any Belgian employer found to be an aggravated risk, including construction.",
+        "blind": true
+      },
+      "notes": "Art. 49 of the Act gives both parties renewal-opposition and post-claim termination rights; record narrows the bar to the insurer."
+    },
+    {
+      "propositionId": "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28",
+      "inputSha256": "3dd9e5c1a64be6423dc4bd91f0995cbf1d3acc71359bf60dc59aa5a56ab084b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action adds the prevention service's use of the contribution and its reporting to Fedris (art. 49bis, §§ 3 and 4), which are duties of another actor; the record is otherwise the employer's payment duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e14"],
+          "proposedCorrection": "Move the prevention service's use and reporting duties to a limitation or a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c87e294c8664ceff8cd2f5ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3a03a2cce2cae62d70cb4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8130f520262c9c5c9d25bf14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac96cfce11ad9dedc2d639d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cc193505e32fac60374e7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04840b2de67302517da556f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce7e1e2dbb82c4bdd25920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55ca840ab0cb059c5067370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135cae1c22c2db7cb82d0f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7b22da85c8c694a815bd608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023c0d8484e8404dd0739f07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d46555399fe0aae74212d14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Ministerial decrees changing the yearly number of selected undertakings"],
+      "attestation": {
+        "propositionSha256": "3dd9e5c1a64be6423dc4bd91f0995cbf1d3acc71359bf60dc59aa5a56ab084b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer with accident-at-work insurance, including construction companies (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 49bis (2023 wording) and RD arts. 1, 2, 5, 6 checked; amounts, cap and surcharge accurate."
+    },
+    {
+      "propositionId": "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e",
+      "inputSha256": "9773d28fc7b318082736f6547b6ff6c64ab3cce81d163d6e0313e9cb6dbb1d33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Kind 'obligation' and the action 'meet the ... prerequisite' do not say that the certificate of competence is voluntary (art. 8.5.1, § 1: 'op vrijwillige basis', quoted in passage p-5deac2a72663e3285c32b6ec). These are eligibility conditions for a voluntary certificate, not a duty for installers; the Flie note on premium-related jobs assumes a link to premiums that the record does not evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e16"],
+          "proposedCorrection": "Add that the certificate is voluntary under art. 8.5.1, § 1, and that any premium requirement for it is not covered here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de27433c1db64ca22208715d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26fb8f571955b6a483e69d28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0ad90f9c6bf221344a0bca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85daf17d88995287cf939e5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9773d28fc7b318082736f6547b6ff6c64ab3cce81d163d6e0313e9cb6dbb1d33",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Concerns workers seeking a voluntary Flemish installer certificate; whether a company's workers do is a fact not established.",
+        "blind": true
+      },
+      "notes": "Art. 50 third to fifth paragraphs accurate; gaps for 1°/1 and 4° correctly marked unknown."
+    },
+    {
+      "propositionId": "lk-f4e279fe-342b-4816-aafc-c77bb1d1d32a",
+      "inputSha256": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The first limitation, copied from the parent record, mentions the 3-hour rule and art. 8, § 1, 4°, which this art. 7 record does not contain.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop the 3-hour remark from the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-31293cb56a0fcef6f956d237",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6ab8d4e1896a9e6a5f322a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50006472d4a0b7825e6fbcf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8be8a7016bceef5f11026e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3728ec2b5358a99326993861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db9afd23bcf9039e29eff470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f8ef8b8f8f1efb1529573a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd8e2752f934a4d4d173f0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40450270baa224038ede532b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c6bf5650f3de852282acb5e84c755f4702ef11742eccfd7c5809e274afb95a86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Duties of Brussels phytolicence training bodies, not of a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 7 checked in Gazette and Justel; NL/FR discrepancy correctly recorded."
+    },
+    {
+      "propositionId": "lk-f616dfe7-51f6-4e5a-a33f-733641d88e9b",
+      "inputSha256": "246dc68252808e4ecd27769c572880f46acc6e45a2a6b8f6305534043a251e7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3d94733eea2e54e9ea2cb23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3574c89d072026b89fddfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-710f9ce088fbe0488e3d5d0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-270d7e5e132af13c62853f59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8765eaa4f2818f1a69373fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c253d8e660cc2b3a493dfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1ebba03d7c0f35c00e493f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f5340122ad94406b7018ebc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "246dc68252808e4ecd27769c572880f46acc6e45a2a6b8f6305534043a251e7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Relevant to a company whose technicians maintain liquid-fuel heating appliances in Flanders; not established.",
+        "blind": true
+      },
+      "notes": "Single art. 4 version; draught-sign ambiguity recorded without choosing; annex refers to 'onderdruk'."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.6,
+      "detail": "run once by the orchestrator at 8fbc4ecd5f135b3c7de97b414d67909186d8b5da for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.6,
+      "detail": "run once by the orchestrator at 8fbc4ecd5f135b3c7de97b414d67909186d8b5da for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

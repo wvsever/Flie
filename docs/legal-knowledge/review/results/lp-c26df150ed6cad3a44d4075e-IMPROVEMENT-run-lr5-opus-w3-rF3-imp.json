@@ -1,0 +1,156 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c26df150ed6cad3a44d4075e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-rF3-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "340d4a77192aad24f09cda60d1ca127d90a1415f",
+  "startedAt": "2026-12-12T00:38:17Z",
+  "completedAt": "2026-12-12T00:41:55Z",
+  "assigned": [
+    "lk-cae3745b-3bc2-4571-87b1-69eaf73a44b0",
+    "lk-deb1178f-c50d-4c9d-a04a-fae77829c236"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.5
+    },
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.6
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  },
+  "items": [
+    {
+      "propositionId": "lk-cae3745b-3bc2-4571-87b1-69eaf73a44b0",
+      "inputSha256": "0f2b56ca2d8edb65ff47af9a050049c7d8d45bb28c73c5695395cbf05014fa2a",
+      "outputSha256": "7e5c3de30610fcde8fd29ecac6a46b038d94645bb8da0a0354c7ee43734c847f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record states the statutory recognition regime of art. 6bis with no exception, and its limitation says Code arts. VI.4-1 and VI.4-2 were checked. The archived Code (wellbeing-at-work-code-2017), as amended by KB 2025-12-19/29 in force 22 December 2025, adds in art. VI.3-50, second paragraph (p-16f8037e5e50330c83281713) 'In afwijking van het bepaalde in het eerste lid' that the simple handling technique of art. VI.3-54 (p-775d59d5ebdc98a4f22612b5, cases in annex VI.3-2, A) may also be carried out by undertakings on the list of art. VI.4-23 and by employers under art. VI.4-20, second paragraph (p-72e97cdb7fbaa679f6b0c058), who work only in their own undertaking after notifying the HUA directorate and meeting the section 2 conditions. Whether these simple-handling works fall within the art. 6bis scope of work that can release significant amounts of asbestos is not settled by the text. For a Belgian construction company, who may lawfully do or be engaged for simple asbestos removal is exactly what this record decides, so the omission is material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to exceptions or limitations, with evidence from wellbeing-at-work-code-2017 arts. VI.3-50, second paragraph, VI.3-54 and VI.4-20: since 22 December 2025 the simple handling technique (annex VI.3-2, A cases only) may also be done by undertakings on the art. VI.4-23 list, and by employers working only in their own undertaking that meet the section 2 conditions and notify the HUA directorate; record that the relation of this route to the art. 6bis 'significant amounts' scope is not settled by the text and is for the company's adviser. State that the commissioning employer may then call on a listed (not recognised) undertaking for simple-handling work.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "New exception (evidence e3-e6, archived wellbeing-at-work-code-2017): since 22 December 2025 Code art. VI.3-50, second paragraph, lets simple-handling removal (art. VI.3-54, annex VI.3-2, A cases only) also be done by undertakings on the art. VI.4-23 list and by own-undertaking employers that meet the section 2 conditions and notify the HUA directorate (art. VI.4-20, second paragraph), who may not work for third parties; the commissioning employer may thus call on a listed, not recognised, undertaking. The link to the art. 6bis 'significant amounts' scope is recorded as an unsettled reading left to the company's adviser.",
+          "resolutionEvidence": [
+            "p-16f8037e5e50330c83281713",
+            "p-775d59d5ebdc98a4f22612b5",
+            "p-72e97cdb7fbaa679f6b0c058"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab1e924d89b64a881e5081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the simple-handling exception (Code arts. VI.3-50, VI.3-54, VI.4-20) with the art. 6bis link marked as an unsettled reading; limitation line added; review null."
+    },
+    {
+      "propositionId": "lk-deb1178f-c50d-4c9d-a04a-fae77829c236",
+      "inputSha256": "3b753721f78001492e8000d2eab3e517c9ca9fd5c828a6897785c2b0836721aa",
+      "outputSha256": "4173a7e33c8dfc41745f7e30654bd47a31a59eeab0a87a00d34e1f46b8947cfd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record states the statutory recognition regime of art. 6bis with no exception, and its limitation says Code arts. VI.4-1 and VI.4-2 were checked. The archived Code (wellbeing-at-work-code-2017), as amended by KB 2025-12-19/29 in force 22 December 2025, adds in art. VI.3-50, second paragraph (p-16f8037e5e50330c83281713) 'In afwijking van het bepaalde in het eerste lid' that the simple handling technique of art. VI.3-54 (p-775d59d5ebdc98a4f22612b5, cases in annex VI.3-2, A) may also be carried out by undertakings on the list of art. VI.4-23 and by employers under art. VI.4-20, second paragraph (p-72e97cdb7fbaa679f6b0c058), who work only in their own undertaking after notifying the HUA directorate and meeting the section 2 conditions. Whether these simple-handling works fall within the art. 6bis scope of work that can release significant amounts of asbestos is not settled by the text. For a Belgian construction company, who may lawfully do or be engaged for simple asbestos removal is exactly what this record decides, so the omission is material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to exceptions or limitations, with evidence from wellbeing-at-work-code-2017 arts. VI.3-50, second paragraph, VI.3-54 and VI.4-20: since 22 December 2025 the simple handling technique (annex VI.3-2, A cases only) may also be done by undertakings on the art. VI.4-23 list, and by employers working only in their own undertaking that meet the section 2 conditions and notify the HUA directorate; record that the relation of this route to the art. 6bis 'significant amounts' scope is not settled by the text and is for the company's adviser. Also record VI.4-2, second sentence: an employer recognised only for work in its own undertaking may not carry out such work for third parties.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "New exception (evidence e3-e6) as for the first paragraph: simple-handling removal (Code arts. VI.3-50, second paragraph, VI.3-54, VI.4-20, second paragraph, in force 22 December 2025) may be done without recognition by listed undertakings or by notifying own-undertaking employers, which may not work for third parties; the link to the art. 6bis scope is recorded as an unsettled reading. New condition (evidence e7): Code art. VI.4-2, second sentence, an employer recognised only for its own undertaking may not do this work for third parties.",
+          "resolutionEvidence": [
+            "p-16f8037e5e50330c83281713",
+            "p-775d59d5ebdc98a4f22612b5",
+            "p-72e97cdb7fbaa679f6b0c058",
+            "p-4f0a5af4af88f5c5d4aff43c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Code art. VI.4-2, second paragraph (KB 2025-12-19/29, art. 41, in force 22-12-2025, archived wellbeing-at-work-code-2017) adds that employers recognised solely for demolition or removal work in their own undertaking may not carry out such work for third parties. The record cites art. VI.4-2 only for the recognition requirement; for a construction company working at clients' premises this restriction on the scope of a recognition matters.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations: 'Code art. VI.4-2, second paragraph: employers recognised only for such work in their own undertaking may not carry it out for third parties (KB 19 December 2025, in force 22 December 2025).'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added as a condition with evidence e7 (Code art. VI.4-2, second sentence, KB 19 December 2025, art. 41, in force 22 December 2025).",
+          "resolutionEvidence": ["p-4f0a5af4af88f5c5d4aff43c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab1e924d89b64a881e5081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0a5af4af88f5c5d4aff43c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the simple-handling exception with the art. 6bis link marked as an unsettled reading, and the own-undertaking recognition restriction of Code art. VI.4-2; limitation line added; review null."
+    }
+  ]
+}

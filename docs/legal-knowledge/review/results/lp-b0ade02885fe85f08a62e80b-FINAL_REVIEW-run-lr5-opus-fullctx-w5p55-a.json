@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b0ade02885fe85f08a62e80b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p55-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4fa7e800d88518a050a3980656499f58d63c5176",
+  "startedAt": "2026-12-12T00:17:10Z",
+  "completedAt": "2026-12-12T00:19:33Z",
+  "assigned": [
+    "lk-c26bff5b-7b49-4d24-9548-fb84f698308f",
+    "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+    "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+    "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+    "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+    "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+    "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c26bff5b-7b49-4d24-9548-fb84f698308f",
+      "inputSha256": "d727988b59bbe010ea430ce7afa6b19bd68309b5bb4e155e135cfbf89630f9f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text says the rule covers an employer that 'provides board and lodging to a worker working far from home', and the action then excludes 'these benefits and amounts' from wage. Para. 2, 5deg covers only benefits in the form of tools or work clothing, and 6deg covers only amounts the employer pays to discharge its obligation to supply tools or clothing or to provide board and lodging. Board and lodging supplied in kind is not listed in 5deg or 6deg. Art. 20, para. 2, 1deg (p-140429cdeb48216b26b267fa) values board and lodging in kind at flat amounts as a benefit in kind. The title and the condition are correct; only the actor wording widens the exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: 'Employer that provides tools or work clothing in kind, or pays the worker amounts to discharge its obligation to supply tools or work clothing or to provide board and lodging when the worker works far from home.' Add to limitations: board and lodging provided in kind is not covered by 5deg or 6deg; art. 20, para. 2, 1deg values it as a benefit in kind; whether it is wage in a given case was not analysed.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d727988b59bbe010ea430ce7afa6b19bd68309b5bb4e155e135cfbf89630f9f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19, para. 2, 5deg and 6deg of the RSZ royal decree applies to every employer under the employee social security scheme, including Belgian construction employers whose site workers receive tools, work clothing or away-from-home board and lodging allowances.",
+        "blind": true
+      },
+      "notes": "Quotes verified in the archived Justel text. In the full art. 19 and the articles that refer to it (19bis, 21, 30, 35bis), no derogation, transitional rule or substitution clause narrows 5deg or 6deg. Only open point: the MINOR actor wording on board and lodging in kind."
+    },
+    {
+      "propositionId": "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+      "inputSha256": "887d354d7122d7b84fa463f9fa0f2fe33a179e64b3cc02592e1552e42ba07ca9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56327097837bd227fe17f9d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "887d354d7122d7b84fa463f9fa0f2fe33a179e64b3cc02592e1552e42ba07ca9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction manual workers (PC 124) get their holiday pay from a special holiday fund, so their employers declare the art. 19, para. 1, second sub-paragraph flat 8% with the quarterly wage.",
+        "blind": true
+      },
+      "notes": "Para. 1, first two sub-paragraphs, and art. 21, third paragraph, verified. The white-collar, non-compete and supplementary double holiday pay sub-paragraphs are correctly put out of scope. The amending decrees of 1973 and 1975 are not archived; the record states their effective dates as not shown. Art. 30 and art. 33 add no derogation for private-sector manual workers."
+    },
+    {
+      "propositionId": "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+      "inputSha256": "896275a2e198c6f57ddd1497b374ec2db33b66f62ba45cd384ad25c934bb99de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b3d2990cf0800dbe7b6f71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24bfc322aa12f17f5075c825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa0dc80aa82c0bd75bc3888c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-390c85ab44cfae2b887dd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba72f00b8fe57a147ab554b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ba1728f2a5eda621a63fb89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd8aad6fcd5f27157c0497b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa3e03fc7828621cdb9f92b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72626e88560c1320dd710dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078bc36012699945ab3a048e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c41ec594c56cff3fc5e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1edbaaf037d1fddbc033c6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-784379ba8348ceafc2de85bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d3e96dc609065281927e5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba66c865b45a030a31288ab4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb9b22483b791b64c14a430",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "896275a2e198c6f57ddd1497b374ec2db33b66f62ba45cd384ad25c934bb99de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19quater applies to every private employer that grants eco-cheques, including construction employers (for example PC 200 white-collar staff), although the PC 124 sector eco-cheque ended in 2026.",
+        "blind": true
+      },
+      "notes": "Art. 19quater (paras. 1 and 2, conditions 1deg to 10deg, footnotes 1 to 11) verified against the archive. Also verified: the binding decree of CAO 98 and the 98/12 decree (in force 1 June 2026; list replaced). The conditions are correctly stated as cumulative. The substitution rule and its meal-voucher counter-exception are correct. FOD WASO guidance is described as guidance and agrees with the decree."
+    },
+    {
+      "propositionId": "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+      "inputSha256": "ef7627289d05333039e73c1067e6e61be9d40a3df6e7fcc49c5b0dca0dfc3168",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b82033424c8310bedcc9efd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feac0d03323e0caa0d8c9ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46dd4b219708563ffe8f0b0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6bd5e408c81ee62e8c45c35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ef7627289d05333039e73c1067e6e61be9d40a3df6e7fcc49c5b0dca0dfc3168",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 36 applies whenever a third party, such as a construction sector fund, pays part of the wage of a worker of a Belgian employer under the RSZ scheme.",
+        "blind": true
+      },
+      "notes": "Art. 36, paras. 1 and 2, verified, including the tips, service-charge and diamond-industry exclusion and the separate ceiling. Art. 1bis of the 1969 Act is read in its archived wording (in force from 1 January 2024), and the record says so. Art. 36 para. 2 dates from 2014, when an earlier art. 1bis wording was in force; that earlier wording is not archived, and the record limits itself to the archived wording. The art. 36 provisions in other instruments are only mechanical matches and do not derogate."
+    },
+    {
+      "propositionId": "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+      "inputSha256": "3a036ffa039d0a9dfe8afcb8f7aab9d16b0b2912e150f5f85ecb96b62ac13061",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 28 refers to 'de leerlingen bedoeld bij artikel 4'. Art. 4 names apprentices as a category; the age clause sets how long the Act's limited application lasts, not which apprentices art. 28 covers. The action ('For the contributions due under that limited application') and the title's relative clause frame art. 28 as limited to the period before 31 December of the year the apprentice turns 18. Yet the conditions correctly say that its application after that date is not stated (unknown). Construction apprentices are often over 18, so the action should not imply a narrower scope than the condition admits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e6"],
+          "proposedCorrection": "Action: 'Calculates contributions for apprentices on a daily wage at least equal to the art. 20 flat-rate benefits in kind, increased by 20% for a five-day week, for lesson days and art. 24 working days.' Keep the art. 4 limitation as a separate condition. Keep the statement that it is unknown whether art. 28 applies after the year the apprentice turns 18, and drop the words that tie the rule to the limited application only.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4eb89013d129337cb6b404b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba18720a9350ae81bfd22f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5f6c1d291586724676f374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d841aa0e232cf1ca917ff7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d55a6c89da9a5d2e403de7b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6185e1d8e3c6196925cadc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c424468e1643dea8a25f1f9d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3a036ffa039d0a9dfe8afcb8f7aab9d16b0b2912e150f5f85ecb96b62ac13061",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers take on alternating-training apprentices ('leerlingen' under art. 1bis), so the art. 28 minimum daily contribution base is relevant to them.",
+        "blind": true
+      },
+      "notes": "Arts. 1bis, 4, 20 and 28 verified. Art. 1bis excludes the 'leerovereenkomst bedoeld in artikel 3, 6deg'; art. 3, 6deg of this decree is repealed in the archived text, so that exclusion's current target is unclear. This does not change the record. The transitional art. 3 of the royal decree of 29 June 2014 is not archived, and the record says so."
+    },
+    {
+      "propositionId": "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+      "inputSha256": "9cbb327c4b71e1474a1d2eb62f01ffd2e9d4ffe19438728e7dcaf158bcb20643",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-72248895191518327206ee67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c2bea17a663b6ab564b6d45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11574d2149afa86f0c4430f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ec5903e267bdeccab0c18c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-698cba040adab6341618b842",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9cbb327c4b71e1474a1d2eb62f01ffd2e9d4ffe19438728e7dcaf158bcb20643",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sites use agency workers, student workers and subcontracted goods carriers; art. 3, 3deg, 5deg and 8deg and art. 17bis determine whether these persons fall under employee social security.",
+        "blind": true
+      },
+      "notes": "Art. 3, 3deg, 4deg, 5deg and 8deg and art. 17bis, paras. 1 and 3 (650 hours from 1 January 2025), verified. Art. 2 confirms the full extension. The record discloses that the para. 2 combination with art. 17 and the student solidarity contribution were not analysed. Art. 17ter (seasonal agriculture) is not relevant to construction."
+    },
+    {
+      "propositionId": "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c",
+      "inputSha256": "a967ebc297eaa7bce33c4cb75eb5f5bb712694142db784ab55348c3a62795043",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a967ebc297eaa7bce33c4cb75eb5f5bb712694142db784ab55348c3a62795043",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers that give Christmas, retirement, distinction or marriage gifts fall under art. 19, para. 2, 14deg like any RSZ employer.",
+        "blind": true
+      },
+      "notes": "14deg a) to d) and the gift-cheque conditions verified; amounts follow footnote 9 (in force 1 January 2017). Allowed forms per occasion and the cap-as-condition reading match the wording. Art. 19 has no substitution clause for 14deg, and the referring articles hold no derogation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

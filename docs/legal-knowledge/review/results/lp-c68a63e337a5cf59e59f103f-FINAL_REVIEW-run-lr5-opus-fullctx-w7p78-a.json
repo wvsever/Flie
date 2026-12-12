@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c68a63e337a5cf59e59f103f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p78-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:15:38Z",
+  "completedAt": "2026-12-12T01:19:11Z",
+  "assigned": [
+    "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+    "lk-309c8e54-e915-4a12-980f-9b952e00bf34",
+    "lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d",
+    "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+    "lk-55ed41b9-a90e-404b-9378-1ea1d08558bc",
+    "lk-576853eb-7578-416a-82ce-6e3451c8f949",
+    "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+    "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
+    "lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f",
+    "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+      "inputSha256": "0036950bc10ae47d50a9ded5f24e555549398121ca4384bf53c83d55323bcfa4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The default reading states without qualification that an employer is a debtor 'and subject to withholding' if it owes RSZ more than EUR 2,500. Art. 12, § 3, second paragraph, of the same Act (archived current text, passage p-62f5b1b07e136da829f175aa; in force since 1 January 2017 for the 'noch dwangbevel' wording) provides that, for the RSZ databases that tell a principal or contractor whether it must withhold (art. 12, § 2) and that have evidential force for art. 30bis, §§ 3 and 4, debts for which the debtor obtained a payment plan from RSZ or a subsistence-security fund without judicial procedure or enforcement order, or by a final court decision, and proves the terms are strictly respected, are not taken into account to determine whether debts exist. A contractor owing more than EUR 2,500 under a respected plan is therefore not a debtor for withholding; read as written, the record would lead a company to withhold 35% where none is due.",
+          "proposedCorrection": "Add an exception: debts covered by a payment plan obtained from RSZ or a subsistence-security fund without judicial procedure or enforcement order, or by a final court decision, whose terms the debtor proves are strictly respected, are not taken into account to determine whether debts exist (art. 12, § 3, second paragraph, Act of 27 June 1969; cite p-62f5b1b07e136da829f175aa). Qualify the 'more than EUR 2,500' factor accordingly, and link the record that holds this exception, if any."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50b3ddc74eb1764916032b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ee4bffe381d021be804e4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1110af1bbcfa3b670675303f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15102e6e1a637ccfb9a85a4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0036950bc10ae47d50a9ded5f24e555549398121ca4384bf53c83d55323bcfa4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that pays contractors for art. 30bis works must know when a counterparty counts as an RSZ debtor for invoice withholding.",
+        "blind": true
+      },
+      "notes": "Guidance-versus-Act handling (and/or listing; PC 124 provisions test replacing the EUR 2,500 test) is correct and verified against art. 30bis, § 3/1 (in force 1 April 2019). The default reading omits the payment-plan exclusion of art. 12, § 3, second paragraph, of the same Act."
+    },
+    {
+      "propositionId": "lk-309c8e54-e915-4a12-980f-9b952e00bf34",
+      "inputSha256": "d83abb6e999391d8fb5bfb54b215df9777d11ab2c1a2e23a5f8e57b2b642f8a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b2cc2930a5bc682b64a5828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81c700faff01c9b309822f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b93fb53b5a53c168e799bf4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9f78a1be2ed37592eeb856",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decrees designating art. 30ter activities after 27 December 2007 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d83abb6e999391d8fb5bfb54b215df9777d11ab2c1a2e23a5f8e57b2b642f8a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only when it engages a contractor for activities designated under art. 30ter (security/surveillance services or the listed meat-sector stages), which the record states.",
+        "blind": true
+      },
+      "notes": "Verified § 1, § 2, § 3, § 3/1, § 4 fourth and fifth paragraphs, § 5 third paragraph and § 10 of the current art. 30ter; footnotes show no future-law version of art. 30ter. Scope note on the royal decree of 27 December 2007 is consistent."
+    },
+    {
+      "propositionId": "lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d",
+      "inputSha256": "232be8ccde2c5c479abaa243c4347a8dfc1bb7c7b11b9d473fbcfcb61700e265",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ff24808159ae86777dbf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "232be8ccde2c5c479abaa243c4347a8dfc1bb7c7b11b9d473fbcfcb61700e265",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction works under art. 30bis, § 1, 1°, a) are the core activity of a Belgian construction company that engages contractors or subcontractors.",
+        "blind": true
+      },
+      "notes": "Verified § 3 first, second, fourth, ninth, tenth and eleventh paragraphs, § 4 fourth and fifth paragraphs and § 10 against the current and future-law text. The future-law changes (§ 7/1 from 1 January 2027; § 9 cleaning, date undetermined) do not affect § 3. The debtor definition is delegated to lk-779d3696, where the payment-plan exclusion is raised."
+    },
+    {
+      "propositionId": "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+      "inputSha256": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The record states itself to be 'the binding reference for the test' of who is not a debtor, but omits art. 12, § 3, second paragraph, of the same Act (passage p-62f5b1b07e136da829f175aa): for the RSZ databases that decide whether withholding is required and that have evidential force for art. 30bis, §§ 3 and 4, debts under a payment plan obtained without judicial procedure or enforcement order, or by final court decision, whose terms are proven to be strictly respected, are not taken into account. An employer owing more than EUR 2,500 (or a PC 124 employer with unpaid provisions, or a fund debt above EUR 70) whose debts are all under such a plan is not a debtor. Applying the record's test alone would classify it as a debtor and lead to withholding and liability assessments that the Act does not require.",
+          "proposedCorrection": "Add an exception citing art. 12, § 3, second paragraph (p-62f5b1b07e136da829f175aa): debts covered by a payment plan with RSZ or a subsistence-security fund obtained without judicial procedure or enforcement order, or by a final court decision, are not taken into account when the debtor proves the terms are strictly respected. State that the § 3/1 amounts are measured after this exclusion, and add a DEPENDS_ON or EXCEPTION_TO edge to the record holding it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The § 3/1 test, including the PC 124 provisions derogation and the EUR 70 fund limit, applies directly to construction employers and their contractors.",
+        "blind": true
+      },
+      "notes": "Quotes, thresholds, PC 124 derogation ('in afwijking van het streepje dat voorafgaat'), fund test and the 1 April 2019 effective date verified. The record presents itself as the binding reference for the debtor test but omits the art. 12, § 3 payment-plan exclusion."
+    },
+    {
+      "propositionId": "lk-55ed41b9-a90e-404b-9378-1ea1d08558bc",
+      "inputSha256": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "explanation": "Exceptions is empty, but art. 40, § 1, last paragraph, provides that RSZ's grant of payment terms suspends issuing an enforcement order and judicial recovery, as long as the terms granted are strictly respected. It qualifies when RSZ may proceed by enforcement order.",
+          "proposedCorrection": "Add an exception: the grant of payment terms by RSZ suspends the issuing of an enforcement order and judicial recovery for as long as the terms are strictly respected (art. 40, § 1, last paragraph; p-87941414d92e87c6b83f357d)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c816e6e03bfd0cbc77e6285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87941414d92e87c6b83f357d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab360744cde6dabfbacd7038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924ca065a71c2eff464a7f86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers and principals or contractors liable for art. 30bis sums are RSZ debtors to whom this recovery procedure applies.",
+        "blind": true
+      },
+      "notes": "Verified art. 40, §§ 1, 2, 4, 5 and 8 in the current text (2019 amendment in force 17 June 2019) and the Constitutional Court note on judgment 49/2019. Art. 40bis (out of force, date undetermined) correctly not relied on."
+    },
+    {
+      "propositionId": "lk-576853eb-7578-416a-82ce-6e3451c8f949",
+      "inputSha256": "c1a607b1b6bdd7dde5074098443b3ff3c461ca9559d6a4450710abe751039982",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "explanation": "Exceptions is empty, but § 10 excludes the whole article for a natural-person principal having the works done exclusively for private purposes, so such a principal is not the last link of the cascade. The record names 'the principal' without that limit.",
+          "proposedCorrection": "Add the § 10 exclusion (p-424476065e5497d5fae724d0) as an exception for the principal at the end of the cascade."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c1a607b1b6bdd7dde5074098443b3ff3c461ca9559d6a4450710abe751039982",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company acting as contractor or principal in a chain of art. 30bis works is within the cascade of § 3/2.",
+        "blind": true
+      },
+      "notes": "Verified § 3/2 (inserted 2012, principal added 2015, renumbered 2019) in current and future-law text; order of recourse and 30-day registered notice match."
+    },
+    {
+      "propositionId": "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+      "inputSha256": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "explanation": "The limitation says the future-law version 'keeps this paragraph and adds that RSZ is the controller of the databases'. The archived future-law text (p-c17d9b1881032ca4403351b9, footnote (3): Act of 15 May 2024, art. 202, in force 1 January 2027; art. 204 of that Act: chapter 12 in force at the latest 1 January 2027) also inserts art. 12, § 4: the databases may only be consulted by persons who may be held jointly liable under the Act, for the stated purpose relating to a contract concluded or contemplated; each consulting undertaking is controller of its own processing and must be able to justify each consultation under data-protection law; use is subject to the databases' usage policy; consultations are logged under a login and the connection data kept for five years; and a natural person having works done exclusively for private purposes may not consult them. From 1 January 2027, three weeks after this review, a company relying on the record would not know that consultation is restricted, must be justified and is logged.",
+          "proposedCorrection": "Replace the limitation with: from the date set by royal decree and at the latest 1 January 2027 (Act of 15 May 2024, arts. 202 and 204), art. 12, § 2 names RSZ as controller of the databases and a new § 4 limits consultation to persons who may be held jointly liable, for a contract concluded or contemplated; makes each consulting undertaking controller of its consultation and requires it to justify each consultation under data-protection law; subjects use to the usage policy; logs consultations under a login with five-year retention; and bars consultation by a private-purpose natural person. Cite p-c17d9b1881032ca4403351b9 and p-2d116f1cb6561a70e0193a9f, or split § 4 into its own record linked here."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "explanation": "e3 quotes art. 12, § 3, third paragraph, but the record leaves out the same paragraph's rule that debts under a respected payment plan are not taken into account in the databases (§ 3, second paragraph), which decides what the database shows.",
+          "proposedCorrection": "Add a condition or a link to the record holding the art. 12, § 3, second paragraph payment-plan exclusion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that engage contractors for art. 30bis works consult these RSZ databases to decide on invoice withholding.",
+        "blind": true
+      },
+      "notes": "Current art. 12, § 2 verified. The description of the future-law version is incomplete: art. 202 of the Act of 15 May 2024 (chapter 12, in force by royal decree and at the latest 1 January 2027, art. 204) also inserts § 4 restricting and conditioning consultation."
+    },
+    {
+      "propositionId": "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
+      "inputSha256": "7bc367b035e590fc7d0742a878624d5cf2fab087f063305c5ca69172caecf207",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree setting the entry into force of chapter 12 of the Act of 15 May 2024 (none archived)",
+        "royal decree of 22 January 2010, art. 4/2 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "7bc367b035e590fc7d0742a878624d5cf2fab087f063305c5ca69172caecf207",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company only if it also carries out or subcontracts removal activities, as the record states; construction works stay under art. 30bis.",
+        "blind": true
+      },
+      "notes": "Verified art. 30quinquies, § 1, 1° (removals per art. 4/2 of the royal decree of 22 January 2010), § 9 and § 10 in the future-law text, footnote (1) (Act of 15 May 2024, art. 201, in force 1 January 2027) and art. 204 of that Act."
+    },
+    {
+      "propositionId": "lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f",
+      "inputSha256": "2a4275e958b2a0d9c495c15e4b87b50f084801c740b6178dee1247685f434f98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2a4275e958b2a0d9c495c15e4b87b50f084801c740b6178dee1247685f434f98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies paying contractors or subcontractors for art. 30bis works are the parties obliged to withhold under § 4.",
+        "blind": true
+      },
+      "notes": "Verified § 4 first to fifth paragraphs, the posted-worker exception and § 10 in current and future-law text; 35% excl. VAT and the cap at the debts match. Who has social debts is left to the debtor records (see the payment-plan finding on lk-779d3696 and lk-498e3469)."
+    },
+    {
+      "propositionId": "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+      "inputSha256": "71f95c7c9aff62dd309182a1fb7d2210af63547211819603fac9cf3921e0c127",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e13"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The definition of who counts as a social debtor lists only the § 3/1 carve-outs. Art. 12, § 3, second paragraph, of the same Act (p-62f5b1b07e136da829f175aa) excludes from the determination whether debts exist, for the databases with evidential force for art. 30bis, §§ 3 and 4, debts under a payment plan with RSZ or a subsistence-security fund obtained without judicial procedure or enforcement order, or by final court decision, whose terms are proven to be strictly respected. Without it, an employer with a respected plan would be classified as a debtor, which changes both the withholding duty and the joint-liability exposure that lk-30c9c4b6 makes depend on this record.",
+          "proposedCorrection": "Add an exception citing art. 12, § 3, second paragraph (p-62f5b1b07e136da829f175aa): debts under a payment plan with RSZ or a subsistence-security fund, obtained without judicial procedure or enforcement order or by final court decision, are not taken into account when the debtor proves the terms are strictly respected."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "rootCause": "STALE_NOTE",
+          "explanation": "The limitation says 'the same thresholds are set by art. 26 of the royal decree of 27 December 2007'. In the archived consolidation of that decree (royal-decree-2007-12-27, updated to 12 February 2026), art. 26, §§ 1, 2 and 2/1 are repealed by the Act of 21 December 2018, art. 47, with effect from 1 April 2019; only § 3 (the list of own social debts) remains. The thresholds now sit only in art. 30bis, § 3/1 of the Act.",
+          "proposedCorrection": "Say that art. 26, §§ 1 to 2/1 of the royal decree of 27 December 2007 were repealed with effect from 1 April 2019 and that the thresholds now sit in art. 30bis, § 3/1; art. 26, § 3 still lists the components of own social debts."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71f95c7c9aff62dd309182a1fb7d2210af63547211819603fac9cf3921e0c127",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines who counts as an RSZ or fund debtor for art. 30bis, which governs joint liability and withholding for a construction company's contractors.",
+        "blind": true
+      },
+      "notes": "§ 3 fifth to eighth paragraphs and § 3/1 are quoted and read correctly, including 'niet meer dan' boundaries. As the debtor definition relied on by lk-30c9c4b6, it omits the art. 12, § 3 payment-plan exclusion; one limitation relies on a repealed royal decree provision."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

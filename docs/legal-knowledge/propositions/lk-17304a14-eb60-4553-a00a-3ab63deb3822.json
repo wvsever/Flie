@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-17304a14-eb60-4553-a00a-3ab63deb3822",
   "kind": "financial",
-  "title": "Annual holidays laws art. 18, para. 1: holiday pay (except for white-collar workers) is financed by employer social security contributions; the fund also receives interest and other income after deduction of the management costs of the RJV and special holiday funds",
+  "title": "Annual holidays laws art. 18, para. 1: holiday pay (except for white-collar workers, including flexi-job workers deemed white-collar by art. 2ter, and seafaring officers) is financed by employer social security contributions; the fund also receives interest and other income after deduction of the management costs of the RJV and special holiday funds",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
   "evidence": [
@@ -35,11 +35,41 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "is de financiering van het vakantiegeld met betrekking tot de gelijkgestelde inactiviteitsdagen ten laste van de werkgever bij wie de belanghebbende werkzaam is op het tijdstip van de gebeurtenis welke de inactiviteit ten gevolge heeft."
+    },
+    {
+      "id": "e4",
+      "sourceId": "annual-holidays-laws-1971",
+      "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8",
+      "passageId": "p-f1fa640e9528b2542b5f049e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van deze wet wordt de flexi-jobwerknemer als bedoeld in artikel 3"
+    },
+    {
+      "id": "e5",
+      "sourceId": "annual-holidays-laws-1971",
+      "sourceSha256": "16d8c6ac45f740b82f15429242d5fd4d09de9db794723da6edd24301e2b3ecd8",
+      "passageId": "p-f1fa640e9528b2542b5f049e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van de wet van 16 november 2015 houdende diverse bepalingen inzake sociale zaken beschouwd als hoofdarbeider"
+    },
+    {
+      "id": "e6",
+      "sourceId": "flexi-job-act-2015-11-16",
+      "sourceSha256": "d8f45c9008f0d9de5d3d916ed3467c5236636e0a961f7e56be6f2f7de305a9d5",
+      "passageId": "p-f8eae5c28d960c8654cbb1c3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en dient samen met het flexiloon te worden uitbetaald aan de werknemer."
     }
   ],
   "actor": {
-    "text": "Employers of workers other than white-collar workers (hoofdarbeiders) and seafaring officers, e.g. employers of manual (blue-collar) workers.",
-    "evidenceIds": ["e1"]
+    "text": "Employers of workers other than white-collar workers (hoofdarbeiders) and seafaring officers, e.g. employers of manual (blue-collar) workers employed other than under a flexi-job contract; a flexi-job worker is deemed a hoofdarbeider for these laws (art. 2ter) and falls outside this financing whatever the work done.",
+    "evidenceIds": ["e1", "e4", "e5"]
   },
   "action": {
     "text": "Holiday pay is financed by employer contributions within the social security system; the fund is also fed by interest and other income after deduction of management costs of the National Annual Holiday Office (RJV) and the special holiday funds.",
@@ -50,6 +80,10 @@
     {
       "text": "Not for white-collar workers (hoofdarbeiders, other than artists covered by the workers' scheme) and seafaring officers; for them art. 21 places the cost of assimilated days on the employer (separate proposition).",
       "evidenceIds": ["e1", "e3"]
+    },
+    {
+      "text": "Flexi-job workers within art. 3, 3°, of the Act of 16 November 2015 are deemed hoofdarbeiders for these laws (art. 2ter, inserted by the Act of 16 November 2015, in force 1 December 2015), so the art. 18 § 1 financing by employer contributions does not cover them, including manual flexi-job workers. Their flexi-holiday pay is paid together with the flexi-wage (art. 5 § 3 of that Act: 7.67% of the flexi-wage; no separate proposition records that rule yet).",
+      "evidenceIds": ["e4", "e5", "e6"]
     }
   ],
   "timing": [],
@@ -57,9 +91,12 @@
   "limitations": [
     "Justel consolidated Dutch text of the coordinated laws of 28 June 1971 as archived (text updated to 26 February 2026). Current consolidated version, later amendments, effective dates of each insertion and the authentic Belgian Official Gazette publication were not verified.",
     "Research proposition only, not legal advice; empty arrays do not establish absence of conditions or exceptions. No executable rule.",
-    "Read with art. 12 (archived, passage p-d73ac4397e4e0c80ead390c0: 'wordt het vakantiegeld uitgekeerd door de Rijksdienst voor jaarlijkse vakantie of door de bijzondere vakantiefondsen'): for manual workers holiday pay is paid by the RJV or by the special holiday funds, not by the employer. For construction blue-collar workers the special fund is understood to be the construction holiday fund; its identity and organic decree were not verified in this archive. Flie's payroll export therefore should not compute blue-collar holiday pay as an employer payment; that is a product inference.",
+    "Read with art. 12 (archived, passage p-d73ac4397e4e0c80ead390c0: 'wordt het vakantiegeld uitgekeerd door de Rijksdienst voor jaarlijkse vakantie of door de bijzondere vakantiefondsen'): for manual workers holiday pay is paid by the RJV or by the special holiday funds, not by the employer. For construction blue-collar workers the special fund is understood to be the construction holiday fund; its identity and organic decree were not verified in this archive. Flie's payroll export therefore should not compute blue-collar holiday pay as an employer payment, except for flexi-job workers, who count as hoofdarbeiders (art. 2ter, e4-e5) and receive flexi-holiday pay with the flexi-wage (e6); that is a product inference.",
     "Art. 18 §§ 2 to 4 (same passage p-3d97215a073559b56563ca16) also feed the fund: a contribution of the RVA or the Ministry of Social Affairs for certain workers in activation schemes (§ 2), an RVA contribution for assimilated days under art. 51 of the Act of 3 July 1978, set at 10% of the unemployment benefits paid to workers whose contract was suspended under arts. 49, 50 or 51 of that Act, as amended by the Act of 11 February 2026 in force on 1 January 2026 (§ 3; 'Deze bijdrage bedraagt 10 %', footnote '(3)<W 2026-02-11/05, art. 2, 036; Inwerkingtreding : 01-01-2026>'), and an allocation from the Global Management of social security (§ 4). This proposition covers § 1 only.",
-    "LR5 improvement 2026-12-11: art. 21 is now cited from the archived text (e3, passage p-d156190044495989f6b7546f) for the exception, and art. 12 is quoted from the archived text in the limitation instead of 'Flie's legal-sources notes'; the title no longer says the fund is 'managed by' the RJV and special holiday funds, since art. 18 § 1 only deducts their management costs; a limitation names art. 18 §§ 2 to 4 with the 10% rate in force on 1 January 2026. Other claims unchanged."
+    "LR5 improvement 2026-12-11: art. 21 is now cited from the archived text (e3, passage p-d156190044495989f6b7546f) for the exception, and art. 12 is quoted from the archived text in the limitation instead of 'Flie's legal-sources notes'; the title no longer says the fund is 'managed by' the RJV and special holiday funds, since art. 18 § 1 only deducts their management costs; a limitation names art. 18 §§ 2 to 4 with the 10% rate in force on 1 January 2026. Other claims unchanged.",
+    "Flexi-jobs in construction: the Act of 28 June 2026 (flexi-job-amendment-act-2026-06-28, art. 5, in force 1 July 2026) replaced art. 2 of the Act of 16 November 2015 so that flexi-jobs apply to all employers and workers under the Act of 27 June 1969 unless excluded by royal decree on a joint committee's unanimous request. The royal decree of 30 August 2026 (in force 1 July 2026) and its amendment of 29 November 2026 (PC 121 added from 1 January 2027), as archived, do not list PC 124. The PC 124 collective agreement of 15 October 2026 (pc124-cao-2026-10-15-flexi-jobs, replacing that of 16 July 2026, valid 1 July 2026 to 30 June 2027) excludes flexi-job work as a manual worker on temporary or mobile sites (art. 3, first paragraph), with a derogation for pensioners who meet the basic safety training conditions (art. 4), and allows flexi-job contracts for all other activities (art. 3, second paragraph). Whether that agreement has been made generally binding or included in a royal decree was not verified. Example: an ordinary manual worker of a PC 124 company remains within art. 18 § 1; a manual flexi-job worker in the same company's workshop or warehouse does not.",
+    "Art. 23 (passage p-6b3303aa3cb9a6bc43d6b855) lets the King, on a joint committee's proposal and after consulting the National Labour Council, grant some industries derogations from arts. 18 and 22; whether any such derogation covers construction was not checked.",
+    "LR5 improvement 2026-12-11: flexi-job workers added as an exception and removed from the actor, citing art. 2ter (e4-e5) and art. 5 § 3 of the Act of 16 November 2015 (e6); the art. 12 product inference no longer covers flexi-job workers; limitations added on the 2026 flexi-job scope reform and PC 124's partial exclusion, and on art. 23 derogations; title states the flexi-job and seafaring-officer exclusions."
   ],
   "secondOpinions": [
     {

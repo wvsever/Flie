@@ -2,7 +2,7 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-593f2ad11b10cc406edc8a8f`
+Batch identity: `rb-9f44a2e8cbea5056d92aa70f`
 Packages: 10. Research priority: Actionable signals.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
@@ -129,16 +129,18 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-38fbca2c18b9de426f196c14`
 - `p-32df2c1b2328b7b230b4999b`
 
-## rq-3747f596101d361d5ea51e1e0ed12faa
+## rq-61a243a4fc40bdd64f5d59c5803dc21b
 
 - Source: [flemish-materials-decree-2011](../generated/sources/flemish-materials-decree-2011.md)
 - Archived SHA-256: `5775fd240433226087bde89bda8b62f4fdd5151bdc76da873413d966ac084398`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 9
+- Passages: 3; candidate signals: 13
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
 - `p-3a06740228cef90a730b76c8`
+- `p-928e813f5d1ea23c461e195d`
+- `p-da98ba115b317ec9bd1e7e52`
 
 ## rq-1b73237e6e896513b74469a610e040db
 

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-aafab867-67d1-4e92-8ab2-5604599019f0",
+  "kind": "obligation",
+  "title": "To establish that a chemical-agent limit value is exceeded, the official in charge of supervision must use the lower limit of the confidence interval (measurement uncertainty subtracted from the result) (Code annex VI.1-1, part D)",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
+    "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-61ba61891c816dffa450336c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Om een overschrijding van de grenswaarde vast te stellen, dient de met toezicht belaste ambtenaar de onderste grens van het betrouwbaarheidsinterval te gebruiken"
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-61ba61891c816dffa450336c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "meetonzekerheid afgetrokken van het meetresultaat"
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-61ba61891c816dffa450336c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<KB 2026-05-25/09, art. 2, 034; Inwerkingtreding : 13-06-2026>"
+    }
+  ],
+  "actor": {
+    "text": "The official in charge of supervision ('de met toezicht belaste ambtenaar'), not the employer.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Use the lower limit of the confidence interval (the measurement uncertainty subtracted from the measurement result) to establish an exceedance of the limit value.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Only where an exceedance of the limit value is to be established by the supervising official.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "According to the Justel amendment note (an annotation, not rule text), annex VI.1-1 in this wording comes from art. 2 of the royal decree of 25 May 2026, in force 13 June 2026; whether that decree inserted or replaced the annex is not shown.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-1b24a6ee7bf1ffea294c62cee70d27e0. Passage cited: p-61ba61891c816dffa450336c.",
+    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
+    "Addressed to the supervising official; it imposes nothing on the employer. Reading for Flie: a result whose lower confidence limit stays at or below the limit value is not established by this rule as an exceedance, but that does not show compliance (the employer's proof uses the upper limit, a separate record).",
+    "Which officials are 'in charge of supervision' is not defined in the annex and was not researched here.",
+    "LR5 improvement 2026-12-12: split from the compound record lk-4708d252-dc6d-4d32-8617-fff3523b0bef, which a blind final review (run-lr5-opus-w3-finF7-b) found joined part B (choice of measurement method), part D (content of the measurement report) and two confidence-limit rules, one of which binds the supervising official rather than the employer; this record states one of them. The original keeps its text and history.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor of the compound original, from the same archived passage of annex VI.1-1."
+    }
+  ],
+  "review": null
+}

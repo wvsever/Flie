@@ -2,7 +2,7 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-c9cbdae187d4d96c5fedf652`
+Batch identity: `rb-3efb13d666f66418ba436405`
 Packages: 10. Research priority: Article references.
 
 Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
@@ -254,12 +254,12 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-3470887bae744b2439b0c321`
 - `p-f80d129330c5a1eba447b446`
 
-## rq-1062bb479727e753544b0a82cd793dc7
+## rq-452c7ee3e687f4776d25f89edbcc9a1a
 
 - Source: [flemish-soil-decree-2006](../generated/sources/flemish-soil-decree-2006.md)
 - Archived SHA-256: `368b03006cb2fbeda860e3b78fae8199b1587716256e1a19305d8456fa0adecc`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 18; candidate signals: 30
+- Passages: 20; candidate signals: 32
 
 Topic hints: REG-1cc2f949-a294-424f-92f2-1da01744e317.
 
@@ -283,6 +283,8 @@ Exact passage IDs (open the source navigation page or retrieve with legal-index.
 - `p-928c1d1628c8bf46e9063c82`
 - `p-ca7f624b121f73fd40871f82`
 - `p-3af4387b83a224eadc2a5042`
+- `p-74231d1a291b923ff501320b`
+- `p-364588603efbff26f1822dde`
 
 ## rq-01064346174e6814c24d05dccded88da
 
