@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fadf328b40ff8357b53d4b73",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fadf-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "50b3c3080d01dbefc08b21270785773dfc6a181e",
+  "startedAt": "2026-12-12T01:20:47Z",
+  "completedAt": "2026-12-12T01:23:31Z",
+  "assigned": [
+    "lk-7ac6be35-8ce9-4b48-b55b-437c061d9a85",
+    "lk-7ad136b6-121c-47f0-b4af-8f47782e0f1e",
+    "lk-7d0b4ce8-11dc-4634-b29f-2ae203f8b02f",
+    "lk-7d647220-d1c3-4233-95f3-c6326ee716e3",
+    "lk-7d6c8fe9-ad65-469b-b760-423c6e96039b",
+    "lk-7dbfbcd3-2966-49e5-af8b-d33a761fe951",
+    "lk-7debb6c2-cde9-41be-a3a8-231bda61ec7d",
+    "lk-81750199-9440-4454-aa0f-bb7e0f27a305",
+    "lk-81dd7a7e-9c75-4f12-9dc1-6c2a786dcb44",
+    "lk-84a845ab-0bb4-4cf9-b7cc-9412954faf70"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7ac6be35-8ce9-4b48-b55b-437c061d9a85",
+      "inputSha256": "75f33593ba84b948e337b0ae74b814c272973cee34b74ac0f91aca9707137e81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The parenthetical list of art. II.1-20 knowledge areas omits the knowledge of well-being legislation, coordination within the internal service and between internal and external services, measures for serious and imminent danger, and item 5 (prevention-adviser tasks under title 7); it narrows coordination to outside contractors only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Replace the parenthetical with the full art. II.1-20 list or say 'among others' and add item 5 and the legislation knowledge.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title attaches the 40-hour minimum and the certificate to the presumption itself; under arts. II.4-24/II.4-25 they are conditions for the institution's listing, and art. II.4-26 (application to the HUA directorate, commitment to the conditions) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Word the title as: presumption for a basic course at a listed institution; listing requires (among others) a course of at least 40 hours and a certificate of attendance; mention art. II.4-26.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1fb800e8c72f9baac137dbdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a59be2706b22b1a9f4000bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7524f4631431c65873cca95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eeb846ef69585f5ea01f601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e08ee96816cd9481dbf4eb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbbab405b511f40ee7eacd80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cf2aca6728d2519cc6788d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "75f33593ba84b948e337b0ae74b814c272973cee34b74ac0f91aca9707137e81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer whose own prevention adviser (or the employer in group D) must have basic knowledge can rely on this presumption.",
+        "blind": true
+      },
+      "notes": "Faithful to arts. II.4-24/II.4-25; minor wording issues only."
+    },
+    {
+      "propositionId": "lk-7ad136b6-121c-47f0-b4af-8f47782e0f1e",
+      "inputSha256": "a825e139f4917d0292f9255c240630c1bd2926094b6a094df6eb23f2a0135a6a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles independently amendable duties from two articles: (a) art. IV.5-8 have the manufacturer's instructions with a calculation note, or have a strength/stability calculation made; (b) art. IV.5-10 have the competent person draw up an instruction note on use (with its content requirement); (c) hand-over of the calculation note (IV.5-8 fourth paragraph) and (d) of the instruction note (IV.5-10 third paragraph) to a different user employer. Each has its own trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into one record for art. IV.5-8 (instructions, calculation note, fallback calculation, hand-over of the note) and one for art. IV.5-10 (instruction note, its content, hand-over), linking art. IV.5-7 second paragraph for the competent person.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says a 'competent person' makes the fallback calculation; art. IV.5-8 requires 'a person who can show he has the necessary knowledge', not the 'bevoegde persoon' of art. IV.5-7, a defined term (art. I.1-4, 14°) used only for the instruction note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say 'a person able to show the knowledge needed to make the calculation'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. IV.5-13 third paragraph makes a user employer who modifies the assembly, dismantling or alteration of the scaffold subject to the erecting employer's duties; the actor statement should say so.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to actor/limitations that a user employer modifying the scaffold takes on these duties (art. IV.5-13, third paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fa6e7ffbe2af97975b15b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87eb08544fd6f4cef8ca932c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddef1be87e07caf93a9531d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-504b8df9f35876ab7eac7f76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5ca6069ff4bf4ca455861f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a825e139f4917d0292f9255c240630c1bd2926094b6a094df6eb23f2a0135a6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies erect, alter and use scaffolds on sites; Book IV title 5 has no construction-site exclusion.",
+        "blind": true
+      },
+      "notes": "Accurate but compound; split by article."
+    },
+    {
+      "propositionId": "lk-7d0b4ce8-11dc-4634-b29f-2ae203f8b02f",
+      "inputSha256": "7042be5a3d78ae5447b6d78704da8522c9c620dc91698e344347b4523d1b9978",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three articles with separate duties are bundled: art. I.5-3 (set and evaluate first-aid measures with the prevention service after the Committee's advice), art. I.5-4 (basic means, material and kit content on the occupational physician's and Committee's advice, regular checks) and art. I.5-2 § 2 (ensure the § 1 measures can apply to contractors and others). Art. I.5-4 duties are presented as 'conditions' although they are independent obligations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e13"],
+          "proposedCorrection": "Split into records for art. I.5-2 (with § 1 and § 2), art. I.5-3 and art. I.5-4.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title says 'measures must also reach contractors and others' after listing the I.5-3/I.5-4 measures; art. I.5-2 § 2 refers only to the § 1 measures (first aid, alerting and transport, contacts with emergency services), and the record does not state the § 1 duties themselves.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Limit the contractor extension to the art. I.5-2 § 1 measures and state those measures in the art. I.5-2 record.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. I.5-3 § 1 second paragraph requires the employer to take account of the nature of activities, risk analysis results, number of workers and particularly sensitive risk groups; art. I.5-3 § 2 also mentions technological evolution. Not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e12"],
+          "proposedCorrection": "Add these factors to the art. I.5-3 record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'where needed a care room' omits art. I.5-5 § 1: in group A, B or C undertakings the basic means include a care room unless the risk analysis shows it is not necessary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Link art. I.5-5 (group A/B/C default care room) in the art. I.5-4 record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c60cee35a1f30e03402d540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd6530f429564240768df94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d024e38846f954497fdfdead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b1ec21f7e7314ecf4c0d33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7042be5a3d78ae5447b6d78704da8522c9c620dc91698e344347b4523d1b9978",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "First-aid organisation applies to every Belgian employer including construction companies; art. I.5-2 § 2 is directly relevant to multi-contractor sites.",
+        "blind": true
+      },
+      "notes": "Compound; contractor extension misattributed."
+    },
+    {
+      "propositionId": "lk-7d647220-d1c3-4233-95f3-c6326ee716e3",
+      "inputSha256": "552dd65a54b919745634a2f46809b5830907dff8715b19881122d935471a6213",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. III.1-1 (title-wide scope) excludes temporary or mobile construction sites and transport means used outside the undertaking. The record neither cites nor states this exclusion; the title and actor read as general. The limitation's remark about sites rests on a different decree, not on the scope article.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State in title/actor that Book III title 1 applies to workplaces in buildings and grounds of the undertaking and not to temporary or mobile construction sites (art. III.1-1, 2°).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two actors (employer providing facilities; workers obliged to use them under art. III.1-55) and six articles with distinct triggers (changing room, room separation and locking, tap ratio, water/soap choice, washbasins near the post, use duty) are bundled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Split at least the worker duty (art. III.1-55) from the employer duties, and the changing-room (III.1-44/47) from the washbasin (III.1-50 to III.1-52) duties.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. III.1-46 § 1 lets facilities in the employer's dwelling replace the social facilities when no more than five workers use them, with no specific soiling/contamination risk, adjacency, favourable adviser opinion and inspector access; § 2 allows shared facilities for several employers in one building. Art. III.1-49 lets washbasins be placed in toilets with Committee agreement. None is recorded; only the 1-per-5 tap ratio is.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add arts. III.1-46 and III.1-49 as exceptions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The 1-per-5 ratio requires both that the nature of the work and its risks justify it and that the Committee agrees; the text says so but should be kept as an explicit AND in the split record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a1b3ab0f14bc80c377c9fcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5330a608cb942dfdd84474b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74c9e4f51f1a43148c6d38e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-379ea871bfbbda742d30cc9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9ed949bab88deffd214006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd589482bedeace155a5b3ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76dc9af0430a2a16c1d32005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-124d70b933267cd6bef50073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d42ed35cb8e0ed414fa396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00e320c27a70f992bb8e4330",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c678049e5461469ecf2483e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc428d46f5d5b6b68f55d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b4654d1be7d731c6e4b65c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "552dd65a54b919745634a2f46809b5830907dff8715b19881122d935471a6213",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Book III title 1 excludes temporary or mobile construction sites (art. III.1-1), so it reaches a construction company only for its own fixed premises.",
+        "blind": true
+      },
+      "notes": "Scope article and art. III.1-46 exception missing; compound."
+    },
+    {
+      "propositionId": "lk-7d6c8fe9-ad65-469b-b760-423c6e96039b",
+      "inputSha256": "640db0de07291dc16bce522b692b3d818b35068cfe282cd1b66ee571ad14f885",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. VI.3-24 limits art. VI.3-25 (and VI.3-26) to two cases: workers doing the permitted asbestos work of art. VI.3-13 second paragraph, and demolition/removal near a place where the employer's own workers work. The record presents the designation of sampling workstations as general.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Add art. VI.3-24 as the scope condition of the art. VI.3-25 part.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. VI.3-19 (measurement method, sampling duration; applies to all airborne asbestos measurement, by the approved laboratory of art. VI.3-18) and art. VI.3-25 (occupational physician designates workstations and durations after consulting the safety adviser and with Committee agreement; inspector fallback) have different actors, scope and triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Split into a method record (VI.3-19, with VI.3-18 laboratory link) and a designation record (VI.3-24/VI.3-25).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "'bepaalbaarheidsgrens' is a limit of quantification (determinability), not a detection limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write 'limit of quantification of 1,000 fibres/m3'.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. VI.3-25 second and fourth paragraphs (individual sample duration from optimal filter loading under point 7.2 of NBN ISO 14966:2021, or point 4.4 of NBN T96-102 during the transition) are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the filter-loading rule and its transitional variant.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e65a4932c593fd34a3007b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02b0afdd69b184871f300396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcb1b02ce6ba6a63f1aae238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ea2a874770e9a07610d44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbd7061ed63736628af1fedc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd4825aaf65539e0a5f36c5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "640db0de07291dc16bce522b692b3d818b35068cfe282cd1b66ee571ad14f885",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos removal and demolition work is construction work; the measurement method applies to construction employers whose workers may be exposed.",
+        "blind": true
+      },
+      "notes": "Scope art. VI.3-24 missed; compound."
+    },
+    {
+      "propositionId": "lk-7dbfbcd3-2966-49e5-af8b-d33a761fe951",
+      "inputSha256": "f77b7565efde0ee3da8667b627ee058e97467c04d7434e9e61fcaca36a260cbc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Arts. II.3-18 (technical acts, laboratory analyses, extra medical acts and travel costs charged separately) and II.3-19 (rate of EUR 115 per hour or EUR 77.53 per act after the units are used up) bear on 'shortfalls are charged separately' but are not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Link arts. II.3-18 and II.3-19 in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec362a9d4585dd73c37f8ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8906b79cd40dccb2f7fa1b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09b0d6b1ec35ea51d1ebcb82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f77b7565efde0ee3da8667b627ee058e97467c04d7434e9e61fcaca36a260cbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company of group A, B or C with a level I/II internal adviser pays the flat-rate contribution under this regime.",
+        "blind": true
+      },
+      "notes": "Accurate; indexation uncertainty honestly stated (no 'Afdeling' heading in chapter III confirmed)."
+    },
+    {
+      "propositionId": "lk-7debb6c2-cde9-41be-a3a8-231bda61ec7d",
+      "inputSha256": "5cb03f7f36b1d9cb2537044d8df14c3ad497058e00b9f89a0fd58f28bcf525a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75f6dabfc8467678c2641bb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02543eec17c52c624f03a9f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f23c1ae0fc7b1e0e893c3b74",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5cb03f7f36b1d9cb2537044d8df14c3ad497058e00b9f89a0fd58f28bcf525a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers are commonly under compulsory health surveillance and vaccination, so the employer prohibition applies.",
+        "blind": true
+      },
+      "notes": "Single-article prohibition, faithfully stated."
+    },
+    {
+      "propositionId": "lk-81750199-9440-4454-aa0f-bb7e0f27a305",
+      "inputSha256": "2b004335f937f4551ecbc1cb602d93b58c9c902f43101248497b35385f0efc36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "'The information forms part of the policy advice' is a characterisation, not a condition of the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move it to limitations or action.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d5a8b4dc9b7033d2bd39e465",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f30f5914008c00786ad12b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7dd02cb728d53727844e2db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2b004335f937f4551ecbc1cb602d93b58c9c902f43101248497b35385f0efc36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Many small construction employers are group C or D without a level I/II adviser and receive this information from their external service.",
+        "blind": true
+      },
+      "notes": "Faithful to art. II.3-52."
+    },
+    {
+      "propositionId": "lk-81dd7a7e-9c75-4f12-9dc1-6c2a786dcb44",
+      "inputSha256": "0406c7384adfb1a1c32db315d05d94b06f5b303bba587f0497ed4c825daf4c98",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Six articles with distinct triggers are bundled: IV.3-1 (workers carried), IV.3-2 (power-transmission jamming), IV.3-3 (supports), IV.3-4 (roll-over protection with its own exception and restraint rule), IV.3-5 (forklifts) and IV.3-6 (self-propelled equipment, eight items).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e9", "e13"],
+          "proposedCorrection": "Split at least IV.3-4, IV.3-5 and IV.3-6 into separate records; keep IV.3-1 to IV.3-3 together only if justified.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. IV.2-12 makes the title 3 chapter I requirements apply only insofar as the decrees transposing the product directives (machinery rules) do not apply or apply only partly, and annex IV.2-2 point 1 says they apply only where the corresponding hazard exists and need not equal the essential requirements for new equipment. The record states them as unconditional equipment requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add art. IV.2-12 and annex IV.2-2 point 1 as scope conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. IV.3-1 second paragraph (risk of contact with or trapping between wheels or tracks) and art. IV.3-6 b) and h) are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add them in the split records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7586f37d419926793e19420b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffe7d147ee3d03bdcc690d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02ccad9b86a75ce8f9db447",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbf8352c7436b875a79f393b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9172eb1756e2307550c10b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b5e0e63aeb48d914ee31761",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc75fa7d5dc05c62a81cd76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb16a5aee552931c947e086b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0406c7384adfb1a1c32db315d05d94b06f5b303bba587f0497ed4c825daf4c98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies use mobile plant (excavators, dumpers, forklifts) to which these requirements apply.",
+        "blind": true
+      },
+      "notes": "Compound; product-rule and hazard conditions missing."
+    },
+    {
+      "propositionId": "lk-84a845ab-0bb4-4cf9-b7cc-9412954faf70",
+      "inputSha256": "2a63c556f6f4142e4fb96b92d89bf21597f682b5b054512a00e445d5f96fa479",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independent prohibitions in three articles (VI.1-32 white-phosphorus matches; VI.1-33 glue solvents above 1 % by volume carbon disulphide; VI.1-34 beryllium compounds in lamp and tube manufacture) with different objects and triggers are bundled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record per article; the glue rule is the only one likely to matter for construction.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The prohibitions are impersonal; 'every employer' rests on the Code's general scope, not on e1, which names no actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say the actor follows from the Code's scope (employers and their workers) and cite the scope basis.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Boundary: 'meer dan 1 volumeprocent' is exclusive; exactly 1 % is not prohibited. Keep that explicit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c67734b92a2295b1995341e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bc10ead59aab953bb2db727",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc3bc507f3b3517f96362a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79646b20a768223b3f102023",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f1b5c443e8eea0f3617b32a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2a63c556f6f4142e4fb96b92d89bf21597f682b5b054512a00e445d5f96fa479",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The glue-solvent prohibition can apply to a construction employer using adhesives; the others rarely do.",
+        "blind": true
+      },
+      "notes": "Accurate but compound."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27.9,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
