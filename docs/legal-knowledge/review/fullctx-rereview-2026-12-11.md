@@ -2,7 +2,7 @@
 
 [Back to review index](README.md) · [Second spot-check](passed-spot-check-2-2026-12-11.md) · [Legal context bundle (ADR 0059)](../../adr/0059-legal-context-bundle.md)
 
-Status: in progress, one PR per wave. The two spot-checks of already-passed records found that about 3% to 8% of factory-ready P0 records still had a MAJOR error, almost always because another provision of the same or a linked instrument changes the rule. This re-review gives every factory-ready P0 record of the PC 124 and withholding registers that the spot-checks did not cover (738 records in 82 packages of up to 10, grouped by register and primary source) two more blind Opus FINAL_REVIEW sessions. Each reviewer gets the standard bundle plus the full legal context of `scripts/legal-context.py --proposition <id> --budget 40000` for every record, and is told what the spot-checks found. Every MAJOR is corrected by an Opus improver in its own git worktree and re-reviewed by two blind Opus sessions with the same context. Runs are logged with variant `full-context` in [runs/lr5-fullctx-2026-12-11.jsonl](runs/lr5-fullctx-2026-12-11.jsonl).
+Status: complete on 12 December 2026, one PR per wave (seven waves). The two spot-checks of already-passed records found that about 3% to 8% of factory-ready P0 records still had a MAJOR error, almost always because another provision of the same or a linked instrument changes the rule. This re-review gives every factory-ready P0 record of the PC 124 and withholding registers that the spot-checks did not cover (738 records in 82 packages of up to 10, grouped by register and primary source) two more blind Opus FINAL_REVIEW sessions. Each reviewer gets the standard bundle plus the full legal context of `scripts/legal-context.py --proposition <id> --budget 40000` for every record, and is told what the spot-checks found. Every MAJOR is corrected by an Opus improver in its own git worktree and re-reviewed by two blind Opus sessions with the same context. Runs are logged with variant `full-context` in [runs/lr5-fullctx-2026-12-11.jsonl](runs/lr5-fullctx-2026-12-11.jsonl).
 
 ## Results by wave
 
@@ -14,8 +14,9 @@ Status: in progress, one PR per wave. The two spot-checks of already-passed reco
 | 4 | 11 (PC 124 rest days, travel, training and risk-group agreements, 2009–2011 working-conditions agreements, wage scales) | 95 | 4 (4.2%) | 0 | all 4 pass two blind re-reviews; 95 of 95 factory-ready |
 | 5 | 12 (PC 124 worker categories, PC 200 eco-cheques, part-time rules of the 1989 Programme Act, Programme Act 2026, public holidays, social security contributions, social documents, Social Penal Code) | 102 | 9 (8.8%) | 4 (lk-138d7efb, lk-2e2aca63, lk-f7c2908a, lk-62f2468a) | all 9 pass two blind re-reviews, two after a second correction; 102 of 102 factory-ready |
 | 6 | 12 (Temporary Work Act, Wage Protection Act, Work Rules Act, working-time definitions decree, withholding-exemption circulars, Recovery Code) | 104 | 6 (5.8%) | 2 (lk-0b8817b7, lk-84cae946) | all 6 pass two blind re-reviews, one after a second correction; 104 of 104 factory-ready |
+| 7 | 11 (Recovery Code withholding, royal decree of 27 December 2007, RSVZ withholding, RSZ databases, art. 30bis and 30ter, removal-sector rules of the Act of 15 May 2024, Wage Protection Act chain liability) | 97 | 13 (13.4%) | 0 | all 13 pass two blind re-reviews; 97 of 97 factory-ready |
 
-Running total after six waves: 43 of 641 records (6.7%, 95% Wilson interval 5.0% to 8.9%).
+Running total after seven waves (all 738 records): 56 of 738 records (7.6%, 95% Wilson interval 5.9% to 9.7%).
 
 ## Wave 1 defects
 
@@ -97,3 +98,24 @@ Five of the nine miss another provision of the same or a linked instrument, thre
 
 Five of the six miss another provision of the same or a linked instrument, and one treats a binding royal decree as guidance. The trial-period record is the first in this re-review where an improver's correction introduced a new MAJOR error; earlier second rounds fixed incomplete corrections. Only the blind re-reviews caught it.
 
+## Wave 7 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-9de34325 (15% tax withholding, Recovery Code art. 55 §§ 1–3) | EXCEPTIONS | Missed art. 53, first paragraph, 5°: sums under a correctly respected payment plan are not debts for arts. 54 to 59 | Exception added |
+| lk-2e3e088f (factors creating an RSZ social debt) | EXCEPTIONS | Missed art. 12, § 3, second paragraph of the Act of 27 June 1969: debts under a respected payment plan do not count for the withholding databases | Exception added |
+| lk-498e3469 (not a debtor for the employer's own social debts) | EXCEPTIONS | Same art. 12, § 3 payment-plan rule missing from a record that calls itself the binding reference for the test | Exception added |
+| lk-779d3696 (who counts as a social debtor) | EXCEPTIONS | Same art. 12, § 3 payment-plan rule; only the § 3/1 carve-outs were listed | Exception added |
+| lk-5dc70d0b (RSZ withholding databases) | CURRENCY | Described the 2027 version of the paragraph as only naming RSZ as controller; art. 202 of the Act of 15 May 2024 also adds the removal-sector database | Future version stated in full |
+| lk-f838fc1a (royal decree of 27 December 2007, art. 26 § 3) | SCOPE | Presented § 3 as the definition of an employer's own social debts; §§ 1 to 2/1 are repealed and art. 30bis, § 3 of the Act defines the debts | Record limited to the residual list, the Act named as the definition |
+| lk-0509c83b (removals contractor informs the principal, Wage Protection Act art. 35/6/9) | EXCEPTIONS | Empty exceptions; art. 35/6/8, § 7 excludes the whole section for a private natural-person principal | Exception added |
+| lk-11c370e7 (construction joint wage liability, arts. 35/6/1 to 35/6/4) | EXCEPTIONS | Missed art. 35/8: for an illegally staying national of a third country the liability follows its own rules | Exception added |
+| lk-47955aa1 (removals joint wage liability, art. 35/6/8 §§ 3–5) | QUANTITY | Dropped "within the meaning of art. 30quinquies" from the 50% rate; until art. 30quinquies applies, 65% applies | Rate condition quoted, 2027 date and RSZ notice shown |
+| lk-8955aeb9, lk-219f41cb, lk-796e26dc (art. 30quinquies registration, 5% sum, 35% withholding) | CURRENCY | Did not show RSZ's notice of 23 October 2026 announcing a temporary suspension of the removal-sector duties | Notice shown as guidance; 1 January 2027 (art. 204) stays the default; [open question row 69](../../open-questions-details.md#q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d) |
+| lk-61327fd3 (art. 30quinquies § 3, liability up the removals chain) | ACTOR, CURRENCY | Named the principal as liable; the Dutch text of the Act does, the French consolidation does not. Also missed the RSZ notice | Both readings shown, principal's liability *unknown*; open question rows 69 and 70 |
+
+Eight of the thirteen miss another provision of the same or a linked instrument; four of them are the same payment-plan rule. Five concern the removal-sector rules of the Act of 15 May 2024, which start on 1 January 2027 at the latest: four missed RSZ's suspension notice, one the language difference. Both conflicts are now in the open-question register as rows 69 and 70 of Q-e694eb3e. No MAJOR was raised by both reviewers in this wave, and all 13 corrections passed both blind re-reviews in the first round, with five MINOR points left open (royal decree for the § 8 registration not archived; scope of the removals definition; art. 26 § 3 wording).
+
+## Conclusion
+
+The full-context re-review covered all 738 factory-ready PC 124 and withholding P0 records in 82 packages. 56 (7.6%, 95% Wilson interval 5.9% to 9.7%) had at least one MAJOR error that the earlier two-reviewer gate missed, a rate close to the upper end of the two spot-checks' estimate. Most defects are another provision of the same or a linked instrument that changes the rule, which the full-context bundle puts in front of the reviewer. All 56 records were corrected and passed two blind Opus re-reviews.
