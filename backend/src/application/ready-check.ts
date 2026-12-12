@@ -23,7 +23,13 @@ import { addDays } from '../domain/timesheets';
 import type { DossierStore } from './dossier';
 import type { Actor } from './identity-ports';
 import type { PlanningStore } from './planning-ports';
-import type { FirstSiteDay, SafetyStore, SiteRequirements, SiteTemporaryMobile } from './safety';
+import {
+  firstDayPerWorker,
+  type FirstSiteDay,
+  type SafetyStore,
+  type SiteRequirements,
+  type SiteTemporaryMobile,
+} from './safety';
 import { fail, ok, type Result } from './result';
 import type { SitePermitStore } from './site-permits';
 import { today, type SiteDeps } from './sites';
@@ -226,7 +232,7 @@ export async function readyCheckInputs(
       })),
       requirements: requirements.filter((entry) => siteIds.includes(entry.worksiteId)),
       temporaryMobile: answers.filter((entry) => siteIds.includes(entry.worksiteId)),
-      firstSiteDays,
+      firstSiteDays: firstDayPerWorker(firstSiteDays),
     },
   });
 }

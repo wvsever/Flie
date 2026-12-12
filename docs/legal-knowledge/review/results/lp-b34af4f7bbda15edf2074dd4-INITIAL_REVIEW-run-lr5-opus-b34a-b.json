@@ -1,0 +1,680 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b34af4f7bbda15edf2074dd4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-b34a-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b813645996f700da2eb96bb682fcfd258adc4a30",
+  "startedAt": "2026-12-10T23:14:05Z",
+  "completedAt": "2026-12-10T23:18:43Z",
+  "assigned": [
+    "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+    "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+    "lk-4d60d02c-ea56-4d10-9be1-272747582804",
+    "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+    "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+    "lk-947a7889-0c75-4b3d-8346-cc35af856a2b",
+    "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+    "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+    "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+    "lk-f8e1751c-6f67-4cce-9523-082ce148c825"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+      "inputSha256": "e181fb8217a83fac72d22a6a38d5b268e34899bd2dfa98a4df311177a9461a05",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor says 'small construction employer'; FAQ 3 and 4 of circular 2020/C/38 (p-afb838c4f27f3aca14778f9c, p-ce097341ea082053a3bf2941) put no size limit on the employer. 'Small' is not in the source.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Drop 'small': 'Construction employer whose company manager or self-employed owner works in a team alongside an employee.'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e181fb8217a83fac72d22a6a38d5b268e34899bd2dfa98a4df311177a9461a05",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5, para. 5 WIB 92 targets undertakings doing works within art. 20, para. 2, VAT royal decree no. 1, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Quotes match FAQ 3 and 4 verbatim. Consolidated para. 5 (income 2026, p-8e67ee0e9ea68f8ac2f18d59) speaks of 'minstens twee personen' and limits the base to werknemers, consistent with the guidance; the limitations label this as administrative interpretation."
+    },
+    {
+      "propositionId": "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+      "inputSha256": "62b8af6079fe0b88ab8d83972d542a57542270b44e58906a7dad89bbd5bf6778",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The quantities list only the circular amounts for 2018 to 2020. The statutory amount for income 2026 (EUR 17.64, 'geïndexeerd bedrag', income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59) and the notice figure for 2025 (EUR 17.27) appear only in limitations. The year labels keep the listed figures accurate, but a threshold proposition should carry the current amount in its quantities with the statutory passage as evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a quantity 'EUR 17.64 for income 2026 (consolidated art. 275/5, para. 5, FisconetPlus)' with evidence from income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59, and state the income 2027 amount as unknown.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Must pay or grant team employees' reads as an obligation for every team member. The statute makes the wage a condition of the exemption ('in zover deze ondernemingen ... toekennen of betalen'), and FAQ 9 (p-c4bf7784f5dbe85ee5e355b7) says not every member must reach it; the exemption then applies only to those who do (lk-947a7889).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Rephrase as a condition: 'The exemption applies only to team employees to whom the employer pays or grants a gross hourly wage, before personal social security contribution, of at least EUR 13.75 (base amount, indexed)'; link lk-947a7889.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eced12d8a2de3ca2992734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639b638ae2c4040d7b96f04c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce906f3f5101a4ee59ad8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b67d898f4f815b63f2a0f7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4da57482dac34c321a12f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5882015f21569746d2604e0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af18d544520f525f1e235e0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "62b8af6079fe0b88ab8d83972d542a57542270b44e58906a7dad89bbd5bf6778",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The hourly-wage threshold is a condition of the art. 275/5, para. 5 exemption for construction team work.",
+        "blind": true
+      },
+      "notes": "Quotes verified against the circular's reproduction of the 2019 Act art. 5, 7° to 11°, and art. 7. Indexation rule and 10 pct. cap match consolidated para. 5 (income 2026); 13.75 x 132.68 / 103.42 = 17.64."
+    },
+    {
+      "propositionId": "lk-4d60d02c-ea56-4d10-9be1-272747582804",
+      "inputSha256": "d70012a4926b139896600df876a6f94055b7e74f2c9339113bb51ddd9560f38e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exclusion of intellectual study and control work comes from FAQ 6 of circular 2020/C/38 (guidance), not from art. 20, para. 2, VAT royal decree no. 1; the exception text does not say so, only the general limitation does.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Prefix the exception with 'Per circular 2020/C/38 (FAQ 6, guidance):'.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b67d898f4f815b63f2a0f7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 19, para. 2 (not archived)",
+        "WIB 92 art. 400 and administrative commentary 400/5 to 400/26 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d70012a4926b139896600df876a6f94055b7e74f2c9339113bb51ddd9560f38e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definition of works in immovable property decides whether construction site work qualifies for the para. 5 exemption.",
+        "blind": true
+      },
+      "notes": "Description matches the art. 20, para. 2 list in both circulars. The RSZ-declaration condition (Act of 28 March 2022 art. 10, 7°, from 1 April 2022, verified in the archived Justel text) is a separate eligibility condition and is correctly kept in limitations here."
+    },
+    {
+      "propositionId": "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+      "inputSha256": "fec17b3211f4b24802c89e477e2a8e44f59d1765094475e22184fbbf520c980d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action states the per-employee bar of FAQ 15 (guidance) without the statutory rule in force since 1 April 2022: para. 5, last paragraph ('kan niet worden verleend indien een andere in dit artikel bedoelde vrijstelling op dezelfde bezoldiging wordt toegepast'; Act of 28 March 2022 art. 10, 9°, verified; consolidated p-8e67ee0e9ea68f8ac2f18d59), which works per remuneration and covers any other art. 275/5 exemption. The guidance reading is stricter than the statute, so following it does not overclaim, and the limitations explain the difference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add the statutory bar as evidence (income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59, last paragraph of para. 5) and phrase the action: 'The para. 5 exemption cannot be granted where another art. 275/5 exemption is applied to the same remuneration (statute, from 1 April 2022); the administration reads this per employee and per month (circulars 2020/C/38 FAQ 15 and 2021/C/99).'",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb683b4f81c4023ebf6ee731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d30da88df3cd0277dbb441b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fec17b3211f4b24802c89e477e2a8e44f59d1765094475e22184fbbf520c980d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers that also run classic shift work must not combine the two exemptions.",
+        "blind": true
+      },
+      "notes": "Quotes verified. The exception 'combined with all other exemptions' is FAQ 20 and holds for exemptions outside art. 275/5."
+    },
+    {
+      "propositionId": "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+      "inputSha256": "7110b288b6b8592fffb0659be8eccc4f5502f78ba63dd42808d1fed354088b63",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action is framed explicitly as the circulars' description and points to the limitations for the RSZ-declaration condition added from 1 April 2022 (Act of 28 March 2022 art. 10, 7°, verified). The in-force definition in consolidated para. 5 also builds the art. 270 debtor and full-withholding requirements and the hourly-wage indent into the definition. The framing is transparent, but per D-047877e9 the instrument in force should be the default statement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Restate the action on consolidated para. 5, first paragraph (income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59), including the RSZ declaration of art. 30bis works from 1 April 2022, and keep the circulars' version as historical context.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7110b288b6b8592fffb0659be8eccc4f5502f78ba63dd42808d1fed354088b63",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines which construction undertakings count as doing team work for the para. 5 exemption.",
+        "blind": true
+      },
+      "notes": "Same-schedule and all-members conditions are correctly attributed to circular footnotes. The overlap/succession exception matches 2020 FAQ 2 and 2018 FAQ 3."
+    },
+    {
+      "propositionId": "lk-947a7889-0c75-4b3d-8346-cc35af856a2b",
+      "inputSha256": "4a86b1b2e7732d1b12add3f67150bfac3106a0deda0b119a02ba052eacf7c157",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c4da57482dac34c321a12f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8e185b8e10a58ba4ad6e96a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4a86b1b2e7732d1b12add3f67150bfac3106a0deda0b119a02ba052eacf7c157",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Decides which construction team members' pay the exemption can be computed on.",
+        "blind": true
+      },
+      "notes": "FAQ 9 quoted verbatim; the limitation correctly says the statute is silent on whether one member below the threshold disqualifies the team. The current indexed amount is in lk-3efcbd27."
+    },
+    {
+      "propositionId": "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+      "inputSha256": "c466676999dac963ed3f6317a757acda1977dc7bb4594ecb323641025df5e155",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909115e5d634a1c6f3e64552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb6c49377876ce144a0ee430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c466676999dac963ed3f6317a757acda1977dc7bb4594ecb323641025df5e155",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The base determines how much withholding tax a construction employer may retain.",
+        "blind": true
+      },
+      "notes": "Base and exclusions match para. 5 (2018 text and consolidated income 2026). Benefits in kind fall within art. 31, second paragraph, 2°, as the limitations record. The cap at tax actually withheld is guidance until the statutory cap and correction factor from 1 January 2027, as noted."
+    },
+    {
+      "propositionId": "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+      "inputSha256": "323290ca39e9285d0ee805f4ea80c26bc321f265e46143062f6a926726115622",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition states the para. 1 numerator/denominator rule as quoted in circular 2020/C/38 (all paid suspensions in the numerator). Since 10 December 2022 para. 5 has its own norm (Act of 20 November 2022 art. 50, 4°, verified in the archived text; consolidated p-8e67ee0e9ea68f8ac2f18d59): paid suspension hours count in the numerator only 'indien kan worden aangetoond dat de betrokken werknemer, overeenkomstig zijn arbeidsregeling, in ploegverband werken in onroerende staat op locatie zou verrichten', and the denominator is all hours effectively worked plus paid suspended hours. The stated condition is broader than the law in force and can overstate the ratio and so eligibility. The limitations flag the contradiction, but the condition field still presents the older rule without a time limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace the condition with the para. 5 norm in force from 10 December 2022, evidenced by income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59 (and tax-financial-provisions-act-2022-11-20 p-0aa0eaf49c8a3796dbdc04f4): numerator = hours effectively worked in team on location plus paid suspended hours where it can be shown the worker would have done such work; denominator = all hours effectively worked plus paid suspended hours; unpaid suspension is not taken into account. Keep the para. 1 reading as the circulars' position before 10 December 2022.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3283763616e650de594f425d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "323290ca39e9285d0ee805f4ea80c26bc321f265e46143062f6a926726115622",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The monthly one-third norm decides per construction worker whether the exemption applies.",
+        "blind": true
+      },
+      "notes": "Action, quantity and monthly timing are correct and now statutory. The exception (no adding classic shift time) is FAQ 14 guidance and consistent with the para. 5 numerator wording."
+    },
+    {
+      "propositionId": "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+      "inputSha256": "0ef28f1ff6253790fd96e966da82db6c18d9fba13ae3675ef284930ac0c1854f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The conditions list the circulars' four employer conditions as the eligibility conditions without marking them as the guidance-era list. The law in force adds, for remuneration from 1 April 2022, that works falling within art. 30bis of the Act of 27 June 1969 must have been declared to RSZ (Act of 28 March 2022 art. 10, 7° and art. 11, verified in the archived Justel text; consolidated para. 5, first paragraph, second indent, p-8e67ee0e9ea68f8ac2f18d59). This statutory eligibility condition sits only in the limitations, so a reader of the conditions list would miss it. The one-third norm (lk-b6fbd989) is also a condition and could be linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition: 'From 1 April 2022, where the works fall within art. 30bis of the Act of 27 June 1969, they were declared to RSZ under that article', evidenced by income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59 (or labour-charges-reduction-act-2022-03-28 p-8ee59ea2849ecd2a10535bf0); link lk-b6fbd989 for the one-third norm.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "'Debtor of the withholding tax on that premium' follows the 2018 circular; consolidated para. 5 requires the employer to be debtor under art. 270, first paragraph, 1° on the taxable remuneration referred to in its fourth and fifth paragraphs and to withhold it in full.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use the consolidated wording: debtor under art. 270, first paragraph, 1° of the withholding tax on the qualifying taxable remuneration, withheld in full.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ef28f1ff6253790fd96e966da82db6c18d9fba13ae3675ef284930ac0c1854f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Lists the eligibility conditions a construction employer must meet for the para. 5 exemption.",
+        "blind": true
+      },
+      "notes": "Action is correct (partial exemption from paying over). The 2 pct. premium test of para. 1 does not govern the para. 5 deemed premium, as the limitation reasons."
+    },
+    {
+      "propositionId": "lk-f8e1751c-6f67-4cce-9523-082ce148c825",
+      "inputSha256": "886487c1fd1b6dfe20294d44129e9101c710454c0c8f215d8c15771a3ec17e17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e185b8e10a58ba4ad6e96a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58148b924d12bd322ea905a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "886487c1fd1b6dfe20294d44129e9101c710454c0c8f215d8c15771a3ec17e17",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines which construction workers' pay can carry the exemption.",
+        "blind": true
+      },
+      "notes": "FAQ 10 quoted verbatim and labelled as administrative interpretation; the statute does not mention frontier workers, as the limitation states."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

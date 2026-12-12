@@ -2,297 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-68bc7b5b34ef0846323fb463`
+Batch identity: `rb-006d5fb6caaeea8da2eafb38`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-4043f1d79eaf94e463c9f08b1ae79e24
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [vcro-codex](../generated/sources/vcro-codex.md)
-- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
+## rq-ad84176cf815753944a514596e03382c
+
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 27
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3d4bfd58a6a88d3baec319d9`
+- `p-09dcf003cf4c4f2ca463547a`
+- `p-35d7d00b841e32540fbc7cee`
+- `p-850688b6499ec90c92e025a2`
+- `p-8e06961192fb60f1a4d51d60`
+- `p-8f0fc0036479b6a5f3e3934d`
+- `p-650e816b6a5aaa33b02ff89f`
+- `p-8f2886eea34ea5af5fc705ff`
+- `p-c8b9add76f4981c87cf586d6`
+- `p-de9409d36d4041476e5d1978`
+- `p-dcdb1bd4d758029b4c5c9552`
+- `p-e84c535126523a89d39e1f9b`
+- `p-6f5f8bb257986290e7c66bc4`
+- `p-14fcc9a5c3d1c70649e21f49`
+- `p-b4729162086b651235134e87`
+- `p-4712e5ac58d89a86e53b98ca`
+- `p-b06c859c81a49c81b4e4087c`
+- `p-40323708459185caae52b8ab`
+- `p-82dbd6e5f8354dbc5f8b5b06`
+- `p-94a68093bfe18157ea59d5cc`
+
+## rq-0333da23c56bf61620dbd01bf60dbd02
+
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 25
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-aeadad00f7773d004cf9a18a`
+- `p-ae4c78f13163b289c7a3686d`
+- `p-9b37e5e21d56120191ed18b8`
+- `p-0f96c0c0f56901933388fbb8`
+- `p-899e679c7cf5c894ae087028`
+- `p-921ddff437c66a860408721f`
+- `p-968ea361d4f52ba1c2988447`
+- `p-893f2a72de20698512e0bb89`
+- `p-87e7c75138b97fd82a931268`
+- `p-4fac6e8edd3aee92297d2fc9`
+- `p-c0aa698e5d3ae4984882b27b`
+- `p-f18894fd622597169316e467`
+- `p-2c18dd281faed2c029e6bb2d`
+- `p-ea16bd3ca0b439c50f89e655`
+- `p-66677e7f99efa860c041452f`
+- `p-654cfb747f76fc144f57f6f8`
+- `p-9f873b8d734994a05da58e35`
+- `p-afc5b4210eeee950141bc53f`
+- `p-bbb7ec9eae1640030345f983`
+- `p-c7ea5db7e625f95e6a3bf6b5`
+
+## rq-f7ebeb91805ee020423cb84eab5f30a6
+
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-d3b7e24092d7a43ee8d1304c`
+- `p-3f47229b7ac4ee3bfdee06ec`
+- `p-a8c315c7ca507b802efb5e65`
+- `p-8675a749c71f8da1f2f8ce08`
+- `p-c87019ae447ae4f487385c6a`
+- `p-3555d05cdc076a0138d4d26a`
+- `p-7543c1e0138a87b2bc870270`
+- `p-66cba9f02b5d2d5036e6ef8c`
+- `p-c3b37e3897b4bc87fe971753`
+- `p-0674b09611cd189fc4748c86`
+- `p-4ecf10dd07e1487be84b8c9c`
+- `p-f241f212ee9582b37e1add1f`
+- `p-2df24d8ee1a67621e681f5a9`
+- `p-f1da1dd0c5501ee4e9c5e314`
+- `p-897e1d06ef435e5357b60362`
+- `p-f4ca37f212efadf2e46ea0ee`
+- `p-b44412462777644604ebd23b`
+- `p-67c1367bdc3d511536ab599d`
+- `p-3c0ff1b0f97007f96d846729`
+- `p-bc05ba55f726e2c1e7aae5a1`
+
+## rq-39391b9b5ab90a593fb1f3c54d4eec90
+
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-e06c5ff38d8aa95e47fb9bd7`
+- `p-e371f369159ee480cad98b34`
+- `p-1914fcb6eab3e479b46abe0f`
+- `p-bf72f6f0ab274815d3d1dec2`
+- `p-5658fd175517ae3cb9db79f9`
+- `p-b20692e81025e6789d34143d`
+- `p-9bd87fefaad3392ed1cb61e7`
+- `p-83880ed2ec7255b1a819cad6`
+- `p-74cb9a2fb1d511aff7d32489`
+- `p-ce25338d4e94d625223b5635`
+- `p-5c78ad37cdfb4ecb591d027b`
+- `p-5f749ce4bd46226923ea32f9`
+- `p-fa5754f8d11a67cbd7900adf`
+- `p-abe25f7b866a8dc3de57d734`
+- `p-0c34917afdacb98854c1c51f`
+- `p-037ee2f1cb8bebaf7bb63a1f`
+- `p-b926f2f45e43894d26e8719e`
+- `p-203d7e70bb0b0ea303587153`
+- `p-92e69863cf3324f323e8329c`
+- `p-9c4e5a73c35564327cc6a628`
+
+## rq-34aa844ec679b303fb4ce771cbabe811
+
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-015473e64d8d8ab6c7c4de31`
+- `p-6d2abba7f2892d6e02c7cfea`
+- `p-d5e0684db88d4e84cd8b9d5d`
+- `p-810a28156970ffc63518b2a1`
+- `p-c520ee68e93e708c0f915d1f`
+- `p-a958d597692b3fa443525674`
+- `p-8b8c5b698bb584c596901b12`
+- `p-3eebd709ed0a82757b54595b`
+- `p-c647fb3db9d639b3c1f4c075`
+- `p-15228d72628ce71ff7314bef`
+- `p-bf6783f01cbe4d81a7c33d04`
+- `p-eb5a2ab6f5106f2382447d54`
+- `p-9e31c018fb14c88bfad39f71`
+- `p-edb3426d5eeeea8bbf2ee818`
+- `p-59d1111e826a159e88b0d437`
+- `p-293856f64b0558598530cd36`
+- `p-92a15dcd316c2bac5d03f097`
+- `p-714da77063ffd6cb74300f87`
+- `p-13dc8c4a18abb4c8cc533e57`
+- `p-9aff97c8d63caf77f860bf14`
+
+## rq-e10d6355ad087a57f8b87e0a4594ca49
+
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 21
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-fb0fe00dca7551fa38463e34`
+- `p-303671e15cb9b597212357ce`
+- `p-cb06f21f46cc69c17760c92f`
+- `p-95a74b485ddf6f0a386e5a9e`
+- `p-263c0b51e916e4f7cb7fca87`
+- `p-f86c2c5b027451d99f680926`
+- `p-be7b2dfb704699450cd1dab7`
+- `p-ad49437399971624117b85b8`
+- `p-020ddd37f2ca2a286248df8f`
+- `p-f983fcf71024e6b5c5808a67`
+- `p-b0afa9950980672f9e32cb76`
+- `p-d77b68378a5feb0edddbff46`
+- `p-bea273380d6c8690331a0604`
+- `p-166631024b0ff3078cc79cc7`
+- `p-6f49b19c48c9611ab1c0d3b1`
+- `p-d27fafb2e3eeaab21de22a40`
+- `p-ba55071a74aba732977cf4de`
+- `p-58a716a037ac21d13365203b`
+- `p-175379c7ca514bb14dd13f72`
+- `p-d762550f17fda0c5a0388015`
+
+## rq-03185de21d6c639b864ffcb84b2746aa
+
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6b44cde12e0a5f7cb0ac680d`
-- `p-cb451d26c2018e2c056eef98`
-- `p-c5a2410fec5e12fa46ff0316`
-- `p-e3a2ba45b3fea5ba2dce06f7`
-- `p-0c445397fac0baa677367e47`
-- `p-4b3396dd01c7786b83945912`
-- `p-1f30ca5a3a93d7919dfec7f8`
-- `p-3c13c0cb80ffd6085f46942c`
-- `p-37b09c48fde9db79c1e90bc5`
-- `p-91ad2b45f477485180110eea`
-- `p-d5e2953062772d9b75434ebf`
-- `p-beb0431877780a35483dfbee`
-- `p-9b5fddd9943baa10dcee52ae`
-- `p-ced7a5815e63ce3477ae9cf6`
-- `p-e12326355c06baf3ac28965f`
-- `p-983db55285cccf9f0fcac83d`
-- `p-3dcf365c381989cde9055344`
-- `p-8646ddd12da45997767eae76`
-- `p-1c91fff3e83f1aa6ea9d9215`
-- `p-9b8a2950b6478c083df82c73`
+- `p-8f73c4f6ccb07c2f9133bfe3`
+- `p-fb17f89b211eff5d2388766a`
+- `p-c822d6206afc4966b1491944`
+- `p-c80cf0a498b1ef984826c6eb`
+- `p-48490541283d27929572a677`
+- `p-c1c1b33dafec090290b83336`
+- `p-bb3e3253c38cd47f6c6a968f`
+- `p-7db622b7fac0151615214e26`
+- `p-115e7aa8afd0d6ce0f771293`
+- `p-0fd8a767b09d4cdee4fb4975`
+- `p-91e173dc81c0ed29a80c79a2`
+- `p-320f8b0d142e335af34bfe5d`
+- `p-5c939e96d028d6e75413ef21`
+- `p-c0a4e248d7d6b16f05f3e05d`
+- `p-aef0ce8574745aed5875ac95`
+- `p-798cfc84194fa35e36c7186f`
+- `p-26a90002650e434b19cfd856`
+- `p-132dce364635ab5234b5d65d`
+- `p-801df6435c40e95fdcc05b08`
+- `p-20d75c1843642598400d0b80`
 
-## rq-1f3c90d3be7920afefa96587c9a2a65e
+## rq-51974e19d4362945867a06b04b54f988
 
-- Source: [vcro-codex](../generated/sources/vcro-codex.md)
-- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 58
+- Passages: 20; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-069412fc4bb8c8aac7ab5c39`
-- `p-f976c4f37330405ba03db798`
-- `p-c5730e7a3c4a7d2ffdc69343`
-- `p-7b79f93945b35130b6cb7cbe`
-- `p-aad3d3f705a3a9a2dd2b80e6`
-- `p-61935a38343a715bd6a15384`
-- `p-5004f6a34c5eed7e5f66fd16`
-- `p-6a55f9c4abea9b8ebc847e92`
-- `p-23aeb14b25c17a595ea72dc2`
-- `p-d793ab87de8295e4e04ad65b`
-- `p-2926c75157a1cb2268911a51`
-- `p-73c0c17ce3c9e8d99c2612a2`
-- `p-29d51396e27c7629c0d3d382`
-- `p-69ce5a79f1c88660d7c692d9`
-- `p-201940d1e144fda4561ad226`
-- `p-89002fac97ee60472f585a63`
-- `p-4a6189526184d1d1c1b1281a`
-- `p-3d6514fa6e08ff5bbf8d877c`
-- `p-c755324d8fbf9d740051dde5`
-- `p-cbd7e860d2a5a3d63def2606`
+- `p-58ec04e7d753e5674558a3d3`
+- `p-6ca86ab37df72c48644c78e7`
+- `p-54273c0d913d9076a1d1e516`
+- `p-f7077deadd9d9bc4817977ea`
+- `p-97861c460afc9b6807bf38f1`
+- `p-6282b8941dc2bf5d9da1c02f`
+- `p-ac44c4f72ef62cce7535e812`
+- `p-d6bd3b86d2faedce918a0e4d`
+- `p-b66a0a292ecc61d1b06704a8`
+- `p-02415a93e67cc48218a45fa8`
+- `p-714fe66048c268c69a895786`
+- `p-b23680f8faa73b4446e95344`
+- `p-eb5d820b65a70d5e50f66764`
+- `p-c486fce47845b29cfe8c6226`
+- `p-1bbd4acd66a2333698f17975`
+- `p-ec3aae02f1a6deb0ed716086`
+- `p-b8792100b6597d44851709e5`
+- `p-a14c3ebb907193c85ccea9e2`
+- `p-23872cd5ef72a00f68f82009`
+- `p-23a497760df1fc2825ea31b3`
 
-## rq-a46dc6bdf10bfd79bb44418748f475a9
+## rq-ded0d9676c3cf5ca36339bb093303402
 
-- Source: [vcro-codex](../generated/sources/vcro-codex.md)
-- Archived SHA-256: `ef1c1d246bbc742ccc7fc1802badf01ec60f92899287f8c6da1ce385842d87ad`
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 19; candidate signals: 39
+- Passages: 20; candidate signals: 23
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-18adde10734ce595d8e147f5`
-- `p-536fdc678506da9196794d9d`
-- `p-99ed567dc73768bb69fddbdc`
-- `p-21c8852f91fface2161aab0a`
-- `p-55594c65a636682eabc3fe8e`
-- `p-0351b296d70c1edb24a82e0f`
-- `p-9e3d9845d89d35a5e81915aa`
-- `p-0ae4e3102861de06dd5422f6`
-- `p-6c0f830eefc7bd4a94a99c33`
-- `p-7740f5fdf8edc595a22410a6`
-- `p-6ad5b080bde51b27ba79cf98`
-- `p-e4517a980d216185763d5cb0`
-- `p-0f05da489fcd41b3065c629f`
-- `p-07f5b7dc775538e665a96078`
-- `p-a41b85ba1b97880b9711b983`
-- `p-e5d998d1054163310e8797ba`
-- `p-8c69287f12c8931a1791a662`
-- `p-907d840a8421fd8f45163db1`
-- `p-9072d58272376c3d815ff439`
+- `p-54981da4c4626ce8fd4ce549`
+- `p-a746648cf94bdae6fecd3df3`
+- `p-c4bc2bec770957f092fdfbc5`
+- `p-f64fd8139bed3c44f4cc661b`
+- `p-41208395659463b44ba7af5e`
+- `p-8b2e2c7da1ff974bf2d81b7e`
+- `p-71dbe81679ecac4fd5183985`
+- `p-057357d81d5d791a7c53693c`
+- `p-ae64a9a996a11e936f991a9f`
+- `p-4a6ed7ed90bba7df2098cb99`
+- `p-7e54f38e9539ee511a1d00e6`
+- `p-8d72e0def9ad86fc672cd8f2`
+- `p-1985a3ed001db8d67ae86dcc`
+- `p-439056fb46b36aff25c98ed1`
+- `p-8a6513c420ed6221d129f092`
+- `p-2ecdde4dbd907edb9dfda973`
+- `p-c5522696ac61943c4daa2254`
+- `p-d246f6714f1036c853ea1e25`
+- `p-c279f895d7b12bd3203ede98`
+- `p-fa8e93e2eb2fbdea0a7386cb`
 
-## rq-2a05c864836b1421a994dec0d90217bb
+## rq-b6c2b4e61fd605511415e6748d49a7aa
 
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
+- Source: [walloon-gas-distribution-technical-regulation-2007](../generated/sources/walloon-gas-distribution-technical-regulation-2007.md)
+- Archived SHA-256: `2872b7e47ff77f22d864c8893a843d4ee2c817fa85e50eff5eb0948a81ab4cdb`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 20; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-f0ff3393327952c96a72b2db`
-- `p-891d9d3a84a3690ab676a86e`
-- `p-dc7587ae0f1010521be1d189`
-- `p-c34a373d1c0611b351e92ed9`
-- `p-d357121ff8c6b31423dd5ad3`
-- `p-286a4dd8a9824234bd5eedd0`
-- `p-352feddaf108bbadba6c0f55`
-- `p-484638e8640185b13a81fb47`
-- `p-b7cb22ae4f7d86856f7ff002`
-- `p-e329eeb6c80fe54e1524691d`
-- `p-e50bee9383577daf470a79ef`
-- `p-188c37db3b1cd47bcbf9af6f`
-- `p-f8cd8fd35b4b5b51c2f50fe0`
-- `p-3f145d29c61ec2387c010f97`
-- `p-6ef4e7c0ac407c77cb7fbd88`
-- `p-95bd4edb6f22e16975db49fc`
-- `p-e677c2d29a3369bd02f7553c`
-- `p-3c24d9ffe9dbec92d962f04c`
-- `p-3f8e22c438989eb18cc02640`
-- `p-f85f35039395740b5eeb8b11`
-
-## rq-4d13396d7d862873aac0b6ebedd35c2a
-
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-8639e8caa6c11807f01bf4db`
-- `p-28e337c14ca3df270a9a4a89`
-- `p-9db8a8a4875c6a8d112e6026`
-- `p-486e36a3b08e22cb9a8d009a`
-- `p-fc92adff202469e09cac28bd`
-- `p-97452860e5b019088c4a1b39`
-- `p-f25305f7315ffc33d71e55c9`
-- `p-97cfbbf3a47ceb7865961c57`
-- `p-7b0016b29b0d4e029307cec9`
-- `p-0a0dabfe7698876b63f758a5`
-- `p-d297980a6d74d7e3ea525ba2`
-- `p-313275aeeb21f157eebfd4d9`
-- `p-083565ebe99c7dcff37bf15e`
-- `p-e7642f781d322422ca149dd8`
-- `p-8037a08c0ac6edbb328cfa77`
-- `p-548ddaf1c3f3594c9b47d0a9`
-- `p-73e4217f83109c7c5d349acc`
-- `p-c46c4612cadff079db050dbe`
-- `p-e0573a4c738fdfc4a7af73c2`
-- `p-9c93f688eb405c129c60c5eb`
-
-## rq-dc2ca478f121768a45c79044ea93c97b
-
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 72
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-41e661c0e0e33fad7c203c1b`
-- `p-c3302a73aebb1c548c026afc`
-- `p-1c8722867b1098d4f0e09237`
-- `p-e6c243725a95963be5857353`
-- `p-31899195c77b33476f321dce`
-- `p-8cd58af0122911a7d5459af7`
-- `p-acff7afd7d6c19c4982b150a`
-- `p-bf49917d48c7d939794ac13b`
-- `p-38db64c0883df9fdfe538f86`
-- `p-f26ba7c43b282dd01945e903`
-- `p-caa1c98ad230f7df31d35751`
-- `p-dcb7912d6924cc9f3cd76e9d`
-- `p-f3e15c2bfcbf8f253f428003`
-- `p-8bb257b0181e77afe669a603`
-- `p-274ab3b9bde924a8e76beabd`
-- `p-e13cf0daeea7f09742138475`
-- `p-b0f7b856825fd57740613fc3`
-- `p-8fb1b680832a71e3a4444919`
-- `p-67a064c339d0ac50cc164088`
-- `p-617511acfa56e8d95dd9d66b`
-
-## rq-a4456bf2940a30cd204cad4d9afc4007
-
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 47
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-278430ba427e51278fe67366`
-- `p-57ecaa4fbf786e6e62818fdc`
-- `p-9f70e31961482a29e209338b`
-- `p-e7f361f24f0732e7c9ceb1c6`
-- `p-3123df22efdf74245a08e4c0`
-- `p-75a21e9a937cfb7aeedc682a`
-- `p-c37981667eaa0e93c50d237b`
-- `p-b00bfd4e372975ef15170587`
-- `p-6ed8610498e428c054575ba8`
-- `p-a4e130b49667b6b695883274`
-- `p-09448586bc4422b458824260`
-- `p-b9740d55b80735da9761e266`
-- `p-1eb33a3cfb4072626773a53c`
-- `p-f3b695b68e47dece492f5ef5`
-- `p-fe1a7b161eb937b105d2beb7`
-- `p-1f047b305dd319372e90b43e`
-- `p-74b093a4d63ccaa7a35b821c`
-- `p-0c36633df7ee599d01aa7227`
-- `p-bddea647af0c168825ba96f5`
-- `p-bfad4fb2d69b58c3fc0a8a8b`
-
-## rq-876ca4ea9084319c1378855751b9ee58
-
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 94
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-de92896343f8a3adff18790a`
-- `p-5259d9d5ffe58f57b4e60ddd`
-- `p-7b81c4a1b4412759e9a8ff97`
-- `p-84184bbe9d3e00a1a4171a0a`
-- `p-0919a02f4b4bd9f6cd261a3d`
-- `p-438596e2a02bd35d39a6dc44`
-- `p-0dd76fa58553781c66fb7017`
-- `p-984a07f56381df6003e951ed`
-- `p-2df6aa7e9ca328f65c421937`
-- `p-91b18b42baefbfcdcab006e4`
-- `p-7fbf643feba264bc253646a0`
-- `p-67e5f667b555df6a87251243`
-- `p-b8995b47b9d3529c4ce83d0d`
-- `p-e261ae1588b295b78842674b`
-- `p-f83e6cf5e8c6866dddf2221b`
-- `p-49bd140e14f1725f23e8dc38`
-- `p-ebb54bfa4f1aff42f089a37f`
-- `p-b9f8df1c26fc332b072a8464`
-- `p-03ef2fe96886625214b5408f`
-- `p-a0a5f49ed41bbc10006a9774`
-
-## rq-0746f3cfdad573c586107a3a4c22a540
-
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 93
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-36d3252827347a0c47382f86`
-- `p-c641b612bd52e48e1787753b`
-- `p-4e7f1b13f0ccc3b789995f62`
-- `p-17ac4d002b7bdeebc888b31f`
-- `p-6f7800602894bf1f130d2a0c`
-- `p-c41781dd45559c2b57feee21`
-- `p-7b6f5f3ac5724359fa41995a`
-- `p-592b55431b72461b2208d41f`
-- `p-6fb42af7681878285e60050a`
-- `p-c590a9ab5211291636c67390`
-- `p-0d096ce0a493ec5ee1019075`
-- `p-ed558aa98754e082bedd1a86`
-- `p-4b7bc06956726395ca89f376`
-- `p-ba52db80c59fda26c83f3de9`
-- `p-ec873a1d377fde60854b4342`
-- `p-8ea791b2f79e14605e8fab3f`
-- `p-456def905f47426eb0a89bde`
-- `p-b7298e5455f89e430a9677fe`
-- `p-3bf65182ac7a2f33b6baf08b`
-- `p-8521b6a889f6bf9aaf44f7ec`
-
-## rq-e2da3811f448f7739e3eab7ec1e00352
-
-- Source: [vehicle-technical-royal-decree-1968](../generated/sources/vehicle-technical-royal-decree-1968.md)
-- Archived SHA-256: `1dbf6e660ecff2a1e66e83dae9dc7da25927bd0d3cc0b26af55910c7f526a69c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 78
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-13daf15d758af53872d4581b`
-- `p-18281f4c8ad55bd4083da474`
-- `p-90d6c5da61cdd6b1cfcecfed`
-- `p-c9cf9ed3b49d7a07476610f2`
-- `p-80acc88cfc3bcfaca9bf0e0e`
-- `p-db67c6f2b5a2a563e2251512`
-- `p-0b300ac621bcb2ce4aca2bfe`
-- `p-dde740159aa97be1028d937f`
-- `p-ff62e0fc0d1b3e4354ee6834`
-- `p-b52d2db5ed8f3f4cb65a46a5`
-- `p-30f9e1577bb3c070b9aa5285`
+- `p-457d339baa828d42bca27075`
+- `p-33002723b70a26aa2acd87c4`
+- `p-cb7d384f5472307a90cb5f69`
+- `p-37da5473caa18e157b0275e3`
+- `p-6c633fcdbe7d28346ab0839e`
+- `p-f1e85fd691409c0f600bba64`
+- `p-0246de61a967cd5193b47820`
+- `p-af5827f85ef6be49aaabf776`
+- `p-0386737bc0320de8274274ca`
+- `p-9f511246fa4977e190a48779`
+- `p-8e00932a36a88343377c4740`
+- `p-2d72520f36a93a893d0fa2c3`
+- `p-b0647fa677c230d04e83487e`
+- `p-95a2e371a7274f54521213ed`
+- `p-6977c7ae4f94dca68cee988a`
+- `p-da50b03de0529f45caa763a9`
+- `p-038681b755f30b4db5dfb792`
+- `p-8b5975aaae645fbf8919a143`
+- `p-d14cb85ce433ca3d0689f77a`
+- `p-d0b44c2ac00e4b53732993be`

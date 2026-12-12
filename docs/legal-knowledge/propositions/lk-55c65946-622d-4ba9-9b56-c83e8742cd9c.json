@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-55c65946-622d-4ba9-9b56-c83e8742cd9c",
+  "kind": "reference",
+  "title": "RVA E74 and T71 guidance: citizen mandate lets a non-professional trusted person complete (type 1) or also validate and send (type 2) a worker's eC3.2, for at most 12 months",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-e74-control-card-employer",
+      "sourceSha256": "f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e",
+      "passageId": "p-6f83bbd8a6c9617fb9df4ec4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met een burgermandaat kan een burger (de mandant) een niet-professionele vertrouwenspersoon toestemming geven om bepaalde handelingen uit te voeren in de app elektronische controlekaart eC3.2 in diens naam."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-e74-control-card-employer",
+      "sourceSha256": "f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e",
+      "passageId": "p-6f83bbd8a6c9617fb9df4ec4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het mandaat wordt toegekend voor een bepaalde duur van maximum 12 maanden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-e74-control-card-employer",
+      "sourceSha256": "f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e",
+      "passageId": "p-6f83bbd8a6c9617fb9df4ec4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De mandant kan op elk moment het mandaat stopzetten."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-e74-control-card-employer",
+      "sourceSha256": "f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e",
+      "passageId": "p-6f83bbd8a6c9617fb9df4ec4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mandaat type 1: om de gegevens in de kalender aan te passen"
+    },
+    {
+      "id": "e5",
+      "sourceId": "rva-infoblad-e74-control-card-employer",
+      "sourceSha256": "f1335b98694f4b9f368ec8be2255475ee96099ad99d0633491de22912d01951e",
+      "passageId": "p-6f83bbd8a6c9617fb9df4ec4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Mandaat type 2: om de gegevens in de kalender aan te passen en de kaart te valideren en te versturen"
+    },
+    {
+      "id": "e6",
+      "sourceId": "rva-infoblad-t71-control-card",
+      "sourceSha256": "b5663c7ca581925c7dc3afc54962e07ff6423b72f219e26fbdc84067e168cddb",
+      "passageId": "p-7c90f0a7251eb8a0667d7b9e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met een burgermandaat kan een burger (de mandant) een niet-professionele vertrouwenspersoon toestemming geven"
+    }
+  ],
+  "actor": {
+    "text": "Worker (mandator) who uses the eC3.2 and a non-professional trusted person chosen by the worker.",
+    "evidenceIds": ["e1", "e6"]
+  },
+  "action": {
+    "text": "According to the RVA guidance, the worker may authorise the trusted person, by a citizen mandate, to act in the eC3.2 app in the worker's name: type 1 to edit the calendar data, type 2 to edit, validate and send the card.",
+    "evidenceIds": ["e1", "e4", "e5"]
+  },
+  "conditions": [
+    {
+      "text": "The mandator can end the mandate at any time.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The mandate is granted for a fixed period of at most 12 months.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research packages rq-a41d08681495226b11ae9a4798e8adb6 (p-6f83bbd8a6c9617fb9df4ec4) and rq-74eb24a3836ee4c80f7b0b9b7ac675a6 (p-7c90f0a7251eb8a0667d7b9e).",
+    "Source type: RVA/ONEM employer information sheet E74 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
+    "Source type: RVA/ONEM worker information sheet T71 on the electronic control card eC3.2 (last update 1 July 2026); administrative guidance, not legislation.",
+    "The mandate is for a non-professional trusted person; nothing in these passages allows the employer to act as mandatary. For Flie: the employer and Flie must not complete or send a worker's control card.",
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-046-050-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "7de5809807f5c750eb46d7be3965d05555b22b4a1bd43057ad21089571451571",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the mandate rules match the cited guidance passages, which are guidance and not law."
+  }
+}

@@ -2,291 +2,250 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-7d42cd853fc6682031fe0db9`
+Batch identity: `rb-7dd0690de84cfca6976adf84`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-8c0fc61339bd5ba5a4b8af92f227657b
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
-- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
+## rq-17f7d32bd50ac63025989f87bdd36ae8
+
+- Source: [mvp-technical-ministerial-decree-2022](../generated/sources/mvp-technical-ministerial-decree-2022.md)
+- Archived SHA-256: `56ee681ec58175c619899311146847e83375ed4829bd5e6a12f5950d042ec51c`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 52
+- Passages: 5; candidate signals: 10
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6c679dc4a303e4a78f81cd0c`
-- `p-510cf4d6b38e53c0bd590111`
-- `p-3e34b055c78044cdb54074b8`
-- `p-cbbe9e36174bb0ebacf98820`
-- `p-76bd1bc40fb310200cf5183e`
-- `p-463dab085e071283e481eb16`
-- `p-65896c4376bb393283012894`
-- `p-9b5f4d7b19d09321db75f14b`
-- `p-2f2e9faafd9a12ed3af5d824`
-- `p-db0df8eb080e897b7bd4a6a1`
-- `p-2d550c94358bcf182d906341`
-- `p-9e4d47a0dca1eaa506841b99`
-- `p-bb444d50a8b35cccfc56733f`
-- `p-95b808f0dd8175d7586445ba`
-- `p-dd5f5a80b7b83d1a419aebd7`
-- `p-2127129e83e2665c51a2602e`
-- `p-6041655bf356515151a7a03d`
-- `p-b98c2bf5f8b3c39cd8a4376e`
-- `p-b7515c7eafd6a90e8086cef7`
-- `p-f4642fa9acd0db7df385db4d`
+- `p-5128848340b187c20b1d3ce3`
+- `p-030ef521b0b7da8f4b2f681b`
+- `p-c2908636beb497cb58d2d8cc`
+- `p-4eeeca8d999ebd87fa81786c`
+- `p-a6a3a09ca4e7b7fb470e58d3`
 
-## rq-43f25d2438b764bbe07d9233eb83a82f
+## rq-34279b6234ce3cfb2fd267e6c4d65b9e
 
-- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
-- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
+- Source: [mvp-technical-ministerial-decree-2026](../generated/sources/mvp-technical-ministerial-decree-2026.md)
+- Archived SHA-256: `905c71facad8fb45c33162edcf2e9b800b0870c8073ec14bad3577f55e2e0436`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 50
+- Passages: 4; candidate signals: 16
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d65a1f4731be8238e6669c1e`
-- `p-ea19893cef3279d9efdff27b`
-- `p-7f6ed655a6ff0835a3969c7e`
-- `p-1c657e8726bb0c51b082c0ac`
-- `p-88846234c1bfc6bdf506c2c2`
-- `p-f90357a240feb9a697e80500`
-- `p-d64edfa2ade53bb4e79c7b3e`
-- `p-13c61475c7c3ec1e65d9efd1`
-- `p-28bc6f05dfd707bb94454d4e`
-- `p-757be9122a2eab342a99f905`
-- `p-255871d13856bdd25e19c6d3`
-- `p-c491ca1d71c62a8d495b1752`
-- `p-43a77dfddecdbbd69cc8d62b`
-- `p-00a0dbd5eb81d7fb6b8b529e`
-- `p-08b3f17fb02df5764859f9ee`
-- `p-81a828b991a665b7de3d3fcf`
-- `p-343ad96478a09a9401e65f03`
-- `p-b40d56e5e4549643fbc38033`
-- `p-7ed675820d280de4b0b23e58`
-- `p-8c219042109b63777c714aa7`
+- `p-64acc00a6cb6cabdeb957933`
+- `p-cd8986e39e69cf8f96d9bad2`
+- `p-513ce14a605cc44ec0284e2d`
+- `p-ecff76706f78f9991acda914`
 
-## rq-0c6aa6a238c4f3ff2a91ed6b93311e87
+## rq-264a5dc7518511e2ad0bd50f49588cd8
 
-- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
-- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-d30400527d0de7331f2c22de`
-- `p-3709920ea9fab16f4df46f88`
-- `p-6cf1d3c210e7256c773b1650`
-- `p-973ace6a12a1f75abfb7d92e`
-- `p-ab54ef7ce44be98a109cd000`
-- `p-c10141ffa25f87eaf8769f00`
-- `p-4c629e942fbbf72f52c0543f`
-- `p-97f36373a319ae4f8428fb73`
-- `p-26b4c7e1d1a9dfeabb4e458b`
-- `p-8cc134e37dca4be6f78ca9cd`
-- `p-8184bccf7bed2fd4073a8422`
-- `p-a7c3b2de727161299758f578`
-- `p-ae76d91a0cfd437ae2a04210`
-- `p-e5892b8086348704d8e1b432`
-- `p-229d9dc43273140f38355c32`
-- `p-a907da3a09921d076de1c729`
-- `p-5ca8f72e160f90d41f513d44`
-- `p-a57e0ee6b7ab39bc8f6c0884`
-- `p-57dd62de066ac59a4782ec7f`
-- `p-65781f965a9a33807f98cb94`
-
-## rq-c8ea7ca006793fe1b617413e9bda35cf
-
-- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
-- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 48
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4bde5b642f5f058836b4059f`
-- `p-6b7d2d809f7ae83f88787245`
-- `p-c971a1d4c8cbfe56246fbdc2`
-- `p-f8392b321cb5b3e97bdb8284`
-- `p-6f934d99a180de47fc007a3e`
-- `p-e9746977965ab54b0360535e`
-- `p-0f91dd9650dbe3a24c82d232`
-- `p-baec99c8167e056dec025c9d`
-- `p-d15561674d6c129fc0410ee2`
-- `p-a57160a50b9795c4ccc758cd`
-- `p-331b85983427d06c57b1dde7`
-- `p-fa2dd419d604221e94fc8900`
-- `p-133f6bbc078e974fbbf528df`
-- `p-d97b32706a8489f8cdfa5507`
-- `p-cc50febef48013ec2208b1e7`
-- `p-4d146453261a7c2bfa787c79`
-- `p-294b0a7199f3ac8b8dfdb269`
-- `p-3b7448a3950bfdf1812089cf`
-- `p-d8c2fa5f347ed6da54b01787`
-- `p-24e1e9ca0df5e346b911f5ad`
-
-## rq-cb2bcc01711c1fc9ce8a7f1a47c26c8a
-
-- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
-- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 59
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-531a5d7242217bcbb4f6b966`
-- `p-10001a856ed0a0fe002e4721`
-- `p-87db6be690a6f0cde2848415`
-- `p-5e96bda2e4718e45678b5186`
-- `p-1bc91c9d287cb1c16f43105f`
-- `p-a1e23e112dd9420d4df11c9e`
-- `p-1ba7700cf92f22ec9829f486`
-- `p-92668d16d1ca7af7234f83a4`
-- `p-34adafa647783ac63b78aaa4`
-- `p-1ae8874e7bd71226e0701f79`
-- `p-1deed6bd109dfc19ea25614a`
-- `p-ee8edb3763b03a3aeaf9a89a`
-- `p-576f7660a80cc9ea97f6c8cf`
-- `p-36af735a326828024168b48d`
-- `p-c5ea62a9a9e6f17dd3935988`
-- `p-e526e8d563d670738f83f3db`
-- `p-a45996409c242f3e3ff2b82b`
-- `p-dc9193a8cf6c5a3f37123e4d`
-- `p-4d1a7c298965338822139d1b`
-- `p-5cc4444e44269c2108f804b1`
-
-## rq-5c46a1374bbc1f8b0ee2f47c3742f6a8
-
-- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
-- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 102
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-22275e4c4b0ffa1e5353efcb`
-- `p-da5c81e24ee70b8de56da372`
-- `p-8ab4ed3d3e9bf71f0c9b9274`
-- `p-c7969c97454425aa12f0b932`
-- `p-a5b808bc4eb7ec2ee6db8ed6`
-- `p-d23ad861082ec57f87be2462`
-- `p-84ebb70dcea432e17095f2e2`
-- `p-6789c08fa083bd6245f51cce`
-- `p-77f43f64e6aaf007190a87cf`
-- `p-30237b110db97afd72750404`
-- `p-5e026cd986b055f4fa64e910`
-- `p-8fcb54d2892a14b800687bdc`
-- `p-83312a361b1e2f8ad0bd73f2`
-- `p-ab1e96fbc332781c662c3cca`
-- `p-1915bca820ae2350d3c96c62`
-- `p-b14b4439d4fb1ef995074b12`
-- `p-519482d42ab285ca0ddd8fb0`
-- `p-7631c170381a9f2033e152d5`
-- `p-3006cde509bb631940be05d5`
-- `p-fe7929f20de5dd5c9576f3fb`
-
-## rq-6f327b0f2a71fc7fda4e90dd45c8682d
-
-- Source: [subcontracting-act-2024-05-15](../generated/sources/subcontracting-act-2024-05-15.md)
-- Archived SHA-256: `3d7bc49c2139337b797768f0f484a16b8b9e8c343a394701951322d364d4968e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 31
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-09916c7566e3db6234590747`
-- `p-e7c24ca92970f1e79e4f7d75`
-- `p-46db3e17683b078b0f3ec43a`
-- `p-a8b92e6dce678896960f4348`
-- `p-24776184f99dae71a37f70a0`
-- `p-3cd605190433c6de16bb1495`
-- `p-cd32204b87b4b843c4071417`
-- `p-c36b53952e90e5bd98629b00`
-- `p-585b03addb79fc83d8697dbf`
-- `p-2d116f1cb6561a70e0193a9f`
-- `p-1ec08be3b2bb02b0975b313d`
-- `p-e2f4b3dadc2c68ad4b4723c7`
-- `p-89a011009ff85c12690b0f47`
-
-## rq-a67f0d842f560db9b0a8607e5ad41974
-
-- Source: [tachograph-royal-decree-2016](../generated/sources/tachograph-royal-decree-2016.md)
-- Archived SHA-256: `bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 29
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3282267db87c6c88666d8558`
-- `p-c23ac5ffae7e805e0421da76`
-- `p-f18aede32d5e3fc700fb69c5`
-- `p-99afd58ef73bd82b42a3861e`
-- `p-9316d33251f742a5871730cd`
-- `p-0c108a77272265542c2841a7`
-- `p-122965519ae931f59af48592`
-- `p-9c482ae50ab5fef7f5654ba3`
-- `p-b9d7b8e6b0dd6f3ec0159409`
-- `p-758c7b7d5ae2361fc0c0335e`
-- `p-8d8ea01d410fea0824fb33f3`
-- `p-0bf91dfd29eb9b3978a8c738`
-- `p-449b1834aa50045069ed185b`
-- `p-b005550f4c13ca90ae565374`
-- `p-e83ec270e8af19cb0402204d`
-- `p-03e4983fa094043d4f47e17b`
-- `p-75d4981d41816131f03b2160`
-- `p-f4c9958a7d358cc7b17afeb9`
-- `p-943b7bf71db39cb6b47d7fff`
-- `p-df7db42d546abd7f5b88c852`
+- `p-2af6dfa72d5c78456cd02a1e`
+- `p-430631e9d11ecd9422ac8e63`
+- `p-9907479d44c8ac848e0d8b3c`
+- `p-b042ae19f40882675b2deb2b`
+- `p-412caf39088d5510b393717c`
+- `p-27fdeb832547885613d9f098`
+- `p-6aa5538278bfd55325720af0`
+- `p-eb3443a1e39e0fcbfb1d704f`
+- `p-d4faba3e7d8568a0631c0947`
+- `p-b1b894dd8d04ffe109eaf161`
+- `p-b32bf157e7a2034c0fa4d2e8`
+- `p-063a1f51d0015008a8ddfff5`
+- `p-a6dcc47bcdcca3f26d189d0d`
+- `p-974e03e8569f4e8b35e114eb`
+- `p-f45c32651524f0d1690fe85f`
+- `p-ac6f41ffaf6a316284fdf76f`
+- `p-75a19fac0dc7cea2afb945fc`
+- `p-12d4f8414ee5497e686f1ce5`
+- `p-aa10c562df934dfd7f4e3cc7`
+- `p-26007f2c3c2d262081f75bb2`
 
-## rq-ed1bbaec4f08b69e600094b4bf8e5481
+## rq-5e9df052acc0a114b2d8d96eb1ae45c9
 
-- Source: [tachograph-royal-decree-2016](../generated/sources/tachograph-royal-decree-2016.md)
-- Archived SHA-256: `bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Passages: 20; candidate signals: 81
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bc354849f6b3f4fec23a1765`
-- `p-e86594b7b2ceea5f79729778`
-- `p-84040bed19686d6b3fe95d54`
-- `p-4258d2f473baf8247a79c566`
-- `p-27160b1fc1f4e5e0152f99e7`
-- `p-abdba22f39f3f80883391d2a`
-- `p-62ebee37972e61e4ae258470`
-- `p-0bf7275bd85a717ca26b12ab`
-- `p-8214c45d4c3c50dd5cddc3aa`
-- `p-2e4d7e16f61ff39e42fc81d7`
-- `p-f686c4a6d3c9ae3e9cab6cd4`
-- `p-e72252339cf57c708ff25bc9`
-- `p-cb35fc2bfdd4e111b4f3931b`
-- `p-370e9d32b6e7b37f398ef69d`
-- `p-a47c1ac003ea0cf438b398c5`
-- `p-f3b3169eb370d36b814d4c49`
-- `p-ab8017909d3288dca35a4973`
-- `p-670d2ae416e2feb09b4c06c7`
-- `p-6316fc95ea0abb21d980d630`
-- `p-c229ad25139764327c724ff8`
+- `p-4f1771bb80b395f60ba27d8a`
+- `p-1456f3579ff2a478632dc92c`
+- `p-22f7811c7215ce88b077eaa4`
+- `p-16f22e68f61c28f7ae676606`
+- `p-728c42f239be521c865562fd`
+- `p-54cc80447ca1901c41db093c`
+- `p-f694d5b81af8a872792a3969`
+- `p-89d1f66458c6b28889c16e7a`
+- `p-0187be487c5186b3ce70c5f7`
+- `p-bdb7c371bbdd85b71909a12d`
+- `p-67a55d4d5b21edd59278263a`
+- `p-a5a4cfa9f3e82e6336d89c46`
+- `p-08335577982e8d36fa3c93c6`
+- `p-3658b20ebea3a667ba04421a`
+- `p-75fad07a9abd0eac9cb84303`
+- `p-f833bfac94260ffd2dc02151`
+- `p-5602acb4b04c73924e25b6e3`
+- `p-263c1809f781e5d300b2a932`
+- `p-c60d0cc7d3588e19239b6764`
+- `p-f6c2b17e6745f9a833369df0`
 
-## rq-bd263b5feb1515bcce4b1a690680ccbe
+## rq-6a0e52995dc96943468c118444f9f60c
 
-- Source: [tachograph-royal-decree-2016](../generated/sources/tachograph-royal-decree-2016.md)
-- Archived SHA-256: `bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425`
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 11; candidate signals: 69
+- Passages: 20; candidate signals: 59
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7efb6b4113494fa6681bf89a`
-- `p-bccbd62a95a7bf5caf2cc0a7`
-- `p-479a1ab1bb3cf3dcd4dc380c`
-- `p-69dbc9275e1100515102dadd`
-- `p-94892cd1d7c5a44884195bfe`
-- `p-32b29f785e077939556699f3`
-- `p-772570a6c11bd836d18c382f`
-- `p-ba357a391e519886a851a695`
-- `p-88aafb764c73072c7de7de28`
-- `p-0bdb213b6990e2ef791feaaa`
-- `p-15b75b4b2dcd4b2dd602f997`
+- `p-e7a45e71836b8e18e62d674b`
+- `p-61c182e8c811c2877a14afbd`
+- `p-554f8bab44d9deaabffba2c6`
+- `p-592f16ee202bb201596634bd`
+- `p-166cc204e0899e5717534e28`
+- `p-d261a0ce400ccb335a1e9e39`
+- `p-f167c94b36d14016fa35734f`
+- `p-7d76ad75293ff76f4316ba4a`
+- `p-269b9632a5588b644ec8d5cf`
+- `p-6ce2a71480812fc572408ca9`
+- `p-bafd928d58b10ccbaa485c1f`
+- `p-819c7dab541423cbc8eb333a`
+- `p-d8a992b53d90a8d0e00b9176`
+- `p-94a41c1fbecaefd095892fac`
+- `p-2aeeb779193041f85013a0f9`
+- `p-a7e116f48da8d58732d66f48`
+- `p-95653b48f0b4e40dc6c9f062`
+- `p-8e153eb5c4c2fa814f9b4877`
+- `p-e514765c981ce1cf21ed03f6`
+- `p-f4ca795739bfc975246459b8`
+
+## rq-4ec3fbed8a52e72d781b364b4851e721
+
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 65
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-bf8c7c67ad70dd7638bec176`
+- `p-8eb2acffa0ced3413ae1511b`
+- `p-b4c2ed2f7c7b36ef0f3ce141`
+- `p-405f26e94f8da6e4b3966087`
+- `p-d2f6952c84381519d35d4d2f`
+- `p-eabbe4e94f08e7b0360fb045`
+- `p-1e2c30b76c919bcae641eb3a`
+- `p-92ebbd807a573e28786e7610`
+- `p-9dd4e4c4064ebebf88978086`
+- `p-f0c63e5ce8e92f1f738382a1`
+- `p-26a1357eba4bb3cca8acd427`
+- `p-e7fbd21addcab8a3b8ce7881`
+- `p-ce6416a8ee8a1ae18a328cdb`
+- `p-92cc11971f45c9896b57d362`
+- `p-c62cad7a70e7e4bfce809cc9`
+- `p-f36b641f002e93ab122145d8`
+- `p-c1a17463938758367848922a`
+- `p-b243c098f67bbf8978e4c204`
+- `p-b616d54093c1ca962fe96682`
+- `p-d9dbb3a90b811531f9abb652`
+
+## rq-a1c3e1741f654e6ad6b050e2418154b4
+
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 118
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-dde48895465c1edc1bf6dae5`
+- `p-b4d5a117540266e31704cfc6`
+- `p-c3cfa7e991df25f646052bac`
+- `p-da460821a6ef7bd8ceb9dfa3`
+- `p-8a9610f89c3cbd73b3fc0c4d`
+- `p-4bd326b7bd4885eccf215b91`
+- `p-c38ba6044d6a8d9435e0a009`
+- `p-c07faa0462ff50617be59246`
+- `p-9aee78095940200355c2c701`
+- `p-43b6b5530a09c8dae6e62266`
+- `p-62bea19661abcae246b43c6e`
+- `p-f47c72a93136b42ea8aa253b`
+- `p-66523739b53979a9d6fe9e31`
+- `p-2df189aa0e435f77d2d9ef1d`
+- `p-962e1bc10d634959e1d0e5a1`
+- `p-dce75133bf5048d86ee1fa1a`
+- `p-e804d3e4733a7f871a44c5a1`
+- `p-6a568dc04b9b366a4d1bd524`
+- `p-138695c75d9716b6875fe09a`
+- `p-2bb2158972e9abbee89e030d`
+
+## rq-f19a13f12b4197179eab407fa51b9ac6
+
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 110
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-74f6ea406498d67e7088571b`
+- `p-12e29a511cc5fc53a9f5da48`
+- `p-9bb98087ea784b85274e7680`
+- `p-10ffbbab1c1f6c49001eecea`
+- `p-2f9ca5aeefd788a3ff215383`
+- `p-dfbde299ea804137a1d591a7`
+- `p-642eba4d57bf9c1d8f2cd621`
+- `p-decd56ecf62ad1ef214b7aeb`
+- `p-d38080f62bbd429fb3a29525`
+- `p-9dac1ca6e37b366ea7f21bfa`
+- `p-b437bd34946c3ff7b2fd4d39`
+- `p-4cf335eaf3761cf24abc79e9`
+- `p-22237da7d1bc970b4bad9082`
+- `p-3e56931c129aa21cdc0b316e`
+- `p-60d3ca0162820a8fb22442f2`
+- `p-ba6a0cbb4b4516e1cb61d956`
+- `p-c77c30827c443fddf28b42cf`
+- `p-b8614dc5b71d595161424522`
+- `p-626510ee3f7c746e19c44416`
+- `p-1557e1dccb4ef43b4d93daf5`
+
+## rq-955d670da9f089595b6422a1769b78ac
+
+- Source: [pipelines-act-1965](../generated/sources/pipelines-act-1965.md)
+- Archived SHA-256: `b922647356125d397f0178d878453cec63c76a85f88eff447df5e73f5feec8e8`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 2; candidate signals: 7
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-89e9a1cf0601d726367c4f41`
+- `p-d00f7f60e86b39af7ed08870`
+
+## rq-b13874a811fa357c5dd67f1c9a2c06aa
+
+- Source: [pipelines-works-royal-decree-1988](../generated/sources/pipelines-works-royal-decree-1988.md)
+- Archived SHA-256: `5f0c06c7cdb5febdfa87aa74d4dce3f69956bb093c4486d131075e1da3f1f8a3`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 10; candidate signals: 16
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-ccc3ecc76d9df12a177faa6a`
+- `p-597e73507e952574f7a5a86f`
+- `p-8fac3b515acc70e5b5587033`
+- `p-6894002f61d65fc9a92f7831`
+- `p-d706e4d2bb6c0e5462a4b30c`
+- `p-e2cbbd99ccae0ae2383355a6`
+- `p-d005a8d707b3a97f83022a68`
+- `p-c5b3530fa4aa01619f09f5fb`
+- `p-ed7f1e4b79e16e1e720b2187`
+- `p-cfa2db442a03726a42c2d2b1`

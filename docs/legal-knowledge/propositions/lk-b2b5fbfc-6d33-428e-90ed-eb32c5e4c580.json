@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580",
+  "kind": "financial",
+  "title": "Public contracts, payment of the price (royal decree of 14 January 2013, art. 66, § 1): the price is paid either at once after full performance or by part payments as performance progresses, as the contract documents set out; when progress gives a right to payment the contracting authority records it in an official report, and the contractor must first submit a claim (schuldvordering) before it can be paid",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "REG-600e2dda-9c52-4d23-9743-554e20fddcca"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-22363f1786abe4bff8dd9257",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De prijs van de opdracht wordt betaald hetzij ineens na volledige uitvoering ervan, hetzij met betalingen in mindering naargelang de uitvoering vordert en volgens de modaliteiten bepaald in de opdrachtdocumenten."
+    },
+    {
+      "id": "e2",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-22363f1786abe4bff8dd9257",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zodra de uitvoering van een opdracht zodanig is gevorderd dat zij recht geeft op betaling, wordt hiervan proces-verbaal opgemaakt door de"
+    },
+    {
+      "id": "e3",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-22363f1786abe4bff8dd9257",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De opdrachtnemer moet evenwel een schuldvordering indienen vooraleer hij kan worden betaald."
+    }
+  ],
+  "actor": {
+    "text": "The contracting authority (aanbesteder), which pays the price and draws up the official report, and the contractor (opdrachtnemer) of a public contract within the decree's scope, which must submit a claim.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "action": {
+    "text": "The price is paid at once after full performance or by part payments as performance progresses, following the arrangements of the contract documents; as soon as performance has progressed so far that it gives a right to payment, the authority records this in an official report (proces-verbaal); the contractor must submit a claim (schuldvordering) before it can be paid.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "LR5 improvement 2026-12-11: split from the compound record lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7, which a blind final review (ATOMICITY, MAJOR) found joined four independently amendable rules (art. 66 § 1 payment and claim, art. 66 § 2 part payment on suspension, art. 67 of the decree on advances and arts. 12/1 to 12/8 of the Public Procurement Act). This successor holds art. 66, § 1 only. The part payment on suspension (art. 66, § 2) is in lk-31d35d32-4684-4c76-8581-3f4028fef066 and advances (art. 67 of the decree read with the Act) in lk-65c3e72e-dc6e-4d90-9fc8-29a47bc9c59f, based on the same archived passages; the original keeps its text, evidence and history.",
+    "Source: royal decree of 14 January 2013 laying down the general implementing rules for public contracts (algemene uitvoeringsregels), archived Justel consolidated Dutch text ('Inwerkingtreding : 1 juli 2013'; text updated to 16 September 2024; amended by royal decrees of 2014, 2017, 2018, 2023 and 2024). The archived HTML renders legacy-encoded characters (§, °, é, ë) as U+FFFD; quotes avoid them. Amendments after 16 September 2024 and force on 9 December 2026 were not verified.",
+    "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules. The decree's art. 5 and 6 were not quoted here.",
+    "The payment procedure and terms for works (art. 95) are in lk-1fc6f79b-d57a-4a6d-9ac4-3ec31db0fd9c, late-payment interest (art. 69) in lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414 and slowing down or suspending for late payment (art. 70) in lk-854df95f-61da-4218-9f13-0d588d100e15. Art. 66/1 (electronic invoicing) was not proposed.",
+    "Negative scenario: a private client's works contract is outside the decree, so this rule does not govern its payment.",
+    "For Flie: Flie does not issue invoices or claims and makes no payment-term calculation.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Atomic successor: art. 66, § 1 (payment mode, official report, claim before payment), which the original stated as its main action."
+    }
+  ]
+}

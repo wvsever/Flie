@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b18d3f6f428fb613ef84b00c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-b18d",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "456b220a237a6123891c2a52ade29c2b5e6fb694",
+  "startedAt": "2026-12-10T20:24:25Z",
+  "completedAt": "2026-12-10T20:26:02Z",
+  "assigned": [
+    "lk-65cd6283-555b-46cd-b677-de17c898981d",
+    "lk-28388bba-2953-4dc7-b656-8c16251850da"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-65cd6283-555b-46cd-b677-de17c898981d",
+      "inputSha256": "60ad2ca2e5cbf5873b8afcf8e4dd680ed665397da8656bd017aab775e30efca2",
+      "outputSha256": "a883be0d9d5fdd667dd11914bea65078143e81d2a68662ee4c7897aa9c969453",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a, f1] Art. 155 § 1 also states that the extra costs disregard the price revisions of art. 38/7 § 2 and the reductions for lesser value of art. 71, and that the prices used are increased by VAT where applicable. These bases of the extra-cost computation are omitted; § 2 (inspection of services performed for account, the defaulting provider's right to attend) is also not stated. No stated claim is wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e11"],
+          "proposedCorrection": "Add to the extra-cost condition, with verbatim evidence from art. 155 § 1, that price revisions (art. 38/7 § 2) and lesser-value reductions (art. 71) are disregarded and that prices are increased by VAT where applicable; mention § 2 at least in the limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added with verbatim evidence."
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "[Opus a, f2] The title says the authority 'may take' an ex officio measure, the action says it 'takes' one; art. 153 says the redoing 'geschiedt' by an ex officio measure. The general power to take ex officio measures (art. 47) was not read. Not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b, f1] The title and action present the ex officio measure as following directly from the provider's failure to redo the services ('failing which the contracting authority may take an ex officio measure'). An ex officio measure (art. 2, 14°: a sanction for a serious shortcoming) is governed by the common provisions that apply to service contracts: every shortcoming is first recorded in a proces-verbaal sent at once to the provider by registered or equivalent dated electronic sending, and the provider may submit its defence within fifteen days (art. 44 § 2, with shorter periods for serious wage-payment failures or illegally staying third-country nationals); the authority may take the measures only after that period, if the provider stayed inactive or its defence was judged unjustified, or earlier if the provider explicitly admitted the shortcomings (art. 47 § 1); the decision is notified by registered or equivalent dated electronic sending, after which the provider may no longer intervene in that part (art. 47 § 3). Art. 47 § 2 also defines own management and contracts for account as measures at the defaulting provider's cost and risk, and art. 47 § 4 gives the authority any saving. These cross-referenced prerequisites materially condition the authority's power and the provider's cost exposure and are missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "missingSource": "procurement-execution-rules-2013 arts. 44 § 2 and 47 (passages p-dc37f398313443a9e9d179f2, p-5de9f996cbb94918fbf3c5b1) are not cited",
+          "proposedCorrection": "Add a condition, with verbatim evidence from p-dc37f398313443a9e9d179f2 and p-5de9f996cbb94918fbf3c5b1: the ex officio measure follows the general procedure of arts. 44 § 2 and 47 (proces-verbaal of shortcoming sent by registered or dated electronic sending; fifteen days for the provider's defence, unless shortened under art. 44 § 2, third paragraph; measure only after that period if the provider stayed inactive or its defence was rejected, or earlier on its explicit admission; decision notified by registered or dated electronic sending). Reword the title to 'may, after the procedure of arts. 44 and 47, take an ex officio measure'. Optionally add a DEPENDS_ON relationship to a record holding arts. 44 and 47 if one exists.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against archived arts. 44 § 2 and 47: proces-verbaal sent by registered or dated electronic sending, fifteen-day defence period (shortened to at least five or two working days in the wage and illegal-employment cases), measures only after the period or on prior explicit admission, decision notified by registered or dated electronic sending. Added as conditions 2 and 3 with verbatim evidence e12 to e17 and DEPENDS_ON links to lk-bb6f566c (art. 44) and lk-ee5d5b6f (art. 47).",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-dc37f398313443a9e9d179f2",
+            "p-5de9f996cbb94918fbf3c5b1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b, f2] Art. 155 § 1 also provides that price revisions under art. 38/7 § 2 and lesser-value reductions under art. 71 are disregarded in computing the extra costs, and that the prices used are increased by VAT where applicable; art. 155 § 2 (acceptance of services performed for account under the original contract's rules, with the defaulting provider's right to attend tests) is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e11"],
+          "proposedCorrection": "Add the second and third sentences of art. 155 § 1 to the extra-cost condition, with verbatim quotes from p-b7728f4caaf9233b74c91698, and mention § 2 in the action or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added with verbatim evidence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b2495e4770a37a2bfa81cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Review set to null; digest changed. Added verbatim evidence and limitation line dated 2026-12-10."
+    },
+    {
+      "propositionId": "lk-28388bba-2953-4dc7-b656-8c16251850da",
+      "inputSha256": "80d329fb0904aac6e6a84b5b2778fa8059b3751bf841af93551cfaef2043b75f",
+      "outputSha256": "3dd66b71d85856009bc617aa3e5f2d06bcb9a630df2ac82b058bdb2e5b174df4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a, f1] Art. 154, sixth paragraph, second sentence: where the contract documents make partial periods binding, missing them is penalised by the special fines in the contract documents or, failing those, by fines computed under the first paragraph. The record states only the non-binding case (final period only), so the binding case could be read as exempt from fines.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add, with verbatim evidence, that binding partial periods are sanctioned by the special fines in the contract documents or, failing those, by fines under the first paragraph.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added with verbatim evidence."
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b, f1] The fine base is stated as 'the value of the late services' computed on 'the original contract amount' without saying whether VAT is included. Art. 46/1 of the same decree (inserted by royal decree of 22 June 2017, in force 30 June 2017) excludes VAT from the calculation base of the delay fines of art. 46, which are the delay fines whose rate art. 154 sets for services. Without it the financial amount of this P0 financial record can be overstated by the VAT rate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "missingSource": "procurement-execution-rules-2013 art. 46/1 (passage p-2ac228f5e0746d564f9bc57d) is not cited",
+          "proposedCorrection": "Add to the quantities, with a verbatim quote from p-2ac228f5e0746d564f9bc57d: VAT is not taken into account in the calculation base of delay fines (art. 46/1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 46/1 (inserted by royal decree of 22 June 2017, in force 30 June 2017) excludes VAT from the base of the delay fines of art. 46. Added as quantity 3 with verbatim evidence e10; limitation notes that art. 154 does not repeat the exclusion, so its application to art. 154 fines is read from the common provisions.",
+          "resolutionEvidence": ["e10", "p-2ac228f5e0746d564f9bc57d"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b, f2] Art. 50 gives the provider a refund of imposed delay fines, in whole or in part where it proves the delay is due to the contracting authority or to the circumstances of art. 38/9 § 1 arising before the contractual periods expired (with interest by law at the art. 69 rate), and in part where the fines are disproportionate to the minor importance of the late services (deemed where the unperformed services are under five percent of the total contract amount, the performed services are normally usable and the provider did everything to finish quickly). A refund request must be made in writing, on pain of forfeiture, within ninety days of payment of the invoice on which the fines were withheld (services). These derogations materially change the fine finally borne and are not stated; the exceptions array lists only the EUR 75 floor and the parts/phases rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "procurement-execution-rules-2013 art. 50 (passage p-74f4dacf3cbe99cea51b5afe) is not cited",
+          "proposedCorrection": "Add an exception (or a separate record linked by EXCEPTION_TO) stating art. 50 § 1, 1° and 2°, § 2 and § 3, 2°, with verbatim quotes from p-74f4dacf3cbe99cea51b5afe; if kept outside this record, name it in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 50 § 1, 1 and 2, and § 3, 2 (written request on pain of forfeiture within ninety days of payment of the invoice on which the fines were withheld, for services). Added as exception 4 with verbatim evidence e11 to e17 and a DEPENDS_ON link to lk-ee5d5b6f, which states art. 50 in full.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-74f4dacf3cbe99cea51b5afe"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b, f3] Art. 46 provides that delay fines are independent of the penalties of art. 45, are due without notice of default by the mere expiry of the performance period without a proces-verbaal, and are applied by law for the total number of days of delay. The record's 'Fines run per day of delay' and the actor text ('charges fines') do not convey this. The last sentence of art. 154 (binding partial periods are sanctioned by special fines in the contract documents or, failing those, by fines under the first paragraph) is also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add to the timing or conditions, citing p-79ed2856a266ed4661965719, that delay fines are due without notice by the mere expiry of the period and applied by law for all days of delay (art. 46); add the binding-partial-period rule of art. 154, sixth paragraph, from p-c42aceffc9c7a63c965f8722.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Binding-partial-period rule added (exception 3, e9); art. 46 timing statement (fines due without notice) not added, left OPEN as MINOR."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79ed2856a266ed4661965719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f4dacf3cbe99cea51b5afe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Review set to null; digest changed. Added verbatim evidence and limitation line dated 2026-12-10."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

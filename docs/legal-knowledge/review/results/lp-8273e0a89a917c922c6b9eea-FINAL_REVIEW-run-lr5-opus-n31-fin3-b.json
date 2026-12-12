@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8273e0a89a917c922c6b9eea",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-fin3-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ff5baff839d81eb46500223816c60bbf089bfc70",
+  "startedAt": "2026-12-11T17:02:02Z",
+  "completedAt": "2026-12-11T17:04:45Z",
+  "assigned": [
+    "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+    "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+      "inputSha256": "f2501e0142fcf6aae43f979999098eae91cdda159048a19360caf927a7dc1c7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says art. 23, § 3 'is quoted from the current (1248590) and future (1429112) versions', but e3 quotes only the current version (p-f3ecca7de2875d3d2b33a305); the future § 3 (p-37b3ea738e479c4f5335d0b1) is identical but not quoted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword to: 'Art. 23, § 3 is quoted from the current version (1248590); the future version (1429112, p-37b3ea738e479c4f5335d0b1) has identical wording.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5de7875164d08857e122c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b3ea738e479c4f5335d0b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e39af1f37324af9f3400134b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-321a38526ba36df224103d6a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23": "71890e4f08f35f3611ddfebb491c327a52b60a833113c2c4d2535596f1bec56e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text and the amending act behind the publisher's 3000-01-01 future version (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f2501e0142fcf6aae43f979999098eae91cdda159048a19360caf927a7dc1c7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or field-service company that operates a permit- or notification-bound installation on its own yard or depot, leases land or owns land in Flanders can be the art. 11/22 duty-holder this exemption relieves; the record bounds contractor-on-client-land status as unknown.",
+        "blind": true
+      },
+      "notes": "Art. 23 § 1 (historical contamination) quoted exactly; cumulative conditions, partial exemption and § 3 derogation correct; art. 22 last paragraph (remediation duty by law 'met behoud van' art. 23) consistent. VLAREBO art. 52 and art. 25 § 2 pointers verified. Future version § 1 and § 3 identical. Bound target d2cbefe3 digest current."
+    },
+    {
+      "propositionId": "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+      "inputSha256": "e6dddadac7a9143fe710cb86768618a9f4075ec0d92e0563e85e7e0d6428e730",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5de7875164d08857e122c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-321a38526ba36df224103d6a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8bb33908-f61d-4dad-b179-d3ffab6be519": "cf1a628eaf55b752bf7e76cee1c47a1e02cc723deaabcc7bd4f5c572a264d758"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text and the amending act behind the publisher's 3000-01-01 future version (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e6dddadac7a9143fe710cb86768618a9f4075ec0d92e0563e85e7e0d6428e730",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or field-service company that operates a permit- or notification-bound installation on its own yard or depot, leases land or owns land in Flanders can be the art. 11/22 duty-holder this exemption relieves; the record bounds contractor-on-client-land status as unknown.",
+        "blind": true
+      },
+      "notes": "Art. 23 § 1 third paragraph applied mutatis mutandis to the user; substitution flagged as reading. Gebruiker definition exact. Edge evidence uses art. 22, 3°, which expressly names the user's art. 23 § 1 exemption; acceptable. Bound target 8bb33908 digest current. Negative scenario sound."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 26.6,
+      "detail": "run once by the orchestrator at ff5baff839d81eb46500223816c60bbf089bfc70 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at ff5baff839d81eb46500223816c60bbf089bfc70 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

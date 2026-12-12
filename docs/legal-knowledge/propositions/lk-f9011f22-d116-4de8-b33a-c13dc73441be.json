@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-f9011f22-d116-4de8-b33a-c13dc73441be",
   "kind": "obligation",
   "title": "Fire resistance at service penetrations",
@@ -12,6 +12,8 @@
       "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
       "passageId": "p-e46cdf67c030602e930fb46a",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De afdichting van de doorvoering moet het scheidend vermogen van de wand behouden, dit wil zeggen het vermogen om te voldoen aan de criteria van de vlamdichtheid (E) en de thermische isolatie (I) op de plaats van de doorvoeringen."
     },
     {
@@ -20,7 +22,59 @@
       "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
       "passageId": "p-e46cdf67c030602e930fb46a",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "De afdichting moet voldoen aan de vereiste criteria gedurende tenminste dezelfde tijdsduur als vereist voor de wand."
+    },
+    {
+      "id": "e3",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-e46cdf67c030602e930fb46a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor enkelvoudige doorvoeringen van leidingen met een diameter kleiner dan of gelijk aan 160 mm zonder isolatie of met onbrandbare isolatie mag het criteria van thermische isolatie verwaarloosd worden; het onbrandbaar isolatiemateriaal beantwoordt aan de klassering A2-s1, d0."
+    },
+    {
+      "id": "e4",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-e46cdf67c030602e930fb46a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor een wand van een leidingenkoker is de vereiste duur evenwel"
+    },
+    {
+      "id": "e5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-e46cdf67c030602e930fb46a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- tenminste de helft van de tijdsduur van de brandweerstand vereist voor de kokerwand, en"
+    },
+    {
+      "id": "e6",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-e46cdf67c030602e930fb46a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- een minimale tijdsduur van 30 minuten."
+    },
+    {
+      "id": "e7",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-e99e147582f9239107ca3408",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze bepalingen zijn niet van toepassing op de luchtkanalen, verluchtingskokers, rookkanalen en brandwerende kleppen."
     }
   ],
   "actor": {
@@ -32,12 +86,42 @@
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "For single penetrations of pipes with a diameter of at most 160 mm, without insulation or with non-combustible insulation (class A2-s1, d0), the thermal insulation criterion (I) may be disregarded.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "For a wall of a service shaft the seal needs at least half the fire resistance duration required for the shaft wall, and at least 30 minutes.",
+      "evidenceIds": ["e4", "e5", "e6"]
+    },
+    {
+      "text": "These provisions do not apply to air ducts, ventilation ducts, flues and fire dampers.",
+      "evidenceIds": ["e7"]
+    }
+  ],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Archived Dutch consolidated Royal Decree. Confirm applicable annex, building classification, permit date, exclusions, design conditions and authority interpretation. Do not treat this proposition as a design certificate or a blanket requirement for all construction work.",
     "Unreviewed research; no effective period established. Empty exception list is not proof of no exceptions."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
+    "propositionSha256": "cd4c19ac53917008c0b28f4fc1ff1e68cec66603ad5ac083cd41b287b6dfc828",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: chapter 1 of annex 7 (penetrations, points 1.1 to 1.8) of the royal decree of 7 July 1994; the 160 mm and service-shaft exceptions and the exclusion of ducts and fire dampers were added with their quotes. It is a fire safety rule for work a contractor carries out, which fits the fire safety entry."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

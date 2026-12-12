@@ -2,294 +2,251 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-4f33e23433a30446c0846cf4`
+Batch identity: `rb-961882be795470feadd4524d`
 Packages: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Privacy, monitoring, retention, records and electronic signatures; Site safety, basic safety training, coordination, accidents and asbestos at work.
 
-## rq-6019f76e9a2e2754c4eca8dee357f0b9
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [civil-code-book-6-extracontractual-liability-2024](../generated/sources/civil-code-book-6-extracontractual-liability-2024.md)
-- Archived SHA-256: `39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde`
+## rq-077c62071aa946b21cdc59cf45de8c85
+
+- Source: [nar-cao-68-binding-royal-decree-1998](../generated/sources/nar-cao-68-binding-royal-decree-1998.md)
+- Archived SHA-256: `a38f39bbf165f833857b511533faefacc29724aa6f4861a6de87c732ecf77d11`
 - Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 9; candidate signals: 9
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-aac54a04598046209726d291`
+- `p-45f80c78add78a1c55a4c5f8`
+- `p-cebba5999f63dc7685530551`
+- `p-5e4f74aed70f9648d39a63fd`
+- `p-8c82c59b9cac0de71aefb133`
+- `p-c0364480ff1656ffb936254e`
+- `p-39f85eb7cf1a3cb37530764e`
+- `p-e84dca620541e6a068fa41e1`
+- `p-50f63c3d2d75aa830d973c33`
+
+## rq-05b1034f781c889c0c5fcec29377c8a4
+
+- Source: [nar-cao-68-camera-surveillance](../generated/sources/nar-cao-68-camera-surveillance.md)
+- Archived SHA-256: `fc91e6246d0ae7c656a9fdb4683792a3d4e110dec2b805ea4cd98af428016a9e`
+- Authority: CAO; extraction: EXTRACTED_WITH_GAPS
+- Passages: 11; candidate signals: 12
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-842421425a0e4778b6b320ac`
+- `p-0b49bfcde410fed8c4c81433`
+- `p-c0065a3f980542b43018764e`
+- `p-f14f67be61148daa10c23e57`
+- `p-409247c3f089f5873b49e3a0`
+- `p-8fbe444b4316abd5215cbc08`
+- `p-e3a407b7f26357dedbe71dbe`
+- `p-31429841d49c91bbf249d713`
+- `p-1368a30838b1ef61987a445f`
+- `p-bd0d70191941531769e066fd`
+- `p-9a1faa638abfa3610349e701`
+
+## rq-26576ac57826c51264a6a40211dae4c1
+
+- Source: [nar-cao-81-binding-royal-decree-2002](../generated/sources/nar-cao-81-binding-royal-decree-2002.md)
+- Archived SHA-256: `a6fb44bc5305c314e8e9ca55c72ef6e7f7003727eea774798f4c35ce7b23e5dc`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 19; candidate signals: 27
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-79d620853941f695259f7584`
+- `p-3f084c844621fc5bc1dea868`
+- `p-b4896a59299c131116f7665c`
+- `p-aff830256e4db33de90b4a7c`
+- `p-c76146d76baeac716b7404ce`
+- `p-f2f73cbd40137e34195d4746`
+- `p-04d68e6dd5c6305f506429f2`
+- `p-6cc4cbfba565a5496fc0b564`
+- `p-6a51b508aba02305da7593ff`
+- `p-2a11f79fceb378af31ddc126`
+- `p-273bf39765bbf7383e4321b5`
+- `p-c636d701caa1ef5238d9abfe`
+- `p-0d68118933b7bd6d0f52c2cf`
+- `p-774758d72427992f23fb11ff`
+- `p-cbbfd7064c25e248386dfd03`
+- `p-63944a967923426fe179b3d9`
+- `p-47cee3b95c45c25a059a23d5`
+- `p-78cf3fa0aefee4554cc23550`
+- `p-231bc430723975e6d2fa8480`
+
+## rq-aa801b4f1da243aa271129dac5b3d9c4
+
+- Source: [nar-cao-81-online-communication-monitoring](../generated/sources/nar-cao-81-online-communication-monitoring.md)
+- Archived SHA-256: `12f78b1def1d03ba11c20c262b4617b2b182cbd8228aa79bcc912c35d07a55ad`
+- Authority: CAO; extraction: EXTRACTED
 - Passages: 20; candidate signals: 20
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0e4e6b5e9464b40e8be94842`
-- `p-dfcdb6b564cc3e17eb13db3a`
-- `p-e513f3dcfdbbb012712b1b56`
-- `p-7eb1cd323fc916c1c9a8a0cf`
-- `p-12ac9e86840f387a58169f6c`
-- `p-d33682746ff5cd639d278321`
-- `p-0e88e6efa87791a372adb94b`
-- `p-176a5f5ea77e9f20a375ecb1`
-- `p-71ad1b48f05389bcadfde4b1`
-- `p-b796a0f756bc687e930ca8ad`
-- `p-d403189030d23676aa2cee48`
-- `p-534d420498769f18cd24b9aa`
-- `p-ec5aa78f888794ee5662b707`
-- `p-875c307fd93be2ac3cb27000`
-- `p-1731b36d3a6f9f82ec4a324c`
-- `p-ba407e6281c7e31b258156e2`
-- `p-289bc95d853c5d523542ce5e`
-- `p-178f8a6b3bc7a62ccb2e945a`
-- `p-835ce406823c574593281edd`
-- `p-900eca9315d2ab39d2f31a17`
+- `p-435c5832b05394292e6d9913`
+- `p-08cfb05355fb3f0df1a480a0`
+- `p-814b9b21a2dfac45aef6e8c8`
+- `p-202727ec5ca0583b7caa2f70`
+- `p-bb22bf7f085dc3fabcad8294`
+- `p-8f6baa6ca88749b417481e82`
+- `p-85f4b34d8c464e1a44c4f9c7`
+- `p-f47ba97e5b66a81bbc0a3078`
+- `p-9d935bb66f3672190760aa54`
+- `p-6dffe003abb3db20188ade1c`
+- `p-560216728a7ec609952997a2`
+- `p-30dd519ee2781faa53031b3b`
+- `p-496ca81c2184eded7e3167b4`
+- `p-29bfc38727485614a4da0901`
+- `p-b624201c1aa7bbc4e5d96ac3`
+- `p-411c8d618cee01b3e28234ef`
+- `p-a72837c98c48f1219bd26a82`
+- `p-ae8ef889686f65f348e14aab`
+- `p-c26e64812115738e89aa9d2f`
+- `p-8170383df9e10d748a90f6b8`
 
-## rq-16a1065bc5ad3c99dabf42b584a3fba7
+## rq-975b23578e059ba3b3dd4416e5746402
 
-- Source: [civil-code-book-6-extracontractual-liability-2024](../generated/sources/civil-code-book-6-extracontractual-liability-2024.md)
-- Archived SHA-256: `39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 24
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-411e29b9cbb3bd4c23fecff3`
-- `p-614973a38591e4cec5f570a6`
-- `p-56ba91521c8f595ae41a684f`
-- `p-7096f837d4fbabca0c4fffbd`
-- `p-d62c7d9da731ba8c65164628`
-- `p-1e1295067948c46f1d646d80`
-- `p-dcb8d1b1d28df2a4efb580cf`
-- `p-d997028b278348a767ea7ec2`
-- `p-88acdc19db7d445b5f1d6af0`
-- `p-4105e4a0af053bb7afbc4126`
-- `p-b69d524c23a6890f49b0a568`
-- `p-c80d4a0404880fcc02827137`
-- `p-d8905a30fe264c5530272ffc`
-- `p-cda709ae0b15660fd7cef1e0`
-- `p-443a13a2abde081c94aebeba`
-- `p-ebd8d40e2e38d4893db58fa0`
-- `p-00c826eec2c21f5689846d8f`
-- `p-c84744f45dee1aadd873bbf1`
-- `p-8980ce961edfe593de87ba3c`
-- `p-bcb334764c06fe82d821d13c`
-
-## rq-627c3778848071aa85e9a009616b8e8d
-
-- Source: [civil-code-book-6-extracontractual-liability-2024](../generated/sources/civil-code-book-6-extracontractual-liability-2024.md)
-- Archived SHA-256: `39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Source: [nar-cao-81-online-communication-monitoring](../generated/sources/nar-cao-81-online-communication-monitoring.md)
+- Archived SHA-256: `12f78b1def1d03ba11c20c262b4617b2b182cbd8228aa79bcc912c35d07a55ad`
+- Authority: CAO; extraction: EXTRACTED
+- Passages: 5; candidate signals: 8
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-05aae465b963bdf588447cd7`
-- `p-db79b83c9a7fec6b4d5640b5`
-- `p-128a22fdb0f5fda5745ce057`
-- `p-49b78da0efd2caf5ffef97c6`
-- `p-81066c8520cb204f5e8c79b8`
-- `p-eaad53137849d5bc11f2d82f`
-- `p-a51fc52b01f8a56fdf8a0c3c`
-- `p-dbb611ce9d05c94dac4b8834`
-- `p-317432a100629e6c33c908e7`
-- `p-9e7420c8482473838f60c06b`
-- `p-4f80261807b7afe1a4f1e087`
-- `p-d371a36e3106fa2c8f18a2cd`
-- `p-724147a73b3d0c2fbb01c38e`
-- `p-5d5c9cd83352f7244efdb404`
-- `p-d14e864c7abb44f092d49a2d`
-- `p-0eac38450115f5db8a4d0c3f`
-- `p-fd7dd31fdecf0b20800ff36e`
-- `p-91bf40c790630bb7c0918b77`
-- `p-ddb932cbece493e098cbf304`
-- `p-a20369604ea28f6a55a17f26`
+- `p-92b641f3e90bf427def66ab4`
+- `p-d8acc016df5b2aa5bdc47587`
+- `p-69d60f8f3c07577ad5efc31f`
+- `p-66e6761394c800311356818a`
+- `p-7c728b7b28bc5fc8f99faab0`
 
-## rq-3491571bed562d3116129128864d2f5e
+## rq-6b6353b70527f674f9cbca14e5f6216c
 
-- Source: [civil-code-book-6-extracontractual-liability-2024](../generated/sources/civil-code-book-6-extracontractual-liability-2024.md)
-- Archived SHA-256: `39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde`
+- Source: [accident-declaration-royal-decree-2003](../generated/sources/accident-declaration-royal-decree-2003.md)
+- Archived SHA-256: `b1a64dc5afb9335955591f642a9119e5c2383f8a47fe5d1ebb6eb31784afa3f3`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
+- Passages: 8; candidate signals: 14
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6b217f247c9efd8befe8ca49`
-- `p-51b8e7c0c9bc2c9c0d3f0e6a`
-- `p-8fe27332304e4529be7f7d94`
-- `p-a973f6abcbe609f9885a72ae`
-- `p-8ef38ee7b5d23f007d509644`
-- `p-612b4d53b1c96413dfcbc23c`
-- `p-bf37b46b3bc6f262ce0cfb77`
-- `p-7acc945cb623d1d13123b6e6`
-- `p-71a8a7aef831473e18fa9c96`
-- `p-eb71f9c62f562492e056cd2c`
-- `p-7e465b41470976b162b4a01c`
-- `p-006c6ab287dc31326ad37f89`
-- `p-16749bda4a6af4df0200d349`
-- `p-d9e6fde27c2cda56478addca`
-- `p-a15981fc6885833984d4e7c5`
-- `p-152622a2f17f948189261d6c`
-- `p-02b4bb4df0beafee29d6d0f4`
-- `p-cccee2b23b454be1c708fd24`
-- `p-3d3f40d8706466cc56fe154e`
-- `p-52c9e28ab1cbe4c8e829db5b`
+- `p-fa30be9e62adaa659da7716f`
+- `p-57e16c03bc7abb13e4beefea`
+- `p-f5c6c5e230aa2cc75b32aea9`
+- `p-75248c1f962d00ee900c1108`
+- `p-d849206f8085e63236a6b82c`
+- `p-0ac8c2d0dc907baf85e56c13`
+- `p-4e3d0e2a17e26cec31637e0e`
+- `p-d6af2679e0052e9bf0ca09be`
 
-## rq-463fd25bedbf6f4f3c0918321d30d416
+## rq-0ef9ef70304aaf3ca5a3d5c9ce37fa1c
 
-- Source: [civil-code-book-6-extracontractual-liability-2024](../generated/sources/civil-code-book-6-extracontractual-liability-2024.md)
-- Archived SHA-256: `39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde`
+- Source: [accident-royal-decree-2024-04-24](../generated/sources/accident-royal-decree-2024-04-24.md)
+- Archived SHA-256: `54ebc0243203da798aa3714320c21b9af64eedd245a6693eed2efbbc037307f0`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 44
+- Passages: 20; candidate signals: 28
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0fb2705f71b8963e6f690beb`
-- `p-ab9040e9443363043eb11725`
-- `p-c3ed11521d44c20e735a0405`
-- `p-b1483ae53e3c63fb12a6352b`
-- `p-886b5727c82cbf4501fac32a`
-- `p-144ab176ae570c19dfb43ce6`
-- `p-ca088039b7f685d8602d926c`
-- `p-2354d990f572e736bd41086a`
-- `p-cc020539d89890f40ed2e069`
-- `p-5d13555c1cd0726b5f9a5338`
-- `p-c011607b893ecd40373877a8`
-- `p-586a6165fb38dd3a5608ad83`
-- `p-47da50df9b4f5f7f3056940e`
-- `p-a0a950d03dd39c506a79af23`
-- `p-bd66443c80865e69311e6f8f`
-- `p-142332907427e9fe6d727395`
-- `p-650ed440501b0fb967d05949`
-- `p-ba766259bd25adfda96d865d`
-- `p-35992fc9cf1f47e0964d3733`
-- `p-b8a65d4f817c2d01a2282c9d`
+- `p-7c01979d794bb59d324f3f84`
+- `p-ccf6b4152fe1702603750e11`
+- `p-1ff6640a0d8d314831f6908c`
+- `p-3ad54fbf286ce9f048251e86`
+- `p-0a0d0ae5e84c995c834f4ff2`
+- `p-778acb0dd10985f671f9b255`
+- `p-cd0f40f1175e15fd8c25dc10`
+- `p-9849a4ad3d6a354292ebf41c`
+- `p-371169b85c818c47eaf852f4`
+- `p-35c8286e5606fcb15fb3a3f8`
+- `p-27a93b74544e081b8fc8c70b`
+- `p-7bb0589758e416b5baba3a15`
+- `p-2d5dd168ea8658a9974abdac`
+- `p-efd1ee432ba10423077f66dd`
+- `p-04d11df27153f3b622fbbdfc`
+- `p-d8ece69f4cd7e70aec4e7ba7`
+- `p-3cbdba9200cf97f4d6f3b762`
+- `p-0a413299bc9fe95cb8f78ed6`
+- `p-980178dd6dee45a8b099dbd0`
+- `p-a9822c1196ad5c7bfea8771f`
 
-## rq-17cc519d2e23ed91ac1d208812645981
+## rq-9fde29036d1abaddd77af67eea384f85
 
-- Source: [civil-code-book-6-extracontractual-liability-2024](../generated/sources/civil-code-book-6-extracontractual-liability-2024.md)
-- Archived SHA-256: `39d1cce04e23481bb3ed1f5b094ef4c343ff2cb0c2112d98dac2169b27318bde`
+- Source: [accident-royal-decree-2024-04-24](../generated/sources/accident-royal-decree-2024-04-24.md)
+- Archived SHA-256: `54ebc0243203da798aa3714320c21b9af64eedd245a6693eed2efbbc037307f0`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 17
+- Passages: 20; candidate signals: 57
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-1dcedd33c729aa31d5be8281`
-- `p-d9d387278b54975ea9f86d07`
-- `p-c9e61b0031ecad719011d222`
-- `p-5916353784fd194dbbf2c560`
-- `p-b08574ff4866d95af10727c8`
-- `p-031485e20343b9a2552e37f8`
-- `p-b2596cb3964db4383b81eb82`
+- `p-ea229858af704f2d5603a765`
+- `p-7842898e04f758e09957512d`
+- `p-80900c74f8d103e947fcd9b2`
+- `p-905882e5a472cc52ccbdbab5`
+- `p-c57a9efb77aa090be0868add`
+- `p-8b1c42daf87d0202ffba4a84`
+- `p-da53590f6178d00e96aaf036`
+- `p-3840f49fd2bd0481314eb77e`
+- `p-41bcc7496812828039c316d4`
+- `p-84e66895250ee69f24f38900`
+- `p-c8e9d0dcd378b86139c09541`
+- `p-f8b81e5ae8dc1212dae11a79`
+- `p-c16f478f7b8f3a1296ca714c`
+- `p-1b3ffde6d6955a842ff0eea6`
+- `p-7fb70459fefe8509b68bb5b1`
+- `p-1965d6b11f8e17ec3359fc45`
+- `p-fcedebaa180c5db732cb4592`
+- `p-93141aef3a322e55c3be4437`
+- `p-8a9add5ae70801771fe87a86`
+- `p-f3dfcbad12891d8bf7747122`
 
-## rq-17c38a5f5913eb4ff9e2a0c05b88974b
+## rq-a2d8b48e101bfdde1972e67a843c1998
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [accident-royal-decree-2024-04-24](../generated/sources/accident-royal-decree-2024-04-24.md)
+- Archived SHA-256: `54ebc0243203da798aa3714320c21b9af64eedd245a6693eed2efbbc037307f0`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
+- Passages: 10; candidate signals: 24
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-4534eb1be6525a58d92704ee`
-- `p-2395363d25e0e9c5524530da`
-- `p-5d79dd83f4134c6426fe9040`
-- `p-bd5f7db396570aa318464a9d`
-- `p-d6fdeca56bb1305011ecc4d4`
-- `p-15a9de33ae47bc703a0cccbf`
-- `p-4c8c37885721debf5b780dd0`
-- `p-f51225d09c47de4ec85179af`
-- `p-de93ffc1bf27ef62e2786bda`
-- `p-86bbe045be10da9c80092316`
-- `p-cc590b3ae621544cb3687825`
-- `p-c80a858210005fb98d5dab28`
-- `p-eb387dd1c7e9745ef188afe1`
-- `p-7d67f511358299c4273bdeb6`
-- `p-bf802566b11c85f1535996b8`
-- `p-b77ccd3e8b24b5423fef9307`
-- `p-42a82c622e97ee102f2ba271`
-- `p-395ebda2d55e7a45939bd2dd`
-- `p-ca422b927ab083e71f5d5ae6`
-- `p-353c6a9237d0892dcfda59ab`
+- `p-c5dc441d5bfa8fe712906423`
+- `p-c1b3326a531dfba79e564eea`
+- `p-c397fb236395c80e0f879111`
+- `p-59a7e53fc536caadc789babd`
+- `p-471004314aa9605ad2640f5c`
+- `p-a83c0c15cf5475686e29cc5e`
+- `p-6b2d3bf0d48e692f75815192`
+- `p-0d9eab2617785133ad803e46`
+- `p-85f3fae3a2011942947f1ab3`
+- `p-37dd3fe3998b69f171c7bf0a`
 
-## rq-c1fafa390f3c2ddcebb450a673e85cfa
+## rq-99a4ca4ae679aead2611d5a0eb00a088
 
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b288f0a561252ab83295ea3d`
-- `p-eb9e1d24bb68a418fb4ec313`
-- `p-3abe016d627eacafd98ae9b2`
-- `p-e03fe6f1f49fee5adaf00f56`
-- `p-a062d8767742639bd7251661`
-- `p-961ffa963214fc5d60c33fd8`
-- `p-758b70a221c5a8e8f3fa4df5`
-- `p-f54aaf57874529210e850c09`
-- `p-c86ebcc1ac60079d6e0a9a47`
-- `p-bb2aba9b7c964512cfd19ea5`
-- `p-ed3b9bea2f9250ffa3c30342`
-- `p-0f07c3a8caf4c31c8de20b94`
-- `p-e44e575ca7c392aef6c9681c`
-- `p-7877c09014527b620dcc3612`
-- `p-3a201baefac6f45ff1b4f549`
-- `p-de012859b714894625b743e4`
-- `p-6456ffec0e79782b919f787b`
-- `p-a4a3fc6a7c07067e02abefa6`
-- `p-d1712e7bc5db158ddaaaf56b`
-- `p-3696b0ce90f4d25d03dfbbc2`
-
-## rq-0bd36b1839c78cef76a063af4cb2f466
-
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e8a6580f6f620b11f2ced05a`
-- `p-e2024c34438b483c093173e6`
-- `p-cb446f4f2e3559df6a9e5155`
-- `p-accef34bcb74b62b9e974cc6`
-- `p-30504d96473f43ac373196da`
-- `p-f9c3d322a97ce7398d7579ff`
-- `p-decd136c76af0eb81ed7f24a`
-- `p-328d3ed020c9598147f304d9`
-- `p-553610bfc1a579fd94c94de6`
-- `p-982ec7468b6ad6537cb07e01`
-- `p-9c52ca183019988f4de9f120`
-- `p-088682003092c52c3a8032f5`
-- `p-872e40001e77f24e1f2af4ec`
-- `p-0bbcf101b5e0a5e9fb4bb2e7`
-- `p-1136a05284df877760c8d314`
-- `p-21ae6a776935206d3653c311`
-- `p-ca90dd8ac3654c7cc6bfd979`
-- `p-e6789f1e664f679fdf2b0620`
-- `p-73d3459854d00392a151a965`
-- `p-bfc7c0f4f3e24da4ff4d2350`
-
-## rq-f4fa862dbab11388f011947ee1913da7
-
-- Source: [civil-code-book-7-2026](../generated/sources/civil-code-book-7-2026.md)
-- Archived SHA-256: `3d899d0309d564ec2ee30577772c965cc7ee513e70ab104fe95db29cc1c8756e`
+- Source: [accidents-at-work-act-1971](../generated/sources/accidents-at-work-act-1971.md)
+- Archived SHA-256: `1b816f1e56085f72067a1ded5e44e670467ba2156aca6b5a0f618341843102fd`
 - Authority: LEGISLATION; extraction: EXTRACTED
 - Passages: 20; candidate signals: 26
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-440817396c54486a67be98f9`
-- `p-4d89eaf107dfd4cda97471db`
-- `p-db8a5f1b30fc51729f05ed7d`
-- `p-d26a882ccb37314dfc9f4075`
-- `p-a5d05fbe5c96ae3030ed726d`
-- `p-b9673f40aaf0ec23df59d503`
-- `p-1cdcbd1e29c599983765ea76`
-- `p-2aa53b47cf2546226e7e8788`
-- `p-f37dc19b55065d78c0dea3d7`
-- `p-a112dba02ec68cc7e2fd134d`
-- `p-0502b2a00861807a41d55a15`
-- `p-68942560c890fd0ff49c76e5`
-- `p-c4c12edf267e27c9f8d2ed49`
-- `p-a9eb3e756d807a242d568d41`
-- `p-aee733bc8acc43ef29a77932`
-- `p-17cf4c847b28f17831755f6e`
-- `p-b54dcd2406aaff05ccd80677`
-- `p-06e59afe6831524335e0371a`
-- `p-9234fcc00f5b0b0aa9699729`
-- `p-1648c7021f851e1de475bfd8`
+- `p-4894c77464554b696a5dbaa5`
+- `p-41bbd71776d811a49da981a9`
+- `p-9d08ac5c3adef2d1bb642bb9`
+- `p-cf5b2c70efa78cd1ed797aa3`
+- `p-7d3f200c9a4eb71ca6a9e1cb`
+- `p-fde8177e27f4b1530320f907`
+- `p-2d288bca9b588c594f76b2e0`
+- `p-cd1551fd3afc1fa3bd280aee`
+- `p-32262cf94f4afb6a801a8669`
+- `p-7d28ddb5027418a91752aa6c`
+- `p-66999fe99ce312fe3db59fd5`
+- `p-bd9892e3fc00e24c81ce926e`
+- `p-39884cbf6ae6f1898b5708eb`
+- `p-604a96e0a3237cdd58c830d8`
+- `p-b26aa7261dca18243bc0496c`
+- `p-db4b1324f7b1e0a8932bf9fb`
+- `p-06c50b6379e58798f8bf9887`
+- `p-c2df7139b6e68221db269f59`
+- `p-af69ab66efa023dba1da6178`
+- `p-700fc4757957f84740cf58b3`

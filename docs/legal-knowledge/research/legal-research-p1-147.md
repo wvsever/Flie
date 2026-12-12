@@ -2,269 +2,237 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-e00341cbe21a811b26ab7fe5`
+Batch identity: `rb-187c351c0545d28208242498`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
-## rq-13acc86c08318ae931def44e25a232b3
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [walloon-site-coordination-rules-decree-2015-07-16-gazette](../generated/sources/walloon-site-coordination-rules-decree-2015-07-16-gazette.md)
-- Archived SHA-256: `e0182f57ca03f03194af310a764c31bf785e4085cfd023cf46bcf4a447629ed4`
-- Authority: SECONDARY; extraction: EXTRACTED
-- Passages: 11; candidate signals: 29
+## rq-68e332558014447d40b49565150407ab
 
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-fa867ac09b0eff01b7bdcb26`
-- `p-00cdacee434c2922e4c704be`
-- `p-79af082e491e321ae334be26`
-- `p-2f6139dd790f359fa7d47cfd`
-- `p-8b1f74bf98c2b0089274eb18`
-- `p-524fa3bef19257d2365ab498`
-- `p-3ddbd30dc4e7e7557c4ce8ab`
-- `p-ddb9136117abebb0808ff641`
-- `p-f5e93e3edf4f8decacf87531`
-- `p-77820d8495111190ac66684c`
-- `p-b91bdcdd744c87fab167c66b`
-
-## rq-c9091c8e7a61ac4572f51b38b62abd59
-
-- Source: [walloon-soil-decree-2018](../generated/sources/walloon-soil-decree-2018.md)
-- Archived SHA-256: `4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6`
+- Source: [eu-regulation-582-2011](../generated/sources/eu-regulation-582-2011.md)
+- Archived SHA-256: `de9b026b5c481239548fb157fa70a92c5a8f35d95be57f126186e1841b49de22`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 114
+- Passages: 16; candidate signals: 55
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3f5c69775bab72cfa7f6fa8a`
-- `p-1b499f8597a09cf957cb04ab`
-- `p-c1093c5bf272a1c5bde0af4a`
-- `p-9b7bf505f37d4c7214e3999b`
-- `p-8f60397c63b3a000fe9e5d43`
-- `p-dde343587cdae487f86b2617`
-- `p-50c6dce052800f64d50a8454`
-- `p-e0ca73944ff508cf15c3b309`
-- `p-5e8696fc520da17ca6a423f8`
-- `p-77b7f478c16584c4342467ea`
-- `p-490b9aa6c91e84d9ba23ae2e`
-- `p-88c4032d791400c941c8b146`
-- `p-6ac9efa868674a7c1f1f2a1f`
-- `p-756678e5956c9ba770cc1cf2`
-- `p-c90406f7b8b5a34d8cb52685`
-- `p-91c013781e5a78d4f0e7044f`
-- `p-8f0ae9c2ed40537cab0d907a`
-- `p-4df659a251a97c16b708bc73`
-- `p-ed3d9c509472be7a7175f3a0`
-- `p-f6ca3de2d8c893bd274cbefc`
+- `p-d83362499b36f078a5de1cc9`
+- `p-541b9b96a59d9f8f06ba6dc0`
+- `p-fac50bb968abf6af0819aaea`
+- `p-8d4f347fda4a3a5395a2d288`
+- `p-c79b7d97dec072061db0f706`
+- `p-a7dc7da48a6c5a74a94babd0`
+- `p-001c8afb633ddfafa2a6a799`
+- `p-3bdc67e564ee8aa0abeab1d0`
+- `p-26a3cd751f2067904ee93e2a`
+- `p-4ce4c66d347f657f6aba9fb6`
+- `p-072c883e8eedf98cfe5d7177`
+- `p-e5033db6b32199caa823f8dc`
+- `p-aec912359f003de9cc7efbb8`
+- `p-a39a9d661b23f05559617d8e`
+- `p-5e06937bfc25a27db098422b`
+- `p-0f55c4ce1074ac17df328eba`
 
-## rq-56a9238876e403e516f83f86cb0050f1
+## rq-6f04a54bf0a850a66748465dbf06d991
 
-- Source: [walloon-soil-decree-2018](../generated/sources/walloon-soil-decree-2018.md)
-- Archived SHA-256: `4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6`
+- Source: [eu-regulation-595-2009](../generated/sources/eu-regulation-595-2009.md)
+- Archived SHA-256: `b6319f10a660ed0c088fdc8ffd259ca462b4e78ca00b082c7b6c24901f880817`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 104
+- Passages: 15; candidate signals: 100
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3b11af1b5b982387a70a9421`
-- `p-7c20d0a67220a9a924bac28c`
-- `p-053e67283da9d2d3d26e9f21`
-- `p-4b7479333265dbec3ada8f0d`
-- `p-f1471d0a654bfe79676c9464`
-- `p-24a2249906fc3c561cebecc3`
-- `p-2364b870013aa1d4bf761061`
-- `p-abea646502493f4196a5db3a`
-- `p-1d291ed712c9137e9f698318`
-- `p-0f195d0efb0ae94b34c74e38`
-- `p-c0370bce044e27bb92555c09`
-- `p-3fa68df780b275b8aee062c2`
-- `p-c4f8b7d068668ae74c68d494`
-- `p-50c58122d356764cfe63eb17`
-- `p-e4df890a1ab126ace1a948bf`
-- `p-8bf792a2e1c448ebf6e65811`
-- `p-cb2d7ce49860443fee015ae8`
-- `p-e50accaea6f19f72153c86e3`
-- `p-95ec3d34ef152c3f3704e819`
-- `p-198388bfa015c683dd243bbd`
+- `p-756b31e626f1c20d3a55d17c`
+- `p-4c8b7b0624cad10ecaeb1923`
+- `p-e0f8ce31312cb9ac21985350`
+- `p-5da11b55023f3b79d28598e8`
+- `p-e38b26e6fd6c2ecedfa19bb6`
+- `p-8e7051c84bfbce8959c80525`
+- `p-6c1aac764714e8f7c8717c82`
+- `p-69482a0099e0b91172e25b26`
+- `p-3dd1d1977447e7c35ed39e7b`
+- `p-4cd86b00ee754cf91794bb86`
+- `p-2ab62aac59e5d5b44fc98dc1`
+- `p-7b61262f16336724ddaf7e40`
+- `p-6f98fe296a0b1c567219ccff`
+- `p-5206091a173a3eb173260f27`
+- `p-2bddc518d63f1c67f273a410`
 
-## rq-468e89bf5a97a8df54d307c24b710fa3
+## rq-05e7031e1fecf6e30d42e53b6f70b59c
 
-- Source: [walloon-soil-decree-2018](../generated/sources/walloon-soil-decree-2018.md)
-- Archived SHA-256: `4c4608723e6c8daadc40bd2d3d3a6792824bc4eb929c7d5f3e1fa8232d0782f6`
+- Source: [eu-regulation-595-2009-consolidated-2020-09-01](../generated/sources/eu-regulation-595-2009-consolidated-2020-09-01.md)
+- Archived SHA-256: `25c6fa847c29fb4949c35024c4b6b8fbead03a1f6aabdb8758c6662726eff01b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 64
+- Passages: 9; candidate signals: 33
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-42c2865c4a9a3ef9989c0f8b`
-- `p-36595b38078152a171aa18fc`
-- `p-20c2873f3762fbc7ed1d5130`
-- `p-81fa343850474bacdb8c722d`
-- `p-81b972d497f081a6f3232e6b`
-- `p-6ee754a844c4508d0ba3ae5a`
-- `p-51c04465ad64e722a1c704bd`
-- `p-822d51b588824b5ab341a55d`
-- `p-a5ad89dd789c51b1ebb64b52`
-- `p-464bdbf12b1b71aef7e71e0f`
-- `p-166680128acd8aca8bcb02e0`
-- `p-34f409e3a810137f635bf69b`
-- `p-f7d466b08925a20c417634ca`
-- `p-25ba1d866ceb91f954adef7d`
-- `p-61c6e10bf073ef14940b4383`
+- `p-f7777af9afe7308f3de45181`
+- `p-221f9b43cbefe5b353f14b47`
+- `p-0e925bb6d22c1fcecf5e2c86`
+- `p-5b63fab9c9a7f9ff2f927dd0`
+- `p-acae47274f44dc86e6c4ae98`
+- `p-031ce844050a7dfb4238f4be`
+- `p-68386d2dd7a022bc85f93541`
+- `p-bca8ac21d465d3b85eb0c4e1`
+- `p-9d0fd8b12c569b837f5c14d5`
 
-## rq-c7dc56ba072d2a2b87947b029f28cc1c
+## rq-84c7986d9c59c845cd271a8bb4283922
 
-- Source: [walloon-soil-traceability-decree-2018](../generated/sources/walloon-soil-traceability-decree-2018.md)
-- Archived SHA-256: `bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf`
+- Source: [eu-regulation-715-2007](../generated/sources/eu-regulation-715-2007.md)
+- Archived SHA-256: `156ef359d79435705d3085e70ead17f43f21d0534ff89eb63852bccb5f15ef1a`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 114
+- Passages: 13; candidate signals: 59
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5a29d20db2a825da28173881`
-- `p-7f03e401d0f75b7ee0e986ce`
-- `p-0069d4ab780d56a1e500da91`
-- `p-84390720f7a099c4fecc2557`
-- `p-e0a66383e8feb65835538fe6`
-- `p-28628c025d77420f8226a048`
-- `p-44f9ff70ffefde3d12bdbf53`
-- `p-83fb967b9e5919cad40598ed`
-- `p-71f52878df8e58f5b63958a4`
-- `p-43812075ffe20ab946c63bb5`
-- `p-3710f12041bd14bd3d555901`
-- `p-9798da87758611d233f79f6c`
-- `p-496d10e7e3367f0be4dcb28e`
-- `p-1be5e06689aa4ef426c264d9`
-- `p-0ce1b84687f7033c8f66a005`
-- `p-94b410ed87b6f549ef0185f2`
-- `p-f127ddc4b3e1ea8cc23c55f6`
-- `p-aa892574644df27bfd07e6c1`
-- `p-5d9e1ccbf9a4608e1b41de8b`
-- `p-f59e6235cd460a68f57ef9f4`
+- `p-ec974f6980aa52ce8da2a486`
+- `p-2dc2dc2e559ecdeb0d805b60`
+- `p-7f0026a737ef8df7bfcde0bc`
+- `p-c5b6afacdf59649aa080d5cc`
+- `p-6fe4d3c6337aaea8b2566da8`
+- `p-e00a2675d37015cfda90c370`
+- `p-5b8271bad852665be0df334d`
+- `p-89749819ee47361c9622bca7`
+- `p-675ff3cf073c840df731aadf`
+- `p-3165120fefcf91f44edeb6ca`
+- `p-40dcc85fcf7bc05762227be6`
+- `p-66dafe0d26cca2e6bc344492`
+- `p-de27edb3c48d172cdce2a619`
 
-## rq-ea23efe56dd87f27fb04bc0c7f218a1a
+## rq-d11b5b5717437c255e54cac578a6b580
 
-- Source: [walloon-soil-traceability-decree-2018](../generated/sources/walloon-soil-traceability-decree-2018.md)
-- Archived SHA-256: `bd8c307f677b191409df3da736289f3dd1d1cf14f382411a49075a0f8e1d3bbf`
+- Source: [exceptional-vehicles-royal-decree-2010](../generated/sources/exceptional-vehicles-royal-decree-2010.md)
+- Archived SHA-256: `651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 35
+- Passages: 20; candidate signals: 88
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-849a669c336f63a7befb6071`
-- `p-d2e2d827405f0d51e14ac340`
-- `p-ef1e21191d76bc40990293de`
-- `p-4d3038f413d7514b27831f8f`
-- `p-fa9f759f9d85fda6a278a113`
-- `p-44092b75681cf2707582c244`
-- `p-cebc2699146a4b808d74b95a`
+- `p-9526292f50fab1163582eee9`
+- `p-a609757a812ac11417c98bd6`
+- `p-120c22e7d59332457930700d`
+- `p-12eccd093f8791af8553d380`
+- `p-e96f158589ad42e2569337c1`
+- `p-de71782c340e7b4b249d9287`
+- `p-3069523122739de0492ae693`
+- `p-acc35a6ca2ed19098ed35a9d`
+- `p-6616c05c8eb504d36a7304c5`
+- `p-734400650de892154a3ca932`
+- `p-7336353a8e6dc2a80d751f06`
+- `p-9749b75768b9c226b71e9782`
+- `p-a9960525ef18317c46f067f9`
+- `p-acefa47d5354ee02a9269e74`
+- `p-1a071ea6756317a6cb6aeb20`
+- `p-b6d9fbf7d723a5d759f675eb`
+- `p-8183c13102a97940dd88a447`
+- `p-24f3e634163d903c54d19a0c`
+- `p-8acbd9f21d611fcbd1e90127`
+- `p-cbc48ba133ea796f70bd54f4`
 
-## rq-0dd75a7c30b7d4eb0822c340f0956ebc
+## rq-f7dd94daddb50d9fc524a4cdcab32a0e
 
-- Source: [walloon-swcs-general-credit-rules-2026-10-08](../generated/sources/walloon-swcs-general-credit-rules-2026-10-08.md)
-- Archived SHA-256: `b5ed38ee2ca3e0975450ca1f7a200a3b1ab1bc5c3c59ae5527683ca184507482`
+- Source: [exceptional-vehicles-royal-decree-2010](../generated/sources/exceptional-vehicles-royal-decree-2010.md)
+- Archived SHA-256: `651e296292150998622457dfdf6e25c4308c38615e46c8d58e6a1d2e25489a54`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 28
+- Passages: 10; candidate signals: 51
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-530d2d0126326390406409f0`
-- `p-b5556b60c517ae6d559f7805`
-- `p-d78f599b92bc2d100a8bb567`
-- `p-b9c5334ecb322c526bf72a9e`
-- `p-c60c20d629d76bcef396e13f`
-- `p-1b651ad530df7f7a46698b42`
-- `p-121f4b0b89fd4db5bb851791`
-- `p-7f8c2b47b4b6569a4a108f04`
-- `p-c355acaa440ca32e9c284288`
-- `p-6fed6a401aca16c8b4f490ce`
-- `p-74d186e318fa0c7aa5af5660`
-- `p-4472e680cde24854d73b41f0`
-- `p-4d3fa2cd1892934b54ee6755`
-- `p-0e46baa8869e3c901dc10a8c`
-- `p-69a1488dc26ad94d6cc430e5`
-- `p-75ed59d512ada05900420025`
-- `p-67a1818b2f87e0b7445cb5e2`
-- `p-ff1ce562fdfeaa29abb598d7`
-- `p-7ebff90ce5f961eae644f348`
-- `p-c74590f8e88498f099d05772`
+- `p-527bcf1a47c025de411b5846`
+- `p-2ccf88acd103c9ac95718ef7`
+- `p-64258b4546fea663747657ab`
+- `p-e6d3bcb0fabc8653fe2bf4a7`
+- `p-add67173c769b3f96acde7c0`
+- `p-2e8de4e22e7d7552eedca837`
+- `p-c2d80cf1d1ff3426dac0503f`
+- `p-86b41c75b6166168ce9dba6b`
+- `p-906b919140d0e5ab81b8fd2d`
+- `p-2317fbd5952e734b3690de0b`
 
-## rq-5eda9444c84d8171502f1d4089dd0433
+## rq-c9604aa95ca251f211dcece040b8e9a2
 
-- Source: [walloon-swcs-general-credit-rules-2026-10-08](../generated/sources/walloon-swcs-general-credit-rules-2026-10-08.md)
-- Archived SHA-256: `b5ed38ee2ca3e0975450ca1f7a200a3b1ab1bc5c3c59ae5527683ca184507482`
+- Source: [gas-safety-act-1970](../generated/sources/gas-safety-act-1970.md)
+- Archived SHA-256: `4156f713e24c8f224d1bf569aec8d1cc99ec9c00428c4784d782d4c3b1e15a4e`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 16; candidate signals: 39
+- Passages: 3; candidate signals: 10
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-a4f8801094ba4646f8fed660`
-- `p-b09fe54dbe88f334d3eedea9`
-- `p-4928d25b5cf6156c7af4eb1c`
-- `p-bf3124698ea2b03f87e775d2`
-- `p-ad2e9670b5e9918ae66d5337`
-- `p-5701f11fefed9823dc1d5807`
-- `p-7d6e08c6cff60df32a780c60`
-- `p-8dcf1f2bca3513539c90977f`
-- `p-ca4f997380a346f330d03868`
-- `p-7eeaa2f3f14ef0fa4b95cbfd`
-- `p-0168bc10bc757c6e79b26d31`
-- `p-d9a9b5ef582dae4be181c82c`
-- `p-53dc39ee7195675aa0bfff31`
-- `p-99ab6b4e4eccd991ec1e9467`
-- `p-e8920a0307f0a7ea72eaac52`
-- `p-634a0d7cd01876c84bf5f175`
+- `p-d164aef4b0283d5521f4a230`
+- `p-b455c6046a9b968feaedff07`
+- `p-a477a061479818479adc06b1`
 
-## rq-1e89a4308109d7b0c3bba2b62d690f96
+## rq-7a47235988aed8e4fb27f2e377be4cd1
 
-- Source: [walloon-swcs-specific-credit-rules-2026-10-08](../generated/sources/walloon-swcs-specific-credit-rules-2026-10-08.md)
-- Archived SHA-256: `6bffdaf14c56fbac398d430d5bbe92016d5a6fc87bec7dc213012e0af5c8feba`
+- Source: [gas-safety-royal-decree-1971-archived](../generated/sources/gas-safety-royal-decree-1971-archived.md)
+- Archived SHA-256: `32143480cce50135a2155727ffc1124eff472b2e985a4e0a38fc3480dfbdca96`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 18
+- Passages: 20; candidate signals: 59
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-3d8cf586e7605e289902f489`
-- `p-25eccc926da59bd6d788068e`
-- `p-95d4e32319273209b88c217b`
-- `p-9cbf1e72acf4813661185aa2`
-- `p-3bac22458802a316cf21d387`
-- `p-12ee822fb0579e826c743bad`
-- `p-c03007dfc0466a1ba567412f`
-- `p-065035c16c217ffc02914a50`
-- `p-daf1de436f9f726d7b6bcbd3`
-- `p-5eb6e3745b6f248d8c900368`
-- `p-93b8cb7a192b3919a8af6056`
-- `p-8ae78f632f3362ac0e6a431a`
-- `p-0bd7aa9380c546f22c269e01`
+- `p-dfcd1c904a1353d21235047a`
+- `p-ae1dc8052d3cd9792c664094`
+- `p-78bed57453a72417d4628df0`
+- `p-23fba1ad5bd324646d17de55`
+- `p-e58aa2b2f416881641008d67`
+- `p-7c690a8dd86451b69cf03f10`
+- `p-a954424847a382d08a403453`
+- `p-46cf022cc61592de09f34889`
+- `p-1a4f0f63c371b01134aacc77`
+- `p-1f617a5eeecaa2bf94f41fc4`
+- `p-d6f3e57bc015461995442c90`
+- `p-52a1904db11d2479e60cc1c7`
+- `p-6bb823132674daff03e0eb1f`
+- `p-afaed385c641f3e6a8a2bcf4`
+- `p-dd79e4cc3747ed56c5ef1fa3`
+- `p-5f6c124b81f7114e275e33d2`
+- `p-1373b95f69e2c416c40b2451`
+- `p-312593f376a8f983f0d36c0b`
+- `p-aaa055a47285ea4c9ad89bae`
+- `p-dcae6039e1b11cf2346f732b`
 
-## rq-c52a57e7e8fcd2adaf16c1522e355521
+## rq-9efe83f0d030e915ee3ce0203a8569ab
 
-- Source: [walloon-waste-circularity-decree-2023](../generated/sources/walloon-waste-circularity-decree-2023.md)
-- Archived SHA-256: `e224c39414ca1be0f4991cf3bf20f130e7b324fcf59f917c6ade5bac9e867dfb`
+- Source: [gas-safety-royal-decree-1971-archived](../generated/sources/gas-safety-royal-decree-1971-archived.md)
+- Archived SHA-256: `32143480cce50135a2155727ffc1124eff472b2e985a4e0a38fc3480dfbdca96`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 43
+- Passages: 2; candidate signals: 6
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-32144bb31e431495f32265a0`
-- `p-b7cf1a382d673776905a545a`
-- `p-eea5d6daee70a402c9829434`
-- `p-5dc37856627af9f8458d7f6b`
-- `p-8ce2d6ff9295ce6c46265785`
-- `p-57d6d94f9174aeb46a60c6bb`
-- `p-5c17583640587fad0108a688`
-- `p-4bf77f0c0bc697250f6c9a19`
-- `p-88ddfbe16433b8ef042f89d1`
-- `p-7b0ecd3aef70c43c165a579c`
-- `p-196ba231ff2776f8ff7464c9`
-- `p-1a7e3f8355ddd7bc732e505d`
-- `p-8641a5f9ae78603b8bdd1174`
-- `p-a5bd2698295d0d7bd18ad4af`
-- `p-204ea51a4cf3855d0c3075ef`
-- `p-44bf4eea1fcc525e4591a3f0`
-- `p-6d04b0898d0b8a8dc270046b`
-- `p-047658248697cba5cc2584d3`
-- `p-9ee3ca1ea1c7d0805f2b875d`
-- `p-d5c14d4828a3ed1243c87973`
+- `p-3b198e5563801b37735d1914`
+- `p-4e81e97a50e037cbeb622e85`
+
+## rq-86d04ecc50945f15006223cd6fd9c455
+
+- Source: [tachograph-royal-decree-2016](../generated/sources/tachograph-royal-decree-2016.md)
+- Archived SHA-256: `bfb704c89456dfc30f4277e3326f6de1d78deb35b6623d4e253b67f683f80425`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 86
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-89ae1917e284d286842f1ca1`
+- `p-9707d77d8f34b88c93edfeff`
+- `p-d0077e18884318120fe35c05`
+- `p-8c2f2ec0453cdcfc0da35419`
+- `p-7f65171b524bd638a3a077bf`
+- `p-7f921df7b003df81f831edb7`
+- `p-09f6ceae732338122e1d6b01`
+- `p-ad354b9b39cc9c151012b311`
+- `p-4ad58eeb1e17dac086811735`
+- `p-066e28b4e48c01c8d7ee0284`
+- `p-05fa69466c058e22c4982005`
+- `p-a1c2915dedc51478770a7482`
+- `p-74459cadc33ccaeedbdc9d75`
+- `p-aa207be6075a798c539b61db`
+- `p-75afb259de943532efa038d0`
+- `p-3d3da42ac9bc06e3f5ed5c40`
+- `p-d78c908b89a556ed8a97cfc6`
+- `p-e006d586def825064bcfef69`
+- `p-64735617c1edbc874a04bc0b`
+- `p-bbac625ca0ac1e0cdd6c0a5d`

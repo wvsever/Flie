@@ -200,7 +200,7 @@ describe('ComplianceCard', () => {
     expect(text).toContain('1 required, 2 not decided yet');
     expect(text).toContain('Daily presence in Checkinatwork (CIAW)');
     // A required duty names its recorded deadline.
-    expect(text).toContain('Due: each working day, before work begins.');
+    expect(text).toContain('Due: each day, before entering the site.');
     expect(text).toContain('Why: This site has no declaration of works for this day');
     expect(text).toContain('No explanation is available for this result.');
     expect(text).toContain('Not applicable (1)');
@@ -232,6 +232,11 @@ describe('ComplianceCard', () => {
     expect(harbour).toContain('not known yet: Declaration of works');
     expect(yard).toContain('People on site (0)');
     expect(yard).toContain('No one is assigned to this site on this day.');
+    // Where the company must register in CIAW, the office page notes each person's own duty
+    // (Welfare Act art. 31sexies, § 1, until 31 December 2026); a worker's screen does not.
+    expect(harbour).toContain('register their own presence immediately and daily');
+    expect(harbour).toContain('art. 31sexies, § 1');
+    expect(yard).not.toContain('art. 31sexies');
   });
 
   it('links an administrator to where the gap is closed', async () => {
@@ -294,6 +299,31 @@ describe('ComplianceCard', () => {
     );
     // The fixture without the second amendment's facts says nothing is recorded.
     expect(yard).toBe('No region recorded');
+  });
+
+  it('explains the declaration of works below its amount with the company’s own contract (art. 31)', async () => {
+    const { fixture, root } = await render('admin');
+    fixture.componentInstance['overview'].set({
+      ...REGIONAL,
+      sites: REGIONAL.sites.map((site) => ({
+        ...site,
+        evaluations: [
+          {
+            obligation: 'declaration-of-works',
+            ruleVersion: 3,
+            party: 'company',
+            state: 'not-applicable',
+            reason: 'below-declaration-threshold',
+            nextAction: null,
+          },
+        ],
+      })),
+    });
+    await settle(fixture);
+    const text = root.textContent;
+    expect(text).toContain('the works entrusted to your company is below the amount');
+    expect(text).toContain('royal decree of 27 December 2007, art. 31');
+    expect(text).not.toContain('whole site’s amount');
   });
 
   it('links to the site to record a missing region, and says what is not recorded', async () => {

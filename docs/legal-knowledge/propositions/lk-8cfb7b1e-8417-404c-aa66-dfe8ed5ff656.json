@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8cfb7b1e-8417-404c-aa66-dfe8ed5ff656",
+  "kind": "definition",
+  "title": "Commercial representative status applies only to permanent representatives; commission due on every accepted order",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e609cdc8e043ad5d6aa6deb5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op de bepalingen van deze titel kan zich alleen beroepen de handelsvertegenwoordiger die in dienst wordt genomen om op bestendige wijze zijn beroep uit te oefenen"
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-e609cdc8e043ad5d6aa6deb5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "niet verleend aan de bediende die er af en toe mede wordt belast, samen met zijn arbeid binnen de onderneming, stappen te doen bij de cli�ntele."
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-5f165554f812e1faf60f63d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het commissieloon is verschuldigd voor iedere order die door de werkgever wordt aanvaard, zelfs indien op die order geen uitvoering volgt, behalve in geval van niet-uitvoering door de schuld van de handelsvertegenwoordiger."
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-5f165554f812e1faf60f63d3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Is deze termijn niet bepaald, dan bedraagt hij een maand vanaf het doorgeven van de order."
+    }
+  ],
+  "actor": {
+    "text": "Employer of a commercial representative (handelsvertegenwoordiger).",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Owes commission for every order it accepts, even if not executed, unless non-execution is the representative's fault.",
+    "evidenceIds": ["e3"]
+  },
+  "conditions": [
+    {
+      "text": "The representative title applies only to a representative hired to exercise that profession permanently; an employee who occasionally visits customers alongside internal work gets only the art. 90 commission right.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "An order is presumed accepted unless the employer refuses or reserves it in writing within the contractual term or, if none, one month from transmission.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Default acceptance term: one month from transmission of the order.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
+    "Articles 88 and 90. Of limited relevance to construction field service; recorded because assigned.",
+    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence.",
+    "Review 2026-12-10 (Opus, against the saved texts): the proposition carried no register entry; REG-f8914123-76ae-408a-ad42-755998d8c635 (Employment, PC 124 and mobility) was added because it concerns commission owed to employed commercial representatives, part of the employment and payroll scope of that entry, as for the other propositions on this Act. No claim or quote changed."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "bbcc9005093d6ebc923c0be0e6e2a05c129f5f8ab937ae2eae65d9c47c414aea",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: arts. 88 and 90 of the Employment Contracts Act were read in full; the representative rules reach only permanent representatives, and commission is due on every accepted order, with acceptance presumed after one month without a written refusal. It applies to a company that employs commercial representatives or staff who sometimes visit customers."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
+}

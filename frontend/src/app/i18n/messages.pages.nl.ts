@@ -188,7 +188,7 @@ export const pagesNl: PageMessages = {
   'officialIds.badCoordinates':
     'Vul een breedtegraad van −90 tot 90 en een lengtegraad van −180 tot 180 in.',
   'ciaw.instruction':
-    'Registreer de dagelijkse aanwezigheid van elke ingeplande werknemer in Checkinatwork, de onlinedienst van de overheid, elke werkdag vóór het werk begint.',
+    'Registreer in Checkinatwork, de onlinedienst van de overheid, de dagelijkse aanwezigheid van elke ingeplande werknemer en van iedereen die in jouw opdracht de werf betreedt, elke dag voor ze de werf betreden.',
   'ciaw.open': 'Checkinatwork openen',
   'ciaw.note':
     'Opent de officiële dienst in een nieuw tabblad, waar je aanmeldt met de beveiligde toegang van het bedrijf. Flie stuurt er niets naartoe, bewaart geen resultaat en registreert niemand.',
@@ -316,27 +316,41 @@ export const pagesNl: PageMessages = {
   'catchUp.open': 'Open',
   'catchUp.overdue': 'Te laat',
   'catchUp.granted': 'Gegeven op {date}',
+  'catchUp.unsettled': 'Niet geregeld',
   'catchUp.source':
-    'Arbeidswet van 16 maart 1971, art. 16, en Feestdagenwet van 4 januari 1974, art. 11, zoals het project ze las; niet nagekeken door een specialist. Flie weet niet of een afwijking of een sectorakkoord een andere regel oplegt, en telt geen bouwinhaalrust onder koninklijk besluit nr. 213. Werd de overeenkomst geschorst, bijvoorbeeld door ziekte, dan is de inhaalrust voor arbeid op een feestdag verschuldigd binnen zes weken na het einde van de schorsing, en vóór het einde van een opzeggingstermijn (Feestdagenwet, art. 11); Flie ziet dat niet, dus kijk een te late regel eerst na.',
+    'Arbeidswet van 16 maart 1971, art. 16, en Feestdagenwet van 4 januari 1974, art. 11, zoals het project ze las; niet nagekeken door een specialist. Flie weet niet of een afwijking of een sectorakkoord een andere regel oplegt, en telt geen bouwinhaalrust onder koninklijk besluit nr. 213. Werd de overeenkomst geschorst, bijvoorbeeld door ziekte, dan is de inhaalrust voor arbeid op een feestdag verschuldigd binnen zes weken na het einde van de schorsing, en vóór het einde van een opzeggingstermijn (Feestdagenwet, art. 11); Flie ziet dat niet, dus kijk een te late regel eerst na. Voor een deeltijdse werknemer is de inhaalrust gelijk aan de werkelijke duur van de arbeid op de feestdag (koninklijk besluit van 18 april 1974, art. 1bis). De werkgever verwittigt de door de Koning aangewezen ambtenaar uiterlijk acht dagen na de feestdag, en vóór de inhaalrust verleend wordt (Feestdagenwet, art. 13 § 3).',
   'timesheets.yearlyLink': 'Uren per jaar (bouw): zaterdaguren en uren boven de grenzen',
   'arrangements.yearlyLink':
     'Uren per jaar (bouw): de tellingen van koninklijk besluit nr. 213 voor dit jaar',
   'yearly.back': 'Uren',
   'yearly.title': 'Uren per jaar (bouw)',
   'yearly.intro':
-    'Alleen advies, voor een bedrijf onder paritair comité 124 (bouw). Geteld uit de geregistreerde tijd, goedgekeurd of niet, zoals bij Uren. Flie kan niet weten welke uren bijkomende uren waren onder art. 7 § 1 en niet een andere afwijking zoals vrijwillige overuren (Arbeidswet, art. 25bis), dus telt het alle tijd boven de grenzen van art. 19. Flie laat een geregistreerde 9-urendag de daggrens verhogen; of art. 7 § 1 daarvan uitgaat, regelen de gelezen teksten niet. Bijkomende uren mogen alleen in de zomerperiode of een periode van intense activiteit. Of zaterdaguren meetellen voor de eerste 130 uren, regelen de gelezen teksten niet; Flie telt ze mee. Niets wordt betaald, geweigerd of aangegeven.',
+    'Alleen advies, voor de arbeiders van een bedrijf onder paritair comité 124 (bouw). Geteld uit de geregistreerde tijd, goedgekeurd of niet, zoals bij Uren. Flie kan niet weten welke uren bijkomende uren waren onder art. 7 § 1 en niet een andere afwijking zoals vrijwillige overuren (Arbeidswet, art. 25bis), dus telt het alle tijd boven de grenzen van art. 19. Op een datum waarop een geregistreerde 9-urendag van toepassing is, telt Flie vanaf 9 uur, de daggrens die art. 20 § 1 van de Arbeidswet tot negen uren laat verhogen, en waar de uitkomst verschilt, toont het ook de strengere telling vanaf 8 uur, omdat art. 7 § 1 alleen de grenzen van art. 19 noemt: uren boven 8 in plaats van 9, en dagen boven 9:30 in plaats van 10:30. De bewaarde teksten regelen niet welke telling geldt. Bijkomende uren mogen alleen in de zomerperiode of een periode van intense activiteit. Zaterdaguren komen in mindering van de 180 (art. 7 § 2); de tekst rekent ze niet bij de eerste 130 bijkomende uren, en Flie ook niet. Niets wordt betaald, geweigerd of aangegeven.',
   'yearly.year': 'Jaar',
   'yearly.loading': 'De geregistreerde tijd van het jaar wordt gelezen…',
   'yearly.summary':
-    'Medewerkers: {workers} · Boven 96 zaterdaguren: {saturday} · Boven 130 uur: {union} · Boven 180 uur: {extra}',
+    'Medewerkers: {workers} · Boven 96 zaterdaguren: {saturday} · Boven 130 bijkomende uren: {union} · Boven 180 uur: {extra}',
   'yearly.none': 'Dit jaar geen geregistreerde tijd boven de grenzen of op zaterdag.',
   'yearly.saturday': 'Zaterdaguren: {hours} van 96',
   'yearly.counted': 'Uren boven de grenzen, zaterdagen inbegrepen: {hours} van 180',
   'yearly.aboveSaturday': 'Boven de 96 zaterdaguren per jaar.',
   'yearly.aboveExtra': 'Boven de 180 uur per jaar.',
+  'yearly.firstUnion':
+    'De eerste 130 bijkomende uren vragen het voorafgaand akkoord van de meerderheid van de vakbondsafvaardiging, of waar er geen is, het inlichten van de voorzitter van het paritair comité (art. 7 § 1).',
   'yearly.aboveUnion':
-    'Boven 130 uur: de eerste 130 uur vragen het voorafgaand akkoord van de meerderheid van de vakbondsafvaardiging, of waar er geen is, het inlichten van de voorzitter van het paritair comité; boven 130 gelden § 2, vierde tot zesde lid (meerderheid van de afvaardiging, of een protocol van toetreding medeondertekend door de gewestelijke vakbondssecretarissen).',
-  'yearly.longDays': 'Meer dan 1:30 boven de daggrens op: {dates}',
+    'Boven 130 bijkomende uren: voor de uren boven 130 gelden § 2, vierde tot zesde lid (meerderheid van de afvaardiging, of een protocol van toetreding medeondertekend door de gewestelijke vakbondssecretarissen).',
+  'yearly.longDays':
+    'Meer dan 1:30 boven de daggrens (8 uur, of 9 op een geregistreerde 9-urendag) op: {dates}',
+  'yearly.countedFromNine':
+    'Geteld vanaf 9 uur op geregistreerde 9-urendagen, zaterdagen inbegrepen: {hours} van 180',
+  'yearly.fromEight':
+    'Strengere telling, ook op geregistreerde 9-urendagen vanaf 8 uur: {counted} van 180, waarvan {extra} bijkomende uren tegenover de eerste 130. De bewaarde teksten regelen niet welke telling geldt (koninklijk besluit nr. 213, art. 7 § 1, of de Arbeidswet, art. 20 § 1).',
+  'yearly.aboveExtraFromEight': 'Boven de 180 uur per jaar in de strengere telling vanaf 8 uur.',
+  'yearly.aboveUnionFromEight': 'Boven 130 bijkomende uren in de strengere telling vanaf 8 uur.',
+  'yearly.longDaysFromEight':
+    'Meer dan 9:30 op een geregistreerde 9-urendag (strengere telling, 1:30 boven 8 uur) op: {dates}',
+  'yearly.summaryFromEight':
+    'Strengere telling vanaf 8 uur op geregistreerde 9-urendagen · Boven 130 bijkomende uren: {union} · Boven 180 uur: {extra}',
   'yearly.source':
     'Koninklijk besluit nr. 213 van 26 september 1983, art. 7, zoals het project het las; niet nagekeken door een specialist.',
   'workingTime.hint': 'Opmerkingen over arbeidstijd uit de dagtotalen: {count}',
@@ -358,7 +372,7 @@ export const pagesNl: PageMessages = {
   'workingTime.night': 'Arbeid tussen 20 en 6 uur op {days} (art. 35)',
   'workingTime.open': '{day}: een registratie staat nog open, dus die tijd telt niet mee',
   'workingTime.next.ceiling':
-    'Boven deze grens alleen voor arbeid bij een voorgekomen of dreigend ongeval, dringende arbeid aan machines of materieel, of werken die wegens hun aard niet mogen worden onderbroken (art. 27 § 1). Controleer de registraties.',
+    'Boven deze grens alleen voor arbeid bij een voorgekomen of dreigend ongeval of dringende arbeid aan machines of materieel (art. 26 § 1, 1° en 2°, en § 2), of, voor werken die wegens hun aard niet mogen worden onderbroken, tot 12 uur per dag en 50 per week, 56 wanneer geen dag boven 8 uur gaat (art. 27 §§ 1 en 2). Een koninklijk besluit kan in een sector meer dan 50 uur per week toestaan (§ 3). Controleer de registraties.',
   'workingTime.next.derogation':
     'Ga na of een afwijking geldt, zoals een sectorakkoord of het arbeidsreglement.',
   'workingTime.next.break':
@@ -368,9 +382,11 @@ export const pagesNl: PageMessages = {
   'workingTime.next.sundayHalf':
     'Zondagsarbeid mag alleen in de gevallen die de wet noemt; geldt er een, dan is minstens een halve dag inhaalrust verschuldigd tegen {date} (art. 16).',
   'workingTime.next.holiday':
-    'Werken op een feestdag mag alleen waar zondagsarbeid toegestaan is (feestdagenwet, art. 4 en 10); was dat zo, dan is inhaalrust verschuldigd binnen zes weken, tegen {date} (art. 11).',
+    'Werken op een feestdag mag alleen waar zondagsarbeid toegestaan is (feestdagenwet, art. 4 en 10); was dat zo, dan is inhaalrust verschuldigd binnen zes weken, tegen {date} (art. 11). De werkgever verwittigt de door de Koning aangewezen ambtenaar uiterlijk acht dagen na de feestdag, en vóór de inhaalrust verleend wordt (art. 13 § 3).',
+  'workingTime.next.holidayReplaced':
+    'Deze feestdag viel op een zondag of een gewone inactiviteitsdag en wordt door een andere dag vervangen (Feestdagenwet, art. 6); of de inhaalrust van art. 11 verschuldigd is voor deze dag of voor de vervangingsdag, regelen de gelezen teksten niet.',
   'workingTime.next.night':
-    'Uren tussen 20 en 6 uur zijn nachtarbeid (art. 35). Ze en het uurrooster worden via de procedure van het arbeidsreglement vastgesteld (art. 36); een arbeidsregeling met nachtprestaties vraagt een cao of die procedure (art. 38). Jeugdige werknemers mogen geen nachtarbeid verrichten, behalve in de uitzonderingen van art. 34bis. In de distributiesector en de aanverwante sectoren van art. 35 § 5 is nachtarbeid de arbeid tussen 23 en 6 uur (art. 35 § 2).',
+    'Sinds 1 juni 2026: uren tussen 20 en 6 uur zijn nachtarbeid (art. 35). Ze en het uurrooster worden via de procedure van het arbeidsreglement vastgesteld (art. 36); een arbeidsregeling met nachtprestaties vraagt een cao of die procedure (art. 38). Jeugdige werknemers mogen geen nachtarbeid verrichten, behalve in de uitzonderingen van art. 34bis. In de distributiesector en de aanverwante sectoren van art. 35 § 5 is nachtarbeid de arbeid tussen 23 en 6 uur (art. 35 § 2).',
   'workingTime.next.open':
     'Voeg hieronder de ontbrekende stop toe, of vraag de werknemer de registratie te stoppen.',
   'workingTime.arrangementsLink': 'Arbeidstijdregelingen',
@@ -380,11 +396,11 @@ export const pagesNl: PageMessages = {
     '{hours} deze week, meer dan de normale week van het bedrijf van {normal}',
   'workingTime.saturday': '{day}: {hours} zaterdagwerk',
   'workingTime.next.overtime':
-    'Het akkoord vrijwillige overuren van de werknemer vanaf {date} geldt als de extra uren op vraag van de werknemer waren (art. 25bis): hoogstens 360 uur per jaar, die Flie niet telt.',
+    'Het akkoord vrijwillige overuren van de werknemer vanaf {date} geldt als de extra uren op vraag van de werknemer waren (art. 25bis): sinds 1 april 2026 hoogstens 360 uur per kalenderjaar, die Flie niet telt.',
   'workingTime.next.companyWeek':
     'Binnen de 40 uur van de wet. Ga na hoe het arbeidsreglement of het sectorakkoord deze uren compenseert; Flie berekent geen loon.',
   'workingTime.next.saturday':
-    'In de bouw (PC 124) laat koninklijk besluit nr. 213, art. 7 § 2, zaterdagwerk toe in drie gevallen, onverminderd andere afwijkingen die de wet toelaat (wet van 6 april 1960, art. 5). Het vraagt het akkoord van de meerderheid van de vakbondsafvaardiging, of zonder afvaardiging een protocol van toetreding, ondertekend met minstens één arbeider en medeondertekend door de gewestelijke vakbondssecretarissen. Het vraagt ook het vrijwillige schriftelijke akkoord van de werknemer, ondertekend door werknemer en werkgever vóór het werk begint en op de werf bewaard. Ten hoogste 96 uur per jaar. Leg een ondertekend akkoord vast als arbeidstijdregeling.',
+    'In de bouw (PC 124) laat koninklijk besluit nr. 213, art. 7 § 2, zaterdagwerk voor arbeiders toe in drie gevallen, onverminderd andere afwijkingen die de wet toelaat (wet van 6 april 1960, art. 5). Het vraagt het akkoord van de meerderheid van de vakbondsafvaardiging, of zonder afvaardiging een protocol van toetreding, ondertekend met minstens één arbeider en medeondertekend door de gewestelijke vakbondssecretarissen. Het vraagt ook het vrijwillige schriftelijke akkoord van de werknemer, ondertekend door werknemer en werkgever vóór het werk begint en op de werf bewaard. Ten hoogste 96 uur per jaar. Leg een ondertekend akkoord vast als arbeidstijdregeling. Wordt bij zo’n afwijking gewerkt buiten de zaterdaggrens van de wet van 6 april 1960 (art. 4), dan moet volgens art. 5 “de Minister tot wiens bevoegdheid de arbeid behoort” op de hoogte worden gebracht op de wijze en binnen de termijn die de Koning vaststelt, tenzij het arbeidsreglement in die arbeidsregeling voorziet; het koninklijk besluit van 30 mei 1960, art. 2, vraagt een schrijven aan de sociale inspecteur van het district waar de werken worden uitgevoerd, ten laatste de dag voor die waarop van de afwijking gebruik wordt gemaakt; was dat niet mogelijk, dan wordt de Minister van Arbeid verwittigd binnen de 24 uur na het begin van de werken (art. 2, tweede lid). De werkgever die geen arbeidsreglement ter beschikking heeft op de plaats van de werken, kan deze afwijkingen niet inroepen (wet van 6 april 1960, art. 5).',
   'workingTime.next.saturdayAgreement':
     'Het zaterdagakkoord van de werknemer vanaf {date} geldt (koninklijk besluit nr. 213, art. 7 § 2): hoogstens 96 uur per jaar, die Flie niet telt. Het vervangt niet het akkoord van de vakbondsafvaardiging of het protocol van toetreding, noch de drie opgesomde gevallen.',
   'arrangements.back': 'Instellingen',
@@ -410,9 +426,9 @@ export const pagesNl: PageMessages = {
   'arrangements.hint.nine-hour-day':
     'Dagen tot 9 uur, als de week naast zondag een halve of een hele rustdag heeft (Arbeidswet, art. 20 § 1). Opmerkingen beginnen boven 9 uur.',
   'arrangements.hint.overtime-agreement':
-    'Het schriftelijk akkoord van de werknemer om vrijwillige overuren te presteren, hoogstens 360 uur per jaar (Arbeidswet, art. 25bis). De opmerkingen boven 8 en 40 uur noemen het.',
+    'Het schriftelijk akkoord van de werknemer om vrijwillige overuren te presteren, hoogstens 360 uur per kalenderjaar sinds 1 april 2026 (Arbeidswet, art. 25bis). De opmerkingen boven 8 en 40 uur noemen het.',
   'arrangements.hint.saturday-agreement':
-    'Het schriftelijk, vrijwillig akkoord van de werknemer om op zaterdag te werken, bewaard op de werf, hoogstens 96 uur per jaar (koninklijk besluit nr. 213, art. 7 § 2, bouw). Het vervangt niet het akkoord van de vakbondsafvaardiging of het protocol van toetreding, noch de drie opgesomde gevallen.',
+    'Het schriftelijk, vrijwillig akkoord van de werknemer om op zaterdag te werken, bewaard op de werf, hoogstens 96 uur per jaar (koninklijk besluit nr. 213, art. 7 § 2, arbeiders in de bouw). Het vervangt niet het akkoord van de vakbondsafvaardiging of het protocol van toetreding, noch de drie opgesomde gevallen.',
   'arrangements.worker': 'Werknemer',
   'arrangements.workerChoose': 'Kies een werknemer',
   'arrangements.unknownWorker': 'een voormalige werknemer',
@@ -658,6 +674,8 @@ export const pagesNl: PageMessages = {
   'compliance.reason.activity-not-covered': 'De aangegeven activiteit valt niet onder deze regel.',
   'compliance.reason.below-threshold':
     'Het vastgelegde totaal van de werken op de werf ligt onder de drempel. Ga na of het het bedrag van de hele werf is, niet alleen van uw contract.',
+  'compliance.reason.below-declaration-threshold':
+    'De waarde van de werken die aan je bedrijf zijn toevertrouwd, ligt onder het bedrag vanaf hetwelk ze worden aangegeven (koninklijk besluit van 27 december 2007, art. 31).',
   'compliance.reason.before-cleaning-start': 'Vóór de startdatum voor schoonmaak.',
   'compliance.reason.before-ciao-start':
     'Vóór 1 januari 2027: tot dan registreert de wet de aanwezigheid per dag, niet elke aankomst en elk vertrek (koninklijk besluit van 16 september 2026, art. 8).',
@@ -670,7 +688,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.several-subcontractors':
     'Het bedrijf deed op dit project een beroep op twee of meer onderaannemers: geen enkel bedrag is vrijgesteld.',
   'compliance.reason.prior-notice-works':
-    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig. Flie past de vrijstelling onder de drempels dan niet toe (art. 30bis, § 9); de gelezen teksten beslechten dit niet.',
+    'Voor de werken is een voorafgaande kennisgeving volgens de Welzijnswet nodig. De gelezen teksten beslissen niet of die voor bouwwerken de vrijstelling onder de bedragen opheft: de wet van 27 juni 1969, art. 30bis, § 9, derde lid, noemt alleen de ‘andere werken’ van § 1, 1°, b). Vraag het aan je adviseur. De gelezen teksten rekenen niets aan voor een aangifte; wie verplichte werken niet aangeeft, is 5% van hun bedrag zonder btw verschuldigd (art. 30bis, § 8). De voorafgaande kennisgeving zelf is hoe dan ook verplicht (koninklijk besluit van 25 januari 2001, art. 45 en 46).',
   'compliance.reason.engaged-subcontractor':
     'Het bedrijf deed als onderaannemer zelf een beroep op een onderaannemer op dit project.',
   'compliance.reason.no-subcontractor':
@@ -678,7 +696,7 @@ export const pagesNl: PageMessages = {
   'compliance.reason.contract-role-unknown':
     'Het project legt niet vast of het bedrijf hoofdaannemer of onderaannemer is.',
   'compliance.reason.contract-role-conflict':
-    'De keten duidt het bedrijf aan als opdrachtgever. Een opdrachtgever die voor eigen rekening bouwt, of om het goed te vervreemden, wordt met een aannemer gelijkgesteld en meldt de werken (art. 30bis, § 7); anders meldt de aannemer. Pas de keten aan of vraag het je adviseur.',
+    'De keten duidt het bedrijf aan als opdrachtgever. Wie werken zelf voor eigen rekening uitvoert, of werken voor eigen rekening uitvoert of laat uitvoeren om het goed daarna te vervreemden, wordt met de aannemer gelijkgesteld en geeft de werken aan (art. 30bis, § 7, vijfde lid); anders doet de aannemer de aangifte. Pas de keten aan of vraag het je adviseur.',
   'compliance.reason.contract-value-unknown':
     'Het project heeft geen contractwaarde zonder btw vastgelegd.',
   'compliance.reason.subcontractors-unknown':
@@ -708,7 +726,7 @@ export const pagesNl: PageMessages = {
     'Voor deze dag is geen versie van deze regel nagekeken.',
   'compliance.reason.other': 'Er is geen uitleg beschikbaar voor dit resultaat.',
   'compliance.action.register-ciaw-before-work':
-    'registreer elke werknemer elke werkdag in Checkinatwork voordat het werk begint',
+    'zorg dat elke persoon die in jouw opdracht de werf betreedt, elke dag in Checkinatwork geregistreerd is voor hij de werf betreedt',
   'compliance.action.provide-registration-means':
     'zorg dat elke persoon op de werf zich kan registreren en dat ook doet',
   'compliance.action.register-arrival-departure':
@@ -732,6 +750,8 @@ export const pagesNl: PageMessages = {
     'Volgens de toewijzingen: wie hier zonder toewijzing werkt, staat er niet bij.',
   'personDuties.unknown': 'nog niet bekend: {obligations}',
   'personDuties.noDuty': 'Geen persoonlijke registratie volgens de vastgelegde regels.',
+  'personDuties.ciawOwnDuty':
+    'Tot 31 december 2026 moet elke persoon die op een werf onder CIAW komt ook zelf onmiddellijk en dagelijks zijn aanwezigheid registreren (Welzijnswet, art. 31sexies, § 1), tenzij de registratie op een andere plaats dan de werf gebeurt (§ 3). Flie vraagt werknemers geen stap voor CIAW: het bedrijf registreert hen in Checkinatwork voor ze de werf betreden.',
   'personDuties.action.register-arrival-departure':
     'registreert zelf elke aankomst en elk vertrek (CIaO)',
   'personDuties.action.register-start-end-breaks': 'registreert zelf begin, einde en pauzes (CIaO)',
@@ -812,11 +832,11 @@ export const pagesNl: PageMessages = {
     'Het werk is gewijzigd nadat de klant het zag. Laat opnieuw tekenen.',
   'signature.refused.already-signed': 'Deze versie van het werk is al getekend.',
   'signature.refused.other': 'De handtekening is geweigerd.',
-  'compliance.timing.before-work-each-day': 'Uiterlijk: elke werkdag, voor het werk begint.',
+  'compliance.timing.before-work-each-day': 'Uiterlijk: elke dag, voor het betreden van de werf.',
   'compliance.timing.in-real-time':
     'Uiterlijk: op het moment zelf. Flie verstuurt een registratie alleen tot 10 minuten na de tik.',
-  'compliance.timing.fifteen-days-before-works-start':
-    'Uiterlijk: voor de werken beginnen (wet van 27 juni 1969, art. 30bis, § 7). De pagina van de RSZ vraagt minstens 15 kalenderdagen vooraf op een bouwplaats; niet nagekeken in een bewaarde tekst.',
+  'compliance.timing.before-works-start':
+    'Uiterlijk: voor de werken beginnen (wet van 27 juni 1969, art. 30bis, § 7). Vraagt de werf een voorafgaande kennisgeving, dan is die minstens 15 kalenderdagen voor het begin van de werken verschuldigd, of bij dringende werken uiterlijk de eerste dag (koninklijk besluit van 25 januari 2001, art. 46 en 47).',
   'myDuties.realTime':
     'Registreer op het moment zelf. Flie verstuurt een registratie alleen tot 10 minuten na de tik; een latere wordt niet verstuurd.',
   'copy.show': 'Kopie voor de klant',
@@ -1010,10 +1030,10 @@ export const pagesNl: PageMessages = {
   'calendar.restDays.agreement.offer':
     'Bijkomende rustdagen van {year} in de cao van 2 juli 2026 van de sector die nog niet zijn ingevoerd: {dates}.',
   'calendar.restDays.agreement.hint':
-    'Een cao gesloten in paritair comité 124 bindt werkgevers die lid zijn van een ondertekenende organisatie vanaf haar inwerkingtreding (wet van 5 december 1968, art. 19). De andere werkgevers van PC 124 bindt ze vijftien dagen na de bekendmaking in het Belgisch Staatsblad, tenzij een schriftelijke individuele overeenkomst ervan afwijkt (art. 25 en 26). Het bericht over de cao van 2 juli 2026 verscheen in het Staatsblad van 17 augustus 2026, dus bindt ze hen vanaf 1 september 2026; er is geen koninklijk besluit bewaard dat ze algemeen verbindend verklaart.',
+    'Een cao gesloten in paritair comité 124 bindt werkgevers die lid zijn van een ondertekenende organisatie vanaf haar inwerkingtreding (wet van 5 december 1968, art. 19). De andere werkgevers van PC 124 bindt ze vijftien dagen na de bekendmaking in het Belgisch Staatsblad, tenzij een schriftelijke individuele overeenkomst ervan afwijkt (art. 25 en 26). Het bericht over de cao van 2 juli 2026 verscheen in het Staatsblad van 17 augustus 2026 en de cao treedt in werking op 1 november 2026 (art. 19 van de cao), dus bindt ze hen vanaf 1 november 2026; er is geen koninklijk besluit bewaard dat ze algemeen verbindend verklaart.',
   'calendar.restDays.agreement.add': 'De {n} rustdagen van de cao in {year} toevoegen',
   'calendar.restDays.agreement.source':
-    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; bericht in het Staatsblad van 17 augustus 2026, bindend 15 dagen later',
+    'Cao van 2 juli 2026 over de rustdagen, paritair comité 124 (nr. 200903/CO/124), art. 6; bericht in het Staatsblad van 17 augustus 2026, in werking op 1 november 2026',
   'calendar.restDays.agreement.name': 'Rustdag (cao van 2 juli 2026)',
   'calendar.restDaysAdded': 'Rustdagen toegevoegd: {n}.',
   'replacement.jointCommittee':
@@ -1021,10 +1041,15 @@ export const pagesNl: PageMessages = {
   'replacement.pc124':
     'Bouw (PC 124): {date}, vastgesteld bij beslissing van het paritair comité van 2 juli 2026, algemeen verbindend verklaard bij koninklijk besluit van 7 september 2026. Geldt als je onderneming onder PC 124 valt.',
   'replacement.usePc124': 'De dag van PC 124 gebruiken',
+  'replacement.pc124Recorded':
+    'Bouw (PC 124): {date}, vastgesteld bij beslissing van het paritair comité van 2 juli 2026, algemeen verbindend verklaard bij koninklijk besluit van 7 september 2026. Eerst voorgesteld omdat je onderneming paritair comité 124 voor haar arbeiders heeft vastgelegd; Flie laat je een andere dag invullen, bijvoorbeeld voor personeel onder een ander paritair comité; een onderneming stelt alleen zelf een dag vast als er geen algemeen verbindend verklaarde beslissing van het paritair comité geldt (wet van 4 januari 1974, art. 8).',
+  'replacement.pc124ChosenRecorded':
+    'De dag die het koninklijk besluit vastlegt voor PC 124, het paritair comité dat je onderneming voor haar arbeiders heeft vastgelegd.',
+  'replacement.useFirstWorkingDay': 'De eerste gewone activiteitsdag erna gebruiken',
   'replacement.pc124Chosen': 'De dag die het koninklijk besluit voor PC 124 vastlegt.',
   'replacement.title': 'Feestdagen die een vervangingsdag nodig hebben in {year}',
   'replacement.intro':
-    'Een feestdag op een zondag of een gewone inactiviteitsdag wordt vervangen door een gewone activiteitsdag. Tenzij een andere dag werd vastgesteld door het paritair comité (pas zodra een koninklijk besluit dat algemeen verbindend verklaart), de ondernemingsraad, de vakbondsafvaardiging of de werknemers, of bij individueel akkoord, is dat de eerste gewone activiteitsdag na de feestdag (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9). Flie stelt die dag voor; je voegt hem toe, of een andere dag, en de planning behandelt hem als vrije dag.',
+    'Een feestdag op een zondag of een gewone inactiviteitsdag wordt vervangen door een gewone activiteitsdag. Tenzij een andere dag werd vastgesteld door het paritair comité (pas zodra een koninklijk besluit dat algemeen verbindend verklaart), de ondernemingsraad, de vakbondsafvaardiging of de werknemers, of bij individueel akkoord, is dat de eerste gewone activiteitsdag na de feestdag (wet van 4 januari 1974 betreffende de feestdagen, art. 6 tot 9). Flie stelt die dag voor, of, voor een onderneming die paritair comité 124 voor haar arbeiders heeft vastgelegd, de dag die het koninklijk besluit voor PC 124 vastlegt; je voegt hem toe, of een andere dag, en de planning behandelt hem als vrije dag.',
   'replacement.usualDaysOff': 'Gewone inactiviteitsdagen naast zondag',
   'replacement.onSunday': '{date}, een zondag',
   'replacement.onUsualDayOff': '{date}, een gewone inactiviteitsdag',
@@ -1046,7 +1071,7 @@ export const pagesNl: PageMessages = {
     'Vervangingsdag voor {name} toegevoegd op {date}. De planning toont hem als vrije dag.',
   'replacement.noticeTitle': 'Bericht van de vervangingsdagen',
   'replacement.deadline':
-    'Onderteken en dagteken het bericht en hang het uit in de onderneming uiterlijk op {date}, vóór 15 december (wet van 4 januari 1974, art. 13); voeg een kopie bij het arbeidsreglement. Zonder arbeidsreglement stuur je ook een afschrift naar de inspectie (art. 13 § 3).',
+    'Onderteken en dagteken het bericht en hang het uit in de onderneming uiterlijk op {date}, vóór 15 december (wet van 4 januari 1974, art. 13); voeg een kopie bij het arbeidsreglement. Zonder arbeidsreglement stuur je ook een afschrift naar de door de Koning aangewezen ambtenaar (art. 13 § 3); de gelezen teksten noemen de dienst niet.',
   'replacement.deadlinePassed':
     'Het bericht moest uithangen uiterlijk op {date} (vóór 15 december, art. 13). Je kunt het nog afdrukken en uithangen.',
   'replacement.noticeOpen':
@@ -1639,7 +1664,7 @@ export const pagesNl: PageMessages = {
     'De aangifte van werken leest deze gegevens, en de keten van bedrijven hieronder als die vastgelegd is. Zolang een gegeven niet vastgelegd is, blijft een regel die het nodig heeft onbekend.',
   'projectScope.value': 'Contractwaarde zonder btw (€)',
   'projectScope.valueHint':
-    'Het totaal van al je contracten voor de werken op deze werf, zonder btw; voor doorlopende werken zonder vast einde het jaarbedrag. Splits één opdracht niet over meerdere projecten.',
+    'Het totaal van al je contracten voor de werken op deze werf, zonder btw; voor doorlopende werken zonder vast einde het jaarbedrag (richtlijn van de RSZ). Splits één opdracht niet over meerdere projecten.',
   'projectScope.priorNoticeHint':
     'Ja voor een werf van meer dan 30 werkdagen met meer dan 20 werknemers tegelijk, of meer dan 500 mandagen, voor werken met verhoogd risico gedurende meer dan vijf werkdagen, voor asbestverwijdering, of voor het eerste gebruik van biologische agentia van groep 2 tot 4. Werk onder overdruk en met ioniserende straling is werk met verhoogd risico (art. 26). Of ander werk een kennisgeving vraagt, is onbekend: vraag het aan de FOD WASO. Niet zeker: laat het niet vastgelegd.',
   'projectScope.role': 'Je bedrijf is',
@@ -1844,7 +1869,7 @@ export const pagesNl: PageMessages = {
   'emissions.summary': 'Uitstoot: {facts}',
   'emissions.notRecorded': 'niet ingevuld',
   'emissions.hint':
-    'Uit het inschrijvingsbewijs. Vul een hybride in volgens zijn verbrandingsmotor, zoals Vlaanderen en Brussel hem beoordelen. Het Waalse besluit laat een hybride van ten hoogste 50 g CO2 per km toe, wat zijn motor ook is; Flie legt geen CO2 vast, dus controleer dat zelf.',
+    'Uit het inschrijvingsbewijs. Vul een hybride in volgens zijn verbrandingsmotor, zoals Vlaanderen en Brussel hem beoordelen. Het Waalse decreet laat een hybride van ten hoogste 50 g CO2 per km toe, wat zijn motor ook is; Flie legt geen CO2 vast, dus controleer dat zelf.',
   'emissions.fuel': 'Brandstof',
   'emissions.category': 'Categorie',
   'emissions.euro': 'Euronorm',
@@ -1967,8 +1992,7 @@ export const pagesNl: PageMessages = {
     'Zoals u het in de bron leest. Laat leeg als de bron geen aantal geeft: Flie toont de grens dan als onbekend.',
   'zones.error.passes': 'Geef een aantal dagpassen van 0 tot 366, of laat het leeg.',
   'planZones.estimate': 'geschat {euro} uit de datum van eerste inschrijving ({table})',
-  'planZones.estimate.allRegions':
-    'de Vlaamse en Waalse tabellen komen overeen; de Brusselse bijlage was niet leesbaar',
+  'planZones.estimate.allRegions': 'de Vlaamse, Brusselse en Waalse tabellen komen overeen',
   'planZones.estimate.flanders': 'Vlaamse tabel',
   'planZones.estimate.brussels': 'Brusselse tabel',
   'planZones.estimate.wallonia': 'Waalse tabel',
@@ -2150,7 +2174,7 @@ export const pagesNl: PageMessages = {
   'dossier.save': 'Opslaan',
   'dossier.cancel': 'Annuleren',
   'dossier.askAdviser':
-    'Gedetacheerd naar België, zonder geldige {kinds} ingevuld. Een Limosa-melding moet gebeuren vóór een gedetacheerde werknemer start, tenzij een vrijstelling geldt, en je bedrijf moet melden wie het ontvangstbewijs (L-1) niet kan tonen. Vraag voor een A1 je adviseur.',
+    'Gedetacheerd naar België, zonder geldige {kinds} ingevuld. Een Limosa-melding moet gebeuren vóór een gedetacheerde werknemer start, tenzij een vrijstelling geldt, en je bedrijf moet melden wie het ontvangstbewijs (het formulier L-1) niet kan tonen. Vraag voor een A1 je adviseur.',
   'dossier.noWorkers':
     'Vandaag werkt niemand voor dit bedrijf en binnen 30 dagen begint er niemand.',
   'dossier.noRule':
@@ -2226,44 +2250,58 @@ export const pagesNl: PageMessages = {
   'safety.exemptionChoice.other-training':
     'Attest dat de kennis via een andere opleiding werd verworven (art. 50bis § 2), bewijs nodig',
   'safety.exemptionChoice.experience':
-    'Vijf jaar ervaring op bouwplaatsen in de laatste tien jaar (art. 50bis § 2), bewijs nodig',
+    'Minstens vijf jaar ervaring met werkzaamheden op tijdelijke of mobiele bouwplaatsen in de laatste tien jaar (art. 50bis § 2), bewijs nodig',
   'safety.exemptionChoice.established-abroad':
-    'Werkgever of zelfstandige gevestigd in een andere EU-lidstaat die kan aantonen dat aan vergelijkbare, in die lidstaat vastgestelde voorwaarden voor de basisveiligheidsopleiding is voldaan (art. 50septies), bewijs nodig',
+    'Werkgever of zelfstandige gevestigd in een andere EU-lidstaat die kan aantonen dat aan vergelijkbare, in een andere EU-lidstaat vastgestelde voorwaarden voor de basisveiligheidsopleiding is voldaan (art. 50septies), bewijs nodig',
   'safety.law.citation':
     'Koninklijk besluit van 25 januari 2001, art. 50bis tot 50septies, ingevoegd bij het koninklijk besluit van 7 april 2023, in werking op 15 april 2023',
   'safety.lack.none': '{kind}: niet ingevuld',
   'safety.lack.ended': '{kind}: afgelopen op {date}',
   'safety.lack.future': '{kind}: pas geldig vanaf {date}',
   'safety.lack.due':
-    '{kind}: opleiding te volgen tegen {date}, binnen een maand na de eerste dag op een bouwplaats',
+    '{kind}: opleiding te volgen tegen {date}, binnen een maand na de eerste dag op een bouwplaats die Flie kent; startte de werknemer al eerder op bouwplaatsen, dan is de maand al voorbij',
   'safety.lack.dueFirst':
-    '{kind}: werfinformatie nodig vóór de eerste dag; opleiding te volgen binnen een maand na de eerste dag op een bouwplaats, zo mogelijk vóór de start',
+    '{kind}: werfinformatie nodig vóór de eerste dag; opleiding te volgen binnen een maand na de eerste dag op een bouwplaats die Flie kent, zo mogelijk vóór de start',
   'siteSafety.decreeAsks':
-    'Het koninklijk besluit vraagt dit op een tijdelijke of mobiele bouwplaats: {kind} ({citation}). AI-lezing van de bewaarde tekst, geen juridisch advies. Een waarschuwing blokkeert nooit.',
+    'Het koninklijk besluit vraagt dit voor werknemers die bouwwerkzaamheden uitvoeren op een tijdelijke of mobiele bouwplaats: {kind} ({citation}). AI-lezing van de bewaarde tekst, geen juridisch advies. Een waarschuwing blokkeert nooit.',
   'safety.refresher.source':
-    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026 en algemeen verbindend verklaard bij koninklijk besluit van 3 september 2026 (Belgisch Staatsblad van 28 september 2026); voor arbeiders van werkgevers van PC 124; de cao treedt in werking op 1 april 2026 (art. 5) en het besluit vermeldt zelf geen datum van inwerkingtreding; AI-lezing, geen juridisch advies.',
+    'Bron: cao PC 124 van 12 mei 2022, art. 11/1, ingevoegd bij de cao van 19 maart 2026 en algemeen verbindend verklaard bij koninklijk besluit van 3 september 2026 (Belgisch Staatsblad van 28 september 2026); voor arbeiders van werkgevers van PC 124; de cao treedt in werking op 1 april 2026 (art. 5) en is vanaf die dag bindend (wet van 5 december 1968, art. 32); AI-lezing, geen juridisch advies.',
   'safety.refresher.past': 'Opfrissing PC 124 te volgen sinds {date}.',
   'safety.refresher.soon': 'Opfrissing PC 124 te volgen binnen 30 dagen, tegen {date}.',
   'safety.refresher.later': 'Opfrissing PC 124 te volgen tegen {date}.',
   'safety.refresher.unknown-entry':
     'Eerste opfrissing PC 124 te volgen: onbekend, hangt af van wanneer de werknemer in de sector startte (uiterlijk op 31 december 2035 als dat vóór 1 april 2026 was, anders uiterlijk 10 jaar na de intrede).',
   'safety.refresher.not-known': 'Opfrissing PC 124: niet bekend dat ze geldt.',
+  'safety.refresher.not-art6':
+    'Opfrissing PC 124: onbekend, de ingevulde vrijstellingsgrond is geen grond van art. 6 van de cao PC 124.',
+  'safety.refresher.early.by-2035':
+    'Eerste opfrissing PC 124 te volgen: onbekend; uiterlijk op {date} als deze opleiding onder art. 6 valt. De opleiding is van vóór 1 april 2022; ze valt alleen onder art. 6 met een geldig VCA-certificaat of een door Constructiv afgegeven of gevalideerd getuigschrift of opleiding, en dat weet Flie niet. Is dat er, leg dan die grond vast.',
+  'safety.refresher.early.after-entry':
+    'Eerste opfrissing PC 124 te volgen: onbekend; 10 jaar na de intrede in de sector, uiterlijk op {date}, als deze opleiding onder art. 6 valt. De opleiding is van vóór 1 april 2022; ze valt alleen onder art. 6 met een geldig VCA-certificaat of een door Constructiv afgegeven of gevalideerd getuigschrift of opleiding, en dat weet Flie niet. Is dat er, leg dan die grond vast.',
+  'safety.refresher.early.entry-unknown':
+    'Eerste opfrissing PC 124 te volgen: onbekend; als deze opleiding onder art. 6 valt, hangt het af van wanneer de werknemer in de sector startte (uiterlijk op 31 december 2035 als dat vóór 1 april 2026 was, anders uiterlijk 10 jaar na de intrede). De opleiding is van vóór 1 april 2022; ze valt alleen onder art. 6 met een geldig VCA-certificaat of een door Constructiv afgegeven of gevalideerd getuigschrift of opleiding, en dat weet Flie niet. Is dat er, leg dan die grond vast.',
+  'safety.refresher.newVca':
+    'Een nieuw VCA-diploma geldt als opfrissing (art. 11/1 § 4); vul het in als opleiding met zijn datum.',
   'safety.sectorEntry': 'In de bouwsector gestart op (optioneel)',
   'safety.pc124': 'Arbeider onder PC 124',
   'safety.profileHint':
     'Duid een arbeider onder PC 124 aan om te zien wanneer de opfrissing van de sector te volgen is. Een gegeven van uw bedrijf; Flie controleert het niet.',
   'safety.profile': 'Opfrissing PC 124',
   'safety.exemptionChoice.sector-experience':
-    'Vijf jaar in de sector in de laatste tien jaar (cao PC 124, art. 6, gewijzigd op 14 september 2023), bewijs nodig',
+    'Minstens vijf jaar in de sector in de laatste tien jaar (cao PC 124, art. 6, gewijzigd op 14 september 2023), bewijs nodig',
   'safety.exemptionChoice.constructiv':
     'Attest van Constructiv of gevalideerde opleiding (cao PC 124, art. 6), bewijs nodig',
   'safety.exemptionChoice.vca-certificate':
     'Geldig VCA-certificaat (cao PC 124, art. 6), bewijs nodig',
+  'safety.exemptionChoice.agency-safety-pass':
+    'Uitzendkracht die voldoet aan de voorwaarden van artikel 3 van de cao van 4 december 2014 over uitzendarbeid in het bouwbedrijf (125614/CO/124), zoals een veiligheidspas van ten minste 16 uur (cao PC 124, art. 6), bewijs nodig',
   'safety.attestationDate': 'Vul de datum van het attest in als dag behaald.',
   'safety.noFixedDate':
     'geen vaste datum in het koninklijk besluit; regelmatig herhalen, tenzij de werkgever kan aantonen dat de kennis actueel blijft door regelmatige of continue opleiding en informatieverstrekking, en praktijkervaring',
-  'safety.lack.infoFirst': '{kind}: vrijgesteld, maar werfinformatie nodig vóór de eerste dag',
-  'safety.lack.info': '{kind}: vrijgesteld, maar werfinformatie nodig vóór de eerste dag ({date})',
+  'safety.lack.infoFirst':
+    '{kind}: werfinformatie nodig vóór de eerste dag op deze werf; het koninklijk besluit zegt niet of dat één keer of per werf is, dus Flie herinnert eraan per werf',
+  'safety.lack.info':
+    '{kind}: werfinformatie nodig vóór de eerste dag op deze werf ({date}); het koninklijk besluit zegt niet of dat één keer of per werf is, dus Flie herinnert eraan per werf',
   'safety.refused.too-many':
     'Deze werknemer heeft al 30 geldige veiligheidsgegevens. Trek er eerst een in.',
   'safety.refused.label': 'Geef de opleiding een naam.',
@@ -2979,7 +3017,7 @@ export const pagesNl: PageMessages = {
   'choices.archive.on':
     'Ja: de factuurbestanden in Flie bewaren gedurende de btw-termijn van zeven jaar',
   'choices.archive.onNote':
-    'Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden, met de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie wordt niet vermoed een getrouw afschrift te zijn; bewaar het papier. Dit is de btw-termijn. Valt uw boekjaar niet samen met het kalenderjaar, of gaat een bon over een gebouw waarop uw bedrijf btw aftrok, dan is de wettelijke termijn langer: bewaar die in uw eigen boekhouding. Een factuur die als pdf- of xml-bestand werd ontvangen, is zelf het origineel.',
+    'Goedgekeurde onkostenbonnen worden dan bewaard tot 31 december van het zevende jaar na het laatste van het jaar waarin ze betaald werden en het jaar waarin ze ingediend werden, omdat het Btw-wetboek telt vanaf de datum van de factuur, die Flie niet bijhoudt. Ze behouden de SHA-256-vingerafdruk die bij het verzenden werd genomen; noch de bewaarronde noch het wissen van een persoon verwijdert ze eerder. Bewaar ook de papieren originelen: de foto van een papieren factuur in Flie wordt niet vermoed een getrouw afschrift te zijn; bewaar het papier. Dit is de btw-termijn. Valt uw boekjaar niet samen met het kalenderjaar, of gaat een bon over een gebouw waarop uw bedrijf btw aftrok, dan is de wettelijke termijn langer: bewaar die in uw eigen boekhouding. Een factuur die als pdf- of xml-bestand werd ontvangen, mag elektronisch bewaard worden (Btw-wetboek art. 60 § 6).',
   'choices.archive.offNote':
     'Dit later uitzetten verwijdert niets wat al bewaard wordt; het houdt alleen nieuwe bestanden niet langer bij.',
   'choices.archive.who': 'Uw boekhouder.',
@@ -3076,7 +3114,7 @@ export const pagesNl: PageMessages = {
   'invoiceExport.back': 'Terug naar bedrijfskeuzes',
   'invoiceExport.archiveTitle': 'Het factuurarchief',
   'invoiceExport.archiveOn':
-    'Flie is het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard tot 31 december van het zevende jaar na het jaar waarin ze betaald werden.',
+    'Flie is het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard tot 31 december van het zevende jaar na het laatste van het jaar waarin ze betaald werden en het jaar waarin ze ingediend werden, omdat het Btw-wetboek telt vanaf de datum van de factuur, die Flie niet bijhoudt.',
   'invoiceExport.archiveOff':
     'Flie is niet het factuurarchief van uw bedrijf: goedgekeurde bonnen worden bewaard zolang Bewaring van gegevens bepaalt, en het bedrijf bewaart zijn archief elders.',
   'invoiceExport.archiveNote':

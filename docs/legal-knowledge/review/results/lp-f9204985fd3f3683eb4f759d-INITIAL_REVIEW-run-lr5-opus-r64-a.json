@@ -1,0 +1,639 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f9204985fd3f3683eb4f759d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r64-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "004d3c4b0db4232818491d7bef03fd75666911a0",
+  "startedAt": "2026-12-11T06:33:50Z",
+  "completedAt": "2026-12-11T06:38:57Z",
+  "assigned": [
+    "lk-9132f0da-bb03-46cb-b092-680a282d0f9b",
+    "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+    "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+    "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+    "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+    "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+    "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+    "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9132f0da-bb03-46cb-b092-680a282d0f9b",
+      "inputSha256": "2d534aadabc1d62d4137748726a1fd0b42380ffc5de5b4bf337a866aacac7831",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e11", "e15"],
+          "explanation": "The record joins three independently amendable claims: Securex's reading that the regional dates are recommendations, the art. 63 order of decision-makers of the royal decree of 30 March 1967, and the binding Work Rules Act art. 15 duty to send a copy of each work-rules amendment to the official designated under art. 21 within eight days. Each is correctly bounded, but the binding art. 15 duty is hard to reuse inside a Securex-led record.",
+          "proposedCorrection": "Optionally split the art. 15 copy duty (e15, e16) into its own obligation record and link it; keep this record for the PC 124 closure reading."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-420795f7bfbb372704281c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d5ded66f39bfc38f0b5c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7a561e3a2ce35281ad9af54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d89369029b92ffd3f9ef8ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff50085f0fa30dab25dcf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9759009819ed6f980576a331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f1af842e6b37c7c8c4e78eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a90060d276b8247efb803d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580ccf2ae5512c0da658a840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbbca404931d15a887411039",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-920ef5bdbb166703e504bb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59e493813569e50dae3d1eb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eab88619d728cb8ad2b025c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb853771936596915b0a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree designating the official under Work Rules Act art. 21 for art. 15 copies (not archived; recipient unknown)",
+        "pc124-building-holiday-2027: any PC 124 art. 63 decision on 2027 dates (EXISTENCE_UNCONFIRMED, no copy)",
+        "Royal decree of 30 March 1967 art. 63 after the Justel update of 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "2d534aadabc1d62d4137748726a1fd0b42380ffc5de5b4bf337a866aacac7831",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers set collective holiday closure dates in their work rules and must send amendments under Work Rules Act art. 15 (archived to 1 June 2026, in force).",
+        "blind": true
+      },
+      "notes": "Art. 6 para. 1, 10 b, art. 14, 2 p, art. 15 (eight days, in force since 1992) and art. 21 read in the Justel text updated to 1 June 2026; art. 63 RD 1967 matches. Securex kept as guidance only; unknown PC decision and unknown recipient are bounded."
+    },
+    {
+      "propositionId": "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+      "inputSha256": "eb8f2f241535aff7ad16e807714fbef4e5c07dcc962b476fd55557db077d06ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cee52ea1793b1cc34be5cfd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a23de48b22f3a18cfcd429b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b485fbe809305ad90009620b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04c0f424e46edc771aba694",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eb8f2f241535aff7ad16e807714fbef4e5c07dcc962b476fd55557db077d06ca",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer liable for RSZ contributions files the quarterly declaration under art. 33 of the royal decree of 28 November 1969 (Justel to 17 July 2026).",
+        "blind": true
+      },
+      "notes": "Art. 33 para. 2 deadline, 14 working days for social secretariats (from 1 June 2012), five-year copy and no-staff quarter match the text; Programme Act 2026 art. 115 (also checked in the Justel copy) keeps the quarterly declaration alongside the monthly transmission."
+    },
+    {
+      "propositionId": "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+      "inputSha256": "1e1812997ae4d377e61635d9c61586dd0369165a18e90a6bb0a249c8556160ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"],
+          "explanation": "Art. 21, third paragraph, of the same royal decree (p-45c406120bd821f8a5a285e7) says the percentage of art. 19, para. 1, second sub-paragraph, is added to the wage either each quarter or at the moment the indemnity is due; the record states only 'each quarter'.",
+          "proposedCorrection": "Add to timing that art. 21, third paragraph, allows the 8% to be added either each quarter or when the indemnity is due, citing p-45c406120bd821f8a5a285e7."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e1812997ae4d377e61635d9c61586dd0369165a18e90a6bb0a249c8556160ef",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 manual workers' holiday pay is paid through a holiday fund, so the 8% rule of art. 19, para. 1, determines the contribution base declared by the construction employer.",
+        "blind": true
+      },
+      "notes": "8% flat rate and quarterly declaration read in the Justel text to 17 July 2026; no later archived amendment of art. 19 para. 1 found."
+    },
+    {
+      "propositionId": "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+      "inputSha256": "896275a2e198c6f57ddd1497b374ec2db33b66f62ba45cd384ad25c934bb99de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b3d2990cf0800dbe7b6f71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa0dc80aa82c0bd75bc3888c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba72f00b8fe57a147ab554b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa3e03fc7828621cdb9f92b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8c41ec594c56cff3fc5e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d3e96dc609065281927e5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba66c865b45a030a31288ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24bfc322aa12f17f5075c825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-390c85ab44cfae2b887dd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ba1728f2a5eda621a63fb89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd8aad6fcd5f27157c0497b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72626e88560c1320dd710dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078bc36012699945ab3a048e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1edbaaf037d1fddbc033c6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-784379ba8348ceafc2de85bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb9b22483b791b64c14a430",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "896275a2e198c6f57ddd1497b374ec2db33b66f62ba45cd384ad25c934bb99de",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer may grant eco-cheques (PC 200 staff by sector agreement, others by company agreement); art. 19quater sets when they are not wage.",
+        "blind": true
+      },
+      "notes": "All ten para. 2 conditions, the substitution exception with its meal-voucher counter-exception (1 October 2011), reactivation (1 December 2022) and the 98/12 list from 1 June 2026 match the texts. 'Replaced eleven times' verified: 98bis to 98/12 each replace the list (98bis art. 5, 98quinquies art. 2). Programme Acts 2021 and 2025 checked for later changes to art. 19quater: none beyond those in the consolidated text."
+    },
+    {
+      "propositionId": "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+      "inputSha256": "ef7627289d05333039e73c1067e6e61be9d40a3df6e7fcc49c5b0dca0dfc3168",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46dd4b219708563ffe8f0b0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b82033424c8310bedcc9efd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feac0d03323e0caa0d8c9ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6bd5e408c81ee62e8c45c35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ef7627289d05333039e73c1067e6e61be9d40a3df6e7fcc49c5b0dca0dfc3168",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers receive parts of their wage through third parties such as sector funds, so art. 36 can apply to a construction employer; whether it applies to each fund payment is bounded as unchecked.",
+        "blind": true
+      },
+      "notes": "Art. 36 paras. 1 and 2 (from 1 January 2014) match the Justel text to 17 July 2026; art. 1bis of the Act read in the version in force from 1 January 2024 (Act archived to 2 July 2026), and the record states it as the archived wording."
+    },
+    {
+      "propositionId": "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+      "inputSha256": "f9cb67f52798f8a445afe4acccd5d36a1484493043e0d0fe26bc9c4d386756db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "OPEN",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4", "e6"],
+          "missingSource": "rsz-royal-decree-1969 art. 1bis (p-6185e1d8e3c6196925cadc90), not cited",
+          "explanation": "Art. 4 and art. 28 apply to 'leerlingen', a term defined in art. 1bis of the same royal decree (inserted with art. 4 from 1 July 2015): a person bound to an employer by an agreement within an alternating training that meets six cumulative conditions (workplace and school parts under one training plan, leading to a professional qualification, on average at least 20 hours a week at work, at least 240 or 150 lesson hours a year, one agreement covering both parts, a financial remuneration borne by the employer that is wage under the Wage Protection Act), excluding employment contracts. The record calls them 'apprentices within art. 4' without this definition, so a reader would apply the reduced scope and the minimum daily wage to any apprentice or trainee, including one under an employment contract or a training form failing a condition, for whom full social security and the normal wage base apply. This changes the contribution base and coverage.",
+          "proposedCorrection": "Cite art. 1bis (p-6185e1d8e3c6196925cadc90) and add as conditions: the person is a 'leerling' under art. 1bis (alternating training meeting all six cumulative conditions; not an employment contract); otherwise art. 4 and art. 28 do not apply. Mention that the transitional art. 3 of the royal decree of 29 June 2014 also governs art. 1bis and is not archived."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba18720a9350ae81bfd22f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4eb89013d129337cb6b404b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5f6c1d291586724676f374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d841aa0e232cf1ca917ff7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6185e1d8e3c6196925cadc90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Transitional art. 3 of the royal decree of 29 June 2014 (not archived)"],
+      "attestation": {
+        "propositionSha256": "f9cb67f52798f8a445afe4acccd5d36a1484493043e0d0fe26bc9c4d386756db",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers take on dual-learning apprentices, so art. 4 and art. 28 can apply once the art. 1bis definition is met.",
+        "blind": true
+      },
+      "notes": "Quotes, amounts (EUR 3.22 a day), the 20% increase and the art. 4 limitation are correct; the open defect is the missing art. 1bis definition of 'leerling'. Art. 3, 6 (former leerovereenkomst) is repealed since 1 October 2017."
+    },
+    {
+      "propositionId": "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+      "inputSha256": "27aade57fc6b412d74041311deb45f6bf329dbdea19044d21ec12dbef81482d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ec5903e267bdeccab0c18c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72248895191518327206ee67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c2bea17a663b6ab564b6d45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11574d2149afa86f0c4430f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-698cba040adab6341618b842",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "27aade57fc6b412d74041311deb45f6bf329dbdea19044d21ec12dbef81482d8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies use agency workers, students and subcontracted goods carriers, whom art. 3 brings under employee social security.",
+        "blind": true
+      },
+      "notes": "Points 3, 4, 5 and 8 of art. 3 and art. 17bis paras. 1 and 3 (650 hours from 1 January 2025) match the Justel text to 17 July 2026; Programme Act 2026 and its Justel copy hold no later change to art. 17bis of the decree. 'Agency' for the persons who put interimarissen to work and pay them is an acceptable gloss."
+    },
+    {
+      "propositionId": "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c",
+      "inputSha256": "34f3d348a7fc76d65efd651bb68191217003e61ce3c10985c682466198a648b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "OPEN",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "explanation": "Art. 19, para. 2, 14 excludes the gifts from wage 'als ze een totaal bedrag van ... niet overschrijden' (a, b, c) or 'voor zover het toegekend bedrag geen 245 EUR ... overschrijdt' (d): the exclusion is conditional on the total staying within the cap. The title ('not wage up to EUR 40') and the action ('within the per-occasion caps') read as an allowance where only the excess is wage. The text states no such split; a gift above the cap does not meet the condition and falls back under the general wage rule. This changes the contribution base.",
+          "proposedCorrection": "State that each category is excluded from wage only if the total does not exceed its cap; drop 'up to' and 'within the caps'; if a partial reading is kept, mark it as interpretation not stated in the text."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "OPEN",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e2", "e4", "e5", "e6"],
+          "explanation": "The allowed form differs per category: a) gifts in kind, in cash or as gift cheques (Saint Nicholas, Christmas, New Year); b) honorary distinction and c) retirement only in cash or gift cheques ('in speci[e]n of in de vorm van geschenkcheques'); d) marriage or legal cohabitation in kind, cash or vouchers. The record says the employer gives 'gifts in kind, cash or gift vouchers' and applies all caps to them, so an in-kind gift on retirement or for a distinction would wrongly be treated as excluded.",
+          "proposedCorrection": "Add a condition per category giving the permitted forms (b and c: cash or gift cheques only; a and d: also in kind)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "34f3d348a7fc76d65efd651bb68191217003e61ce3c10985c682466198a648b5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers give year-end, retirement and marriage gifts whose social-security treatment follows art. 19, para. 2, 14.",
+        "blind": true
+      },
+      "notes": "Amounts (40/40, 120, 40 per year 120 to 1,000, 245) and their dates (14 from 1 October 2007, amounts from 1 January 2017) are correct in the Justel text to 17 July 2026; open defects are the cap logic and the per-category form."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 44
+  },
+  "notes": "Claim fence 407. Blind: no results, research-results or pilot folders opened; no git history commands. No open-question entries are cited by these propositions."
+}

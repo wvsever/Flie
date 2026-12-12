@@ -1,0 +1,1577 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-85f724dace9276bd77da0dd0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n35-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "abc385af8b6b4166bee6a1161b45691703e2c031",
+  "startedAt": "2026-12-11T03:14:12Z",
+  "completedAt": "2026-12-11T03:18:34Z",
+  "assigned": [
+    "lk-05d3cb71-2149-4869-a045-a379854792ff",
+    "lk-14c2e3bf-2b90-41b0-b00a-c1c54b66c47d",
+    "lk-185e7a7d-4b30-4152-bc34-3c1c4ae2d242",
+    "lk-2cf79844-0eec-47ec-98a7-6b4dfce819ad",
+    "lk-2f33f0a0-e7cb-49ff-8169-52aef548c277",
+    "lk-4c95dbe3-3d8f-4daf-ac14-94696b5f2e13",
+    "lk-84ec16ed-c28b-4bca-ba2e-4292a90dd7dd",
+    "lk-94e7144e-621f-4435-9685-b63fd5a5b392",
+    "lk-d334ae8a-d663-4e38-bfa7-8ee9ce335e61",
+    "lk-dcf73e89-d939-41ab-b2d9-b16ed0f5df99",
+    "lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73",
+    "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
+    "lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  },
+  "items": [
+    {
+      "propositionId": "lk-05d3cb71-2149-4869-a045-a379854792ff",
+      "inputSha256": "dc66021d46e22f7ef8d9d8fa135f04aff0abaa0b55d387e4e81dc1769c464169",
+      "outputSha256": "21646b88b3ce96defeb2069761b08a044eee4745b07aa5162c5b1e1b67b61085",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] Timing is empty although art. 10 of the agreement puts it in force on 1 May 2023 (so the EUR 0.27 rate for 2023 applies only from that date), and art. 2, para. 3, excludes cycling between 1 May and 31 December 2023 by workers of joint committees first constituted since 1 January 2020. Neither boundary is stated here (both are recorded in lk-dcf73e89 and lk-84ec16ed).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a timing entry: in force 1 May 2023 (art. 10, p-a18fc40941859168a257ac1b), indefinite duration; note the art. 2, para. 3 transitional exclusion for joint committees first constituted since 1 January 2020 (p-4a7cb9ad341cb7dc2755f78a), not relevant to PC 124.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now records entry into force on 1 May 2023 for an indefinite period (art. 10: 'Ze treedt in werking op 1 mei 2023.'), with the 2023 rate applying from then; the art. 2, § 3 exclusion for cycling between 1 May and 31 December 2023 in joint committees first constituted since 1 January 2020 was added as an exception.",
+          "resolutionEvidence": ["p-a18fc40941859168a257ac1b", "p-4a7cb9ad341cb7dc2755f78a"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The only exception listed is the art. 6 commentary on the purpose of indexation (keeping the allowance under the tax-exempt maximum), which is not a derogation. The real derogation, art. 2, para. 2 (a sector or company agreement granting a specific bicycle allowance applies instead), is only in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the art. 2, para. 2 suppletive rule into exceptions with its passage (p-73264091c900d1551d0133f1) and move the indexation commentary to limitations as commentary.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The art. 2, § 2 suppletive rule ('In dat geval zijn de vastgestelde toekenningsmodaliteiten en bedragen van toepassing.') is now the first exception; the indexation commentary (e4) moved to quantities, labelled as commentary and not a derogation.",
+          "resolutionEvidence": ["p-73264091c900d1551d0133f1", "p-34540cdb280ebc7f5f541afe"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] The limitation states that for PC 124 the sector bicycle allowance is EUR 0.24 per km under the 2019 travel agreement and replaces refund and mobility allowance. That figure is stale: the archived PC 124 agreement of 26 June 2023 (in force 1 September 2023, made generally binding by royal decree of 1 September 2024, art. 4) replaced art. 6 of the 2019 agreement so that the PC 124 bicycle allowance per km equals the amount fixed under art. 6 of CAO no. 164; the archived PC 124 agreement of 5 February 2026 (art. 4, in force 1 October 2026 under its art. 6; no binding decree archived) sets EUR 0.32 per km, or the CAO 164 art. 6 amount if higher. For a construction employer under PC 124 this is the amount that actually applies, so the record points readers to a superseded rate in a financial P0 record.",
+          "resolution": "RESOLVED",
+          "missingSource": "pc124-travel-cao-binding-2024-09-01 (royal decree of 1 September 2024 making binding the PC 124 agreement of 26 June 2023, art. 4) and pc124-cao-2026-02-05-travel (art. 4 and art. 6), archived but not cited",
+          "proposedCorrection": "Replace the PC 124 sentence: the PC 124 travel agreement of 30 September 2019 (art. 6) gives workers who cycle a bicycle allowance instead of the travel refund and mobility allowance; EUR 0.24 per km until 31 August 2023; from 1 September 2023 the per-km amount equals the CAO 164 art. 6 amount (agreement of 26 June 2023, binding by royal decree of 1 September 2024); from 1 October 2026 EUR 0.32 per km or the CAO 164 amount if higher (agreement of 5 February 2026, binding status not verified). Cite those PC 124 sources and do not present EUR 0.24 as the current construction rate.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Upheld against the archived texts. The 2019 PC 124 agreement art. 6 (binding decree of 6 September 2020) reads 'De fietsvergoeding bedraagt 0,24 EUR per werkelijk afgelegde kilometer.' The PC 124 agreement of 26 June 2023, art. 4, replaced that art. 6 so that 'Het bedrag van de fietsvergoeding per werkelijk afgelegde kilometer is gelijk aan het bedrag per kilometer bepaald overeenkomstig artikel 6 van de collectieve arbeidsovereenkomst nr. 164'; its art. 6 puts it in force on 1 September 2023, and the royal decree of 1 September 2024 (Gazette 7 January 2025) makes it generally binding. The PC 124 agreement of 5 February 2026, art. 4, replaced art. 6 again: 'De fietsvergoeding bedraagt 0,32 euro' per km, or the CAO 164 art. 6 amount if that is higher; its art. 6 puts art. 4 in force on 1 October 2026. No binding decree for the 2026 agreement is archived, so its binding status is recorded as unknown. The stale EUR 0.24 sentence was replaced by an exception claim citing these passages; added that, under art. 32 of the 1968 Act, the 2024 decree cannot reach back before 7 January 2024 (stated as a reading). CAO 164 amounts after 2023 are not archived and stay unknown.",
+          "resolutionEvidence": [
+            "p-cced9b5fcab7ed9996a0ea7d",
+            "p-e48e5738f9a37663b00c4bf9",
+            "p-bf5a564835d225cf78d2f020",
+            "p-c9161992e2d90cd627b15edb",
+            "p-ec08af7588c73f51f927e13e",
+            "p-06bbf511c15d67ac256e6d15",
+            "p-3de8125b7bcca19d74ec9788",
+            "p-d8aa833bce7307c9268be136",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Timing is empty although art. 10 (p-a18fc40941859168a257ac1b) puts the agreement in force on 1 May 2023 for an indefinite period, and art. 2, § 3 excludes cycling between 1 May and 31 December 2023 for joint committees first constituted since 1 January 2020.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add timing: in force 1 May 2023, indefinite (art. 10); the 2023 exclusion of art. 2, § 3 for joint committees constituted since 1 January 2020 (not PC 124).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: timing entry for 1 May 2023, indefinite (art. 10), and the art. 2, § 3 exclusion as an exception.",
+          "resolutionEvidence": ["p-a18fc40941859168a257ac1b", "p-4a7cb9ad341cb7dc2755f78a"]
+        },
+        {
+          "id": "f5",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f3] The only 'exception' is the commentary on the purpose of indexation (e4), which is not a derogation; the real derogation, art. 2, § 2 (sector or company agreements with a specific bicycle allowance apply instead), is only in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the indexation commentary to limitations or quantities (labelled commentary) and state art. 2, § 2 as the exception, citing p-73264091c900d1551d0133f1.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same correction as Opus a f2: art. 2, § 2 stated as the exception; indexation commentary moved to quantities.",
+          "resolutionEvidence": ["p-73264091c900d1551d0133f1", "p-34540cdb280ebc7f5f541afe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51a01b365c0ad7fefa9d0efd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34540cdb280ebc7f5f541afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffe2c51b5c491b7cce8845f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-171c714859019f6e855b33b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58fb1b8ebc9a2fb4c661819a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e670f7d2cff5ecc0865fa43a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9fc6041e2dcecc04c906238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a7cb9ad341cb7dc2755f78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0313fc13869b425e8170af06",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree (if any) making NAR collective agreement no. 164 generally binding: not archived; general binding status unverified (arts. 19 and 26 of the archived Act of 5 December 1968 were read instead)",
+        "PC 124 travel and mobility agreements with the sector bicycle allowance (2019 agreement and its 2023/2026 successors): not read in this review; relied on the register note REG-f8914123 only for the displacement point",
+        "Royal decree making NAR CAO no. 164 generally binding (requested by the NAR; not archived): binding status for non-signatory employers unverified"
+      ],
+      "notes": "Edited in this improvement; all findings verified against the archived texts and resolved; formal review cleared to null."
+    },
+    {
+      "propositionId": "lk-14c2e3bf-2b90-41b0-b00a-c1c54b66c47d",
+      "inputSha256": "32601a57a4b12721b4005baeb0f6d9db616e7b8475d7878e090887cd6a8b0abc",
+      "outputSha256": "32601a57a4b12721b4005baeb0f6d9db616e7b8475d7878e090887cd6a8b0abc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The limitation describes Labour Act arts. 35-38 as the 'night-work prohibition and its exceptions'. In the archived consolidated Labour Act (to 1 June 2026) the Act of 18 May 2026 (arts. 11-16) replaced art. 35 with a definition of night work (20:00-06:00; 23:00-06:00 for distribution), recast art. 36 for 20:00-06:00 regimes that are not night regimes in the sense of art. 38, para. 4, and repealed art. 37. Art. 38, para. 4 still lets the King define the night regime, so art. 1 of the 1998 decree keeps its legal basis; only the note is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the description with: Labour Act art. 35 (definition of night work, from 1 June 2026), art. 36 (20:00-06:00 regimes that are not night regimes under art. 38, para. 4) and art. 38 (introduction of a night regime; para. 4 is the basis of this definition).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 1 excludes 'de arbeidsregelingen waarin enkel worden tewerkgesteld' two listed categories of workers. Splitting this into two separate exclusions, each requiring that only workers of that one category are employed, leaves out the reading that a regime employing only workers who each fall in one of the two categories (a mix of both) is also excluded. The text supports that combined reading at least as well; the limitation only discusses mixing excluded with non-excluded workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "State one exclusion: regimes in which only workers are employed who either work exclusively between 06:00 and 24:00 or usually start from 05:00; record whether a mix of the two categories is excluded as an unverified reading.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9508bd872983076ffe83187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66a0821b79e6d5ac220c1e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988c2690eb3002f5dc92a6ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b88be30af551a8bca9f190",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964bc07c133d2d6e3a366f69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24d8e2e68e4f92c2cf31922c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b898e781db5cdaf0c3d6f18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714fd648e4145be2a77ab20b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae493a31d7f9a47cdba10281",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f808fff4d0282098e993f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b13f3efea3312362de601f3b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 17 February 1997 on night work (art. 9, para. 4): not archived; the consultation duty was checked only through art. 38, para. 3, of the archived consolidated Labour Act",
+        "Act of 17 February 1997 on night work (art. 9, § 4), not archived"
+      ],
+      "notes": "Not edited in this improvement; any MINOR findings stay OPEN."
+    },
+    {
+      "propositionId": "lk-185e7a7d-4b30-4152-bc34-3c1c4ae2d242",
+      "inputSha256": "8598004dd874dc8b7f22185dc0b0c24037bedb1d5bdc7f83f9800baae3566a04",
+      "outputSha256": "8598004dd874dc8b7f22185dc0b0c24037bedb1d5bdc7f83f9800baae3566a04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] The limitation states that for PC 124 the sector bicycle allowance is EUR 0.24 per km under the 2019 travel agreement and replaces refund and mobility allowance. That figure is stale: the archived PC 124 agreement of 26 June 2023 (in force 1 September 2023, made generally binding by royal decree of 1 September 2024, art. 4) replaced art. 6 of the 2019 agreement so that the PC 124 bicycle allowance per km equals the amount fixed under art. 6 of CAO no. 164; the archived PC 124 agreement of 5 February 2026 (art. 4, in force 1 October 2026 under its art. 6; no binding decree archived) sets EUR 0.32 per km, or the CAO 164 art. 6 amount if higher. It does not change this record's claims on payment timing and the declaration, but the note is outdated.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-travel-cao-binding-2024-09-01 (royal decree of 1 September 2024 making binding the PC 124 agreement of 26 June 2023, art. 4) and pc124-cao-2026-02-05-travel (art. 4 and art. 6), archived but not cited",
+          "proposedCorrection": "Replace the PC 124 sentence: the PC 124 travel agreement of 30 September 2019 (art. 6) gives workers who cycle a bicycle allowance instead of the travel refund and mobility allowance; EUR 0.24 per km until 31 August 2023; from 1 September 2023 the per-km amount equals the CAO 164 art. 6 amount (agreement of 26 June 2023, binding by royal decree of 1 September 2024); from 1 October 2026 EUR 0.32 per km or the CAO 164 amount if higher (agreement of 5 February 2026, binding status not verified). Cite those PC 124 sources and do not present EUR 0.24 as the current construction rate.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34540cdb280ebc7f5f541afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffe2c51b5c491b7cce8845f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a95016d53f20fa502db7476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c73d2d0a401325fbb23764e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94f933bd24bac775d61a25be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfb8e7d7d4c0d47a691f208f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree (if any) making NAR collective agreement no. 164 generally binding: not archived; general binding status unverified (arts. 19 and 26 of the archived Act of 5 December 1968 were read instead)",
+        "PC 124 travel and mobility agreements with the sector bicycle allowance (2019 agreement and its 2023/2026 successors): not read in this review; relied on the register note REG-f8914123 only for the displacement point",
+        "Royal decree making NAR CAO no. 164 generally binding (requested by the NAR; not archived): binding status for non-signatory employers unverified"
+      ],
+      "notes": "Not edited in this improvement; any MINOR findings stay OPEN."
+    },
+    {
+      "propositionId": "lk-2cf79844-0eec-47ec-98a7-6b4dfce819ad",
+      "inputSha256": "a56b71c422c5afb461e0315b6f06b6633672f6d5a099b8e1cf958568e1058c55",
+      "outputSha256": "274ad95a595e9b3c8bb8a488002c3f30980e0185517bce0009a6df0a329ca2b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title says 98/12 tightens the energy classes of 'fridges, dishwashers and washing machines'. The cited lists show household washing machines at class A both before (98/11: 'Huishoudelijke wasmachines en huishoudelijke was-droogcombinaties van klasse A') and after (98/12: 'Huishoudelijke wasmachines van klasse A'), and washer-dryers are loosened from class A to classes A, B or C. The action text states this correctly; the title contradicts it and hides the one widening.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13", "e14", "e19", "e20"],
+          "proposedCorrection": "Title: '... adding Fairtrade and ASC products, tightening household refrigerating appliances (A, B or C; was A to D) and dishwashers (A; was A, B or C), and widening household washer-dryers to A, B or C (was A; washing machines stay class A)'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Upheld: 98/12 lists 'Huishoudelijke wasmachines van klasse A' and washer-dryers 'klassen A, B of C', while the coordinated text up to 98/11 has 'Huishoudelijke wasmachines en huishoudelijke was-droogcombinaties van klasse A'. The title now says fridges (A, B or C; was A to D) and dishwashers (A; was A, B or C) were tightened and washer-dryers widened to A, B or C, washing machines staying class A, matching the action.",
+          "resolutionEvidence": ["e12", "e13", "e14", "e19", "e20"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cdd8aad6fcd5f27157c0497b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa3e03fc7828621cdb9f92b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72626e88560c1320dd710dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078bc36012699945ab3a048e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c41ec594c56cff3fc5e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1edbaaf037d1fddbc033c6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-784379ba8348ceafc2de85bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d3e96dc609065281927e5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba66c865b45a030a31288ab4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb9b22483b791b64c14a430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df982aa52700cba24e8d4acb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0cb57ec6052497b7fa44e4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42030bcb15be10057629cba4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-570221e2ae9e46116c617b83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e96ce6746c054e9321c8cf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87e08f1213616fdda2974ddf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c87184a80ba11389543429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e07471d84f5cdf2657b6e287",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e26fec89ff4f034a7919f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b3d2990cf0800dbe7b6f71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6c9939733605f84981d786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2a5fac5f75e30364fa878c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2e25403a46848eefff1377d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c42e9ddcd3593e7de0b2380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45792e92a3a5979181a37ba8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b37ae64fa60f9d84ede1fa20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc8f33f4240d13ce158fdce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-107d68eb2363a61a4aa2b5d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6112366562f3ee8733f520c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be91438f23c8d1fa263e288e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-898ea5fba0968a5a2fc78028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07bbd872c96faeae45bce516",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd9d78bb596ab27043a2022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af60c37b19c5bd0ac48987bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d3114bca0d74baaf949805",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abea7509a58d40820fed0cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0b94d174dcc178b1b2f4a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Gazette of 1 April 2026, list images pp. 19638-19641: the text layer is garbled and this reviewer did not re-render the images; the list entries were checked against the NAR PDF (nar-cao-98-12-eco-cheques) and the coordinated text only",
+        "Gazette list images pp. 19638-19641 (text layer not extractable; the image reading recorded in the limitations could not be re-checked from indexed text)"
+      ],
+      "notes": "Edited in this improvement; all findings verified against the archived texts and resolved; formal review cleared to null."
+    },
+    {
+      "propositionId": "lk-2f33f0a0-e7cb-49ff-8169-52aef548c277",
+      "inputSha256": "dad9a5f112810283a11d03cee012dae5654d5c0048316a161e3b5101f53b51ff",
+      "outputSha256": "dad9a5f112810283a11d03cee012dae5654d5c0048316a161e3b5101f53b51ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f1] This limitation says the consultation paragraph must be re-read in its post-2026 wording before relying on the list, but the archived consolidated Labour Act already holds that wording (art. 38 as replaced by the Act of 18 May 2026, art. 16) and the next limitation records that para. 3 still requires the consultation and lets the King set its minimum topics. The two notes now disagree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "proposedCorrection": "Drop the 're-read' sentence or state that art. 38, para. 3 was re-read in the archived post-1 June 2026 text (works council, failing that union delegation, failing that the staff) and still grounds this list.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66a0821b79e6d5ac220c1e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988c2690eb3002f5dc92a6ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36f808fff4d0282098e993f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b898e781db5cdaf0c3d6f18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714fd648e4145be2a77ab20b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae493a31d7f9a47cdba10281",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b13f3efea3312362de601f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a588de5e5dd15054a87adbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 17 February 1997 on night work (art. 9, para. 4): not archived; the consultation duty was checked only through art. 38, para. 3, of the archived consolidated Labour Act",
+        "NAR collective agreement no. 46 (archived) was not reread; only its citation in art. 2 was checked",
+        "Act of 17 February 1997 on night work (art. 9, § 4), not archived"
+      ],
+      "notes": "Not edited in this improvement; any MINOR findings stay OPEN."
+    },
+    {
+      "propositionId": "lk-4c95dbe3-3d8f-4daf-ac14-94696b5f2e13",
+      "inputSha256": "eadc5222da564ff4de2744722d55b3df0b1074eee43631462259a0d2125c5e6f",
+      "outputSha256": "7a9abcdc1438049ae67ff57220abae246e0678d24cccde0b8467c5878d052dfd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f1] The limitation says the binding decrees of 98/7, 98/8, 98/10 and 98/12 were published after their agreement took effect. By the proposition's own timing entries, 98/12 was published on 1 April 2026, before its 1 June 2026 start, while 98 (Gazette 13 July 2009), 98bis, 98quater, 98quinquies, 98/6, 98/9 and 98/11 were also published after their start dates; only 98ter (Gazette 12 May 2015, in force 1 June 2015) and 98/12 were published before. The open question in the same note is answered by the archived Act of 5 December 1968, art. 32: a binding decree has effect from the agreement's entry into force but never more than one year before its publication; every case here is within a year.",
+          "resolution": "RESOLVED",
+          "missingSource": "collective-agreements-act-1968 art. 32 (archived, not cited)",
+          "proposedCorrection": "Correct the list of decrees published after the agreement's start (98, 98bis, 98quater, 98quinquies, 98/6, 98/7, 98/8, 98/9, 98/10, 98/11; not 98ter and 98/12) and replace the unexamined question with art. 32 of the Act of 5 December 1968 (effect from the agreement's start, at most one year retroactive).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Upheld from the record's own decree evidence: published after the agreement's start were 98bis, 98quater, 98quinquies, 98/6, 98/7, 98/8, 98/9, 98/10 and 98/11; before it 98ter (12 May 2015 vs 1 June 2015) and 98/12 (1 April 2026 vs 1 June 2026). The original CAO 98 is left out of the list because its art. 9 ties entry into force to another royal decree whose date is not recorded here (Opus a had counted it). The open question is answered by art. 32 of the archived 1968 Act ('Het koninklijk besluit tot algemeen verbindend verklaring heeft uitwerking met ingang van de datum waarop de overeenkomst in werking treedt.' and never more than one year before publication), added as a timing claim; every late publication is within that year.",
+          "resolutionEvidence": ["p-0bdd4ed71d11f396d4bbc92d", "p-09e8d20d1e90c7302fe01e7d"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] The limitation says the binding decrees of 98/7, 98/8, 98/10 and 98/12 were published after their agreement took effect. By the record's own evidence the 98/12 decree was published on 1 April 2026, before 1 June 2026 (e33, e35), and the decrees of 98bis (Gazette 8 April 2011 vs 1 January 2011), 98quater (2 June 2016 vs 1 March 2016), 98quinquies (21 November 2017 vs 1 June 2017), 98/6 (10 September 2019 vs 1 September 2019), 98/9 (5 May 2022 vs 1 January 2022) and 98/11 (5 November 2025 vs 15 July 2025) were also published after the agreement's date; only 98ter (12 May 2015 vs 1 June 2015) and 98/12 were published before.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e3",
+            "e5",
+            "e9",
+            "e11",
+            "e12",
+            "e14",
+            "e15",
+            "e17",
+            "e24",
+            "e26",
+            "e30",
+            "e32",
+            "e33",
+            "e35"
+          ],
+          "proposedCorrection": "Replace the list with: the decrees of 98bis, 98quater, 98quinquies, 98/6, 98/7, 98/8, 98/9, 98/10 and 98/11 were published after the date their agreement took effect; those of 98ter and 98/12 before.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same correction as Opus a f1; the replacement list matches this proposal exactly.",
+          "resolutionEvidence": [
+            "p-c8c41ec594c56cff3fc5e8f4",
+            "p-ba66c865b45a030a31288ab4",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa0dc80aa82c0bd75bc3888c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-390c85ab44cfae2b887dd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba72f00b8fe57a147ab554b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf548b4b8466329d4433128",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0325a09598a7521f177c334c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f064015c3def3e5ce308fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76449a3798067eaa40976d30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a223af9fdb541f796edc7bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43b41a0812ed56aa7fc19e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfff90b2af1812ffddc76f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce91947b877ffddd96046846",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5467d87fb32be996214afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f5886f6994629f85ded33c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25ccd029996920cbad3327d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-586aeeb93fece27620909009",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-341a923af0fd8cf608887150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfce02d3fb30f09c2d7c0c9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6874a2f1c7be700e57f7ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb071551c369ae0af1abc49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86f6fc0fa8b6b25f1ef7f817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0f285dbe05bef0cf6ed745",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3341965c1cb118b008acf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926c821dae659c6152e6c31c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa6783e725b8a85ec11c4a07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4f1df8286b13d458fc8cfa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c6bfb61da4b6a32d7f1ee80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ba58bf9edc28d94a63e89c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-099fa2cd2fb1d38ed95738e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4007d099463a71e141308a51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78bd0146e62f2e5b7f60afc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6e112d967411fc054a14f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329d59733de197a87da3b3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30b91749a4e601443abab079",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ec87aac8db70a1702e6515d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d78937227fd389374f7a8b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c817461f5d9f562cd611ce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57fdc94e2ecd497d7a3640df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b03c69589d5da75389bed2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b89e84d9261eef6c534f668",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee7ca24a0d5aee308b5ab8db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ec08ae0a8e341f42ace8295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b580abee8b49c8279754b3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a4e374f69739b707e031544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00ba43d494087481825e7e35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bfbfc214a0bd4724bfa31bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a821084011ec46a41e6410",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ba63ca8ba87eef5192a2642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b851c0eba6efc98921ef842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de1a33250e2ad29345bc8f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99b3db3348407e4c3656c3d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d19feb0d5ffac103379c165",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d412b7d5ee77f640d75d2b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-640c6611ae21b30ca9d0f347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4dba7f3c4eb500407e70e26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38feeb012ece1c5ffd12c326",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b58962afe2f3c8648e38d42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39801ae455d5a3d3e7970e7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d95d8de8c154837fd79c9a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7db2e6487c1f6fe0fbea0f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a72c68c258597ffc3a325072",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e7137ad4b7debb013d3a52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-387addab5ad0f1507e32e625",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fce53c01e6a31e23dcf220e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-418fdbf0a8c6a33da728fa84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6c885cff4c687baf82e9301",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-848df57996a438754b2ac912",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1440328e1fe9e65e39d44fc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1498b677ceb930acab0a05f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79b8ae31c4163189bd011428",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ece692ae53ccbed5feed3516",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4239d03e7b615ff4bed59c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fd3eef2de1663bf6c6a96c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26d0e5390e141a63ce3e1972",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078bc36012699945ab3a048e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c41ec594c56cff3fc5e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1edbaaf037d1fddbc033c6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd8aad6fcd5f27157c0497b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa3e03fc7828621cdb9f92b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72626e88560c1320dd710dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d3e96dc609065281927e5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba66c865b45a030a31288ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eb9b22483b791b64c14a430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e07471d84f5cdf2657b6e287",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e26fec89ff4f034a7919f3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aca41d850a24ab74d1ce55da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e96ce6746c054e9321c8cf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87e08f1213616fdda2974ddf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639bf1442b17d71fe1f5834f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f838152824b158e1801f9cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7951e68d5925203bd4b7c35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5195610e57855aa4aa3f4587",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89479c0846d006c68adc35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-645a626208329011953d9970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3d9287a0b6471a1e66c35aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a34097b7b3ca0860d51fd29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c645a61b5706043d231463a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6c9939733605f84981d786",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2a5fac5f75e30364fa878c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b37ae64fa60f9d84ede1fa20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc8f33f4240d13ce158fdce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-107d68eb2363a61a4aa2b5d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be91438f23c8d1fa263e288e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898ea5fba0968a5a2fc78028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07bbd872c96faeae45bce516",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd9d78bb596ab27043a2022",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af60c37b19c5bd0ac48987bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d3114bca0d74baaf949805",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abea7509a58d40820fed0cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0b94d174dcc178b1b2f4a3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Gazette of 1 April 2026, list images pp. 19638-19641: the text layer is garbled and this reviewer did not re-render the images; the list entries were checked against the NAR PDF (nar-cao-98-12-eco-cheques) and the coordinated text only",
+        "Gazette list images of 98quinquies to 98/11 ('zie beeld'): not compared, as the proposition states"
+      ],
+      "notes": "Edited in this improvement; all findings verified against the archived texts and resolved; formal review cleared to null."
+    },
+    {
+      "propositionId": "lk-84ec16ed-c28b-4bca-ba2e-4292a90dd7dd",
+      "inputSha256": "e24d81d717ade956c3399af2c4e3be1926270f9465d028db2b451feb867c82ad",
+      "outputSha256": "e24d81d717ade956c3399af2c4e3be1926270f9465d028db2b451feb867c82ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] The limitation states that for PC 124 the sector bicycle allowance is EUR 0.24 per km under the 2019 travel agreement and replaces refund and mobility allowance. That figure is stale: the archived PC 124 agreement of 26 June 2023 (in force 1 September 2023, made generally binding by royal decree of 1 September 2024, art. 4) replaced art. 6 of the 2019 agreement so that the PC 124 bicycle allowance per km equals the amount fixed under art. 6 of CAO no. 164; the archived PC 124 agreement of 5 February 2026 (art. 4, in force 1 October 2026 under its art. 6; no binding decree archived) sets EUR 0.32 per km, or the CAO 164 art. 6 amount if higher. It does not affect this record's duration and notice claims, but the note is outdated.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-travel-cao-binding-2024-09-01 (royal decree of 1 September 2024 making binding the PC 124 agreement of 26 June 2023, art. 4) and pc124-cao-2026-02-05-travel (art. 4 and art. 6), archived but not cited",
+          "proposedCorrection": "Replace the PC 124 sentence: the PC 124 travel agreement of 30 September 2019 (art. 6) gives workers who cycle a bicycle allowance instead of the travel refund and mobility allowance; EUR 0.24 per km until 31 August 2023; from 1 September 2023 the per-km amount equals the CAO 164 art. 6 amount (agreement of 26 June 2023, binding by royal decree of 1 September 2024); from 1 October 2026 EUR 0.32 per km or the CAO 164 amount if higher (agreement of 5 February 2026, binding status not verified). Cite those PC 124 sources and do not present EUR 0.24 as the current construction rate.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dfb8e7d7d4c0d47a691f208f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18fc40941859168a257ac1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbc2d4f4cd65052ff1ba1273",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree (if any) making NAR collective agreement no. 164 generally binding: not archived; general binding status unverified (arts. 19 and 26 of the archived Act of 5 December 1968 were read instead)",
+        "Royal decree making NAR CAO no. 164 generally binding (requested by the NAR; not archived): binding status for non-signatory employers unverified"
+      ],
+      "notes": "Not edited in this improvement; any MINOR findings stay OPEN."
+    },
+    {
+      "propositionId": "lk-94e7144e-621f-4435-9685-b63fd5a5b392",
+      "inputSha256": "77019e26d76cdbe3f9da8944ac479ac9fdda8c359ad0f952c800dbb166e09ee7",
+      "outputSha256": "77019e26d76cdbe3f9da8944ac479ac9fdda8c359ad0f952c800dbb166e09ee7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c645a61b5706043d231463a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-931175570bd6c4dd2ebc1dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f5f516315c3c3dbf240a331",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a223af9fdb541f796edc7bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0325a09598a7521f177c334c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f064015c3def3e5ce308fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76449a3798067eaa40976d30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43b41a0812ed56aa7fc19e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfff90b2af1812ffddc76f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d25e2e943f07592df04ef24c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639bf1442b17d71fe1f5834f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aca41d850a24ab74d1ce55da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b3d2990cf0800dbe7b6f71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Not edited in this improvement; any MINOR findings stay OPEN."
+    },
+    {
+      "propositionId": "lk-d334ae8a-d663-4e38-bfa7-8ee9ce335e61",
+      "inputSha256": "53b540d05a1b5731fcd81c9a77823d00831f086bf49a8d52f20b1be7d06ce1e7",
+      "outputSha256": "53b540d05a1b5731fcd81c9a77823d00831f086bf49a8d52f20b1be7d06ce1e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] Art. 5 is said to apply 'since CAO 98 was made binding by royal decree of 28 June 2009'. CAO 98 art. 7 (coordinated text) makes it enter into force on the same day as the royal decree inserting art. 19quater in the RSZ decree of 28 November 1969, which the archived RSZ decree shows in force on 1 March 2009 (KB 2009-04-14/40); under art. 32 of the Act of 5 December 1968 the binding decree has effect from the agreement's entry into force. The decree date is not the start of application.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that CAO 98 entered into force with art. 19quater of the RSZ decree (1 March 2009 per the Justel note, p-07b3d2990cf0800dbe7b6f71) and was made generally binding by the royal decree of 28 June 2009 (Gazette 13 July 2009) with effect from that date.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7951e68d5925203bd4b7c35e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5195610e57855aa4aa3f4587",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b89479c0846d006c68adc35c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-390c85ab44cfae2b887dd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba72f00b8fe57a147ab554b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6891c9f6ec69da4b5660810c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3d9287a0b6471a1e66c35aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a34097b7b3ca0860d51fd29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0325a09598a7521f177c334c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f064015c3def3e5ce308fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76449a3798067eaa40976d30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a223af9fdb541f796edc7bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43b41a0812ed56aa7fc19e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfff90b2af1812ffddc76f8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8306d6562885e875a9aee640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4ac6378a506c53a153dc4e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68455a30b6bdfe91ebc317c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Not edited in this improvement; any MINOR findings stay OPEN."
+    },
+    {
+      "propositionId": "lk-dcf73e89-d939-41ab-b2d9-b16ed0f5df99",
+      "inputSha256": "a52f74523e856da7cb309d3824c57d0148bb772ffbcc63a9b33a1641c58baeba",
+      "outputSha256": "1e77c3ba097a9c59f02d4ef8329d8bd634c3f49a0c606f751f9c348615645b44",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The NAR's request for a binding decree is recorded as a condition, and binding force for non-signatory employers is left unverified, although the archived Act of 5 December 1968 settles part of it: the NAR is a 'paritair orgaan' (art. 1, 3°); an agreement binds signatory organisations, their member employers and all workers of a bound employer (art. 19); its clauses on individual employment relations also bind other employers and workers within the NAR's scope unless a written individual contract departs from them (art. 26); only general binding (arts. 28 and 31) removes that written-departure option. Whether a binding royal decree exists remains unverified.",
+          "resolution": "RESOLVED",
+          "missingSource": "collective-agreements-act-1968 arts. 1, 19, 26, 28, 31 (archived, not cited)",
+          "proposedCorrection": "Move the NAR's request from conditions to limitations and add the Act of 1968 arts. 19 and 26 as the basis of the agreement's reach without a binding decree; keep the existence of a binding decree as unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Act of 5 December 1968: art. 1, 3° (the NAR is a 'paritair orgaan'), art. 19 (binds signatory organisations, their member employers and 'alle werknemers van een gebonden werkgever'), art. 26 (individual-relations clauses bind other employers and workers in scope 'tenzij in de individuele arbeidsovereenkomst schriftelijk een met de overeenkomst strijdig beding is opgenomen') and art. 31. The actor now states this reach with those quotations; the NAR's request for a binding decree moved from conditions to a timing claim on binding status. The existence of a binding decree stays unknown.",
+          "resolutionEvidence": [
+            "p-8462a02d0ef836167a2befdd",
+            "p-384076158ee5caffb9ca3388",
+            "p-a697d61c3b1144682431b98f",
+            "p-577d811dd337a771f8867700",
+            "p-dbc2d4f4cd65052ff1ba1273"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] The limitation states that for PC 124 the sector bicycle allowance is EUR 0.24 per km under the 2019 travel agreement and replaces refund and mobility allowance. That figure is stale: the archived PC 124 agreement of 26 June 2023 (in force 1 September 2023, made generally binding by royal decree of 1 September 2024, art. 4) replaced art. 6 of the 2019 agreement so that the PC 124 bicycle allowance per km equals the amount fixed under art. 6 of CAO no. 164; the archived PC 124 agreement of 5 February 2026 (art. 4, in force 1 October 2026 under its art. 6; no binding decree archived) sets EUR 0.32 per km, or the CAO 164 art. 6 amount if higher. This record is about which agreement prevails; for PC 124 the sector agreement now incorporates the CAO 164 art. 6 amount (and from 1 October 2026 a EUR 0.32 floor), so the precedence statement for construction is materially outdated.",
+          "resolution": "RESOLVED",
+          "missingSource": "pc124-travel-cao-binding-2024-09-01 (royal decree of 1 September 2024 making binding the PC 124 agreement of 26 June 2023, art. 4) and pc124-cao-2026-02-05-travel (art. 4 and art. 6), archived but not cited",
+          "proposedCorrection": "Replace the PC 124 sentence: the PC 124 travel agreement of 30 September 2019 (art. 6) gives workers who cycle a bicycle allowance instead of the travel refund and mobility allowance; EUR 0.24 per km until 31 August 2023; from 1 September 2023 the per-km amount equals the CAO 164 art. 6 amount (agreement of 26 June 2023, binding by royal decree of 1 September 2024); from 1 October 2026 EUR 0.32 per km or the CAO 164 amount if higher (agreement of 5 February 2026, binding status not verified). Cite those PC 124 sources and do not present EUR 0.24 as the current construction rate.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Upheld against the archived texts. The 2019 PC 124 agreement art. 6 (binding decree of 6 September 2020) reads 'De fietsvergoeding bedraagt 0,24 EUR per werkelijk afgelegde kilometer.' The PC 124 agreement of 26 June 2023, art. 4, replaced that art. 6 so that 'Het bedrag van de fietsvergoeding per werkelijk afgelegde kilometer is gelijk aan het bedrag per kilometer bepaald overeenkomstig artikel 6 van de collectieve arbeidsovereenkomst nr. 164'; its art. 6 puts it in force on 1 September 2023, and the royal decree of 1 September 2024 (Gazette 7 January 2025) makes it generally binding. The PC 124 agreement of 5 February 2026, art. 4, replaced art. 6 again: 'De fietsvergoeding bedraagt 0,32 euro' per km, or the CAO 164 art. 6 amount if that is higher; its art. 6 puts art. 4 in force on 1 October 2026. No binding decree for the 2026 agreement is archived, so its binding status is recorded as unknown. The stale EUR 0.24 sentence was replaced by an exception claim citing these passages; added that, under art. 32 of the 1968 Act, the 2024 decree cannot reach back before 7 January 2024 (stated as a reading). CAO 164 amounts after 2023 are not archived and stay unknown.",
+          "resolutionEvidence": [
+            "p-cced9b5fcab7ed9996a0ea7d",
+            "p-e48e5738f9a37663b00c4bf9",
+            "p-bf5a564835d225cf78d2f020",
+            "p-c9161992e2d90cd627b15edb",
+            "p-ec08af7588c73f51f927e13e",
+            "p-06bbf511c15d67ac256e6d15",
+            "p-3de8125b7bcca19d74ec9788",
+            "p-d8aa833bce7307c9268be136",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The NAR's request for a binding royal decree (e10) is not a condition of the agreement's application; it is binding-status context.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Move the request for a binding decree to limitations and leave conditions empty.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Conditions are now empty; the request for a binding decree (e10) is recorded as binding-status context in timing (an evidence-bearing field is needed because each evidence item must support a claim).",
+          "resolutionEvidence": ["p-dbc2d4f4cd65052ff1ba1273"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a90d4ab4e9bc3242e4107db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b704bde073af81aeebdd30e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43175e73fc31502ffbe4bbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3d8840d059340fdd4762a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1ba367ed4f3aa9dadf7941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c9564fdbaa76405f6ba9323",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73264091c900d1551d0133f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a7cb9ad341cb7dc2755f78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0313fc13869b425e8170af06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18fc40941859168a257ac1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc2d4f4cd65052ff1ba1273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfb8e7d7d4c0d47a691f208f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree (if any) making NAR collective agreement no. 164 generally binding: not archived; general binding status unverified (arts. 19 and 26 of the archived Act of 5 December 1968 were read instead)",
+        "PC 124 travel and mobility agreements with the sector bicycle allowance (2019 agreement and its 2023/2026 successors): not read in this review; relied on the register note REG-f8914123 only for the displacement point",
+        "Royal decree making NAR CAO no. 164 generally binding (requested by the NAR; not archived): binding status for non-signatory employers unverified"
+      ],
+      "notes": "Edited in this improvement; all findings verified against the archived texts and resolved; formal review cleared to null."
+    },
+    {
+      "propositionId": "lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73",
+      "inputSha256": "bd914fe6e9b03d91471a51d19e17fa538dec23411b10a3a494e2d8c91c959ca5",
+      "outputSha256": "bd914fe6e9b03d91471a51d19e17fa538dec23411b10a3a494e2d8c91c959ca5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24b8107523ffe4cde0dd8232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0465b9ea7747191e34329882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Not edited in this improvement; any MINOR findings stay OPEN."
+    },
+    {
+      "propositionId": "lk-db446cc7-9391-4144-9873-c8fdbe55272a",
+      "inputSha256": "71abe87857239bb0a95e13dbd16d7ca197f7488d9fc4128260e71591166832e7",
+      "outputSha256": "71abe87857239bb0a95e13dbd16d7ca197f7488d9fc4128260e71591166832e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/unresolvedReferences/0/note",
+          "explanation": "[Opus a f1] The note says the decrees listing work prohibited for young workers are not archived. The archive holds fod-waso-codex-book-x-title-3-young-workers (FOD WASO consolidation of Codex book X, title 3, to the royal decree of 12 May 2024), whose art. X.3-8 lists dangerous work prohibited for young people at work. That consolidation shows no Labour Act arts. 9-10 legal basis, so the reference can stay unresolved as to the formal basis, but the list is available to read.",
+          "resolution": "OPEN",
+          "missingSource": "fod-waso-codex-book-x-title-3-young-workers (archived; ministry consolidation, not an official text)",
+          "proposedCorrection": "Name the archived Codex book X, title 3 consolidation as the place where prohibited work for young people at work is listed (art. X.3-8 and its annex), flagged as a ministry consolidation, and keep the art. 9/10 implementing-decree basis unresolved.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b67f18852dfb00ca8b013dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b2d06475906bdde298fe879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c41018141022578d322ead46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a456173ae86363327de67984",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing Labour Act arts. 9 and 10: formal basis not traced; Codex book X, title 3 consolidation archived but not read in full",
+        "Royal decrees under Labour Act arts. 9-10 listing work prohibited for young workers (Codex on well-being at work, young people at work), not archived"
+      ],
+      "notes": "Not edited in this improvement; any MINOR findings stay OPEN."
+    },
+    {
+      "propositionId": "lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8",
+      "inputSha256": "df61e52dea2a04e226665b267814574f0440fcd65c4f186bafe50091991cf084",
+      "outputSha256": "df61e52dea2a04e226665b267814574f0440fcd65c4f186bafe50091991cf084",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a875f6a902b9006074ea68a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7e8e3176dfe1cf5ec30eea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b0e14f2a77104df2593620e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1729b9a372e35939ad7d589b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb4b4c46563c6a6714f0b259",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-422ee9d26bcc1840ff472cb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2344ee8465ec45204692c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5339006e21b14608a981e385",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d653b89fa25b3d748fed78e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f6336fd88748af33b6cab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8f272d4fbaa418ee716ab8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6987d9facd5503a5a99adae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc3295d6a8b18164afb8d61d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Transitional provisions the King may have adopted under art. 28 of royal decree no. 5: not traced, as the proposition states",
+        "Transitional royal decrees under art. 28 of royal decree no. 5 of 23 October 1978, if any, not identified"
+      ],
+      "notes": "Not edited in this improvement; any MINOR findings stay OPEN."
+    }
+  ]
+}

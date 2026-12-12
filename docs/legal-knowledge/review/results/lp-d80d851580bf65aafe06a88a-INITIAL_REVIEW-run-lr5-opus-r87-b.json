@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d80d851580bf65aafe06a88a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r87-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "07404dbf0a7036497b0a758ae164f94353381715",
+  "startedAt": "2026-12-11T08:27:22Z",
+  "completedAt": "2026-12-11T08:30:02Z",
+  "assigned": ["lk-2f144c70-517c-4253-a53a-fb56b7bfbe31"],
+  "items": [
+    {
+      "propositionId": "lk-2f144c70-517c-4253-a53a-fb56b7bfbe31",
+      "inputSha256": "88bbc07d20d4ad8c22f2f00a16eaaa470b125918e331daa56abe06037e09d7d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "The proposition labels the contractor certificate as agency guidance only ('Agency guidance (not law): the premium application must always be accompanied by one or more correctly completed contractor certificates') and presents the invoice particulars only as the information sheet's guidance. Binding law in force says more. The single-desk decree of 4 February 2022, art. 3, first paragraph (flemish-single-desk-premiums-decree-2022-02-04, p-ac52bfad5e28fefa8e518381; version after BVR 23 May 2025, in force 1 July 2025), requires every application under art. 1 (the Codex Wonen tegemoetkoming and the Energiebesluit premiums of art. 6.4.1/6, § 1) to contain, among other things, '2° een gedetailleerde opsomming van de uitgevoerde werkzaamheden', '3° een kopie van de facturen ...' and '4° een attest van de aannemer over de uitgevoerde werkzaamheden', and 7° all evidence imposed by the ministers. The ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, in force 1 March 2026, arts. 3 and 6, e.g. p-5a70408ba277ba7fcefa3b02 and p-c74da19f7d08e35c0cc05983) then provides, per category, that 'het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken ... bevatten samen minstens' listed particulars (date of the works, type/brand/type of material, cost of material and installation, surfaces, Rd/U values, etc.). The certificate requirement and a minimum content of the documents taken together are therefore binding, not merely agency guidance; the sheet's own item list remains guidance where it goes beyond them. A reader would be told the certificate has no legal basis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e3"],
+          "proposedCorrection": "Rewrite conditions[3] as binding with new evidence from flemish-single-desk-premiums-decree-2022-02-04 art. 3, first paragraph, 2°, 3°, 4° and 7° (p-ac52bfad5e28fefa8e518381), and add a binding condition that, under the ministerial decree of 25 February 2026 (arts. 3 and 6, from 1 March 2026; art. 8 keeps the decree of 26 June 2025 for applications before 1 March 2026), the application form, the contractor's completed and signed certificate, the invoices and other evidence together contain at least the particulars listed per category; keep the information sheet's list labelled as guidance and state that the binding minimum is met by the documents together, not by the invoice alone. Update the limitation that says the ministerial decrees were not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Two binding invoice/application rules of the same chapter of the Besluit Vlaamse Codex Wonen van 2021 are not mentioned: art. 5.190, § 1 (p-a123eb0f3464e53b694472de, version from 1 July 2025): the application is filed after the works of art. 5.189, § 2, first paragraph, 1° to 6° have been carried out (the Codex counterpart of the Energiebesluit 'after the final invoice' condition the proposition does cite); and art. 5.194, second and third paragraphs (p-06b96f6f112cc5194a622f67): invoices or parts of invoices already taken into account for a tegemoetkoming under this chapter or Energiebesluit art. 6.4.1/1 as in force before 1 July 2025 with an application before that date, or under chapter 2, are not eligible. The Energiebesluit reuse rule is covered by a separate proposition (lk-ffd6353d), but the Codex Wonen rule is not referenced here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e30"],
+          "proposedCorrection": "Add a binding condition from art. 5.190, § 1 (application after the works are carried out) and an exception/limitation from art. 5.194, second and third paragraphs (invoices already used are excluded), or state explicitly that they are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcfba12963b825e43414f559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bd16e53a7ef76b59c53ff96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae008a4f13c92912eeb01d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35edb1bf69889c5331b2f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db05b827b639e0eb3d0a1483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-213f97515681c185d8ce8d02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3510e8d61cd7c3dcc8cf01e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f221693726ca0ee2ecfbe0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0a392ad11f1612f02ff194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdfec301d5909e7120e3380a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8388591caba5324b18fcc817",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current Mijn VerbouwPremie agency web pages to which the 1 June 2026 information sheet defers (whether the sheet is still current on 11 December 2026 not verified)",
+        "Content of art. 5.191, § 1, second paragraph, 3° of the Besluit Vlaamse Codex Wonen van 2021 (archived Codex text reads only '...')"
+      ],
+      "attestation": {
+        "propositionSha256": "88bbc07d20d4ad8c22f2f00a16eaaa470b125918e331daa56abe06037e09d7d1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction contractor carrying out renovation works in Flanders issues the invoices and contractor certificates its clients rely on for Mijn VerbouwPremie, so the applicant-side eligibility conditions bear on its invoicing.",
+        "blind": true
+      },
+      "notes": "Verified against archived texts: Codex Wonen art. 5.189 (version 1535853) and art. 5.191 (version 1536102), both from 1 January 2026 with no later or future version archived; Energiebesluit art. 6.4.1/6 version 1 July 2025 to 31 December 2026 and future version from 1 January 2027 (24-month and EUR 1,000 per-category sentences unchanged; final-invoice paragraph narrows to arts. 6.4.1/1 to 6.4.1/5/1). Quantities, timing, the common-parts exception and the alternative invoice routes are correctly quoted. No open-question entries are cited; no dependency edges. Main defect: the binding single-desk decree art. 3 and ministerial decree of 25 February 2026 were missed, so the contractor certificate and the minimum particulars are mislabelled as guidance only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 31
+  }
+}

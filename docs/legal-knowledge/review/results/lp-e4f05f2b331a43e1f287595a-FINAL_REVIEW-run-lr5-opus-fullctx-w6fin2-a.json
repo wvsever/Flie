@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e4f05f2b331a43e1f287595a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6fin2-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8007b33f4595164fe84ae9754ae67ce19166e246",
+  "startedAt": "2026-12-12T01:06:25Z",
+  "completedAt": "2026-12-12T01:08:03Z",
+  "assigned": ["lk-24ca045a-49c6-4a52-8e8b-182f70caabc7"],
+  "items": [
+    {
+      "propositionId": "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+      "inputSha256": "ddc3309c463e6b766c653e4738206206d4b393514d546ede228f3219b971c823",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The first condition cites only art. 4 § 1, first paragraph, as the writing requirement for a direct temporary-work contract, but the sanction in art. 4 § 1, third paragraph, applies 'bij ontstentenis van een geschrift overeenkomstig het eerste en tweede lid'. The second paragraph requires the reason, where applicable the duration and the reason for replacement, and (since 10 November 2022) the duration and rules of the trial period. On the literal wording a writing omitting these mentions is not a conforming writing, so exclusively the open-ended rules apply and the art. 5 default would not. The record bounds the trial-period part of this as unresolved in its limitations, so a company is warned, but the condition text itself understates the requirement and omits the reason mention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "In conditions[0], cite art. 4 § 1, first and second paragraphs, and state that on the literal wording the writing must also contain the reason, where applicable the duration and reason for replacement, and (from 10 November 2022) the trial-period duration and rules; keep the limitation that whether a court applies the open-ended sanction to a writing that only omits the trial-period mention is not settled by these texts.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. 13 of the Act of 15 January 2018 (various-labour-provisions-act-2018-01-15) replaces art. 4 § 2 with qualified/advanced electronic-signature conditions, but its art. 24 makes that chapter enter into force on a date set by the King for art. XII.25 § 5, third paragraph, of the Code of economic law. The archived Justel text (updated to 1 June 2026) still shows the eID-based § 2, which the record correctly describes. A limitation noting the pending replacement would help a later recheck.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21", "e22"],
+          "proposedCorrection": "Optionally add a limitation that art. 4 § 2 is to be replaced by art. 13 of the Act of 15 January 2018 on a date set by royal decree, not shown as in force in the archived consolidation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6dd55c3438e9e5ac0e2235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5de4690e307dfe89bd5fd83",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62": "9011c593edb070386f6a58be7b7fa47cf740655cd9b9e9d67e69ae5b0fa097ba",
+        "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8"
+      },
+      "unreadSources": [
+        "Act of 30 August 2016 amending art. 8 (not archived): text of the repealed art. 8 § 2 first paragraph and § 3 second paragraph 1°",
+        "Act of 21 July 2016 amending art. 4 (not archived)",
+        "Joint Committee 322 agreements on agency contract terms (not read)",
+        "Case law on art. 4 § 1 and art. 5"
+      ],
+      "attestation": {
+        "propositionSha256": "ddc3309c463e6b766c653e4738206206d4b393514d546ede228f3219b971c823",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may conclude direct contracts for temporary work (art. 1 grounds) and uses agency workers whose agency contracts carry the art. 5 trial period via art. 8 § 1.",
+        "blind": true
+      },
+      "notes": "Correction checked: art. 8 § 3, second paragraph ('Het vorige lid is evenwel niet van toepassing') disapplies the whole first paragraph, including the open-ended consequence, when 2°-4° hold; 1° repealed by Act of 18 May 2026 art. 26 c), in force 11 June 2026 (Justel marker; that act's art. 27 sets no specific date for section 6). Art. 8 § 1 applies art. 5 to agency contracts; art. 6 opt-out limited to chapter I; successive-trial prohibitions match current text (the 'same workstation' element of the agency prohibition was deleted from 10 November 2022). CAO 108 and PC 322 texts checked: no derogation from art. 5. Only a MINOR on the art. 4 § 1 second-paragraph content requirement."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.9,
+      "detail": "run once by the orchestrator at 8007b33f4595164fe84ae9754ae67ce19166e246 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 8007b33f4595164fe84ae9754ae67ce19166e246 for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 19 }
+}

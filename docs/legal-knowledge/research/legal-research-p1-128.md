@@ -2,302 +2,301 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-bfc3b7b62d15731ca0e18a27`
+Batch identity: `rb-661ea974c1560dea262668ef`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-32c892b1b7b95e539427218f8745aac9
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+## rq-68a4f74c77941b52f562eedbaefbfc4c
+
+- Source: [road-code-1975](../generated/sources/road-code-1975.md)
+- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 361
+- Passages: 20; candidate signals: 186
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c32cb0f59b4c188193276142`
-- `p-221d13b925b1014a5b27831d`
-- `p-7bddccbe0a4e22be0a9b468b`
-- `p-298f465c3040e35c4ed7fc0d`
-- `p-191dfb5140ad33532c3fa0c4`
-- `p-1dfbf449370d403ae3aabea8`
-- `p-d13d23dfb8956ebdd57e2157`
-- `p-cd5f4f8f8fbce15c7439fc8c`
-- `p-d84d08fe56beb722c4968b11`
-- `p-4c67212e28dac5cbc92fcfdb`
-- `p-841bfaf8ad349f84ad6b06ca`
-- `p-e6700de650fb39b7273ac7e5`
-- `p-3c0b92def43f006596ace872`
-- `p-091f2ff427eb51c8ffb3598b`
-- `p-0cec444a09157796a2c4b234`
-- `p-088208e625982219994a010b`
-- `p-2aa8eac67993e7c7d8c19158`
-- `p-a9fc03d871e6115352a1884e`
-- `p-d3ffff66ec77ab9d9a9091c2`
-- `p-9d69f5ac9385aecd2ca9f0c8`
+- `p-f14007945895b236c193e7df`
+- `p-51fd185b53041f9d3fd1be08`
+- `p-61c30cd6fc74d17c17b46d46`
+- `p-0a6936c58b360f0d68732d20`
+- `p-76921fa150d6ff9b677e8c76`
+- `p-e203cc77dc0cc85c61220747`
+- `p-a9732a55408345cbc02e8d74`
+- `p-dc61caeab0588b3d8750c0bd`
+- `p-b350f0e8bbbe6b77cc921c57`
+- `p-db879ec27ee24ec1611f50b4`
+- `p-d237fe234b290489b67af428`
+- `p-817c85e6045e9bdb49d5cae5`
+- `p-a45901b0bb751ae363dc082c`
+- `p-256cbf77ddb344f0f47e26a6`
+- `p-06e89ff3cc3d524c8efa6c6e`
+- `p-224d7f80fc90de0eefb5e07a`
+- `p-3868d0b4f5ae6b9fb1a51d85`
+- `p-698019b98710e5eb709b303c`
+- `p-4774dbd8ffba7800d905c39a`
+- `p-ea986bb1b8baed4349586721`
 
-## rq-37f4fc1975cc0eb91edd608a214a0a99
+## rq-5ba45e7b36abf68ff702bc38e1638660
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [road-code-1975](../generated/sources/road-code-1975.md)
+- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 337
+- Passages: 20; candidate signals: 282
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-501f6f94cffb775041375ac3`
-- `p-d5d10dc1943349e050a59f59`
-- `p-a4dfa44f56f86b86f3286c38`
-- `p-ff7762ca32d394a60b5dcf63`
-- `p-5f8d11db03fe10bf623e6570`
-- `p-9c9f2f0ff874eeb04df0e3a7`
-- `p-dcc8c9cfe8c25000c5db0156`
-- `p-66cb729ccd4ee4c88d1b11b7`
-- `p-dd8aafeb934758e0a268898f`
-- `p-c81ee145ec0299fde3a8cd41`
-- `p-896075a20022fdddc81b963d`
-- `p-9d4cc19247c8e9bb16af8822`
-- `p-6278d069ee6dc6b14da6fe11`
-- `p-2d87d723667c4cb3ed4f4906`
-- `p-37ccef82db22c86b16df62ac`
-- `p-d8cd34c9d5d4877f4207bc63`
-- `p-44faf1e9410006f5b021f06d`
-- `p-09073563713e41f1113ce950`
-- `p-795c7d86d1bd995129e150bb`
-- `p-c091b778353df4861c785c80`
+- `p-3091697348cc6a913acca4c9`
+- `p-df2333e24d397afd71b646c2`
+- `p-ba02194dd7ec4e0d0a3b8d6c`
+- `p-97e5d518cf2af9266b125408`
+- `p-6ae3f97ad70f8396dc7b8370`
+- `p-2d2867a00142750636d90ad1`
+- `p-8a6845fd128017d82936a586`
+- `p-dae0ad40e31f9dfec1e810a3`
+- `p-25f74c59ead3db6aa65fce0e`
+- `p-eda595d96fa2b859d449e583`
+- `p-30152666d8f283a390a89ab2`
+- `p-2c61da7494c24eb76a236f06`
+- `p-a9af17ed83c6a6123ac8c01e`
+- `p-c019df8c74a6e56c3d45ca86`
+- `p-2c6a3f81c75b5f2368b9387a`
+- `p-9ce70e76f8e56e91cdd686e5`
+- `p-bec155335310fafae6aed5bf`
+- `p-e51a07c9f04cc3ed6342cb30`
+- `p-cb539e526ae3a647dbba3c92`
+- `p-0dc9ea83f3b28f832331d019`
 
-## rq-8f17b8c569a255f60fc2b2326ca795e0
+## rq-fb5a781de7f82e4d17ec935ac929f8b5
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [road-code-1975](../generated/sources/road-code-1975.md)
+- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 224
+- Passages: 20; candidate signals: 177
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-54a7c7031e0632d9a94024d3`
-- `p-73df3713619ef354e1a36938`
-- `p-942c282d94827f2a223fb786`
-- `p-9d5cee8bc4956e08ffae49ad`
-- `p-88b90f2f5689cc6d2c018766`
-- `p-c7806dc2c2ce4e8daa6f9909`
-- `p-9d91d213d99ae2c6d64ed6fe`
-- `p-305e02c08e7859900753da55`
-- `p-03dbadce8be447883e897db5`
-- `p-a6693f2deeef8759c1b2279f`
-- `p-cc1579940108b1871925fa79`
-- `p-385c5f33b12d191bf8266be9`
-- `p-338b1c5e102fd08ea4b1ea9c`
-- `p-d017be4350202e079ff8c4a5`
-- `p-812e7d89a3f267fa8b08755e`
-- `p-d5d20e298a9c061b50dbb221`
-- `p-56835b26021ef09b65d21632`
-- `p-1b00bece6a34409f06a6a7d1`
-- `p-52acb0967615e552f09e021f`
-- `p-d00edb8bd4e63380446ae349`
+- `p-497b5bbd05ed3c8a4afffbb9`
+- `p-a952766525cbd40c59f1f271`
+- `p-a7a0d5727060597b770fd040`
+- `p-01e9273c64c62e4df7087140`
+- `p-c2a85540295f0140cb49ad9d`
+- `p-c76834fc71ad3687642a0075`
+- `p-f6d841705013155c82111333`
+- `p-f878dd2e5255db5acc700dc8`
+- `p-318b95a449927a606eb926ec`
+- `p-b26529481c9bc4806f6ae4a2`
+- `p-5d6f0d49a9f1c55ad30574fc`
+- `p-a70d5d623ecdbcd4071cd595`
+- `p-6a96a04f9a02e87ee934d2e0`
+- `p-f2cc105af17765de5b79d234`
+- `p-0c22005be5e180bf60243dbc`
+- `p-d32315b0cd4b60644901718a`
+- `p-377c65ac9602a0e6fc12394e`
+- `p-3404eaff810b1a7ab966093a`
+- `p-c5a408c0a32fc7a6bdeb54c8`
+- `p-c4b8a717b649b8a9549a745e`
 
-## rq-8a4855137021105c1f12119266009556
+## rq-075e2b5f044276da89a8d7422ab6304c
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [road-code-1975](../generated/sources/road-code-1975.md)
+- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 283
+- Passages: 20; candidate signals: 134
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-8956037bb18e58c5f779a955`
-- `p-2cb5c9747735fbdec860868a`
-- `p-c08ef417cdacb678dd435521`
-- `p-b5fc924849afe5c0ba4c51d9`
-- `p-3f30eb720bc39861e9750cfa`
-- `p-9c653f2acd442238a999b57b`
-- `p-cde84b35fac8104cde00dce9`
-- `p-e0c7742d5f1e33e6e69d1cee`
-- `p-480532a61a2b56377e543854`
-- `p-57d750262b08125b02454a5c`
-- `p-63fb3c9180434a58bb34a693`
-- `p-b2886c8257ce3606f0c9efa9`
-- `p-0bb15142a4c18ebf3438090d`
-- `p-dca915c06dc0802f673f6f67`
-- `p-964e66803d028ab82894a551`
-- `p-6c847ab8c17b8634df309740`
-- `p-6ea3f1f180c58906c8c1b9e6`
-- `p-4119770423d9dea987d8737e`
-- `p-52a91765ccd37ac7ec2641ff`
-- `p-5ab5e847249b6339b1561214`
+- `p-67761c972898baa1fd59e98e`
+- `p-1bd26ab41af9c464ff0d3216`
+- `p-6e5da7f0dd1b3e693fc0e050`
+- `p-47ae5260730c6594e1e5c3b0`
+- `p-7494d6cac36e8a8030975ddc`
+- `p-54d9985fce3e391f241afc32`
+- `p-f8e2534b62a3cb9380bf9960`
+- `p-872247a4a4dd7edc44b0046e`
+- `p-e8b7b368e4d12fd44b8bfdab`
+- `p-d1bf6eb982ee1c9bf206ce91`
+- `p-94d6da5a7725b7bc1f5d7dd7`
+- `p-bc61f9a4178a756ecfff25f4`
+- `p-6f669bdc26afd657332563a7`
+- `p-7bc3e6a4cb2928bcdbab8100`
+- `p-60e259edce8f64bda859dc2f`
+- `p-27a6255a28d15ec169232b16`
+- `p-759fc9d7f0ba6b58f8a461e8`
+- `p-9ae72b6c567375e712e03b29`
+- `p-c2c6605ec629951d4c4065f8`
+- `p-62dd7b7aa13a0856c1a8be34`
 
-## rq-8d05abf8ee7a4bed7ca57548ffd43381
+## rq-f1366680bc7f318151313e370e7a492d
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [road-code-1975](../generated/sources/road-code-1975.md)
+- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 219
+- Passages: 20; candidate signals: 176
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6b4a41ba21b9a70943997d0c`
-- `p-dfe99ae272362cd1fd1cc00f`
-- `p-8184c2ddd18216cfefab53bc`
-- `p-fc415f581ee367fa4c49736e`
-- `p-ab19d4f8f68cd34fa51536af`
-- `p-dc944813f9cdf6350fc4ea75`
-- `p-0b9ae8025705010d443c2273`
-- `p-03f9c371ff57b0670446cdde`
-- `p-fa5594792b199fce636e992f`
-- `p-57d9ed6000c604059b6d5265`
-- `p-6cd4076fd47c97fcff5be809`
-- `p-b5bba7cf68e41e6eaae4606b`
-- `p-ce5004dbd297379633fddff3`
-- `p-bd2e734a7284efb13d301fad`
-- `p-f8d4ce6ee672b4b3a2dad628`
-- `p-621f55b582a6f2e8990c3b2e`
-- `p-b8281d47220411e251dfea47`
-- `p-b4dfec57fb3c5c213d79549f`
-- `p-654955dfe10af3439cd8e01c`
-- `p-4b1acde086f991402459f6ef`
+- `p-16998829f916b2cbc2e0af1f`
+- `p-b4774531d4cc43ce6d6c97dd`
+- `p-3961474322ce117bb8903d61`
+- `p-73c488dc21aa5ac2379be7cd`
+- `p-adb2cb344a7c77ec8e122d90`
+- `p-681cf289b828c8e673931874`
+- `p-3395ff9880bfbfceae5e3823`
+- `p-c262ae5dac9a0b232901d1b4`
+- `p-3744a5125bb4f2a47751ddbe`
+- `p-2b5d7dcfe29fc99d4f1143e6`
+- `p-6b208730eb0c2b69938eca8a`
+- `p-d8a2e3fb5ba8f8e683c817f8`
+- `p-e7f728a0f612bf78dd005e14`
+- `p-bb44805166f7682da82a978c`
+- `p-c2bb554bfad7d69eadb36501`
+- `p-9f6aa981cd37a7c255fc80e0`
+- `p-b6386b4f444bc68197da06ca`
+- `p-d7da809cd6316d4f1535b69e`
+- `p-2b002150b658806f697229a3`
+- `p-dec692a1eb6000517e17a8c4`
 
-## rq-eff9f501739e61b854c2803154f18e31
+## rq-5ac839db1df1750f65b36e5dd6c11d6d
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [road-code-1975](../generated/sources/road-code-1975.md)
+- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 194
+- Passages: 20; candidate signals: 131
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-022027babebce3263ebc4ae9`
-- `p-30cc6df5da2c53eca88191ad`
-- `p-822949091f347c4443b8dc86`
-- `p-63946a8761b69b1cc3cc2b5f`
-- `p-775a8d45dbace6e2f4505741`
-- `p-068d0287c953ad99114285d2`
-- `p-1381f565014e5297a5a03583`
-- `p-f09acb3e8a6d4055235f8985`
-- `p-e37d2cc2907ebd3f76f44b9a`
-- `p-83bd8bbdc1fb0bc049cb314c`
-- `p-109c6f2ddc60aa1fff78577f`
-- `p-5275f092e2c3921705214cec`
-- `p-524336265b48542d6baec4d4`
-- `p-bec1f9ddf18975392e6634b1`
-- `p-3c41accdd93f3dc978f823e1`
-- `p-6d1e4d43aa0a0cc4aaea6d17`
-- `p-348d530b1e5cec0c70507a5f`
-- `p-13936dc5b8f7f9076220aa67`
-- `p-36afa19a534d14a310324d31`
-- `p-be552bc39fc02106b2ae0c26`
+- `p-cd00a872dd2ca7502736bc6f`
+- `p-3648ccde546fc00a0bc9c089`
+- `p-dbde910d3e78606a6232047a`
+- `p-5ffb05a210771be67c9d5653`
+- `p-2f1f65004b3ca2144e497dd1`
+- `p-54d9dc2cc9bb23f773418cad`
+- `p-3fbd7c2e4242e94ac44c50c5`
+- `p-4e63cc4ed3a346babe53da64`
+- `p-2b27e71adb0b9079590d8263`
+- `p-5967a92542a12aca434a70a4`
+- `p-3c562bf6d84cf5f5c1e7869c`
+- `p-37bcc7417b5863a565b92be3`
+- `p-3c8dc2e3a6d5f8cf88ecbd9b`
+- `p-8c7590aaf16ad750a23b62e0`
+- `p-dcb26943772003aa84f37142`
+- `p-9e4f618759a7a40800b0bdbc`
+- `p-b3f415516615927788474732`
+- `p-2b1dedac0bcd49515cca219d`
+- `p-51edaa91f897d024451bb8b5`
+- `p-4d2de831bc1bf50416e711e2`
 
-## rq-64411e84f16a445877bc873e1e99983f
+## rq-b6ea907041d8fea427f44f567097cf70
 
-- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
-- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
+- Source: [road-code-1975](../generated/sources/road-code-1975.md)
+- Archived SHA-256: `3bb0999a8e13804dda68098bd360c74eba6751924b5f9ff2ce0db8f1d6d9a21d`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 15; candidate signals: 173
+- Passages: 12; candidate signals: 146
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ccb87acb000f039006285198`
-- `p-5ddfb0bae802ee62aa20c0df`
-- `p-1db433e1d628a54423a77cfb`
-- `p-3479c1f431cdeb98a49b569b`
-- `p-d4f03bffb042da6fa8bdb06c`
-- `p-ac1bd6676c0dcc3f207f5cd1`
-- `p-eb957f3f39247612c255415a`
-- `p-926f65e7c734d62667d025d3`
-- `p-d1aaf61c5b0653c3dab57b78`
-- `p-f8e8556da423ae8cf7f4b863`
-- `p-d940961cdf123f649e776179`
-- `p-27dc1cdf9908b5669b73c67f`
-- `p-a2aa3d30cdfc7b1baa64ff78`
-- `p-dbc2aee21feda53e08e853c0`
-- `p-d9cc82047bd9f601adcc3e79`
+- `p-ef5f1f7cb0d23c0a5953d0db`
+- `p-ac12ca51ff8e565974570ae9`
+- `p-b469b84d64e9f49e16b000be`
+- `p-e4457791e5f9baa9259d1557`
+- `p-5e280f440e9c932e3ed640af`
+- `p-e6bb5d480e3c06a1597145ed`
+- `p-36d98b3594977b2210d4ca9d`
+- `p-dfc12063acc121cfd53b5f5d`
+- `p-56dbe99cd3e8b3551561e534`
+- `p-0fb349f0db0c781d3bddd0f1`
+- `p-f2d0f54b330bffa71513a8f1`
+- `p-9266bda6fa3ac056419b320e`
 
-## rq-d496edc4bf8cd9af906c0fe50a9dba69
+## rq-2d3ed49328d4b52135fe4d8e8944c633
 
-- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
-- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
+- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
+- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 113
+- Passages: 20; candidate signals: 150
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2e52c0e755d75f1cb22e805e`
-- `p-b66e27e400e8b13cd60f77d6`
-- `p-fee60ded2e5044384a95f2f8`
-- `p-5cd32fb0fd84f672d50441a7`
-- `p-13beed4942e931556e450e3c`
-- `p-195f694d210cc512c4eabe1f`
-- `p-fd4c1ff28a7aaa8db8471ea1`
-- `p-e9de9bc0fd3c9e764f8854db`
-- `p-b218c8ac26173a1d41ad8b4c`
-- `p-bf68cab2f662f9119f7ff798`
-- `p-63cfa357cc38ec4a633e9a60`
-- `p-f1af97a7fb9a957d878fa6e1`
-- `p-71ee8c68a67ce870175d79c4`
-- `p-7cd35fab3aaa62084d29a2cb`
-- `p-f142057855ab1b699d8943ec`
-- `p-6f1caee0211595049170b016`
-- `p-feff66d90780fab860dbc83f`
-- `p-1e15079fc984370d8ffe02d0`
-- `p-0dee2bd38698921dd995c4f2`
-- `p-f1537acd7f8d9d4d8635056e`
+- `p-7e7b2a1ec3653171d2ff41ab`
+- `p-5ab171cc4e685a77a8d8e37d`
+- `p-af8dc7b49a4a6d95c435aa4c`
+- `p-0d598c244f26d11e867eadf0`
+- `p-d66d176875a63d02a76eced4`
+- `p-2b26a38b947327915c9276f6`
+- `p-497ded442efb03b8db0cea23`
+- `p-79dbdf4aa7d1a0321abe4090`
+- `p-05e4b5e7789de9b0da1e7b59`
+- `p-aef4eeb7851c9106d33f8a77`
+- `p-8ba04975a265b9285abf7890`
+- `p-8212d0a92a4df0b2da371444`
+- `p-723cc7c09c2a52e55ec9c5bd`
+- `p-ba4794e6007fdd90b372eb23`
+- `p-7ce3ade2f5cfc08a3bf6c1b7`
+- `p-9623714ea72d92b0d77dccd2`
+- `p-c400d27221c44d092cbd66aa`
+- `p-67736a5f3a0474521d93c0f7`
+- `p-8f30b9049e2057f3c24baf09`
+- `p-63ef7df2e4ca7c5f375c8ff2`
 
-## rq-7638436b2831e1bbc6578a3ee9f7c8e8
+## rq-784adb55eea5930c2eb78eb653447768
 
-- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
-- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
+- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
+- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 135
+- Passages: 20; candidate signals: 265
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-62c403992b5d5f34216d32f1`
-- `p-499a3f3ff6332c4a540d3360`
-- `p-bce1858e02a80306d8b62e9b`
-- `p-4d56685126ad893854962e1b`
-- `p-f8a71e8edb64ac31899714d3`
-- `p-a9ddcfa91e4106e2e4fb7690`
-- `p-0bba79421e1956c0f1ec80db`
-- `p-beb0f429a68e619bee1f122b`
-- `p-8e8fc473addeda4fc0b4cb08`
-- `p-64ded33674b71fbbb87990f8`
-- `p-b551427e4d6e82af329c964b`
-- `p-53dfd203bc03f48f289a5e47`
-- `p-df628e2887bb9f51374df463`
-- `p-e2d4bcdaf0d753b951d64438`
-- `p-9bbb2e61fd88e869d92899dd`
-- `p-f9b05dcd1d6db835d582a562`
-- `p-0a88afbe7a51d152f47a0e33`
-- `p-586c458d4878a2334fd74dd4`
-- `p-e30bd877c4550155cdeee4b9`
-- `p-98820bdd8b2f43f17f993f05`
+- `p-85b869909d5ca9ba5f33f3cb`
+- `p-58c81c3869cf04a9e7fddb6f`
+- `p-5709b7e7e3bcc41e03334970`
+- `p-a422e43552ee854a99a6acda`
+- `p-118e5551f5379d15636b8119`
+- `p-950307da946aaa0c292dbc5a`
+- `p-df3ebee351b31cae4e136fba`
+- `p-838d4d9c0b0d7783745126b0`
+- `p-3f38fcf95d5feb7a994657b3`
+- `p-d8a8ba4e3301c635d55a541d`
+- `p-c5d626fdf27ad4b367698d20`
+- `p-701216568c339e3389402b38`
+- `p-766bf29ac5b386966ed176e8`
+- `p-d49dd7165c3b768a8dfa39b3`
+- `p-ef0539a7a74d4b2385c01c11`
+- `p-49b51b8d058d0fa5cb75d518`
+- `p-67eb8fa1560ae107f3399057`
+- `p-c617ec8d0b02d6c9945c630e`
+- `p-7199e835f30c3b4c72817420`
+- `p-0eda8464413e21b1151fe75b`
 
-## rq-645dcf00dcd4ad09db88966566de31fb
+## rq-383dec5e5cde94c54a192b493a2aebc7
 
-- Source: [various-fiscal-provisions-act-2024-05-12](../generated/sources/various-fiscal-provisions-act-2024-05-12.md)
-- Archived SHA-256: `655c83bdd4fe592281fdd9e14b43fd6a2b53c911bf9789b4af74de96b4dc3285`
+- Source: [road-traffic-act-1968](../generated/sources/road-traffic-act-1968.md)
+- Archived SHA-256: `902a38b97a59e9751f69c7df6692ff85438e7356ff868a0b76a1e4fb48794525`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 92
+- Passages: 20; candidate signals: 260
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2492181937206913f2ab9310`
-- `p-5c7638e7d7931eecfa89dc02`
-- `p-1a43f4d596ed6eebfcecb89d`
-- `p-02ad4c95f890cf73374f1ce0`
-- `p-669bc7eac53eb13a42f1e380`
-- `p-ce7a91921537576f1d789f95`
-- `p-6c93b481944861e8ddfd25b8`
-- `p-fb7f7468de9a91c314bde179`
-- `p-3564892d48a2d7e9da0af71a`
-- `p-bdfcaf6052edeea65318efd4`
-- `p-7bc26b44e3ad9c5eec0a0592`
-- `p-f638a208a56c21ea2f6d2fd2`
-- `p-b7b6afff25cab55f638efa8e`
-- `p-68b2e2f44b5275cbd4072e39`
-- `p-8b5307a3c99aa3f3abea498c`
-- `p-cc37f0274081b82ae5218774`
-- `p-2a28403a0c4d78410adaca0a`
-- `p-0de14e1d1797afd796ae6775`
-- `p-d23af7f9f94c5d4a3b1295a4`
-- `p-0b0a317b49c3e22af6059964`
+- `p-f253ab18709e2fab82d1ca81`
+- `p-10c694f074b2dbccb7b2475c`
+- `p-46bdd773ab06f21de8c59041`
+- `p-d0f4fe1d8f802b10ceaf760f`
+- `p-5bec123a7774cfecbbaa8fb3`
+- `p-43abdb66119f935c90bbc764`
+- `p-750c1b4027dabafa669e9b56`
+- `p-48f4e8cafb31a57cf5a6edad`
+- `p-d15e40618121ba977b3ddcfd`
+- `p-40f5eadebe1adbb52a4822dd`
+- `p-ab9d46e494c3079437e6ff14`
+- `p-18f3dcd5afe34d7c78ddd0ca`
+- `p-8c3de5f6e1561a4a87fbf14a`
+- `p-26a02d9273ddfa4ee9420ab4`
+- `p-cf11225336c483278a2f6d84`
+- `p-4bf9eaba802bdf0787dcb73b`
+- `p-b1bf7f94dd1793a6ed42f616`
+- `p-6e925ed92f949265b2375e50`
+- `p-e68a55a6a5e19875576f1e57`
+- `p-f2ad34079ad106d1accf848c`

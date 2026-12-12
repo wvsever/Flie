@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-5ee78d02-2d0a-469a-a68d-4f776bf925a3",
+  "kind": "exception",
+  "title": "Asbestos FAQ (guidance, not law): sampling for an asbestos inventory only serves to establish whether a material contains asbestos and is not a removal activity within chapter X of title 3 of book VI of the Codex, so the FAQ says samplers do not fall under the simple-handling rules; the general provisions of title 3 do apply to work that includes such sampling",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-90de5414319118468b365f02",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Neen. Een monstername in het kader van een asbestinventaris heeft uitsluitend tot doel vast te stellen of het betrokken materiaal al dan niet asbest bevat."
+    },
+    {
+      "id": "e2",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-90de5414319118468b365f02",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit vormt geen verwijderingsactiviteit in de zin van hoofdstuk X van titel 3 van boek VI van de codex."
+    },
+    {
+      "id": "e3",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-90de5414319118468b365f02",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De algemene bepalingen van deze titel zijn wél van toepassing op werkzaamheden die dergelijke monsternames omvatten."
+    },
+    {
+      "id": "e4",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-90de5414319118468b365f02",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vallen ook monsternemers (als deeltaak van de asbestinventariseerders) onder de bepalingen van de eenvoudige handelingen en de desbetreffende maatregelen?"
+    }
+  ],
+  "actor": {
+    "text": "Samplers taking samples as part of an asbestos inventory, and their employer.",
+    "evidenceIds": ["e4"]
+  },
+  "action": {
+    "text": "The FAQ reads inventory sampling as outside the simple-handling rules of chapter X, while the general provisions of title 3 of book VI apply to work that includes it.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The sample is taken in the framework of an asbestos inventory, solely to establish whether the material contains asbestos.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: FOD WASO web page 'Vragen en antwoorden over asbest' (archived snapshot; the page says it was last updated on 30/06/2026). This is guidance by the federal public service, not law and not a legal duty in itself. FAQ passage p-90de5414319118468b365f02, read on 2026-12-11. The FAQ's reading was not compared with the text of chapter X of title 3 for this record.",
+    "Related binding text: annex VI.3-5 on the inventory taker's equipment and the application of title 3 to inventory work is stated in lk-9dfbc8ff-a684-4eb9-b323-46f2c9b6fa94.",
+    "Negative scenario: sampling that goes beyond the inventory purpose, such as removing material, is not covered by this FAQ reading.",
+    "LR5 improvement 2026-12-11: split from lk-59644f39-16ff-456e-b9ff-b6c1fc3d78bd, where this FAQ answer was filed as an exception to the inventory duty although it concerns another question.",
+    "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "INSTRUCTION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-59644f39-16ff-456e-b9ff-b6c1fc3d78bd",
+      "evidenceIds": ["e1", "e2", "e3", "e4"],
+      "note": "Sampler part of the compound FAQ record; e1 and e3 repeat the original's e10 and e11."
+    }
+  ],
+  "review": null
+}

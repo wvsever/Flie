@@ -1,0 +1,753 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-58bfb14c4c70edf0a9a185d5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-dsp-opus-author-58bf",
+    "assignedBy": "run-dsp-orchestrator"
+  },
+  "baseCommit": "7c1b6a4436f51d42b11f1efc8cff1be3aecce583",
+  "startedAt": "2026-12-10T22:17:24Z",
+  "completedAt": "2026-12-10T22:20:08Z",
+  "assigned": [
+    "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+    "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+    "lk-f77f992a-00de-4954-9c34-d1fced6402c0",
+    "lk-8693455c-f216-411c-9362-330f6889ca1c",
+    "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+    "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+    "lk-3c374592-bc38-49e6-9eae-af017b6f48fb",
+    "lk-8498a857-c309-4ebe-b2f5-ce053465220c",
+    "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+    "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+      "inputSha256": "4eea54185d670d660a3d971b4981ec4c830e1c2b3b0803da46e95eec1c5d2eeb",
+      "outputSha256": "e73e883ee47c98f68d92f38b5820fca62c2295624ba5a3087455dfd35cf055e8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a] \"Uitvoerbaar bij voorraad niettegenstaande verzet of hoger beroep\" means provisionally enforceable despite opposition or appeal. The title (\"enforceable at once\") and the action (\"binds and can be enforced immediately\") turn it into immediate enforceability. Under Part V art. 1495, first paragraph, no decision can be enforced until it has been served on the party, on pain of nullity. Art. 1385bis similarly bars forfeiture of a penalty before service. The proposition leaves out this prerequisite, and its Flie use (restriction record, DSP-S02/S04) depends on when an order can actually be enforced.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"... an interim order (kort geding) does not prejudice the merits and is provisionally enforceable notwithstanding opposition or appeal, without security unless the judge ordered one\". Action: \"... can be enforced pending opposition or appeal once it has been served (Part V art. 1495) ...\". Add arts. 1495 and 1402 (appeal judges cannot prohibit or suspend enforcement, save under art. 1066, second paragraph, 6°, not researched) as context.",
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title and action now say provisionally enforceable after service; art. 1495 quoted as e2 and added as a condition.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b] 'Can be enforced immediately' renders 'uitvoerbaar bij voorraad' (provisionally enforceable). The text does not say enforcement needs no prior step; art. 1041 (archived, p-b2dc31030d8d320192a31b17) provides enforcement on the minute only 'bij uiterste noodzaak' on the judge's order, which implies the ordinary route runs through the engrossed order, and art. 1398 puts provisional enforcement at the enforcing party's risk. Neither is mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'is provisionally enforceable notwithstanding opposition or appeal' and add a limitation naming art. 1041 (enforcement on the minute in extreme necessity) and art. 1398 (risk of the enforcing party).",
+          "resolutionNote": "Wording changed to provisionally enforceable; arts. 1041 and 1398 named in a limitation.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b] The meaning given to 'brengen geen nadeel toe aan de zaak zelf' (does not bind the merits court) is a doctrinal reading stated as fact; no source for it was read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark it as the reviewer's/author's reading, not quoted law.",
+          "resolutionNote": "Limitation now labels the meaning of 'geen nadeel aan de zaak zelf' as a reading.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0cba1bbc06cd0444b7e0cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72fb32cb4cedcd9a28f229d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35b17bfc1c9be05b33a5379c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5005dfeeb5f4cd44d3bc4ee4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1eb0f267d70411c7d882e5d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+      "inputSha256": "6efeb6b7a4cc67e949714d3e5ab9f3c691540e541cfa8469b2dcf9526f4b25eb",
+      "outputSha256": "00cab761077737cfa063116b8eacbf0ebb1e5e205d77ef4f7fd8cf25703f4c57",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a] The art. 55 extension is cited to e2, but e2 quotes only \"De termijn van dagvaarding bedraagt ten minste twee dagen.\" The extension sentence is in the cited passage but is not quoted. Its U+FFFD in \"België\" is a known extraction artefact, and other propositions in this package quote such characters as extracted.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an evidence quote of the second sentence of art. 1035, second paragraph, as extracted (\"Heeft de verweerder geen woon- of verblijfplaats of geen gekozen woonplaats in Belgi\\ufffd, dan wordt de termijn verlengd overeenkomstig artikel 55.\"), and cite it for the exception.",
+          "rootCause": "EXTRACTION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Second sentence of art. 1035 quoted as e4 and cited by the exception.",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b] The art. 55 extension (defendant without domicile, residence or elected domicile in Belgium) cites e2, but e2 quotes only 'De termijn van dagvaarding bedraagt ten minste twee dagen.'; the extension sentence is in the cited passage but not in any quotation. The limitation also misdescribes this as a quotation 'cut before the word België'. The U+FFFD in 'Belgi�' is a known extraction artefact and other propositions quote through such characters.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an evidence quote of the second sentence of art. 1035 second paragraph (up to 'gekozen woonplaats in Belgi' or including the artefact) and cite it from the exception; correct the limitation's wording. Optionally add 'or the judge who replaces the president' to the title.",
+          "resolutionNote": "Same as above; limitation corrected; title names the replacing judge.",
+          "resolutionEvidence": ["e4", "e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfa2eb848fbf54e4845afb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed58f508e168f256ecbd6a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585fdd5438c74dcc9be491ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5005dfeeb5f4cd44d3bc4ee4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f77f992a-00de-4954-9c34-d1fced6402c0",
+      "inputSha256": "225b8ac25c1b3d529150320d801d053245823fc7a8e4ae56a642e8a57f14bae0",
+      "outputSha256": "bf0a7f0cd888a267767846727ba68992df1490a3c12e1cb81ff8c1174b3c352c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "[Opus b] Title and action say the judge 'is not bound by the advice'; art. 962 last paragraph says the judge is not obliged to follow it 'indien het strijdig is met zijn overtuiging'. The paraphrase is acceptable but drops the stated reference to the judge's conviction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Optionally: 'the judge need not follow the advice where it conflicts with the judge's conviction'.",
+          "resolutionNote": "Title and action now use the article's 'strijdig met zijn overtuiging'.",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-072bd34ae6a6f344e5782bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84038bcf1f0316606954abf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbcaab14f5e4102dae60f90c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8693455c-f216-411c-9362-330f6889ca1c",
+      "inputSha256": "d514da9dea2d744137eef621a544ddf7552fb832a32f28c7b1e4c9b82b69b090",
+      "outputSha256": "0771cdd8d469236d8c0b854fc08b83a97b27cd2a027d6040a24cb382ac7ef2e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a] \"Art. 1385bis is the Belgian implementation of the Benelux Uniform Law on penalty payments; the Benelux Court of Justice's interpretation binds Belgian courts on it\" states, as fact, content and effect of an instrument and a court that are not archived. The binding effect is also stated more broadly than shown (preliminary rulings bind the referring court in the case).",
+          "missingSource": "Benelux Convention of 26 November 1973 and Treaty on the Benelux Court of Justice",
+          "proposedCorrection": "Write \"Art. 1385bis is understood to implement the Benelux Uniform Law on penalty payments, whose interpretation by the Benelux Court of Justice is authoritative; neither text nor that case law was read.\"",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Benelux statement marked as unverified background, texts not saved.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus a] The action says a penalty \"may be imposed only ... to secure compliance with a main order\", leaving out the second ground in e1 (breach of the trade-secret confidentiality rules of art. 871bis), which the conditions do mention.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add \"(or with the confidentiality rules of art. 871bis)\" to the action, or drop \"only\".",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action now names the art. 871bis ground.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b] The statement that art. 1385bis implements the Benelux Uniform Law and that the Benelux Court's interpretation binds Belgian courts rests on texts not archived (Benelux Convention of 26 November 1973, Benelux Court treaty/case law); it is stated as fact without a source.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State it as unverified background ('reported to implement ...; not archived') and list the Benelux Convention and Benelux Court case law as unread sources.",
+          "resolutionNote": "Benelux statement marked as unverified background, texts not saved.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-650382d9c8dcdd892f8e90f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deb3f66fd3085c148f3391c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+      "inputSha256": "23a10b1b92c3777bd07fe792809170213b47bc3c3bbb4641aa2b6306974e5b4b",
+      "outputSha256": "84fa7eb818aa5026271a91ed076e86744b514c45080c058fada228f71a818b85",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a] \"Forfeiture starts at the earliest on service, or after the period the judge fixed, whichever the decision provides\" presents service and the grace period as alternatives that the decision chooses between. The text makes service an absolute precondition (\"kan niet worden verbeurd vóór de betekening\") and adds the grace period on top (\"pas na verloop van een zekere termijn\"). Both apply together: if the grace period ends before service, nothing can be forfeited until service. The action field states this correctly, but the timing entry contradicts it, and it would directly overstate penalty exposure in DSP-P4. The text also does not say when the grace period starts (from the decision or from service); that depends on the decision.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Timing: \"A penalty can be forfeited only after the decision setting it has been served and, where the judge set a grace period, also only after that period has expired; both conditions apply together. When the grace period starts is whatever the decision says.\"",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing rewritten: service and the grace period apply together; the start of the period is whatever the decision says.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a] \"Service means formal service by a bailiff under the Judicial Code\" rests on the definition of betekening in Judicial Code Part I (art. 32), which is not archived. It is stated as fact. Part V art. 1495 (no judgment can be enforced before it has been served on the party) is in the saved copy and supports the service requirement in context.",
+          "missingSource": "Judicial Code Part I, art. 32 (definition of betekening)",
+          "proposedCorrection": "Mark the bailiff definition as from Part I art. 32, not read; optionally cite Part V art. 1495 as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Bailiff definition attributed to Part I art. 32 (not saved); art. 1495 quoted as e3.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b] Timing says forfeiture starts 'at the earliest on service, or after the period the judge fixed, whichever the decision provides'. The two rules are cumulative: art. 1385bis third paragraph bars forfeiture before service in every case, and the fourth paragraph lets the judge add a further delay. A decision cannot replace the service requirement by a period, so 'or ... whichever the decision provides' misstates the logic and could make exposure appear to accrue on an unserved decision once a grace period ends. The action field states it correctly ('nor').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Timing: 'No forfeiture before service of the decision; where the judge set a period, also not before that period has run (its starting point is whatever the decision states).'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Timing rewritten as cumulative conditions.",
+          "resolutionEvidence": ["e1", "e2"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b] 'Service means formal service by a bailiff under the Judicial Code' is stated as fact, but the definition of betekening (art. 32, Judicial Code Part I) is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the definition is in Part I (not archived) and list it as unread.",
+          "resolutionNote": "Definition marked as from an unsaved text.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-650382d9c8dcdd892f8e90f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deb3f66fd3085c148f3391c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+      "inputSha256": "1e1dc9cf52e275598aba1b9e6f69523718f86c2fb5045ea7178bceba0d57495d",
+      "outputSha256": "0aae12882b46dee074169f2afc01bde6bbc51bb9814f6a74796f552d3cf64d39",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus a] \"Only the judge who imposed the penalty can cancel, suspend or reduce it\": the text gives that power to the judge who imposed it (\"De rechter die een dwangsom heeft opgelegd, kan\") but does not itself state exclusivity. The exclusivity is a reading (consistent with the Benelux Uniform Law), not quoted wording. The title is correct.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"The judge who imposed the penalty may cancel, suspend or reduce it ...\" or mark \"only\" as a reading that the Benelux case law, which was not read, would have to confirm.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action uses the permissive wording 'may'; no exclusivity claimed.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b] Action says 'Only the judge who imposed the penalty can cancel, suspend or reduce it ... on the ground of impossibility'. Art. 1385quinquies grants that judge the power ('kan'); it does not itself state exclusivity, and art. 1385septies (heirs) and 1385sexies (bankruptcy) give other routes that end or limit forfeiture. The third paragraph also says only 'de rechter', not the same judge. The title is accurate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Action: 'The judge who imposed the penalty may, on the ordered party's claim, cancel, suspend or reduce it on the ground of impossibility (not for penalties forfeited before the impossibility); the party that obtained it may ask the judge for an additional or higher penalty on persistent non-compliance.'",
+          "resolutionNote": "Action uses the permissive wording 'may'; no exclusivity claimed.",
+          "resolutionEvidence": ["e1", "e3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b] The third paragraph (increase on persistent non-compliance, inserted by the Act of 31 July 2020, in force 17 August 2020) has a different actor, trigger and consequence from the relief rule and is not an exception; it is independently amended.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Consider splitting the increase rule into its own proposition (kind 'reference' or 'financial')."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-216a2d55024eb536949cb6d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3af61ceb2e9036af203fc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92455d35ab4fd34475e5cdae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be72bf2adcb9fa1ff446e2c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-3c374592-bc38-49e6-9eae-af017b6f48fb",
+      "inputSha256": "97c0eaeed59d4bf88131839045095c128b0213599e356d4ef752c30c12be3855",
+      "outputSha256": "516a5c8ab36af45466161b72de0d98a13ed71cbc3bd3941fd71fa0621ee700b4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a] \"Since 1 September 2018 bankruptcy is governed by Book XX of the Code of Economic Law\" gives a wrong date. The archived Code of Economic Law annotates Book XX \"Ingevoegd bij W 2017-08-11/14, art. 3, 058; Inwerkingtreding : 01-05-2018\" (passage p-1c08b0f7dffe6331c76a0584), so Book XX applies from 1 May 2018.",
+          "proposedCorrection": "Replace with \"Since 1 May 2018 insolvency is governed by Book XX of the Code of Economic Law (Act of 11 August 2017)\", or drop the date.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Date corrected to 1 May 2018 per the saved Code of Economic Law annotation.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b] 'Since 1 September 2018 bankruptcy is governed by Book XX of the Code of Economic Law' is not supported by the archive: the archived Code of Economic Law (economic-law-code-2013, p-058b182b72b84a3746ae4360) annotates Book XX's provisions with the Act of 11 August 2017 / Act of 15 April 2018, in force 1 May 2018.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace '1 September 2018' with '1 May 2018 (annotation of art. XX.1 in the archived Code of Economic Law, p-058b182b72b84a3746ae4360)', or drop the date.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Date corrected to 1 May 2018.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92455d35ab4fd34475e5cdae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216a2d55024eb536949cb6d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be72bf2adcb9fa1ff446e2c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c08b0f7dffe6331c76a0584",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-8498a857-c309-4ebe-b2f5-ce053465220c",
+      "inputSha256": "7b948706be37d645809b482da1db0654115bc18d331b98dce382beeaff1259b4",
+      "outputSha256": "f83a444a2f91be992b7b2fdbc7037eacf2616295c065e8f8b2c3417a0811d2b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b] Art. 1385octies states a limitation rule ('verjaart'), not a duty to enforce within six months. Phrasing the action as 'Enforce ... within six months' omits interruption (governed by general law, as the limitation notes), so a restarted period could be misread as expired.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: 'A forfeited penalty becomes time-barred six months after the day it was forfeited, subject to suspension (and to interruption under general limitation law, not researched).'",
+          "resolutionNote": "Action restated as a limitation rule with suspension and (unresearched) interruption.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17b4119259f1307a527ab065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be72bf2adcb9fa1ff446e2c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cad7c1b9119b0afd15bdd14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92455d35ab4fd34475e5cdae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+      "inputSha256": "749134c038288b9329ffda160d7ca76977423acba03eb863d23e8e50487e335c",
+      "outputSha256": "56c90774a359eb75b94e1f9a0c46f85dc7bd1aeb302826778888f6802e1c1294",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a] The action says \"only a default judgment challenged by the defaulting party is suspended, and provisional measures are always enforceable at once\". This overstates art. 1397 and its neighbouring articles in the saved copy. (a) The first and second paragraphs yield to statutory exceptions and to a specially reasoned decision excluding provisional enforcement; art. 1399 is one such statutory exception (opposition and appeal suspend enforcement of judgments on the status of persons, certain family-court judgments and disciplinary decisions). (b) Under art. 1401 provisional enforcement excluded by the first judge can be requested on appeal, and it arises automatically if the appellant does not pay the roll fee within three months. (c) Under art. 1495 no decision can be enforced before service, and a money judgment still open to the defaulting party's opposition or appeal cannot be enforced until one month after service unless provisional enforcement was ordered. (d) Art. 1402 bars appeal judges from prohibiting or suspending enforcement, save under art. 1066. \"At once\" and \"only\" are therefore wrong as general statements, and the Flie use (whether an appeal stops a judgment) turns on them.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Action: \"A final judgment (eindvonnis) is as a rule provisionally enforceable pending appeal unless the law or a specially reasoned decision provides otherwise; opposition or appeal by a defaulting party suspends enforcement of a default judgment, subject to the same reservations; interlocutory judgments, including provisional measures, are provisionally enforceable by law. Enforcement always requires prior service (art. 1495).\" Add arts. 1399, 1401, 1402 and 1495 as context or limitations.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Action and title no longer say 'only' or 'always at once'; art. 1399 (e6), art. 1402 (e5) and art. 1495 (e4) quoted; arts. 1401 and 1495 second paragraph named in limitations.",
+          "resolutionEvidence": ["e1", "e2", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a] The archived annotation of art. 1397 names only the Act of 6 July 2017 (in force 3 August 2017). The statements that the rule was introduced by the Act of 19 October 2015 and that its art. 50 \"ties it to the date the case was brought\" are not supported by the archived text of art. 1397. The neighbouring arts. 1398-1401 carry a \"Overgangsbepalingen : art. 50, L2\" annotation, but the content of art. 50 is not archived. The limitation describes that content while saying it was not read.",
+          "missingSource": "Act of 19 October 2015, art. 50; Act of 6 July 2017 (any transitional provision)",
+          "proposedCorrection": "State that the 2015 Act's role and its art. 50 transition are not archived and unverified, and drop the content claim (\"ties it to the date the case was brought\") until the Act is saved.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Content of the 2015 Act's art. 50 no longer described; both Acts' transitions stated as unread.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b] Action says 'only a default judgment challenged by the defaulting party is suspended'. Art. 1397 first paragraph lets statutory exceptions and a specially reasoned decision of the judge (of the judge's own motion or on request) exclude provisional enforcement of any final judgment, and Part V itself lists statutory cases where opposition and appeal suspend enforcement (art. 1399, p-f794589b30d03c3556a46ae1) and lets the appeal court be asked for provisional enforcement the first judge excluded (art. 1401). 'Only' contradicts the proposition's own conditions field and would hide that a specific judgment may not be provisionally enforceable. The title's second clause (default judgments) also drops its own saving clause ('behoudens de uitzonderingen ... tenzij de rechter ... anders beveelt en onverminderd artikel 1414'), which e2 omits by starting mid-sentence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Action: 'As a rule a final judgment can be enforced pending appeal unless a statutory exception applies or the judge excluded it by a specially reasoned decision; as a rule opposition or appeal by the defaulting party suspends enforcement of a default judgment, subject to the same exceptions; judgments before deciding, including provisional measures, are provisionally enforceable by law.' Quote e2 from 'Behoudens de uitzonderingen' and note arts. 1399-1402 (archived) as the statutory exceptions/appeal rules to research.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "As for review a f1; e2 now quotes from 'Behoudens de uitzonderingen'.",
+          "resolutionEvidence": ["e2", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b] The limitation states as fact that the rule was introduced by the Act of 19 October 2015 and that its art. 50 'ties it to the date the case was brought'. That Act is not archived; the archived art. 1397 annotation names only the Act of 6 July 2017 (art. 155, in force 3 August 2017), which replaced the article, and its transitional rules were not read either. The content of art. 50 is therefore unsupported.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that the archived text carries the 6 July 2017 replacement, that neighbouring arts. 1398-1401 carry the annotation 'Overgangsbepalingen: art. 50, L2' of the Act of 19 October 2015, and that neither act's transitional provisions were read; list both acts as unread.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annotations of the 2015 and 2017 Acts stated; transitions unread.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b] 'Art. 1414 (Part V) was not read' although it is archived (p-235ca1f66dee30975cf5f725): every judgment, even one not enforceable notwithstanding opposition or appeal, authorises conservatory attachment unless decided otherwise. This is what 'onverminderd artikel 1414' preserves.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with a one-line statement of art. 1414 cited to p-235ca1f66dee30975cf5f725, or keep it as context.",
+          "resolutionNote": "Art. 1414 described in a limitation as saved context, not evidence.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd35d0e7eedc01aa60075ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a129f637d0360debb59a1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0750e28bedc8f7845fbf4c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45b286686901b8780d87c5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f794589b30d03c3556a46ae1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3dadc76bc22c473a16ad51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-463b0519daa0b7ca9334cc71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1eb0f267d70411c7d882e5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235ca1f66dee30975cf5f725",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4",
+      "inputSha256": "060e8c37e72d2da72b38b3a58db567f373ad5918f21897aef97f30a08d51e262",
+      "outputSha256": "724be4ddcec3ed669d75c1d18ecf51a2022f2bd4269d7a213b9f4d175b551b51",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a] The archived article carries the annotation \"W 2015-10-19/01, art. 42 ... Inwerkingtreding : 01-11-2015. Overgangsbepalingen : art. 50, L2\". The limitations do not mention that the current wording dates from 1 November 2015 or that a transitional provision exists; the companion proposition on art. 1397 does.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: \"Wording in force since 1 November 2015 (Act of 19 October 2015, art. 42); the transitional provision (art. 50 of that Act) was not read.\"",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "2015 wording and its unread transitional provision added.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a] The security rule is fleshed out in art. 1400 (the judge may make provisional enforcement conditional on security he sets; the security is released by law when the party ordered consigns under art. 1404), and art. 1406 lets the judge exclude consignment for serious prejudice. These neighbouring articles are in the saved copy and bear on the condition stated. Also, the actor and the Flie limitation use \"final\" for a judgment no longer open to appeal, while the art. 1397 proposition uses \"final judgments\" for eindvonnissen; the two terms differ.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 1400 § 1-2 as context for the security condition, mention art. 1406, and say \"before it has become res judicata (no longer open to ordinary appeal)\" instead of \"before it is final\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Arts. 1400, 1404 and 1406 named as context; 'final' replaced by 'no longer open to ordinary appeal'.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b] The consignment chapter (Hoofdstuk IV, Kantonnement) runs from art. 1403 to art. 1407bis; art. 1408 opens Hoofdstuk V on goods exempt from attachment, so 'arts. 1403 to 1408' is wrong. These articles are archived; art. 1404 (a debtor ordered by an enforceable decision under opposition or appeal may consign) and art. 1406 (the merits judge may exclude consignment) bear directly on art. 1398. The limitations also omit the annotation 'Overgangsbepalingen: art. 50, L2' (Act of 19 October 2015) on art. 1398, whose transitional rule was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write 'arts. 1403 to 1407bis'; cite arts. 1404 and 1406 (p-8e8abaf6ebf1175378d4f49d, p-2fbd8aac170c83874931c372) or say they were not used; add that the 2015 transitional provision (art. 50) was not read.",
+          "resolutionNote": "Range corrected to arts. 1403 to 1407bis; arts. 1404 and 1406 named.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0750e28bedc8f7845fbf4c77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd35d0e7eedc01aa60075ad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45b286686901b8780d87c5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3dadc76bc22c473a16ad51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fbd8aac170c83874931c372",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32 to 57) and Part III (art. 584): not saved",
+        "Act of 19 October 2015 and Act of 6 July 2017 (transitional provisions): not saved"
+      ],
+      "notes": "Improver: author session of the DSP workstream; corrections checked against the saved copies.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 12
+  }
+}
