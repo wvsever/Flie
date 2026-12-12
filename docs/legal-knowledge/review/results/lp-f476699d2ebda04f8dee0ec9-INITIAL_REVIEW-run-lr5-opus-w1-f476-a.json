@@ -1,0 +1,705 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f476699d2ebda04f8dee0ec9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-f476-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:06:56Z",
+  "completedAt": "2026-12-11T22:10:24Z",
+  "assigned": [
+    "lk-1613e42d-8905-475c-8a15-abc902afe187",
+    "lk-1dc8a4c9-dc89-48ce-8f39-e095733cd52e",
+    "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+    "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+    "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016",
+    "lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf",
+    "lk-b732cdf1-5d71-4ab1-ad75-2731b24f7e0f",
+    "lk-b813046a-33e1-4f82-b348-8761a5b84f8d",
+    "lk-c95a2e3b-5182-42d1-84bf-2f7b19d1137a",
+    "lk-d281e3af-6f99-4af4-8cf0-17d31b6ce81f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1613e42d-8905-475c-8a15-abc902afe187",
+      "inputSha256": "6ccbf751b51da145448346e80f58f28f6fde7f5201eb2e4df29d9ac3d8f9eba0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 10 is phrased impersonally (access 'is verboden', areas 'worden afgeschermd'); it names no responsible manager. The actor is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e44", "e45"],
+          "proposedCorrection": "State that art. 10 names no addressee and that the manager/applicator is an inferred actor.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Omits that notices and markings must stay in place until the public access ban ends (art. 10, § 2, third sentence), and that the art. 6, § 2 transitional route expired on 31 December 2018, so only art. 9, § 1 uses still trigger it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e17"],
+          "proposedCorrection": "Add 'notices and markings remain until the access ban expires' and note that art. 6, § 2 uses ended 31 December 2018.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00b2259bb0e695f92572d6c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels implementing decrees on posting and marking modalities (art. 10, § 3)",
+        "Later amendments of the Brussels ordinance after 18 June 2014"
+      ],
+      "attestation": {
+        "propositionSha256": "6ccbf751b51da145448346e80f58f28f6fde7f5201eb2e4df29d9ac3d8f9eba0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only when it applies plant protection products in the Brussels-Capital Region (art. 2 limits the ordinance to plant protection products); archived consolidation only to 18 June 2014.",
+        "blind": true
+      },
+      "notes": "Access ban, marking and 24-hour notice content match art. 10; trigger limited to art. 6 § 2 / art. 9 § 1 uses. Art. 2 confirms plant-protection-product scope.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-1dc8a4c9-dc89-48ce-8f39-e095733cd52e",
+      "inputSha256": "9aff5f9647029f50a54ec3f079b4b77ad4ef410f99d784a62c0ba70fa4d7c07e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Annex IV (Art. N4) is archived and lists the places: part A school playgrounds/pupil areas and childcare areas; part B children's play areas and terrains for food and drink consumption; part C hospitals, care, health, rehabilitation, elderly and disability establishments. The record leaves them unnamed and says annex IV was not fully reviewed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e23", "e24"],
+          "proposedCorrection": "Name the annex IV part A, B and C places from Art. N4 of the archived ordinance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The art. 9 derogation summary omits the art. 9, § 4 applicator conditions and the art. 10/11 consequences; no link to the art. 9 record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e33", "e13"],
+          "proposedCorrection": "Add an EXCEPTION_TO/DEPENDS_ON link to lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 instead of restating a partial derogation.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Later amendments of the Brussels ordinance after 18 June 2014"],
+      "attestation": {
+        "propositionSha256": "9aff5f9647029f50a54ec3f079b4b77ad4ef410f99d784a62c0ba70fa4d7c07e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only when it applies plant protection products in the Brussels-Capital Region (art. 2 limits the ordinance to plant protection products); archived consolidation only to 18 June 2014.",
+        "blind": true
+      },
+      "notes": "Distances (50 m / 10 m / 50 m), 'minder dan' (exclusive) and parcel-boundary limit correct; art. 9 § 1 does derogate from art. 7 § 1.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+      "inputSha256": "a48642785a0ec26b88abb46e713d284bc660efffe47bd6159489ab64880ba4d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Sealed surfaces' narrows 'onverbouwbare terreinen met bedekking', defined in art. 3, 22° to include stabilised sand, dolomite, gravel and ballast (pavements, squares, verges, railways, roads). The third zone concerns permanently bare loose land towards which water runs off on a slope of 10 % or more and which borders surface water or such a covered surface; the record says the land 'drains to' them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e32"],
+          "proposedCorrection": "Use 'covered non-cultivable land (tiles, concrete, stabilised sand, dolomite, gravel or ballast) connected to a rainwater drain' and 'bordering' for the third zone.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The Dutch text says the six-metre width may not be lower than the 'hoogte' defined in the product authorisation; reading it as the authorised buffer width is plausible but an interpretation of an apparently defective Dutch wording (French version not archived).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e31"],
+          "proposedCorrection": "Mark the 'not less than the authorisation value' reading as interpretation pending the French text.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French version of the Brussels ordinance",
+        "Later amendments of the Brussels ordinance after 18 June 2014"
+      ],
+      "attestation": {
+        "propositionSha256": "a48642785a0ec26b88abb46e713d284bc660efffe47bd6159489ab64880ba4d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only when it applies plant protection products in the Brussels-Capital Region (art. 2 limits the ordinance to plant protection products); archived consolidation only to 18 June 2014.",
+        "blind": true
+      },
+      "notes": "Widths, inclusive 10 % slope boundary and art. 9 § 3 no-derogation rule correct. Directly relevant to weed control on pavements near drains.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+      "inputSha256": "53aace9d5abd8bee9907e63226fa8d6c9237d35488f332dcc11a5834db24a1f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The definition of public spaces (art. 3, 14°) is reproduced incompletely: it omits b) goods under the Forest Code regardless of area and d) banks of watercourses, ponds, marshes and other public-domain waters; omits 'opstalhouder' among authority titles and 'or belonging to a building used for public purposes'; and omits the exclusions in e) (tree nurseries and horticultural installations exclusively for public services, agricultural/horticultural production, research and teaching institutions, and the places and buildings of annex IV, which art. 7 governs instead). As the scope of a prohibition this is material in both directions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Reproduce art. 3, 14° a) to e) in full, including the exclusions in e), citing p-0a1f19539edb0305a8de14f4.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Manager of public spaces (art. 3, 13°) includes any natural or legal person performing maintenance on behalf of public services, i.e. contractors; worth stating explicitly for construction and landscaping contractors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that contractors maintaining public-space plants for public services are managers of public spaces.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fda1fd6b42cd36682f3d954f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25e3f72f67a680327647333f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Later amendments of the Brussels ordinance after 18 June 2014"],
+      "attestation": {
+        "propositionSha256": "53aace9d5abd8bee9907e63226fa8d6c9237d35488f332dcc11a5834db24a1f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only when it applies plant protection products in the Brussels-Capital Region (art. 2 limits the ordinance to plant protection products); archived consolidation only to 18 June 2014.",
+        "blind": true
+      },
+      "notes": "Ban, transitional end date and art. 9 derogation correct; public-space definition incomplete.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016",
+      "inputSha256": "ab56df1ddcaa6206bbb349acb3132fb1443144a8fc306624b93e3ee3c4b361aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Seeking an art. 9 derogation' suggests an application procedure; art. 9, § 1 is a direct statutory derogation. Art. 6, § 2, 1° mentions a Government-set derogation request procedure, but no implementing decree was read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e33"],
+          "proposedCorrection": "Say 'relying on' the art. 9 derogation and note that any request procedure in implementing decrees was not reviewed.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Uses under art. 9, § 1 trigger the art. 10 access ban/notice and the art. 11 register; no links to those records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Link lk-1613e42d-8905-475c-8a15-abc902afe187 and lk-b732cdf1-5d71-4ab1-ad75-2731b24f7e0f.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels implementing decrees (17 listed on Justel)",
+        "Ordinance of 1 March 2012 on nature conservation, arts. 27, 38 and 47",
+        "Later amendments of the Brussels ordinance after 18 June 2014"
+      ],
+      "attestation": {
+        "propositionSha256": "ab56df1ddcaa6206bbb349acb3132fb1443144a8fc306624b93e3ee3c4b361aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only when it applies plant protection products in the Brussels-Capital Region (art. 2 limits the ordinance to plant protection products); archived consolidation only to 18 June 2014.",
+        "blind": true
+      },
+      "notes": "Scope (art. 6 § 1, 7 § 1, 8 § 1 a-c only), purposes, species, product hazard limits, § 2 regime, § 3 buffer exclusion and cumulative § 4 conditions correctly stated.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf",
+      "inputSha256": "5b5bcb20570edb38431b798017e5a33f070e935071afa3dd0ee9f66af2795268",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Condition 0 carries a different rule with a different trigger and legal basis: FAQ guidance that hermetic-zone removal must be entrusted to a recognised undertaking (art. 6bis Well-being Act, not archived/read). It is labelled guidance but is placed in 'conditions' of the VI.4-21, 9° subcontracting duty, where it reads as a condition of this obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22", "e23"],
+          "proposedCorrection": "Move the FAQ answer to limitations (or a separate guidance-backed record linked to art. 6bis once archived); keep conditions empty or limited to binding text.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The conflict note relies on art. VI.4-4, 11°, but cites only VI.4-21. Art. 43 of the same archived decree inserts VI.4-4, 11°: 'indien de erkende onderneming een beroep doet op onderaanneming, moeten alle onderaannemers eveneens erkende ondernemingen zijn', which conflicts with VI.4-21, 9° for a recognised undertaking subcontracting simple handling to a listed-only undertaking. Preserving the conflict as unresolved is right; it should be quoted and registered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e24"],
+          "proposedCorrection": "Quote art. 43 (VI.4-4, 11°) as evidence and record the conflict in the open-question register per D-047877e9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b8eb4932f08e16edabcc571c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b14af07954ba181225daf47c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Well-being at Work Act of 4 August 1996, art. 6bis",
+        "Consolidated Codex on well-being at work, book VI, title 4"
+      ],
+      "attestation": {
+        "propositionSha256": "5b5bcb20570edb38431b798017e5a33f070e935071afa3dd0ee9f66af2795268",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that remove or demolish asbestos-containing materials by simple handling; based on the amending royal decree in force 22 December 2025, consolidated Codex not read.",
+        "blind": true
+      },
+      "notes": "Core duty (VI.4-21, 9°) and in-force date correct; guidance bundled in conditions.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b732cdf1-5d71-4ab1-ad75-2731b24f7e0f",
+      "inputSha256": "26705c6c3b3561750b363108ccd9557a8c6c7e0d73f49f77e30976e774f472ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 6, § 2 transitional uses ended 31 December 2018, so today the register duty is triggered only by art. 9, § 1 uses; the record also omits the reference to art. 67 of Regulation 1107/2009.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e46", "e18"],
+          "proposedCorrection": "Note that only art. 9, § 1 uses trigger it after 2018 and that the register follows art. 67 of Regulation (EC) 1107/2009.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00b2259bb0e695f92572d6c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcf60ad5f67b7a31a5c4e123",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EC) 1107/2009, art. 67",
+        "Later amendments of the Brussels ordinance after 18 June 2014"
+      ],
+      "attestation": {
+        "propositionSha256": "26705c6c3b3561750b363108ccd9557a8c6c7e0d73f49f77e30976e774f472ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company only when it applies plant protection products in the Brussels-Capital Region (art. 2 limits the ordinance to plant protection products); archived consolidation only to 18 June 2014.",
+        "blind": true
+      },
+      "notes": "Register content and 'ten minste drie jaar' correctly stated.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b813046a-33e1-4f82-b348-8761a5b84f8d",
+      "inputSha256": "3948536a4daf11865f89ed92ae40ace49565e4b723c9a09efa3f2d1a96087f01",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'For listed companies only' is an inference from the reference to the VI.4-23 notification; VI.4-21, 11° is addressed to 'de onderneming', and own-company employers under VI.4-20, second paragraph must also meet the section 2 conditions. Also VI.4-21 sets conditions, it does not 'authorise'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e21"],
+          "proposedCorrection": "Mark the listed-only scope of 11° as interpretation and state its unclear application to VI.4-20 own-company employers; reword actor to 'undertaking performing simple handling under VI.4-20/VI.4-21'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d8a3673af76c0df7875102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a86ffb3338bae3610192deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20c749dfb267c5c3d5b552c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Consolidated Codex on well-being at work, book VI, title 4"],
+      "attestation": {
+        "propositionSha256": "3948536a4daf11865f89ed92ae40ace49565e4b723c9a09efa3f2d1a96087f01",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that remove or demolish asbestos-containing materials by simple handling; based on the amending royal decree in force 22 December 2025, consolidated Codex not read.",
+        "blind": true
+      },
+      "notes": "6° fixed place and 11° two-year validation with measurements match text and annex 2.1.3; no transitional provision found in arts. 59-64.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-c95a2e3b-5182-42d1-84bf-2f7b19d1137a",
+      "inputSha256": "1f25013d71472f6f6bee52b40cef59d7bb7bb6c3117978b33bd978cb08a0d9a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Action is too vague to use: it does not say that durable cooperation is presumed (rebuttable, 'wordt vermoed') for indefinite-term employment contracts, persons with a statutory position or partners named in the notification, nor that only such persons who completed the basic training and annual refreshers of arts. VI.3-67 to VI.3-72 may be deployed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e16"],
+          "proposedCorrection": "Spell out VI.4-21, 3° (presumption, not a requirement of indefinite contracts) and 4° (training of arts. VI.3-67 to VI.3-72).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b87e002cae1eb9a70fd6deaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Consolidated Codex on well-being at work, arts. VI.3-67 to VI.3-72"],
+      "attestation": {
+        "propositionSha256": "1f25013d71472f6f6bee52b40cef59d7bb7bb6c3117978b33bd978cb08a0d9a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that remove or demolish asbestos-containing materials by simple handling; based on the amending royal decree in force 22 December 2025, consolidated Codex not read.",
+        "blind": true
+      },
+      "notes": "Actor including VI.4-20 own-company employers is correct (they must meet section 2 conditions).",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d281e3af-6f99-4af4-8cf0-17d31b6ce81f",
+      "inputSha256": "92a4a161127418e9b077bd568e97ab22508e2c48a66cf8032af8d23acc72025f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The 'not for third parties' and 'not entered on the list' claims rest on the next sentence of VI.4-20 ('Deze werkgevers mogen deze werkzaamheden niet bij derden uitvoeren en worden niet opgenomen op de lijst'), which no evidence quote covers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Add that sentence of p-c06938d32ff8b3cbfe6790e3 as evidence; add the negative scenario that a contractor working on a client's site is working 'bij derden' and needs listing or recognition.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The exception depends on the section 2 (VI.4-21) conditions, covered by sibling records, without DEPENDS_ON links.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Link lk-c95a2e3b-5182-42d1-84bf-2f7b19d1137a, lk-b813046a-33e1-4f82-b348-8761a5b84f8d and lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b87e002cae1eb9a70fd6deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Consolidated Codex on well-being at work, book VI, title 4"],
+      "attestation": {
+        "propositionSha256": "92a4a161127418e9b077bd568e97ab22508e2c48a66cf8032af8d23acc72025f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that remove or demolish asbestos-containing materials by simple handling; based on the amending royal decree in force 22 December 2025, consolidated Codex not read.",
+        "blind": true
+      },
+      "notes": "Exception correctly bounded; art. 26 of the decree (VI.3-50, second paragraph) confirms it.",
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

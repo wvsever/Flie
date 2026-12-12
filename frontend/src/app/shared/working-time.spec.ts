@@ -149,6 +149,26 @@ describe('working-time notes', () => {
     });
   });
 
+  it('a replaced holiday states no rest as owed (Public Holidays Act, art. 6; Fable review)', () => {
+    const holidays = new Map([['2027-01-10', 'Synthetic holiday on a Sunday']]);
+    const result = weekNotes({
+      monday,
+      entries: shift('2027-01-10', '08:00', '12:00'),
+      before: [],
+      timeZone: zone,
+      holidays,
+      replacedHolidays: new Set(['2027-01-10']),
+    });
+    expect(result).toContainEqual(
+      expect.objectContaining({ kind: 'public-holiday', date: '2027-01-10', replaced: true }),
+    );
+    // The Sunday rest of the Labour Act, art. 16, stays.
+    expect(result.map((n) => n.kind)).toContain('sunday');
+    expect(
+      totalsNotes(monday, [0, 0, 0, 0, 0, 0, 4 * 3_600_000], holidays, [], new Set(['2027-01-10'])),
+    ).toContainEqual(expect.objectContaining({ kind: 'public-holiday', replaced: true }));
+  });
+
   it('names an open session and does not count its unfinished time', () => {
     const result = notes([{ type: 'start', occurredAt: '2027-01-05T06:00:00Z' }]);
     expect(result).toEqual([{ kind: 'open-session', date: '2027-01-05' }]);
@@ -328,6 +348,19 @@ describe('catch-up rest ledger', () => {
       ['2027-01-05', '2027-02-16', 'granted', '2027-02-01'],
     ]);
   });
+
+  it('shows work on a replaced holiday as not settled and counts no rest day for it', () => {
+    const result = catchUpLedger({
+      weeks: [week(monday, 'w-a', [0, 8 * h, 0, 0, 0, 0, 0])],
+      holidays: new Map([['2027-01-05', 'Synthetic holiday']]),
+      replacedHolidays: new Set(['2027-01-05']),
+      restDays: [{ workerId: 'w-a', date: '2027-01-20' }],
+      today: '2027-03-01',
+    });
+    expect(result.map((r) => [r.kind, r.date, r.state, r.grantedOn])).toEqual([
+      ['public-holiday', '2027-01-05', 'unsettled', null],
+    ]);
+  });
 });
 
 describe('yearly counts (royal decree no. 213, art. 7)', () => {
@@ -360,6 +393,11 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
         extraMs: 8 * h,
         countedMs: 8 * h,
         longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+        fromEight: {
+          extraMs: 8 * h,
+          countedMs: 8 * h,
+          longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+        },
       },
     ]);
     // 8 h Monday to Friday and 4 h Sunday: no day over, 44 - 40 = 4 h above the week.
@@ -389,11 +427,31 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
     expect(yearlyCounts({ year: 2027, weeks, arrangements: [nine] })[0]).toMatchObject({
       extraMs: 4 * h,
       longDays: [],
+      // The stricter count from 8 hours (art. 7 § 1 names art. 19 only; D-470ba215-7ab8-42d4-
+      // 859a-212bd28412c4): 4 x 2 h, and 10 h is above 9h30 on each day.
+      fromEight: {
+        extraMs: 8 * h,
+        countedMs: 8 * h,
+        longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+      },
     });
     expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })[0]).toMatchObject({
       extraMs: 8 * h,
       longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
     });
+  });
+
+  it('lists a worker whose time is above 8 but not 9 hours on a 9-hour day in the count from 8', () => {
+    // 9 h Monday on a recorded 9-hour day: 1 h above 8 h, none above 9 h.
+    const weeks = [{ monday, rows: [row('w-a', 'Ann', [9 * h, 0, 0, 0, 0, 0, 0])] }];
+    expect(yearlyCounts({ year: 2027, weeks, arrangements: [nine] })).toEqual([
+      expect.objectContaining({
+        extraMs: 0,
+        countedMs: 0,
+        longDays: [],
+        fromEight: { extraMs: 1 * h, countedMs: 1 * h, longDays: [] },
+      }),
+    ]);
   });
 
   it('counts a week across New Year in the year of its Thursday, its Saturday by its own date', () => {
@@ -412,6 +470,7 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
         extraMs: 4 * h,
         countedMs: 4 * h,
         longDays: ['2026-12-28'],
+        fromEight: { extraMs: 4 * h, countedMs: 4 * h, longDays: ['2026-12-28'] },
       },
     ]);
     expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })).toEqual([
@@ -422,6 +481,7 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
         extraMs: 0,
         countedMs: 5 * h,
         longDays: ['2027-01-01'],
+        fromEight: { extraMs: 0, countedMs: 5 * h, longDays: ['2027-01-01'] },
       },
     ]);
   });

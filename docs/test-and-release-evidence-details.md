@@ -2218,3 +2218,32 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Browser:** `tests/e2e/site-coordination.spec.ts`: the office links Kim Roofer and passes Axe; the supervisor sees the contact line.
 - **Demo:** `npm run demo:snapshot` passes "prior notice and coordination facts at four sites: advice due, done, unknown, and a linked coordinator"; Mechelen's coordinator is linked to the administrator's member record.
 - **Full check:** `CHECK_PORT_OFFSET=200 npm run check` on 6 December 2026: every step passed (backend 450 unit, 883 Worker and 21 node-host tests, frontend 804, demo walk 25, browser 268, workload, rehearsals, smoke, bundle 299.07 kB of 300 kB). Two earlier runs failed on a missing field in the rules spec fixture and on an `any` in the export test; both were fixed before this run.
+
+## EV-5435765f-5c05-426d-a68e-f9958474f0f4
+
+**Fable review of the rule check**
+
+**Results, 7 December 2026** — Fable, the project's specialist reviewer ([D-d511adb2-9424-490a-a640-d6a153b274d6](decisions-details.md#d-d511adb2-9424-490a-a640-d6a153b274d6)), reviewed the rule check of 6 December 2026 in four read-only parts; each verdict is in the [review](legal-sources.md#rule-check-review-7-december-2026). Every quotation a correction rests on was checked again in the saved copy before the change, and the corrections were made in English, Dutch and French. No migration; stored values are unchanged (the renamed timing value is not stored). Linux container, Node 22.
+
+- **Domain and API:** `declaration-of-works.test.ts` and `declaration-of-works-api.test.ts`: the reason `below-declaration-threshold` and the timing `before-works-start`; compliance, official-attendance and application tests pass unchanged.
+- **Screens:** `safety-rules.spec.ts` (site information for trained workers too; the refresher only for art. 6 grounds; the pre-2022 assumption), `compliance-card.spec.ts` (the own-duty note only where Checkinatwork applies; the art. 31 wording), `yearly-hours.spec.ts` (the first-130 line from the first extra hour; Saturday hours outside the 130), `working-time.spec.ts` and `replacement-days.spec.ts` (a replaced holiday reads not settled), `calendar.spec.ts` (1 November 2026; the PC 124 day of 13 August 2027), `dossier.spec.ts` (the L-1 form).
+- **Browser:** `tests/e2e/safety.spec.ts` updated to the new grounds and refresher wording.
+- **Demo:** `npm run demo:snapshot` passed every self-check: 3,763 rows in 85 tables as 75 statements.
+- **Full check:** the first `npm run check` failed the repository check (this entry's heading in lower case); after the fix `npm run check` passed every step in 475 s with 4 jobs: format, lint, type checks, repository checks, backend 476 unit tests, 916 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (27), 847 frontend tests, the bundle (299.07 of 300.00 kB, 80.80 kB with Brotli) and 282 browser tests.
+- **Not changed:** the prior-notice result (item 179) and the other questions in items 180 to 190.
+- **Not proven:** a lawyer's reading, the French legal terms against authentic texts, physical phones and a deployed installation.
+
+## EV-0c788ed0-ad0b-4b00-a676-0d53bc0e6ca3
+
+**The owner's decisions on the Fable review's questions (items 179 to 190)**
+
+**Results, 8 December 2026** — Built under [D-470ba215-7ab8-42d4-859a-212bd28412c4](decisions-details.md#d-470ba215-7ab8-42d4-859a-212bd28412c4); migrations `0089` (the invoice archive counts from the later of the year paid and the year sent in; existing archive days only grow) and `0090` (the agency-worker ground). Local only, synthetic values. Linux container, Node 22. Fable reviewed the build ([review](legal-sources.md#review-of-the-owners-decisions-as-built-8-december-2026)); its three corrections were made in English, Dutch and French.
+
+- **Domain and API:** `declaration-of-works.test.ts` and `declaration-of-works-api.test.ts` (a prior notice below the amounts reads unknown with "ask your adviser"; ready-mixed concrete too); `company-choices.test.ts` and `company-choices-api.test.ts` (paid 30 December 2026, sent in 4 January 2027: kept through 31 December 2034, deletable from 1 January 2035; migration 0089 grows 2033 to 2034, keeps 2040, leaves no day alone; erasure keeps a file inside its period); `safety.test.ts` and `safety-api.test.ts` (the agency ground stored; a first day per worker and site, the per-worker day unchanged).
+- **Screens:** `safety-rules.spec.ts` (an early training reads unknown with its latest date; the agency ground counts under § 3; site information for each site in the lists and the plan), `replacement-days.spec.ts` and `calendar.spec.ts` (the PC 124 day first for a company that recorded 124, the art. 9 day for one under 111), `yearly-hours.spec.ts` and `working-time.spec.ts` (both counts on a recorded 9-hour day), `working-time-notes.spec.ts` (the Act of 6 April 1960 notes), `invoice-export.spec.ts` and `company-choices.spec.ts` (the archive wording).
+- **Browser:** `tests/e2e/safety.spec.ts` passed on both projects.
+- **Demo:** `npm run demo:snapshot` passed every self-check.
+- **Full check:** `npm run check` passed every step in 450 s with 4 jobs: format, lint, type checks, repository checks, backend 476 unit tests, 940 in workerd and 21 on Node.js, the workload, backup rehearsal (18/18), bootstrap (10/10), Node.js host (15/15), smoke (14/14), the demo walk (27), 854 frontend tests, the bundle (299.07 of 300.00 kB) and 282 browser tests.
+- **Not changed, as decided:** items 183, 185, 186 and 187; the texts to download list the Brussels erratum, the 2014 agency agreement and the EEA, Swiss and UK agreements.
+- **Not proven:** a lawyer's reading, the French legal terms against authentic texts, physical phones and a deployed installation.
+

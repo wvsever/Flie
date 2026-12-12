@@ -1,0 +1,297 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-1a9406d91ba8c52c90aa5d0f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r22-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0309d534c109434f55d77dba671919c9a5d4946f",
+  "startedAt": "2026-12-10T23:28:51Z",
+  "completedAt": "2026-12-10T23:33:06Z",
+  "assigned": [
+    "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+    "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+    "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+    "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+    "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+    "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+    "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+    "lk-4d60d02c-ea56-4d10-9be1-272747582804"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+      "inputSha256": "a58d9a3d8fbbb5f3661f85b6b41f1bd1d0a30da25e7c177e703e0ea262c149d5",
+      "outputSha256": "a58d9a3d8fbbb5f3661f85b6b41f1bd1d0a30da25e7c177e703e0ea262c149d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding from either reviewer; assessed, unchanged.",
+      "findings": []
+    },
+    {
+      "propositionId": "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+      "inputSha256": "47c68b2bc2de9a68341eb075a5a56ec8a5077747c5c5b6f0d00df5adf0f5ba6b",
+      "outputSha256": "e2ec8b2569ac27da82cf3ad5593e255ce0b5b682cd8e4990d913fd79f67f688d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-943f579cb25197a054d3a7a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b07e8685923f89bdbd3373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38d72679daca25c9a48854c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44389d98086169c76c7e194c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8317ed8a91c93a96c1a516",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6fd16608e845c031fabbc0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4950aafd65aada4a1129a34",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10 (round 22): paid-suspension history corrected into three periods (statutory § 1 before 1 April 2022 with the conflicting circular 2021/C/99 reading from 16 November 2021 labelled guidance per D-047877e9; § 1 as replaced by the Act of 28 March 2022 from 1 April 2022; § 5 own norm from 10 December 2022); FAQ 14 exception labelled guidance; review null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The historical condition says that before 10 December 2022 the numerator, per circular 2020/C/38, included all paid suspensions of the contract. That was the administration's reading only until circular 2021/C/99 (in force on its publication in FisconetPlus, 16 November 2021; only its FAQ 3 on the hour basis was deferred to 1 January 2022). FAQ 9.2 and note 13 of 2021/C/99 count paid suspension hours in the numerator only where the worker, under the work arrangement, would have done team works in immovable property on location, and only if team work on location in fact took place. In addition, from 1 April 2022 § 1 (to which the then § 5 referred as 'de vrijstelling bedoeld in paragraaf 1') was replaced by the Act of 28 March 2022, art. 10, 1°, with a numerator that also limits paid suspension hours to those where the worker would have done the qualifying work. Limitation 5 calls FAQ 9.2 'consistent with e3', which is wrong: e3 counts all paid suspensions. A Flie calculation for months from 16 November 2021 to 9 December 2022 following condition 1 would overstate the numerator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Limit the historical condition to periods before 16 November 2021 (circular 2020/C/38, guidance), add that from 16 November 2021 circular 2021/C/99, FAQ 9.2 and note 13 (guidance; cite p-38d72679daca25c9a48854c3) counts paid suspension hours only where team work on location would have been done, and note that § 1 as replaced from 1 April 2022 (Act of 28 March 2022, art. 10, 1°, p-943f579cb25197a054d3a7a0) already used that narrower numerator; correct limitation 5 so it no longer calls FAQ 9.2 consistent with e3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived texts; reviewer A is right in substance and B's PASS on this point is not upheld. Before 1 April 2022 statutory § 1, fourth paragraph counted all paid suspensions (e15, the words e3 quotes); circular 2021/C/99 (published 16.11.2021, in force on publication except FAQ 3: e17, e18) counts them only where team work on location would have been done and in fact took place (FAQ 9.2, note 13: e16). For 16.11.2021-31.03.2022 law and guidance conflict: per D-047877e9 the statutory reading is the default and the circular reading is labelled guidance; the company sets the value it applies. From 1 April 2022 § 1 as replaced by the Act of 28 March 2022, art. 10, 1° (e12, e13; art. 11, e14) narrows the numerator itself, and § 5 deemed its wage a shift premium (e19, e20); a new historical condition states this period, and the old condition no longer runs to 10 December 2022. Limitation 5 no longer calls FAQ 9.2 consistent with e3.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-943f579cb25197a054d3a7a0",
+            "p-2f063f58156e46bcdaf8b45b",
+            "p-47b07e8685923f89bdbd3373",
+            "p-38d72679daca25c9a48854c3",
+            "p-44389d98086169c76c7e194c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The exception (classic shift/night or continuous-work time cannot be added to construction team-work time for the one-third norm) rests only on circular 2020/C/38, FAQ 14 (e4, e5) but is not labelled as guidance, unlike the other circular-based statements in the record. Since 10 December 2022 the statutory numerator counts only hours worked in team on works in immovable property on location (e7), which leads to the same result for current periods.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e7"],
+          "proposedCorrection": "Prefix the exception with 'Per circular 2020/C/38, FAQ 14 (guidance, not law)' and add that from 10 December 2022 the statutory numerator (e7) itself counts only team works in immovable property on location.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The exception now starts 'Per circular 2020/C/38, FAQ 14 (guidance, not law)' and adds that from 10 December 2022 the statutory § 5 numerator counts only hours worked in team within a norm on team works in immovable property on location (e6, e7).",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-8d20b50cacc897b59edaa19f",
+            "p-8e67ee0e9ea68f8ac2f18d59"
+          ]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+      "inputSha256": "9fabbb48b255b9f99c71e009d95f0dd5bd07fc712ccc1b725bf4b145c2ac88a2",
+      "outputSha256": "9fabbb48b255b9f99c71e009d95f0dd5bd07fc712ccc1b725bf4b145c2ac88a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding from either reviewer; assessed, unchanged.",
+      "findings": []
+    },
+    {
+      "propositionId": "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+      "inputSha256": "2fe44a66e8d7316868082a824881e4dbed27d3c02cef49e5e9023479e0c13c98",
+      "outputSha256": "2fe44a66e8d7316868082a824881e4dbed27d3c02cef49e5e9023479e0c13c98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding from either reviewer; assessed, unchanged.",
+      "findings": []
+    },
+    {
+      "propositionId": "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+      "inputSha256": "cb266046ae874c6f3dda588924697b42f6f5b8de65ed07c6168c6dd562d523b9",
+      "outputSha256": "eaa08a53b9a48c05c788c77300e6864756fbad5901a9af5ca380fe8877330442",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "STALE_LIMITATION",
+      "notes": "LR5 improvement 2026-12-10 (round 22): stale \"not archived\" statement in the contradiction limitation corrected; claims unchanged; review null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] The 'Contradiction' limitation still says the act that added the RSZ declaration condition and its start date are not archived, while the conditions and timing now cite the archived Act of 28 March 2022, art. 10, 7 deg (e10) and art. 11 (e11, remuneration from 1 April 2022). The record contradicts itself.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Mark the sentence 'the amending act and its start date are not archived' as superseded by the conditions: Act of 28 March 2022, art. 10, 7 deg, applied by art. 11 to remuneration paid or granted from 1 April 2022.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The contradiction line no longer says the amending act and its start date are not archived; it names the Act of 28 March 2022, art. 10, 7° and art. 11 (remuneration from 1 April 2022), as the conditions and timing already do.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-8ee59ea2849ecd2a10535bf0",
+            "p-2f063f58156e46bcdaf8b45b"
+          ]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+      "inputSha256": "a60346dfac707b4374e702cdf237943d729d0539ba7329d263ced13a9505bf8b",
+      "outputSha256": "97b003c9b2d56e3a71ee310578be6ee076ab017f03b3c15217ec22433ec701cf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-42491392f68060728172f5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61cab2bfb3cd91c7c6803678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-843a38c2327581ca293e6e1b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10 (round 22): statutory 2027 cap and correction-factor reduction added to quantities and timing; circular cap labelled guidance; review null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The quantity presents the cap at actually withheld tax as circular guidance only (e6). Programme Act of 30 May 2026, art. 24 (in force 1 January 2027 under its art. 33, archived Justel text) adds to art. 275/5, para. 5 that the amount not paid over may in no case exceed the withholding tax withheld on the remuneration of the workers concerned and is reduced in proportion to the correction factor of art. 275/0/2 (income-tax-code-art-275-5-income-2027, p-42491392f68060728172f5e4). This is stated only in the limitations; the quantity and timing do not show it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a quantity/timing entry: from 1 January 2027 (Programme Act 2026, arts. 24 and 33) the statute caps the amount not paid over at the withholding tax withheld on the remuneration of the workers concerned and reduces it by the art. 275/0/2 correction factor; keep the circular cap as guidance for earlier periods.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a quantity and a timing entry: from 1 January 2027 (Programme Act of 30 May 2026, art. 24, 5°, in force under art. 33) the statute caps the amount not paid over at the withholding tax withheld on the remuneration of the workers concerned and reduces it by the art. 275/0/2 correction factor (e8, e9, e10); the circular cap is labelled guidance for earlier periods. The correction factor's value stays unknown in this record.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "p-42491392f68060728172f5e4",
+            "p-61cab2bfb3cd91c7c6803678",
+            "p-843a38c2327581ca293e6e1b"
+          ]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+      "inputSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+      "outputSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding from either reviewer; assessed, unchanged.",
+      "findings": []
+    },
+    {
+      "propositionId": "lk-4d60d02c-ea56-4d10-9be1-272747582804",
+      "inputSha256": "aa84768e7508396e2ee9debffe16d2197f0f4ded25adb67854d7dd8a60aea550",
+      "outputSha256": "aa84768e7508396e2ee9debffe16d2197f0f4ded25adb67854d7dd8a60aea550",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding from either reviewer; assessed, unchanged.",
+      "findings": []
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

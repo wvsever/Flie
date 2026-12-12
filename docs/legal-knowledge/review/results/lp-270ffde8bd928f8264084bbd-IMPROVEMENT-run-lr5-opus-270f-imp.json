@@ -1,0 +1,740 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-270ffde8bd928f8264084bbd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-270f-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "293e912ad21e2c91c1252934ed42b671abb38273",
+  "startedAt": "2026-12-10T23:17:47Z",
+  "completedAt": "2026-12-10T23:24:02Z",
+  "assigned": [
+    "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+    "lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd",
+    "lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe",
+    "lk-655e75b9-e1e0-4dd0-9c69-c6c048be0be8",
+    "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+    "lk-835d1f07-f193-4602-9eb1-69c9fd09d9e4",
+    "lk-98279092-9e92-4b6f-aee1-e7c93205052c",
+    "lk-a9bf747c-b5a0-440c-a329-e59e35c98e8c",
+    "lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a",
+    "lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134",
+    "lk-6a377af1-d058-43f9-8374-2a4ef986cce7",
+    "lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad",
+    "lk-68d5aa35-5731-4370-89f9-3b42b02fc886",
+    "lk-1699270a-7498-40c3-bcd9-64fe2b2e174f",
+    "lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+      "inputSha256": "8efbb8ac92d2b0dacf9ca1d617efedb26607f08636efa647f0a46d58bb7eb45f",
+      "outputSha256": "6eafd3aa1a4fab25bb210c2f4f282da50d97f2daeda8fe3d430f357df6ec0c8d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f1] The royal decree of 16 December 1981 applies only to employers and workers of PC 124 undertakings whose normal activity is in the list of its art. 1 (bad-weather-wages-royal-decree-1981 p-5753c1e1abfaa2c7cc0efbff); the actor text says 'PC 124 construction employers' without that restriction. Art. 1bis (p-1c438d3f4110a625f0872ad3) gives such a worker the full day wage; art. 2 only lets the employer pay half when the Fund pays the complement, which the conditions already state.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Say that the half wage of art. 2 concerns employers and workers of the activities listed in art. 1 of the royal decree of 16 December 1981, and that art. 1bis gives the worker the full day wage (half from the employer, the complement from the Fund).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now limited to the activities listed in art. 1 of the royal decree of 16 December 1981 (e19, e20); the second condition states the art. 1bis right to the full day wage (e21, e22) before the art. 2 half-wage rule.",
+          "resolutionEvidence": [
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "p-5753c1e1abfaa2c7cc0efbff",
+            "p-1c438d3f4110a625f0872ad3"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 4 of the 1981 decree (p-f20c12e46c9d7c8f42ffd19e) releases the employer from the art. 2 payment when the worker does not follow the instructions on stopping, resuming, staying available or doing alternative tasks; it is not recorded.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. 4 of the royal decree of 16 December 1981 as an exception (employer released from the art. 2 payment when the worker disregards the instructions listed there), citing p-f20c12e46c9d7c8f42ffd19e.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 4 added as an exception: the employer is released from the art. 2 payment when the worker disregards the listed instructions (e23).",
+          "resolutionEvidence": ["e23", "p-f20c12e46c9d7c8f42ffd19e"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "explanation": "[Opus a f3] The foreign-employer clause is cited as 'art. 2 as amended by the agreement of 14 February 2019'. Art. 2 of the 2019 agreement replaces art. 1, § 2 of the agreement of 12 September 2013 (pc124-cao-2019-02-14-stamps p-09f29ea23ef097b3738792f7); the clause is in art. 1, § 2 of the 2013 agreement as replaced. 'The stamp rules' should also be limited to the bad-weather stamps: the fidelity-stamp carve-out (p-66e26472dc0a3b144dce0a0c) applies only where comparable advantages exist.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16", "e17", "e18"],
+          "proposedCorrection": "Cite 'art. 1, § 2 of the agreement of 12 September 2013, as replaced by art. 2 of the agreement of 14 February 2019' and say 'the bad-weather stamp rules'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Cited as art. 1, § 2 of the agreement of 12 September 2013 as replaced by art. 2 of the agreement of 14 February 2019 (e24, e25) and limited to the bad-weather stamp rules (payment of contributions, issue and valuation).",
+          "resolutionEvidence": [
+            "e24",
+            "e25",
+            "e15",
+            "p-09f29ea23ef097b3738792f7",
+            "p-7e97273d9b6875796b1c1dc1"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/3/text",
+          "explanation": "[Opus b f1] The foreign-employer clause quoted in e15-e18 (pc124-cao-2019-02-14-stamps p-7e97273d9b6875796b1c1dc1) belongs to art. 2 of the agreement of 14 February 2019, which replaces art. 1, § 2 of the agreement of 12 September 2013 ('Artikel 2. Artikel 1, § 2 van de voormelde cao van 12 september 2013 wordt vervangen', p-09f29ea23ef097b3738792f7). The claim's '(art. 2 as amended by the agreement of 14 February 2019)' reads as art. 2 of the 2013 agreement, which is the 9.12% loyalty-stamp contribution (p-1fb56fdf832ee502b54b5b18).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16", "e17", "e18"],
+          "proposedCorrection": "Cite it as 'art. 1, § 2 of the agreement of 12 September 2013 as replaced by art. 2 of the agreement of 14 February 2019'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Cited as art. 1, § 2 of the agreement of 12 September 2013 as replaced by art. 2 of the agreement of 14 February 2019 (e24, e25) and limited to the bad-weather stamp rules (payment of contributions, issue and valuation).",
+          "resolutionEvidence": [
+            "e24",
+            "e25",
+            "e15",
+            "p-09f29ea23ef097b3738792f7",
+            "p-7e97273d9b6875796b1c1dc1"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "[Opus b f2] Art. 1bis of the royal decree of 16 December 1981 (p-1c438d3f4110a625f0872ad3, read as context) gives the worker who could start his normal task but cannot continue because of bad weather the right to the full day wage; art. 2 then only lets the employer pay half when the Subsistence Fund pays the complement. The claim describes art. 2 correctly but does not say the worker's entitlement is the full wage split between employer and Fund, which is the reading the 2019 foreign-employer clause relies on.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add art. 1bis (worker's right to the full day wage for the interrupted day) as context to the second condition, with p-1c438d3f4110a625f0872ad3 as evidence.",
+          "resolutionNote": "Actor now limited to the activities listed in art. 1 of the royal decree of 16 December 1981 (e19, e20); the second condition states the art. 1bis right to the full day wage (e21, e22) before the art. 2 half-wage rule.",
+          "resolutionEvidence": [
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "p-5753c1e1abfaa2c7cc0efbff",
+            "p-1c438d3f4110a625f0872ad3"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: scope of the 1981 decree, art. 1bis full day wage, art. 4 exception and the 2013/2019 citation corrected; review set to null."
+    },
+    {
+      "propositionId": "lk-3f7d26fc-e47c-41cb-82ef-45180635a8fd",
+      "inputSha256": "3f9a3a1514090ac12275692eda058d6d751dd601d9d1eecfc7f4cee1a5f95eb2",
+      "outputSha256": "7fff3d5c860c492d2f9bf616855cff1d23512bf3bc3b2453a52ce0a3b9932a63",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The bill text is labelled preparatory work, and the enacted art. 17ter of royal decree no. 38 (royal-decree-38-1967 p-18a048a20d4381df95883dd1) matches it; the Justel note (p-c9843e905de211d1e55aaaf6, footnote 5) records the amendment as Programme Act of 22 December 2023 art. 67, in force 1 July 2024. The proposition does not state that entry-into-force date.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to the limitations that art. 67 of the Programme Act of 22 December 2023 enacted this wording in art. 17ter, in force 1 July 2024 per the Justel note (royal-decree-38-1967 p-c9843e905de211d1e55aaaf6).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The Justel note to art. 17ter (footnote 5) gives 'W 2023-12-22/06, art. 67 ... Inwerkingtreding : 01-07-2024' for the [5 ...]5 wording that holds the twelve-month rule; added as a dated limitation.",
+          "resolutionEvidence": ["p-c9843e905de211d1e55aaaf6", "p-18a048a20d4381df95883dd1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9843e905de211d1e55aaaf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18a048a20d4381df95883dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "NON_MATERIAL",
+      "notes": "LR5 improvement 2026-12-10: entry into force 1 July 2024 of the enacted art. 17ter wording recorded in the limitations from the Justel note; claims unchanged."
+    },
+    {
+      "propositionId": "lk-4a387049-3ed6-4182-8fcd-fd135ccc0cfe",
+      "inputSha256": "2d31fc54ffd9eda59f90780a62cbe92b2d4e93fe265557a76238e5af1ad3032a",
+      "outputSha256": "0e98e8ef4af51db8d6b9500083e06a5609976d758e5fee5e2ddbb53ecc8247a4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] The action states a duty to check before each payment, citing only INASTI guidance and Embuild commentary. In law, art. 15/1, § 5 of royal decree no. 38 only lets the principal or contractor check 'op elk moment' (royal-decree-38-1967 p-a8382f1f93e77579d87b517e); the duty in § 6 is to withhold 15% when the public database shows the payee as debtor at the moment of payment (p-b318df032fa7a5a808cf9e5c). The limitations say the pages are guidance, but the action text itself does not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Start the action with 'RSVZ guidance (not law):' and add art. 15/1, §§ 5 and 6 as evidence, saying that the legal duty is to withhold at payment when the database lists the payee and that the per-payment check is the means guidance prescribes to meet it.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Art. 15/1, § 5 ('kan ... op elk moment nagaan') and § 6 (withhold 15% excl. VAT at payment when the public database lists the payee) are now cited as e10 to e14; the action states that the law sets no separate duty to check and labels the per-payment check as RSVZ guidance, the practical means to meet § 6. Title and actor follow.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-a8382f1f93e77579d87b517e",
+            "p-b318df032fa7a5a808cf9e5c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] The proposition is an 'obligation' to check before every payment, resting only on INASTI guidance ('vous devez vérifier', e1) and Embuild commentary (e7-e9). The law frames the check as a possibility: royal-decree-38-1967 art. 15/1, § 5 'kan de opdrachtgever of aannemer ... op elk moment nagaan' (p-a8382f1f93e77579d87b517e), so that he can meet the § 6 duty, which is to withhold 15% (excluding VAT) when, at the moment of payment, the public database lists the payee as a debtor (p-b318df032fa7a5a808cf9e5c). The limitations mention §§ 5-6 but the kind, title and action still present the check as a legal duty; the legal obligation (withhold and transfer) is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7", "e8"],
+          "missingSource": "royal-decree-38-1967 art. 15/1, §§ 5-6 (p-a8382f1f93e77579d87b517e, p-b318df032fa7a5a808cf9e5c) not cited as evidence",
+          "proposedCorrection": "State the legal rule with law evidence: under art. 15/1, § 6 a principal or contractor paying for works must withhold 15% excl. VAT and transfer it to RSVZ if, at the moment of payment, the public database shows the payee has social debts; § 5 lets him check at any time. Present 'check before each payment, including partial invoices' as RSVZ guidance and commentary (the practical means of meeting § 6), not as a separate statutory obligation; keep the status-validity rules as administrative practice.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Art. 15/1, § 5 ('kan ... op elk moment nagaan') and § 6 (withhold 15% excl. VAT at payment when the public database lists the payee) are now cited as e10 to e14; the action states that the law sets no separate duty to check and labels the per-payment check as RSVZ guidance, the practical means to meet § 6. Title and actor follow.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-a8382f1f93e77579d87b517e",
+            "p-b318df032fa7a5a808cf9e5c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "implementing royal decree of 17 July 2024 (royal decree no. 38 art. 15/1; not archived)",
+        "rsvz-withholding-start-2026-10-30 (any instrument setting the 30 October 2026 start; NO_COPY, existence unconfirmed)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: modality corrected (check is a possibility under § 5; the duty is § 6 withholding); review set to null."
+    },
+    {
+      "propositionId": "lk-655e75b9-e1e0-4dd0-9c69-c6c048be0be8",
+      "inputSha256": "140e95259557979808c66e66729358b2537667a202aba856c7eaa1224ce71b8e",
+      "outputSha256": "140e95259557979808c66e66729358b2537667a202aba856c7eaa1224ce71b8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+      "inputSha256": "8be1c77959f560c779c7971328b4f6ba60b1c9f2c58e5130a69221eb790778fb",
+      "outputSha256": "79fab740d7d7c9185413e4b0baf857925fb8452d22a1a0254557b26fd919efba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 15/1, § 1, 5° of royal decree no. 38 excludes four categories from social debts: amounts not above EUR 558.55 (indexed), amounts not yet due when RSVZ checks, amounts under a correctly kept payment plan with the fund or the bailiff, and amounts where the debtor already has a debt under art. 30bis or 30ter of the Act of 27 June 1969 and under art. 55 of the Code of amicable and forced recovery (royal-decree-38-1967 p-598ed73ca5f65638c93131da). The cited INASTI page says the same ('une entreprise ne sera pas désignée ... si elle est déjà désignée comme débitrice de dettes sociales auprès de l'ONSS et de dettes fiscales auprès du SPF Finances', inasti-withholding-fr p-69dc0b3e271b7290618c9d68). The exceptions list omits the fourth exclusion, which can decide whether RSVZ withholding applies to a co-contractor; it appears only in a limitation about DLPA.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Add to the exceptions: not counted where the debtor already has a debt referred to in arts. 30bis or 30ter of the Act of 27 June 1969 and in art. 55 of the Code of amicable and forced recovery (RSZ and tax withholding debts), citing royal-decree-38-1967 p-598ed73ca5f65638c93131da; also add 'or with the bailiff' to the payment-plan exclusion.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Fourth statutory exclusion added as its own exception (debtor already has a debt under arts. 30bis or 30ter of the Act of 27 June 1969 and art. 55 of the recovery code), quoted from art. 15/1, § 1, 5° (e14) with INASTI's reading (e16); 'or with the bailiff' added to the payment-plan exclusion (e13). Counted debts, exclusions and the EUR 558.55 base now cite the law (e8 to e15).",
+          "resolutionEvidence": [
+            "e14",
+            "e16",
+            "e13",
+            "p-598ed73ca5f65638c93131da",
+            "p-2568cc1f49a6be9966f4b97e",
+            "p-69dc0b3e271b7290618c9d68"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f2] All evidence is INASTI guidance or Embuild commentary although the categories and the threshold are in art. 15/1, § 1, 5° (royal-decree-38-1967 p-2568cc1f49a6be9966f4b97e, p-598ed73ca5f65638c93131da). The statutory base amount (EUR 558.55 at index 142.75) and the index computation giving EUR 2,647.00 appear only in limitations.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Cite art. 15/1, § 1, 5° for the counted debts, the exclusions and the base amount EUR 558.55 linked to the art. 14, § 1 index; keep EUR 2,647.00 as the 2026 indexed figure published by RSVZ, and keep the phased introduction labelled as RSVZ practice.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Law cited for the categories, exclusions, the EUR 558.55 base linked to the art. 14, § 1 index and the King's power to raise it to EUR 5,000 (e8 to e15); EUR 2,647.00 kept as the RSVZ-published 2026 figure and the staged introduction labelled guidance.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e15",
+            "p-2568cc1f49a6be9966f4b97e",
+            "p-598ed73ca5f65638c93131da"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The exceptions list three exclusions but omits the fourth exclusion of royal-decree-38-1967 art. 15/1, § 1, 5° (p-598ed73ca5f65638c93131da): amounts are not social debts 'voor zover er in hoofde van de schuldenaar reeds een schuld bestaat zoals bedoeld in de artikelen 30bis of 30ter van de wet van 27 juni 1969 ... en zoals bedoeld in artikel 55 van het Wetboek van de minnelijke en gedwongen invordering'. INASTI's own page says the same ('ne sera pas désignée ... si elle est déjà désignée comme débitrice de dettes sociales auprès de l'ONSS et de dettes fiscales', p-69dc0b3e271b7290618c9d68). The omission changes when a contractor is counted as an RSVZ debtor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "missingSource": "royal-decree-38-1967 p-598ed73ca5f65638c93131da not cited",
+          "proposedCorrection": "Add the exclusion (debtor already has a debt under arts. 30bis/30ter of the Act of 27 June 1969 and under art. 55 of the recovery code) with the law passage and the INASTI passage as evidence, and cite art. 15/1, § 1, 5° (p-2568cc1f49a6be9966f4b97e, p-598ed73ca5f65638c93131da) as the legal basis of the counted and excluded debts and of the EUR 558.55 base amount.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Fourth statutory exclusion added as its own exception (debtor already has a debt under arts. 30bis or 30ter of the Act of 27 June 1969 and art. 55 of the recovery code), quoted from art. 15/1, § 1, 5° (e14) with INASTI's reading (e16); 'or with the bailiff' added to the payment-plan exclusion (e13). Counted debts, exclusions and the EUR 558.55 base now cite the law (e8 to e15).",
+          "resolutionEvidence": [
+            "e14",
+            "e16",
+            "e13",
+            "p-598ed73ca5f65638c93131da",
+            "p-2568cc1f49a6be9966f4b97e",
+            "p-69dc0b3e271b7290618c9d68"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f2] The action lists only the KBO-registration and withholding fines, following INASTI's phased practice (e1); the law counts 'administratieve geldboeten zoals bedoeld in dit besluit of in zijn uitvoeringsbesluit' without restriction (p-2568cc1f49a6be9966f4b97e). The limitations record this, but the action states the guidance list as the definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that the law counts all administrative fines under royal decree no. 38 and that RSVZ, by its own statement, currently applies only the KBO and withholding fines, deferring late and fictitious affiliation fines to a later phase.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The action now states that the law counts all administrative fines under royal decree no. 38 or its implementing decree (e8) and labels RSVZ's restriction to KBO and withholding fines, with late and fictitious affiliation fines in a later phase, as guidance (e1, e17).",
+          "resolutionEvidence": [
+            "e8",
+            "e17",
+            "p-2568cc1f49a6be9966f4b97e",
+            "p-4e23bfd63f92386f806b21ce"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e23bfd63f92386f806b21ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "implementing royal decree of 17 July 2024 (royal decree no. 38 art. 15/1; not archived)",
+        "rsvz-withholding-start-2026-10-30 (any instrument setting the 30 October 2026 start; NO_COPY, existence unconfirmed)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: law cited; fourth exclusion added; fines list follows the law with RSVZ phasing as guidance; review set to null."
+    },
+    {
+      "propositionId": "lk-835d1f07-f193-4602-9eb1-69c9fd09d9e4",
+      "inputSha256": "ab8b1b739159dcd073125ad9289b727d8d859bb357eb8190ca69745feee39e12",
+      "outputSha256": "ab8b1b739159dcd073125ad9289b727d8d859bb357eb8190ca69745feee39e12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-98279092-9e92-4b6f-aee1-e7c93205052c",
+      "inputSha256": "50b054ee942da986626dafdb4c26781d4b86d55b4b9944348519fd654bf0591f",
+      "outputSha256": "50b054ee942da986626dafdb4c26781d4b86d55b4b9944348519fd654bf0591f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-a9bf747c-b5a0-440c-a329-e59e35c98e8c",
+      "inputSha256": "1ede6b30783a4344be619d2fd973ae53e4c00eaf44b660fc3900537d2fce9d17",
+      "outputSha256": "1ede6b30783a4344be619d2fd973ae53e4c00eaf44b660fc3900537d2fce9d17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a",
+      "inputSha256": "c223bfc0570f36e8b54e7d8b11f0e2740edb53164be043eb1e69db2b7bde13bb",
+      "outputSha256": "97d74198eef9438e50b9bfd589e49a3d65ebe9f0fc5ed1c0bf2eb63ed5f253e9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The record joins a legal suspension rule (art. 28, 1°), RVA benefit eligibility, the holiday-first rule, the compensatory-rest closure rule and employer and worker declaration steps (ASR scenario 5 code 5.6; eC3.2 letter 'V'). Each part is labelled law or guidance and entailed by its passage, but the declaration duties have different actors and change independently.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12", "e13", "e14"],
+          "proposedCorrection": "Split the declaration formalities (employer's monthly ASR scenario 5 with code 5.6; worker's eC3.2 'V') into their own guidance proposition linked to this one.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-6a377af1-d058-43f9-8374-2a4ef986cce7 (art. 28, 1°, law), lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad (RVA benefit for uncovered closure days, holiday-first rule, meaning of closure), lk-68d5aa35-5731-4370-89f9-3b42b02fc886 (RVA closure for compensatory rest, with the decree no. 213 caveat), lk-1699270a-7498-40c3-bcd9-64fe2b2e174f (employer's ASR scenario 5 with code 5.6, no prior notice) and lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe (worker's 'V' on the eC3.2). Each successor carries a SPLIT_FROM edge with evidence; the original has lifecycle SPLIT, keeps its text and evidence, and its review is set to null.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "e9",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-082e6dc951e2d2aeb52b2e28",
+            "p-fbdb363ed063f879cc3272ed",
+            "p-619370280c6bb4c8d0a2540a",
+            "p-10f4029fe0d10da2fd3bf459",
+            "p-69e86da8970e8d12f5a62c31",
+            "p-a7c11159230ddf7429be2a07",
+            "p-19e5256b50b51aca19071ddd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] One 'obligation' proposition combines a legislative suspension rule (Employment Contracts Act art. 28, 1°, e1, which imposes no duty on anyone), an RVA statement on benefit eligibility for uncovered closure days (e3), the RVA's holiday-first and voluntary-unemployment rule (e5-e7), a separate topic (closure for compensatory rest, e9-e10) and reporting duties of two different actors (employer ASR scenario 5 code 5.6, e13-e14; worker 'V' on eC3.2, e12). These have different actors, triggers, authorities (law versus INSTRUCTION) and would change independently; the kind 'obligation' fits none of the legislative part.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e9", "e12", "e13", "e14"],
+          "proposedCorrection": "Split into (a) a legislative proposition: art. 28, 1° suspends the contract on collective annual-holiday closure days and on holiday taken outside it; (b) RVA guidance: temporary unemployment for closure days not covered by holiday pay, with the holiday-first and voluntary-unemployment rule and the definition of closure; (c) RVA guidance: closure for compensatory rest (with the construction KB 213 caveat); (d) declaration duties: employer ASR scenario 5 code 5.6 and worker eC3.2 'V'.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-6a377af1-d058-43f9-8374-2a4ef986cce7 (art. 28, 1°, law), lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad (RVA benefit for uncovered closure days, holiday-first rule, meaning of closure), lk-68d5aa35-5731-4370-89f9-3b42b02fc886 (RVA closure for compensatory rest, with the decree no. 213 caveat), lk-1699270a-7498-40c3-bcd9-64fe2b2e174f (employer's ASR scenario 5 with code 5.6, no prior notice) and lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe (worker's 'V' on the eC3.2). Each successor carries a SPLIT_FROM edge with evidence; the original has lifecycle SPLIT, keeps its text and evidence, and its review is set to null.",
+          "resolutionEvidence": [
+            "e1",
+            "e3",
+            "e5",
+            "e9",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-082e6dc951e2d2aeb52b2e28",
+            "p-fbdb363ed063f879cc3272ed",
+            "p-619370280c6bb4c8d0a2540a",
+            "p-10f4029fe0d10da2fd3bf459",
+            "p-69e86da8970e8d12f5a62c31",
+            "p-a7c11159230ddf7429be2a07",
+            "p-19e5256b50b51aca19071ddd"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "[Opus b f2] The RVA page limits 'sluiting wegens jaarlijkse vakantie' to closure under the annual-holiday legislation (4 weeks), possibly increased by extra holiday days set by royal decree under art. 6 of the coordinated holiday laws, 'en dus niet enkel algemeen verbindend verklaard krachtens de wet op de Collectieve arbeidsovereenkomsten' (p-276d8474ec61b96a24ae4d86). The proposition omits this, which matters for PC 124 collective holiday days fixed by CAO.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the RVA definition of the closure period (statutory four weeks plus any extra days set by royal decree under art. 6 of the coordinated laws, not days only made binding under the CAO Act) as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The RVA definition of the closure period (statutory four weeks plus extra days by royal decree under art. 6 of the coordinated laws, not days only binding under the collective-agreements Act) is a guidance condition of successor lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad, with a PC 124 caveat in its limitations.",
+          "resolutionEvidence": ["p-276d8474ec61b96a24ae4d86"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-276d8474ec61b96a24ae4d86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-619370280c6bb4c8d0a2540a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10f4029fe0d10da2fd3bf459",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e203b9c8b2e6df5f095c6d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69e86da8970e8d12f5a62c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c11159230ddf7429be2a07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed908655d01d6d4bd3554eff",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "successorIds": [
+        "lk-6a377af1-d058-43f9-8374-2a4ef986cce7",
+        "lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad",
+        "lk-68d5aa35-5731-4370-89f9-3b42b02fc886",
+        "lk-1699270a-7498-40c3-bcd9-64fe2b2e174f",
+        "lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: split into five atomic successors; schema 1.2.0 with lifecycle SPLIT; original text and evidence kept."
+    },
+    {
+      "propositionId": "lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134",
+      "inputSha256": "77090aa59421ec8c7585f72100217715360bbef4cfbf5fb33e40afe93232fe1e",
+      "outputSha256": "77090aa59421ec8c7585f72100217715360bbef4cfbf5fb33e40afe93232fe1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-6a377af1-d058-43f9-8374-2a4ef986cce7",
+      "inputSha256": "534572c4e6c3389639c1ff32b285872e9101c0b026b10276f316171b9c8f6d72",
+      "outputSha256": "534572c4e6c3389639c1ff32b285872e9101c0b026b10276f316171b9c8f6d72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "New record, LR5 improvement 2026-12-10: SPLIT_FROM lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a. Art. 28, 1° (law) part of the split record. Not yet reviewed (review null)."
+    },
+    {
+      "propositionId": "lk-709d91e8-dd92-4eb5-aa84-d6578aef55ad",
+      "inputSha256": "a54e8d58051d04ab54af0537a4d8d050486f5a60e44941205577401ae54479c4",
+      "outputSha256": "a54e8d58051d04ab54af0537a4d8d050486f5a60e44941205577401ae54479c4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-276d8474ec61b96a24ae4d86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-619370280c6bb4c8d0a2540a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed908655d01d6d4bd3554eff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "unemployment royal decree of 25 November 1991 (not identified or read; the RVA page cites no article)"
+      ],
+      "notes": "New record, LR5 improvement 2026-12-10: SPLIT_FROM lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a. RVA benefit for uncovered closure days, holiday-first rule and meaning of closure (guidance). Not yet reviewed (review null)."
+    },
+    {
+      "propositionId": "lk-68d5aa35-5731-4370-89f9-3b42b02fc886",
+      "inputSha256": "ee7540f0b41cfd28be33c47a15fbd6a8c5006e52abcf742989b2753bcf9e49b7",
+      "outputSha256": "ee7540f0b41cfd28be33c47a15fbd6a8c5006e52abcf742989b2753bcf9e49b7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-10f4029fe0d10da2fd3bf459",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "unemployment royal decree of 25 November 1991 (not identified or read; the RVA page cites no article)"
+      ],
+      "notes": "New record, LR5 improvement 2026-12-10: SPLIT_FROM lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a. RVA closure for compensatory rest (guidance). Not yet reviewed (review null)."
+    },
+    {
+      "propositionId": "lk-1699270a-7498-40c3-bcd9-64fe2b2e174f",
+      "inputSha256": "099562f27ce3bf0d3ef8b17e8bf8fb3e793f0a49fec972a44564e1d79a137a2f",
+      "outputSha256": "099562f27ce3bf0d3ef8b17e8bf8fb3e793f0a49fec972a44564e1d79a137a2f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e203b9c8b2e6df5f095c6d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69e86da8970e8d12f5a62c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c11159230ddf7429be2a07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "unemployment royal decree of 25 November 1991 (not identified or read; the RVA page cites no article)"
+      ],
+      "notes": "New record, LR5 improvement 2026-12-10: SPLIT_FROM lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a. Employer's ASR scenario 5 with code 5.6 (guidance). Not yet reviewed (review null)."
+    },
+    {
+      "propositionId": "lk-ac4063df-90f9-46cd-b9a6-b05f48668dbe",
+      "inputSha256": "3f1700d7070e4a10c211b542d6f5d276798368eaa0c7486c4a3a2fa094a1ba65",
+      "outputSha256": "3f1700d7070e4a10c211b542d6f5d276798368eaa0c7486c4a3a2fa094a1ba65",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "unemployment royal decree of 25 November 1991 (not identified or read; the RVA page cites no article)"
+      ],
+      "notes": "New record, LR5 improvement 2026-12-10: SPLIT_FROM lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a. Worker's 'V' on the eC3.2 (guidance). Not yet reviewed (review null)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3e57d7bbc56f1e8c7a5a10ec",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-gpsr-split",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1c8794b1c1e54e1e11e48701e49d8f8e1135f22f",
+  "startedAt": "2026-12-11T18:08:00Z",
+  "completedAt": "2026-12-11T18:12:16Z",
+  "assigned": [
+    "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "lk-09ca9762-712a-4efc-8b99-92effc3af163"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+      "inputSha256": "e24cee6d6fe4ae6984f2b55a7af82c71218682fbd145fc099ea7a4e3af6f0ad4",
+      "outputSha256": "e24cee6d6fe4ae6984f2b55a7af82c71218682fbd145fc099ea7a4e3af6f0ad4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus gpsr-fin-a f1, gpsr-fin-b f1] Book IX producer and distributor duties and GPSR manufacturer and distributor duties bundled in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e12", "e14"],
+          "proposedCorrection": "Split into atomic successor records.",
+          "resolutionNote": "Split into six successors, one per duty: art. IX.8 § 1, § 2, § 3 and GPSR arts. 9(1), 9(2)-(3), 12(3). The successors state the art. 3, point 27) qualifier, the full § 3 risk-information quote, the 'should professionally have concluded' limb in the title, and art. 51 in the art. 12(3) record's limitations.",
+          "resolutionEvidence": ["e1", "e5", "e12", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Lifecycle set to SPLIT (not part of the digest); successors: lk-683792ff-44cf-446d-baca-24f1f24535e7, lk-87a74bb6-197e-4bcd-8fe9-293c62f06fd1, lk-63a50c8e-cc4d-4c27-b668-1915feb58224, lk-690a2d73-f3c5-4003-adca-f3fee1b5d693, lk-867545f5-29d4-4337-b73d-b950e6b4620d, lk-25db440f-3c61-41a0-b37a-581de726cf10. The original keeps its text; successors need their own blind reviews.",
+      "successorIds": [
+        "lk-683792ff-44cf-446d-baca-24f1f24535e7",
+        "lk-87a74bb6-197e-4bcd-8fe9-293c62f06fd1",
+        "lk-63a50c8e-cc4d-4c27-b668-1915feb58224",
+        "lk-690a2d73-f3c5-4003-adca-f3fee1b5d693",
+        "lk-867545f5-29d4-4337-b73d-b950e6b4620d",
+        "lk-25db440f-3c61-41a0-b37a-581de726cf10"
+      ]
+    },
+    {
+      "propositionId": "lk-09ca9762-712a-4efc-8b99-92effc3af163",
+      "inputSha256": "1ef759599cb02dfa0a2bc24a024067f7adf07cd6afd1882cd03e3680aa047f11",
+      "outputSha256": "1ef759599cb02dfa0a2bc24a024067f7adf07cd6afd1882cd03e3680aa047f11",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus gpsr-fin-a f1, gpsr-fin-b f1] Book IX § 4 notification, § 5 cooperation and the GPSR arts. 9(8), 12(4) and 20 duties bundled in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e15", "e19"],
+          "proposedCorrection": "Split into atomic successor records.",
+          "resolutionNote": "Split into seven successors: art. IX.8 § 4, § 5 and GPSR arts. 9(8), 12(4), 20(1)-(2), 20(3) first sentence, 20(4). The successors state the art. 3, point 27) qualifier, cite art. IX.12 for the Central Contact Point and drop the art. 50(2) inference about Book IX.",
+          "resolutionEvidence": ["e1", "e5", "e15", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2558c21d2d67dfdad41813b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Lifecycle set to SPLIT (not part of the digest); successors: lk-0cf59e71-33a7-4d57-b2d8-9a0a3dd97a78, lk-06db70dd-0142-40bb-afba-ecd3eabc3f21, lk-81ce6e49-cac2-4460-b2d4-50148de168c9, lk-6ee6d497-9fe6-44f0-ba68-2fe17bc10621, lk-6196290e-9e5f-4f53-894e-85132ce066a8, lk-1da9ff85-0bfd-4953-be37-23f1fd03a5b5, lk-252305ad-67f0-4146-bef7-cad08f743421. The original keeps its text; successors need their own blind reviews.",
+      "successorIds": [
+        "lk-0cf59e71-33a7-4d57-b2d8-9a0a3dd97a78",
+        "lk-06db70dd-0142-40bb-afba-ecd3eabc3f21",
+        "lk-81ce6e49-cac2-4460-b2d4-50148de168c9",
+        "lk-6ee6d497-9fe6-44f0-ba68-2fe17bc10621",
+        "lk-6196290e-9e5f-4f53-894e-85132ce066a8",
+        "lk-1da9ff85-0bfd-4953-be37-23f1fd03a5b5",
+        "lk-252305ad-67f0-4146-bef7-cad08f743421"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "Split of the two product-safety records after final review gpsr-fin-a/-b; 13 new successors await two blind Opus initial reviews."
+}

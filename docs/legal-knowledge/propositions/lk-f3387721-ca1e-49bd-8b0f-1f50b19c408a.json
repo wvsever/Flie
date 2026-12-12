@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-f3387721-ca1e-49bd-8b0f-1f50b19c408a",
+  "kind": "obligation",
+  "title": "RVA E21 guidance: addressee, channel and entity matching of the first-effective-day communication",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-afcd76718bb8a85014002b65",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Daarmee wordt de exploitatiezetel van uw onderneming bedoeld en niet de maatschappelijke zetel."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-afcd76718bb8a85014002b65",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het is belangrijk dat de voorafgaandelijke mededeling en de mededeling van de 1ste effectieve werkloosheidsdag betrekking hebben op dezelfde entiteit (zelfde KBO-nummer en postcode). Er kunnen slechts uitkeringen worden betaald indien voor elke arbeider beide mededelingen in orde zijn en aan elkaar kunnen worden gekoppeld."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-afcd76718bb8a85014002b65",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "U kunt dat doen door de lopende voorafgaandelijke mededeling stop te zetten en voor het resterend gedeelte een nieuwe voorafgaandelijke mededeling te doen op het nieuw adres."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-cf681c608af3d252897385fe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Via het web of via batch (zie de voorafgaandelijke mededeling)."
+    }
+  ],
+  "actor": {
+    "text": "Construction employer sending the monthly first-effective-day communication (RVA guidance).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "According to the RVA guidance (INSTRUCTION), must send it via web or batch to the unemployment office of the operating seat, for the same entity (same enterprise number and postcode) as the prior communication.",
+    "evidenceIds": ["e1", "e2", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Benefits can only be paid if both communications are in order for each worker and can be linked.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "If the operating seat moves during a running regime, the running prior communication is stopped and a new one made at the new address for the remainder.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "INSTRUCTION source: RVA/ONEM employer information leaflet E21 on temporary unemployment for economic reasons in construction (archived page, update of 18 March 2025). It is administrative guidance describing RVA practice, not legislation; it does not override the underlying law (Art. 51 of the Employment Contracts Act of 3 July 1978, the royal decree of 25 November 1991 and the PC 124 royal decree of 30 July 2010), which was not re-read for this proposition.",
+    "The current version of the leaflet, later RVA updates, effective dates and the current consolidated legal provisions were not verified.",
+    "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-economic-temporary-unemployment-rva-e21-2010-and-2011-decrees"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "propositionSha256": "effaa46e59643feacfbe463887e84758f8e8a7d3df9719304e66d61fc3a3882d",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: leaflet E21 (guidance, not law) is quoted exactly on the operating seat, the electronic channel and linking both notices; nothing in art. 51 of the Act or the royal decree of 14 November 2011 contradicts it. It concerns a construction employer sending the monthly notice."
+  }
+}

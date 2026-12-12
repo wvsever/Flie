@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-68d5aa35-5731-4370-89f9-3b42b02fc886",
+  "kind": "obligation",
+  "title": "RVA guidance: closure for compensatory rest is not a suspension ground; workers without enough rest days keep working and are paid, except after recent hiring",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+    "REG-f8914123-76ae-408a-ad42-755998d8c635"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-10f4029fe0d10da2fd3bf459",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze schorsingsgrond is niet voorzien in de wet op de arbeidsovereenkomsten."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-10f4029fe0d10da2fd3bf459",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer het niet of onvoldoende verwerven van inhaalrustdagen te wijten is aan een recente indiensttreding van de werknemer, kan de werknemer voor de ontbrekende inhaalrustdagen tijdelijk werkloos gesteld worden ingevolge sluiting van de onderneming wegens inhaalrust."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-512bd9c3e22b6cf653a665d0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Laatste update: 15.01.2026"
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-temporary-unemployment-annual-holiday-closure",
+      "sourceSha256": "818460da976304b0a7c2df286ea4e5583e27d504191eecc6583c5b8659bded2c",
+      "passageId": "p-10f4029fe0d10da2fd3bf459",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "U bent in principe verplicht de werknemers die geen of onvoldoende inhaalrust verworven hebben (bijv. ten gevolge van ziekte, een periode van loopbaanonderbreking of een andere onderbreking in de tewerkstelling), verder te laten werken en loon te betalen."
+    }
+  ],
+  "actor": {
+    "text": "Employers that close the company for compensatory rest (grouped working-time-reduction rest days), and their workers who have not earned enough rest days.",
+    "evidenceIds": ["e1", "e4"]
+  },
+  "action": {
+    "text": "RVA guidance (INSTRUCTION, not law, page updated 15 January 2026): closure for compensatory rest is not a suspension ground provided in the Employment Contracts Act; the employer must in principle let workers who have earned no or too few rest days (for example because of illness or a career break) keep working and pay them.",
+    "evidenceIds": ["e1", "e4", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Guidance: where the shortfall of rest days is due to the worker's recent hiring, the worker may be put on temporary unemployment for the missing rest days as a closure for compensatory rest.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: rva-temporary-unemployment-annual-holiday-closure, the RVA employer page on temporary unemployment for collective closure (INSTRUCTION, not law, 'Laatste update: 15.01.2026'). The page cites no article of the unemployment royal decree of 25 November 1991; those provisions were not identified or read, and the legislation prevails.",
+    "Construction: construction's working-time-reduction rest days fixed by royal decree under decree no. 213 suspend the contract by that decree itself (royal-decree-213-1983, art. 5, legislation), so the RVA's statement on closure for compensatory rest may not apply to them; not verified.",
+    "Related: lk-72bdc899-757e-42dc-acfe-8dafe5f8f375 (compensatory rest before bad-weather unemployment, RVA E29).",
+    "LR5 improvement 2026-12-10: split from the compound record lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a (two blind reviews, ATOMICITY); claims and quotations carried over unchanged unless stated.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-caeb1e6a-28dd-41b8-aeda-9058ed83d29a",
+      "evidenceIds": ["e1", "e2"],
+      "note": "Third condition of the original record (quotes e9 and e10 of the original)."
+    }
+  ]
+}

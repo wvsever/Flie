@@ -1,0 +1,618 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7bcddf2ae32c2e9a1f70c9f9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p22-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:59:22Z",
+  "completedAt": "2026-12-11T23:01:32Z",
+  "assigned": [
+    "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+    "lk-829e11ce-9176-4798-af73-aefd1c78b54d",
+    "lk-957d083e-260c-4089-bbe2-5cffb2587554",
+    "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+    "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+    "lk-ac60b371-5051-41d9-8176-9572107a1d0a",
+    "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+    "lk-2fcf194e-7b2d-4078-b3b5-d2e88fc6be19",
+    "lk-ef4dc49f-473e-440b-a91d-24e625e30da8",
+    "lk-fc723314-44ed-4915-8df0-a625117e7ab8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+      "inputSha256": "20e9e280506f819c8df2ff6f69069b5225e9fb96db72f1d0cd566f757026ff47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ff9f68555b0c56ba9b7fc67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending art. 1 of the royal decree of 5 July 1978 (1981-06-05, 1982-05-10, 1987-03-23, 1991-12-12, 1992-01-08, 1995-09-19, 2003-01-10, 2007-05-07, 2008-02-10, 2014-07-21, 2015-02-26): not archived; read only through the Justel consolidation",
+        "Justel text of the royal decree of 5 July 1978 after the archived consolidation (updated to 17 March 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "20e9e280506f819c8df2ff6f69069b5225e9fb96db72f1d0cd566f757026ff47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope boundaries next to the construction committee (PC 124) decide which sector agreements bind a Belgian construction or installation employer; the record leaves the classification to the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Checked art. 1, § 2, 1 and 2 against § 1, 1 and 2 and art. 2 in the archived consolidation (HTML decoded as latin-1): the listed differences (inspection-body exclusion; no logistics extension or port/metal-trade/chemical-distribution exclusion; lifting clause tied to the manual workers' committee; different chemical exclusions; medicines excluded yet listed) and the 22+22 membership of all four committees are accurate."
+    },
+    {
+      "propositionId": "lk-829e11ce-9176-4798-af73-aefd1c78b54d",
+      "inputSha256": "b7b4ea045b5bb27ccaf97921f9cf8320ed502a48e30f88374a328251a685eb37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action describes the chemical committees' definition and examples but not their own exclusions: the manual-worker definition (art. 1, § 1, 2) excludes undertakings under the committees for pharmacies and pricing services and for medicine wholesalers-distributors; the white-collar definition (art. 1, § 2, 2) excludes undertakings under the committees for large retail businesses, department stores and multi-branch food businesses, and excludes medicines. The qualifier that synthetic products are covered only when no technique or skill specific to another sector is needed is also omitted. None of these changes the construction-related examples, so not material, but the scope statement is incomplete. The title's 'chemical waste treatment' is looser than the text, which covers treatment and recovery of waste by physico-chemical or chemical processes (the action states this correctly).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add an exception listing each committee's committee exclusions (manual: pharmacies and pricing services, medicine wholesalers-distributors; white-collar: large retail, department stores, multi-branch food businesses, and medicines) and the 'no technique specific to another sector' qualifier; retitle to 'waste treatment by (physico-)chemical processes'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending art. 1 of the royal decree of 5 July 1978 (1981-06-05, 1982-05-10, 1987-03-23, 1991-12-12, 1992-01-08, 1995-09-19, 2003-01-10, 2007-05-07, 2008-02-10, 2014-07-21, 2015-02-26): not archived; read only through the Justel consolidation",
+        "Justel text of the royal decree of 5 July 1978 after the archived consolidation (updated to 17 March 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "b7b4ea045b5bb27ccaf97921f9cf8320ed502a48e30f88374a328251a685eb37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope boundaries next to the construction committee (PC 124) decide which sector agreements bind a Belgian construction or installation employer; the record leaves the classification to the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Examples (building products, sealants, cleaning products, waste treatment by chemical processes, tank cleaning) verified in both lists; PC 124's matching carve-outs for chemical products needing special chemical knowledge and chemical waste processing confirmed in the archived 1975 decree."
+    },
+    {
+      "propositionId": "lk-957d083e-260c-4089-bbe2-5cffb2587554",
+      "inputSha256": "48ea416b2bc29cc3af7deffac1767bc0912ecc5ee2aaf3a2855990eb33663436",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending art. 1 of the royal decree of 5 July 1978 (1981-06-05, 1982-05-10, 1987-03-23, 1991-12-12, 1992-01-08, 1995-09-19, 2003-01-10, 2007-05-07, 2008-02-10, 2014-07-21, 2015-02-26): not archived; read only through the Justel consolidation",
+        "Justel text of the royal decree of 5 July 1978 after the archived consolidation (updated to 17 March 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "48ea416b2bc29cc3af7deffac1767bc0912ecc5ee2aaf3a2855990eb33663436",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope boundaries next to the construction committee (PC 124) decide which sector agreements bind a Belgian construction or installation employer; the record leaves the classification to the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Cumulative condition (own staff fit more than half of annual production AND site fitting needs more than 35% of all manual workers' hours) verified in both § 1, 1 and § 2, 1 lists; strict 'meer dan' boundaries kept. The archived PC 124 decree has no metal-joinery item, consistent with the limitation that the receiving committee is not established."
+    },
+    {
+      "propositionId": "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+      "inputSha256": "471b889be2d37104466cf5c32c8574675e436c2b6f504117e91cf8dfd3d37c5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending art. 1 of the royal decree of 5 July 1978 (1981-06-05, 1982-05-10, 1987-03-23, 1991-12-12, 1992-01-08, 1995-09-19, 2003-01-10, 2007-05-07, 2008-02-10, 2014-07-21, 2015-02-26): not archived; read only through the Justel consolidation",
+        "Justel text of the royal decree of 5 July 1978 after the archived consolidation (updated to 17 March 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "471b889be2d37104466cf5c32c8574675e436c2b6f504117e91cf8dfd3d37c5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope boundaries next to the construction committee (PC 124) decide which sector agreements bind a Belgian construction or installation employer; the record leaves the classification to the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Manual (KB 1991-12-12, in force 30-12-1991) and white-collar (KB 1992-01-08, in force 31-01-1992) lifting clauses and their differently worded construction-committee exclusions verified. Note: PC 124 itself covers undertakings hiring equipment to construction undertakings, which is how the exclusion bites for crane hire."
+    },
+    {
+      "propositionId": "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+      "inputSha256": "fef08fea4cb89d1f84fc04cee640397853e9d52988435beb6fee56fb58a69c3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4fce7332db1b891ec9638fa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-099029947e73c2df4240957d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-330d24306aef1e574e5d64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending art. 1 of the royal decree of 5 July 1978 (1981-06-05, 1982-05-10, 1987-03-23, 1991-12-12, 1992-01-08, 1995-09-19, 2003-01-10, 2007-05-07, 2008-02-10, 2014-07-21, 2015-02-26): not archived; read only through the Justel consolidation",
+        "Justel text of the royal decree of 5 July 1978 after the archived consolidation (updated to 17 March 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "fef08fea4cb89d1f84fc04cee640397853e9d52988435beb6fee56fb58a69c3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope boundaries next to the construction committee (PC 124) decide which sector agreements bind a Belgian construction or installation employer; the record leaves the classification to the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Definition, logistics extension (inseparable part of production), express exclusion paragraph and the 2003/2007 amendment markers verified in the archived art. 1, § 1, 1; quoted examples present."
+    },
+    {
+      "propositionId": "lk-ac60b371-5051-41d9-8176-9572107a1d0a",
+      "inputSha256": "7e4bcceb911dab35b28eb0ad18c7f5e7226ba0ba80c4446e0cf1b3e6b0a3f81d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action adds the repair, maintenance and inspection example (e3) without its own exclusion: the item excludes undertakings under the joint committee for garages or for commercial aviation (KB 2008-02-10). The title's 'only when' is an inference from the conditions attached to two illustrative examples rather than an express exclusion; the action states it more carefully ('are examples ... only when').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Either drop the repair item (not part of this exception) or add its exclusion of undertakings under the garage and commercial aviation committees; word the title as 'listed as metal-committee examples only when the undertaking makes the material itself'.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending art. 1 of the royal decree of 5 July 1978 (1981-06-05, 1982-05-10, 1987-03-23, 1991-12-12, 1992-01-08, 1995-09-19, 2003-01-10, 2007-05-07, 2008-02-10, 2014-07-21, 2015-02-26): not archived; read only through the Justel consolidation",
+        "Justel text of the royal decree of 5 July 1978 after the archived consolidation (updated to 17 March 2015)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e4bcceb911dab35b28eb0ad18c7f5e7226ba0ba80c4446e0cf1b3e6b0a3f81d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope boundaries next to the construction committee (PC 124) decide which sector agreements bind a Belgian construction or installation employer; the record leaves the classification to the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Lighting (wholly or partly made) and electrical installation (wholly or partly industrially made) conditions verified in § 1 and § 2 lists; the link to the electricians' sub-committee, which excludes PC 111 undertakings, verified in the 1985 decree."
+    },
+    {
+      "propositionId": "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+      "inputSha256": "ddce91d6d4ad388115a4412c066dfdf3837f5ab1541bc86223e7f898f26162f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title names only the PC 111 and PC 124 exclusions; art. 1, 1 also excludes undertakings under the joint committees for garages, department stores and large retail businesses, and (since 23 December 2012) logistics-only undertakings. The exceptions field is complete, so the title alone understates the exclusions (self-contained probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e9"],
+          "proposedCorrection": "Retitle, e.g. '... not under the metal-construction, construction, garage, department-store or large-retail committees' or 'not under the committees listed in art. 1, 1'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 24 October 2012 amending art. 1 of the royal decree of 13 March 1985: not archived; read only through the Justel consolidation",
+        "Royal decree of 29 September 1978 setting up the joint committee for sectors related to metal, machine and electrical construction (parent committee): not archived",
+        "Justel text of the royal decree of 13 March 1985 after the archived consolidation (text updated to 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "ddce91d6d4ad388115a4412c066dfdf3837f5ab1541bc86223e7f898f26162f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope boundaries next to the construction committee (PC 124) decide which sector agreements bind a Belgian construction or installation employer; the record leaves the classification to the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Points a) to e), the five-committee exclusion and the 2012 logistics exclusion verified in the archived art. 1, 1; manual workers only. The archived Justel amendment list also shows a royal decree of 18 April 2023 changing art. 2 (membership) only; art. 1 shows no change after 2012 there."
+    },
+    {
+      "propositionId": "lk-2fcf194e-7b2d-4078-b3b5-d2e88fc6be19",
+      "inputSha256": "e89770f7cc264b3732b61903e43cfe08345c093277bd311b32f976b655aad3ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 24 October 2012 amending art. 1 of the royal decree of 13 March 1985: not archived; read only through the Justel consolidation",
+        "Royal decree of 29 September 1978 setting up the joint committee for sectors related to metal, machine and electrical construction (parent committee): not archived",
+        "Justel text of the royal decree of 13 March 1985 after the archived consolidation (text updated to 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "e89770f7cc264b3732b61903e43cfe08345c093277bd311b32f976b655aad3ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The sub-committee covers undertakings outside construction; the record is a scope boundary with no direct application to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Points a) to f) and the PC 111 exclusion verified; confirmed that no logistics-exclusion sentence follows item 3 in the archived consolidation. The archived Justel amendment list also shows a royal decree of 18 April 2023 changing art. 2 (membership) only; art. 1 shows no change after 2012 there."
+    },
+    {
+      "propositionId": "lk-ef4dc49f-473e-440b-a91d-24e625e30da8",
+      "inputSha256": "77c0bc62e03947df41f7a0c5d52707a4c8668eb9427685f4b0ec85f0f943d998",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 24 October 2012 amending art. 1 of the royal decree of 13 March 1985: not archived; read only through the Justel consolidation",
+        "Royal decree of 29 September 1978 setting up the joint committee for sectors related to metal, machine and electrical construction (parent committee): not archived",
+        "Justel text of the royal decree of 13 March 1985 after the archived consolidation (text updated to 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "77c0bc62e03947df41f7a0c5d52707a4c8668eb9427685f4b0ec85f0f943d998",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope boundaries next to the construction committee (PC 124) decide which sector agreements bind a Belgian construction or installation employer; the record leaves the classification to the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Exclusions (PC 111, garages, department stores, large retail), the point a) proviso for the electricians' and precious-metals sub-committees, point e) with its transport/port carve-out and the logistics exclusion verified; PC 124's 'aanleggen van ... verwarming ... sanitaire installaties' confirms the relevance note. The archived Justel amendment list also shows a royal decree of 18 April 2023 changing art. 2 (membership) only; art. 1 shows no change after 2012 there."
+    },
+    {
+      "propositionId": "lk-fc723314-44ed-4915-8df0-a625117e7ab8",
+      "inputSha256": "e8d31d5364ca2055669fe5dc0dd5ad16b082fc7eecce49d3648ca70eb2965e9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 24 October 2012 amending art. 1 of the royal decree of 13 March 1985: not archived; read only through the Justel consolidation",
+        "Royal decree of 29 September 1978 setting up the joint committee for sectors related to metal, machine and electrical construction (parent committee): not archived",
+        "Justel text of the royal decree of 13 March 1985 after the archived consolidation (text updated to 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "e8d31d5364ca2055669fe5dc0dd5ad16b082fc7eecce49d3648ca70eb2965e9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The sub-committee covers undertakings outside construction; the record is a scope boundary with no direct application to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Points a) to c), the PC 111/garage exclusion and the logistics exclusion after item 2 verified. The archived Justel amendment list also shows a royal decree of 18 April 2023 changing art. 2 (membership) only; art. 1 shows no change after 2012 there."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

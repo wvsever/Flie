@@ -2,197 +2,104 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-9eac095547ba64a164f21f58`
-Packages: 10. Research priority: Article references.
+Batch identity: `rb-aafbe1de5eebc55b37618df2`
+Packages: 3. Withdrawn: 10. Research priority: Article references.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
 
-## rq-acce0048f245eb4449697984bdca707b
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [pc124-economic-unemployment-conditions-royal-decree-1999](../generated/sources/pc124-economic-unemployment-conditions-royal-decree-1999.md)
-- Archived SHA-256: `688d30c7cd3ed3868395a060742cb33b841d8a1feb7b2998fe2fca440558e0a0`
+## rq-5cb6446fa756fcf9cd62b8857135ae2e
+
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 11
+- Passages: 20; candidate signals: 44
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-25442b97a2ffcb5885291719`
-- `p-69a922011347120e4bde28aa`
-- `p-a37ef78f49b68b4839ec08e5`
-- `p-14272cf856eed6cef0cd8f62`
-- `p-28dc1cebc43e4116ab61fe76`
-- `p-88b608a8501ed7ba82788a34`
-- `p-b28b3d6ae2e7ba86a4a9c0ab`
+- `p-bff8c21f74737600e83692e7`
+- `p-544e9e9e7de0217126f9adc0`
+- `p-bff5b6615bb790315ebaed98`
+- `p-57e781d12c30647baee3924e`
+- `p-890d6a82807b739a661df048`
+- `p-11cdc0ebc6e3a43c0cacde31`
+- `p-d7a9a217b863b5b2b88f144a`
+- `p-256c77729f703ca6d6006206`
+- `p-8d3a75c4f1006437d978867e`
+- `p-af0c173038bcbd896ab962bb`
+- `p-0c1352c90ec8c84f4514fdfb`
+- `p-3d031aa7b9f9882b85b46a34`
+- `p-beb6e2c8a3e25ba1809cd722`
+- `p-26c2e835144c9d0acd0c51b8`
+- `p-d7137628743cab366745d485`
+- `p-b9089b1bdbd9c9c302d6971a`
+- `p-43dde618143317cbc71055f9`
+- `p-4a2ae72016dec3d3deb5df04`
+- `p-a7f55fe594409945144b87ef`
+- `p-3b81b39d43d2eb960b561811`
 
-## rq-efddfb4df118ef098c78b62e1befad03
+## rq-cfa4e85929e4cfdc9b7b68fc33a36549
 
-- Source: [pc124-economic-unemployment-notice-royal-decree-2011-03-13](../generated/sources/pc124-economic-unemployment-notice-royal-decree-2011-03-13.md)
-- Archived SHA-256: `9e873e07b3e8d5d759a960de589e8f3ba5ae31675a6cbf8efc6bb16d43a4de96`
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 4; candidate signals: 9
+- Passages: 20; candidate signals: 46
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-55984d81235f1030631f69e0`
-- `p-eacdd6aefb9520adadf08bc7`
-- `p-1736148401d4666772e026de`
-- `p-6462d1c68e3c9eee452dbe72`
+- `p-3513be193cfc66a1ce43d087`
+- `p-a90686527d60caf25eff5caa`
+- `p-f47a8420cd552999773dcb2c`
+- `p-6d6ee8f49894fce66e23ebf7`
+- `p-6db7b08ce9b1db209bda915b`
+- `p-3357e05b9945336daa7789b3`
+- `p-5890ac06eba668a44e6d8d03`
+- `p-106c812036e82ff6d54f4aa7`
+- `p-cca836b5a026bc74a530ca3a`
+- `p-f873e140c1824a1ac779e8f9`
+- `p-2a973bc7be88099374f71ada`
+- `p-0433459728fd00c00ed9cadf`
+- `p-fda1ee1dc656d9acd20f8c69`
+- `p-3278054d86ec1ac7da24c5b0`
+- `p-d220322c02d02ff294889f2a`
+- `p-915f9a3de8a4c672e56760e2`
+- `p-7a88615c082839a5adc40073`
+- `p-2d42965c9446107466a07bd7`
+- `p-a7e9e5194e185cdb6c55af8c`
+- `p-d56568041a2ddd1d46127620`
 
-## rq-41b6173ddcb68cd591941ef6575b4070
+## rq-644a92585b3d82ffff29bb5acaa765df
 
-- Source: [pc124-extension-cao-2025-07-03-binding-2026-01-11](../generated/sources/pc124-extension-cao-2025-07-03-binding-2026-01-11.md)
-- Archived SHA-256: `101f0a452e1fd7354e086ef59932fc476b5b7d244ac4dea7ea35b348e9d04723`
+- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
+- Archived SHA-256: `1b481d95aac55c16b2d2b83f2c62bfb46cd37394df5c47a32a058f4ed7a885f4`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 17; candidate signals: 36
+- Passages: 10; candidate signals: 26
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fa62c8147e946f7cb029fb13`
-- `p-570a9cf8be09073fa704809f`
-- `p-a90632d1e1e2ae50188db9df`
-- `p-4b2398fcd3039a33784d91a0`
-- `p-f640ded9a184d80802802c10`
-- `p-dc25936b21812f56c7487233`
-- `p-f46b02ed20d9b6c550a4695b`
-- `p-305534be350c536eb620f16c`
-- `p-eeb072ac42033c73336c40c8`
-- `p-b5528c425be2fd5f050ae298`
-- `p-14a815b99e2f90cf284a7ec7`
-- `p-41e784ab45053183673cf315`
-- `p-276f1c1f40aff34de171f669`
-- `p-1f4a3cfbc5fd1ab8bfdefc9b`
-- `p-dfba34395dab4df3ec6437f1`
-- `p-a55451a476d8bf4a01688b77`
-- `p-ad492a1848842f83193deeff`
+- `p-a96fc111150d2f862d311cd0`
+- `p-49c4ab4b4082373e128a8136`
+- `p-e9b47e7d4e35c39045c2a90c`
+- `p-4dced610fbcfa1eee30c84c2`
+- `p-2b146dff75440e116b1594bd`
+- `p-37711dbe246010d8a4efacc0`
+- `p-b6abf910559b5d8c4a485717`
+- `p-5043ed7c7fad7def00ef6917`
+- `p-fa835f8a2b7d16e6e1a3db11`
+- `p-c9b1619366e665f504fdf46b`
 
-## rq-0dc475bebd45532790e3e88e2fac7e1b
+## Withdrawn packages
 
-- Source: [pc124-extension-cao-2025-12-11-binding-2026-03-30](../generated/sources/pc124-extension-cao-2025-12-11-binding-2026-03-30.md)
-- Archived SHA-256: `af8c17d369ce9a0bbf9697e3fabc85f593794c4b134a2e954007b6f992d3f9eb`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 16; candidate signals: 34
+Withdrawn on 11 December 2026. The source `brussels-roadworks-decree-2019-gazette-annexes` was archived again on 10 December 2026 as a narrower excerpt with a new hash, so these package IDs no longer exist in the queue. The source's P3 packages now are `rq-5cb6446fa756fcf9cd62b8857135ae2e`, `rq-cfa4e85929e4cfdc9b7b68fc33a36549`, `rq-644a92585b3d82ffff29bb5acaa765df`, in [P3-104](legal-research-p3-104.md). Research reports and propositions written before then keep these IDs as history.
 
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ec4cb03e970685678ed18c89`
-- `p-bbef39706b50f8fc66c672eb`
-- `p-026e84b160a09571983de044`
-- `p-8b03fad0547abe5ef2ce9227`
-- `p-cbd4f4ac56ac077493da5c1a`
-- `p-6acbb6ff8aec554beb23d723`
-- `p-375171f662af2494245eca54`
-- `p-3a5a28d71673f8f87269bdad`
-- `p-89576a42651194e1551a2c02`
-- `p-8c707a3d5224de37814f5ad4`
-- `p-39cac4524771024770201037`
-- `p-b7325963e4c1c9aa092fa23c`
-- `p-2675b0e9f7839a22a72df520`
-- `p-7895652b043a3d709f7c1ccd`
-- `p-58e88cffefe068c557136e98`
-- `p-28346577f41908ccc240b74f`
-
-## rq-02dbdc78333361d4fc4f268814c69170
-
-- Source: [pc124-frost-allowance-cao-binding-2026-10-22](../generated/sources/pc124-frost-allowance-cao-binding-2026-10-22.md)
-- Archived SHA-256: `45252b1c98c7eeab519fa2987ef7d8775af1142fbc2042996270e99211993114`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 13
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-74b2983a37aeb1a97e5d37f9`
-- `p-e1b317f43f114b740cfd560b`
-- `p-68463ed5995582570f8cc08d`
-- `p-0b9d784ee296c1515f31e12b`
-- `p-3ecf8d6fe3b0810663b0d6d6`
-- `p-5de6c00f8775f8843002b92e`
-- `p-e73d117a57c5097c33e3e34c`
-- `p-eeb3afd0e786d254614a9141`
-- `p-aec7793199330205ea199cbd`
-
-## rq-115fb184814cf3310e3f798792199c0c
-
-- Source: [pc124-notice-repeal-royal-decree-2012-09-20](../generated/sources/pc124-notice-repeal-royal-decree-2012-09-20.md)
-- Archived SHA-256: `180494aff88b6139c3af2f5071563fa759bc7f9e11221a9c2ecfd0d77ef8ec2c`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 6; candidate signals: 14
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-2a41d96699c7d93656168081`
-- `p-5333e897a53719ddc5f587c0`
-- `p-cb0a4d615f797411e7b73f28`
-- `p-38f684ecab8236f9d7563090`
-- `p-dc7a9dc33bbf7e97198f1e58`
-- `p-07604c061bfc2e499134f096`
-
-## rq-5bac788c302e41307c88ff7b0833600c
-
-- Source: [pc124-rest-days-cao-binding-2023-01-08](../generated/sources/pc124-rest-days-cao-binding-2023-01-08.md)
-- Archived SHA-256: `e95fa2babc1ae192604a0cb9e3e48683f6571e53b9f4e2d95f880d66d2fc30c1`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 14; candidate signals: 20
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-6dbf8a6cb566fd52ddf2abdf`
-- `p-2cd41ea6651679bd205a73b9`
-- `p-e3c7890ddb4115af8cd290cf`
-- `p-58bdec29b8a4fd7e2f51dab1`
-- `p-01a6df808098f09f4262bf61`
-- `p-42f807f7a2d75532492c81a0`
-- `p-72d14e79719655567263bf72`
-- `p-7c740ec3080198cabd2441b1`
-- `p-d4f07568278504e88b80f923`
-- `p-342bb18537113dcc2fb44b32`
-- `p-07d9da8d6258c5e262f38e65`
-- `p-7e81e4218f917906475b0f05`
-- `p-ae09644461bf83570ee8fc84`
-- `p-21bfdc48681caaa5b53b6484`
-
-## rq-7011b526dbfc3f65c762e9679cc85405
-
-- Source: [pc124-rest-days-cao-binding-2026-03-05](../generated/sources/pc124-rest-days-cao-binding-2026-03-05.md)
-- Archived SHA-256: `5d0770eceb94b5177b8555345d19d9a4db9d28659b0c52c42ef4ebf1bf3d8229`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 7; candidate signals: 9
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-ca6ad86ad4b9023c526ab096`
-- `p-46f9a1f20e8aa686bf6380fc`
-- `p-0920d4583f58b258014450e4`
-- `p-abddc378476a2135ce324f22`
-- `p-36804b13844d9867194b24b0`
-- `p-c6c7fdb63a753135a21b9d90`
-- `p-dd4a6679fe7e0795e1d0a49a`
-
-## rq-8843b1b96418c6ab8b7e39101ab7cb9f
-
-- Source: [pc124-rest-days-royal-decree-2022-05-18](../generated/sources/pc124-rest-days-royal-decree-2022-05-18.md)
-- Archived SHA-256: `c609a56eebd677212c70873ab3102875c345df4efad2e78f6967c4408c3c7b5a`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 8; candidate signals: 15
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-fad02dd85b6bc7bddaa4b5b0`
-- `p-bf374bde85103a0ca1f338b4`
-- `p-2c36c4fe39bf7cee89c37692`
-- `p-5c22ae81c204ef6baf57be46`
-- `p-7f851a1becaa2ebb324233f3`
-- `p-d89d3a448645f87f15680173`
-- `p-720fc553b142a43acb602594`
-- `p-c187f82b820160c24bf76b33`
-
-## rq-cec37d5203228cb9ecdc5c82ee340a88
-
-- Source: [pc124-rest-days-royal-decree-2025-12-19](../generated/sources/pc124-rest-days-royal-decree-2025-12-19.md)
-- Archived SHA-256: `bc3fac16abbc590e9e223df34234e90739afddd98016065890d701f0059a33b9`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 2; candidate signals: 2
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-a40a04f92588385ce24f18b5`
-- `p-434c3cbca9e2e4d28ee78350`
+- `rq-fac8f8a324d349d6b52265e8f08eaf86`
+- `rq-b55d99e7903f7d81518636ca12e849ea`
+- `rq-fa9b1b23bf1ed4a38c4c535d76641ef2`
+- `rq-c546dc6062295c65156551abccdb96f3`
+- `rq-51ae85dacbabe2bf1a475a3abdc04cc4`
+- `rq-02c90cf0fe8202f8c03e2d64347f05ae`
+- `rq-20c0adbafc09713abbc5199fb2a0d3e2`
+- `rq-849bc3e94deeb23cd27bc6d93471f6c9`
+- `rq-84361a6f45777749e446dab78536543a`
+- `rq-52d31f983cde54ea753baf740b59b1d3`

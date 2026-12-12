@@ -1,0 +1,659 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-df5c0bcc64afb62d6058ce74",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-imp-df5c0bcc-61f8a3e0",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "ad1cbf14e8619768747ca98b8ebf3047d51fae9e",
+  "finalCommit": "d539d4f86c69531568b32e0fb8f5516670fe613c",
+  "startedAt": "2026-12-10T15:05:00Z",
+  "completedAt": "2026-12-10T15:07:09Z",
+  "assigned": [
+    "lk-8244915a-0973-4c95-b75b-19714b0b9aae",
+    "lk-0b410ead-f5eb-43e2-b75e-7a0a378fbfca",
+    "lk-17c8c7b6-4eaa-4b58-ba9d-22a681fbafee",
+    "lk-adebd33d-fe78-48ba-b4e6-5f12dcaabe2a",
+    "lk-b5e371b4-944e-453b-8986-4cae6357c867",
+    "lk-d5c8df29-9f47-4fa2-b8a2-80bd7153d527",
+    "lk-f6cec2cf-c073-43a4-850e-74b6ba0d025c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8244915a-0973-4c95-b75b-19714b0b9aae",
+      "inputSha256": "e06eda09ae46d9d9d31e225c20d80e5f78042e48f2db2b7f5f91a235180954b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 5.17.4.1.1 limits section 5.17.4 to installations listed in rubric 17 of the classification list, in so far as dangerous solids or liquids are concerned; art. 5.17.4.1.2 par. 2 excludes short-term storage linked to transport. The proposition names \"a store of dangerous solids or liquids (section 5.17.4)\" without saying that only classified rubric-17 installations are covered, so a store below the classification thresholds could be read as bound. Likewise art. 5.12.0.5 binds only rubric-12 installations (art. 5.12.0.1).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition: applies to installations classified under rubric 17 of the VLAREM classification list (art. 5.17.4.1.1), not to transport-related short-term storage (art. 5.17.4.1.2 par. 2); the parallel 40 °C rule of art. 5.12.0.5 applies to rubric-12 installations (art. 5.12.0.1). The classification list (thresholds) was not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "One record carries eight separately stated requirements of art. 5.17.4.1.7 (antistatic measures, heating, hot work, smoking, zoned areas, clothing, 40 °C storage, pictograms) plus a parallel rule from another chapter (art. 5.12.0.5). Each is read correctly; the art. 5.12.0.5 rule is independently amendable and has a different addressee.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally move art. 5.12.0.5 par. 1 to its own proposition or keep it as a graph reference only.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e11", "e12"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title ends \"the bans are shown by regulatory safety pictograms\" after listing bans from par. 3 and par. 4. Par. 5 covers only the prohibitions of par. 4 and only \"voorzover zij beschikbaar zijn\"; the par. 3 smoking ban has its own posting rule (legible letters or pictograms). The conditions array states this correctly.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Title: \"the par. 4 bans are shown by regulatory safety pictograms where available\".",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e13", "e6"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "Art. 5.17.4.1.7 par. 3, 3° (chimneys and discharge ducts for extracted vapours are of non-combustible or self-extinguishing materials) is in the cited passage and is not proposed. Art. 3.2.3.3 gave existing storage until 1 June 2018 for art. 5.17.4.1.7 par. 1; that date has passed.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e5"]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says par. 2 is a context passage and par. 5 \"was read and not quoted\", but e4 and e13 now quote both.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the limitation to say both are quoted (e4, e13).",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e4", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-750236ff5f2b8dee08f70630",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article heading with version date."
+        },
+        {
+          "passageId": "p-cbfc430e2c902a8a0c32d1e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a50cd0925ee0d97214a0d924",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e3534c3e386bb1d38bda779",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Par. 3, 3° not proposed."
+        },
+        {
+          "passageId": "p-1524a422b23409276a8da767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ac059135bd19e5b76dfd2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a7c87585a78ce829ca8453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17ad8f1c1312123afe34ba72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b75514443a3149d861ad426f",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 5.12.0.5 par. 2 is \"...\"."
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope of section 5.17.4 (rubric 17)."
+        },
+        {
+          "passageId": "p-87ff9921f54b4ffc71c6d2eb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Transport-related short-term storage excluded."
+        },
+        {
+          "passageId": "p-893ab63fd4143c759914c6dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Transitional date 1 June 2018 for existing storage."
+        },
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope of chapter 5.12 (rubric 12)."
+        },
+        {
+          "passageId": "p-1c05e27222905a508a4cacee",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 5.17.4.1.11, a different duty."
+        },
+        {
+          "passageId": "p-9c68a88d9cea30c73006e2d3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9ceee4b8fe924e42f3987f26",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "notes": "Unchanged: PASS record; its MINOR findings stay OPEN (editing would need another review). Every quote matches the archived text and each stated requirement, exception and the 40 °C quantity is read correctly. Findings are non-material; the scope finding f1 is the one worth fixing.",
+      "unreadSources": [
+        "VLAREM classification list (annex 1 to VLAREM I / rubric 17 and 12 thresholds): not read, so which stores are classified was not checked.",
+        "Official Gazette amending decrees and the live Codex Vlaanderen text: not retrieved in this review; version currency rests on the archived copy.",
+        "AREI (zoning plan rules): not read."
+      ],
+      "outputSha256": "e06eda09ae46d9d9d31e225c20d80e5f78042e48f2db2b7f5f91a235180954b6"
+    },
+    {
+      "propositionId": "lk-0b410ead-f5eb-43e2-b75e-7a0a378fbfca",
+      "inputSha256": "9fe1d82fa70dfffc9687f4fc85ecbca43639fe6d428fa029dbdcc9df21c74253",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 167 says \"Behoudens indien anders is bepaald\" (unless otherwise provided), without limiting the derogation to the Act itself. The action narrows this to \"unless the Act provides otherwise\"; the title has the correct open wording.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Action: \"unless otherwise provided\".",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim gives art. 3(2)(c) first sentence only. Omitted from the same paragraph: where the determining day is missing in the last month, the period ends at the end of the last day of that month; and art. 3(2)(d), parts of a month are computed on a 30-day month. The hour rules (art. 3(1) first subparagraph, 3(2)(a)) are also not proposed. These matter for any month-based deadline.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the month-end fallback and the 30-day rule to the timing claim, or state in the limitations that art. 3(2)(c) second sentence and (d) are not proposed.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "Art. 2(1) refers to holidays recognised in the Member State \"of bij de Instelling van de Gemeenschappen\" where the act must be done; the claim keeps only the Member State, which is the relevant branch for Belgian procurement.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e9"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Three instruments are combined (art. 167 of the Act, arts. 2-3 of Regulation 1182/71, art. 4 of the royal decree of 14 January 2013). Acceptable for kind \"reference\"; the calendar-day rule of the execution decree is independently amendable.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-441b4e320a1d1bff9c69b458",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-545846aacd04215405806a05",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 3(2)(c) second sentence and (d) not proposed."
+        },
+        {
+          "passageId": "p-9badd6e431967999933d43fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eef5fcad10fb922e2a3434fd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Regulation scope: Council and Commission acts; applies here only through art. 167."
+        },
+        {
+          "passageId": "p-4a93f4114df5903ae9830256",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Entry into force of Community acts."
+        },
+        {
+          "passageId": "p-27304a211036f3b04282f2a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-300279e8c714ad479250feb2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9728f7c33e98572df6beb095",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope of the execution decree (30,000 euro threshold)."
+        }
+      ],
+      "notes": "Unchanged: PASS record; its MINOR findings stay OPEN (editing would need another review). The reference chain and each computation rule are read correctly, including the exclusion of backward-counted periods from the next-working-day rule and the two-working-day minimum.",
+      "unreadSources": [
+        "Consolidated EUR-Lex version of Regulation 1182/71 and its amendment history: not retrieved.",
+        "Belgian list of public holidays notified under art. 2(1): not archived.",
+        "Royal decree of 18 April 2017 (placement) and other implementing decrees that may \"provide otherwise\": not read.",
+        "Act on defence and security procurement, art. 44 (cited by art. 4 of the 2013 decree): not read."
+      ],
+      "outputSha256": "9fe1d82fa70dfffc9687f4fc85ecbca43639fe6d428fa029dbdcc9df21c74253"
+    },
+    {
+      "propositionId": "lk-17c8c7b6-4eaa-4b58-ba9d-22a681fbafee",
+      "inputSha256": "434b3b4f612bdbbb5916c215fffd111cbea34e761aa539808375d34810f89b77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The article ends \"om de continuïteit van de dienstverlening te verzekeren\" (purpose) and lists the documents with \"enz.\"; the proposition omits the purpose and renders the open list as \"notably\", which is accurate. The choice between the employer and the new external service as recipient is not allocated by the text, and the proposition does not allocate it either.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a758e0e8c3700c5475258fab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a92ed72b28cba4b0ef73b709",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Defines the policy advice."
+        },
+        {
+          "passageId": "p-bc6e625e8ac31aff1e87b475",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Documents kept available for inspectors; separate duty."
+        }
+      ],
+      "notes": "Unchanged: PASS record; its MINOR findings stay OPEN (editing would need another review). Actor (the former external service), modality, the three-month period counted from the change and the insertion date (royal decree of 14 August 2021, in force 1 January 2022) match art. II.3-57. The article sits in chapter VII \"Specifieke opdrachten van de externe dienst\" and is not limited to group C or D employers.",
+      "unreadSources": [
+        "Book I title 4 rules on transfer of health files (medical confidentiality): not read in this review.",
+        "Royal decree of 14 August 2021 as published in the Official Gazette: not read; the Justel footnote was relied on."
+      ],
+      "outputSha256": "434b3b4f612bdbbb5916c215fffd111cbea34e761aa539808375d34810f89b77"
+    },
+    {
+      "propositionId": "lk-adebd33d-fe78-48ba-b4e6-5f12dcaabe2a",
+      "inputSha256": "caf24641fab4982b6e3ef2b788a3c714e4dcb868566f5d1243f7b595bb63831d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The limitation says art. IX.2-21 was not read. I read it: the employer ensures that a member of the hierarchical line or another specifically instructed and trained worker checks at each use that the PPE still conforms, and that PPE is removed after its service life or expiry date. This agrees with the condition as worded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally replace \"was not read\" with the content of art. IX.2-21.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": ["e7"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Art. IX.2-26 par. 1 is worded passively (\"zijn ... onderworpen aan een onderzoek\"); the duty to have the examination done is attributed to the employer by inference from title 2 of book IX, while par. 2 binds the EDTC and par. 3 the employer expressly. The actor field names both, which is a fair reading.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e1", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-734670898330594a72b68665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba9bd9a845325f62f9e11db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-420c1171c6e51b8783b725d8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-32d10fe06f9681ab3c36156f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IX.2-21, check at each use."
+        }
+      ],
+      "notes": "Unchanged: PASS record; its MINOR findings stay OPEN (editing would need another review). Both timing branches are read correctly: permanently fixed equipment only after each arrested fall; other equipment at least every twelve months and after each arrested fall. The report content and the duty to keep it for the inspector match.",
+      "unreadSources": [
+        "Rules on approval of EDTCs for lifting equipment (act of 4 August 1996 art. 40 and its decree): not read."
+      ],
+      "outputSha256": "caf24641fab4982b6e3ef2b788a3c714e4dcb868566f5d1243f7b595bb63831d"
+    },
+    {
+      "propositionId": "lk-b5e371b4-944e-453b-8986-4cae6357c867",
+      "inputSha256": "60ee0c44652c9af17c0862c5b2a2257270838daef8f64c613e7ea1256cbf4813",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. III.1-1 limits title 1 of book III to places intended for workstations in the buildings of the undertaking and other places on its premises, and excludes among others temporary or mobile construction sites and means of transport. The actor refers to \"the art. III.1-1 scope\" and the limitation says \"none for sites\", but the exclusion of construction sites is not stated; for a construction audience it is the main scope fact.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: not applicable to temporary or mobile construction sites, transport means and the other places excluded by art. III.1-1, second paragraph.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Arts. III.1-32 (determining lighting conditions) and III.1-33 (lighting on failure of artificial lighting, 10%) are two independently amendable requirements in one record of kind \"threshold\". Each is read correctly.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e4"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "\"Safety lighting\" is the proposition's label; art. III.1-33 describes lighting that contributes to the safety of persons in a potentially dangerous activity or situation and allows a proper shutdown procedure. The 10% floor refers to the normally required illuminance \"voor de betreffende taak\", which the quantity states.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c1b5f9ce898368a9548a40a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ffee8220e9d3baeaec9a101",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dfec809fc990bbcc4d3a09d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. III.1-31, daylight and artificial lighting."
+        },
+        {
+          "passageId": "p-be909e52383b16784785c640",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope and exclusions of title 1."
+        }
+      ],
+      "notes": "Unchanged: PASS record; its MINOR findings stay OPEN (editing would need another review). The risk-analysis duty, the presumption for NBN EN 12464-1 and -2 (\"wordt vermoed\"), the annex fallback when the employer does not wish to apply the standards, and the 10% floor (not less than) are read correctly.",
+      "unreadSources": [
+        "Annex III.1-2 (lighting conditions): not read; I did not find it in the archived text.",
+        "NBN EN 12464-1 and -2: not available."
+      ],
+      "outputSha256": "60ee0c44652c9af17c0862c5b2a2257270838daef8f64c613e7ea1256cbf4813"
+    },
+    {
+      "propositionId": "lk-d5c8df29-9f47-4fa2-b8a2-80bd7153d527",
+      "inputSha256": "6d30a2cf6dc627fda7c64810e65cf99b248aa4690fa88bb1e2433e68f0d7b7eb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Fable] Action and title now separate the small service (notification by one employer to the HUA directorate with a current employer list, art. II.2-5, no authorisation step in the archived text) from the large service (ministerial authorisation, application by the responsible employer on the FPS form, arts. II.2-9, II.2-10). New evidence e10-e13.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State: small service = notification to HUA with a current employer list, no authorisation (art. II.2-5); large service = ministerial authorisation on application by the responsible employer to HUA on the FPS form with the listed documents (arts. II.2-9, II.2-10). Cite art. II.2-5 and II.2-9. Title: replace \"the application goes to the HUA directorate on the FPS form\" accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "missingSource": "Arts. II.2-5 (p-6feae6c64c281cf6426a2ea8) and II.2-9 (p-e4f88de8c78c2ea7342936c2) are not cited."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Fable] Title no longer says \"only\"; conditions now carry art. II.2-2 pars. 2-3 (chapter II conditions, chapter III or IV procedure, chapter V operating rules) and the seven cumulative art. II.2-4 conditions with the inspector fallback. New evidence e15-e30.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. II.2-4 conditions as cumulative conditions (or a separate proposition) and cite the passage; at minimum add a condition that chapter II conditions, the applicable procedure and chapter V operating rules must be met (art. II.2-2 par. 2-3), and drop \"only\" from the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4", "e8"],
+          "missingSource": "Art. II.2-4 (p-d8830999138076d0b85675dd) is not cited."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence/4",
+          "explanation": "[Fable] The proposition no longer relies on art. II.2-3 (evidence e5 and e7 removed; the application route rests on arts. II.2-5 and II.2-10 par. 1). The doubt whether art. II.2-3 is the text in force after 1 July 2024 stays an explicit limitation, because the two royal decrees as published in the Official Gazette are not archived.",
+          "resolution": "BOUNDED",
+          "proposedCorrection": "Do not rest the application claim on art. II.2-3 (e5, e7); use art. II.2-10 par. 1 for large services and art. II.2-5 for small ones, and record the art. II.2-3 doubt in the limitations until the two royal decrees are read in the Official Gazette.",
+          "rootCause": "STALE_VERSION",
+          "evidenceIds": ["e5", "e7"],
+          "missingSource": "Royal decree of 26 March 2024 (2024-03-26/08) and royal decree of 12 May 2024 (2024-05-12/20) as published in the Belgian Official Gazette: not archived, not read."
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Fable] Added \"counted under art. II.1-2 par. 2\" with evidence e31 (quote of the computation reference only; the method itself was not read).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add \"counted under art. II.1-2 par. 2\".",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e2"]
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Fable] Second limb (promoting the well-being at work of their workers) added with evidence e14; the public-sector case of par. 4 is recorded as not proposed in the limitations.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the second limb.",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ac301ea67946bf09c997a19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0316f9bfcfcf57a498a7b09f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Par. 2-4 not reflected."
+        },
+        {
+          "passageId": "p-8647453ddc771bdab898e1b9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Version status doubtful, see f3."
+        },
+        {
+          "passageId": "p-2a7609ac4c0ff3053431146d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8830999138076d0b85675dd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.2-4 conditions, uncovered, see f2."
+        },
+        {
+          "passageId": "p-6feae6c64c281cf6426a2ea8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.2-5 notification for small services, see f1."
+        },
+        {
+          "passageId": "p-74d0ef5c12bcfb249dd62338",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.2-7: change of employer list; duty to apply for authorisation when a large-service criterion is met."
+        },
+        {
+          "passageId": "p-e4f88de8c78c2ea7342936c2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.2-9 ministerial authorisation."
+        },
+        {
+          "passageId": "p-b17d63d0d85663519fc68876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0607278c8995da0bec129e00",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "notes": "Corrected in place (same ID); claims changed, so review is set to null and the record is PROPOSED until a new authorized review. No split or merge. The art. II.2-3 currency doubt is kept as a bounded limitation.",
+      "unreadSources": [
+        "Royal decrees of 26 March 2024 and 12 May 2024 in the Official Gazette: not archived.",
+        "Act of 4 August 1996, arts. 36 and 38: not read.",
+        "Arts. II.2-11 to II.2-18 (rest of chapter IV, chapter V): not read in full.",
+        "Art. II.1-2 par. 2 (headcount method): not read."
+      ],
+      "outputSha256": "fcd216a0ea5298d9e920e0edbcbfec4ffed22095a5b99fccb7f699411e6a5945"
+    },
+    {
+      "propositionId": "lk-f6cec2cf-c073-43a4-850e-74b6ba0d025c",
+      "inputSha256": "c84d2a20b9ec148e402c78d5c0b40a4b7156ac05a934a93ff8a28247bc018a10",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Fable] Art. IX.1-11 added (evidence e10): at every delivery the supplier declares compliance with art. IX.1-10 first paragraph 1° and 2°; art. IX.1-12 par. 2 adds 3°, 4° and 5° where 3° or 4° is prescribed (evidence e11, e4). Title, actor and conditions adjusted.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add art. IX.1-11 (p-831dd2296d5827f1d12af325): at every delivery the supplier declares compliance with art. IX.1-10, first paragraph, 1° and 2°; in the art. IX.1-12 case the declaration additionally covers 3°, 4° and 5°. Adjust title and condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4"],
+          "missingSource": "Art. IX.1-11 (p-831dd2296d5827f1d12af325) is not cited."
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Fable] Title and condition now say the employer may consult on his own initiative and must at the request of all workers' representatives, beforehand (evidence e6, e12).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Title and condition: \"the employer may on his own initiative, and must at the request of all workers' representatives in the Committee, first consult specialised bodies\".",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Fable] Par. 4 acceptance of bodies, inspector advice and thirty-day information of the Committee (e13-e15) and art. IX.1-13 (e16, e17) added as conditions.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add these as conditions or record them as not proposed in the limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e6"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Fable] \"or, where applicable, of the department of the internal service\" added to the signature (evidence e18).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add \"or, where applicable, of the department of the internal service\".",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5cd1d9b65aaf064bd42e028c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa8596906b8c69eca40132f5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Par. 4 dispute procedure not proposed."
+        },
+        {
+          "passageId": "p-831dd2296d5827f1d12af325",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IX.1-11, uncovered and material, see f1."
+        },
+        {
+          "passageId": "p-acdaef4a89d0b041e699963a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IX.1-13, uncovered."
+        },
+        {
+          "passageId": "p-067210be088dba152e3f0ed1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Corrected in place (same ID); claims changed, so review is set to null and the record is PROPOSED until a new authorized review. No split or merge. Quotes are copied from the archived passages (extraction replaced the degree sign and accented letters, so some quotes stop before them).",
+      "unreadSources": [
+        "Arts. IX.1-2 and IX.1-7 (referred to by the order-form items): only their opening lines were seen, not read in full.",
+        "Act of 4 August 1996, art. 5, and art. I.2-2: not read."
+      ],
+      "outputSha256": "0bbba369dce267e9371ee95d71e963d786d31ceeef75343e221bf6fb02128d88"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "detail": "exit 0, 18 seconds; both revised records report status PROPOSED."
+    },
+    {
+      "command": "graph.check_graph over docs/legal-knowledge/propositions",
+      "result": "PASS",
+      "detail": "0 errors, about 2 seconds."
+    }
+  ],
+  "effort": {
+    "wallSeconds": 900.0
+  },
+  "notes": "Only lk-d5c8df29 and lk-f6cec2cf were edited (MAJOR findings, plus their cheap MINOR findings). The five PASS records are unchanged and their MINOR findings stay OPEN. No register links were changed. lk-d5c8df29 keeps the art. II.2-3 currency doubt as an explicit limitation (BOUNDED): the Official Gazette texts of the royal decrees of 26 March 2024 and 12 May 2024 are not archived."
+}

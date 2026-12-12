@@ -1,0 +1,641 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-c92b3aee1679f8052b7d19be",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n32-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "40f7058ba41e4fc1a6a3520b64456fde0bbdb40b",
+  "startedAt": "2026-12-11T02:54:07Z",
+  "completedAt": "2026-12-11T02:56:20Z",
+  "assigned": [
+    "lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba",
+    "lk-aca334ac-29b9-4559-a386-dd809d26d3bd",
+    "lk-af825911-9d79-4342-8805-891ef5b0d19a",
+    "lk-afca372f-c806-48f4-b32d-699b4b24d3fd",
+    "lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8",
+    "lk-b4159235-6dac-4d6b-8f77-d98ebb17eaf6",
+    "lk-b7d6c858-c482-4a4a-8b1d-fd9f24c42a8d",
+    "lk-bc90678a-e18c-43b6-a186-198a98bc976c",
+    "lk-bcb9134e-2986-48e7-b0f6-4bd3bb337d6e",
+    "lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7",
+    "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+    "lk-fc723314-44ed-4915-8df0-a625117e7ab8",
+    "lk-2fcf194e-7b2d-4078-b3b5-d2e88fc6be19",
+    "lk-ef4dc49f-473e-440b-a91d-24e625e30da8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba",
+      "inputSha256": "a433ce7e6e2163fa0cf92a5ea20c8778bcc040149aaf8abb490688d6adbff8af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 3, para. 1 excludes only sections 1, 2 and 4 to 7 of chapter III; section 3 (working time of young workers, arts. 30-34ter) is not excluded, and for the para. 3 categories (designated managers, domestic workers, commercial representatives) section 1 (Sunday rest) and section 3 still apply. The title says the whole working and rest time chapter does not apply to all listed groups. The action and exceptions are correct; also 'instellingen van openbaar nut' is left out of the public-sector item, and the para. 2 and para. 3 items are additional exclusions rather than exceptions to the exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e8"],
+          "proposedCorrection": "Title: 'Labour Act art. 3: sections 1, 2 and 4-7 of chapter III (Sunday rest, working time, night work, schedules, rest, breaks) do not apply to public-sector staff and family undertakings; sections 2 and 4-7 also not to designated managers, domestic workers and commercial representatives'. Add 'and bodies of public utility' to the public-sector item.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 February 1965 designating managerial and confidential posts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a433ce7e6e2163fa0cf92a5ea20c8778bcc040149aaf8abb490688d6adbff8af",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3 decides which working-time rules apply to a construction company's staff, notably designated managerial or confidential posts.",
+        "blind": true
+      },
+      "notes": "Checked chapter III section list in the archived original: section 3 is young workers' working time, not excluded. Royal decree of 10 February 1965 listing managerial posts is not archived."
+    },
+    {
+      "propositionId": "lk-aca334ac-29b9-4559-a386-dd809d26d3bd",
+      "inputSha256": "5fbbaad25b367b8ac8008551580500492bcc77cadda799e563439e2d23291392",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a588de5e5dd15054a87adbce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree defining a night-work regime under Labour Act art. 38, para. 4 (not archived)",
+        "Work Rules Act of 8 April 1965, arts. 11 and 12"
+      ],
+      "attestation": {
+        "propositionSha256": "5fbbaad25b367b8ac8008551580500492bcc77cadda799e563439e2d23291392",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction schedules with early starts or late work between 20:00 and 06:00 that are not a night-work regime fall under art. 36.",
+        "blind": true
+      },
+      "notes": "Wording matches art. 36 as replaced on 1 June 2026; art. 38 para. 4 confirmed: the King defines a night-work regime (decree not archived)."
+    },
+    {
+      "propositionId": "lk-af825911-9d79-4342-8805-891ef5b0d19a",
+      "inputSha256": "d587021b074cc4d9ac62778561c01bcaba6c8a2377ac04a75951518c913a77fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8dd885806e7bf645e3bb084c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f2c99baac6e50da0355314b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d587021b074cc4d9ac62778561c01bcaba6c8a2377ac04a75951518c913a77fc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Labour Act of 16 March 1971 is generally binding federal law applying to employers and employees of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "11 h, 35 h and 70 h quantities and the four derogations match art. 38ter; the CAO extension of the two-week transport period is not stated but is not material."
+    },
+    {
+      "propositionId": "lk-afca372f-c806-48f4-b32d-699b4b24d3fd",
+      "inputSha256": "6be3ea5923c934c3df84bd1a12176614237c418767e23395c9b43c1012739e02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 20bis, para. 3 is not stated: overruns of the art. 19 limits resulting from art. 26, para. 1, 1 and 2 (accident or urgent work) are not counted in the annual working-time calculation. It is in the cited passage and affects how an annual total would be shown.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition with a quote of para. 3: 'Bij de berekening van de jaarlijkse arbeidsduur wordt geen rekening gehouden met de overschrijdingen van de bij artikel 19 vastgestelde grenzen die voortvloeien uit de toepassing van artikel 26, § 1, 1° en 2°.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["PC 124 sector collective agreements on working time"],
+      "attestation": {
+        "propositionSha256": "6be3ea5923c934c3df84bd1a12176614237c418767e23395c9b43c1012739e02",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Small flexibility under art. 20bis is open to construction employers through work rules or CAO, subject to PC 124 sector rules noted as unread.",
+        "blind": true
+      },
+      "notes": "Limits 2 h/9 h and 5 h/45 h, reference period and 65-hour para. 4 case verified."
+    },
+    {
+      "propositionId": "lk-b0e36a59-b2ff-49bf-8c28-a6cf0f4ed0b8",
+      "inputSha256": "c77434b5e23178aa14653d2c83d94fdaf147fc6c6ab2d537400ce6834bcfbc16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor repeats the cross-reference 'artikel 2, tweede lid, 2°' without noting that art. 2 in the archived consolidation (definition of young workers) has no second-paragraph 2°; art. 48, second paragraph, refers instead to art. 1, second paragraph, 2° (persons treated as employers). The limitation that the 1951 Act is 'largely superseded' by royal decree no. 5 of 1978 is not supported by an archived source.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: the excluded persons are referenced as art. 2, second paragraph, 2°, which does not exist in the current art. 2; the second paragraph of art. 48 refers to art. 1, second paragraph, 2° (assimilated employers), the probable intended reference, unverified. An ordinary construction employer is not excluded either way. Mark the royal decree no. 5 statement as unverified or remove it; add the King's power to extend to assimilated employers (second paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7e8e3176dfe1cf5ec30eea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a875f6a902b9006074ea68a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b0e14f2a77104df2593620e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 26 January 1951 on the simplification of social documents and its implementing decrees"
+      ],
+      "attestation": {
+        "propositionSha256": "c77434b5e23178aa14653d2c83d94fdaf147fc6c6ab2d537400ce6834bcfbc16",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer is an employer under the Labour Act and is not among the excluded persons.",
+        "blind": true
+      },
+      "notes": "Checked arts. 1 and 2 in the archived original for the cross-reference."
+    },
+    {
+      "propositionId": "lk-b4159235-6dac-4d6b-8f77-d98ebb17eaf6",
+      "inputSha256": "736d55a8eb0c7223a4d7c36c3bfaaa3ed9bdeae2d2bb2b0ee9988eee9261852b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree designating the official for the art. 15 notice (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "736d55a8eb0c7223a4d7c36c3bfaaa3ed9bdeae2d2bb2b0ee9988eee9261852b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Open-air undertakings hindered by bad weather, such as construction, can use art. 15 Sunday work when the King permits it.",
+        "blind": true
+      },
+      "notes": "24-hour notice verified; the separate construction notice in the royal decree of 30 May 1960, art. 2 was checked in the archive and matches the limitation."
+    },
+    {
+      "propositionId": "lk-b7d6c858-c482-4a4a-8b1d-fd9f24c42a8d",
+      "inputSha256": "ac46cf57d06da8d09fe09d8034d57a95be6e69cad1031edce3a8ad97a455ceca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f5afdba6443e432595376d7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f2c99baac6e50da0355314b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9190caa9eae66e3b8b1bee8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree on conversion of maternity leave"],
+      "attestation": {
+        "propositionSha256": "ac46cf57d06da8d09fe09d8034d57a95be6e69cad1031edce3a8ad97a455ceca",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Labour Act of 16 March 1971 is generally binding federal law applying to employers and employees of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Protection period, burden of proof, six-month indemnity and preparatory-acts rule verified; the written statement of reasons on request and the King's power to assimilate another worker are not stated (non-material)."
+    },
+    {
+      "propositionId": "lk-bc90678a-e18c-43b6-a186-198a98bc976c",
+      "inputSha256": "b91f3c23cd0b161a0523060587751099b2278faec6e35f76eabc4502d7159e5e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 43, para. 1, third paragraph is not stated: where the contract is suspended because transfer to day work is not possible, the maternity leave of art. 39, first paragraph, is granted from the seventh week before the expected birth instead. The duty to re-employ under the same conditions after the measure ends (fourth paragraph) is also missing.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception quoting 'In afwijking van het tweede lid, 2°, wordt aan de werkneemster evenwel het verlof bedoeld in artikel 39, eerste lid, toegekend vanaf de zevende week' and a timing item for re-employment under the same conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b91f3c23cd0b161a0523060587751099b2278faec6e35f76eabc4502d7159e5e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Labour Act of 16 March 1971 is generally binding federal law applying to employers and employees of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Eight weeks, medical-certificate periods, 'vier werken' wording and the 20:00-06:00 definition verified."
+    },
+    {
+      "propositionId": "lk-bcb9134e-2986-48e7-b0f6-4bd3bb337d6e",
+      "inputSha256": "a2be10afb403de1a5f44b7aa7db811118a0aa1e1ea6ed4458ca4cadc2618adf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24b8107523ffe4cde0dd8232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a095c551bbc51bfe5690552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0465b9ea7747191e34329882",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a2be10afb403de1a5f44b7aa7db811118a0aa1e1ea6ed4458ca4cadc2618adf0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Labour Act of 16 March 1971 is generally binding federal law applying to employers and employees of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Protection period and indemnity verified; 'stated in writing on request' in the exception has no quote of its own (text is in the cited passage), non-material."
+    },
+    {
+      "propositionId": "lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7",
+      "inputSha256": "959c38b8560790bcd3a350c62cea48ac32cd5fd25083a48bac91d7b6981c4ac2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-749285490916bb6982d3e34d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-203d21970c6b22301ebedd20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a2b66894f96f54910a726e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "959c38b8560790bcd3a350c62cea48ac32cd5fd25083a48bac91d7b6981c4ac2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Labour Act of 16 March 1971 is generally binding federal law applying to employers and employees of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Two-month protection from medical notice, burden of proof, six-month indemnity and 28 April 2024 entry into force verified."
+    },
+    {
+      "propositionId": "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+      "inputSha256": "cd8854c9872e4691ec098e76d699e4a7c063b1f6f03089f885a278051f8c579a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095f7ad0064a182bc2470f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181": "2f850a33c46c0472b2d15045120a1c1584dbbb974b2cb775d62a4aa6e46530e4"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cd8854c9872e4691ec098e76d699e4a7c063b1f6f03089f885a278051f8c579a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction blue-collar worker becomes a white-collar employee of the company within the holiday service year.",
+        "blind": true
+      },
+      "notes": "Art. 49 as replaced matches decree and consolidation; Report to the King's inform-on-hiring statement correctly kept as guidance only; DEPENDS_ON art. 23 record is correct (art. 49 last paragraph)."
+    },
+    {
+      "propositionId": "lk-fc723314-44ed-4915-8df0-a625117e7ab8",
+      "inputSha256": "e8d31d5364ca2055669fe5dc0dd5ad16b082fc7eecce49d3648ca70eb2965e9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e8d31d5364ca2055669fe5dc0dd5ad16b082fc7eecce49d3648ca70eb2965e9b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Vehicle-bodywork sub-committee scope; no construction activity, kept as a scope boundary only.",
+        "blind": true
+      },
+      "notes": "Split from lk-5e6669cd (items 2-4 of art. 1); with siblings lk-2fcf194e and lk-ef4dc49f it covers all three sub-committees of the original. SPLIT_FROM edge correct."
+    },
+    {
+      "propositionId": "lk-2fcf194e-7b2d-4078-b3b5-d2e88fc6be19",
+      "inputSha256": "e89770f7cc264b3732b61903e43cfe08345c093277bd311b32f976b655aad3ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e89770f7cc264b3732b61903e43cfe08345c093277bd311b32f976b655aad3ad",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Precious-metals sub-committee scope; no construction activity.",
+        "blind": true
+      },
+      "notes": "Items a-f and the single committee exclusion verified; no logistics paragraph after item 3, as the limitation says. SPLIT_FROM edge correct."
+    },
+    {
+      "propositionId": "lk-ef4dc49f-473e-440b-a91d-24e625e30da8",
+      "inputSha256": "77c0bc62e03947df41f7a0c5d52707a4c8668eb9427685f4b0ec85f0f943d998",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "77c0bc62e03947df41f7a0c5d52707a4c8668eb9427685f4b0ec85f0f943d998",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Boundary with PC 124: sanitary and heating trade without installation and civil-engineering equipment trade fall under this sub-committee, not construction.",
+        "blind": true
+      },
+      "notes": "Points a-e, the a) condition, the e) transport/port exclusion and the logistics exclusion verified. The statement that PC 124 covers installation is not from this source but is hedged. SPLIT_FROM edge correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

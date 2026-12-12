@@ -1,0 +1,899 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-429f07cf965b75312f660ec8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p48-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4fa7e800d88518a050a3980656499f58d63c5176",
+  "startedAt": "2026-12-12T00:12:48Z",
+  "completedAt": "2026-12-12T00:15:35Z",
+  "assigned": [
+    "lk-cf1274b7-36a8-4c90-8ac5-a40d20ba5d4a",
+    "lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f",
+    "lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14",
+    "lk-2e2aca63-c412-4f4c-877f-2a95b418d83a",
+    "lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628",
+    "lk-54f4d192-62c0-4e64-9e57-b16bf1cc398d",
+    "lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-cf1274b7-36a8-4c90-8ac5-a40d20ba5d4a",
+      "inputSha256": "1ef036d52c7159bc442bde66f88f3ad2f766d2da247ea1a8f7ae36045924b82a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b02e0e80c41dec76a8f3cfec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10f75546f2641921ece1ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37d9ace0c1876636354b51a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b0dbad9b36989981919f340",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c6619bd9490117c9bac5eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7325a9a4466191c3785c776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9a887a91129dfcf36e5c497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f7070893b01e92e815f197b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c568cd03f20a319fef8193c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02ebe2bff87c978ed7c2f86e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5791813ba41cf2d21d45328f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e7ac48d34963c4074a462b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a374b4baa71645bd9ce41de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-122d9885c548002599a6d196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75072585d51f96525ed93e55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d86f2bfe2c0534cf8c4a1f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Text of PSC 149.01 agreement 183588/CO/149.01 of 16 October 2023 and its binding royal decree of 3 May 2024",
+        "Binding royal decrees of 174155 and 199103"
+      ],
+      "attestation": {
+        "propositionSha256": "1ef036d52c7159bc442bde66f88f3ad2f766d2da247ea1a8f7ae36045924b82a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical installation firms under PSC 149.01 can be construction-type field-service companies; the record is a historical reference only.",
+        "blind": true
+      },
+      "notes": "Quotes match the 2022 and 2023 deposit notices and arts. 37-38 of the 2022 and 2026 agreements; chain 142852 -> 174155 -> 183588 (from 1 January 2023, per the 2023 notice) -> 199103 (from 1 January 2026) is correctly stated as historical; binding status of 174155 and 199103 is honestly left unverified."
+    },
+    {
+      "propositionId": "lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f",
+      "inputSha256": "6b6f3c7291310fecc465e5fa908f5055e5b5e289c0643c0ac922bd9cb635d05c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23, passage p-0f3684be46b33186f3665cc8) lists an agreement concluded 11 March 2026, registered 31 March 2026 under 198967/CO/1260000, whose subject is 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)' and which records 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026 for an indefinite period. 134425 is this PC 200 agreement (W: 134425/CO/200), although the notice prints it under the PC 126 heading with a PC 126 suffix. The record presents the 2016 regime as current without an end and its limitation says no later amending agreement is archived; it does not mention this listed amendment, whose text and any binding royal decree are not archived. The sibling record lk-d1a0d09a already records it as an unresolved DEPENDS_ON reference and confirms its regime only up to 31 May 2026. The conversion deadline of 31 October 2026 and any conversion taking effect in 2027 fall after 1 June 2026, so a company could rely on conversion rules that may have changed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add, as in lk-d1a0d09a, a timing entry and an unresolved DEPENDS_ON reference to agreement 198967/CO/1260000 of 11 March 2026 (deposit notice of 23 April 2026, quoting the notice), state that the conversion regime is confirmed only up to 31 May 2026 and unknown afterwards, note the PC 126 labelling inconsistency, and correct the first limitation ('No later PC 200 agreement amending or replacing this one is archived').",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61dff09d5458e92c04c4cc40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d9ba5fd49171cf5ff623a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d6f8ff3ad211ec3796e0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64686182cd6716db9ddb2a78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0507730ed4c77ccfa2a5e094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3854d7ea672d350a6910895c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1f767dc75af3c58496caa06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-845a8fb1a69341c036f22bff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4c54b3a3cb88a0e8dc9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b83f6befd6cd97856f167943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75c6aa91a65011fea1d540a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf7e2253d245d8c2bc7b3ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Agreement 198967/CO/1260000 of 11 March 2026 amending 134425 (text and any binding royal decree)"
+      ],
+      "attestation": {
+        "propositionSha256": "6b6f3c7291310fecc465e5fa908f5055e5b5e289c0643c0ac922bd9cb635d05c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 200 covers the white-collar staff of Belgian construction companies whose workers fall under PC 124, and the agreement is generally binding by royal decree of 31 January 2017.",
+        "blind": true
+      },
+      "notes": "Art. 5 conversion (deadlines, union-delegation agreement or prior information, cost ceiling, sector fallback) matches the deposited text and the annex of the binding royal decree of 31 January 2017. Only defect: the listed 2026 amendment of 134425 is not recorded."
+    },
+    {
+      "propositionId": "lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14",
+      "inputSha256": "77569ad8dbaaf9fcf6dd518a312afdac06c25e62cc5e57dbcfe89f637189f62a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23, passage p-0f3684be46b33186f3665cc8) lists an agreement concluded 11 March 2026, registered 31 March 2026 under 198967/CO/1260000, whose subject is 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)' and which records 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026 for an indefinite period. 134425 is this PC 200 agreement (W: 134425/CO/200), although the notice prints it under the PC 126 heading with a PC 126 suffix. The record presents the 2016 regime as current without an end and its limitation says no later amending agreement is archived; it does not mention this listed amendment, whose text and any binding royal decree are not archived. The sibling record lk-d1a0d09a already records it as an unresolved DEPENDS_ON reference and confirms its regime only up to 31 May 2026. As the reference record for the instrument's status, it is the record a company would use to learn whether the 2016 text is still the applicable version; it now implies it is unamended.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry citing the deposit notice of 23 April 2026 (amending agreement 198967 of 11 March 2026, valid from 1 June 2026, labelled PC 126 although it names 134425) and an unresolved DEPENDS_ON reference; say the content from 1 June 2026 is unknown; correct the first limitation and the 'suggested download' line to name 198967.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61dff09d5458e92c04c4cc40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d9ba5fd49171cf5ff623a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d6f8ff3ad211ec3796e0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4c54b3a3cb88a0e8dc9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2aed4c3521dce96553481cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32ad89676890064fc8ccc54f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b82f31d64aed4f1a6736dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Agreement 198967/CO/1260000 of 11 March 2026 amending 134425",
+        "PC 218 agreement 95416 of 16 July 2009 and PC 200 continuity agreement 126638 of 1 April 2015"
+      ],
+      "attestation": {
+        "propositionSha256": "77569ad8dbaaf9fcf6dd518a312afdac06c25e62cc5e57dbcfe89f637189f62a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 200 covers the white-collar staff of Belgian construction companies whose workers fall under PC 124, and the agreement is generally binding by royal decree of 31 January 2017.",
+        "blind": true
+      },
+      "notes": "Entry into force, indefinite duration, three months' notice, repeal of the 2009 PC 218 agreement 95416 as taken over by 126638, and the binding royal decree are correctly evidenced."
+    },
+    {
+      "propositionId": "lk-2e2aca63-c412-4f4c-877f-2a95b418d83a",
+      "inputSha256": "5216f45fb38cebc2f93c3ab76d6865f6cdad9cce5bca31eae14117db53b8de3a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The archived Gazette deposit notice of 23 April 2026 (cao-deposit-notice-2026-04-23, passage p-0f3684be46b33186f3665cc8) lists an agreement concluded 11 March 2026, registered 31 March 2026 under 198967/CO/1260000, whose subject is 'Wijziging van de cao van 9 juni 2016 betreffende de ecocheques (bedienden)' and which records 'wijziging van overeenkomst nummer 134425 van 09/06/2016', valid from 1 June 2026 for an indefinite period. 134425 is this PC 200 agreement (W: 134425/CO/200), although the notice prints it under the PC 126 heading with a PC 126 suffix. The record presents the 2016 regime as current without an end and its limitation says no later amending agreement is archived; it does not mention this listed amendment, whose text and any binding royal decree are not archived. The sibling record lk-d1a0d09a already records it as an unresolved DEPENDS_ON reference and confirms its regime only up to 31 May 2026. The amounts and bands are payable each June; the June 2026 payment already falls on or after the 1 June 2026 start of the amendment, whose content (for example amounts, bands or reference period) is unknown, so a company could pay on superseded figures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry and an unresolved DEPENDS_ON reference for agreement 198967/CO/1260000 (deposit notice of 23 April 2026), state that the amounts are confirmed only up to 31 May 2026, and correct the first limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The action reads as an unconditional grant to every white-collar employee; art. 5 makes the sector scheme suppletive where the company validly converted the eco-cheques into an equivalent benefit. This is only in a limitation, while lk-d1a0d09a records it as an exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception cross-referencing lk-138d7efb (conversion by 31 October, new companies 31 May).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61dff09d5458e92c04c4cc40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d9ba5fd49171cf5ff623a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d6f8ff3ad211ec3796e0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd94f6f2dc338b837f2e146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1d6dc9cc09e54f2bacac9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e263e55a2519bdad64f3be83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dea0e6a6d4941626e1be0638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022e99ed5217fc9688fa2c07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b08698e057cea7fe9878f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281206f842be34051628e8b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e4e7fdc6b2df345499ae8ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1bd2ac50f3fc48ad24eaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4c54b3a3cb88a0e8dc9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e46ade0d107e8abacc4158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3925d694dc62d42db447b1f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb8cda3e69b10ece17808184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea36083d719d412f6eac336",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Agreement 198967/CO/1260000 of 11 March 2026 amending 134425"],
+      "attestation": {
+        "propositionSha256": "5216f45fb38cebc2f93c3ab76d6865f6cdad9cce5bca31eae14117db53b8de3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 200 covers the white-collar staff of Belgian construction companies whose workers fall under PC 124, and the agreement is generally binding by royal decree of 31 January 2017.",
+        "blind": true
+      },
+      "notes": "Amounts (EUR 250; bands 4/5, 3/5, 1/2, below 1/2: 250/200/150/100), EUR 10 maximum face value and 24-month validity match art. 3-4 of the deposited text and the Gazette annex."
+    },
+    {
+      "propositionId": "lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628",
+      "inputSha256": "05041d5a8e282eef3ac3f8a3cc693ff73824eeb4426e18d0cf90453b9fc0b4f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61dff09d5458e92c04c4cc40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d9ba5fd49171cf5ff623a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d6f8ff3ad211ec3796e0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e4e7fdc6b2df345499ae8ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1bd2ac50f3fc48ad24eaa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a363df5dfce767d5242671f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64686182cd6716db9ddb2a78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0507730ed4c77ccfa2a5e094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845a8fb1a69341c036f22bff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4c54b3a3cb88a0e8dc9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb8cda3e69b10ece17808184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea36083d719d412f6eac336",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1891d6dd4350b7414084933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b83f6befd6cd97856f167943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75c6aa91a65011fea1d540a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf7e2253d245d8c2bc7b3ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3854d7ea672d350a6910895c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f791bce7fb324729afd8a34a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e15751fef073fc5c2c63917",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9826725a4a6b2df2609045f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3684be46b33186f3665cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d89aac6f7201353e472b3605",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Agreement 198967/CO/1260000 of 11 March 2026 amending 134425"],
+      "attestation": {
+        "propositionSha256": "05041d5a8e282eef3ac3f8a3cc693ff73824eeb4426e18d0cf90453b9fc0b4f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 200 covers the white-collar staff of Belgian construction companies whose workers fall under PC 124, and the agreement is generally binding by royal decree of 31 January 2017.",
+        "blind": true
+      },
+      "notes": "June payment, June-May reference period, pro rata, leaving information and art. 6 duty match art. 4-6; the art. 5 conversion exception and the 198967 amendment (unresolved, regime confirmed to 31 May 2026, PC 126 labelling noted) are correctly recorded."
+    },
+    {
+      "propositionId": "lk-54f4d192-62c0-4e64-9e57-b16bf1cc398d",
+      "inputSha256": "c98bf7a0628c376c091bf163665ef1c454a591cc24d3775cc96c9da2174750a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dbeeccc366e8105ad62bd799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcda818e32453c9e47a0337b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274c48da6ef45e965dbe5ca2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f6431fda817dfa762fada02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68087afc8acc2afad3375c31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49f96a4d3bc4a5c7ae7bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf31c8e4c8f19395d371818a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0eed47835a9820336a29c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ffebb205ff354839ca9fb14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69103485dc3fd0d0561c6ead",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34cfb4f97879760eb786843b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a87a5d84363d482e519634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8956a41b11cc4411f71386e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26fa975ca53660cf656ea7ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c82bdbe12633f90fe22bfc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2fba0b44943d9d6875a157b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92660ca9d1390e4355ac2640",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 200 agreements of 8 December 2022 (177842) and 14 September 2023 (182603) and the pension rules article 4.27 then in force (archived but not read by the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "c98bf7a0628c376c091bf163665ef1c454a591cc24d3775cc96c9da2174750a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to white-collar staff in construction business activity under PC 200 of employers whose workers fall under PC 124.",
+        "blind": true
+      },
+      "notes": "Code-14 reference salary x 1.0368 from 1 January 2024 matches art. 2 of 186314 and its Gazette annex; historical status (replaced by 192922 from 1 January 2026, code 15 by 195635) is supported by art. 12 and art. 11 of the 2025 Gazette annex."
+    },
+    {
+      "propositionId": "lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89",
+      "inputSha256": "d47c355e53c56720d9b47401e594fbdecdd1830d68b3b8a965ab4dc365eab479",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states '2.23% of the reference salary' and 'reference salary = gross ... x 1.0368' together, which reads as applying the 1.0368 factor twice. Art. 11 § 2 of 192922 ends 'De vermenigvuldiging met de factor 1,0368 krijgt uitvoering door de bovenstaande percentages overeenkomstig te verhogen'; the quantities entry quotes this, but the title does not, and the text itself leaves open whether 2.23% applies to the declared gross or to gross x 1.0368 (2.23 is about 2.15 x 1.0368).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "In the title and action, say that the 1.0368 factor is implemented by raising the percentages (art. 11 § 2, last sentence) and record the base to which RSZ applies 2.23% as not settled by the text.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "Art. 3 of the pension rules annexed to 192922 in the Gazette of 2 October 2025 says the increase of the Dotatie in art. 6.4 is 'van 1,10 pct. naar 1,65 pct.' from 1 January 2026, while art. 6.4 itself and art. 11 § 4 of the agreement set 1.80 pct. The record gives 1.80% without noting this internal inconsistency.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e20"],
+          "proposedCorrection": "Add a limitation recording that art. 3 of the annexed pension rules says 1.65% while art. 6.4 and art. 11 § 4 say 1.80%; the operative provisions say 1.80%.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16d61760480ab78232eb2d10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c98c6803c77f1ee4bf27f3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29d75c374689b84e997fab85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b08dfbd335b036a065fe454",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366a1694db94c97fb1b8748e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a2c70040adb821ce24129c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6c4f25e168c46852076071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af80d2df0f31afdf17895d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35915c67895f55555d7a2b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02453ef9d839eced1f9d39e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e46c43c7b632a676560af09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa208103d8c486fc8f3b4d54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6bb0c60b2fadfdcd2489558",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0d2f64432b495c0dfbd91f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7803a5beb92e6770f9abadff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17a532824c3ecaee7cbd8350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14b29893114de825791bf1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20e05e9cb495fc4d3db1dc71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba0f2e6063c52bce540eb86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9741516433e976c13896263",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef21cba3e604c6fff2f2dad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e2f8d09255341a390ff601f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-442eec56a905a90168046243",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fecacf755ae153bc67d6f950",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2fba0b44943d9d6875a157b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92660ca9d1390e4355ac2640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52d95bf356eb0e5a354abf4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c6e9e9b9ffd2d3e2eb77446",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1a5f77a0e869f3d63ac406c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6789bf04c4eb374275870312",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e144dbb45576abdbb13e0588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e56a54fd3ebd06863cbe1fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c36516ca13e7520d9f8a9d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eae6eee0c290259a98aedabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3df1f5fab22c1387e0182833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20deb30ba712eb6ca2d55e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e4410fa8efecd357e316d32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Binding royal decree of agreement 202739/CO/200 of 8 October 2026 (not yet issued per the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "d47c355e53c56720d9b47401e594fbdecdd1830d68b3b8a965ab4dc365eab479",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to white-collar staff in construction business activity under PC 200 of employers whose workers fall under PC 124.",
+        "blind": true
+      },
+      "notes": "2.23% split (2.105/0.085/0.04), RSZ collection, codes 1, 3, 4, 14 and 15 from 195635, in-force dates and binding decrees match the deposited texts and Gazette annexes; 2027 replacement by 202739 is noted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

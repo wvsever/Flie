@@ -1,0 +1,521 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8a375678d619e494393b61f8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e9482a4cebb02d6742c9b876bf66853d383f0bb8",
+  "startedAt": "2026-12-11T18:14:58Z",
+  "completedAt": "2026-12-11T18:17:13Z",
+  "assigned": [
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+    "lk-3642b7cf-be2f-4b7a-af7c-c09294afad29",
+    "lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3",
+    "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+    "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+    "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "1e9559006004578d1488af123788a9804419cb6762a407a3c93e6582d7f5db21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The 9.12% rate (9% + 0.12%) is evidenced only from the FPS posting sheet (guidance), although the deposited agreement 117345 art. 2 (p-1fb56fdf832ee502b54b5b18, same source as e9/e10) states the same global contribution of 9,12%, of which 9% for fidelity stamps and 0,12% for management costs. The claim is correct, but the binding text is available and should carry the rate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add an evidence item quoting art. 2 of pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps (p-1fb56fdf832ee502b54b5b18), e.g. 'een globale bijdrage van 9,12 % verschuldigd,', and cite it in action and quantities.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d49c0ced609616351d8ab96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e55bd029939f86d6572bca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09ce2ace8ac3091c69eb5092",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current OPOC/PDOK or Fund collection instructions and any PC 124 agreement changing the 9.12% rate after 2019 (not archived or not searched)"
+      ],
+      "attestation": {
+        "propositionSha256": "1e9559006004578d1488af123788a9804419cb6762a407a3c93e6582d7f5db21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies under joint committee 124 and temporary work agencies supplying manual workers to them are directly within the agreement's scope (art. 1 § 1 of the 2013 agreement).",
+        "blind": true
+      },
+      "notes": "Rate, base (100% of DmfA gross pay), DmfA-only scope and student exclusion all match the deposited agreement arts. 1 § 1, 2 and 4 § 1. Student pay being in the DmfA is an unexplained aside in the negative scenario but does not change the rule."
+    },
+    {
+      "propositionId": "lk-3642b7cf-be2f-4b7a-af7c-c09294afad29",
+      "inputSha256": "15dbe94e80dae448771dda3dc1f029b6da3f22a1eefbd6e9831b23dadc8659ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-898952e792fb026a51b9d2c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e73b13cfd96eeeb6f8c4bba6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57200b9ccafdb4d5dc6ab68c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4ddcc05045f1f43fe4ef40f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6db89496f98da9b83db858d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current OPOC/PDOK payment instructions under art. 24 of the agreement (not archived); later amendments of arts. 7-9 not searched"
+      ],
+      "attestation": {
+        "propositionSha256": "15dbe94e80dae448771dda3dc1f029b6da3f22a1eefbd6e9831b23dadc8659ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies under joint committee 124 and temporary work agencies supplying manual workers to them are directly within the agreement's scope (art. 1 § 1 of the 2013 agreement).",
+        "blind": true
+      },
+      "notes": "Arts. 7, 8 and 9 read in the deposited agreement; deadline, crediting-date rule, 10% surcharge and interest from expiry of the art. 7 period are correct. Art. 9 effect on surcharge rightly left unknown. Exclusions match art. 1 § 1 and art. 1 § 2-3 as replaced from 1 January 2019. In-force date 1 September 2013 confirmed by art. 24 (p-47f50c9971774ba4fd72f2c4)."
+    },
+    {
+      "propositionId": "lk-74da4b98-c2e0-42f4-a352-b772b7a9e9b3",
+      "inputSha256": "2ea717645e4e73e623c4334a7ede0c6117d6a6df3fed1f50fce96771e1abc701",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The same art. 4 § 2 rule (register before works start, special declaration by the last day of the month after each quarter, with the 2019 foreign-employer exclusions) is already recorded from the deposited agreement in lk-125c40eb-b386-405a-9584-104d13e65065. This record does not name it, so the corpus holds two unlinked records of one rule; the companion lk-3642b7cf names both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22"],
+          "proposedCorrection": "Add a limitation naming lk-125c40eb-b386-405a-9584-104d13e65065 as the deposited-agreement record of the same art. 4 § 2 rule (or consider a MERGE in a later pass), so readers do not treat the two as distinct duties.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9028d8bb747903c5ec59c85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d49c0ced609616351d8ab96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ce2ace8ac3091c69eb5092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68b84edbd3256fabbaeca251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7274968af4976245b559960",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current OPOC/PDOK registration and special-declaration instructions (not archived); later amendments after the sheet of 13/10/2026 not searched"
+      ],
+      "attestation": {
+        "propositionSha256": "2ea717645e4e73e623c4334a7ede0c6117d6a6df3fed1f50fce96771e1abc701",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies under joint committee 124 and temporary work agencies supplying manual workers to them are directly within the agreement's scope (art. 1 § 1 of the 2013 agreement).",
+        "blind": true
+      },
+      "notes": "Art. 4 § 2 checked against the deposited agreement (p-68b84edbd3256fabbaeca251); matches the sheet. Inferences about the exclusions reaching art. 4 § 2 and the unknown link between the Limosa registration and art. 4 § 2 registration are correctly marked as such. Art. 5 (ex officio assessment) is context only."
+    },
+    {
+      "propositionId": "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+      "inputSha256": "3d8a3c2dbf5b1a96aa8af8c37db104b0aecfb51431fdff692bcf206236b6a9ea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor ('the employer, towards its own employees who work at a workplace where cleaning and/or maintenance activities ... are carried out') and the negative scenario suggest that any employer whose employees are present at such a workplace is concerned. Under art. 23, 1° and 2° the chapter covers employers who, as contractor or subcontractor, perform cleaning and/or maintenance activities, and the employees carrying out assignments for them. The limitations already state that a construction company is concerned only where it performs or engages such activities, so the operative reading is preserved; the actor text should not be broader.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: 'An employer that, as contractor or subcontractor, performs cleaning and/or maintenance activities within art. 22, 2° (art. 23, 2°), towards its employees carrying out those assignments.' Negative scenario: a construction employer whose employees only do other work at a building where another firm does cleaning is not concerned.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree fixing the commencement date of Title 4 Chapter 1 under art. 48 (not read in this review; recorded in lk-7a3e90a5)",
+        "Royal decree of 15 May 2024 on compatibility (cited in limitations, not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "3d8a3c2dbf5b1a96aa8af8c37db104b0aecfb51431fdff692bcf206236b6a9ea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it performs or engages cleaning and/or maintenance activities as defined in art. 22, 2° (which covers such activities that are also immovable works subject to the art. 30bis § 7 declaration, regardless of joint committee).",
+        "blind": true
+      },
+      "notes": "Art. 37 first paragraph quoted exactly; sanction line art. 137/3, 2° confirmed in social-penal-code-2010 p-f4757ca2ab640871041b1e6b (in force 1 January 2024). Split from lk-5e43ecbb is atomic and justified."
+    },
+    {
+      "propositionId": "lk-bf9ea381-4e35-4068-b5ff-8f87c17ef1ef",
+      "inputSha256": "30b0b4c5fb9c1599346b1c4e428030f4f3ec949b14e1392253fff39c29ac3992",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 15 May 2024 on compatibility and the art. 48 commencement decree (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "30b0b4c5fb9c1599346b1c4e428030f4f3ec949b14e1392253fff39c29ac3992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it performs or engages cleaning and/or maintenance activities as defined in art. 22, 2° (which covers such activities that are also immovable works subject to the art. 30bis § 7 declaration, regardless of joint committee).",
+        "blind": true
+      },
+      "notes": "Art. 37 second to fourth paragraphs quoted exactly; contractor/subcontractor defined in art. 22, 5°-6°; sanction art. 137/3, 1° confirmed. The non-split of the fourth paragraph is explained (same duty bearer class and sanction line) and acceptable."
+    },
+    {
+      "propositionId": "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61",
+      "inputSha256": "1d0121e34b346b91168da3e858cee8d7957c9fff3a4149fdfe2adb5efdfcd25d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree under art. 19, third paragraph, 2° of the Act of 24 July 1987 allocating duties between user and agency, if any (not searched)"
+      ],
+      "attestation": {
+        "propositionSha256": "1d0121e34b346b91168da3e858cee8d7957c9fff3a4149fdfe2adb5efdfcd25d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only where it performs or engages cleaning and/or maintenance activities as defined in art. 22, 2° (which covers such activities that are also immovable works subject to the art. 30bis § 7 declaration, regardless of joint committee).",
+        "blind": true
+      },
+      "notes": "Art. 39 quoted exactly; art. 19 of the 1987 Act read in its current version. Unknowns (scope beyond agency work, enumeration of transferred duties, sanction for the user) are correctly left open."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.6,
+      "detail": "run once by the orchestrator at e9482a4cebb02d6742c9b876bf66853d383f0bb8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at e9482a4cebb02d6742c9b876bf66853d383f0bb8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

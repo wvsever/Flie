@@ -1,0 +1,326 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3475fd981033dda5cb598e60",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r67-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4e5bb6770920b525e4bd940b98219684cad30217",
+  "startedAt": "2026-12-11T06:44:12Z",
+  "completedAt": "2026-12-11T06:47:28Z",
+  "assigned": [
+    "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c",
+    "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+    "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+    "lk-e29db205-87ed-497b-b1dc-45c80714fc41"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c",
+      "inputSha256": "a967ebc297eaa7bce33c4cb75eb5f5bb712694142db784ab55348c3a62795043",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a967ebc297eaa7bce33c4cb75eb5f5bb712694142db784ab55348c3a62795043",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19, para. 2, 14deg of the RSZ royal decree applies to every Belgian private-sector employer, including construction employers giving occasion gifts.",
+        "blind": true
+      },
+      "notes": "14deg a)-d) read in the consolidated text (updates to 17 July 2026): forms per occasion (in kind not listed for b and c), caps 40+40/child, 120, 40 per service year with total 120-1000, 245, and the 'if not exceeding' wording all match; footnote 9 (KB 3 July 2018, in force 1 January 2017) is the only amount marker; no later footnote touches 14deg except the expired 2020-2021 validity extensions. Reading that an over-cap gift is not excluded by 14deg is literal and bounded (other grounds left open)."
+    },
+    {
+      "propositionId": "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+      "inputSha256": "3a036ffa039d0a9dfe8afcb8f7aab9d16b0b2912e150f5f85ecb96b62ac13061",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 1bis excludes 'de leerovereenkomst, bedoeld in artikel 3, 6deg'. In the consolidated art. 3 of the same decree, points 6deg and 7deg read '[1 ...]1', repealed by KB 2017-10-15/01 (in force 1 October 2017, art. 3 footnote 1). The condition repeats the exclusion without saying that its referent no longer has content, so a reader may look for a current art. 3, 6deg category that does not exist.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add to the condition or limitations: art. 3, 6deg (and 7deg) of the decree is repealed with effect from 1 October 2017 (KB 15 October 2017); the exclusion of the employment contract remains the operative exclusion; what the repeal means for the 6deg reference is not stated in the texts read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 28, third paragraph, makes contributions due for lesson days and for the working days 'bedoeld bij artikel 24, 1deg, a, b, en c' only (normal work, paid days without work with contributions, compensatory rest other than construction rest). The title and action say 'art. 24 working days' / 'working days' generally, which would also take in art. 24, 1deg, d) (manual workers' legal holiday days).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say 'working days of art. 24, 1deg, a), b) and c) (not d), legal holiday days)' in title and action.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba18720a9350ae81bfd22f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6185e1d8e3c6196925cadc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4eb89013d129337cb6b404b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5f6c1d291586724676f374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d841aa0e232cf1ca917ff7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d55a6c89da9a5d2e403de7b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c424468e1643dea8a25f1f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ccd63258b6fef933823e7d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 29 June 2014 (KB 2014-06-29/21), art. 3 transitional provision referred to by the 'Zie ook art. 3' notes of art. 1bis and art. 4: not archived; the proposition already marks it unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "3a036ffa039d0a9dfe8afcb8f7aab9d16b0b2912e150f5f85ecb96b62ac13061",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers in PC 124 take apprentices in alternating training, for whom art. 1bis, art. 4 and art. 28 of the RSZ royal decree set the contribution base.",
+        "blind": true
+      },
+      "notes": "Art. 28, art. 4 (as replaced 1 July 2015), art. 1bis (six cumulative conditions) and art. 20, para. 2 (EUR 0.55+1.09+0.84+0.74 = 3.22) match the consolidated text; the post-18 question and the yearly ICT amounts are correctly left unknown. Art. 24 and art. 3 read in the archived HTML for the two MINOR points; no blocking issue."
+    },
+    {
+      "propositionId": "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+      "inputSha256": "887d354d7122d7b84fa463f9fa0f2fe33a179e64b3cc02592e1552e42ba07ca9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "The first sentence of art. 19, para. 1 also carries marker [21 , a)]21 (KB 2022-02-14/05, in force 1 January 2022, footnote 21), which narrowed the reference to art. 2, third paragraph, 1deg, a) of the Wage Protection Act. The timing says the sentence is 'as inserted by royal decree of 10 July 1973'. No effect on the 8% rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Optionally add: reference amended by royal decree of 14 February 2022 from 1 January 2022 (footnote 21)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56327097837bd227fe17f9d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "887d354d7122d7b84fa463f9fa0f2fe33a179e64b3cc02592e1552e42ba07ca9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction manual workers' holiday pay is paid by the holiday fund, so the 8% flat part of art. 19, para. 1 applies to their employers' declarations.",
+        "blind": true
+      },
+      "notes": "Art. 19, para. 1, first and second sub-paragraphs and art. 21, third paragraph match; both still in force in the consolidated text. The 'manual workers' gloss of the actor checked against art. 12 of the archived coordinated annual-holiday laws of 1971 (holiday pay of manual workers paid by the National Holiday Office or a special fund)."
+    },
+    {
+      "propositionId": "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+      "inputSha256": "9cbb327c4b71e1474a1d2eb62f01ffd2e9d4ffe19438728e7dcaf158bcb20643",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ec5903e267bdeccab0c18c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72248895191518327206ee67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c2bea17a663b6ab564b6d45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11574d2149afa86f0c4430f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-698cba040adab6341618b842",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Statutory solidarity contribution on student work (not in the RSZ royal decree): not checked; the proposition states it was not analysed."
+      ],
+      "attestation": {
+        "propositionSha256": "9cbb327c4b71e1474a1d2eb62f01ffd2e9d4ffe19438728e7dcaf158bcb20643",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies use agency workers, subcontracted carriers and students, the categories art. 3, 3deg, 5deg and 8deg and art. 17bis address.",
+        "blind": true
+      },
+      "notes": "Art. 3, 3deg, 4deg, 5deg, 8deg and art. 17bis, paras 1 and 3 (650 hours and 651st hour, W 10 April 2025 in force 1 January 2025; para. 4 repealed) match the consolidated text, including the two conditions (non-compulsory attendance periods, declaration under art. 7 of the royal decree of 5 November 2002). Para. 2 (190-hour combination) bounded in limitations. Bundles four art. 3 points in one definition record; acceptable as a scope list."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19,
+      "detail": "exit 0; 6240 propositions; warnings only (version-status), none for the four reviewed IDs"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings, 0 cycles; register 0 errors"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

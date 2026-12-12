@@ -2,307 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-6283b473ef81df8ee640ca91`
+Batch identity: `rb-b47b7bd6451f1507f16aca45`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Product, chemical, machinery, installation and vehicle technical rules.
 
-## rq-6ca6929ba81381375db802169372103a
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 74
+## rq-b8ee2dd3a2574c4bf4c53ade4a654a48
 
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-e06454b2817eac68cfeb0098`
-- `p-3c044df6e351d35822876485`
-- `p-302abb4d06bcc8dec805bcdb`
-- `p-54c9965b4e5eba1f9cab4357`
-- `p-336636e59f34e06a81bd70fb`
-- `p-9aae4f05c975da64a3ababae`
-- `p-97b5293abc807c3dd8a8244e`
-- `p-df66a304e90db87afc9331eb`
-- `p-a6f333b6d5a295aede5c6b93`
-- `p-aad72cfa8b713060a6e87f34`
-- `p-838808ee3a1e26bcc339ddd9`
-- `p-feb0b4fe99dda3c5304ece40`
-- `p-964db5561c71169a69872ddb`
-- `p-7987fa05ebb170a321546691`
-- `p-cda94ed8cc17b145acca30c0`
-- `p-ac311301f4413b832835a50b`
-- `p-b6e0c53a53dc6e1962cbe653`
-- `p-6836572d2118fa3d0f855c61`
-- `p-c4383cd0c4b441d6f5508c13`
-- `p-7c3620e814030243874d6cb0`
-
-## rq-884305b8af5e17d9a38100536debd6e2
-
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 83
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 85
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-422bb4a1f28522d159d2f218`
-- `p-989327fb2fa5c3b8ab51892d`
-- `p-6f4da73e4e9e328ddd82809a`
-- `p-9d5c22ab08cd809bea559575`
-- `p-6f89c7c879d2970d34f68587`
-- `p-38c640662446d5b412a90f4f`
-- `p-d312b8e4a2e6c7aede9d17b0`
-- `p-539417594f9b9976f0663d35`
-- `p-d3e9d187f4fe9f12b982c23f`
-- `p-d848e9865fbf4c9309b4a79f`
-- `p-3cf89769603c277b1bd35c02`
-- `p-af2ffb1492966adf600f7e48`
-- `p-6dd0ed1755841fbb6d577db9`
-- `p-cb34f369abe2181b2550ddc8`
-- `p-83e95be79ec0c9387d2e61b0`
-- `p-83184dc8a22410ede159c57c`
-- `p-2369efb7809b24f9e13f8272`
-- `p-48cba893fd8067329f22d10a`
-- `p-e7b8b83268b348299b00fc73`
-- `p-ebf05bf190da24a55a419256`
+- `p-1816577b928eab00f6ac81d9`
+- `p-59d02f5c58d49c7993e035be`
+- `p-806fe707067a45fb31795f2c`
+- `p-7f1fdb0d4a6f751a06f1cb99`
+- `p-75a3f4bc588da3234b7e6c6a`
+- `p-624edd42c44bc3b775c43c49`
+- `p-9c686e9a6b984c969304f421`
+- `p-d6d3b3be31953955da21368b`
+- `p-d04d91d8808934b12bd29cfa`
+- `p-d874da681303cde91d0a9d8e`
+- `p-b3ee2912d5d68268dce3fd17`
+- `p-d204a94c2f4d32a1f2ce2307`
+- `p-f3d12d1b33e147e3f543a6b3`
+- `p-64570cf5ab5956581df05758`
+- `p-ac7feb27e6762af4317e2a0c`
+- `p-7c6cb0abc119ab88e45b99a3`
+- `p-cfe07ccdd6b975bcc349ed7a`
+- `p-f4c5407d32ddafa00870512a`
+- `p-da5a4c07f00c435f5d2c0334`
+- `p-e263682d016b3d9ace98ac1e`
 
-## rq-c632cd92ddd9f788309ae599d47df159
+## rq-238005515fd8c0ded1554192bf98b643
 
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 74
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-4c0ffd9ac9cac7db63969b79`
-- `p-2c861474d9290a2f7a5375cd`
-- `p-7228a840aa3f916c358b2b7d`
-- `p-dd0942b976170db65acb0575`
-- `p-dd776bd8f8060a00f4997a8f`
-- `p-a646e117c230c24b4722616c`
-- `p-2a560143bf43555647038c8d`
-- `p-2d2e6bafdc5a16a09e618388`
-- `p-bb8f15d82d6a48452eaa81f9`
-- `p-8f95299a6a2bee7ea8577885`
-- `p-36aedfe2d2bcef561675bb72`
-- `p-d90a4d83b1c6b06f887065bf`
-- `p-3b4911348a32565eae2183b1`
-- `p-322d0657d65d87fc164da4c4`
-- `p-0df19ed8abd2ffbe9d21c3db`
-- `p-b89d855b27b49a5735ebca26`
-- `p-92102b05b0ed28bb8699272e`
-- `p-31e1e87f874a87062d8c73f1`
-- `p-6d0fa06a5640d838bc2d5154`
-- `p-a76c5d0e4ac829680b48758e`
-
-## rq-5cecb7dc46214da0d8ae73218c62ea8f
-
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 102
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 81
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-2bd16607be077c3894c3ff43`
-- `p-079f4aebef8af35debf45b23`
-- `p-1b083c916b5cd393e3921488`
-- `p-759d5a56c810e7dcc73062eb`
-- `p-39866046d2f6386ee5d853fa`
-- `p-6a729705bfe76e2ecb49509a`
-- `p-36bc148f07be4693e06c333b`
-- `p-7ff9fd9b365c27ed0267700e`
-- `p-fb42c1c7e3b318a155811d2a`
-- `p-566601fb28cf5c80c065d15e`
-- `p-29f3ba7d25904ab2200c7ed5`
-- `p-8b7e5cc399db6ad32923b076`
-- `p-fb64164462ce7159ac1bd921`
-- `p-2fa3bb93b40205c5efd80248`
-- `p-be43692a844a78ed5c8857f7`
-- `p-ae948ffee8f1c691812d4db3`
-- `p-fc7c4267cfa80505696cdc6b`
-- `p-9ce7dea49a937c288acde498`
-- `p-d1c79566be22b6fba5d8c4cc`
-- `p-985268ba0234c04ce00368cb`
+- `p-cc526bdfee477884357bb90b`
+- `p-083bd33c6e7ab95c93f70333`
+- `p-e8889304e085d2e16b5fb462`
+- `p-74b15c6fc5a1b03507b00797`
+- `p-268be3823694fffaee69d6b6`
+- `p-282834732a80984f7c834016`
+- `p-7511503b1e0c990e5da393ca`
+- `p-9a34ac2235e37163a3153143`
+- `p-91ea9db560bbcedf26b46baf`
+- `p-9110f8bb0f4fc8c9ffdc6a47`
+- `p-9ea08f2c8b0d631e04bc04b3`
+- `p-f6fa3050c0e556c6f0d5c551`
+- `p-8792fe130563a637596c33c6`
+- `p-e6092c8da4645215618c4bda`
+- `p-d5daa9c3562c1a361e2360a0`
+- `p-8b858419422fae724eb64371`
+- `p-875b789539402d3b2014d616`
+- `p-a7e457fe549494d9ea44bdf9`
+- `p-211f62a138293a6cd8d5f470`
+- `p-ce384c26c9a6a3fa29904a9b`
 
-## rq-0b9f3d1f3b3cf0eaf23b33dadde77bd9
+## rq-1a56082f5ca95e7dd3a383d674b08f57
 
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 66
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-bda81b2d5a6dd83f5471cd77`
-- `p-8736d9b17fbf58456d0184ca`
-- `p-8cdaef8ccb5c1d5ad51fdd1f`
-- `p-0f5cec665ebee9cbcbdfdf48`
-- `p-9f7e0d4ced2051f64f24f6de`
-- `p-4fd35269e0093dd3519d5b38`
-- `p-48e907027a317f0696aef9c8`
-- `p-852b0f8ee95293bf2c5baa82`
-- `p-4fa8296bc4289434e93ec674`
-- `p-28eca4355d36fdb566537bc6`
-- `p-9b7916ebd08d79918f6b9e9b`
-- `p-185ddd7cd1dd06eb1cec907b`
-- `p-e11f53549ec9b9ce1cb92273`
-- `p-f50b0ec2814c7374d840fcb8`
-- `p-ec2313c8a352447e6893b7aa`
-- `p-1cdda33c48c1d7d4f8c5bfa7`
-- `p-c1f67e6e546da88d467c4515`
-- `p-7b7657f58d30b8af41b79782`
-- `p-f9658cafdd143cf5e89904f4`
-- `p-c1d4dda6e0b4903c43a4bfeb`
-
-## rq-a9306894b449ea59d20226dbd5a43611
-
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 65
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 72
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-431979ff645873865a7e22c8`
-- `p-f92ee16ab0879bd1fd5a92d5`
-- `p-9e5050be72cc7353c96fd1f8`
-- `p-343c2bbb2d45e37d1d58a813`
-- `p-289fb5440012ec93942c9a33`
-- `p-229206a1b1ae3648d5549fcd`
-- `p-cbb4b3facb047013c1a9277f`
-- `p-777cf0440c8c9d8a012ce448`
-- `p-4346b7aec019684d85437ec1`
-- `p-bb94d636e095e01ddee93470`
-- `p-c5be4438c8ae53ab5056e1ac`
-- `p-4531e2278d3aeb14be585458`
-- `p-04d4444141ab0f51886bece4`
-- `p-e7d0247fa5f86b93bd869921`
-- `p-1f5e5836cf79d047d12d4c66`
-- `p-e3c2639d4a4130879e3c9e3b`
-- `p-98a8d1b080761326c9333ea4`
-- `p-efd6249c616265f0d50e81ae`
-- `p-57088547b6ed9ec76bfb7093`
-- `p-fff0fab6bff5f3be1e1a4176`
+- `p-e29f1eff1f183da9811274c9`
+- `p-50a10f5c15238ac9d604d45e`
+- `p-49f45b8f56659b5001d3f6c2`
+- `p-5859571f6fbec457eeb9d15a`
+- `p-b2b212e09fd27838ac0ef165`
+- `p-406476d776ffdeb2006bb333`
+- `p-cf03575998eebf9779dd00fe`
+- `p-e1c6c5194653fa5a169620c1`
+- `p-46647c388abfe13aa8c17acf`
+- `p-f2304d09aacada3e54ccff4b`
+- `p-b04bab342612d6abb030e598`
+- `p-f425f2015677a1608e152f34`
+- `p-cc592bd6bf8bb63591e55ac9`
+- `p-6704dd9ad0c69bc2cb460c2a`
+- `p-f9fcd57a6056215b6747740d`
+- `p-c72ec1aa49e15f8ebf7f23ac`
+- `p-254734bdfdb2f88c6e785627`
+- `p-df879c722b174a9415227acd`
+- `p-c9df29f6664449a30a4d2828`
+- `p-ce3d7984d60f58f52b89b665`
 
-## rq-f500ca4d6f00da349e55f609b52f06f3
+## rq-4c7fed2b90d6481d0170a22e29330998
 
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 80
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-f4d20628c9f82ecc32152b19`
-- `p-84bc8caf1d640b33a026633b`
-- `p-53740e50e6d5f400c1b8ba8c`
-- `p-e8af41a682931e713875c4a8`
-- `p-aa5fcbf4ca7d575d785a812e`
-- `p-01087f72a6df946cbdbb2ee0`
-- `p-013ec2d31c20051a37cb8d8e`
-- `p-f666d755bef11fc46ecfb1a3`
-- `p-81d922628c5587a77188b302`
-- `p-fadcfc0843115de78ac9d0b3`
-- `p-a99032d1c32b137ee8fde0f5`
-- `p-c1a61996e1baddf28553a1cc`
-- `p-9ad1894ace753d4db3383866`
-- `p-3d0a90c28cc572b769427f66`
-- `p-c895715495e4b8ff850208b8`
-- `p-d0c2a3b612fb7d669ccda176`
-- `p-d5559157a2fb241276133a67`
-- `p-2cdb402ac7ea9a9bd2effe84`
-- `p-ca1e36369381b5e9542a6073`
-- `p-70a7c2883db824da5fe372d0`
-
-## rq-ce9e3a67c5975d383a8f1cad7d6d44ce
-
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 53
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 54
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-bfb10e609c7bec6a00f8726d`
-- `p-eb5d2e5f4c0a186e324cdcd1`
-- `p-039d20221016ab310e012726`
-- `p-8af39cf486b1e1f43dc5a61e`
-- `p-61b7a827323ac31bcdb9c772`
-- `p-edfd20e5c7d6577501be80c6`
-- `p-0e8891575f7164296894df8c`
-- `p-0e294ba87c0a7afe1e151424`
-- `p-a276cff5d979207c1f5cdb0e`
-- `p-f656f309c0aaecc2dfa5f83f`
-- `p-4d494526629ad8662e655a46`
-- `p-4a37de92b727e025c1aa3c36`
-- `p-db569fcae724b658d119eb3f`
-- `p-db3037d8818d7116f487c3b9`
-- `p-3f7c5c204952ed04ad45b896`
-- `p-fb8f492f7b126289042a62eb`
-- `p-8585d408bf7806a75cf93f7d`
-- `p-d7c9fd54bfc97741972555f3`
-- `p-ba6f332e39632e819994db70`
-- `p-3c80125c29b538d3544430ea`
+- `p-463739e3ab14e1099657468c`
+- `p-fe7f36b4693fc863038ff47b`
+- `p-78c72421bed10e6705fef80f`
+- `p-a4ed22f2f363f9ee4db1ba26`
+- `p-c58d7e1095662217f1a3af81`
+- `p-4fc807976f5ce76f9e9666d2`
+- `p-c0c64a2d8c3b4ad8048a9dad`
+- `p-f080670754f50b3c62242643`
+- `p-cd6131e7edb362152ceb53eb`
+- `p-d366e4e19a79b7a8b15e96c6`
+- `p-81a75fa3c04660f8e9019bf1`
+- `p-7b00320768b79f32f43296f4`
+- `p-75c85cd9a0a9d8b91c40a93d`
+- `p-1cfbe92466c11a87fe9e3e6f`
+- `p-379d5a7a1e2fac00e438811f`
+- `p-f8950954fb09c990f09cca61`
+- `p-d089cf9bb1ca905cf50741cc`
+- `p-b2420898a6b268f628d7085b`
+- `p-37e95b3dd154ec28767fda11`
+- `p-e5af306cf06dac0c8264cb7b`
 
-## rq-284ad3ec7fc5f379e2a0deb872730ee7
+## rq-d98105bdca990db02dfbffa17fea2afd
 
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 71
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-b2e530c9d153ad2b6757c460`
-- `p-b404208df8de570b4b9f480b`
-- `p-7a2b6cc76ddf7f4e2baa62a3`
-- `p-71c8f8f2342a311b92b3d3dc`
-- `p-4b7f4158c11bb371be4cf466`
-- `p-bead16c1386730d543cd3460`
-- `p-2fe6699fc526839f43a82c93`
-- `p-5f7c8479ebda3307e588056e`
-- `p-fccb92744f224e8d944a788f`
-- `p-cdaff62920c40771ccfdeac0`
-- `p-2acbef8dbf731bd573653f39`
-- `p-e1f0a5dc2bd7f2b4f08fbe8a`
-- `p-683d0ae5ce138bbc9da28a23`
-- `p-efae77062333ce04e12993bc`
-- `p-301cb2c51f163f063ab7e3a0`
-- `p-29021c7fdc10864d5ed6628a`
-- `p-4f3db66a007b550490eaef1c`
-- `p-26d9d2cc594c2e320ae72650`
-- `p-03388463604cd8ecfe2de081`
-- `p-df34881c32d1f6773cd368d7`
-
-## rq-2ce7d8e1d6b11b2f94f5b4357f7d506c
-
-- Source: [walloon-planning-code-codt-2016](../generated/sources/walloon-planning-code-codt-2016.md)
-- Archived SHA-256: `be3df1ef9b64951ad9def80529e8eb08e4fd4567a39bdbfbfb5e229e3ed479e7`
-- Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 64
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 37
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-da72579bfec25089631d0679`
-- `p-3ec118438f04478fef8740f5`
-- `p-65beba0a3c9cb1e3ce14919c`
-- `p-8dc88783acbc82f39234a602`
-- `p-0a1ca4f8b2da0a4fbdeca845`
-- `p-2cd45714a8c398e7f86bad84`
-- `p-221151cb466253d208c7cf71`
-- `p-8032bc27a21baa6c90849f03`
-- `p-eff524dee6c81284afc3b591`
-- `p-df6f860fb9e80ee9b7ae3474`
-- `p-898b9b236610939bdbb16120`
-- `p-0dccc8a299f813f7822ed5d9`
-- `p-be4320b4e004855866c553ab`
-- `p-998d5b0d2bc2f1cb2ca63bd0`
-- `p-206e6e4d7636a7aeabb3e7b9`
-- `p-b8929d4c94eb43c9fe497b1c`
-- `p-10b6b8c8dcd314bb68bd3a94`
-- `p-c4f28e3d0d9d6cf0d9146f79`
-- `p-bdefeb03188690f7ca68ebbd`
-- `p-4538e3e5c2b0101ad70e5f96`
+- `p-8555a3e8af07a7bed98fd70c`
+- `p-71d0d09a5a6d78b4f917fb7c`
+- `p-8f896ff2747910ec5fd8b2c4`
+- `p-c4551f6cbb787562962fcb88`
+- `p-ebc71e84b8af76e887d18e1e`
+- `p-07ef5486dd0851020d6221bc`
+- `p-0aec8a33dc4eb11f7d8c9eb6`
+- `p-b37deb0d1ec39b7bf58fa839`
+- `p-2348f91ee0e6510fa549e977`
+- `p-f56db998414c138ef44e2406`
+- `p-b389b4463f5b1f6538599123`
+- `p-563f50ca07a05d40d91e437a`
+- `p-f453d49bd45cf57dba703718`
+- `p-48f78f9ed681ba1b3289e366`
+- `p-4fcb991d560790d6bbe305c5`
+- `p-b9d6fd72699e99bf8fe20ae1`
+- `p-beac1271111497d888436c84`
+- `p-19b9876dcef2681b4a8e5d9c`
+- `p-76cd19859437f8b6e4d577f1`
+- `p-dbc795e6119471efdd0b1761`
+
+## rq-1f038811ce29c51e473a3872eeef23a5
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 45
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-21de0abe1efdc2cc4f950db0`
+- `p-dd5d844960cb400706928c97`
+- `p-6f39a1317d2d5d99174ea8fe`
+- `p-4fe6b23e48d2eac5590de70c`
+- `p-c76a4fdc6ac0cc6d3624abae`
+- `p-5a63ada5825b60a0f08c6eb5`
+- `p-2fa1d33aa3350d4721f2be9f`
+- `p-9dc3e1839133cb8519fa1184`
+- `p-c6db0df825006792f742c76c`
+- `p-a8b1dbeebfe951dd7a297475`
+- `p-5a933a5fe6108666319be872`
+- `p-db6eae60d50513dc2f1212df`
+- `p-1c5f95b778710be153e64ff7`
+- `p-be1984eed84de3a3123f2acb`
+- `p-2d00f66b93fd751df71e2bde`
+- `p-bdc5d3afc5994b1dee3c3027`
+- `p-1914860df38ed9bc01e30fad`
+- `p-121a67ff35afcc61b7ca1ed7`
+- `p-922fe087ee6fe60d3a7e04f8`
+- `p-553fe7ca1edb8d8301cc47d1`
+
+## rq-832824547aa121ee41325d10134d1dfe
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 56
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-65d24094382fb1afc258db22`
+- `p-e9e7af954b3d618bb6e51def`
+- `p-2637c2eaa36faef533bded2b`
+- `p-6ce5f1743d473ad6a744d714`
+- `p-54d1cf35b08d0ceb015b3c38`
+- `p-823c22ced464b55444faf2d7`
+- `p-51577ba4e18267b0e9581f14`
+- `p-677d3c3b432bb5649a95b3ef`
+- `p-270c9e1fcc2d7e46c4bf45d2`
+- `p-685e25edfcdf2269c89bc376`
+- `p-a109394669d9be3d2e601457`
+- `p-7cc12e88b3f1153321da1633`
+- `p-45d57b3db62a766f18ffd985`
+- `p-addeaa5efe62d9df945c7610`
+- `p-03816a78681fc4875cbd8a5e`
+- `p-5d2c1bfc8d1e732d9fbc14c3`
+- `p-9399d1cf8565389677af5a2e`
+- `p-57be223b5166260b79f216e7`
+- `p-20e879cb2bdd3957589c485c`
+- `p-45075d12646c2cfea19f2272`
+
+## rq-5ec95347e9c345cddc9348af18e19fba
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 72
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-6e7231821870a5ace0a237a4`
+- `p-ebd7565f4022c0ba85ca8e79`
+- `p-ffa8d27dce86fcdb2b568f56`
+- `p-9605323788e8762547072301`
+- `p-ea92ae20755bc8bbabcca813`
+- `p-d7f14d5f61b123e799d6b5c2`
+- `p-f571a4ade5f0208acc9616f2`
+- `p-9e21aa3a49bca4dc8d44ee79`
+- `p-b1c9423288a90dc46d767c5d`
+- `p-c8e468a641b695e30fd0341a`
+- `p-ce84f8cb0dadf2bc75d7d279`
+- `p-0d2de13a44cda2074fe4c286`
+- `p-6f481d6eab2cc8dc16823e63`
+- `p-baeaee9c5053cd1be376b75b`
+- `p-10f80bc258648d48a8d5e021`
+- `p-dcb9f7c6d91d2b13c6b59131`
+- `p-91dbabd52559426be5df9662`
+- `p-3792f980bc043c17a951c951`
+- `p-f145f6963b36743a1f445972`
+- `p-ec6d368c6805792b0f4ec43e`
+
+## rq-d74468c4f6929a7008ab5ea66e83d4ad
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 50
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-f0512fa1c20c57e5a1303ef4`
+- `p-693539e8201e677eaca78abf`
+- `p-5bf38e24aebb49d468d44b25`
+- `p-8c2fbdd6ecc18817cb8194cd`
+- `p-4568edc5ed3b89c631e14ea6`
+- `p-879796046d5b3a9cfb2a8e81`
+- `p-ef8d4cb86b929622f0316c08`
+- `p-42aeca970d0803bddde01116`
+- `p-1128b2f6df4fb22799c16c3c`
+- `p-26341fe5cfda63eb510f1779`
+- `p-1382c7da233fc9c02a12d68f`
+- `p-c07d77cd0292f4a5bfe860c5`
+- `p-77dc01131546f5a24a179f3f`
+- `p-0a68a29705e27daf19f82d4f`
+- `p-2edb0faf173b16c765c92004`
+- `p-78ec5ffdd0272b6d9cc7dfd6`
+- `p-47ed5fb7170070d8900deffb`
+- `p-c4f18cece7b6be8f2de0e154`
+- `p-6d000bd3d35194b39cb82f86`
+- `p-9f1bf7117b3961212288cfb0`
+
+## rq-6b9a4cd37d1c0fdd8585f1902d688bc9
+
+- Source: [electrical-installations-book-1-v05-2024](../generated/sources/electrical-installations-book-1-v05-2024.md)
+- Archived SHA-256: `72933ca9557b40a2883dfdd3e4ce82cd95b5883025815ccc64dee2222184983f`
+- Authority: SECONDARY; extraction: EXTRACTED_WITH_GAPS
+- Passages: 20; candidate signals: 70
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b760a9716f9801f681c290cd`
+- `p-529440a1c268b5b5b6171dc7`
+- `p-d2082157844882eda768cf82`
+- `p-375b1f6ad94973a699715d0c`
+- `p-606680f0d924f8b505e676e4`
+- `p-fb021b879430063ed3786efc`
+- `p-a25969b161a2d5e9d83d67ff`
+- `p-5e39a314dfcb4ab53ed2d214`
+- `p-57c341c75c8b4a2151bc589e`
+- `p-66dc338e973aac74c1b746c4`
+- `p-354c703a74b0550040a4662a`
+- `p-1c84b1b604728c2126cb398a`
+- `p-30d053e2e43de5fa2ed564da`
+- `p-320301ae84f946870dc39a58`
+- `p-82a496e2b0e6bd8c7e74f621`
+- `p-2cb1441bd458dcb3f6c9a9a3`
+- `p-c65b7e5b8751c36c7b264a08`
+- `p-7e72d46dc9ad925381ac212e`
+- `p-555f3cbf6d79bae2bb1297b3`
+- `p-c355787264433169061de37d`

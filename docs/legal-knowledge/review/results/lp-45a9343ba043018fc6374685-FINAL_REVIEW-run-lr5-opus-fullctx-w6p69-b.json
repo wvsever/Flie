@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-45a9343ba043018fc6374685",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p69-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:50:30Z",
+  "completedAt": "2026-12-12T00:53:55Z",
+  "assigned": [
+    "lk-1dfab1b2-2825-4be3-87a1-200acc7966b2",
+    "lk-ca3582d9-7def-4827-9915-ddbf7c47c311",
+    "lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053",
+    "lk-06568953-81fa-433e-a50f-d0e96f0af424",
+    "lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea",
+    "lk-9e349a65-99d0-41e5-aa4e-ef642d292c5b",
+    "lk-84cae946-c9b8-42c1-9ded-911c2b0151e8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1dfab1b2-2825-4be3-87a1-200acc7966b2",
+      "inputSha256": "72cccbd66400d8e4ab74903063ed6f93fa59d671e24dc979a82d670d5d877552",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9d1f1c72098520b1cefc4554",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "72cccbd66400d8e4ab74903063ed6f93fa59d671e24dc979a82d670d5d877552",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15/1 RD no. 38 applies to principals and (sub)contractors paying for works within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, which covers immovable construction work done by Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Guidance claim verified against the consolidated royal-decree-38-1967 art. 15/1, § 1, 5°, last indent (PDF p. 13): the exclusion needs a 30bis/30ter debt AND an art. 55 Recovery Code debt ('en'), matching the INASTI coordination rule; the record states its guidance status and the law cross-check. No missed scope, derogation or amendment found (2026 amendment touched only §§ 4-6)."
+    },
+    {
+      "propositionId": "lk-ca3582d9-7def-4827-9915-ddbf7c47c311",
+      "inputSha256": "c49aaa1b38e5c87fb333a2f752d19694b2eece547ed67ec4c6e69d7a1564d1a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action and quantities state flat rates (35% RSZ/funds, 15% tax, 15% RSVZ). The binding texts cap the RSZ and tax parts at the debt: social-security-act-1969-fr art. 30bis, § 4, third paragraph ('les retenues et versements visés au présent paragraphe sont limités au montant des dettes de l'entrepreneur ou sous-traitant au moment du paiement') and recovery-code-art-55 § 3 ('worden in voorkomend geval beperkt tot het bedrag van de schulden'). The RSVZ 15% has no such cap, as the record's Council of State line notes. So the percentages are maxima for the RSZ and tax parts, and the combined amount can be below 35% or 50%. This is only implicit in a limitation line, and it does not change the 50% ceiling.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to quantities: 'The RSZ (art. 30bis, § 4) and tax (Recovery Code art. 55, § 3) withholdings are limited to the contractor's debt at the time of payment; the RSVZ 15% (art. 15/1, § 6) is not so limited.' Cite social-security-act-1969-fr p-07a31f6a647d23be01194a45 and recovery-code-art-55 p-0092b24d6492a5a0f04cfbbd.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c49aaa1b38e5c87fb333a2f752d19694b2eece547ed67ec4c6e69d7a1564d1a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15/1 RD no. 38 applies to principals and (sub)contractors paying for works within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, which covers immovable construction work done by Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes verified (INASTI page, Embuild news). The record labels the 50% cap as guidance and correctly derives it from the statutory rates plus the art. 15/1, § 1, 5° last-indent exclusion; the payment-account conflict with RD 17 July 2024 art. 53bis/2 is kept open. One MINOR finding: the debt-amount limit on the RSZ and tax parts."
+    },
+    {
+      "propositionId": "lk-00e1de7f-38af-4bc4-ac94-4a86dfe96053",
+      "inputSha256": "c3c743f0b6cc1981ddf7fbb3494681134b28de901c9e290ee5693d275649cdb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c3c743f0b6cc1981ddf7fbb3494681134b28de901c9e290ee5693d275649cdb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15/1 RD no. 38 applies to principals and (sub)contractors paying for works within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, which covers immovable construction work done by Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "The definitions in art. 65 of the Programme Act 2023 match the consolidated RD no. 38 art. 15/1, § 1 (Justel, 9 June 2026), which the 30 May 2026 Act left unchanged. The cleaning/30bis scope and the § 7 private-principal exclusion are covered in the limitations. The title's 'construction-sector meanings' is slightly loose, because 30bis works include some cleaning, but the limitations correct this."
+    },
+    {
+      "propositionId": "lk-06568953-81fa-433e-a50f-d0e96f0af424",
+      "inputSha256": "17a209d949b86500783803ec4cf118967e64f3ea763fecf2499b07901eda10ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "17a209d949b86500783803ec4cf118967e64f3ea763fecf2499b07901eda10ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15/1 RD no. 38 applies to principals and (sub)contractors paying for works within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, which covers immovable construction work done by Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Debt categories, the four exclusions (with the cumulative 'en'), the indexed EUR 558.55 and the King's power up to EUR 5,000 all match the enacted and consolidated art. 15/1, § 1, 5°. The 2026 index arithmetic (EUR 2,647) is sound. Guidance-only exclusions (contested debts, phased fines) are kept as contradictions, not law."
+    },
+    {
+      "propositionId": "lk-bbe539e2-79d7-4141-9d1b-56bc772d16ea",
+      "inputSha256": "c84e100b07bd63d42383d8459fa694481227a041b7b82a2918b8026d3c042101",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-094699b71f8780533071e873",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4ef53d2a8c759701a341dd7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c84e100b07bd63d42383d8459fa694481227a041b7b82a2918b8026d3c042101",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15/1 RD no. 38 applies to principals and (sub)contractors paying for works within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, which covers immovable construction work done by Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Checked against the consolidated RD no. 38 arts. 17bis (§§ 1quinquies, 2, 2/1) and 17ter (PDF pp. 17-19): fine of the § 6 amount capped at indexed EUR 2,232.14, 40% mitigation floor, double on repetition, 12-month notice, competent fund. The 2026 amendment (art. 143) only adds notice to the jointly liable person and is recorded. Possible suspension (uitstel) and the labour-court appeal are not listed; they are not material."
+    },
+    {
+      "propositionId": "lk-9e349a65-99d0-41e5-aa4e-ef642d292c5b",
+      "inputSha256": "232dcac37b8988d6358f48e2567702692f295b0ef91b2dcd7b914a10a7ad2a05",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5769e094b53bee7945bbdfe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "232dcac37b8988d6358f48e2567702692f295b0ef91b2dcd7b914a10a7ad2a05",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15/1 RD no. 38 applies to principals and (sub)contractors paying for works within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, which covers immovable construction work done by Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Confirmed in programme-act-2026-05-30-justel: Title 8 ch. 1 is arts. 142-144 and has no entry-into-force article (art. 141 closes Title 7). The 11 June 2026 date (Justel marker, ten days after publication on 1 June) and the amended §§ 4-6 wording match the consolidated RD no. 38. The archived erratum of 19 June 2026 does not touch art. 142."
+    },
+    {
+      "propositionId": "lk-84cae946-c9b8-42c1-9ded-911c2b0151e8",
+      "inputSha256": "7f4313b0fd0ff9c31c31cb3023fa5f3a1693598922752c9f1f4955e19a062f84",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title and action state the art. 68 exclusion for any candidate or tenderer in any public contract. The same Act's art. 92 (public-procurement-act-2016 p-a87745043ee071a5a07da9ba) says: 'De overheidsopdrachten waarvan de geraamde waarde lager is dan 30.000 euro zijn uitsluitend onderworpen aan: 1° de bepalingen van titel 1, met uitzondering van de artikelen 12 tot 12/8 en 14; 2° de bepalingen inzake het personeel en materieel toepassingsgebied bedoeld in hoofdstuk 1 van titel 2; 3° artikel 165, § 2.' Art. 68 is in title 2 but outside chapter 1 (arts. 17 ff., scope), so it does not apply to low-value contracts below EUR 30,000. The decree confirms this (RD 18 April 2017 art. 4, § 3: only arts. 6, 7 and 124 apply). Small public jobs, often awarded on an accepted invoice, are a large share of public work for small construction firms. The record and its 'office reminder before a tender' use suggest a debt check and possible exclusion there too. Neither the limitations nor a graph edge mention this; the art. 92 rule is held separately in lk-c10cd665-85bb-40c7-8577-7a3355503ccb.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a scope condition: 'Applies to public contracts in the classic sectors with an estimated value of EUR 30,000 or more; contracts below EUR 30,000 are subject only to title 1, title 2 chapter 1 and art. 165, § 2 (art. 92), so art. 68 does not apply to them.' Cite p-a87745043ee071a5a07da9ba, link lk-c10cd665-85bb-40c7-8577-7a3355503ccb, and narrow the title accordingly. Optionally note that in the special sectors art. 124, § 2 applies arts. 67 and 68 where the entity is a contracting authority.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd92ecc085d585d5e7f887f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7f4313b0fd0ff9c31c31cb3023fa5f3a1693598922752c9f1f4955e19a062f84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company bidding for public works contracts is a candidate or tenderer under art. 68; applicability is limited by art. 92 to contracts of EUR 30,000 or more.",
+        "blind": true
+      },
+      "notes": "All quotes match art. 68 (Justel, updated to 16 February 2026); the modality, exceptions, five working days and the one-time regularisation are correct, and no amendment of art. 68 was found in the archive. MAJOR: the low-value scope exclusion in art. 92 of the same Act is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

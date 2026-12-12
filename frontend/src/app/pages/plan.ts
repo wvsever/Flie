@@ -715,7 +715,7 @@ interface Plan {
                       id="plan-date"
                       type="date"
                       required
-                      [value]="date()"
+                      [value]="dateField()"
                       (input)="setDate($any($event.target).value)"
                     />
                   </div>
@@ -847,6 +847,12 @@ export class PlanPage implements OnInit {
   protected readonly workerId = signal('');
   protected readonly siteId = signal('');
   protected readonly date = signal(localToday(this.company.timeZone()));
+  /**
+   * What the date field shows, set only when the page picks a day. Typing updates `date` alone:
+   * writing the typed value back into the field restarts the browser's part-by-part entry, which
+   * turned a typed 01/01/2027 into 10/12/0027.
+   */
+  protected readonly dateField = signal(this.date());
   protected readonly startsAt = signal('07:00');
   protected readonly endsAt = signal('15:30');
   protected readonly reason = signal('');
@@ -1003,6 +1009,7 @@ export class PlanPage implements OnInit {
   protected prefill(workerId: string, day: string): void {
     this.kind.set('shift');
     this.workerId.set(workerId);
+    this.dateField.set(day);
     this.setDate(day);
     // Focusing the field also scrolls it into view.
     document.getElementById('plan-site')?.focus();

@@ -2,281 +2,300 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-ca0d4d7bd9ca741fd97719e2`
+Batch identity: `rb-78539b0ca5eb8a7c3891df9a`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Employment, working time, leave, temporary unemployment, PC 124 payroll and mobility, posting and Limosa.
 
-## rq-991f60d8b125e062a53353f317d16441
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [brussels-public-road-code-2024](../generated/sources/brussels-public-road-code-2024.md)
-- Archived SHA-256: `064b1486f8276b9c28c36acf7506c2e92a9d2a9c41c314427044d1eb02e8afc7`
+## rq-37f4fc1975cc0eb91edd608a214a0a99
+
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 4
+- Passages: 20; candidate signals: 337
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c6188d3a919beb78120e861f`
+- `p-501f6f94cffb775041375ac3`
+- `p-d5d10dc1943349e050a59f59`
+- `p-a4dfa44f56f86b86f3286c38`
+- `p-ff7762ca32d394a60b5dcf63`
+- `p-5f8d11db03fe10bf623e6570`
+- `p-9c9f2f0ff874eeb04df0e3a7`
+- `p-dcc8c9cfe8c25000c5db0156`
+- `p-66cb729ccd4ee4c88d1b11b7`
+- `p-dd8aafeb934758e0a268898f`
+- `p-c81ee145ec0299fde3a8cd41`
+- `p-896075a20022fdddc81b963d`
+- `p-9d4cc19247c8e9bb16af8822`
+- `p-6278d069ee6dc6b14da6fe11`
+- `p-2d87d723667c4cb3ed4f4906`
+- `p-37ccef82db22c86b16df62ac`
+- `p-d8cd34c9d5d4877f4207bc63`
+- `p-44faf1e9410006f5b021f06d`
+- `p-09073563713e41f1113ce950`
+- `p-795c7d86d1bd995129e150bb`
+- `p-c091b778353df4861c785c80`
 
-## rq-1c6195f8b122ea02dce7060a62f50371
+## rq-8f17b8c569a255f60fc2b2326ca795e0
 
-- Source: [brussels-public-road-works-ordinance-2018](../generated/sources/brussels-public-road-works-ordinance-2018.md)
-- Archived SHA-256: `4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 55
+- Passages: 20; candidate signals: 224
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-5536443cc032bfd98ac11b9f`
-- `p-1526e6e76a12658c3029cfe5`
-- `p-68c4fcdeffde31011fdca0bd`
-- `p-93ba9a7ed521b6787d66602e`
-- `p-2a1cc26bd938ac274ea7d785`
-- `p-e9423cc979e7764a70512e64`
-- `p-5d5b3b573057993c249797f3`
-- `p-82060a439406e3c6c59b6545`
-- `p-59b681e32a6dfee04542af2d`
-- `p-6c314d520526575a0be3c680`
-- `p-c656b1a54948f8229e12f55e`
-- `p-b04b668289b8272dbd48882d`
-- `p-e7df684d26c080f1ea5a4403`
-- `p-7c0d18ad0b65e06580a93b12`
-- `p-dfab9609212e5c370f79b053`
-- `p-f407cb04cdc1c49b360fa9ba`
-- `p-45418a3b3e498e09103c43d1`
-- `p-9b1aa4fab69be9604e47aadd`
-- `p-2897ee24f58827f6787dc8d7`
-- `p-8fd5a53dde6b0c7988329b3a`
+- `p-54a7c7031e0632d9a94024d3`
+- `p-73df3713619ef354e1a36938`
+- `p-942c282d94827f2a223fb786`
+- `p-9d5cee8bc4956e08ffae49ad`
+- `p-88b90f2f5689cc6d2c018766`
+- `p-c7806dc2c2ce4e8daa6f9909`
+- `p-9d91d213d99ae2c6d64ed6fe`
+- `p-305e02c08e7859900753da55`
+- `p-03dbadce8be447883e897db5`
+- `p-a6693f2deeef8759c1b2279f`
+- `p-cc1579940108b1871925fa79`
+- `p-385c5f33b12d191bf8266be9`
+- `p-338b1c5e102fd08ea4b1ea9c`
+- `p-d017be4350202e079ff8c4a5`
+- `p-812e7d89a3f267fa8b08755e`
+- `p-d5d20e298a9c061b50dbb221`
+- `p-56835b26021ef09b65d21632`
+- `p-1b00bece6a34409f06a6a7d1`
+- `p-52acb0967615e552f09e021f`
+- `p-d00edb8bd4e63380446ae349`
 
-## rq-63b31a94de63e19fe431b633903c5270
+## rq-8a4855137021105c1f12119266009556
 
-- Source: [brussels-public-road-works-ordinance-2018](../generated/sources/brussels-public-road-works-ordinance-2018.md)
-- Archived SHA-256: `4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 60
+- Passages: 20; candidate signals: 283
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ca90905b49478bc865cbf3dd`
-- `p-cb399f8e40104e8f40a3f27e`
-- `p-baa8870c1067fda7d15ad612`
-- `p-d99694be97a88db8ce34816c`
-- `p-1cee7f96081afcf038f3187d`
-- `p-9cfa586425a28e3be644e667`
-- `p-e5c928854f6467cff483cde3`
-- `p-af4f3c2973f443fad94c2528`
-- `p-94b97f2d540930087f62017f`
-- `p-f2a90b4dc1681f077459cdb6`
-- `p-731f741450df289ed4ed7933`
-- `p-7b81b97bd97f2c24d1ca2139`
-- `p-c207ab6320f1e3fb76981340`
-- `p-844eb326da04961da6ee8123`
-- `p-4e72f7354ff8b3edf0f098b9`
-- `p-9c7ea8d64fbe4baa0db53cc9`
-- `p-07b5cb1361b4a5b469b7ede9`
-- `p-f143aab933fc0c9944e5eb43`
-- `p-37448996c33a756b842bd569`
-- `p-462c06bc4713b48df00691f1`
+- `p-8956037bb18e58c5f779a955`
+- `p-2cb5c9747735fbdec860868a`
+- `p-c08ef417cdacb678dd435521`
+- `p-b5fc924849afe5c0ba4c51d9`
+- `p-3f30eb720bc39861e9750cfa`
+- `p-9c653f2acd442238a999b57b`
+- `p-cde84b35fac8104cde00dce9`
+- `p-e0c7742d5f1e33e6e69d1cee`
+- `p-480532a61a2b56377e543854`
+- `p-57d750262b08125b02454a5c`
+- `p-63fb3c9180434a58bb34a693`
+- `p-b2886c8257ce3606f0c9efa9`
+- `p-0bb15142a4c18ebf3438090d`
+- `p-dca915c06dc0802f673f6f67`
+- `p-964e66803d028ab82894a551`
+- `p-6c847ab8c17b8634df309740`
+- `p-6ea3f1f180c58906c8c1b9e6`
+- `p-4119770423d9dea987d8737e`
+- `p-52a91765ccd37ac7ec2641ff`
+- `p-5ab5e847249b6339b1561214`
 
-## rq-6e29f8cfcf913dd1bfc09cc4bafa059f
+## rq-8d05abf8ee7a4bed7ca57548ffd43381
 
-- Source: [brussels-public-road-works-ordinance-2018](../generated/sources/brussels-public-road-works-ordinance-2018.md)
-- Archived SHA-256: `4b17bfff58bafe90fae21557f6819fd5c35f926657ce0ee7cbc8289edfc486eb`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 13; candidate signals: 61
+- Passages: 20; candidate signals: 219
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-d1a1697d7a5b6db1171db5f4`
-- `p-9e243e3dca1ab894e52a1958`
-- `p-8be26a7d9c7834dd4f82524e`
-- `p-3aca0917a507635db2869203`
-- `p-a1eff7e515c121605ce7e85b`
-- `p-96d3175ceddcc2a727518b63`
-- `p-a0a770dad99dbe6ea0b1fd62`
-- `p-7ae44d83f23de9e416a052e8`
-- `p-f0e640d8bea41d7ef94d883a`
-- `p-b2983cd1e722c5b58c0f14ae`
-- `p-00febc4a32d4d822fb089790`
-- `p-be35dc6e58c9bff0139560b9`
-- `p-a64afa9c239fc1b844294f6b`
+- `p-6b4a41ba21b9a70943997d0c`
+- `p-dfe99ae272362cd1fd1cc00f`
+- `p-8184c2ddd18216cfefab53bc`
+- `p-fc415f581ee367fa4c49736e`
+- `p-ab19d4f8f68cd34fa51536af`
+- `p-dc944813f9cdf6350fc4ea75`
+- `p-0b9ae8025705010d443c2273`
+- `p-03f9c371ff57b0670446cdde`
+- `p-fa5594792b199fce636e992f`
+- `p-57d9ed6000c604059b6d5265`
+- `p-6cd4076fd47c97fcff5be809`
+- `p-b5bba7cf68e41e6eaae4606b`
+- `p-ce5004dbd297379633fddff3`
+- `p-bd2e734a7284efb13d301fad`
+- `p-f8d4ce6ee672b4b3a2dad628`
+- `p-621f55b582a6f2e8990c3b2e`
+- `p-b8281d47220411e251dfea47`
+- `p-b4dfec57fb3c5c213d79549f`
+- `p-654955dfe10af3439cd8e01c`
+- `p-4b1acde086f991402459f6ef`
 
-## rq-825773e4b91479128bb20055b723eb58
+## rq-eff9f501739e61b854c2803154f18e31
 
-- Source: [brussels-renovation-premiums-annex-1-2023](../generated/sources/brussels-renovation-premiums-annex-1-2023.md)
-- Archived SHA-256: `d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 82
+- Passages: 20; candidate signals: 194
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-c5036fc1560bf2c38218ca08`
-- `p-dc13620225bffacd03318f2d`
-- `p-990e452ffc00dc7ff2836fe9`
-- `p-2ee44120a4d5844cf1a96396`
-- `p-946661fe5d5cbd585772a7be`
-- `p-6c0cca51bbfdb25f53d4fded`
-- `p-cf5f96fff9189dd4d4a43e50`
-- `p-a922974c586f09de055e4342`
-- `p-7506e2ca1dddf6f82a2c0747`
-- `p-88493b3446aa43c5357c89c0`
-- `p-da535ec8b0b8f65fbbb12d32`
-- `p-23409422a12fd852a693371a`
-- `p-2903f19fc80f7d717511f4af`
-- `p-41bcafc528ee8ec9c85d3058`
-- `p-958bff62177a9f88be9e63e8`
-- `p-e3af16afdc71b0ef60692f5e`
-- `p-8346b4385dcbca06668292f2`
-- `p-0ef29e75b7249122d10f4bf8`
-- `p-187fb8a6b053b0abd5a808ce`
-- `p-85718e111c31b562c446e26b`
+- `p-022027babebce3263ebc4ae9`
+- `p-30cc6df5da2c53eca88191ad`
+- `p-822949091f347c4443b8dc86`
+- `p-63946a8761b69b1cc3cc2b5f`
+- `p-775a8d45dbace6e2f4505741`
+- `p-068d0287c953ad99114285d2`
+- `p-1381f565014e5297a5a03583`
+- `p-f09acb3e8a6d4055235f8985`
+- `p-e37d2cc2907ebd3f76f44b9a`
+- `p-83bd8bbdc1fb0bc049cb314c`
+- `p-109c6f2ddc60aa1fff78577f`
+- `p-5275f092e2c3921705214cec`
+- `p-524336265b48542d6baec4d4`
+- `p-bec1f9ddf18975392e6634b1`
+- `p-3c41accdd93f3dc978f823e1`
+- `p-6d1e4d43aa0a0cc4aaea6d17`
+- `p-348d530b1e5cec0c70507a5f`
+- `p-13936dc5b8f7f9076220aa67`
+- `p-36afa19a534d14a310324d31`
+- `p-be552bc39fc02106b2ae0c26`
 
-## rq-4a9a3c40c1cd98a366e45037196c751f
+## rq-64411e84f16a445877bc873e1e99983f
 
-- Source: [brussels-renovation-premiums-annex-1-2023](../generated/sources/brussels-renovation-premiums-annex-1-2023.md)
-- Archived SHA-256: `d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9`
+- Source: [unemployment-royal-decree-1991](../generated/sources/unemployment-royal-decree-1991.md)
+- Archived SHA-256: `6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 62
+- Passages: 15; candidate signals: 173
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7b20c39612ecb6e6ad73851b`
-- `p-7bfa2004a2b2697a108159ea`
-- `p-04e756fb554d81d32748d6bc`
-- `p-96e5434a00b3d1261f590523`
-- `p-015edfa6c8ec13a0f134d4fd`
-- `p-41274f5e57922b6ef8746013`
-- `p-3ade919877535328fa5f1789`
-- `p-b7b610673ac6305d7fcf3ad2`
-- `p-b5bc0525339fb10adfedf596`
-- `p-58a32579b30c9311f494f3e2`
-- `p-cca9246ca7abb9a6d4ad9027`
-- `p-e738b22f633fcfe869845eee`
-- `p-3aa016133451fe4dcd325579`
-- `p-8f7172bb071adbab1980e403`
-- `p-4ae8cf986d00855e73f0c234`
-- `p-9aba4567525c040424db6eee`
-- `p-70a9dd68a379eedbf3aa7e79`
-- `p-28a4aec0721f50f6b447446a`
-- `p-f585be0d2a3d96d8fda7df01`
-- `p-369b188e941b3a6d33b7b8cf`
+- `p-ccb87acb000f039006285198`
+- `p-5ddfb0bae802ee62aa20c0df`
+- `p-1db433e1d628a54423a77cfb`
+- `p-3479c1f431cdeb98a49b569b`
+- `p-d4f03bffb042da6fa8bdb06c`
+- `p-ac1bd6676c0dcc3f207f5cd1`
+- `p-eb957f3f39247612c255415a`
+- `p-926f65e7c734d62667d025d3`
+- `p-d1aaf61c5b0653c3dab57b78`
+- `p-f8e8556da423ae8cf7f4b863`
+- `p-d940961cdf123f649e776179`
+- `p-27dc1cdf9908b5669b73c67f`
+- `p-a2aa3d30cdfc7b1baa64ff78`
+- `p-dbc2aee21feda53e08e853c0`
+- `p-d9cc82047bd9f601adcc3e79`
 
-## rq-21702729b368527d874bd046af641084
+## rq-4a514a41b530d811d3f9ce412ce8173b
 
-- Source: [brussels-renovation-premiums-annex-1-2023](../generated/sources/brussels-renovation-premiums-annex-1-2023.md)
-- Archived SHA-256: `d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9`
+- Source: [wage-protection-act-1965](../generated/sources/wage-protection-act-1965.md)
+- Archived SHA-256: `a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 72
+- Passages: 20; candidate signals: 125
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-856d42cc84437f0b6e0b3788`
-- `p-08e5289343bcddd4b551f012`
-- `p-64cf839ecd27032ad06d8fdb`
-- `p-3f0544d871d630eff77f4877`
-- `p-626c8829fffa69b63504e9f5`
-- `p-50e45115efd37bc9c9d73a08`
-- `p-8bb9c8013485f5fed420fde2`
-- `p-a02060f6610449df104dd87f`
-- `p-7fe4b7399022b519f84b3772`
-- `p-3d3de1973da55dbe8ef46c0c`
-- `p-d340b6ee1b3f678f62511064`
-- `p-edcc84158100cecd7c0a4caa`
-- `p-203e79462662cce95b0e2ff3`
-- `p-53e8258f0e4f53f64a9c830b`
-- `p-88a4e8dbcca0773cc62b87d5`
-- `p-a75e5efe7be08d2093ef94ad`
-- `p-5a8a983e700b0653994e80ed`
-- `p-e492f369e216e54e7fe9e017`
-- `p-7d9a862e6e07512031f176be`
-- `p-3a84d0cd80875e5c69df125a`
+- `p-3bcb2e46fb15c55c31980f3d`
+- `p-cd63b65f0760819b5cfcb918`
+- `p-8028c64d5405b5cfab566411`
+- `p-76b530951cd02bd6b9601b7e`
+- `p-d04329a96b6bf2b2952a2a03`
+- `p-90e60a778c8216a697caccd1`
+- `p-1c4839a7bdee55a6279a9b36`
+- `p-3df9d7196edbf56881f4aee1`
+- `p-f0545a5565edea762c1a26bf`
+- `p-d23edd388901c431da9d016f`
+- `p-75a485429338605511a09961`
+- `p-2b225a83c3dc96caba21ac85`
+- `p-9b60b0cb5a9bb563c4311a5a`
+- `p-cb9b98830cf8341554c19cd8`
+- `p-d56a96736010119e27eedce0`
+- `p-2a9b99c42e724bb6b549b3f7`
+- `p-babc0833fd791adb135df614`
+- `p-f78b273552aebf88e0222b80`
+- `p-15cabdc4401969fe1d11c126`
+- `p-eb6bb5351a200a37b10ff0f2`
 
-## rq-604e635a2f55e31f3bd6795e8d1e1df1
+## rq-59e05b1e3dc5ec1312d0a7346129545a
 
-- Source: [brussels-renovation-premiums-annex-1-2023](../generated/sources/brussels-renovation-premiums-annex-1-2023.md)
-- Archived SHA-256: `d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9`
+- Source: [wage-protection-act-1965](../generated/sources/wage-protection-act-1965.md)
+- Archived SHA-256: `a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 111
+- Passages: 20; candidate signals: 122
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0f6316f670f1dd42becf0452`
-- `p-769e82e43a34cfff3a12e804`
-- `p-5f9e13c494ead0f0a0c98339`
-- `p-d850b9a762ff23350c38ce54`
-- `p-eb3a40033af127a0d3422399`
-- `p-7000e9f77f70721946afdd0f`
-- `p-40afdb541fb22dab5b89c4a5`
-- `p-3e7165a6e3fa83decafc7a7d`
-- `p-dc4aef64d44c533eaf1f451a`
-- `p-6ae7c179399de3b7e1579511`
-- `p-151da6e122e4ae33cde40b7a`
-- `p-3559156076a983d4644461f4`
-- `p-35320229378f3f0ff164b779`
-- `p-589c1e2f7a68b15f3f830a91`
-- `p-ff6d1ae4e0316a211c4f2af9`
-- `p-52258341b8685169b1d304a7`
-- `p-2b04c6cd8ac912ef7e10fa05`
-- `p-a7e1b9ab2858e8cca74de76e`
-- `p-0cd9ef18132494bb5ce30b17`
-- `p-8fb921255db33e51060f1b74`
+- `p-2ec43794bc4c2929648b4bcb`
+- `p-2463e37a1f35e143bfa7c2ef`
+- `p-18ec40f5ac68970a4e5c5856`
+- `p-3f69170cd77c1eb8dee69627`
+- `p-83f398a454ce6fc766591b23`
+- `p-fa4067b01e59c94cc7e9b746`
+- `p-888f8acfb006f03cc2aff938`
+- `p-1251dd991f9396df77d8b6ff`
+- `p-b09b01a7dbd107609bf7238d`
+- `p-9dd0517f45301911b01584a9`
+- `p-22343d68d3e75b7ac8e3811e`
+- `p-31e7c9571f21f9d0ae9f951d`
+- `p-e34ea3dbf9bf6a18984deb67`
+- `p-0825a276545db2d160f51212`
+- `p-884bfd70ec0612316e6a6395`
+- `p-477ee77ee1ebe7f5952ea077`
+- `p-08cfdeda32c2e168b23f75e1`
+- `p-d547d9837a930b09b7cb8436`
+- `p-86e701ad5c57d198f3e831a4`
+- `p-941cdaff49f9648ee7c2d504`
 
-## rq-866f7f9de5fca432b5fe97b5cd12c152
+## rq-6fa0a4bbfaf6893f4bc182b0a5dc0a1b
 
-- Source: [brussels-renovation-premiums-annex-1-2023](../generated/sources/brussels-renovation-premiums-annex-1-2023.md)
-- Archived SHA-256: `d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9`
+- Source: [wage-protection-act-1965](../generated/sources/wage-protection-act-1965.md)
+- Archived SHA-256: `a8b2ff0e53b3a84c6d1f7c536689f0ce5ef64ab2616e57f68bb6e94cc2ce52a8`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 89
+- Passages: 16; candidate signals: 114
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-71523278f619bb04bc336839`
-- `p-8ab88a33f5b8020a533d7fbf`
-- `p-8186e857a4a49fbb4d59397d`
-- `p-6a98564b4425efffa2fd6cca`
-- `p-4caea1e8c2d6ca819258fc15`
-- `p-4b2080dedfb66979b18b8fbb`
-- `p-e260d82efb11fed116a25b07`
-- `p-935001879d9b709301fd4ca2`
-- `p-591d539fa96b1c34f95f991b`
-- `p-fdbb49ae2aa62ce35ea2d59e`
-- `p-9a4d336ab79c19c2d2ab9b4f`
-- `p-3a641ec74e54d91b18b37029`
-- `p-6f61a37b879d5c78a64c0204`
-- `p-c273652540e1d0279c31a3ec`
-- `p-a810c72fa54530dcde056f94`
-- `p-655c49a7d506284feb34c128`
-- `p-48dfe80a2650f475d88d3cae`
-- `p-074d6403e3f9cda44300bbb3`
-- `p-6b332ab8aebc6b10b53e1a1f`
-- `p-ce7cf8981d9e1783e5676dac`
+- `p-c52db8eeea98f7f32638b2e6`
+- `p-a5fba820a0b29a2be5a4385d`
+- `p-e628128c617d74346879ad0d`
+- `p-c302716a84d153a3d55b4b29`
+- `p-429d90def1eff0312735332b`
+- `p-a1ca2951e549d4573a3eef74`
+- `p-ad6a99e196695e2692ab37d4`
+- `p-76657260942f455ee2aa99c3`
+- `p-71ad8c03c400db214f5238df`
+- `p-e372d16a9321f75c2874ce2b`
+- `p-3c7653b30a5a60bb8d515d90`
+- `p-b529326b285dd021b230a4da`
+- `p-712d507d44e2c32ea78a1e09`
+- `p-d9e00b7aa8a31f8129089fe7`
+- `p-fb9c11f47c62cace6f69b970`
+- `p-f60d41fe83b190fc6ddd74eb`
 
-## rq-92dc388b3c82237db6dab2bce95117ff
+## rq-2a0589ff89ac2bfe5fef88f2045f4438
 
-- Source: [brussels-renovation-premiums-annex-1-2023](../generated/sources/brussels-renovation-premiums-annex-1-2023.md)
-- Archived SHA-256: `d4957402410658c54e46036b13272fecccf0e3e10407b6f148ac1b6d825fa4b9`
+- Source: [work-rules-act-1965](../generated/sources/work-rules-act-1965.md)
+- Archived SHA-256: `0029fbc50e0616ea50050cb4f5bf39b9388444b0119e0a585ce777a8b1752c8b`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 59
+- Passages: 20; candidate signals: 134
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-e91b649090c66064ec29351f`
-- `p-287ad57da8d8eebb298888b1`
-- `p-cd357a2e9ec02ee9fe6af6a0`
-- `p-39d85a6896330e795d419856`
-- `p-3e9ab402c5ab41c78fdb7c73`
-- `p-d837a33aa7d119c4f1d7d08f`
-- `p-7e6d2f22c594ece8afee0b70`
-- `p-490888266f0c8ddcc942198e`
-- `p-a0a803256cfba9cb7af0fd10`
-- `p-85b9793c3222e62d8d9999b8`
-- `p-a923efd12460d918fe7f04ac`
-- `p-b04721059a5796f45d1f95cb`
-- `p-54137d99e5640b506290c890`
-- `p-b5755527781a61701165dfe1`
-- `p-bb2acad7fd072f99d7ce9a97`
-- `p-c4e444d4724738e33c4a51fb`
-- `p-5e63d421157ac574f5618fff`
-- `p-2dd59834d3aa9c40d6fa0d41`
-- `p-3a522c6c2e2b165f1dcadb43`
-- `p-ccaf58a8a8c88955ae98c1aa`
+- `p-3544c67f2f558086927ae262`
+- `p-cf42a51d957276801b159094`
+- `p-d1bcc3a4e4236332f1665a9b`
+- `p-86bb215dad2be0dd37caae26`
+- `p-6ff3396d430c1d2b7d62871b`
+- `p-8ad2e9a4d83318daac06f839`
+- `p-7d86ce5d023ec0adfa04ea80`
+- `p-b02ac756b6b83d0db22bbfa4`
+- `p-53e118b1a4f71c40a5cc9329`
+- `p-6570aad551552c3a6f6946f0`
+- `p-73c1225cdc4252cb356409c7`
+- `p-b9df20394deab7df7f705bc5`
+- `p-6351960701595729fabbfa77`
+- `p-a063ae74e768efe03f789929`
+- `p-10d5d216c57db84506d3ed7b`
+- `p-b02893c9d9d5bcbbfb842842`
+- `p-68d67576153180eaabb523d6`
+- `p-32bab221b13f5525e0fd6f06`
+- `p-14934ed1853f7af5150a274c`
+- `p-0397a79e945492870dc25f2a`

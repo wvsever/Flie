@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "id": "lk-d84a91e0-a39d-4c72-9b56-8e21d4f9a010",
   "kind": "prohibition",
   "title": "Stationary refrigeration service GWP restriction in 2032",
@@ -12,6 +12,8 @@
       "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
       "passageId": "p-aa659c85502089811022d3b2",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Het gebruik van in bijlage I vermelde gefluoreerde broeikasgassen met een aardopwarmingsvermogen van 750 of meer voor het onderhoud of de service van stationaire koelingapparatuur, met uitzondering van chillers, is met ingang van 1 januari 2032 verboden."
     },
     {
@@ -20,28 +22,64 @@
       "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
       "passageId": "p-aa659c85502089811022d3b2",
       "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
       "quote": "Het in de eerste alinea bedoelde verbod geldt niet voor militaire apparatuur of apparatuur die bedoeld is voor toepassingen die ontworpen zijn om producten te koelen tot temperaturen onder - 50 °C, of voor apparatuur die bedoeld is voor toepassingen die ontworpen zijn om kerncentrales te koelen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-aa659c85502089811022d3b2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het in de eerste alinea bedoelde verbod is niet van toepassing op de volgende categorieën gefluoreerde broeikasgassen:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-aa659c85502089811022d3b2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in bijlage I vermelde geregenereerde gefluoreerde broeikasgassen met een aardopwarmingsvermogen van 750 of meer die worden gebruikt voor het onderhoud of de service van bestaande stationaire koelingapparatuur, met uitzondering van chillers, mits houders die die gassen bevatten overeenkomstig artikel 12, lid 7, zijn geëtiketteerd;"
+    },
+    {
+      "id": "e5",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-aa659c85502089811022d3b2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in bijlage I vermelde gerecyclede gefluoreerde broeikasgassen met een aardopwarmingsvermogen van 750 of meer die worden gebruikt voor het onderhoud of de service van bestaande stationaire koelingapparatuur, met uitzondering van chillers, mits die gassen uit dergelijke apparatuur zijn teruggewonnen; dergelijke gerecyclede gassen mogen alleen worden gebruikt door de onderneming die de terugwinning ervan heeft uitgevoerd in het kader van het onderhoud of de service, of de onderneming waarvoor de terugwinning is uitgevoerd in het kader van het onderhoud of de service."
     }
   ],
   "actor": {
     "text": "Service undertaking",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": ["e1"]
   },
   "action": {
     "text": "Do not use Annex I F-gases of GWP at least 750 for stationary refrigeration service, excluding chillers, from 1 January 2032.",
-    "evidenceIds": ["e1", "e2"]
+    "evidenceIds": ["e1"]
   },
   "conditions": [],
   "exceptions": [
     {
-      "text": "Military, below -50°C, nuclear cooling and specified reclaimed/recycled categories; verify full Article 13(5)–(6).",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Not applicable to military equipment, equipment for applications designed to cool products below -50 °C, or equipment for applications designed to cool nuclear power plants.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Not applicable to reclaimed Annex I gases with GWP 750 or more used to service existing stationary refrigeration equipment (not chillers) if their containers are labelled under Article 12(7), nor to recycled such gases recovered from such equipment, which only the undertaking that recovered them, or the undertaking for which the recovery was done, may use. Unlike Article 13(4), this exception has no end date in the saved text.",
+      "evidenceIds": ["e3", "e4", "e5"]
     }
   ],
   "timing": [
     {
-      "text": "1 January 2032; GWP ≥750.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "From 1 January 2032; GWP 750 or more.",
+      "evidenceIds": ["e1"]
     }
   ],
   "quantities": [],
@@ -49,5 +87,22 @@
     "Check gas annex classification, equipment category, role, exemptions and implementing/national rules. https://eur-lex.europa.eu/eli/reg/2024/573/oj",
     "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
   ],
-  "review": null
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+    "propositionSha256": "e048dfbb7e762162d03749d1a886fe1cf9da23c2e1b79aa06ef87e66c4b599bf",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Art. 13(5) and (6) of Regulation 2024/573 were read; from 1 January 2032 Annex I gases with GWP 750 or more may not be used to service stationary refrigeration other than chillers, with the military, below -50 C and nuclear exceptions and the reclaimed and recycled exception now quoted after a correction. It binds the servicing technicians the register entry concerns."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
 }

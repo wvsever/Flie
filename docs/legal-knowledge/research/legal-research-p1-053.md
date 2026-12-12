@@ -2,244 +2,309 @@
 
 [Back to assignment index](README.md) · [Research protocol](../README.md)
 
-Batch identity: `rb-2d8b21defb1339db276ffdd5`
+Batch identity: `rb-14306694b066eb714d3b1dc2`
 Packages: 10. Research priority: Actionable signals.
 
-Claim this batch through the orchestrator before working. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+Product relevance: Privacy, monitoring, retention, records and electronic signatures.
 
-## rq-8383ac0e17b0d3d04b9fa4d7c65ebab9
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+## rq-337b8eb481a321505d3578e6f6be92fb
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 74
+- Passages: 20; candidate signals: 179
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fccbc41a571992dff492610d`
-- `p-54212bc70ed3dbd658939725`
-- `p-b3ee9c494693a78e969ad4e6`
-- `p-d48ddd3fe9473af4f0e1d9b9`
-- `p-d454f92dafb4394a14594158`
-- `p-b288ade96b6846595c30619e`
-- `p-616dbcfc5152a8e838f62e93`
-- `p-0b7f7239be0c89e65b47ec49`
-- `p-32a9c85308b00772eff2c036`
-- `p-960867671da6e8924994b5bc`
-- `p-48f79583dda4c6d425df1a95`
-- `p-fd4542af8437405b4a349599`
-- `p-e8449a1e264762f7024960e1`
-- `p-e94d9f4a089f1b3ef9081b26`
-- `p-fc94fafa63da61af401438b1`
-- `p-fe4b1d18d802dd191685da2a`
-- `p-2d2962420cdf91c63cdc21e4`
-- `p-612536a1e7875dc76beb8300`
-- `p-d2d18298dc8ba6b121682838`
-- `p-6c333e376b9d3934352bab1a`
+- `p-d07815d2f6fdee041441a362`
+- `p-871e5ab0cfb149bbc06cf72b`
+- `p-9fdc7d9530346fdce8858f46`
+- `p-c2c9f48b33738559c0134f13`
+- `p-aa3518853be798493d58d31c`
+- `p-378b5a1e4e41743313023759`
+- `p-a6b668e6e5f1c4a9e0eb9c6c`
+- `p-de9341f3b370b7401a3aaa6b`
+- `p-6202e9a1aeb0231aefaee39a`
+- `p-13128cb3439ddcb3b618e2d4`
+- `p-6c4166b49ecb89ee85a62f1e`
+- `p-01ac015cdfcb22cb45a77f7a`
+- `p-fcf57adf897f2749aa57a7e6`
+- `p-fb5b549a2d53208c3c853074`
+- `p-9889adab8daf929739696e1f`
+- `p-5b9ecc11838ab6ab9b451bfa`
+- `p-19f80743049b5ef35a3680cc`
+- `p-2e9025b2210a141ef84cb658`
+- `p-64a7a1ad87637a46bd44a222`
+- `p-c98730d4e9857b7632bdc70b`
 
-## rq-9b08e02dd5194d2d7ad3b7c7e4b0fe6d
+## rq-f3485cbd214c5a10d9553f85c990d02e
 
-- Source: [brussels-roadworks-decree-2019-gazette-annexes](../generated/sources/brussels-roadworks-decree-2019-gazette-annexes.md)
-- Archived SHA-256: `b7257ce8cfc334ec6168da6ca7b3066460437f117d0db94cb5cfb417208f8150`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 9; candidate signals: 24
+- Passages: 20; candidate signals: 148
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-ccff57bb866cb0be454e9b44`
-- `p-9cf0b118ed3ba4ba8bd2ecbc`
-- `p-1094854cd3baf86afa5951ec`
-- `p-406399c79ab8bd88de1928ef`
-- `p-f96921b0cce93467acfd3681`
-- `p-8d2aab516306a32e213ebf7c`
-- `p-458638d1fbfd2f7df2e42de8`
-- `p-22c56697ee4f9e8794a72146`
-- `p-ce0f531435136d451d7757c7`
+- `p-429b69e2ffde8183f1a3a640`
+- `p-ab7358369a790f70498049f4`
+- `p-082ff7109636fac2983a09ba`
+- `p-da975f4ebc51cc56e5c21f2a`
+- `p-96c92f020ac6766136fd7e06`
+- `p-29ebfc59142c4db0f50833ab`
+- `p-75de2b0780ffd74074f9f1ad`
+- `p-df15e2074388d4c4d1e41976`
+- `p-c83d9ca9bf4116b74ee75207`
+- `p-c5663935cc8302c13c189f06`
+- `p-2747904d96c211535f1dd4a5`
+- `p-58f65a8d9cbca2c7c12a19ba`
+- `p-5de132543fe709529c33f141`
+- `p-db6761a23b7c3b9607a24b7b`
+- `p-e0c3716803ab680f4943a299`
+- `p-fa2ff43c3f367c5c4ef68f76`
+- `p-9516da37e623ab02a127fa53`
+- `p-4cd6bfec28816eb40214cf42`
+- `p-eecbf18074f3cb448e70b4e7`
+- `p-b05c39d340e12e38068c6d59`
 
-## rq-4a6da5b183e0814dd1bda2196d4889a4
+## rq-38ca6b1a8c7d27fb121db7b0ff5964a2
 
-- Source: [brussels-roadworks-delegation-ministerial-decree-2019-04-04](../generated/sources/brussels-roadworks-delegation-ministerial-decree-2019-04-04.md)
-- Archived SHA-256: `ff0df0360598f44438dd44063f726fcf979ef7be5a88ce7fb63d9bda33d98faa`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 2
+- Passages: 20; candidate signals: 188
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-25428e904880ffac285b217c`
+- `p-dae2b42cdcf402eb7ff8b534`
+- `p-83392038fb98db5c3704f79f`
+- `p-481d53cb9ea587a8ee18bba5`
+- `p-c33f185e0691cb9b709acf25`
+- `p-5e99c1f5cf300e9077888fb5`
+- `p-0f9ec5d947e703d98d5d6eb1`
+- `p-151fa8ffcb882b7e934c76db`
+- `p-d5e363c0ed055a508aee3369`
+- `p-3dc1d9b13d29c8bf855da4b2`
+- `p-16f03004ecb9ff1ce288a142`
+- `p-1431321a52f8de49503f2f3e`
+- `p-27baa1cffeed00317cdfa227`
+- `p-fcc6e0a24c80aca99337e212`
+- `p-11ed90fade99ee01dc70fd89`
+- `p-25498c98262ae67e9dca778e`
+- `p-3478bac0ef999fb0c0ebdadb`
+- `p-6111e797e7199f2b8d99f149`
+- `p-686ee0c549ff0e5dd58b9089`
+- `p-13f6c9bfc8b618b8ed09d5d6`
+- `p-8eeeeb9569b932379926f1bc`
 
-## rq-928bceffd63ccb9ba072d955b83e045e
+## rq-b260e6a9b7800a538222d5e9549a89fb
 
-- Source: [brussels-waste-ordinance-2012](../generated/sources/brussels-waste-ordinance-2012.md)
-- Archived SHA-256: `8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 77
+- Passages: 20; candidate signals: 196
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-7f4feebc73872198b2ef29b8`
-- `p-b74e0d4be5c2d23db02d8782`
-- `p-6798378f73b4230128d3f313`
-- `p-4a46553e3fd1127360c1c39d`
-- `p-20df597c9967c3d0f0efb60d`
-- `p-c869eb75ea46edb00c53c57e`
-- `p-ddb1cfa08e2c7ed08832096c`
-- `p-e80ec4e86ee9adcb7f7f60b2`
-- `p-e8581e6faa303a044cb509c5`
-- `p-e804fc308c8c5d7b7fc2482e`
-- `p-8d2baa1f3cdd95d8bc7209ed`
-- `p-e86057cdd9ecda24f061c90f`
-- `p-3a82c93b52217912d9a65a5b`
-- `p-ee119990fea02acfd349517e`
-- `p-397a7a563eb5a817c1535b2a`
-- `p-5c1a46ecb80cbec6a735a44f`
-- `p-c358db3611002261480a0313`
-- `p-fd271a235cb26e82f58a86a8`
-- `p-aca1393f2d7c7b10b479c5bb`
-- `p-b44a1643924adf05c3612ada`
+- `p-c87f01462c9e76df16af2055`
+- `p-1894be287d9679ea190c0bab`
+- `p-24424fe361615a000f2e3ad2`
+- `p-23de022a64d7739cc2be2c37`
+- `p-35ea5fe9502a8f2e4d033668`
+- `p-616a00b54b6b2705dda3467d`
+- `p-acdb2f358e2c366503fe428c`
+- `p-1c94d09ae98ecc7bc14b62e0`
+- `p-f00a1d2e04adac916982c8f1`
+- `p-ab4638f1c529529d515d24f5`
+- `p-2ac02f0df7036b976e554afc`
+- `p-55f58044392254184108a9f7`
+- `p-f5165b8e1df30d46f56baeee`
+- `p-d84c495d578b9bfe3a7b729e`
+- `p-07b0393787ffed753f39de4e`
+- `p-2df5717fb523296d6092ac88`
+- `p-eba66e54c3ddc47a746f3f07`
+- `p-f9d0cec01e53d4970dbd88a0`
+- `p-983bb471cd745fe2a65d1e3b`
+- `p-7b2a4f243850c83fcd73587f`
 
-## rq-66c1fdbe306dc206e4b53e2a2ff91a8a
+## rq-bf5288365c23b46d657f2643b05a9565
 
-- Source: [brussels-waste-ordinance-2012](../generated/sources/brussels-waste-ordinance-2012.md)
-- Archived SHA-256: `8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 20; candidate signals: 117
+- Passages: 20; candidate signals: 214
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-fd7c30be8f72a9d94e4aa726`
-- `p-08186b5a012c972b2b1c3f04`
-- `p-185c4befd873a2d5a14e07e2`
-- `p-6d488d94bc6e19e49950e8b2`
-- `p-4983e0c9908cf309c5dda099`
-- `p-3b8f94cb458b2d0b28989772`
-- `p-2df0c30a37aee0ecbe453c45`
-- `p-39f05fbeb1344c91e1d8fa5c`
-- `p-a69214678ee65e664a948129`
-- `p-4303208e82efabc4821b7fcf`
-- `p-91a6287394f3a2e96973083c`
-- `p-eec923c3eecef034c5c311ea`
-- `p-713ab115f12c47c91e1012c6`
-- `p-c4807afbed5de3b76dc71944`
-- `p-6851eea2764721a8d88cc797`
-- `p-56dc796b5a0704fd126f596e`
-- `p-31acb3a53607e930e04b9d49`
-- `p-e6efa128b4db01026ba7221e`
-- `p-567dc10d1f4fe633a307a208`
-- `p-286601946e84ddcd2f31db3d`
+- `p-558d2f0b6730a509378a6e40`
+- `p-bda69f0f54935b6f4d9622fb`
+- `p-bcd58494c950013a4604dfb3`
+- `p-934e4a8d3974aa76eeb94b3c`
+- `p-e75de5a929c20e67ab920648`
+- `p-f98525ae618abea78df0e519`
+- `p-da46ddc85087d200836eeea3`
+- `p-063b6542e3ba555bf4c3a4c1`
+- `p-7242d70b5ec43d70f54caef5`
+- `p-8573c6e72471c638cad2c343`
+- `p-0b4efb0eac111b9ea66f23a4`
+- `p-c1ebf4c8bdadb1b053c8f0f0`
+- `p-9f8e7a8276e60045f737ec49`
+- `p-f92338277f818401635d2229`
+- `p-cc5f2d24e2b999a864706758`
+- `p-ab7c775259c76648dc3a55cf`
+- `p-dcf4a035b0cb7fed31a267f6`
+- `p-c1a645ddd1aaf3d2c832638c`
+- `p-ef9bc4014cd2bde702f9f5ca`
+- `p-ebc1d58935f1dd89df62bcc9`
 
-## rq-abdcd5f8ab6883c328a49dd79b3b00bc
+## rq-208eaff8b8fdd24ad0a1d52a2d95212f
 
-- Source: [brussels-waste-ordinance-2012](../generated/sources/brussels-waste-ordinance-2012.md)
-- Archived SHA-256: `8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78`
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
 - Authority: LEGISLATION; extraction: EXTRACTED
-- Passages: 1; candidate signals: 3
+- Passages: 20; candidate signals: 216
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-0eb720c79633d120c0041d79`
+- `p-7af0f69539eb0a11f2f50907`
+- `p-4211278500acf6d1c53a4b26`
+- `p-f008827c12e9404bb737b8b1`
+- `p-71bcb93c062e6e869971efa2`
+- `p-55f441e7b60b65a32899543f`
+- `p-02cda9d9db93ce281acd1967`
+- `p-a5e5a0ce270ddad3a49c31f7`
+- `p-f5bca8237b9a0b41e3ca59af`
+- `p-acff6605b4127c66757a6430`
+- `p-d286474031b12f706dba6d17`
+- `p-ee566fc4279f0d1ba87949e8`
+- `p-c02383ce803b21a62f472eb6`
+- `p-c6ae7404303cae745a27491f`
+- `p-3688e15ec4b5030bd19050d1`
+- `p-d473b694e16cdf92bcb8aef1`
+- `p-fc7ac05d056c3663b929d381`
+- `p-33cbe9858c0841d312c5f4af`
+- `p-3d200e2a70bcff2fbe995d19`
+- `p-698e9c1014e2b3fe2a554be0`
+- `p-10164e8b7e53ff5fedb2b124`
 
-## rq-1b1a0963d83a795cedf2d2bfc4c8e018
+## rq-71976195d687d3b42fcc4d75482717b2
 
-- Source: [cao-deposit-notice-2022-08-05](../generated/sources/cao-deposit-notice-2022-08-05.md)
-- Archived SHA-256: `58c7612759042baf84dba5cebae04f6452b96518c7b22e58a15d2fb68836edba`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 14; candidate signals: 22
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-0c75ba14ebc99f6163438b06`
-- `p-f1a0ca1dae1094ec564576ee`
-- `p-f08c4db4f5c2158ffe361a5b`
-- `p-b02e0e80c41dec76a8f3cfec`
-- `p-d10f75546f2641921ece1ff6`
-- `p-37d9ace0c1876636354b51a3`
-- `p-8f8c34828de33aa57d48b576`
-- `p-4d6e9e9dc97ff42d11fd154f`
-- `p-74df0daf2d3a896c2a318706`
-- `p-433e714226ad97720d7b805f`
-- `p-d51c555f164865e4eed2ae5a`
-- `p-f14faf9bdf6c4f58fa12b485`
-- `p-b4729a988ff1bd357cf928f9`
-- `p-99d155dfa3eafa557393aba6`
-
-## rq-9a4d8e79db252956a8b302383079fe47
-
-- Source: [cao-deposit-notice-2023-12-15](../generated/sources/cao-deposit-notice-2023-12-15.md)
-- Archived SHA-256: `c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 35
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 230
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-6b17eb49c051ff9c4e90c8d6`
-- `p-634d0be293cf96928ad00497`
-- `p-9b8081d2c68fb2ff0df4f2f6`
-- `p-f941e5f99e7e2b8d0ab43dd7`
-- `p-685f41977467792f20f90a9c`
-- `p-ebb8ff3c92978f984767772a`
-- `p-e98713183dc1f27ee34bcc14`
-- `p-a45c7b35e3b70060d943dc8f`
-- `p-66e2f6d5a04a6e63c18b683a`
-- `p-b6a1c599cf00425dd1606ef1`
-- `p-df4c734ca63acd00e608a170`
-- `p-2b9f5b42008d2435eb0ce256`
-- `p-a7470766299776fe83ff3631`
-- `p-223ef70bab11ccc32e565a7d`
-- `p-d028f9ec1a4b05b54823d619`
-- `p-10de4f8baeabfc96ab093ef3`
-- `p-75072585d51f96525ed93e55`
-- `p-a34569a44149d23e5df339c9`
-- `p-b508d84f9b5062ce88c18319`
-- `p-4375c402d7e86f9115e34001`
+- `p-0fa1940902233e7e82704a35`
+- `p-18f5028553aaf2486ca2d099`
+- `p-9be5a86e7f8b8295ac684371`
+- `p-0ae6bfb490000a92303a8826`
+- `p-33b6c922b02e2bc18522e091`
+- `p-4d41de8cf04974c5aeff906b`
+- `p-12a38abab8ce8e02291222c3`
+- `p-d0cfb73d37982da5592a35bd`
+- `p-c5a1c436d76b6ab2694131fe`
+- `p-ad3631c909f63a4e777913bd`
+- `p-e929c37b10e3685802e2c076`
+- `p-9da54f7d362b8eefdb29bd5f`
+- `p-6791d19460ed77f3d2f3d648`
+- `p-60d4344993495ee707d96474`
+- `p-dd61aa02881c25cda8fb1f8c`
+- `p-a78ab783e37135f1c4c62f0a`
+- `p-d1881e4f5cb803f41d174484`
+- `p-c118dfd362010a6bf73b391b`
+- `p-c81a30ffdf1d81da1ea5ef38`
+- `p-1d09af94ddb5908dc28bc7f3`
 
-## rq-44f353feb20972b07ed4793fec1931a6
+## rq-97c9e8cddfef9cbe4d3ffefaf289e354
 
-- Source: [cao-deposit-notice-2023-12-15](../generated/sources/cao-deposit-notice-2023-12-15.md)
-- Archived SHA-256: `c499593c2986f703f94f175e5ccbc38b05997362628f17eb6ad49cfc6879e484`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 12; candidate signals: 19
-
-Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
-
-- `p-9a985243f98d1d1c55121112`
-- `p-66062c9f12536f5df7e8d771`
-- `p-40da9f90350d167ff1048208`
-- `p-f1a474d7c89843cffb041d87`
-- `p-23bc1852d0a4b8ae28d1895f`
-- `p-a523bbf99e6739d64e158095`
-- `p-621ea13373aab587a1e56380`
-- `p-f6c6b568cb1f9bcb0b1fada2`
-- `p-cfb6a46f2fb5aa39fff260f1`
-- `p-b0743248cdd606213a9dd4c2`
-- `p-c6ac3e865a8e15f790beaacb`
-- `p-f9f8901cc7b1b4620a98716d`
-
-## rq-eb5b667d2ebdf53f20b3d1865a908e75
-
-- Source: [cao-deposit-notice-2026-04-23](../generated/sources/cao-deposit-notice-2026-04-23.md)
-- Archived SHA-256: `40bfb53339ccc423d130853b0f6404714603611f81864653e299e838337b4990`
-- Authority: CAO; extraction: EXTRACTED
-- Passages: 20; candidate signals: 31
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 155
 
 Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
 
-- `p-aba2670475c88fdb75e3ad84`
-- `p-c941d27f938fa3ded3ebbaef`
-- `p-a65d0444a676435a11870dca`
-- `p-08e2ba665deca584955b0459`
-- `p-381c41edc64ed3cd76ab24f3`
-- `p-94d1e4689c5a95e1d2257707`
-- `p-05521531210a2e8d56b2bcd3`
-- `p-4a4448940afae2c537b68345`
-- `p-f1c2cef976fdd4e8592bfae4`
-- `p-9826725a4a6b2df2609045f3`
-- `p-d89aac6f7201353e472b3605`
-- `p-03011ea5b92b2158fcb002c2`
-- `p-97c22ac8b0fdcb6374cbc68c`
-- `p-35ca40bb0667cdf436a7123d`
-- `p-693ed3ac2732522e6efd4ae0`
-- `p-8f26bf312dffedcfcfff0e7f`
-- `p-84e7a997708db3c0f5b5373e`
-- `p-c4ed2da57cb0153f1f146da6`
-- `p-6d2c84fc3e7501fffe8a074b`
-- `p-b1297e6f1bd31092993cf02e`
+- `p-b3ed6648f72267a9a3b822b5`
+- `p-1bb72675f1d98cfd9d175b07`
+- `p-391281f1a70df00926b91277`
+- `p-9d1589389ef71d1fb53fc2fd`
+- `p-e48b8077c32e2d9457c7e403`
+- `p-99d7f22baa5049a5dc53b813`
+- `p-871b13bb9ab2e0c9af41c65c`
+- `p-3ca139c13cbc98246ba6568f`
+- `p-312c6c5874cd3c3aab8c5f7f`
+- `p-8c93a845a04e5c1583e3aa76`
+- `p-0c5226a60b5fa9e8a0aed456`
+- `p-7e8af93870332c1864b6fd8a`
+- `p-b1260edf85972afda24bd953`
+- `p-57cc17599da05e5666a1213a`
+- `p-504ed0d0b41f1131d5c8c80a`
+- `p-b15294f3547aba9849fe3b23`
+- `p-d17cf90f02cdd219a8b9541b`
+- `p-9d10be99b53e41ff53a7152e`
+- `p-f1df6a0a04fa197d28726208`
+- `p-99a55add165710802cccc9ff`
+
+## rq-9aea75221d6e055c2e0c00226b8b9723
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 108
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-5e67aae8b164414cbecd7f70`
+- `p-317a04ffd44e5ef32aeb5425`
+- `p-c680aebcad7409c84da19c69`
+- `p-534366025901de4129eb0ccd`
+- `p-1ff382764ddf5e40080201cd`
+- `p-774a5490072e028c9a5d0b2e`
+- `p-95de058f854143dd29109e85`
+- `p-be73f0b45785a9a24c1aa80e`
+- `p-42bb5ff6285689f1a61a9885`
+- `p-a4773bd6553a78bfe1e0ff85`
+- `p-e7f8464f299be661eba0b9cf`
+- `p-e0497eba22757d9124779f04`
+- `p-3a56384850741e87402058cb`
+- `p-77cff9c94a8d2373d62ec6ff`
+- `p-b99a03edbb74bea2d2662db0`
+- `p-e4c1f45f1b6cfb0ccd26ce6f`
+- `p-4d54159248964b314a00aca4`
+- `p-079af55e27f611c7eedc1011`
+- `p-a2558c21d2d67dfdad41813b`
+- `p-ebb9ac75f4a77939171e3da0`
+
+## rq-57414418b43ecb9d52263e0a6b096e6c
+
+- Source: [economic-law-code-2013](../generated/sources/economic-law-code-2013.md)
+- Archived SHA-256: `1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 110
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-3b48f5428cccb2492a6f3987`
+- `p-5bb96753dfe69d71534b704c`
+- `p-31ccc185b04f19a854379b53`
+- `p-3df14aee3395145feed21f1d`
+- `p-05350d4ce0d25a9eabf7d165`
+- `p-38c9f97a7b60a4535a081fed`
+- `p-fd0c6de3ee76f446a141e1a5`
+- `p-90d47eec3f35f8d131b08dc6`
+- `p-0eba3c1f07327ddb86458763`
+- `p-a20bb75392ab32869b92db83`
+- `p-2d0b276531b62a39b1a5c51f`
+- `p-4c6a488005719507626e1026`
+- `p-c94dc44df9c76c2d74fb52b8`
+- `p-ec7fa61a13389bacdc1d47e2`
+- `p-78674a6290321811423c56c5`
+- `p-a8a838945306672ceb3ef2f4`
+- `p-8423cad493f011a1148b31ad`
+- `p-98e9265abeaced14471786fb`
+- `p-39b004adffada9c740061377`
+- `p-3d4874a784f1c0d0c409f9cd`

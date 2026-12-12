@@ -1,0 +1,562 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-145ee29f3ca10d748d5df8dd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r42-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f30095e30c1732f96989515ae57b9e2b80ae4e6c",
+  "startedAt": "2026-12-11T04:10:35Z",
+  "completedAt": "2026-12-11T04:13:57Z",
+  "assigned": [
+    "lk-5c310816-4b14-4b71-a387-b8a6f34ce1ab",
+    "lk-089925d6-a310-4dcf-a56e-be4af99422ac",
+    "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6235 propositions; 0 errors; no warning for the three edited records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "exit 0; all result files valid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6235 records, 153 edges: 0 errors, 2 warnings (unrelated records), 0 dependency cycles; register 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  },
+  "items": [
+    {
+      "propositionId": "lk-5c310816-4b14-4b71-a387-b8a6f34ce1ab",
+      "inputSha256": "ec1175ec9a217ae486210720bddfccbf6f1f6638ec84d1779a63f6d2bc760539",
+      "outputSha256": "1f99109f71a7f39bf5b17522ebd3e4d677ca6815a9412c7153744e497fd34700",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The PC 124 agreement of 15 October 2026 on flexi-jobs (source pc124-cao-2026-10-15-flexi-jobs), art. 6 (passage p-aa28c3572e19e38f7dad0588), provides that for workers employed by a PC 124 company under a flexi-job contract the sectoral subsistence-security contributions, \"inclusief de bijdragen voor getrouwheidszegels en weerverletzegels\", are not due, and that these workers are excluded from all sectoral subsistence-security benefits. It is in force from 1 July 2026 until 30 June 2027 (art. 8, p-43803c41e23c3814476710f5) and replaces the agreement of 16 July 2026 (art. 9, p-e94e3231a2fd2049aec1685c), which had the same clause (pc124-cao-2026-07-16-flexi-jobs, art. 6, p-d0887930aeafcb8e61b6de9f). The proposition defines the scope of the stamps agreement and lists the student and foreign-employer exclusions but omits this current exclusion, so it overstates who triggers the contribution from 1 July 2026. No royal decree making the flexi-job agreement generally binding is archived; its binding effect is recorded as open question Q-e694eb3e row 9 (company value if built, default unknown), so the exclusion must be shown with that status, not as settled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "missingSource": "pc124-cao-2026-10-15-flexi-jobs (arts. 1, 6, 8, 9) and pc124-cao-2026-07-16-flexi-jobs (art. 6): archived but not cited",
+          "proposedCorrection": "Add an exception citing pc124-cao-2026-10-15-flexi-jobs arts. 6, 8 and 9: from 1 July 2026 until 30 June 2027 (lapsing then unless a new agreement follows), no fidelity- or bad-weather-stamp contributions are due for workers employed under a flexi-job contract, and these workers receive no sectoral subsistence-security benefits. State that no binding decree is archived and link Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d row 9; keep the 2013 rates as the default for all other workers.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archive: pc124-cao-2026-10-15-flexi-jobs Art. 6 (p-aa28c3572e19e38f7dad0588, p-81adee40570179287ab541c3) reads 'inclusief de bijdragen voor getrouwheidszegels en weerverletzegels, niet verschuldigd' / 'y compris les cotisations pour les timbres fidélité et les timbres intempéries, ne sont pas dues' and excludes these workers 'van alle sectorale bestaanszekerheidsvoordelen'; Art. 1 (p-e14c380063eee24b2bc23893) sets the PC 124 scope; Art. 8 (p-43803c41e23c3814476710f5, p-f1240f4a203a0decb3b246ad) fixed term 1 July 2026 - 30 June 2027, exclusions lapse without a new agreement; Art. 9 (p-e94e3231a2fd2049aec1685c) replaces the agreement of 16 July 2026, whose Art. 6 (p-d0887930aeafcb8e61b6de9f) has the same clause. Register Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d row 9 confirmed: no royal decree takes the exclusion in or makes the agreement generally binding; company value if built, default unknown. Added as an exception headed 'Binding status unknown, not settled', citing row 9 and keeping the generally binding 2013 agreement (with its rates) as the default; evidence e16-e24 added; dated LR5 limitation added. Register not edited. Formal review was already null.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "p-aa28c3572e19e38f7dad0588",
+            "p-81adee40570179287ab541c3",
+            "p-43803c41e23c3814476710f5",
+            "p-e94e3231a2fd2049aec1685c",
+            "p-d0887930aeafcb8e61b6de9f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e3cfd789c1b168bfd6f9e8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1d96d38dc79a178d98b200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "flexi agreement art. 6"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "flexi agreement art. 8 validity"
+        },
+        {
+          "passageId": "p-e94e3231a2fd2049aec1685c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "flexi agreement art. 9 replacement"
+        },
+        {
+          "passageId": "p-d0887930aeafcb8e61b6de9f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "replaced 16 July 2026 agreement art. 6"
+        },
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "pc124-cao-2026-10-15-flexi-jobs art. 1 scope"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "flexi agreement art. 6 continued"
+        },
+        {
+          "passageId": "p-f1240f4a203a0decb3b246ad",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "flexi agreement art. 8 lapse of exclusions"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any royal decree making the PC 124 flexi-job agreement of 15 October 2026 generally binding or taking its exclusion into the royal decree under the Act of 16 November 2015: none archived (open question Q-e694eb3e row 9).",
+        "Later agreements changing the 9.12% and 2.10% rates: none found in the archive; the posting sheet (guidance, 13/10/2026) still shows 9.12%."
+      ],
+      "registerLinks": [
+        "REG-f8914123-76ae-408a-ad42-755998d8c635",
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"
+      ],
+      "notes": "Reviewer B (PASS) did not consider the 2026 flexi-job agreement; reviewer A's MAJOR finding verified and resolved as an exception with unknown binding status, not as settled law."
+    },
+    {
+      "propositionId": "lk-089925d6-a310-4dcf-a56e-be4af99422ac",
+      "inputSha256": "32ca854fe937929db4f3e58090e7fed5401bdc338c7b623e51e3bbc523945160",
+      "outputSha256": "d96462325adf9a90ef9d96d57da4ea9c4b95d149723b9c533f9032edbb41d4f0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] Art. 5 of the 2014 agreement (passage p-b1a9757e52a3e8c61431a4ed) grants the corrected mobility allowance of EUR 0.1316 per km from the first kilometre to the worker who drives personnel to and from the workplace \"buiten de werkuren\" / \"en dehors des heures de travail\" with a vehicle provided by the employer, and keeps existing at least equivalent allowances. The condition omits \"outside working hours\", which slightly widens the stated scope of the driver rate.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e24"],
+          "proposedCorrection": "In the second condition, say the EUR 0.1316 corrected allowance applies to a worker who drives personnel to and from the workplace outside working hours in an employer-provided vehicle, and that existing at least equivalent allowances remain.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in pc124-cao-2014-06-12-travel-costs Art. 5 (p-b1a9757e52a3e8c61431a4ed): the corrected allowance of EUR 0.1316 per km from the first kilometre is for the worker who drives personnel to and from the workplace 'buiten de werkuren' / 'en dehors des heures de travail' in an employer-provided vehicle, and existing at least equivalent allowances remain; p-c31e6888f673350d891241db: a driver carrying no personnel receives the passenger allowance. Condition 2 reworded accordingly; evidence e26-e28 added; dated LR5 limitation added.",
+          "resolutionEvidence": ["e24", "e26", "e27", "p-b1a9757e52a3e8c61431a4ed"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] Art. 5 grants the corrected mobility allowance of EUR 0.1316 per km to the worker who drives personnel to and from the workplace outside working hours ('buiten de werkuren' / 'en dehors des heures de travail') in an employer-provided vehicle; the condition omits 'outside working hours'. The following passage also says a driver who carries no personnel receives the passenger amount. Historical record, so the effect is limited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e24"],
+          "proposedCorrection": "Add 'outside working hours' to the driver-allowance condition, and optionally note that a driver carrying no personnel receives the passenger amount (passage p-c31e6888f673350d891241db).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in pc124-cao-2014-06-12-travel-costs Art. 5 (p-b1a9757e52a3e8c61431a4ed): the corrected allowance of EUR 0.1316 per km from the first kilometre is for the worker who drives personnel to and from the workplace 'buiten de werkuren' / 'en dehors des heures de travail' in an employer-provided vehicle, and existing at least equivalent allowances remain; p-c31e6888f673350d891241db: a driver carrying no personnel receives the passenger allowance. Condition 2 reworded accordingly; evidence e26-e28 added; dated LR5 limitation added.",
+          "resolutionEvidence": [
+            "e24",
+            "e26",
+            "e27",
+            "e28",
+            "p-b1a9757e52a3e8c61431a4ed",
+            "p-c31e6888f673350d891241db"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-898cb4f327f3aeec17cd45a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0ea48442ee14171b99df837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc63660dd74ac4e85b3ad652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f624e23e0d5b024bb56954d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34864a1bd102d17355c5c8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c36141a460258fe6960ebc1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5964dbcefd8aa2e8183ba3ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07f0db36812b0bcb7993d3c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a562d56b72bce2f58fc1fd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a03dae56bd7061af2337cd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ddd8d42ba98806af9fdeb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec3c5dc9ce277027d7cfd9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a9757e52a3e8c61431a4ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9772399d12572ad1713f5a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2915084e2999628771dc720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb953e0223bae1ca12747afc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1de0a7cd0f5d4ab3345aca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-344805c7d936145f8fadf482",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f32f7c0a44a75a87f71056cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-664b2434aba0520cbf3661b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e8dde5fe722d1d9baaf9d54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca44147e1c289952297b466",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be2c307eb6d3483f0ed41c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cde4f4cd86750c5c4a783438",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29dfb0b5a05f8afdff3cc23d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-485696c976d3466102fc50ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d83b6988f87a543f8cd39f1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b26359d1e0bee6d0f90fb47f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc54708bb6529720269343e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86d305abe093f1e32819176b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0597d7b5821035a50f7fed70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0feb78f18b845b6f432a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e6888f673350d891241db",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "driver without personnel receives passenger allowance"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Binding royal decree, if any, for the PC 124 agreement of 11 February 2016 on travel scales: not archived; bounded in the record.",
+        "Any adaptation of scales A and B between February 2016 and December 2019: not archived; bounded in the record."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Historical record; only the driver-allowance condition changed."
+    },
+    {
+      "propositionId": "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+      "inputSha256": "2fba92eeed9e639b329669ef65da04645e28733b667dda9aeb2d1d132f00e87f",
+      "outputSha256": "d90298691b4a6c71e52f01ef8cd719b4a07fe34b6297196ff56b7055b4680f1e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The limitation says later amendment or replacement of chapter 10 \"was not verified\". The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-en, guidance, passages p-f2ad57b0bf83df9a11db3621 and p-ab2d696b6c32661e6a9302ee) attributes the art. 22 list (as its art. 2) and the cumulation rule (its art. 4, p-d462fa77aca15a4ce58f3444) to the CLA of 12 June 2014 (123049, royal decree of 10 April 2015, Gazette 6 May 2015), which is not archived. The rows and rates the sheet shows match those stated here, so no amount appears to change, but the record should state, as companion lk-47eacb02 does, that whether the 2011 text is the version in force is unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Replace \"later amendment or replacement was not verified\" with the posting-sheet attribution to CLA 123049 (not archived, guidance only) and state that the version in force is unknown, as in lk-47eacb02.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the FOD WASO posting sheet (fps-employment-posting-sheet-pc124-en, guidance, latest modification 13/10/2026) places the special-work allowances under 'CLA of 12 June 2014 (123049) (R.D.10/04/2015 – B.O.G.06/05/2015)' (p-f2ad57b0bf83df9a11db3621), lists the rows as its art. 2 (p-ab2d696b6c32661e6a9302ee, p-3efeb48d26eea251dd724289) and the 50% cap as its art. 4, in effect 1 July 2014 (p-d462fa77aca15a4ce58f3444). Agreement 123049 is not archived. Limitation 0 no longer says only 'not verified'; a dated LR5 currency limitation, aligned with lk-47eacb02, states that whether the 2011 text is the version in force is unknown and that guidance does not establish binding wording. Title left unchanged: limitation 0 already identifies the 2011 agreement as the source.",
+          "resolutionEvidence": [
+            "p-f2ad57b0bf83df9a11db3621",
+            "p-ab2d696b6c32661e6a9302ee",
+            "p-d462fa77aca15a4ce58f3444",
+            "p-3efeb48d26eea251dd724289"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The limitation says only that later amendment or replacement of chapter 10 was not verified. The archived FOD WASO posting sheet for PC 124 (fps-employment-posting-sheet-pc124-en, guidance) attributes the art. 22 special-works list, the art. 23 list and the art. 24 cap to the CLA of 12 June 2014 (123049), in force 1 July 2014 and made binding by the royal decree of 10 April 2015, which is not archived. The sibling record lk-47eacb02 (art. 23) already states this; this record states the entitlement in the present tense and does not. Guidance does not establish the binding wording, and the rows and rates the sheet lists match the 2011 text, so this is a currency disclosure gap rather than a wrong value.",
+          "resolution": "RESOLVED",
+          "missingSource": "PC 124 CLA of 12 June 2014 (123049/CO/124) and royal decree of 10 April 2015 (Belgian Official Gazette 6 May 2015)",
+          "proposedCorrection": "Add the same currency limitation as lk-47eacb02 (posting sheet attributes the art. 22 list to CLA 123049 from 1 July 2014; that agreement is not archived; whether it replaced chapter 10 and with what wording is unknown), and mark the title as the 2011 agreement text.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the FOD WASO posting sheet (fps-employment-posting-sheet-pc124-en, guidance, latest modification 13/10/2026) places the special-work allowances under 'CLA of 12 June 2014 (123049) (R.D.10/04/2015 – B.O.G.06/05/2015)' (p-f2ad57b0bf83df9a11db3621), lists the rows as its art. 2 (p-ab2d696b6c32661e6a9302ee, p-3efeb48d26eea251dd724289) and the 50% cap as its art. 4, in effect 1 July 2014 (p-d462fa77aca15a4ce58f3444). Agreement 123049 is not archived. Limitation 0 no longer says only 'not verified'; a dated LR5 currency limitation, aligned with lk-47eacb02, states that whether the 2011 text is the version in force is unknown and that guidance does not establish binding wording. Title left unchanged: limitation 0 already identifies the 2011 agreement as the source.",
+          "resolutionEvidence": [
+            "p-f2ad57b0bf83df9a11db3621",
+            "p-ab2d696b6c32661e6a9302ee",
+            "p-d462fa77aca15a4ce58f3444"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f2] The 100% row covers placing, removing and maintaining church cocks ('Plaatsen, wegnemen en onderhouden van torenhanen' / 'Pose, enlevement et entretien de coqs d'eglise'); the action says only 'placing church cocks'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write 'placing, removing and maintaining church cocks'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified in p-e52c3f4d3317dfed09b0e9f1: 'Plaatsen, wegnemen en onderhouden van torenha- Pose, enlèvement et entretien de coqs d'église .. 100'. Action now reads 'placing, removing and maintaining church cocks 100%' and lists roofs on rolling frames as a separate 100% row.",
+          "resolutionEvidence": ["e6", "p-e52c3f4d3317dfed09b0e9f1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbdbf67a4dc461a13f79b000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7c493c57440a8a6299238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e52c3f4d3317dfed09b0e9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf37263c5a070647126622bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-857149795cfe569f168147c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4296cc60e5c5d07cb8d749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc77b9ad1279c86dde911ccf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-260fefe7b37975f05dfcb867",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d839e7c2edddee3bafef8f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f85f47c66c24b91a7a0b6b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-277fe6d490c8b20243106362",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d566f513e3286a09301489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "CONTEXT_ONLY",
+          "note": "posting sheet (guidance): CLA 123049 heading"
+        },
+        {
+          "passageId": "p-ab2d696b6c32661e6a9302ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "posting sheet art. 2 list"
+        },
+        {
+          "passageId": "p-3efeb48d26eea251dd724289",
+          "outcome": "CONTEXT_ONLY",
+          "note": "posting sheet rows incl. tower roosters 100%"
+        },
+        {
+          "passageId": "p-d462fa77aca15a4ce58f3444",
+          "outcome": "CONTEXT_ONLY",
+          "note": "posting sheet art. 4 cap, in effect 1 July 2014"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 CLA of 12 June 2014 (123049/CO/124) on special-works and unhealthy-work wage supplements and its binding royal decree of 10 April 2015 (Belgian Official Gazette 6 May 2015): not archived; the FOD WASO posting sheet (guidance) attributes the art. 22-24 lists to it from 1 July 2014, so whether it replaced chapter 10 of the 2011 agreement and with what wording could not be checked."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Currency disclosure and church-cock wording fixed; no rate changed."
+    }
+  ],
+  "notes": "Improvement of three records of package lp-145ee29f3ca10d748d5df8dd (claim fence 327). All five findings verified and resolved; register Q-e694eb3e not edited."
+}

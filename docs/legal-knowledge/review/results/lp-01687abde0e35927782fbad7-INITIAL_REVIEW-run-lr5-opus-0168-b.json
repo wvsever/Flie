@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-01687abde0e35927782fbad7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-0168-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f77acd32f014a35584b9795776273e5d3ceb518f",
+  "startedAt": "2026-12-11T00:08:04Z",
+  "completedAt": "2026-12-11T00:12:15Z",
+  "assigned": [
+    "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+    "lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071",
+    "lk-11d64c79-134a-466e-877c-cc60acf721e9",
+    "lk-177442f5-965f-49d0-8615-f2000ddd5676",
+    "lk-5e5dea03-dea9-439e-bda4-7d7273b4def7",
+    "lk-90720c23-a27b-45e2-84ec-7ec14f0e62b7",
+    "lk-a306012f-a61e-44cb-8120-efdb5cc5503b",
+    "lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50",
+    "lk-c222a952-5f98-4c11-8c0d-0926ac62074e",
+    "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+      "inputSha256": "6d0eb6ecddc75e76e6a31db40cdc4e3110ecd5eedbddac0565b17859bd56812f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The two fund-debt factors (data up to the penultimate quarter; more than EUR 70.00 in stamp contributions) are confirmed by the archived law, art. 30bis § 3, seventh paragraph, and § 3/1, second paragraph, of the Act of 27 June 1969 (social-security-act-1969, context passage p-07a31f6a647d23be01194a45), which the proposition does not cite; the law speaks of an employer and of the gross pay of 'arbeiders', the guidance of an undertaking and 'werknemers'. The third guidance item (foreign undertaking with a foreign identification number) is a separate factor in the guidance list but is folded into the actor; no archived law text states it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add the law passages as evidence for e1/e2, use 'employer' and 'manual workers (arbeiders)' as in the law, and keep the foreign-undertaking item as a separate, guidance-only factor in the action.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50b3ddc74eb1764916032b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ee4bffe381d021be804e4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1110af1bbcfa3b670675303f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree listing debtors under art. 30bis § 3 (\"De Koning stelt hiervan een lijst op\"), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6d0eb6ecddc75e76e6a31db40cdc4e3110ecd5eedbddac0565b17859bd56812f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Law § 3/1 confirms both PDOK factors and the >EUR 70.00 boundary (debtor if more than 70.00). Minor: cite law, separate the foreign-undertaking factor."
+    },
+    {
+      "propositionId": "lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071",
+      "inputSha256": "76c548326f20e2f72e4a524c653a2333ae95c19f09680e766e4ad79f00863fe1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "The proposition reads art. 30bis § 5 'vermindering tot 20 procent van het oorspronkelijke bedrag' and 'réduction jusqu'à 20 pourcent du montant originel' only as a reduction down to 20% and states that the French text agrees. The open-question register Q-e694eb3e conflict 38 (Fable review, 10 December 2026) records that both language versions allow two readings: reduced to 20%, or reduced by at most 20%. Under D-047877e9 both readings must be shown; the proposition commits to one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "State both readings of 'vermindering tot 20 procent' / 'réduction jusqu'à 20 pourcent' (reduced to 20% of the surcharge, or reduced by at most 20%), cite Q-e694eb3e conflict 38, and drop the claim that the French text settles the reading.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantities field gives only the guidance figures (100% or 50% exemption), which the proposition itself says are superseded by the law in force; the law's figures (reduction per f1; full exemption for force majeure or no social debts) are missing there. The law's 30-day defence period and three-month appeal period in the same paragraph are also not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Put the law's figures in quantities and mark the 50% exemption as guidance only; add the 30-day defence and three-month appeal periods to timing.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8c3fa188694fac07a8deabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69258e4b53712e762acc1313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d494e57133babfae7c465f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bc64a23a8a803ded8ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e3441964cd608d79c95acdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-336c6516056c7f964822f266",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40118ea9112b643eccb7f27c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d540439c55de1e1be1a926c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["art. 30ter § 5 and art. 30quinquies § 6 versions not compared by me"],
+      "attestation": {
+        "propositionSha256": "76c548326f20e2f72e4a524c653a2333ae95c19f09680e766e4ad79f00863fe1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Surcharge equal to the unpaid withholding confirmed by art. 30bis § 5 (NL and FR). Main issue: one reading of the 20% reduction asserted where the register records two."
+    },
+    {
+      "propositionId": "lk-11d64c79-134a-466e-877c-cc60acf721e9",
+      "inputSha256": "9c5df491512713c1f13929224d3ad185cdcda835e67293f868b4f54257364ca4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The claims rest on RSZ guidance only, but the archived law confirms them: art. 393, § 2 of the Income Tax Code 1992 (income-tax-code-art-393, in force 1 January 2020) doubles the amount not paid over and assesses it as an administrative fine on the offender, and lets the King set reductions; art. 54 of the Recovery Code (recovery-code-art-54) gives the tax joint liability, capped at 35% of the price excluding VAT (§ 4), for debts at contract conclusion and those arising during performance (§ 6), and art. 55, § 4 excludes it where withholding was correctly made. The limitation still says the 35% cap is 'per the register'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add art. 393 § 2 ITC 1992 and Recovery Code arts. 54-55 as evidence; replace 'per the register' with the art. 54 § 4 citation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69258e4b53712e762acc1313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1142618fc5f8ec7f8ab0642e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Income Tax Code art. 354 (assessment period for the fine), not archived"],
+      "attestation": {
+        "propositionSha256": "9c5df491512713c1f13929224d3ad185cdcda835e67293f868b4f54257364ca4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Fine of double the amount and joint liability confirmed by law; add legal evidence."
+    },
+    {
+      "propositionId": "lk-177442f5-965f-49d0-8615-f2000ddd5676",
+      "inputSha256": "fed9ac0668f7e60713152b64004f3a84e2f750675be6734f1decc67df67984e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "An obligation proposition evidenced only by RSZ guidance although the binding texts are archived: art. 30bis § 4 of the Act of 27 June 1969 (35%), art. 55 of the Recovery Code (15%) and art. 15/1, § 6 of royal decree no. 38 (15%). The law's trigger is a payment of part or all of the price to a co-contractor that has debts at the moment of that payment, with the withholding made at that payment and limited to the amount of the debts; the 'must check' duty is guidance wording, not a statutory duty (the law gives the public databases probative force). The condition 'has debts as published' omits the moment-of-payment test that Q-f4b4d169 records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite the three legal provisions; reword the action as: at each payment of part or all of the price, withhold and pay over where the co-contractor has debts at the moment of payment (35% social RSZ/fund, 15% RSVZ, 15% tax, excluding VAT, limited to the debts); mark the check-before-contract-and-payment step as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 30bis § 4 also excludes the social withholding for a contractor that is an employer not established in Belgium, without social debts in Belgium, whose workers all hold a valid posting certificate; the scope (works in immovable property, ready-mixed concrete, and other sectors) is left as 'covered activities'.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the posted-workers exclusion and the scope of art. 30bis § 1 / art. 53 Recovery Code.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4cb9a08f36715be585e07a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd56ef9fff3f91ac7a313ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fed9ac0668f7e60713152b64004f3a84e2f750675be6734f1decc67df67984e9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Private-purpose exclusion matches art. 30bis § 10, art. 58 Recovery Code and art. 15/1 § 7. Needs the legal trigger and evidence."
+    },
+    {
+      "propositionId": "lk-5e5dea03-dea9-439e-bda4-7d7273b4def7",
+      "inputSha256": "1289320b2d41513e453df926f393f3086e7b697ef4bed707718519c37bf33ca4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The proposition presents 'for the tax part an attestation must be requested from FOD Financiën' as the proof requirement for the consultation. Art. 55, § 5 of the Recovery Code (recovery-code-art-55) gives FOD Financiën's public database probative force for arts. 54 and 55, as art. 30bis § 4 does for RSZ's; Q-f4b4d169 (closed) records that each database has probative force and no text requires a kept copy. The neighbouring FAQ text (p-15bee4ef2a912785b70b9baa) and the overview (p-b2539731b4a7b85ab392e8a0) show the FOD attestation serves to obtain the structured payment communication. Guidance is stated as a legal proof obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State that for both parts the public database has probative force by law (art. 30bis § 4; Recovery Code art. 55 § 5); describe the FOD attestation as a guidance payment step that yields the structured communication; cite Q-f4b4d169 and note that RSZ/RSVZ may ask for documents afterwards.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Combines a permission (no copy needed), a social-part evidence statement and a tax-part step; 'obligation' kind fits only the last.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Split or reclassify as a definition/evidence proposition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1289320b2d41513e453df926f393f3086e7b697ef4bed707718519c37bf33ca4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Social-part statement supported by law; tax-part statement misframed."
+    },
+    {
+      "propositionId": "lk-90720c23-a27b-45e2-84ec-7ec14f0e62b7",
+      "inputSha256": "d0475f02db1a0f59f77147013b2aae1d73177e9a80619fa3957c122687129cf1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The list is RSZ guidance on who may be published. Art. 30bis § 3 supports the non-employer contractor or principal listed after 30 days of a registered notice for joint-liability debts (e3) and art. 15/1 of royal decree no. 38 the self-employed (e5); no archived text states the two-year deregistration window (e2) or the PDOK foreign-undertaking item (e4).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a limitation that the two-year window and the foreign-undertaking item have no archived legal basis.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ee4bffe381d021be804e4ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1110af1bbcfa3b670675303f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15102e6e1a637ccfb9a85a4c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree listing debtors under art. 30bis § 3, not archived"],
+      "attestation": {
+        "propositionSha256": "d0475f02db1a0f59f77147013b2aae1d73177e9a80619fa3957c122687129cf1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Guidance-only definition correctly labelled; Flie reads the status and decides nothing."
+    },
+    {
+      "propositionId": "lk-a306012f-a61e-44cb-8120-efdb5cc5503b",
+      "inputSha256": "55aca6a4f7330568501d10a5ab42d46b742df677d6d329761c89bd958ef7e89f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46ca57f405b1a5b945019f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66f6339d9ef92c4c4a52dab9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2539731b4a7b85ab392e8a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842ff44eb86faa0df38fb5f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal-decree-2024-07-17 art. 53bis/2 not reread by me (conflict 24 relied on as recorded)"
+      ],
+      "attestation": {
+        "propositionSha256": "55aca6a4f7330568501d10a5ab42d46b742df677d6d329761c89bd958ef7e89f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Accounts and 'immediately, with the invoice payment' match the guidance; art. 30bis § 4 and art. 55 Recovery Code require withholding and paying over at the payment. Account conflicts 24 and 26 already recorded."
+    },
+    {
+      "propositionId": "lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50",
+      "inputSha256": "9199e810eccbef479e1a2c6155cdc05397b417c8cfbe3bd96c3564dd8a78009b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "For the tax part the archived law states a different rule: art. 53, 5°, last paragraph, of the Recovery Code (recovery-code-art-53) says that sums covered by a correctly respected payment plan, and debts suspended during judicial reorganisation (Code of Economic Law book XX), are not debts for arts. 54 to 59. The guidance's 'deferral without court proceedings' / 'strictly respecting a final court decision' and its 'can be exempted' modality do not match; the judicial-reorganisation case is missing. The social-part basis is not cited and was not found in the archived texts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Recovery Code art. 53, 5° rule for the tax part as the law in force (automatic exclusion from 'debts', payment plan and reorganisation suspension), keep the RSZ wording as guidance, and record the social-part basis as unknown.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2539731b4a7b85ab392e8a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41e4c0f75b643f196b2721e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c3fa188694fac07a8deabd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Legal basis of the social-part payment-plan exclusion (royal decree under art. 30bis § 3), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "9199e810eccbef479e1a2c6155cdc05397b417c8cfbe3bd96c3564dd8a78009b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Guidance differs from art. 53 Recovery Code for the tax part."
+    },
+    {
+      "propositionId": "lk-c222a952-5f98-4c11-8c0d-0926ac62074e",
+      "inputSha256": "6bd0a736275c9cbe51c985b2e6be763606932664d200b3142855ac3366cf9e31",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 30bis of the Act of 27 June 1969 (archived) makes the joint liability inapplicable where withholding and payment were correctly made at each payment (§ 4, fourth paragraph) and deducts any sums paid over otherwise (§ 4, fifth paragraph); it also extends the liability to debts arising during performance (§ 3) and to the partners of temporary and internal partnerships, and excludes private natural-person principals (§ 10). None is recorded, and the condition limits the debts to those at contract conclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the § 4 safe harbour and deduction, the debts arising during performance, the § 10 exclusion and the § 3/2 cascade, citing art. 30bis.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 65% cap cross-reference in the law in force is art. 54, § 4 of the Recovery Code, not art. 402, § 4 ITC 1992 (art. 30bis § 3, amended by the Act of 13 April 2019, in force 1 January 2020).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace the cross-reference with Recovery Code art. 54 § 4.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8c3fa188694fac07a8deabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69258e4b53712e762acc1313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6bd0a736275c9cbe51c985b2e6be763606932664d200b3142855ac3366cf9e31",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "Liability and the price caps confirmed by art. 30bis § 3; safe harbour missing."
+    },
+    {
+      "propositionId": "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9",
+      "inputSha256": "cf40ae6a0c7bf071249b0c06e3ff93507fa7d1dad646acd48cdc8c27d1b3d291",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition and quantity state the guidance boundary ('hoger dan 7143 euro (excl. btw)') as the rule. Art. 30bis § 4, sixth paragraph, of the Act of 27 June 1969 (law in force, archived) reads 'hoger dan of gelijk aan 7 143,00 euro' and states no VAT basis; Q-e694eb3e conflict 25 records this. Under D-047877e9 the default is the law's value (inclusive) and both readings must be shown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: invoice amount of EUR 7,143.00 or more (art. 30bis § 4; inclusive; VAT basis not stated); guidance reading: above EUR 7,143 excluding VAT; cite conflict 25. Add the law's consequence: if the co-contractor confirms higher debts or gives no certificate within a month, 35% of the invoice is withheld.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07125259ff11e2a43ec71a65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf40ae6a0c7bf071249b0c06e3ff93507fa7d1dad646acd48cdc8c27d1b3d291",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 1 of the Act of 27 June 1969 and art. 53 of the Recovery Code cover works in immovable property, so the rule reaches a Belgian construction company as principal, contractor or subcontractor.",
+        "blind": true
+      },
+      "notes": "No limitation for the RSVZ part confirmed by art. 15/1 of royal decree no. 38 (no certificate provision)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

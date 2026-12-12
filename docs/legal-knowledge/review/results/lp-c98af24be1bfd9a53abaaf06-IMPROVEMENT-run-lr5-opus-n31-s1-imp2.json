@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c98af24be1bfd9a53abaaf06",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-s1-imp2",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e5c0204a8acdd35877499faf65b3b91d2f067d44",
+  "startedAt": "2026-12-11T16:52:01Z",
+  "completedAt": "2026-12-11T16:55:12Z",
+  "assigned": [
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+    "lk-4d4ab8b5-b58c-4014-b585-84375b993535"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "67894a741fa5e84931f68523be9e07e1d6c63f2eed13673e8c027c3e331868e2",
+      "outputSha256": "32949bc4e6a78366930009e7941ba37bc0c1b15961db31d3781c3401530c9590",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus fin-s1-a f1] Art. 4, § 1 of the Soil Decree (version 1329939 from 1 April 2019, passage p-9be3b495b3658523159c337e) sets the start of every term in the decree unless otherwise provided (day after a registered letter with receipt is offered; third working day after posting a registered or ordinary letter unless the addressee proves otherwise; day after a receipt) and that a term ending on a Saturday, Sunday or legal holiday runs to the next working day. 'Within thirty days after notification' read without it, and the negative scenario counting thirty days from notification, misstate the deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add art. 4, § 1 as evidence, state the start day per mode of notification and the expiry rule in timing, and adjust the negative scenario.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 4, § 1 (version 1329939 from 1 April 2019, the only archived version): it sets the start of every term in the decree unless a provision says otherwise, and art. 154, § 1 sets no other start rule. Quoted § 1 (opening, 1°, 2°, 3° and the expiry paragraph) as evidence; timing now states the start day per mode of notification, expiry at midnight and the rollover to the next working day; quantity and negative scenario no longer count thirty days from the notification itself; title points to art. 4, § 1. Digital notification start and 'werkdag' left unknown. Dated limitation added.",
+          "resolutionEvidence": ["p-9be3b495b3658523159c337e"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus fin-s1-b f1] Art. 4, § 1 (p-9be3b495b3658523159c337e) sets when the decree's terms start and the rollover to the next working day after a Saturday, Sunday or public holiday; the thirty-day appeal term is stated only as 'within thirty days after notification', so the deadline record is incomplete for date computation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a timing note on the art. 4, § 1 start and the next-working-day rollover.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved by the same edit as f1.",
+          "resolutionEvidence": ["p-9be3b495b3658523159c337e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "LR5 improvement 2; review stays null until re-review."
+    },
+    {
+      "propositionId": "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+      "inputSha256": "1429467612e706d253c8ea9a1268e97304e8e7f87d153d8bf3294590d460e76f",
+      "outputSha256": "4e628b8f114424cc8da8a72c8dd16445c9fb94e0ccf6a0c4842d2c1ae9b0bd85",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus fin-s1-a f1] Art. 4, § 1 of the Soil Decree (version 1329939 from 1 April 2019, passage p-9be3b495b3658523159c337e) sets the start of every term in the decree unless otherwise provided (day after a registered letter with receipt is offered; third working day after posting a registered or ordinary letter unless the addressee proves otherwise; day after a receipt) and that a term ending on a Saturday, Sunday or legal holiday runs to the next working day. 'Within thirty days after notification' read without it, and the negative scenario counting thirty days from notification, misstate the deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add art. 4, § 1 as evidence, state the start day per mode of notification and the expiry rule in timing, and adjust the negative scenario.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 4, § 1 (version 1329939 from 1 April 2019, the only archived version): it sets the start of every term in the decree unless a provision says otherwise, and art. 154, § 1 sets no other start rule. Quoted § 1 (opening, 1°, 2°, 3° and the expiry paragraph) as evidence; timing now states the start day per mode of notification, expiry at midnight and the rollover to the next working day; quantity and negative scenario no longer count thirty days from the notification itself; title points to art. 4, § 1. Digital notification start and 'werkdag' left unknown. Dated limitation added.",
+          "resolutionEvidence": ["p-9be3b495b3658523159c337e"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus fin-s1-b f1] Art. 4, § 1 (p-9be3b495b3658523159c337e) sets when the decree's terms start and the rollover to the next working day after a Saturday, Sunday or public holiday; the thirty-day appeal term is stated only as 'within thirty days after notification', so the deadline record is incomplete for date computation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a timing note on the art. 4, § 1 start and the next-working-day rollover.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved by the same edit as f1.",
+          "resolutionEvidence": ["p-9be3b495b3658523159c337e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "LR5 improvement 2; review stays null until re-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 24
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

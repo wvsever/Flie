@@ -1,0 +1,1176 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-1f003125db65356ffaed8faf",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p113-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3a952d088dfada181a79c60deecfa7f554c49701",
+  "startedAt": "2026-12-11T08:52:15Z",
+  "completedAt": "2026-12-11T08:56:59Z",
+  "assigned": [
+    "lk-021841b3-b280-41bf-a585-b52795f6cd1c",
+    "lk-05d437e1-cc45-4f66-b178-1580205c754c",
+    "lk-06fb7ff5-6abb-43d3-a52f-6e9fe93c9496",
+    "lk-1047a272-376a-499f-8d51-6bd4d2dc9235",
+    "lk-1a03bbd5-2088-4173-8b97-1de00f8663f1",
+    "lk-1af2efda-2c47-43b9-ad74-e0cc497d7367",
+    "lk-1fdbd7b4-b263-4a2d-9a2d-117c87016339",
+    "lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e",
+    "lk-3046470d-fa43-495b-98fe-9f0ebae82cef",
+    "lk-3b74382c-b0e1-44fd-80ab-e0ed56b75e4d",
+    "lk-43e04a97-80d2-4ce0-a63f-981089368d3d",
+    "lk-45ca6d64-1443-413f-ac06-ab595710e50f",
+    "lk-467375d1-175f-4cc0-9fea-47d63305fafe",
+    "lk-47dad787-c51a-4af2-9cf1-7c4c282710cf",
+    "lk-4b19b7c2-be87-4f77-a220-c2fc533f47f5",
+    "lk-55e491f3-890f-47a9-9d17-d9f7f1c60ae7",
+    "lk-5970deb0-8c50-45eb-970c-e31fb844a358",
+    "lk-609ea85b-6a24-4ffd-893c-e2f857a6e1af",
+    "lk-63fda475-75b2-4213-9558-5ac0507b0dc0",
+    "lk-66318f97-845b-478e-9716-8f81ca702d6b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-021841b3-b280-41bf-a585-b52795f6cd1c",
+      "inputSha256": "5f6591c7061373f82203abfcd2a7b1e15c4e952e18e0d2214b4410d3a1710bd3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says a refund needs valid bank details 'given in the VAT declaration'. Art. 8/1, § 1, 2° of royal decree no. 4 and art. 2 of royal decree no. 10 require the bank account to be communicated through the royal decree no. 10 start or change declaration, not the periodic VAT return; the condition text gets this right, the title does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "In the title, replace 'given in the VAT declaration' with 'communicated through the royal decree no. 10 start or change declaration'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4337ef2f081b42d527246a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-697099ea72d620cd21348b38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da6128bd231d7bf2961e829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96e874b8eadae16714a28cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8530d164426dfbb498f373c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f390e4c5995c09737bb206b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-680066fde90e2ee5cf1adb99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e2c19031979aec54c1e49c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d68259426c10f09300c470ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a6d03e3df3ddd22512fbca9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 83bis (provision account): not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "5f6591c7061373f82203abfcd2a7b1e15c4e952e18e0d2214b4410d3a1710bd3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Checked art. 8/1 §§ 1-3 of RD 4 (text from 10.01.2026) and RD 10 art. 2 against the collection and the RD of 17 December 2025 (art. 23 only renames the RD 10 declaration). EUR 2.50, EUR 50, late-return timing and the bank-change rule match. The normal entry deadline of § 2 al. 1 (the § 1 al. 2 term) is not restated; acceptable."
+    },
+    {
+      "propositionId": "lk-05d437e1-cc45-4f66-b178-1580205c754c",
+      "inputSha256": "86fddca64d3f3f2fe805e1ba3a98acf8c28c8e021a664c3f8d97aa6ab2c501af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c3a5a796689cd9026f09878",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4d9c72d026feba0b73018b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a80914146890347bdb8b39e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f32d216ce5d18a35607c7f36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81b4393afa584d062d51658b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a522126a276668ca13d2bfa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26e3d923dbdf881764266403",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a06b51c28954ff75ffe09610",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 51 § 2 (whether art. 20 reverse charge falls under 7°): not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "86fddca64d3f3f2fe805e1ba3a98acf8c28c8e021a664c3f8d97aa6ab2c501af",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 3 art. 3 § 1 1° and 7° match the version inserted by the RD of 17 December 2025 (adds § 2bis, from 1.1.2026); art. 4 three-calendar-year rule matches. Limitation on art. 20 coverage is properly bounded."
+    },
+    {
+      "propositionId": "lk-06fb7ff5-6abb-43d3-a52f-6e9fe93c9496",
+      "inputSha256": "6c9cbff7373338a2809fe04d08284792054fe0dd1f1f2bec7fb115428fbc9b8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-318c3bbddf21c2cd19625114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-438615809ea8189c9384fcc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f76a43af3372e175fc2a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e95179e4daab693c0d3daa62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49b5abd89cb1a18285cb9e9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3592ac0a84f548cd6022d226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a31d85bce4f133c1f2f3614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7db1baaa279066044fc67f10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f52833e3e663e87424465544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49920c5381e52abb68ac4a9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2383cd38fa26357f05ac868",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85df159a46fefb2d4568ddee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a6eb3f4f433569347d7f6d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-674da04b5cd044c355157305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code arts. 55 § 3 and 58sexies: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "6c9cbff7373338a2809fe04d08284792054fe0dd1f1f2bec7fb115428fbc9b8b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 7 art. 5 §§ 1, 3-5, art. 7 § 2 and art. 45 match. Not restated but not misrepresented: § 2 ten-day deferral and § 6 withdrawal with a 12-month waiting period; an improver may add § 6 as context."
+    },
+    {
+      "propositionId": "lk-1047a272-376a-499f-8d51-6bd4d2dc9235",
+      "inputSha256": "26459c2357d63a2a257ce4502afd179a49f2410e22ab5e21317a7609a1699db4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The discharge of the contractor absent written contest is stated for rubrics XXXI and XXXIII only, but rubric XXXII § 1 (cited passage p-8e8c4ad337125be5a0cf0861) has the same second paragraph ('Sauf collusion ... conformément à l'alinéa 1er, 4°').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e17"],
+          "proposedCorrection": "Name rubric XXXII § 1, second paragraph as well and cite its sentence from p-8e8c4ad337125be5a0cf0861.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f64f791b73d7098f91e37e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a188ce5641f9866f023146a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b2428f0edff55728a43f562",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2155df82c96cc6c66329206",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c556d50e3e3e8ddfbb290de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e8c4ad337125be5a0cf0861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e15c94525a8e2f85026b45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dcf479a63bfc06b9638b523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a12d6a8ccbb8932b0bdee247",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27fedc935397f5f955433953",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa002979271ad281f5ccb8f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "26459c2357d63a2a257ce4502afd179a49f2410e22ab5e21317a7609a1699db4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Statement wording of rubrics XXXI, XXXII and XXXIII checked against the collection; rubric XXXI current text (from 29.07.2025) also checked against the archived FisconetPlus rubric XXXI page (vat-rates-table-a-xxxi), Dutch statement identical in substance."
+    },
+    {
+      "propositionId": "lk-1a03bbd5-2088-4173-8b97-1de00f8663f1",
+      "inputSha256": "970c8873d47f802b4138881a1832f828b95a3678c2d3d06dfaa62a42716f9809",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dadccee36c77188614aa7084",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8034927e497771840db3bb3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d25aa88322c644cc7617833d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91e61049310f3d04325f324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4e67538d675d6755c3383f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial criteria for small equipment and tools: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "970c8873d47f802b4138881a1832f828b95a3678c2d3d06dfaa62a42716f9809",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 3 art. 6 (text from 20.02.2026), art. 7 and art. 8 match. Art. 8, 2° (VAT Code art. 79 § 1 al. 2) is not restated; acceptable."
+    },
+    {
+      "propositionId": "lk-1af2efda-2c47-43b9-ad74-e0cc497d7367",
+      "inputSha256": "faefa87952c84c34fdddc3c2909112e37959d6844e2c7e5c9a330a594b91e4c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc3fd80f846872cb6a417034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d47da74da3c79055fb91f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f07d36a767a253068fa105d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f40f4ac7c0c54d7c1fe3402b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdf610e908a9116c8b785e1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a808bf4c20e25aaf271ab99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a961626093e2bc80300ce0a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1028fb8aa26fa375e6698fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd1dd0ddc0f50a00950dc06c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90cc1d0dab3d9bc6fcc2bdec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code arts. 70, 73 and 91: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "faefa87952c84c34fdddc3c2909112e37959d6844e2c7e5c9a330a594b91e4c9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 4 arts. 6, 9 § 1, 13 and 14 match, including the 1.4.2019 version notes. Art. 9 header says § 3 restored from 1.7.2022 while the body shows § 3 repealed; not used by the proposition."
+    },
+    {
+      "propositionId": "lk-1fdbd7b4-b263-4a2d-9a2d-117c87016339",
+      "inputSha256": "f13132dbdcb30b1a8043393419915bc5605bf580eb241cb4b76fcaa4c4f1399e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-356fc8a60f945f949721fe48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b39ac10f935bbe31eccbdbdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218ab7d96c20f307e1509ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76dba0e00e4a99ee3ccddb86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9023f6ded618ada551c22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5b376242fb0b5116ac3ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e1b693d6fa0fe71ae6dbd3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1478ea7b84df41c2221b92bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial rules on corrective documents: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "f13132dbdcb30b1a8043393419915bc5605bf580eb241cb4b76fcaa4c4f1399e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 1 art. 12 matches the RD of 17 December 2025 amendment (§ 2bis references, from 1.1.2026). Placing the Minister's power under timing is odd but harmless."
+    },
+    {
+      "propositionId": "lk-2fafc2ef-cb8f-44a6-b871-ed64f6fb2c4e",
+      "inputSha256": "4ea831a47284afcf297883593f0a821ad94f137e4ca57fb82133acf8879ba5b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-abdb2b10be22d9bb27f515b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-865fdc76b862ff1e0005fc5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d76ec42f90ae4afa0fa803dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaf329525e79de63276bc217",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 70 § 4: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "4ea831a47284afcf297883593f0a821ad94f137e4ca57fb82133acf8879ba5b8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Amounts of section 2, I, A and the first B tier checked in a layout extraction of the PDF; they match. The scope of the second-offence rule after point C is properly left open."
+    },
+    {
+      "propositionId": "lk-3046470d-fa43-495b-98fe-9f0ebae82cef",
+      "inputSha256": "e6fe19c7a02df4ef3b50dc7c147ac415f414723e35ccbcdb3165a797c63d55f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6c00bed26e6781d7fd805a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5643ab171a308fccf38fc0c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e0df6b9c73c484a6475527c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3173aacaae397d69c4956130",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EN 16931 / Peppol BIS rounding rules: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "e6fe19c7a02df4ef3b50dc7c147ac415f414723e35ccbcdb3165a797c63d55f4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 8 arts. 1-2 match, including the paragraph added by art. 10 of the RD of 17 December 2025 (in force 1.1.2026, art. 33)."
+    },
+    {
+      "propositionId": "lk-3b74382c-b0e1-44fd-80ab-e0ed56b75e4d",
+      "inputSha256": "28a68629e2d188eb2773656b6a366d71063c69bc91c6d656987f2c894cc871f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f61030a762c0417fc5cf1fa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-680212bc00290f6b7902920f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-133ccf261a8b5e21a0320b67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90a5dc356d57043239a0bc94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6485a612150b8ad31c5a912e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8129d20d631b78b861eae92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe090a5d81134fceca139677",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code arts. 56bis § 2 and 56ter § 1 (threshold amount, excluded activities): not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "28a68629e2d188eb2773656b6a366d71063c69bc91c6d656987f2c894cc871f4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 19 art. 5 §§ 1, 3 and 5 match; § 2 (excess over 10%) is properly bounded as not claimed."
+    },
+    {
+      "propositionId": "lk-43e04a97-80d2-4ce0-a63f-981089368d3d",
+      "inputSha256": "700e7d4029324961d3c400b8fe40271b71df8102fb7cc89d6c992d9b3066217e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The supplier's invoice duty under art. 20 § 3 (omit rate and tax, carry the 'Autoliquidation' statement) is a separate obligation of a different actor, recorded as an exception to the customer's duty to pay the tax.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e13"],
+          "proposedCorrection": "Move the invoice rule to a condition or a separate statement naming the supplier as actor, keeping the discharge sentence as the exception.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-462a347aad2c7a07d37d9e1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8fb6fddcce0bbc4f89040b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57701bb9e32be04ea684252f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1582a0b752cf074d28c633e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9d050d29f3391b0788c148",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f1a631815d1c80ac57ede95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9ce2a9904e7b2c86e1eb955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e578e0140336ebd75296f2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 19 § 2: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "700e7d4029324961d3c400b8fe40271b71df8102fb7cc89d6c992d9b3066217e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 1 art. 20 §§ 1-4 match (§ 4 replaced from 1.1.2024); French mention checked."
+    },
+    {
+      "propositionId": "lk-45ca6d64-1443-413f-ac06-ab595710e50f",
+      "inputSha256": "6cd2ac6db9cf78e99035d3f56d5e9ae9070ae9a4035bb90e3f2bd9b10752522d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-15387cb978e9a2b12f4737b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8446b361cfd7ac1bf5692f18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aed784be6c26742620b539a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-803816bdec16f120903b421d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a374df273fd7aa9555b38cf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-501897cbb966b801002afb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74857d56a998bfd2a23c7928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-336e14cd1c27672f9da0a7f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfbc923c71b6c584a0ee47b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29c210928f98ecef4b95afcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20535769e6925dcdc335c0bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code arts. 70 and 71 (current paragraphs to which the tables map): not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "6cd2ac6db9cf78e99035d3f56d5e9ae9070ae9a4035bb90e3f2bd9b10752522d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 41 art. 1 and the footnotes (8), (9) and (10) of table G match; the 10%/20% rows are correctly bounded as examples. The RD of 17 December 2025 changed only table G section 1 Ibis and section 2 VIII.5, not the rows claimed."
+    },
+    {
+      "propositionId": "lk-467375d1-175f-4cc0-9fea-47d63305fafe",
+      "inputSha256": "5c723a938a77b457f58ab49845fa6d15490c5e4fde62eae229df1722554305c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title and action state, as the current rule, that taxable persons keep the art. 23 and art. 25 registers. Art. 27 of royal decree no. 1 in its text from 10 January 2026 (cited e11, e12, e14; replaced by art. 3 of the royal decree of 17 December 2025) now provides that taxable persons include the arts. 24 and 26 particulars in their accounting and that doing so replaces keeping those registers. The proposition treats this as an unresolved 'tension' exception, so the headline obligation reflects the pre-2026 position. The report to the King of the 17 December 2025 decree (archived source vat-royal-decree-2025-12-17, explanatory, not binding) confirms the intent: registers as such only for taxable persons whose accounts cannot hold the particulars.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e14", "e10"],
+          "proposedCorrection": "Restate the main rule as: taxable persons record the arts. 24 and 26 particulars for goods sent to another Member State (art. 23 cases) and goods entrusted for contract work (art. 25 cases) in their accounting, which replaces keeping the separate registers (art. 27, text from 10 January 2026); art. 29 formalities (no gaps, legible corrections, numbering and stamping, electronic keeping) apply to registers that are actually kept. Remove 'the tension is not resolved here' or bound it as an interpretation for the company's advisor, and cite the explanatory report only as non-binding context.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-857d9035fc6f7b8c06cc3b6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1c46781f0dd15d9b93b18f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd49523df0d1ef0e31ee10f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f9104bac955b49e705bd2fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb2bff9aec8b13a4ea26af5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a4f1e77f9e3e7eebb5039c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f69faf6baaa818d5210054e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3784ea142dc01d7ccf34825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7144b1c0ed730e28fbf950c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33f0ba2be4604956a9054811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb42d93ca227057560c12eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf7078373d3121bf4b2005f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a46dfd358a1d9b350e8b227c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb7be748a4ceac5c885e6743",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f034268f20c0d40a31a520",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d20dd20111a9ba9d767e35ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "5c723a938a77b457f58ab49845fa6d15490c5e4fde62eae229df1722554305c0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. 23, 25, 27 and 29 of RD 1 read in the collection; art. 27 replacement and its purpose checked in the archived royal decree of 17 December 2025 (art. 3 and the report to the King)."
+    },
+    {
+      "propositionId": "lk-47dad787-c51a-4af2-9cf1-7c4c282710cf",
+      "inputSha256": "3628eaf4fde5e1a64e3362176d918e74bb9d28f3969ca6168b67a0faf8bd3948",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cd4fa8a25a78bf993ff5275b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03cae56a61cb76b21432187a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2261853efaba55d4d8a53076",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0cfdf7e2abf3c7031513aef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 53 § 2bis was archived (vat-code-art-53) but not needed: the proposition makes no claim on who must issue structured invoices",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "3628eaf4fde5e1a64e3362176d918e74bb9d28f3969ca6168b67a0faf8bd3948",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 1 arts. 13ter and 13quater (inserted from 1.1.2026 by the RD of 8 July 2025) match."
+    },
+    {
+      "propositionId": "lk-4b19b7c2-be87-4f77-a220-c2fc533f47f5",
+      "inputSha256": "dcf8d78eca68863f519f96431f3b34059dddb9e7f8fbbd6376845681839a56c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d61907f21a1bddf1964c8952",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9836aec6d682991b1d265be3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b38349fb1e5e3c75fad3c5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a10b5b6735402d17bda51f67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 53quinquies (who must file): not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "dcf8d78eca68863f519f96431f3b34059dddb9e7f8fbbd6376845681839a56c1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 23 art. 1 §§ 1-2 match (coordination no. 5, last amended 1.1.2025). § 3 (list within three months after ceasing taxable or deductible activity) is not restated; acceptable for this atomic statement."
+    },
+    {
+      "propositionId": "lk-55e491f3-890f-47a9-9d17-d9f7f1c60ae7",
+      "inputSha256": "457cbca1777de309c2da522ed7b0208b697ac1f3c1d5a008cf365a77d2d4ba8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6e1b693d6fa0fe71ae6dbd3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1478ea7b84df41c2221b92bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7200d33c1920e7c87113c423",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4fa8a25a78bf993ff5275b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 51 §§ 2 and 4: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "457cbca1777de309c2da522ed7b0208b697ac1f3c1d5a008cf365a77d2d4ba8d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 1 art. 13 matches (4° inserted and al. 2, 2° replaced from 1.1.2025)."
+    },
+    {
+      "propositionId": "lk-5970deb0-8c50-45eb-970c-e31fb844a358",
+      "inputSha256": "f881068dd43fd81e4a98edcd5365df1832bc31bb7131adb11699b3ea2f837bd5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 1 § 1 of royal decree no. 3 applies 'sous réserve de l'application de l'article 45, §§ 1erbis, 2 et 3, du Code' (e.g. the limits for passenger cars). This reservation is in the cited passage but not stated as an exception; the limitations only say art. 45 was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: 'Subject to VAT Code art. 45, §§ 1bis, 2 and 3 (not read here)', with a quote of those opening words of art. 1 § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33af4cdb25d29eee1e0042de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64f85ebb6efacf6e7bc01abc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e09a83dcaafffd42d0f9b007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e4f3d1d4c271a114447a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c3a5a796689cd9026f09878",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fa08a188776839a7f779458",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 45: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "f881068dd43fd81e4a98edcd5365df1832bc31bb7131adb11699b3ea2f837bd5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 3 arts. 1-2 match."
+    },
+    {
+      "propositionId": "lk-609ea85b-6a24-4ffd-893c-e2f857a6e1af",
+      "inputSha256": "6b9713a5d9276b26af04f4f1c04bb27b9d9feb2d5c933bc46be407525a84d7e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a06b51c28954ff75ffe09610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8eff562faff65c3b9e630bde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64bf0ab374f256aa78f48a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dadccee36c77188614aa7084",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26e3d923dbdf881764266403",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 79: not archived",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "6b9713a5d9276b26af04f4f1c04bb27b9d9feb2d5c933bc46be407525a84d7e7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 3 art. 5 §§ 1-2 match (replaced from 1.1.2011). 4° concerns tangible movable goods not yet transferred; 'goods not yet sold' is an acceptable paraphrase."
+    },
+    {
+      "propositionId": "lk-63fda475-75b2-4213-9558-5ac0507b0dc0",
+      "inputSha256": "316dae9523991cf3bd1d0ea0bbdb580367ff1904577971330b6f580db9079fdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3481eb692023be1b75d2631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaafa831ba8a8344d6634189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5f6849b888be2d58f68b10",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VAT Code art. 60 (general retention period) was archived (vat-code-art-60) but not needed for this narrow claim",
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "316dae9523991cf3bd1d0ea0bbdb580367ff1904577971330b6f580db9079fdd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 1 art. 8 matches."
+    },
+    {
+      "propositionId": "lk-66318f97-845b-478e-9716-8f81ca702d6b",
+      "inputSha256": "5fde9a5a1b50cc12e5417b1f783861de71054b68d22ba5eda1bbc8d46c63be41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-157954c2570bf7362cb8c394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2484cedf85c6b1a6179cdfe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5df1251f64f46e69926c0df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d1e8faf48f6f521fa730b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97fcf4ae03df7b85b8f3bd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a6a2987e00dbc988653489",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette (authentic) text of the cited VAT royal decree: not archived; only the FisconetPlus unofficial coordination (secondary, updated to the royal decree of 14 February 2026) was read, so amendments after 14 February 2026 are unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "5fde9a5a1b50cc12e5417b1f783861de71054b68d22ba5eda1bbc8d46c63be41",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian VAT royal decree applying to VAT taxable persons established in Belgium, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "RD 1 art. 5 § 1 items claimed match; the list is explicitly bounded as incomplete. The RD of 17 December 2025 does not amend art. 5."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.6,
+      "detail": "exit 0; no errors; warnings only (version-status notes on unrelated records); 6264 propositions checked on 2026-12-11"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "FAIL",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "exit 1, run twice (6 then 12 errors as other sessions edited the corpus). Every error is LIFECYCLE_MISMATCH on SPLIT_FROM edges of records outside this package (lk-b7ea09ba, lk-db8e4ea4, lk-eb8c6773: in-progress split improvements by other sessions); no error or warning names any of the 20 assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "exit 0, full corpus re-run after the concurrent split was committed: 6273 records, 200 edges: 0 error(s), 3 warning(s), 0 dependency cycle(s), 3 unresolved dependenc(ies); register {'errors': 0, 'warnings': 0}"
+    }
+  ],
+  "effort": {
+    "toolCalls": 47
+  }
+}

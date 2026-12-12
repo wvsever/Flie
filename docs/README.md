@@ -16,8 +16,18 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Belgian contract sources (BE1 manifest) | [docs/belgium-sources.md](belgium-sources.md) |
 | Legal sources for the top complaints, with a download script | [docs/legal-sources.md](legal-sources.md) |
 | Legal knowledge navigation by source, topic, article and paragraph | [docs/legal-knowledge/README.md](legal-knowledge/README.md) |
+| Independent QA stabilization audit (29 corrected propositions) | [QA audit, 11 December 2026](qa-stabilization-audit-2026-12-11.md) |
+| Construction dispute prevention and management (proposed) | [docs/construction-disputes.md](construction-disputes.md) |
+| Construction disputes legal research backlog | [docs/legal-knowledge/disputes/README.md](legal-knowledge/disputes/README.md) |
+| Construction dispute synthetic acceptance scenarios | [docs/legal-knowledge/disputes/scenarios.md](legal-knowledge/disputes/scenarios.md) |
+| Construction disputes source register (DSP-R1) | [docs/legal-knowledge/disputes/sources.md](legal-knowledge/disputes/sources.md) |
+| Construction disputes progress dashboard | [docs/legal-knowledge/disputes/progress.md](legal-knowledge/disputes/progress.md) |
+| Construction disputes case-law proposal | [docs/legal-knowledge/disputes/jurisprudence.md](legal-knowledge/disputes/jurisprudence.md) |
+| Construction disputes benchmark (DSP-R3) | [docs/legal-knowledge/disputes/benchmark/README.md](legal-knowledge/disputes/benchmark/README.md) |
+| Standards in structured form (EN 16931 for invoicing) | [docs/legal-knowledge/standards/README.md](legal-knowledge/standards/README.md) |
 | Monthly regulatory watch: official sources to check each month | [docs/regulatory-watch.md](regulatory-watch.md) |
 | Texts still to download, with where to get each and what it unblocks | [docs/texts-to-download.md](texts-to-download.md) |
+| Paid standards the saved texts cite, for a company that wants to buy them | [docs/texts-to-buy.md](texts-to-buy.md) |
 | Photo capture and private uploads | [docs/photos.md](photos.md) |
 | What works today and what is next | [STATUS.md](../STATUS.md) |
 | Release scope and sequencing | [ROADMAP.md](../ROADMAP.md) |

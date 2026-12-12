@@ -1,0 +1,644 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-09858a37e882af74140e8614",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n27-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fdd9a563c1c0223aeb924699864084e88b10deb1",
+  "startedAt": "2026-12-11T02:31:47Z",
+  "completedAt": "2026-12-11T02:34:29Z",
+  "assigned": [
+    "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+    "lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9",
+    "lk-67e95639-28d3-4660-bd83-c3159f4635fd",
+    "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+    "lk-78649ed2-bfa6-45ec-8e24-992c787ced06",
+    "lk-89086708-f962-42dd-ad41-f5640f4891e1",
+    "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+    "lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8",
+    "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+    "lk-fb23b9fc-6d0e-4ba0-963c-e6f3120c1927"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+      "inputSha256": "a9b11cd4812b1cbd3f2caba4d28039cf5747300ad57175d30f48b42cd4c23681",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 1, 3° (p-44b867ececa1090eb17ca268) puts making wooden objects for the building trade under this committee only where that is the undertaking's main activity, and applies the construction committee's working conditions to workers fitting those objects. This is the item most relevant to a construction company and is not in the 'among them' list.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 1, 3° with its main-activity condition and the proviso that construction working conditions apply to the fitters, or reference the separate border proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The logistics exclusion (KB 2007-05-07, p-4d46ac4c70ccc09d24e8b2dc) has no quote of its own (e8 covers only the white-collar exclusion of 2021) and leaves out its exception: 'behalve als deze activiteiten een onlosmakelijk onderdeel vormen van een productie- of handelsactiviteit'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Quote the logistics sentence from p-4d46ac4c70ccc09d24e8b2dc and add 'unless these activities are an inseparable part of a production or trading activity'; date the white-collar exclusion 1 April 2021 (footnote 2).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d46ac4c70ccc09d24e8b2dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8326da865d05c730c1d7cff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23ee5baef45aabfe2937b550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f738530bc066ed30459a3480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51e3a6f54f56908317daf9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Justel consolidation of the scope decree after the archived update (amendments after the archived date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "a9b11cd4812b1cbd3f2caba4d28039cf5747300ad57175d30f48b42cd4c23681",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The woodworking committee borders the construction committee for wooden building products and fitting, which matters when a Belgian construction company's committee is recorded.",
+        "blind": true
+      },
+      "notes": "Scope, 2021 extension to employees in general (footnote 1, in force 1 April 2021) and the white-collar exclusion read against the archived Justel text. Current consolidation after April 2021 not available."
+    },
+    {
+      "propositionId": "lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9",
+      "inputSha256": "4ca27c44a7ad4126d023723a60af4d9ed5fc06c3ac93a133ff3b2db7933ceb08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 1 makes the committee competent only for 'werknemers die hoofdzakelijk handarbeid verrichten' (p-129ba479b0bc458ff2ed14b8). The works list is stated without that worker-category limit. Also 'schilderen, stofferen en behangen' is rendered without 'stofferen'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "State that the listed works define the scope for manual workers (and their employers) and render e8 as painting, upholstering and wallpapering.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Justel consolidation of the scope decree after the archived update (amendments after the archived date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "4ca27c44a7ad4126d023723a60af4d9ed5fc06c3ac93a133ff3b2db7933ceb08",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The list of works defines the PC 124 scope for the manual workers of Belgian construction undertakings.",
+        "blind": true
+      },
+      "notes": "Every quote is in the archived art. 1. The list is explicitly partial (limitation). Amendments after August 2014 not verified."
+    },
+    {
+      "propositionId": "lk-67e95639-28d3-4660-bd83-c3159f4635fd",
+      "inputSha256": "ec2fcf8bf4d9e0347d46294e4f347df7a954bbc1e9736c92a2599e835a79c122",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Justel consolidation of the scope decree after the archived update (amendments after the archived date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "ec2fcf8bf4d9e0347d46294e4f347df7a954bbc1e9736c92a2599e835a79c122",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Point b) and the occasional-builder paragraph widen PC 124 to wooden fixtures fitters and occasional builders, relevant to construction companies.",
+        "blind": true
+      },
+      "notes": "Matches art. 1 b) and the 1987 paragraph, including the limit to the duration of the works and those workers."
+    },
+    {
+      "propositionId": "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+      "inputSha256": "ede53db7bfeafef11b4435432747c134828683616fd028f9d30a138159aece8f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 49 as replaced (p-c63f90f97839e0e02b7b7316; also in the archived consolidated royal decree of 30 March 1967) says: 'De bovenstaande berekeningswijze laat het recht van de werkgever om een werkelijke inhouding per verlofdag toe te passen onverlet.' The proposition presents the flat 90% deduction as the only method. The employer may instead deduct the actual amount per holiday day.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception, quoted from p-c63f90f97839e0e02b7b7316: the flat method does not affect the employer's right to apply an actual deduction per holiday day.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "The second timing item comes from the article-by-article commentary of the Report to the King (p-26112325693922c2284629b5): 'Bij de indiensttreding ... of bij zijn eerste vakantieaanvraag informeert de nieuwe werkgever'. The operative art. 49 instead obliges the employer to give a detailed overview 'op diens verzoek' (on the worker's request). Stating the report's proactive duty as an employer step treats guidance as an obligation and contradicts the binding text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove timing[1]. If kept, move it to limitations as a non-binding report statement and point to the binding on-request duty in art. 49 (see lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later consolidated versions of the royal decree of 30 March 1967 after 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "ede53db7bfeafef11b4435432747c134828683616fd028f9d30a138159aece8f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company whose PC 124 manual worker becomes white-collar during the holiday service year pays that worker's holiday pay under art. 49.",
+        "blind": true
+      },
+      "notes": "Checked against the amending decree and the archived consolidated 1967 decree (updated to 18 October 2023), which has the same arts. 48 and 49; art. 15 sets the 1% deduction."
+    },
+    {
+      "propositionId": "lk-78649ed2-bfa6-45ec-8e24-992c787ced06",
+      "inputSha256": "62568b3c18ad84f23f0b7908c283cff7053886bd53338340ee265bc4d316a1a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Other border exclusions in art. 1 are not listed: wholesale of building materials whose workers fall under another committee because of the materials traded; recovery of plastic or chemical waste and physico-chemical waste treatment; sea and river survey undertakings only if no other committee applies. Also, e1 quotes only the insulation item (p-16d4ad7389f19fed11c98005), although the exception names five further items in p-5091a6aa3e0cc6d2116837ba.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the remaining art. 1 exclusions or a limitation saying the list is partial; cite one p-5091a6aa3e0cc6d2116837ba quote for the injection, joints, concrete repair, chemical processing and waterproofing items.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Justel consolidation of the scope decree after the archived update (amendments after the archived date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "62568b3c18ad84f23f0b7908c283cff7053886bd53338340ee265bc4d316a1a0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The exclusions mark where a construction company's work falls under other committees.",
+        "blind": true
+      },
+      "notes": "Each stated exclusion matches the archived art. 1 wording, including the trading-activity exception to the logistics exclusion and the 2014 dredging-staff exclusion."
+    },
+    {
+      "propositionId": "lk-89086708-f962-42dd-ad41-f5640f4891e1",
+      "inputSha256": "2d298290209f99b10515552db1f5212f6f09ec776dd3a4d117190baea60a48e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82b9c1a9382390ce2f57f661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later consolidated versions of the royal decree of 30 March 1967 after 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "2d298290209f99b10515552db1f5212f6f09ec776dd3a4d117190baea60a48e2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies with white-collar staff hired with a holiday certificate apply this year-end correction.",
+        "blind": true
+      },
+      "notes": "Matches arts. 46 §2 9° and 48 as replaced; the report reference is labelled."
+    },
+    {
+      "propositionId": "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+      "inputSha256": "e1e09feab1a0205173ef48c9e62a8e015510b7ac31b46d63e1f619ae3cb5588e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity says 'spread over two months' without the report-only qualifier that the action and the exception carry. It also attributes the 'after tax, social security and supplementary-benefit deductions' basis to the report, although art. 23, last-but-one paragraph, of the archived Wage Protection Act states it. The one-fifth cap also applies to all art. 23 deductions together, not to the holiday recovery alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Write the quantity as: at most one fifth of the cash pay due at each payment, after tax, social-security and supplementary-benefit deductions, for all art. 23 deductions together (art. 23). Mark the two-month spreading as stated only in the report, not binding.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later consolidated versions of the royal decree of 30 March 1967 after 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "e1e09feab1a0205173ef48c9e62a8e015510b7ac31b46d63e1f619ae3cb5588e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recovering overpaid white-collar holiday pay from the wages of a construction company's employee is subject to art. 23.",
+        "blind": true
+      },
+      "notes": "The binding one-fifth cap follows from the cash-advance rule of arts. 48 and 49 and from art. 23 (archived). The two-month spreading and the express-agreement exception are only in the report and are labelled so."
+    },
+    {
+      "propositionId": "lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8",
+      "inputSha256": "8a030b60920eb6cb31c8c21b9bc969b554d098ab60bbcbdf71637a048f130b4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later consolidated versions of the royal decree of 30 March 1967 after 18 October 2023"
+      ],
+      "attestation": {
+        "propositionSha256": "8a030b60920eb6cb31c8c21b9bc969b554d098ab60bbcbdf71637a048f130b4b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction companies offsetting a white-collar employee's departure holiday pay under arts. 48 or 49.",
+        "blind": true
+      },
+      "notes": "On-request duty matches arts. 48 and 49; the report's 'electronic or paper' is labelled."
+    },
+    {
+      "propositionId": "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+      "inputSha256": "b22697175b186a61f7a0417f92b8f8041badb6264a1011cd93c4ec146d17cfd3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a995f59d0293ebe199f26c5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Justel consolidation of the scope decree after the archived update (amendments after the archived date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "b22697175b186a61f7a0417f92b8f8041badb6264a1011cd93c4ec146d17cfd3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The quarry and merchant-navy scopes are the counterparts of two PC 124 exclusions.",
+        "blind": true
+      },
+      "notes": "Matches the 1971 decree (quarrying, §1 manual workers; merchant navy b), 2014) and the PC 124 exclusions."
+    },
+    {
+      "propositionId": "lk-fb23b9fc-6d0e-4ba0-963c-e6f3120c1927",
+      "inputSha256": "edf44b0d5b01ea27e9e9716233d0aa4cb7b241617083aeb79b4be7308e1db506",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The listed categories are given without their own exclusions: wholesale of building materials excludes undertakings whose workers fall under another committee because of the materials; waste treatment excludes plastic or chemical waste recovery and physico-chemical processes. Sea and river survey undertakings (where no other committee applies) are left out. Timing says that 2007 and 2014 added listed activities, but those decrees added exclusions (logistics, seagoing dredging staff).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Add the in-text exclusions of the wholesale and waste categories and the sea and river survey item. Reword timing: activities were added in 1982 and 2001; exclusions in 2007 and 2014.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87150b8ed5571b7e039a88b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9019546cbeccacc75dc80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe60992d7820e45523daae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Justel consolidation of the scope decree after the archived update (amendments after the archived date not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "edf44b0d5b01ea27e9e9716233d0aa4cb7b241617083aeb79b4be7308e1db506",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the PC 124 core scope for manual workers of Belgian construction undertakings.",
+        "blind": true
+      },
+      "notes": "Core competence and the listed categories match the archived art. 1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}
