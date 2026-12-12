@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-046c8194-62a1-49c9-9536-bca293a6d447",
   "kind": "obligation",
-  "title": "Fire-protection means are checked at least once a year (unless the maker, installer or good practice requires more often) and maintained; gas, heating, air-conditioning and electrical installations are kept in good order and periodically checked; dates and findings are kept for the Committee and inspectors (Code art. III.3-22)",
+  "title": "Fire-protection means are checked and maintained applying art. IX.1-19 (even if not CBM), checked at least once a year (unless the maker, installer or good practice requires more often) and maintained; gas, heating, air-conditioning and electrical installations are kept in good order and periodically checked; dates and findings are kept for the Committee and inspectors (Code art. III.3-22)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
@@ -108,6 +108,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze controles en onderhoudsbeurten worden uitgevoerd overeenkomstig de wetgeving die op deze installaties van toepassing is, of bij ontstentenis, overeenkomstig de voorschriften van de fabrikant of van de installateur of, bij ontstentenis daarvan, overeenkomstig de meest strenge en meest geschikte regels van goed vakmanschap."
+    },
+    {
+      "id": "e11",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-082933e7ebb4fdaa8e9b285f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "past de werkgever artikel IX.1-19 toe, wanneer hij de beschermingsmiddelen tegen brand controleert en onderhoudt, zelfs indien deze middelen niet beantwoorden aan de definitie van CBM."
     }
   ],
   "actor": {
@@ -115,14 +125,10 @@
     "evidenceIds": ["e3"]
   },
   "action": {
-    "text": "Has fire-protection means checked and maintained in good working order following the maker's or installer's instructions, and keeps gas, heating, air-conditioning and electrical installations in good condition and periodically checked.",
-    "evidenceIds": ["e3", "e4", "e5", "e7", "e9"]
+    "text": "When checking and maintaining fire-protection means, applies art. IX.1-19 even where those means are not collective protective equipment (CBM), without prejudice to the more specific rules of the section; has fire-protection means checked and maintained in good working order following the maker's or installer's instructions; keeps gas, heating, air-conditioning and electrical installations in good condition and periodically checked; and keeps the dates of the checks and maintenance under this article and the findings made, holding them available to the Committee and the labour inspectors.",
+    "evidenceIds": ["e11", "e3", "e4", "e5", "e7", "e9", "e6", "e8"]
   },
   "conditions": [
-    {
-      "text": "The dates of checks and maintenance and the findings are kept and held available to the Committee and the labour inspectors.",
-      "evidenceIds": ["e6", "e8"]
-    },
     {
       "text": "The checks and maintenance of gas, heating, air-conditioning and electrical installations follow the legislation that applies to those installations or, failing that, the maker's or installer's instructions or, failing those, the strictest and most suitable rules of good practice.",
       "evidenceIds": ["e10"]
@@ -139,8 +145,9 @@
   "limitations": [
     "Research package rq-ce6e50f9bd99a411534edda6e47eaad9 (wellbeing-at-work-code-2017). Passages: p-082933e7ebb4fdaa8e9b285f (Art. III.3-22).",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
-    "Art. IX.1-19 (checks of collective protective equipment) is referred to and was not read. No retention period is stated in this article. Relevance to Flie: a depot equipment log with yearly reminders (extinguishers) is a possible office feature; Flie must not certify a check took place.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Art. IX.1-19 (p-b54f46d8c81414dc87c6c8fe), which § 1 makes applicable, was read: it requires periodic maintenance and checks following the manufacturer's instructions, special checks after exceptional events (alterations, accidents, natural phenomena, long disuse), checks by competent persons, written results kept available to the inspector for an appropriate time, and material proof of the last check for equipment used outside the undertaking; those duties are recorded in lk-eddbca6c-957a-4b7f-8860-d5fe8cd2001c and not repeated here. Whether its § 3 (checks by an approved body for specific CBM) reaches any fire-protection means depends on specific provisions not checked here. No retention period is stated in art. III.3-22. Relevance to Flie: a depot equipment log with yearly reminders (extinguishers) is a possible office feature; Flie must not certify a check took place.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "LR5 improvement 2026-12-12: added the § 1 first-sentence application of art. IX.1-19 to the action (e11) with a DEPENDS_ON link to lk-eddbca6c, replaced the 'IX.1-19 not read' note, and moved the § 3 keeping of dates and findings from conditions into the action because it is an independent duty (reviews lp-0439d12591725f445042337e and lp-74ae4506d45289dfc7db2306)."
   ],
   "secondOpinions": [
     {
@@ -150,14 +157,13 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "74224477867cf0c30fb34b695869d316271ff96f7552ff92e79e29afa264d0d4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. III.3-22 was read in full and says what the proposition says (yearly check of fire-protection means, upkeep of gas, heating, air-conditioning and electrical installations, dates and findings kept). It applies to an employer's own premises such as an office or depot, not to temporary or mobile sites (art. III.1-1). Not legal advice."
-  }
+  "review": null,
+  "relationships": [
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-eddbca6c-957a-4b7f-8860-d5fe8cd2001c",
+      "evidenceIds": ["e11"],
+      "note": "Art. III.3-22 § 1 makes the employer apply art. IX.1-19, recorded in the target, when checking and maintaining fire-protection means."
+    }
+  ]
 }

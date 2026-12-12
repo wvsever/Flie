@@ -2360,7 +2360,7 @@ Propositions: 6522. P0: 1338, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-572cdcd8-757a-4146-99a4-63d3e46c8219](lk-572cdcd8-757a-4146-99a4-63d3e46c8219.json) | Codex on well-being at work art. V.4-35: smoking in compressed-air caissons is forbidden | PROPOSED | ACTIVE |
 | [lk-f980e4fd-3220-49c3-ac77-cda5789689ec](lk-f980e4fd-3220-49c3-ac77-cda5789689ec.json) | Codex on well-being at work art. V.7-35: in derogation from the electromagnetic exposure… | PROPOSED | ACTIVE |
 | [lk-13632503-244f-46d4-846c-91f7e6b62084](lk-13632503-244f-46d4-846c-91f7e6b62084.json) | Codex on well-being at work art. V.7-3: definitions for electromagnetic fields (up to 300… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0daa8481-855d-4867-9969-d36a7ff18f1a](lk-0daa8481-855d-4867-9969-d36a7ff18f1a.json) | Codex on well-being at work art. VI.1-12: risks from hazardous chemical agents are… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-0daa8481-855d-4867-9969-d36a7ff18f1a](lk-0daa8481-855d-4867-9969-d36a7ff18f1a.json) | Codex on well-being at work art. VI.1-12: risks from hazardous chemical agents are… | PROPOSED | ACTIVE |
 | [lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9](lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9.json) | Codex on well-being at work art. VI.1-14: where the risk analysis shows only a slight… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b7e3058b-3354-4adf-a4d1-989edc86ea58](lk-b7e3058b-3354-4adf-a4d1-989edc86ea58.json) | Codex on well-being at work art. VI.1-20: the employer takes technical or organisational… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-3e19e1cd-1998-49cd-b88e-35180c95f2a8](lk-3e19e1cd-1998-49cd-b88e-35180c95f2a8.json) | Codex on well-being at work art. VI.1-23: in a chemical accident, incident or emergency… | RESEARCH_REVIEWED | ACTIVE |
@@ -2431,7 +2431,7 @@ Propositions: 6522. P0: 1338, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-fe3964d1-2b42-46cd-a935-c5e8ba366b4e](lk-fe3964d1-2b42-46cd-a935-c5e8ba366b4e.json) | Codex on well-being at work arts. VII.1-76 and VII.1-80: the employer immediately informs… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-2c409d65-3142-4f92-b187-385ab3dc5d0c](lk-2c409d65-3142-4f92-b187-385ab3dc5d0c.json) | Codex on well-being at work arts. VIII.2-1, VIII.2-4 and VIII.2-5: the display-screen… | PROPOSED | SPLIT |
 | [lk-4430b8ac-d39c-4b97-ba5a-d560736d9621](lk-4430b8ac-d39c-4b97-ba5a-d560736d9621.json) | Codex on well-being at work arts. VIII.3-2 and VIII.3-3: an employer whose workers may… | PROPOSED | SPLIT |
-| [lk-14d182b3-c92d-45ad-b839-e1b1bdba664a](lk-14d182b3-c92d-45ad-b839-e1b1bdba664a.json) | Complementary training of prevention advisers: level I is open to bachelor holders and… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-14d182b3-c92d-45ad-b839-e1b1bdba664a](lk-14d182b3-c92d-45ad-b839-e1b1bdba664a.json) | Complementary training of prevention advisers: level I is open to holders of a university… | PROPOSED | ACTIVE |
 | [lk-62a7f441-f130-46d8-b255-b67d4586673e](lk-62a7f441-f130-46d8-b255-b67d4586673e.json) | Constructiv FAQ: the basic safety training duty of the royal decree on temporary or… | PROPOSED | ACTIVE |
 | [lk-37518647-2a52-40ba-ba69-2285aa2341df](lk-37518647-2a52-40ba-ba69-2285aa2341df.json) | Constructiv FAQ: under the royal decree a person is presumed trained with an attestation… | PROPOSED | ACTIVE |
 | [lk-5a54ee82-ea3f-4abd-84bc-c5e91295acef](lk-5a54ee82-ea3f-4abd-84bc-c5e91295acef.json) | Containers and visible pipes used for work with, or storage of, CLP-classified hazardous… | PROPOSED | SPLIT |
@@ -2447,7 +2447,7 @@ Propositions: 6522. P0: 1338, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-54f4b069-3d78-4469-9102-41972e11137d](lk-54f4b069-3d78-4469-9102-41972e11137d.json) | Employer gives the Committee all information needed for informed advice, keeps the annex… | PROPOSED | ACTIVE |
 | [lk-5d3dfc66-4dbb-40d8-b1e9-8eb9b0ac4d03](lk-5d3dfc66-4dbb-40d8-b1e9-8eb9b0ac4d03.json) | Employer gives workers understandable information and, where needed, instructions on work… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9d4abe70-4882-4256-a92b-eba32128e394](lk-9d4abe70-4882-4256-a92b-eba32128e394.json) | Employer keeps an identification document of the internal service (identity, tasks… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-1906088e-04a8-4773-b054-afee42c51fbc](lk-1906088e-04a8-4773-b054-afee42c51fbc.json) | Employer makes sure workers know the electrical rules and instructions and that line… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-1906088e-04a8-4773-b054-afee42c51fbc](lk-1906088e-04a8-4773-b054-afee42c51fbc.json) | Employer makes sure workers know the electrical rules and instructions and that line… | PROPOSED | ACTIVE |
 | [lk-a68dcbb8-3d01-401d-8cdb-e9088297ea4f](lk-a68dcbb8-3d01-401d-8cdb-e9088297ea4f.json) | Employer must draw up a written annual action plan for the next financial year, based on… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bb53e316-73bf-4550-b803-712aa45005dd](lk-bb53e316-73bf-4550-b803-712aa45005dd.json) | Employer must draw up a written five-year global prevention plan with risk-analysis… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4b2344a6-d32a-4867-98a7-16c9261c50cc](lk-4b2344a6-d32a-4867-98a7-16c9261c50cc.json) | Employer must give the hierarchical line and workers the information on risks and… | RESEARCH_REVIEWED | ACTIVE |
@@ -2474,7 +2474,7 @@ Propositions: 6522. P0: 1338, P1: 1748, P2: 1837, P3: 1407, UNKNOWN: 192.
 | [lk-85f25d0b-5990-4daa-bdca-1ed4cb008e16](lk-85f25d0b-5990-4daa-bdca-1ed4cb008e16.json) | Fedris news: from 1 January 2027 the ASR accident-at-work application leaves the social… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-0ac401d0-cad6-48d7-9e97-6e86fc4b7769](lk-0ac401d0-cad6-48d7-9e97-6e86fc4b7769.json) | Fedris standard declaration form (model of 1 July 2022): the employer identifies itself… | PROPOSED | ACTIVE |
 | [lk-f89020c7-0ca1-42de-965b-4dc183b8b4a2](lk-f89020c7-0ca1-42de-965b-4dc183b8b4a2.json) | Fire prevention measures address flammable liquids, explosions, combustible gases… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-046c8194-62a1-49c9-9536-bca293a6d447](lk-046c8194-62a1-49c9-9536-bca293a6d447.json) | Fire-protection means are checked at least once a year (unless the maker, installer or… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-046c8194-62a1-49c9-9536-bca293a6d447](lk-046c8194-62a1-49c9-9536-bca293a6d447.json) | Fire-protection means are checked and maintained applying art. IX.1-19 (even if not CBM)… | PROPOSED | ACTIVE |
 | [lk-f80c5fb1-8cee-4461-be64-869526d3313d](lk-f80c5fb1-8cee-4461-be64-869526d3313d.json) | Fixed tanks for flammable liquids need over- and under-pressure protection, equipotential… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e2fbf50c-97d8-438b-8f35-73eee00d4a39](lk-e2fbf50c-97d8-438b-8f35-73eee00d4a39.json) | Fixed-installed load-lifting equipment is positioned to limit the risk of loads hitting… | PROPOSED | ACTIVE |
 | [lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295](lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295.json) | Fixed-installed load-lifting equipment is solid and stable in use and positioned to limit… | PROPOSED | SPLIT |
