@@ -4314,7 +4314,7 @@ Propositions: 6761. P0: 1340, P1: 1871, P2: 1951, P3: 1407, UNKNOWN: 192.
 | [lk-40607c35-6cd6-4774-9450-860dff434c8e](lk-40607c35-6cd6-4774-9450-860dff434c8e.json) | Ambient air limit values for particulate matter (VLAREM II annex 2.5.3.1, as replaced by… | REJECTED | ACTIVE |
 | [lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6](lk-891ed3ed-c4e3-4b3c-afc4-2768c3d4e5f6.json) | Archived CHP certificates during negative electricity prices | PROPOSED | ACTIVE |
 | [lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302](lk-bd72e6f4-2c31-4d7b-b9f0-56a8e1c4d302.json) | Archived E-level exemption for small office in mixed or industrial building | PROPOSED | ACTIVE |
-| [lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6](lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6.json) | Archived E-level tightening for renewable-energy noncompliance from 2023 | PROPOSED | ACTIVE |
+| [lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6](lk-b86ba39b-ec76-47f1-a17f-483dc3d4e5f6.json) | Archived E-level tightening for renewable-energy and heating-design noncompliance from… | PROPOSED | ACTIVE |
 | [lk-69297d33-c7b2-4397-a554-7641c3d4e5f6](lk-69297d33-c7b2-4397-a554-7641c3d4e5f6.json) | Archived public office and school renewable energy early trigger | PROPOSED | ACTIVE |
 | [lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6](lk-423535d3-5efd-4618-af7b-01ccc3d4e5f6.json) | Archived renewable energy requirement for new EPN units | PROPOSED | ACTIVE |
 | [lk-39983f96-8783-4dc6-9046-4b42a17ab293](lk-39983f96-8783-4dc6-9046-4b42a17ab293.json) | Art. 74 of the Flemish government decree of 1 October 2026 (from 3 November 2026): an… | RESEARCH_REVIEWED | ACTIVE |
