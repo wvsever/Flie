@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8af1d4eb2dc421a1edc7eae0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p05-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:40:51Z",
+  "completedAt": "2026-12-11T22:43:13Z",
+  "assigned": [
+    "lk-a6a40b74-29b6-44c2-9ec8-530090aa4c19",
+    "lk-a8c03d1f-31c9-4c12-8d35-af3754bce2cc",
+    "lk-f03b1fce-9a65-45ad-9750-6da2b02b4870",
+    "lk-c20d2f0c-a3dc-4076-8657-4621c6776516",
+    "lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed",
+    "lk-0ee34613-8427-48ba-ae0b-81862d433e75",
+    "lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9",
+    "lk-7db51bae-ff03-4731-b900-6f2ce2975612",
+    "lk-8ba23b8a-c5e5-4365-a463-9dcbc59ae1de",
+    "lk-da1ed738-1dc5-438b-9676-17b76ec29844"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a6a40b74-29b6-44c2-9ec8-530090aa4c19",
+      "inputSha256": "94c455896077c4ba4d81b683c5da9897b294ee02587cebac2bb8906722c32e67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7775e56fefc91e4569c3343",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec96b88cca92a836bde5ec1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfc834ff94f5e3060579e364",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "94c455896077c4ba4d81b683c5da9897b294ee02587cebac2bb8906722c32e67",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The notice lists a PC 124 (construction) agreement on the Constructiv quarterly contribution, agency work included.",
+        "blind": true
+      },
+      "notes": "Quote, registration number 200905, subject, agreement 072150 and validity 1 October to 31 December 2026 match the archived notice. The record claims only what the notice states and limits amount and binding status. No linked instrument changes it."
+    },
+    {
+      "propositionId": "lk-a8c03d1f-31c9-4c12-8d35-af3754bce2cc",
+      "inputSha256": "21f9f62e84916f4a9b90bfb50e0b44375d223b5ff4d07be7055a48e0e2713a6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f7d165ce44d538b48e9cf3da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7775e56fefc91e4569c3343",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec96b88cca92a836bde5ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfc834ff94f5e3060579e364",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "21f9f62e84916f4a9b90bfb50e0b44375d223b5ff4d07be7055a48e0e2713a6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The notice lists a PC 124 agreement on meal vouchers for construction workers.",
+        "blind": true
+      },
+      "notes": "Notice fields match. Checked the archived agreement 200904 (pc124-cao-2026-07-02-meal-vouchers): scope is PC 124 employers and manual workers, students and flexi-job workers excluded; art. 3 sets 1 July 2026 for the EUR 0.50 increase under arts. 5 and 7 of 199088; art. 4 indefinite term from 1 July 2026. The limitation that 200904 itself repeals nothing is correct."
+    },
+    {
+      "propositionId": "lk-f03b1fce-9a65-45ad-9750-6da2b02b4870",
+      "inputSha256": "eac888e6c13dae5bf7a7da30638b27248500e257843a952b7f2021decbc2a125",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says to acquire the actual agreement, but agreement 200903/CO/124 is archived as pc124-cao-2026-07-02-rest-days (CAO Arbeidsduurvermindering 2027-2028, rest days for 2027 and 2028, corrected 24 November 2026). The notice-level claims stay correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 'acquire the agreement' limitation with a pointer to pc124-cao-2026-07-02-rest-days and to the records built on it for the rest-day calendar.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7d165ce44d538b48e9cf3da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7775e56fefc91e4569c3343",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec96b88cca92a836bde5ec1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eac888e6c13dae5bf7a7da30638b27248500e257843a952b7f2021decbc2a125",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The notice lists a PC 124 agreement on working-time reduction.",
+        "blind": true
+      },
+      "notes": "Notice fields (subject, validity 1 November 2026 to 31 December 2028, number 200903) match the archive. Only a stale limitation."
+    },
+    {
+      "propositionId": "lk-c20d2f0c-a3dc-4076-8657-4621c6776516",
+      "inputSha256": "d75b80bf1ae40e8465aa92bf991e54ecf04b323ec8ae1dfd697ea37779108f1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-90e60a778c8216a697caccd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3df9d7196edbf56881f4aee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-904828c5f2299f8b4c74bf22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95c9d2c4246e69f302e6fbd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d687e7c48e9bba1e238134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27861bf59b3c5ef04e7b34d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e17c64507281680d494abe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-034f54f9117333a529829fbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9377d0c3df0ab2ba98e7426",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b293c82364029c9befa72259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71e84d16370dda74282c0e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e99ab5c9a81a95298db07760",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8495c8a99acb297e84839ffd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b68f46e658f13d2b70ebc568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe1e10fe9a8f102dd41c3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7fe93b1330172fe6517217",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9762e98d70dd671202b612a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 23 August 2015 amending the Wage Protection Act (transitional rules in its art. 4)",
+        "Royal decree of 19 November 2026 amending the royal decree of 5 March 1986 (former art. 1, 1 wording)",
+        "FOD WASO website notices of sectoral implicit agreements or customs on cash payment (PC 124)"
+      ],
+      "attestation": {
+        "propositionSha256": "d75b80bf1ae40e8465aa92bf991e54ecf04b323ec8ae1dfd697ea37779108f1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of the Wage Protection Act applies it to all employers and workers, so it covers a construction employer's wage payments.",
+        "blind": true
+      },
+      "notes": "Checked art. 5 in full with its Justel footnotes, arts. 1, 4, 6, 11, 18 and 30 of the Act, and arts. 1 to 5 of both royal decrees. Scriptural payment, the cash exception and its procedure, receipt, no bank charges, payment on attachment or assignment, the Deposit and Consignment Office transfer and the timing (1 October 2016; KB 2015 from 29 January 2016) match the text. The 2026 deletions in the KB of 1986 and the art. 5 para. 6 change to 'circulaire cheque' (Act of 2 April 2026, from 1 January 2026) do not change the record's claims. The atomicity note is disclosed."
+    },
+    {
+      "propositionId": "lk-0e3b8cbe-40ec-4a34-9e08-bfae85a2fbed",
+      "inputSha256": "53a01090d4f31db9d5f9f0042bf84f92bc3df7e7789437c45c57047bdc4f7397",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing and quantities give 52.54 pct. and EUR 765 'from assessment year 2026' with no end. I checked personal-income-tax-reform-act-2026-07-15 arts. 96 and 97: part B becomes 63 pct. and the maximum EUR 970 from assessment year 2027, and part A 35 pct. and part B 72 pct. from assessment year 2029. The administrative indexation notices also treat 710/765/970 as base amounts indexed under art. 178 (EUR 1,540 for AY 2026, EUR 2,000 for AY 2027). This is disclosed in the limitations and the title says 'Bill text', so it is not material, but the structured fields read as open-ended.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "In timing, state that 52.54 pct. and EUR 765 apply up to assessment year 2026 only (63 pct. and EUR 970 from AY 2027; 35/72 pct. from AY 2029, Act of 15 July 2026 arts. 96-97), and in quantities that the maximum is a base amount indexed under art. 178 WIB 92.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4638a866378b13ef3f9adb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-803bbc421457dcbdf128890b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02a0cc83cf995c19913263c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-475f543cfdeadc9f3dd32a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad884f30c7ba28281867e4d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 20 December 1999 on the work bonus, consolidated text"],
+      "attestation": {
+        "propositionSha256": "53a01090d4f31db9d5f9f0042bf84f92bc3df7e7789437c45c57047bdc4f7397",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The fiscal work bonus applies to low-paid employees of any employer, construction workers included.",
+        "blind": true
+      },
+      "notes": "The bill's art. 19 and 20 figures and dates match the archived passages. The later amendment matches the archived Act of 15 July 2026. Only the structured timing fields lack an end date."
+    },
+    {
+      "propositionId": "lk-0ee34613-8427-48ba-ae0b-81862d433e75",
+      "inputSha256": "4f60f9b6b052b24f92559f7994721fe2597d5cf883cd7f85a38429174727d196",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b223dacd6b7e46c67c270684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdec6696ebc62bbdb6173b2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e60bab5c3b5db118f668fcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76507b6c100c14bee1d42397",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4b9c33c995ecc837034a201",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ffbb7c5708966e81673bb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59626ab04e7a7dee8ad78758",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebb2322823bcf68f99d07f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6a018c5fe9254a43e64c16f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8c9e858b752d905b5de94bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23de368e6126f0c45a73ff37",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 20 December 1999 on the work bonus, consolidated text",
+        "Implementing royal decree setting the maximum amounts"
+      ],
+      "attestation": {
+        "propositionSha256": "4f60f9b6b052b24f92559f7994721fe2597d5cf883cd7f85a38429174727d196",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The social work bonus applies to low-paid employees, construction manual workers included (factor 1.08).",
+        "blind": true
+      },
+      "notes": "Parts A and B, S2 (157.6814 pct. of the minimum income of 1 April 2022, indexed), S1bis 131.5328 pct., S1 103 pct., factor 1.08, rounding, the CAO 43 definition, the King's powers and entry into force on 1 April 2024 match the bill passages. Checked programme-act-2026 arts. 101 and 102: S2 becomes 156.9662 pct. without the 2022 reference and S1bis 132.1751 pct. from 1 January 2028. The record states this."
+    },
+    {
+      "propositionId": "lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9",
+      "inputSha256": "6c681435b66c7436644c02a5822ac4326ad2f35f8141768b4ed2a27be6ec856f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7f5ea724aa03a6d17323d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0846ef8020a4e561844be32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23dac052335ede67c085d41b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b7bcf3d62f8ae60c4ff1c70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-451c348a1f7073d375a8f6b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5082c6731aa72a61a5334151",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-004840144c13de2c4bedc28a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a20cdb9e0c92f55c534680d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Constitutional Court judgment 8/2025 of 30 January 2025"],
+      "attestation": {
+        "propositionSha256": "6c681435b66c7436644c02a5822ac4326ad2f35f8141768b4ed2a27be6ec856f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is in the flexi-job scope from 1 July 2026, limited by the PC 124 agreement of 15 October 2026 on site work.",
+        "blind": true
+      },
+      "notes": "Bill art. 184 and 194 match the quotes. Checked the consolidated flexi-job-act-2015-11-16 art. 5: from 1 July 2026 the 150 pct. ceiling excludes allowances granted by law, regulation or CAO, the generally-binding-CAO ceiling exception is gone, PC 302 has a EUR 21 ceiling and an EUR 11.19 floor, indexed from January 2024. All of this is in the record's contradiction lines. The royal decrees of 30 August and 29 November 2026 do not exclude PC 124."
+    },
+    {
+      "propositionId": "lk-7db51bae-ff03-4731-b900-6f2ce2975612",
+      "inputSha256": "e61484b65e26631d2ad63a1ca6caa3d56b84ca2ba2650d88d99238790f6fa432",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-059090954e39b48ec5ed646a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd4844c9e4edad93d06c6c83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f5ea724aa03a6d17323d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0846ef8020a4e561844be32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Constitutional Court judgments 8/2025 and 66/2025"],
+      "attestation": {
+        "propositionSha256": "e61484b65e26631d2ad63a1ca6caa3d56b84ca2ba2650d88d99238790f6fa432",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 is in the flexi-job scope from 1 July 2026, so the exclusions bear on construction employers, subject to the PC 124 site-work agreement.",
+        "blind": true
+      },
+      "notes": "Bill art. 183 matches the quotes. The three exclusions are correctly alternative. Checked the consolidated art. 4 of the 2015 Act: the agency-worker exception to (a) and the regular full-time exception to (e) (Act of 28 June 2026, from 1 July 2026), and the pensioner rule in para. 3 with T. All are recorded in the limitations."
+    },
+    {
+      "propositionId": "lk-8ba23b8a-c5e5-4365-a463-9dcbc59ae1de",
+      "inputSha256": "ed24aee2d664499aeb6cb420858b4d4914d8d9aa3a03cbc52ee1428365afb53f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the Programme Act (I) of 24 December 2002 is not archived. It is archived as programme-act-i-2002-12-24, and art. 350 there reads 'Opgeheven bij W 2026-05-30/01, art. 111; Inwerkingtreding: 01-07-2026' (p-0e5a830710ee6fc49cf4f786). This confirms the record's repeal line. I also checked programme-act-2026 arts. 111 to 114: schemes introduced before 1 July 2026 keep the reduction as it stood on 30 June 2026 for their remaining term, and art. 353ter cannot be applied in that transition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 'not archived' limitation with a citation of programme-act-i-2002-12-24 art. 350 (repealed from 1 July 2026), and add to the repeal line that art. 353ter does not apply during the transition (programme-act-2026 art. 113, second paragraph).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f37005a40ee49da6d4d16514",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6efea747075135ce631cdd56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05128d434c4b56545bff9048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d91a0aaa46810d50b33aed0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 16 May 2003, title III, chapter VI (repealed)"],
+      "attestation": {
+        "propositionSha256": "ed24aee2d664499aeb6cb420858b4d4914d8d9aa3a03cbc52ee1428365afb53f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer, a construction company included, could claim the collective working-time reduction target-group reduction.",
+        "blind": true
+      },
+      "notes": "The bill's art. 90 and 91 (28 hours; in force 1 January 2024 for reductions introduced from 1 November 2023) match. The repeal from 1 July 2026 with its transition is recorded correctly."
+    },
+    {
+      "propositionId": "lk-da1ed738-1dc5-438b-9676-17b76ec29844",
+      "inputSha256": "7b74d294957ee3385762ff110e4e4b4d4a5043cea287f7c65bfb1aae4c7b77fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c3ca82d92f8af14f8291021",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-136e34c3cd8291d12a62817d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-609d1ce284838627f9fd2f6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7944ae471592b59c2b5d3553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2358ca7b1e1de9085fe004d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dac1c6ab9031ebf540c3b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059090954e39b48ec5ed646a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd4844c9e4edad93d06c6c83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225e815ec5d8f770bb3a2564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5082c6731aa72a61a5334151",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004840144c13de2c4bedc28a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a20cdb9e0c92f55c534680d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Constitutional Court judgments 8/2025 and 66/2025"],
+      "attestation": {
+        "propositionSha256": "7b74d294957ee3385762ff110e4e4b4d4a5043cea287f7c65bfb1aae4c7b77fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 falls within the flexi-job scope from 1 July 2026, and PC 124 social partners have used the exclusion route; no royal decree has taken it up.",
+        "blind": true
+      },
+      "notes": "Bill art. 182 g) and h), 193 and 194 match the quotes. Checked flexi-job-scope-royal-decree-2026-08-30 art. 1 and the amendment of 29 November 2026 (PC 121 only, from 1 January 2027): neither excludes PC 124, as the record states. The later replacement of art. 2 and the stale actor wording are disclosed as a contradiction, and the record warns against relying on it alone."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

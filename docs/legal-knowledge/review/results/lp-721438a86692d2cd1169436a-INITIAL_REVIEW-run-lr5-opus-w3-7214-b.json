@@ -1,0 +1,753 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-721438a86692d2cd1169436a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-7214-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1d69acce052f6e38e4627fe563cc1c7e3ec144aa",
+  "startedAt": "2026-12-12T00:04:37Z",
+  "completedAt": "2026-12-12T00:07:52Z",
+  "assigned": [
+    "lk-01cf4b2d-a259-4075-b9c4-f04be5839b7c",
+    "lk-06116ccd-4c63-45b6-a713-6ced03e0113a",
+    "lk-1e26acac-3b30-4ca8-a73c-cb650dca10af",
+    "lk-37e7596d-6d0d-4fb4-aac2-5022abbda39f",
+    "lk-58bace81-94ed-48d3-acdc-9f162115f53b",
+    "lk-5e0cc674-6598-444e-849a-e37d8093a8d4",
+    "lk-6d62c761-8987-439a-b6eb-4a9cfdd507a2",
+    "lk-99800aae-214b-49a0-a41b-dca22df40ab8",
+    "lk-ae17c398-4419-4c09-a0b3-60d657af0ef7",
+    "lk-dcc783de-45f0-4912-a0c7-4474467ac7a8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01cf4b2d-a259-4075-b9c4-f04be5839b7c",
+      "inputSha256": "96e0470381487fc0f60ca1241792e821443af8aafe90aa3de4354aea3003e2c6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independently amendable obligations from two articles with different triggers: art. IX.1-19 (periodic maintenance and checks, special checks after exceptional events, written records, proof of last check outside the company, EDTC checks) and art. IX.1-20 (information and written instructions for workers). The LR5 atomicity probe requires a separate record for each.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. IX.1-19 maintenance, checks and records and (b) art. IX.1-20 information and written instructions, linked as successors of this record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. IX.1-20 sets minimum content for the information (conditions of use, foreseeable abnormal situations, lessons from experience) and § 2 requires the notes to be completed by the prevention advisers and signed 'voor gezien' by the head of the internal service; IX.1-19 § 3 leaves content and periodicity of EDTC checks to specific provisions. None of this is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e6"],
+          "proposedCorrection": "In the IX.1-20 successor list the three minimum items and the § 2 completion and 'voor gezien' signature; in the IX.1-19 successor state that EDTC check content and periodicity come from the specific provisions for that CPE."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b54f46d8c81414dc87c6c8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a917575c2fb90896b6f865c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00d99d26b4fac1c3b2f01f44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de9c96586444cd9b458b747b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "96e0470381487fc0f60ca1241792e821443af8aafe90aa3de4354aea3003e2c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer that provides collective protective equipment (guardrails, safety nets) is an employer under Book IX title 1 of the Code.",
+        "blind": true
+      },
+      "notes": "Quotes match the archived Code text. Substance is correct but the record joins two articles. Negative scenario: a firm that provides no collective protective equipment has no IX.1-19 duty."
+    },
+    {
+      "propositionId": "lk-06116ccd-4c63-45b6-a713-6ced03e0113a",
+      "inputSha256": "a64a43e01410611f1c7c0121435fb5100aa2c389b9d79d93829f696502bcca77",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record names the design coordinator as actor but puts other actors' own duties in conditions: the principal or design management must appoint a coordinator and ensure a plan exists before opening (art. 16), the principal or execution management must appoint an execution coordinator (art. 21), contractors must cooperate (art. 20, second para) and the execution coordinator must adapt the plan and file and restrict site access (art. 22, 3° and 6°). These are separate obligations with different actors, not prerequisites of the design coordinator's duty, so the Boolean structure is wrong and the title suggests one actor carries them all.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into: art. 16 (principal or design management: appoint design coordinator, plan before opening); art. 18 (design coordinator: plan and post-intervention file); art. 20 (coordination organised by the principal or execution/control management; contractors' duty to cooperate); art. 21 (appoint execution coordinator); art. 22 (execution coordinator's tasks, including plan/file adaptation and access to authorised persons). Keep the arts. 19/23 delegations and the art. 101 entry into force as shared limitations or timing.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 18 begins with 'inzonderheid' and lists three tasks, so the list is not exhaustive. The first task, coordinating the application of art. 17 (the general prevention principles during design), is left out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 18, 1° and say the list is non-exhaustive."
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The record calls the royal decree of 25 January 2001 'not read', but it is archived (royal-decree-2001-01-25). Under arts. 19 and 23 that decree decides which sites need a coordinator, plan and file, and who carries the duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Link the existing propositions on royal-decree-2001-01-25 as dependencies, or name it as an explicit unresolved dependency rather than calling it unread."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6104fb9b5639815bbabaa8b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc8310875522ef3bcea8481b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2ec9ad838dd4c69a257e8b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a83cb625698d79f2bc76141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4f195cb5b9b3c697127bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7985bb57406b3351fcb0090e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-793166ac1a66d30500d4ce38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af47c08c9983f10f9ad4547d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d7bdb788b214917922b566a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8ea2f964374b7dad2e0b86b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae825204d1a7aa846ce0439",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad174458d5a317071ed3249b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d47721646ab0a598ada710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-275e1c909dcda59ab5456b44",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": ["royal-decree-2001-01-25 (archived; not read by this reviewer)"],
+      "attestation": {
+        "propositionSha256": "a64a43e01410611f1c7c0121435fb5100aa2c389b9d79d93829f696502bcca77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter V applies to temporary or mobile construction sites; a Belgian construction company is a contractor bound by art. 20 and may itself be principal or project management.",
+        "blind": true
+      },
+      "notes": "Quotes and the 1 August 1999 entry into force (art. 101 note) are correct. The main problem is that the record is compound."
+    },
+    {
+      "propositionId": "lk-1e26acac-3b30-4ca8-a73c-cb650dca10af",
+      "inputSha256": "934b2b0af05274b92a08f0bf3bad6874ba10501d72c9556411ab4d44f899ccea",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 6bis has two duties for two actors. Paragraph 1: an employer for which such work is done in its undertaking must call on a recognised undertaking. Paragraph 2: an employer that itself performs the work must be recognised. The actor field merges both. The action cites only e2 but also states the paragraph 1 duty, which is evidenced by e1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) the client employer's duty to use a recognised undertaking (e1) and (b) the performing employer's duty to be recognised (e2), with the recognition and extension delegations as shared limitations.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'condition' is a power given to the King (to set recognition conditions and, by decree deliberated in the Council of Ministers, to extend the duty). It is not a prerequisite for the duty to apply.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move it to limitations or a dependency note, and mention the Council of Ministers requirement for an extension."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab1e924d89b64a881e5081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c984489b05c2b8df2b5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Code on well-being at work asbestos title and recognition decree (the archived wellbeing-at-work-code-2017 text has no asbestos passages)"
+      ],
+      "attestation": {
+        "propositionSha256": "934b2b0af05274b92a08f0bf3bad6874ba10501d72c9556411ab4d44f899ccea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies doing or commissioning demolition or removal that may release significant amounts of asbestos fall under art. 6bis.",
+        "blind": true
+      },
+      "notes": "Quotes and the 1 January 2005 insertion are correct. 'Significant amounts' is still undefined because the implementing text is not archived. Negative scenario: work that cannot release significant amounts of asbestos does not trigger the duty."
+    },
+    {
+      "propositionId": "lk-37e7596d-6d0d-4fb4-aac2-5022abbda39f",
+      "inputSha256": "f605ba1fa1885377cc3e19d4bbb8b888d06bcd473203404d681da361489340d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "One actor (the worker), one article and one general duty of care with a non-exhaustive list ('vooral'). Not splitting is justified because the items illustrate a single duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c984489b05c2b8df2b5ed20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9092dcd55457169855a664aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab1e924d89b64a881e5081a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f605ba1fa1885377cc3e19d4bbb8b888d06bcd473203404d681da361489340d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers are werknemers under the Welfare Act and are bound by art. 6.",
+        "blind": true
+      },
+      "notes": "Every point of art. 6, 1° to 7°, is represented faithfully, and the amendment dates match the Justel markers. Negative scenario: a self-employed person who is not treated as a worker is not bound by art. 6 as such."
+    },
+    {
+      "propositionId": "lk-58bace81-94ed-48d3-acdc-9f162115f53b",
+      "inputSha256": "4934ade1254ae0cb1cf2beba9a3ab8bb88af0a9f66545f0327c96bb498b2f9d5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor includes the § 2 undertakings (adjacent or neighbouring workplaces in one building with shared equipment or access, evacuation or rescue facilities). The action then gives them all the § 1 duties (cooperation on well-being measures, coordination, and mutual information on risks, first aid, fire-fighting and evacuation). Under § 2 they must only cooperate and coordinate on the use and, where relevant, the management of the shared equipment and facilities. The scope of § 2 is therefore overstated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Limit this record to § 1 (same workplace), and create a successor for § 2 with its narrower duty. The § 4 exception applies to both.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§ 3 lets the King set how the information is given and the detailed rules for cooperation and coordination. This is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the § 3 delegation as a limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6df9a80ffa65e9559281e9fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0c2fe3c6d800b124d3f9be8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4934ade1254ae0cb1cf2beba9a3ab8bb88af0a9f66545f0327c96bb498b2f9d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It applies to a construction company working alongside other undertakings outside temporary or mobile sites and outside chapter IV; on construction sites § 4 excludes it.",
+        "blind": true
+      },
+      "notes": "The § 4 exception is captured correctly. Negative scenario: a temporary or mobile construction site falls under chapter V, so art. 7 does not apply."
+    },
+    {
+      "propositionId": "lk-5e0cc674-6598-444e-849a-e37d8093a8d4",
+      "inputSha256": "ce1399430a47473291b38b5b163f983001011d661e88cd7e38612ec141b58a02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Section 1 applies only in an 'inrichting', which art. 8 § 2, 1° defines as a delimited place under the responsibility of an employer that itself employs workers there. The actor field does not state this. The conditions entry also describes what art. 11 derogates from, which is context and not a prerequisite.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Add the condition that the host is an employer that employs workers in the establishment, and move the description of the derogated clauses to limitations or the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12e548b4d097c35210f843b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0c2fe3c6d800b124d3f9be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09168745a720e46dc0295782",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-779f193527c02b276dc2b602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-692737ce463eba701069fc8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0dc46fa3b4f003fef2802e07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6df9a80ffa65e9559281e9fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd27312152f83e440c7424aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c1d31203c99b5f9b2d28e56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ce1399430a47473291b38b5b163f983001011d661e88cd7e38612ec141b58a02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It applies to a construction company working as contractor inside a client employer's establishment that is not a temporary or mobile site; art. 13 excludes such sites.",
+        "blind": true
+      },
+      "notes": "The permissive modality, the derogated provisions (art. 9 § 2, 2°, b) and art. 10 § 2) and the art. 13 exclusion are correct. Negative scenario: on a temporary or mobile site art. 11 is not available."
+    },
+    {
+      "propositionId": "lk-6d62c761-8987-439a-b6eb-4a9cfdd507a2",
+      "inputSha256": "a715a091df7ee089e94b2f3a86a9a6805da6e0c20ca003e7a1a95c8394cd68d8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 94nonies requires immediate notification only of serious accidents 'dat aan de door de Koning vastgestelde criteria voldoet'. Code art. I.6-3 (archived) limits immediate notification to the accidents in art. I.6-2, 1° and 2°, a): fatal accidents, and accidents with permanent injury linked to a listed deviation or object. Serious accidents with only a listed temporary injury (I.6-2, 2°, b) still need investigation and a detailed report but no immediate notification. The title and action ('Report every serious work accident ... immediately') therefore overstate the notification duty. I.6-3 also sets the method (a technologically appropriate means) and the required content (employer name and enterprise number, victim, date, place, presumed consequences, short description).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Base the notification trigger on Code arts. I.6-2 and I.6-3: death, or permanent injury with a listed deviation or object. Exclude temporary-injury serious accidents from immediate notification, and add the I.6-3 method and content.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins three obligations with different actors and triggers: immediate notification by the victim's employer (art. 94nonies and I.6-3); investigation and a detailed report within ten days by the victim's employer (art. 94ter § 1, I.6-4 and I.6-5); and the joint duty on chapter IV or V workplaces of all parties involved to cooperate and send the report to all of them (art. 94ter § 2). The provisional report (I.6-6) belongs to the report duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e9"],
+          "proposedCorrection": "Split into notification, the report under § 1, and joint investigation and report on shared or construction workplaces under § 2. Link the conservatory-measures duty of art. 94septies § 2 (on construction sites, the execution project management) as a related record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The timing entry says the chapter is 'in force 1 January 2005' and also that 'the King sets the entry into force'. Section 7 (art. 94nonies) and art. 94ter carry Justel markers of 1 January 2005, and art. 94bis one of 1 July 2003. Art. 94octies, 5° is a power to set dates, and no date set under it is cited. The two statements should be reconciled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Give the marker date for each article and state that no separate royal decree on entry into force was verified."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3e53353226c6835eeca06fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6c49241c4edcebdf3bb9d82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a5754650798b90d9916b142",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad03413d7ef4f0ccb5e0e52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf01e4f270abdd14d1ea32d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-388743e58a22f1bc8bcdb98f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65f701d9b9cb30a504674285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60267084e562c3e2a29c67f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cdc090040ed14f3b996c1c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f375e4679b69ade79c4434f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bcea3418e5f38dc5d54386b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Code annexes I.6-1 to I.6-3 (lists of deviations, objects and temporary injuries) are not found in the archived Code text"
+      ],
+      "attestation": {
+        "propositionSha256": "a715a091df7ee089e94b2f3a86a9a6805da6e0c20ca003e7a1a95c8394cd68d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer whose worker has a serious work accident, including on a temporary or mobile site under chapter V, is bound by arts. 94ter and 94nonies.",
+        "blind": true
+      },
+      "notes": "I read Code arts. I.6-1 to I.6-5 in legal-sources/wellbeing-at-work-code-2017.html. Negative scenario: a serious accident with only a listed temporary injury needs no immediate notification but does need the ten-day report."
+    },
+    {
+      "propositionId": "lk-99800aae-214b-49a0-a41b-dca22df40ab8",
+      "inputSha256": "806f1fd065a96e36f104535b4ca6b41ad229bcb6baed37cdb9b3e6f273127cce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 7 § 4 is wider than the title suggests: chapter III also gives way wherever chapter IV applies, including section 2 (agency workers at users), and not only on temporary or mobile sites. The § 4 exception is also recorded in lk-58bace81-94ed-48d3-acdc-9f162115f53b.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that art. 7 § 4 also excludes chapter III where chapter IV applies, and link lk-58bace81-94ed-48d3-acdc-9f162115f53b."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09168745a720e46dc0295782",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6df9a80ffa65e9559281e9fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd27312152f83e440c7424aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c1d31203c99b5f9b2d28e56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0c2fe3c6d800b124d3f9be8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "806f1fd065a96e36f104535b4ca6b41ad229bcb6baed37cdb9b3e6f273127cce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It decides which co-activity regime governs a construction company on temporary or mobile sites.",
+        "blind": true
+      },
+      "notes": "Both exclusions are quoted correctly, and the limitation correctly notes that chapter IV section 2 still applies on sites. Negative scenario: maintenance inside a client's factory that is not a temporary or mobile site falls under arts. 8 to 12."
+    },
+    {
+      "propositionId": "lk-ae17c398-4419-4c09-a0b3-60d657af0ef7",
+      "inputSha256": "7c209b545513d5522e0c107f8e8f1b55f6c5c0c5e9fbc938b4b0440d94baf1fd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The record joins provisions from two instruments of different authority. The first is the CWaPE-approved connection regulation (contractual): IV.k and VIII.c on conformity works and disconnection or suspension, and the VII.d notice. The second is the Walloon R.T. GAZ decree (binding), arts. 99 and 100. Art. 100 has its own trigger (non-conformity with the R.T. GAZ that causes damage or nuisance), its own deadline mechanism (a period set by the GRD, a registered formal notice, then interruption after ten working days) and its own cost rule. It is entered as a 'condition'. Art. 99 § 1, the pre-1 December 2004 grandfathering, is an exception to R.T. GAZ conformity, but it is attached to the contractual duty on protection of persons and property, so the logic is wrong. The GRD's power to disconnect or suspend is a remedy, not an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) the contractual URD conformity duty with the GRD disconnection or suspension remedy (IV.k, VIII.c), (b) R.T. GAZ art. 100 with its deadline, formal notice and interruption, with art. 99 § 1 as its exception, and (c) the VII.d notice as an information record without an independent duty. Also record that § 1 of art. 100 lets injured URDs ask for a shorter period, which the parties negotiate in good faith.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "VIII.c, which is cited (p-de276f42559add4c0b62e38b), also requires the URD to give a work permit ('autorisation de travail') to whoever maintains the appliances. That is directly relevant to contractors who work on such installations, and it is not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a separate record or a limitation noting the URD's work-permit duty in VIII.c."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2334025e7b01506b7593ae38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99ab236dafb925380e36e58b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3559a434cb36770f19725d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af5a13140ca2359189496037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42a56c0659fab59dd9e1fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a1d964c898aff9ed9a0a95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd70462400670c5012fb18f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f443b0cd4173d649f7cbee85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0272cff2c6afc453f32f4a51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2271aa708929aba8d8290710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de276f42559add4c0b62e38b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258e6d52c00040df850d076f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c208382b045bcc819b7d6e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b076a30d27b4784040e133c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95a74b485ddf6f0a386e5a9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e687cbb9a8da0abcfae7fb38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-263c0b51e916e4f7cb7fca87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb06f21f46cc69c17760c92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb5aaed3bbdf1c65eb3ec1e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "ORES and RESA approved connection contracts for 250 m3(n)/h or more (not archived as read)"
+      ],
+      "attestation": {
+        "propositionSha256": "7c209b545513d5522e0c107f8e8f1b55f6c5c0c5e9fbc938b4b0440d94baf1fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The actor is a Walloon gas network user with a connection of 250 m3(n)/h or more; a construction contractor is reached only indirectly as a third party working on such a site.",
+        "blind": true
+      },
+      "notes": "Quotes match the archived PDF and the Wallex text. The record correctly says the regulation is contractual and that the R.T. GAZ prevails."
+    },
+    {
+      "propositionId": "lk-dcc783de-45f0-4912-a0c7-4474467ac7a8",
+      "inputSha256": "971727fe0c95101d50d17caf5876ee7dcb661e3e726488908292d753d61486fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dbb0806c816e7f7bc59102f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91daa7abeda2a4b7ece4ae04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0e9a50ba7e154d1a0df0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-665a81faea33e9a971827e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a2e14537e643650e817af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-721e5fba00af27b0f15368d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "971727fe0c95101d50d17caf5876ee7dcb661e3e726488908292d753d61486fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer must have an internal prevention service under art. 33.",
+        "blind": true
+      },
+      "notes": "Art. 33 §§ 1 and 2 and the exception in art. 42 for the employer acting as adviser (under 20 workers) are captured accurately. Negative scenario: in an undertaking of 20 or more workers the employer cannot act as adviser himself."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.8,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

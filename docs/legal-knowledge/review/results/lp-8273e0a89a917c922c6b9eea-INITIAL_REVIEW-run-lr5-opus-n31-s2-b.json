@@ -1,0 +1,598 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8273e0a89a917c922c6b9eea",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-s2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "038c4b51e3106acc245dda94f47fbd5b07a5c7ed",
+  "startedAt": "2026-12-11T16:37:00Z",
+  "completedAt": "2026-12-11T16:39:44Z",
+  "assigned": [
+    "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+    "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+    "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+    "lk-69be970e-051f-4b55-9686-10cc7b21b855",
+    "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+    "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+    "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+    "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+    "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+      "inputSha256": "0812d9ab92e7a55171a5b3d7d5c6381955e1b85aa7d56028471df0c9e5369951",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The limitation describes art. 132 as having 'a version dated 6 December 2026 in the archive's future list' that was not researched. In the archive that version (Codex 1505144) has StartDatumConditie 'SpecifiedDate' and start 2026-12-06, and the preceding version 1248663 ends 2026-12-05, so by publisher metadata it is the version applicable at the review date (11 December 2026), not a future one. Its new third paragraph of § 1 places the remediation duty jointly on the water-bottom manager and the art. 22 person(s) where only part of the contamination's origin is established (with an OVAM distribution key), which the note does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Reword the art. 132 note: by publisher metadata art. 132 version 1505144 applies from 6 December 2026 (SpecifiedDate; previous version ended 5 December 2026); its § 1 second paragraph places the duty on the art. 22 person where the land of origin is established, and its third paragraph makes the duty joint between the water-bottom manager and the art. 22 person(s) where only part of the origin is established; not researched further here.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree(s) behind the Codex future versions with start 3000-01-01 (arts. 22, 23, 153-155) and their Belgian Official Gazette text (not archived)",
+        "DABM decree of 5 April 1995, title V definition of 'exploitant' (archived but not read for this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "0812d9ab92e7a55171a5b3d7d5c6381955e1b85aa7d56028471df0c9e5369951",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates a permit- or notification-bound installation, holds a real or personal right on land or owns land in Flanders can be the summoned person on whom this duty rests by operation of law.",
+        "blind": true
+      },
+      "notes": "Last paragraph of art. 22 (current 1510477) read whole and compared with future 1429111 (identical); art. 23 §§ 1-5, art. 2, 6°-7°, art. 19, 25 and 132 read. Exception wording accurate; exemption evidence cites only § 1 although owners are exempted under § 2 (not material)."
+    },
+    {
+      "propositionId": "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+      "inputSha256": "7062faf04e06bd9268cf09094537acc208e6e196e7cf1d083049e275246e0b00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/6",
+          "explanation": "The limitation describes art. 132 as having 'a version dated 6 December 2026 in the archive's future list' that was not researched. In the archive that version (Codex 1505144) has StartDatumConditie 'SpecifiedDate' and start 2026-12-06, and the preceding version 1248663 ends 2026-12-05, so by publisher metadata it is the version applicable at the review date (11 December 2026), not a future one. Its new third paragraph of § 1 places the remediation duty jointly on the water-bottom manager and the art. 22 person(s) where only part of the contamination's origin is established (with an OVAM distribution key), which the note does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Reword the art. 132 note: by publisher metadata art. 132 version 1505144 applies from 6 December 2026 (SpecifiedDate; previous version ended 5 December 2026); its § 1 second paragraph places the duty on the art. 22 person where the land of origin is established, and its third paragraph makes the duty joint between the water-bottom manager and the art. 22 person(s) where only part of the origin is established; not researched further here.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree(s) behind the Codex future versions with start 3000-01-01 (arts. 22, 23, 153-155) and their Belgian Official Gazette text (not archived)",
+        "DABM decree of 5 April 1995, title V definition of 'exploitant' (archived but not read for this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "7062faf04e06bd9268cf09094537acc208e6e196e7cf1d083049e275246e0b00",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer owning land in Flanders where historical contamination arose can be summoned as owner under art. 22, 3°.",
+        "blind": true
+      },
+      "notes": "Owner cascade, partial-exemption rule and both art. 23, § 2 exemption grounds match the archived text; § 3 reference is correct though not separately quoted. Future art. 22/23 versions read and identical."
+    },
+    {
+      "propositionId": "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+      "inputSha256": "f2501e0142fcf6aae43f979999098eae91cdda159048a19360caf927a7dc1c7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23": "4deb0ef5666655ce0ab945cd067da4590034c93d3470e99dc98ec07c6be9bd3d"
+      },
+      "unreadSources": [
+        "Amending decree(s) behind the Codex future versions with start 3000-01-01 (arts. 22, 23, 153-155) and their Belgian Official Gazette text (not archived)",
+        "DABM decree of 5 April 1995, title V definition of 'exploitant' (archived but not read for this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "f2501e0142fcf6aae43f979999098eae91cdda159048a19360caf927a7dc1c7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a permit- or notification-bound installation on a yard or depot where historical contamination arose can be the summoned operator and claim this exemption.",
+        "blind": true
+      },
+      "notes": "Cumulative conditions, partial exemption, § 3 derogation (rechtsvoorganger per art. 2, 27°) and future identical wording verified; § 5 refers to art. 12, § 5 rules on the exemption procedure, consistent with the VLAREBO note. EXCEPTION_TO lk-d2cbefe3 is correct and its digest matches the bundle."
+    },
+    {
+      "propositionId": "lk-69be970e-051f-4b55-9686-10cc7b21b855",
+      "inputSha256": "645462285b5e4c92ff37ae4b8084ee2d089d64b7da15ec5d877b562ce74c6532",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree(s) behind the Codex future versions with start 3000-01-01 (arts. 22, 23, 153-155) and their Belgian Official Gazette text (not archived)",
+        "DABM decree of 5 April 1995, title V definition of 'exploitant' (archived but not read for this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "645462285b5e4c92ff37ae4b8084ee2d089d64b7da15ec5d877b562ce74c6532",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The term OVAM may set binds the operator, user or owner it summons, which can be a construction company holding or operating land in Flanders.",
+        "blind": true
+      },
+      "notes": "Second paragraph of art. 22 verified in current and future versions; actor (OVAM) and permissive modality ('kan') correct; no statutory number of days."
+    },
+    {
+      "propositionId": "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+      "inputSha256": "05dae1ced3dc6b56aaef2cca8e2281a59290b26a3785519f75c8d80905d90ed1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f8216975785347a3ad5c7212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-266d10bbe0f0f19cfcd7d3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de7875164d08857e122c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree(s) behind the Codex future versions with start 3000-01-01 (arts. 22, 23, 153-155) and their Belgian Official Gazette text (not archived)",
+        "DABM decree of 5 April 1995, title V definition of 'exploitant' (archived but not read for this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "05dae1ced3dc6b56aaef2cca8e2281a59290b26a3785519f75c8d80905d90ed1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The appeal route removed in the future version is the one a construction company summoned under art. 22 would use.",
+        "blind": true
+      },
+      "notes": "Compared current 1510477 with future 1429111 word for word: only the appeal paragraph is absent. Future arts. 153-155 (1429133-1429135) read '...' with StartDatumConditie DateToBeDeterminedByFlemishGovernment; future art. 23, § 4 also '...'. Commencement correctly kept unknown. The art. 132 version from 6 December 2026 still refers to arts. 153-155, consistent with the removal not yet being in force."
+    },
+    {
+      "propositionId": "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+      "inputSha256": "e7936a21df355ccdbb16f3c16588dbded778c5766bd6b95d0f9836bfdd78c029",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation describes art. 132 as having 'a version dated 6 December 2026 in the archive's future list' that was not researched. In the archive that version (Codex 1505144) has StartDatumConditie 'SpecifiedDate' and start 2026-12-06, and the preceding version 1248663 ends 2026-12-05, so by publisher metadata it is the version applicable at the review date (11 December 2026), not a future one. Its new third paragraph of § 1 places the remediation duty jointly on the water-bottom manager and the art. 22 person(s) where only part of the contamination's origin is established (with an OVAM distribution key), which the note does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Reword the art. 132 note: by publisher metadata art. 132 version 1505144 applies from 6 December 2026 (SpecifiedDate; previous version ended 5 December 2026); its § 1 second paragraph places the duty on the art. 22 person where the land of origin is established, and its third paragraph makes the duty joint between the water-bottom manager and the art. 22 person(s) where only part of the origin is established; not researched further here.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree(s) behind the Codex future versions with start 3000-01-01 (arts. 22, 23, 153-155) and their Belgian Official Gazette text (not archived)",
+        "DABM decree of 5 April 1995, title V definition of 'exploitant' (archived but not read for this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "e7936a21df355ccdbb16f3c16588dbded778c5766bd6b95d0f9836bfdd78c029",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company holding a lease or other real or personal right on land in Flanders is a 'gebruiker' (art. 2, 17°) and can be summoned under art. 22, 2°; whether a contractor working on a client's land is one is correctly left unknown.",
+        "blind": true
+      },
+      "notes": "User cascade, art. 2, 17° definition (version 1505113) and mutatis mutandis exemption verified; future wording identical."
+    },
+    {
+      "propositionId": "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+      "inputSha256": "a6b4fe849a45957431f79dc206bfe46c774346e26efb6cea44ef0ff14291a182",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree(s) behind the Codex future versions with start 3000-01-01 (arts. 22, 23, 153-155) and their Belgian Official Gazette text (not archived)",
+        "DABM decree of 5 April 1995, title V definition of 'exploitant' (archived but not read for this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "a6b4fe849a45957431f79dc206bfe46c774346e26efb6cea44ef0ff14291a182",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company summoned under art. 22 as operator, user or owner is an interested party that may use this appeal.",
+        "blind": true
+      },
+      "notes": "Art. 22, third paragraph, art. 153 (1124492), art. 154, § 1 (1548629 from 20 August 2026) and art. 155 (1548630) read. Thirty days, registered letter/receipt, copy of decision and non-suspensive effect correct. Art. 146 concerns conformity of remediation projects and works conditions, so the art. 153 carve-out does not touch art. 22 decisions. Art. 155, § 1 (full appeal for decisions designating the liable person or on exemption) likely covers the summons; the record leaves this undetermined, which is acceptable."
+    },
+    {
+      "propositionId": "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+      "inputSha256": "e6dddadac7a9143fe710cb86768618a9f4075ec0d92e0563e85e7e0d6428e730",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8bb33908-f61d-4dad-b179-d3ffab6be519": "e7936a21df355ccdbb16f3c16588dbded778c5766bd6b95d0f9836bfdd78c029"
+      },
+      "unreadSources": [
+        "Amending decree(s) behind the Codex future versions with start 3000-01-01 (arts. 22, 23, 153-155) and their Belgian Official Gazette text (not archived)",
+        "DABM decree of 5 April 1995, title V definition of 'exploitant' (archived but not read for this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "e6dddadac7a9143fe710cb86768618a9f4075ec0d92e0563e85e7e0d6428e730",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is the user of land (lease or other right) in Flanders where historical contamination arose can claim this exemption.",
+        "blind": true
+      },
+      "notes": "Third paragraph of art. 23, § 1 and its mutatis mutandis reading verified; § 3 derogation correct; EXCEPTION_TO lk-8bb33908 correct and its digest matches the bundle."
+    },
+    {
+      "propositionId": "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23",
+      "inputSha256": "4deb0ef5666655ce0ab945cd067da4590034c93d3470e99dc98ec07c6be9bd3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The limitation describes art. 132 as having 'a version dated 6 December 2026 in the archive's future list' that was not researched. In the archive that version (Codex 1505144) has StartDatumConditie 'SpecifiedDate' and start 2026-12-06, and the preceding version 1248663 ends 2026-12-05, so by publisher metadata it is the version applicable at the review date (11 December 2026), not a future one. Its new third paragraph of § 1 places the remediation duty jointly on the water-bottom manager and the art. 22 person(s) where only part of the contamination's origin is established (with an OVAM distribution key), which the note does not mention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Reword the art. 132 note: by publisher metadata art. 132 version 1505144 applies from 6 December 2026 (SpecifiedDate; previous version ended 5 December 2026); its § 1 second paragraph places the duty on the art. 22 person where the land of origin is established, and its third paragraph makes the duty joint between the water-bottom manager and the art. 22 person(s) where only part of the origin is established; not researched further here.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c997bb60f1c5e309e620a24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa21fcb5abc9e7848961a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b6e341ccf1ce13227159a0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4ae7e49f97483b568cafa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree(s) behind the Codex future versions with start 3000-01-01 (arts. 22, 23, 153-155) and their Belgian Official Gazette text (not archived)",
+        "DABM decree of 5 April 1995, title V definition of 'exploitant' (archived but not read for this package)"
+      ],
+      "attestation": {
+        "propositionSha256": "4deb0ef5666655ce0ab945cd067da4590034c93d3470e99dc98ec07c6be9bd3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a permit- or notification-bound installation (DABM title V) on its own yard or depot in Flanders can be the operator OVAM summons.",
+        "blind": true
+      },
+      "notes": "Art. 22, 1°, art. 19, §§ 1-2 (§ 3 reads '...'), art. 2, 7° and art. 23, § 1 verified; future art. 22 identical."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.3,
+      "detail": "run once by the orchestrator at 038c4b51e3106acc245dda94f47fbd5b07a5c7ed for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.2,
+      "detail": "run once by the orchestrator at 038c4b51e3106acc245dda94f47fbd5b07a5c7ed for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

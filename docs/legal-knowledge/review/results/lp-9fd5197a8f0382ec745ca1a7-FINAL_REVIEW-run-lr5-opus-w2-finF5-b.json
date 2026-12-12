@@ -1,0 +1,837 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9fd5197a8f0382ec745ca1a7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-finF5-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2083614e8b80ac263553a05a9a6ad876e07152b5",
+  "startedAt": "2026-12-11T23:23:08Z",
+  "completedAt": "2026-12-11T23:26:07Z",
+  "assigned": [
+    "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+    "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+    "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73",
+    "lk-3c1ab3a6-94b1-4427-b824-2b7feb65702f",
+    "lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d",
+    "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+      "inputSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The case split for inside insulation is taken from the category page (guidance), and the limitation says the legal basis was not read. The ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, art. 2, 4°, version from 1 March 2026) is archived and states it as law. It asks for a declaration that the works were accompanied by an architect on the roll of the Order of Architects who exercises a control task on the works, or that the insulation was placed by a contractor of whom at least the manager or an employee held a certificate of competence under art. 8.5.1, § 1, 8° at the time of the works, together with that person's certification number. The certificate is personal (art. 8.5.1, § 3). 'A contractor holding a certificate' simplifies this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Add the decree's wording as the legal source of the split: the architect exercises a control task, and the certificate is held by at least the manager or an employee of the contractor. Drop or qualify the statement that the legal basis was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 8.5.1, § 2 makes certificates issued under the criteria of Directive (EU) 2018/2001 equivalent. Placed next to category 8°, this implies a foreign-equivalent route for inside-wall insulation. Directive 2018/2001's installer certification (art. 18; not archived, not read here) concerns renewable-energy installations. Whether any certificate under that directive can exist for category 8° is doubtful and is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e19"],
+          "proposedCorrection": "Say that § 2 is general, that whether any certificate under Directive 2018/2001 exists for category 8° (inside insulation) was not verified, and that the equivalence route is therefore not established for this form.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9222545c952f7227151e35b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-263017744f54f92e05f93cdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fec7157511f2ca759a3d25ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c2c820fd42a39a1fa200122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c5117e576ce8a48dba4beca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Directive (EU) 2018/2001 (art. 18 installer certification): not archived"],
+      "attestation": {
+        "propositionSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies in Flanders install insulation and heat pumps for clients applying for Mijn VerbouwPremie, and PC 124 employers send manual workers to temporary or mobile sites, so the record bears on their work.",
+        "blind": true
+      },
+      "notes": "Rd values (3 outside, 2 inside), the exclusion of existing and finishing layers, the heated-space and common-wall declarations, and the architect signing only in the architect alternative are correct against the form and match Energiebesluit art. 6.4.1/1 and the 2026 ministerial decree. The correction introduced no new overstatement."
+    },
+    {
+      "propositionId": "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+      "inputSha256": "36beb64c1d55a5df6a4c1c491fb3d04c5441503792732279e2599da7d4e78e19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abe992c504468f975cc8d216",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e9b07bb94761a21a63fa0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ac3abfd0ba41c0e74324dbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-224633bbed8d3ab9f5692e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "36beb64c1d55a5df6a4c1c491fb3d04c5441503792732279e2599da7d4e78e19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies in Flanders install insulation and heat pumps for clients applying for Mijn VerbouwPremie, and PC 124 employers send manual workers to temporary or mobile sites, so the record bears on their work.",
+        "blind": true
+      },
+      "notes": "Art. 5 of the binding text is reproduced faithfully. The pointers to art. 6, 7 § 3, 8 (as replaced) and 8bis were checked against the binding texts. The 2023 amending CAO completes only art. 4 (art. 3 of that CAO), and the 2026 CAO adds only arts. 11/1 to 11/3, as stated. The art. 50quater question for internal training is left open, which is correct. Substantially overlaps lk-699fbb53 (same article, deposited text)."
+    },
+    {
+      "propositionId": "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+      "inputSha256": "83959af35a2d1a9ea56d7d3d5c401d64e280342ac4ba5f5e11f8e1747fb92e6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-abe992c504468f975cc8d216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e93b822744bb31839a0ecbea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc4991cfb8ef381c0eb2008e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42e6e062171a3b447879a82f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53446c0a1c721871eb1c1e9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3964d893c86fb56cd8f344a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad394501340f0f18b9483f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fe461a171376d6f6283c0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-224633bbed8d3ab9f5692e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2041d9f2eef38fbfa6259bbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ac3abfd0ba41c0e74324dbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83959af35a2d1a9ea56d7d3d5c401d64e280342ac4ba5f5e11f8e1747fb92e6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies in Flanders install insulation and heat pumps for clients applying for Mijn VerbouwPremie, and PC 124 employers send manual workers to temporary or mobile sites, so the record bears on their work.",
+        "blind": true
+      },
+      "notes": "Art. 4 and its 2023 quality-assurance addition (in force 15 April 2023) were verified. The timing pointers were checked against arts. 7 § 3, 8 and 8bis. Whether a coordinator is mandatory is correctly left to the royal decree of 25 January 2001."
+    },
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "38b3ed528aaa03bd122a1412d8e3aaeabc63daef68c2aced72994382e4b98eb3",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The record gives the form's two ways to meet the no-cooling condition as sufficient: the unit cannot cool by default, or an option was bought and installed that permanently stops it cooling. The binding ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, art. 2, 1°, c), version from 1 March 2026; archived but not read) narrows this. The active cooling function must be irreversibly disabled, and this 'can only be shown' by 'reversible' being a product option not provided in the unit, or by the unit being non-reversible as standard. A software or other temporary limitation does not count as irreversible. The form's 'option bought and installed' route is not among the decree's ways of proof. Point 1°, i), 10) and 11) also requires a technical sheet showing that the unit cannot cool, or a declaration on sole central heating and fossil-free status, with proof such as the decommissioning of an oil tank or a sealed gas connection. As written, a company could rely on a route the law appears not to accept.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e21", "e22", "e23", "e25"],
+          "proposedCorrection": "Add the decree's art. 2, 1°, c) and d) as the binding rule: irreversible disabling can only be shown by a missing 'reversible' product option or a unit that is non-reversible as standard, and software limits do not count. Record the difference from the form's 'option bought and installed' wording as a form/law divergence with both readings (D-047877e9), defaulting to the decree.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The record says RESCERT certification is not archived and the legal basis was not read. The 2026 decree (art. 2, 1°, g), h) and i) 9)) is archived. It requires the person who validates the quality of the installation to hold a certificate of competence under Energiebesluit art. 8.5.1, § 1, 6° (or 7° for geothermal), which is archived, and requires that person's certification number. It also confirms that the air-water heat pump is the sole central heating and that the emission temperature is at most 55°C as law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e17", "e24"],
+          "proposedCorrection": "Cite the 2026 decree art. 2, 1° for the installer certificate (art. 8.5.1, § 1, 6°/7°), sole central heating and 55°C, and revise the limitation saying the legal basis was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-542f259396ebc80ab4022127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2928962c9debe07e05ffe779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b0036df3de498e8edde146c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Regulation (EU) No 626/2011 (not archived)", "EN 14511 (not archived)"],
+      "attestation": {
+        "propositionSha256": "38b3ed528aaa03bd122a1412d8e3aaeabc63daef68c2aced72994382e4b98eb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies in Flanders install insulation and heat pumps for clients applying for Mijn VerbouwPremie, and PC 124 employers send manual workers to temporary or mobile sites, so the record bears on their work.",
+        "blind": true
+      },
+      "notes": "The form content (refrigerant, electric-heating replacement, COP/2.5 declaration, 110% package label, 70 kW and 12 kW fields) is quoted correctly. The issue is the binding 2026 decree, which narrows how disabled cooling is proven."
+    },
+    {
+      "propositionId": "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73",
+      "inputSha256": "f41d1cd7ea6d14395659f58fc07ef00a6d22b82391cda15bf976bbdd4b81a6a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 3 of the binding agency-work CAO itself exempts from the 16-hour safety passport agency workers who hold a Constructiv attestation issued at the end of their apprenticeship, who have at least 5 years' experience in the sector in the last 15 years, or who can show a construction safety training. This is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add that agency-work CAO art. 3 lists its own exemptions from the safety passport, or point to the record holding them.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc4991cfb8ef381c0eb2008e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9afaa515fc4c689bd0e3cc7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d66fa6fc9b939b184143b3e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad394501340f0f18b9483f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fe461a171376d6f6283c0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-224633bbed8d3ab9f5692e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2041d9f2eef38fbfa6259bbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2508c7e43975513fcf6270e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ff111a395ef8108b12423c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e9b07bb94761a21a63fa0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f41d1cd7ea6d14395659f58fc07ef00a6d22b82391cda15bf976bbdd4b81a6a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies in Flanders install insulation and heat pumps for clients applying for Mijn VerbouwPremie, and PC 124 employers send manual workers to temporary or mobile sites, so the record bears on their work.",
+        "blind": true
+      },
+      "notes": "The deadline is correct. The first paragraph lapses and the second is replaced from 15 April 2023, so the July/August derogation is gone. The art. 8bis Saturday-student rule (from 1 July 2023) was verified, and its interaction with the one-month period is correctly left open."
+    },
+    {
+      "propositionId": "lk-3c1ab3a6-94b1-4427-b824-2b7feb65702f",
+      "inputSha256": "a16fa6e42b683cd9a55d147212b2bb6da2ea27a592a8f5ec07ecd1bc511a39e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a3992c388a5891f083792ca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e145d9c047ccaa6c8c68ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a99ee7ae640a11384c9d707",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2726273ffb67ef35f507dc50",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a16fa6e42b683cd9a55d147212b2bb6da2ea27a592a8f5ec07ecd1bc511a39e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies in Flanders install insulation and heat pumps for clients applying for Mijn VerbouwPremie, and PC 124 employers send manual workers to temporary or mobile sites, so the record bears on their work.",
+        "blind": true
+      },
+      "notes": "The five art. 6 grounds are correct. The 5-in-10 replacement (in force 15 April 2023) and the duty to train for workers meeting only the 5-in-15 criterion were verified. The refresher limitation was checked against art. 11/1 § 3 of the 2026 binding CAO, which applies the refresher to art. 6 workers. The comparison with the statutory presumption is left unknown, which is correct."
+    },
+    {
+      "propositionId": "lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d",
+      "inputSha256": "75f9dd6e6b037807658773efe90ff7937dceb104f322cf14bf5e0d131bcc3910",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af66b3ce54dcd2c97c2f6831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5373ed3db9979cb66c970c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e145d9c047ccaa6c8c68ecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6fae2eced797018dbc5cbf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3992c388a5891f083792ca6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17981b81b30bf843149fd866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7442816d555ebd4f062826e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "75f9dd6e6b037807658773efe90ff7937dceb104f322cf14bf5e0d131bcc3910",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies in Flanders install insulation and heat pumps for clients applying for Mijn VerbouwPremie, and PC 124 employers send manual workers to temporary or mobile sites, so the record bears on their work.",
+        "blind": true
+      },
+      "notes": "Art. 5 (deposited text) is correct. The added art. 50quater and art. 50bis § 1 conditions match the royal decree's text, and the open point on internal organisers is stated as unknown rather than settled. The DEPENDS_ON link to lk-79448326 is appropriate. Overlaps lk-56295ff7 (same article, binding text); consider a cross-reference.",
+      "dependencyDigests": {
+        "lk-79448326-cb1b-4a88-9693-aeafd60330cd": "100a1cdd4e32e8d6fcaac4a9312ed3e603e5f19ca51953cbf1cbb1059c1c93db"
+      }
+    },
+    {
+      "propositionId": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+      "inputSha256": "0c338879a5bb5d420c9d36d0aff1efddd005fe6dc39a795d554d362b6d5d8a2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0fa0685116ca1e8053f0f133",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad9afc4f96ab8250a964f87c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14f8248f188cd10de314836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac14ef07f236cf588660c34a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6fae2eced797018dbc5cbf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7442816d555ebd4f062826e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23ba29215566651968521fb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069cab15d631b3b09edfecee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2726273ffb67ef35f507dc50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0c338879a5bb5d420c9d36d0aff1efddd005fe6dc39a795d554d362b6d5d8a2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies in Flanders install insulation and heat pumps for clients applying for Mijn VerbouwPremie, and PC 124 employers send manual workers to temporary or mobile sites, so the record bears on their work.",
+        "blind": true
+      },
+      "notes": "Art. 4 (deposited text), the 2023 quality-assurance completion and the timing pointers (art. 7 § 3, art. 8 as replaced, art. 8bis, art. 50bis § 3 of the royal decree) were verified. The actor correctly separates the CAO addressees from the contractor's statutory duty."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -2,16 +2,29 @@
   "schemaVersion": "1.2.0",
   "id": "lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1",
   "kind": "deadline",
-  "title": "Companies with working partners and self-employed persons with helpers must send the art. 23bis/1 and 23bis/2 information before the end of the semester in which those articles enter into force",
+  "title": "Transitional (art. 78 Programme Act 22 December 2023): companies and self-employed persons performing art. 30bis construction works had to send the art. 23bis/1 working-partner and art. 23bis/2 helper information for persons already active or starting in the semester of entry into force before the end of that semester",
   "actor": {
-    "text": "A company in which a person starts, or already carries out, an activity as working partner (art. 78, § 1), and a self-employed person assisted by a helper who starts, or already carries out, an activity as helper (art. 78, § 2).",
-    "evidenceIds": ["e1", "e2"]
+    "text": "(§ 1) A company within art. 23bis/1 of royal decree no. 38 (subject to Belgian corporate tax or non-resident tax and performing works within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969) in which a person starts an activity as working partner during the semester of entry into force of art. 23bis/1, or already carried one out at that entry into force; (§ 2) a self-employed person within art. 23bis/2 (performing such works) assisted by a helper who starts as helper during the semester of entry into force of art. 23bis/2, or was already active as helper at that entry into force.",
+    "evidenceIds": ["e1", "e2", "e3", "e5"]
   },
   "action": {
-    "text": "Must send the information referred to in art. 23bis/1 (working partners) and art. 23bis/2 (helpers) concerning those persons, including persons already active at the entry into force of those articles, before the end of the semester of entry into force of the respective article.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Must send the information referred to in art. 23bis/1 (working partners) or art. 23bis/2 (helpers) concerning those persons, that is the information to be entered in the Crossroads Bank for Enterprises (KBO) under those articles, before the end of the semester of entry into force of the respective article.",
+    "evidenceIds": ["e1", "e2", "e4", "e6"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Company duty (§ 1): the company is subject to Belgian corporate tax or Belgian non-resident tax and performs works within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 (scope of art. 23bis/1, to which art. 78 refers).",
+      "evidenceIds": ["e1", "e3"]
+    },
+    {
+      "text": "Self-employed duty (§ 2): the self-employed person performs works within art. 30bis, § 1, 1°, a) of the Act of 27 June 1969 (scope of art. 23bis/2, to which art. 78 refers).",
+      "evidenceIds": ["e2", "e5"]
+    },
+    {
+      "text": "The working partner or helper either started in that capacity during the semester of entry into force of the relevant article, or was already active at that entry into force. A person who starts later falls under the ordinary timing of art. 23bis/1 or 23bis/2 (before the start), not under this transitional deadline.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
   "exceptions": [],
   "timing": [
     {
@@ -24,7 +37,8 @@
     "Research proposition only; empty arrays do not establish absence of conditions. No executable rule.",
     "Evidence is the archived Dutch consolidated eJustice text of the Programme Act of 22 December 2023 (NUMAC 2023048600, published 29 December 2023, text updated to 2 July 2026). It shows art. 78 as enacted, not the current consolidated wording of art. 23bis/1 and 23bis/2 of royal decree no. 38; check later amendments of Royal Decree no. 38 and the French text in the Belgian Official Gazette. The quotations keep the replacement characters of the archived extraction.",
     "Split from lk-c64ce158-f637-4f6e-b2b1-ab5153bdd601 (art. 78 part). The semester is that of the entry into force of art. 23bis/1 and 23bis/2, whose commencement depends on art. 77 (lk-85e730cb-2391-4fba-b812-63f2c58e0cab). On a 1 July 2024 commencement the semester would end on 31 December 2024; that is an inference from the dates in that record, not a statement in art. 78, and the archive holds no royal decree fixing the commencement date.",
-    "The Justel notes in royal-decree-38-1967 give arts. 23bis/1 to 23bis/3 an entry into force of 1 July 2024 (p-79e03f34c9e05ef215393aee, p-b0609055748760742e101aa4, p-d4fc40376c422faa2f6e736c); they are not quoted as evidence of this record. Current force not certified."
+    "The Justel notes in royal-decree-38-1967 give arts. 23bis/1 to 23bis/3 an entry into force of 1 July 2024 (p-79e03f34c9e05ef215393aee, p-b0609055748760742e101aa4, p-d4fc40376c422faa2f6e736c); they are not quoted as evidence of this record. Current force not certified.",
+    "LR5 improvement 2026-12-11: actor and title narrowed to the scope of arts. 23bis/1 and 23bis/2 of royal decree no. 38 (companies subject to Belgian corporate or non-resident tax performing art. 30bis, § 1, 1°, a) works; self-employed persons performing such works), with the 'during the semester of entry into force' qualifier for starters; scope passages cited as e3-e6 and conditions added. The definitions of working partner and helper, the ordinary before-start/15-day rule and the KBO data items are in lk-eaed5143-e23d-4a30-8b76-016ae9e6b671 and lk-e56a6027-9a83-4511-8447-c6457d227bc3, now linked as DEPENDS_ON. Arts. 23bis/1 and 23bis/2 allow the King to extend the scope to other sectors after advice; no such extension is archived, so whether it exists is unknown. Negative scenario: an IT-services company with working partners that performs no art. 30bis works has no duty under art. 78. Not split: §§ 1 and 2 share one transitional trigger and deadline and the rule is historical (on the Justel date of 1 July 2024 the deadline was 31 December 2024); a split would add no product behaviour."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-96ac678f-1845-4ae9-9916-89baa3ad985f"],
@@ -48,6 +62,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "� 2. De zelfstandige die bijgestaan wordt door een helper die een activiteit als helper aanvat tijdens het semester van inwerkingtreding van artikel 23bis/2, is ertoe gehouden om de inlichtingen bedoeld in voornoemd artikel betreffende deze persoon, door te sturen v��r het einde van het semester van de inwerkingtreding van voornoemd artikel.\nVoor de helpers die hun activiteit reeds uitoefenden op het ogenblik van de inwerkingtreding van artikel 23bis/2, is de zelfstandige ertoe gehouden om de inlichtingen met betrekking tot de helpers door te sturen v��r het einde van het semester van de inwerkingtreding van voornoemd artikel."
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-ab88a441f6e72d3673616af4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De vennootschappen die onderworpen zijn aan de Belgische vennootschapsbelasting of de\nBelgische belasting der niet-inwoners die werken uitoefenen zoals bedoeld in artikel 30bis, § 1, 1°, a), van de wet"
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-ab88a441f6e72d3673616af4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zijn gehouden de exacte inlichtingen betreffende hun werkende vennoten in te schrijven\nen bij te werken in de Kruispuntbank van Ondernemingen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-79e03f34c9e05ef215393aee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 23bis/2. [1 De zelfstandigen die werken uitoefenen zoals bedoeld in artikel 30bis, § 1, 1°, a), van de wet van"
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801",
+      "passageId": "p-79e03f34c9e05ef215393aee",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "der arbeiders, zijn gehouden de exacte inlichtingen betreffende hun helpers in te schrijven en bij te werken in de"
     }
   ],
   "relationships": [
@@ -62,6 +116,18 @@
       "target": "lk-85e730cb-2391-4fba-b812-63f2c58e0cab",
       "evidenceIds": ["e1", "e2"],
       "note": "The semester is that of the entry into force of art. 23bis/1 and 23bis/2; the commencement of the chapter is set under art. 77."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-eaed5143-e23d-4a30-8b76-016ae9e6b671",
+      "evidenceIds": ["e1", "e3", "e4"],
+      "note": "Art. 78, § 1 refers to 'de inlichtingen bedoeld in voornoemd artikel' (art. 23bis/1); scope, data items and definition of working partner are set there."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-e56a6027-9a83-4511-8447-c6457d227bc3",
+      "evidenceIds": ["e2", "e5", "e6"],
+      "note": "Art. 78, § 2 refers to 'de inlichtingen bedoeld in voornoemd artikel' (art. 23bis/2); scope, data items and definition of helper are set there."
     }
   ],
   "secondOpinions": [
@@ -77,18 +143,5 @@
       "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-fable-a20426bb-f2c8.json"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-96ac678f-1845-4ae9-9916-89baa3ad985f",
-    "propositionSha256": "162d67f62370fe1aa9c04255be563db5c8e4b0055d9d261583140f5f43583de2",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Formal review: read art. 78 §§ 1-2 of the Programme Act of 22 December 2023 with arts. 77 and 79 as neighbours and checked the split against the original lk-c64ce158 in the worktree; this art. 78 successor is atomic, quotes its own evidence, carries SPLIT_FROM to the original and DEPENDS_ON to lk-85e730cb, and states 'before the end of the semester of entry into force of art. 23bis/1 or 23bis/2' correctly; the 31 December 2024 date is properly marked as inference. One minor scope wording point is open (the starters covered are those who start during the semester of entry into force). Relevant to a construction company with working partners or a self-employed person with helpers. Applicability checked: yes.",
-    "digestVersion": "2",
-    "sessionId": "run-fin-opus-a20426bb-6d15",
-    "reviewedAt": "2026-12-10T15:18:06Z",
-    "result": "docs/legal-knowledge/review/results/lp-a20426bbf371a61103b148cf-FINAL_REVIEW-run-fin-opus-a20426bb-6d15.json"
-  }
+  "review": null
 }

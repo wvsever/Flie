@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-451f99673fe50e2770680c2a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p13-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:07:56Z",
+  "completedAt": "2026-12-11T23:11:10Z",
+  "assigned": [
+    "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+    "lk-970173de-ea33-4718-b95c-5d23cc163107"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6345 propositions; 89 version-status warnings, none for the assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6345 records, 270 edges: 0 errors, 3 warnings (none on assigned propositions), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  },
+  "notes": "Both MAJOR findings verified against the archived texts and resolved; evidence IDs in resolutionEvidence refer to the new proposition evidence.",
+  "items": [
+    {
+      "propositionId": "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+      "inputSha256": "d0994b26aff34180a067d304f5f35c8be13f4af453d7624bac478db1ee77d9c1",
+      "outputSha256": "2354923e207a70e6484c559624e01d463c87bb01e97b8c37026cf38675e1a316",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 31/2, third paragraph, requires a request only from the worker who wishes to use his right to the holiday days 'vanaf het einde van de periode van arbeidsongeschiktheid' (i.e. to take them as from the end of the incapacity), and it says this is 'onverminderd zijn recht op behoud van zijn vakantiedagen die samenvallen met deze arbeidsongeschiktheid, zoals bepaald in het koninklijk besluit van 30 maart 1967'. Keeping the coinciding days for later is therefore not conditional on a request: RD 1967 art. 68, 2°, a) and art. 66, b) keep them automatically (as the record's own follow-up notes). The title ('request to keep the holiday days') and action ('must ask, at the latest with the certificate, to keep the holiday days for later') turn a request about when the days are taken into a condition for keeping them; an employer applying the record could treat days as lost when no request was made.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Title: '... normal pay for those days; request needed only to take the kept days right after the incapacity'. Action: 'Must report the stay address if not at home and always submit a medical certificate; gets normal (guaranteed) pay under arts. 52, 70, 71 and 112 for the overlapping days. A worker who wants to take the holiday days as from the end of the incapacity tells the employer at the latest when submitting the certificate; the right to keep the holiday days that coincide with the incapacity (RD 30 March 1967) does not depend on that request.' Quote the 'onverminderd ...' clause as evidence.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in art. 31/2, third paragraph: the request is required only from the worker who wishes to keep the holiday days 'vanaf het einde van de periode van arbeidsongeschiktheid', 'onverminderd' the right under the royal decree of 30 March 1967 to keep the coinciding days (RD art. 68, 2°, a). Title and action reworded so that keeping the overlapping days does not depend on the request; the 'onverminderd' clause and RD art. 68 are quoted.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-d9f49dd33ecdedb93741bc29",
+            "p-8ab884bc9d2aba340bc2ff02"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 31/2, third paragraph, makes the request apply to a worker 'die gebruik wenst te maken van zijn recht op behoud van zijn vakantiedagen' and adds 'onverminderd zijn recht op behoud van zijn vakantiedagen die samenvallen met deze arbeidsongeschiktheid' under the royal decree of 30 March 1967 (art. 68, 2°, a). 'Must ask ... to keep the holiday days' can be read as making retention of the overlapping days depend on the request, which the text does not say.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Reword: 'a worker who wishes to use the right to keep the holiday days informs the employer at the latest when submitting the certificate; this is without prejudice to the retention of the overlapping days under the royal decree of 30 March 1967.'",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as reviewer b f1: action now says the request concerns keeping the days as from the end of the incapacity and is without prejudice to the retention of the overlapping days.",
+          "resolutionEvidence": ["e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "annual-holidays-royal-decree-1967 art. 68, 2°, a)"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: keeping overlapping holiday days no longer made conditional on the request; stay address, force majeure and the 'onverminderd' clause quoted; formal review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-970173de-ea33-4718-b95c-5d23cc163107",
+      "inputSha256": "3c6dd1f3d12159ecbf27f2ee4786993440395bdcfc808edc7681c65d0856288c",
+      "outputSha256": "fd805cbc985a6fdc5ee548ea4e8e3e158433cb8cdadb141397bac4f92e3e9414",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The Act of 5 September 2001 (employment-rate-outplacement-act-2001-09-05), art. 11/5, § 1, 2°, provides that when the employer ends the contract with an indemnity calculated on a notice period of at least 30 weeks, the worker is entitled to an indemnity 'waarop vier weken worden aangerekend voor de waarde van de outplacementbegeleiding' (§ 4: not deducted when the worker proves medical unfitness for outplacement). The record states the art. 39 indemnity as always equal to current pay for the whole notice period and lists art. 39bis as its exception, but omits this deduction, so an employer would compute the indemnity four weeks too high for many long-service workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception with a quote from employment-rate-outplacement-act-2001-09-05 art. 11/5 (p-26d8645c61a151589361c500): where the employer dismisses with an indemnity based on a notice period of at least 30 weeks, four weeks of the indemnity are set off against the value of the outplacement package, except when the worker proves within seven days that he is medically unfit for outplacement (§ 4). Optionally also note art. 39 § 1, first paragraph, second sentence (full notice period always due when notice breaches art. 40 Labour Act) and § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Act of 5 September 2001, art. 11/5, § 1, 2° and § 4, art. 11/1 (scope, Generation Pact exclusion), art. 11/7 (written offer within fifteen days) and art. 11/11 (full indemnity regained if no compliant outplacement). Added as an exception with quotes; art. 39, § 1 full-period rule added as a condition.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "p-26d8645c61a151589361c500"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record states without qualification that the indemnity equals current pay for the full notice period (or its remainder). Arts. 11/1 and 11/5, § 1, of the Act of 5 September 2001 (employment-rate-outplacement-act-2001-09-05, passage p-26d8645c61a151589361c500, inserted by the Act of 26 December 2013, in force 1 January 2014) change this when the employer ends the contract with an indemnity for a notice period of at least 30 weeks (except under the Generation Pact restructuring regime and urgent-reason dismissal). The worker is then entitled to a dismissal package of outplacement valued at 4 weeks' pay plus an indemnity 'waarop vier weken worden aangerekend voor de waarde van de outplacementbegeleiding'. Art. 11/7 requires a written outplacement offer within fifteen days. A company that pays the art. 39 amount as recorded gets both the amount and its obligations wrong in that common case.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception, quoting art. 11/5, § 1, of the Act of 5 September 2001: when the employer ends the contract with an indemnity for a notice period of at least 30 weeks, four weeks of the indemnity are set against outplacement worth 4 weeks' pay, which must be offered in writing within 15 days (art. 11/7). Add that source to the evidence and the dependency graph.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as reviewer b f1, including the art. 11/7 fifteen-day written offer. No existing proposition records the art. 11/5 package, so no graph edge is added; this is stated in the limitations.",
+          "resolutionEvidence": [
+            "e12",
+            "e14",
+            "e17",
+            "e19",
+            "p-26d8645c61a151589361c500",
+            "p-ea64daa6cc8e1070b359d99f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. 39, § 1, first paragraph, second sentence: the indemnity is always the full notice period, never the remainder, when the employer gives notice in breach of art. 40 of the Labour Act of 16 March 1971 (maternity protection). The record says '(or its remainder)' without this exception. Art. 39, § 1, last paragraph (weekly pay for flat-rate-paid workers is monthly pay × 3 / 13) is also left out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: 'always the full notice period when the employer's notice disregards art. 40 of the Labour Act (pregnancy protection)'; optionally add the ×3/13 weekly-pay rule.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Added conditions for notice in breach of art. 40 of the Labour Act (always the full period, plus the § 3 indemnity) and for the ×3/13 weekly pay of flat-rate-paid workers.",
+          "resolutionEvidence": ["e9", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db703b76cc69f2200175d284",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26d8645c61a151589361c500",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "outplacement act art. 11/5"
+        },
+        {
+          "passageId": "p-aaef2275c60296e22f49ac95",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 11/1 scope"
+        },
+        {
+          "passageId": "p-ea64daa6cc8e1070b359d99f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 11/7"
+        },
+        {
+          "passageId": "p-49c0fc2ba7aa4c3e9d107e20",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "art. 11/11"
+        },
+        {
+          "passageId": "p-054c8109dd8216727a9c2499",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 11/3 urgent-reason exclusion"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Sector outplacement agreements (e.g. PC 124) not read for this record"],
+      "notes": "LR5 improvement 2026-12-11: outplacement four-week set-off exception added; art. 40 Labour Act full-period and flat-rate weekly-pay conditions added; actor corrected to 'or'; formal review cleared.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ]
+}

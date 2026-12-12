@@ -1,0 +1,680 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f96d4c24de29a62ae659d501",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-f96d-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "50b3c3080d01dbefc08b21270785773dfc6a181e",
+  "startedAt": "2026-12-12T01:20:46Z",
+  "completedAt": "2026-12-12T01:23:47Z",
+  "assigned": [
+    "lk-5b322e64-ab1c-49d4-852b-2fef9979bff7",
+    "lk-5ba42313-c882-45d9-a30d-e08919326b9a",
+    "lk-5be5cce9-0136-4efe-9ae3-a1db5987191c",
+    "lk-5bfefe47-5849-4406-8986-afacbe633b82",
+    "lk-5d2a7de2-353a-4a53-b958-30d862565525",
+    "lk-5d3dfc66-4dbb-40d8-b1e9-8eb9b0ac4d03",
+    "lk-5ee40a18-b906-48e5-ae22-affa9fece317",
+    "lk-5f85ef75-0685-47e7-834b-5df409fad554",
+    "lk-603e8340-177f-442b-be27-51f2ceecd152",
+    "lk-61a4b535-0a8b-4696-8b9e-e08608014645"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5b322e64-ab1c-49d4-852b-2fef9979bff7",
+      "inputSha256": "83b19a924a65d1509521008155c81e515285a3c1994b5b0225755fe6d9e687c5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. II.6-11 § 2 (perform within an acceptable time, otherwise inform the employer) and § 3 (redo or complete incorrect or inconclusive measurements at no extra cost) are separate paragraphs with distinct triggers and consequences. The record files § 3 as a 'condition' of § 2, but it is neither a prerequisite nor a qualifier of the timeliness duty; it is an independent laboratory duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into two records: (a) approved laboratory performs measurements, sampling and analyses within an acceptable time and informs the engaging employer when that is not possible (§ 2); (b) approved laboratory redoes or completes, at no additional cost to the engaging employer, measurements that were not carried out correctly or were inconclusive (§ 3). Keep the § 1 framing (operating criteria for approved laboratories; non-compliance can lead to withdrawal under art. II.6-14).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c06a59b201ba186760c374a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aa7b6c098008ec5c260041b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4f90e59363c27081aee88b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83b19a924a65d1509521008155c81e515285a3c1994b5b0225755fe6d9e687c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds approved workplace-measurement laboratories (art. II.6-11 § 1), not the construction company; the company is only the employer that engages the laboratory.",
+        "blind": true
+      },
+      "notes": "Quotes and actor correct; § 2 and § 3 bundled with § 3 misfiled as a condition."
+    },
+    {
+      "propositionId": "lk-5ba42313-c882-45d9-a30d-e08919326b9a",
+      "inputSha256": "a85379329f737c5d6b2655ba761991acfc534491ac39d0feef526aae66d66a51",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The record bundles the employer's duty to minimise exposure and not exceed annex VI.1-1 values (art. VI.1-44) with the occupational physician's duty to make a reasoned proposal for an adapted limit value for abnormal exposure patterns, submitted to the Committee and kept available to inspectors (art. VI.1-45, last paragraph). That duty has a different actor (preventieadviseur-arbeidsarts) and trigger, and is not a 'condition' of the employer's prohibition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e7"],
+          "proposedCorrection": "Keep this record for art. VI.1-44 (employer) with the reference-period rules of art. VI.1-45 as quantities; create a separate record for the occupational physician's reasoned proposal for an adapted limit value where the exposure pattern clearly departs from the normal (over 8 h a day, 40 h a week or 5 days a week), submitted for the Committee's advice and kept available to the inspectors.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. VI.1-45 says the reference period is 8 hours 'tenzij anders is bepaald', and that for some agents limit values with a different reference period are set and stated explicitly in annex VI.1-1, control measurements then using the concentration weighted over that period. The record and title state the 8-hour/15-minute periods as exhaustive, which would misstate the reference period for those agents.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State: reference period 8 hours unless otherwise provided (the working time if shorter than 8 hours); 15 minutes for short-term values set for certain agents; other reference periods where annex VI.1-1 states them explicitly, with control measurements weighted over that period. Note that annex VI.1-1 was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb78cd6c8d3c1521327196c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e00b63d3e5114f3a9ac643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851c9b6bedeeb32014a658dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b80729a7a7deca2a6847ffdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex VI.1-1 to the Code (limit values and specific reference periods) not read in this review",
+        "KB 2018-02-07/05 and KB 2019-05-14/07 amending art. VI.1-45 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a85379329f737c5d6b2655ba761991acfc534491ac39d0feef526aae66d66a51",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 1 applies wherever chemical agents are or may be present at the workplace (art. VI.1-1), which includes construction work with dust, solvents and similar agents.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; physician proposal is a separate duty and the annex-specific reference periods are omitted."
+    },
+    {
+      "propositionId": "lk-5be5cce9-0136-4efe-9ae3-a1db5987191c",
+      "inputSha256": "85081884bf6d3e60d707be8cec1f3437590b94dfdeb4c21cfc61966e4b81ed97",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Art. II.4-4 § 3, second paragraph, provides that where the employer moves from group C or B to group A, the candidates must acquire level I within four years of the change (and the five-year experience condition for admission does not apply). This is a transitional period for the group A level I head-of-service requirement stated in this record as immediately applicable; a construction company crossing 200 workers would otherwise appear non-compliant at once.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a timing/exception entry: when an employer passes from group C or B to group A, the level I qualification must be acquired within four years after the transition (art. II.4-4 § 3, second paragraph), citing that passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. II.1-21 § 1, last paragraph (holders of an EU member-state prevention-adviser qualification may act at group A or B employers if they passed the Belgian legal and social modules) is an alternative way to meet the requirement; it is only mentioned in limitations as 'not modelled'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add it as an exception/alternative with evidence from art. II.1-21 § 1, last paragraph.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bbbab405b511f40ee7eacd80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cf2aca6728d2519cc6788d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49386ee328001081021f5407",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac7760fe753f4aa51ed582eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1138a694a045d07528462082",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc311a7a848793578140a2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "85081884bf6d3e60d707be8cec1f3437590b94dfdeb4c21cfc61966e4b81ed97",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. II.1-2 places construction (bouwnijverheid) employers in group A above 200 workers and group B from 50 to 200 workers, so the requirement reaches larger Belgian construction companies only.",
+        "blind": true
+      },
+      "notes": "Group thresholds for construction verified in art. II.1-2; levels and medical-head exception correct; four-year transition to group A missing."
+    },
+    {
+      "propositionId": "lk-5bfefe47-5849-4406-8986-afacbe633b82",
+      "inputSha256": "704869cfa296ac641fc9c2679311767ca2356be0d8676ed443bccc0162b475a7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Three articles with distinct duties are bundled: assessment factors with consultation of the fire service and the Committee (III.3-16), placement, access and purpose-labelling of non-automatic means (III.3-17), and signalling of the means and alarm signals (III.3-18). The placement and signalling requirements are filed as 'conditions' of the assessment duty although they apply independently of it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e14"],
+          "proposedCorrection": "Split into: (a) art. III.3-16 assessment and choice factors, with consultation of the public fire service on points 6 and 7 and the Committee's prior advice; (b) art. III.3-17 non-automatic means placed visibly or clearly signed, easy to reach and operate, purpose indicated; (c) art. III.3-18 signalling per Book III title 6, at appropriate places and durable, warning and alarm signals perceptible and not confusable.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor refers to 'the art. III.1-1 scope' without stating that art. III.1-1 excludes temporary or mobile construction sites; for a construction-company audience this exclusion is the key scope fact and is only implied by 'Relevance to Flie: none for sites'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the actor or limitations: Title III.3 (art. III.3-1) applies to workplaces under art. III.1-1, which excludes temporary or mobile construction sites; site fire safety falls under other rules."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. III.3-18, first and second paragraphs (signalling per Book III title 6, placed at appropriate places and keeping its properties over time) are omitted although the passage is cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Include them in the III.3-18 successor record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-696132928552964f3c1beb8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c60c9f42fa8992414ca853f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a52ddf2f620774d6e7bb53fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edb05acc6ea085c1dca2869c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b835b8b155a4651439b1f498",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "704869cfa296ac641fc9c2679311767ca2356be0d8676ed443bccc0162b475a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III.3 applies to the workplaces of art. III.1-1 (art. III.3-1), which excludes temporary or mobile construction sites, so it reaches a construction company's own buildings and depots but not its sites.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; three articles bundled; site exclusion only implicit."
+    },
+    {
+      "propositionId": "lk-5d2a7de2-353a-4a53-b958-30d862565525",
+      "inputSha256": "d776553b6b46bdc7cc0a208e8a05a994daa323fc0d9e138a5750b89ff86d644f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. V.7-26 (exposure limit values and the reaction to an exceedance) and art. V.7-31 (health surveillance of exposed workers unless the risk analysis shows no health risk) are independent duties with different triggers in different chapters; they are merged in one action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) art. V.7-26 limit values, immediate reduction, establishing and recording the cause, adapting the measures and keeping them traceable; (b) art. V.7-31 to V.7-34 health surveillance.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "The exemption from surveillance where the risk analysis shows no health risk is overridden by art. V.7-34: where a worker reports an undesired or unexpected health effect, or exposure above the limit values is found, the workers concerned are in any case placed under health surveillance under Book I title 4. Leaving this out makes the exemption look unconditional, including in the very exceedance case this record covers. Art. V.7-33 (health file) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "In the surveillance record add: notwithstanding the risk-analysis exemption, surveillance is mandatory where a worker reports an undesired or unexpected health effect or exposure above the limit values is found (art. V.7-34); a health file is kept for each worker under surveillance (art. V.7-33).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The derogations are listed without their conditions and the record says V.7-9 to V.7-12 were not read. Arts. V.7-9 to V.7-11 concern action levels; V.7-12 allows temporary exceedance of sensory-effect values under listed conditions; V.7-35 is limited to MRI equipment in health care; V.7-36 requires duly justified cases and, under art. V.7-37, a derogation granted by the Minister or delegate after the inspector's advice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Describe each derogation with its conditions, and state that an art. V.7-36 exceedance requires a ministerial derogation (arts. V.7-36 to V.7-38).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2d059ce9015d2fd0a8169b68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1bcb6e4897eff988b99b6a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed01675eafa8bdedb4f7c168",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4fe25951ba25be4c892bc2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0335c70b74c7911ac2e3a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8830573ad04f854958d39705",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d776553b6b46bdc7cc0a208e8a05a994daa323fc0d9e138a5750b89ff86d644f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book V title 7 covers all workers exposed to electromagnetic fields at work, which can include construction work near transmitters, welding or induction equipment.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; two duties bundled; art. V.7-34 counter-exception missing."
+    },
+    {
+      "propositionId": "lk-5d3dfc66-4dbb-40d8-b1e9-8eb9b0ac4d03",
+      "inputSha256": "98c5b916d6de2cbc5966b89c0757299d9f77bf1b86425058a9870f5de3719f5b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. IV.2-5 contains two distinct duties (information and instructions to workers, paragraphs 1-5; written operating, use, inspection and maintenance instructions for each installation, machine or mechanised tool, with safety-device information, signed 'seen' by the safety prevention adviser, paragraphs 6-7), and art. IV.2-2 (taking workstation, posture and ergonomics fully into account when applying annex IV.2-2 and the specific minimum requirements) is a separate duty. Both are filed as 'conditions' of the information duty, which they are not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e11"],
+          "proposedCorrection": "Split into (a) art. IV.2-5 information and instructions to workers, incl. warning about equipment in their immediate surroundings; (b) art. IV.2-5 written instructions per installation, machine or mechanised tool, with safety-device information, signed 'seen' and completed where appropriate by the safety prevention adviser; (c) art. IV.2-2 ergonomics when applying annex IV.2-2 and Book IV titles 3 and 4 chapter I.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35490653aa2856c5bfc017b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7380b59b0c454f3f487b15b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d9420a95dbc52240a50012e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc75fa7d5dc05c62a81cd76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb16a5aee552931c947e086b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "98c5b916d6de2cbc5966b89c0757299d9f77bf1b86425058a9870f5de3719f5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 2 applies to work equipment made available to workers, including machines and tools used by construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; three independently amendable duties bundled."
+    },
+    {
+      "propositionId": "lk-5ee40a18-b906-48e5-ae22-affa9fece317",
+      "inputSha256": "8758380713fbc0da9e363028e4b319139ef49f84c25385dccc92f5c51a8908e3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Two separate employer duties are combined with the title's scope article: setting the conditions of PPE use (art. IX.2-5) and involving the Committee in the risk analysis by asking its prior advice (art. IX.2-7). They have distinct triggers and can be amended independently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) art. IX.2-5: the employer determines the conditions of use, in particular wearing time, according to the severity of the risk, the frequency of exposure, the characteristics of each worker's workstation and the effectiveness of the PPE, after the advice of the safety prevention adviser and the occupational physician; (b) art. IX.2-7: the employer involves the Committee in the risk analysis, in particular by asking its prior advice. Keep the art. IX.2-1 exclusions as scope on both.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action omits that the conditions are set for each worker's workstation individually and according to PPE effectiveness, and names only 'the prevention advisers' instead of the safety prevention adviser and the occupational physician; the title has these details but the operative claim does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Bring the action in line with the full wording of art. IX.2-5, second and third paragraphs."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a917575c2fb90896b6f865c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de9c96586444cd9b458b747b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e2e757b33f065c5fb6b2145",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ca5d8ab29c5cd6d714b4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548874e8b8f10a1e24050a74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-191d5f1b7e42eeb66470e1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9afd5046753ba15b713fd067",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24aa1117893cacca03ac5cfc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8758380713fbc0da9e363028e4b319139ef49f84c25385dccc92f5c51a8908e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IX title 2 applies to PPE that construction employers must provide (art. IX.2-1, with the listed exclusions).",
+        "blind": true
+      },
+      "notes": "Scope exclusions correct; two duties bundled."
+    },
+    {
+      "propositionId": "lk-5f85ef75-0685-47e7-834b-5df409fad554",
+      "inputSha256": "ad61a1a4a22ea54df6e9914652a55c7c6ce83a16413734266664970c1cddfa36",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Five articles (III.1-10 transparent walls, III.1-15 transparent door panels, III.1-17 escape-route doors, III.1-18 pedestrian doors near vehicle gates, III.1-19 automatic doors) with independent requirements and their own exception (III.1-18 second paragraph) are bundled; the III.1-18 pedestrian-door requirement is filed as a 'condition' although it is a separate requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e9", "e10"],
+          "proposedCorrection": "Split by article (or at least into walls/door panels, escape-route doors, vehicle-gate pedestrian doors with the pre-1993 exception, and automatic doors), each with its own evidence.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Omitted requirements from the cited articles: swing doors and gates must be transparent or have transparent panels (III.1-15, second paragraph); escape-route doors are suitably marked (III.1-17, first paragraph); automatic doors and gates operate without risk to workers (III.1-19, first paragraph). The action also merges 'at all times openable from inside without special aid' with 'openable while workers are still present', which are two sentences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "proposedCorrection": "Add the omitted requirements in the successor records and keep the two III.1-17 sentences separate."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor refers to 'art. III.1-1 scope' without stating that it excludes temporary or mobile construction sites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the construction-site exclusion of art. III.1-1 explicitly."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f2c19c33dade726d9725130",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5db3e04a739898c5c2fd0f0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4216b07d7e2e6ae33d150470",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-133ccefd7675340835620566",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3af5cb57be280ae479d2d2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a73d5073ad19eedd7851372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f2deef18c38ea39c3e5dfa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99f8ced3fad87ec371c54b78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4002e39bfaf9c0ea4353e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc2d3318db1cbde996af276f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ad61a1a4a22ea54df6e9914652a55c7c6ce83a16413734266664970c1cddfa36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III.1 applies to workplaces in the undertaking's buildings and grounds but excludes temporary or mobile construction sites (art. III.1-1), so it reaches a construction company's offices and depots only.",
+        "blind": true
+      },
+      "notes": "Quotes and pre-1993 exception accurate; five articles bundled."
+    },
+    {
+      "propositionId": "lk-603e8340-177f-442b-be27-51f2ceecd152",
+      "inputSha256": "10e5a936ad0a6afe7e0a661e64d224bc47362899f0f50d45cf901fdfefe0f171",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The right of any interested party to ask that the minimum time be changed by the same procedure is a procedural right, not a condition of the employer's duty; and the record omits that the employer follows up the Committee's advice under art. II.7-19 (§ 1, last sentence) and the definition of 'duration of performance' (§ 2, third paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the change-request right to a separate note or limitation, and add the art. II.7-19 follow-up of the advice."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bc311a7a848793578140a2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef9fc5fe290a13a2a05252a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e12eb8651c9881e0279d1b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "10e5a936ad0a6afe7e0a661e64d224bc47362899f0f50d45cf901fdfefe0f171",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every employer, including a construction company, has an internal prevention service whose composition, means and adviser time the employer sets under art. II.1-16.",
+        "blind": true
+      },
+      "notes": "Advice vs prior agreement correctly distinguished; minor structure points only."
+    },
+    {
+      "propositionId": "lk-61a4b535-0a8b-4696-8b9e-e08608014645",
+      "inputSha256": "a65c87b0df496ff8d07ea323bbe86f3d97f56ab8e8ae10da13e921589ecadd32",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-470e9596c02fe07d0ae70c60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70ea019241d36a0431a38850",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2060053dd88018c56973cf64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a65c87b0df496ff8d07ea323bbe86f3d97f56ab8e8ae10da13e921589ecadd32",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The prohibition names construction sites (werf) and binds workers using PPE prescribed by Book IX title 2; the travelling-team exception may apply to construction crews.",
+        "blind": true
+      },
+      "notes": "Prohibition, return rule and the cumulative exception (travelling or distant teams AND no contamination or infection risk) match art. IX.2-18; title 3 work clothing correctly kept separate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27.9,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

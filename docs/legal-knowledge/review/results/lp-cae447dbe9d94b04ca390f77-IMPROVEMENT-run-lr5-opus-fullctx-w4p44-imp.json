@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cae447dbe9d94b04ca390f77",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w4p44-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffbf311a022d47042f0a1434718587b1894e7848",
+  "startedAt": "2026-12-11T23:55:20Z",
+  "completedAt": "2026-12-11T23:58:51Z",
+  "assigned": ["lk-a5ed4a2c-5eb9-4acc-98b1-c959d9500ebb"],
+  "items": [
+    {
+      "propositionId": "lk-a5ed4a2c-5eb9-4acc-98b1-c959d9500ebb",
+      "inputSha256": "f1ef3a587ec2e96297e2ad53ec8d4afae3f0a49b9ba69c2d9c61eade32e53958",
+      "outputSha256": "92bb02b199871fe38c809a6e62f76074dfbb228de21251c141235288cb4df842",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 32 § 1 of the same agreement (p-7f7747f87da9b471522389b4; Dutch Gazette annex 1, art. 32) makes the sector support of arts. 30 and 31 conditional on the training being organised by a training centre with structural sector recognition under the listed public and sector partners, or (§ 3) by another centre recognised by Constructiv. The record does not state this prerequisite. Largely covered by the Constructiv recognition in art. 31 § 1 and the rule is historical, so not material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition citing art. 32 §§ 1 and 3: the training must be given by a structurally recognised sector training centre (VDAB, Forem, Bruxelles-Formation, Arbeitsamt, BRC Bouw, IFAPME, SYNTRA, EFPME, IAWM, Confederatie Bouw, Bouwunie, FEMA) or a centre recognised by Constructiv.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition stating the cumulative eligibility condition of art. 32 §§ 1 and 3 (training organised by a structurally recognised centre of the listed public and sector partners, or by another centre recognised by Constructiv), quoted from the Dutch Gazette annex 1 (e26, e27), and a DEPENDS_ON edge to lk-2d23fe78-1ae2-4d27-b4f4-3738baead418, which records that condition. Verified: art. 32 § 1 opens 'Om in aanmerking te komen voor de sectorale steunmaatregelen waarin de artikelen 30 en 31 ... voorzien', so it governs this advance and top-up.",
+          "resolutionEvidence": [
+            "e26",
+            "e27",
+            "p-eef5322448fea8fdd656ffb0",
+            "p-a8fea41f2233beba1874d978",
+            "p-7f7747f87da9b471522389b4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] Art. 55 § 3 of the same agreement bars cumulating the art. 30 and 31 advantages with the premiums of the separate art. 55 § 1 agreement; this is recorded in lk-72b6266c-dd27-41f2-ab5f-db19907c521e but not linked or mentioned here. Art. 31 §§ 5-6 (no Constructiv intervention when the subrogation system cannot apply; employer's choice to apply directly to the region) are also not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception or limitation pointing to art. 55 § 3 (lk-72b6266c-dd27-41f2-ab5f-db19907c521e) and note art. 31 §§ 5-6.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 31 § 5 as an exception (no Constructiv intervention where the subrogation system cannot apply; e28), §§ 6-7 as a condition noting the employer's choice of the direct regional route and the § 7 mandate, with the unresolved effect on the advance stated (e29, e30), and the art. 55 § 3 non-cumulation rule as an exception naming lk-72b6266c-dd27-41f2-ab5f-db19907c521e (e31, e32). A negative scenario line was added.",
+          "resolutionEvidence": [
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "p-b677c4ed960a3a0b4e91557e",
+            "p-6b394aea195c429377933a3d",
+            "p-278a7df193c0d6addcdf4006",
+            "p-1545778ab61106865117c066"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 32 § 1 of the same agreement makes every sector support measure under arts. 30 and 31 conditional on the training being organised by a training centre with structural sector recognition under one of the listed public and sector partners (VDAB, Forem, Bruxelles-Formation, Arbeitsamt, BRC Bouw, IFAPME, SYNTRA, EFPME, IAWM, Confederatie Bouw, Bouwunie, FEMA); art. 32 § 3 extends it to other centres only if they hold or obtained a Constructiv recognition. The record states the EUR 25 advance and the top-up with a list of conditions that omits this cumulative eligibility condition, so a reader would take any paid-educational-leave weekday training as eligible. The condition is already recorded separately as lk-2d23fe78-1ae2-4d27-b4f4-3738baead418 but this record neither states nor links it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: 'Art. 32 §§ 1 and 3: the training is organised by a centre with structural sector recognition under one of the listed public and sector partners, or by another centre recognised by Constructiv' citing p-7f7747f87da9b471522389b4 (and the Gazette annex art. 32), and add a DEPENDS_ON edge to lk-2d23fe78-1ae2-4d27-b4f4-3738baead418.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition stating the cumulative eligibility condition of art. 32 §§ 1 and 3 (training organised by a structurally recognised centre of the listed public and sector partners, or by another centre recognised by Constructiv), quoted from the Dutch Gazette annex 1 (e26, e27), and a DEPENDS_ON edge to lk-2d23fe78-1ae2-4d27-b4f4-3738baead418, which records that condition. Verified: art. 32 § 1 opens 'Om in aanmerking te komen voor de sectorale steunmaatregelen waarin de artikelen 30 en 31 ... voorzien', so it governs this advance and top-up.",
+          "resolutionEvidence": [
+            "e26",
+            "e27",
+            "p-eef5322448fea8fdd656ffb0",
+            "p-a8fea41f2233beba1874d978",
+            "p-7f7747f87da9b471522389b4"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 31 § 5 (no Constructiv intervention at all where the reimbursement-subrogation system cannot be applied; the employer then claims from the regional administration), § 6 (employer's choice between a direct regional claim and the subrogation system where the region allows it) and § 7 (the undertaking may in any case mandate Constructiv for the follow-up) are not recorded. § 5 is largely implied by the § 3 condition, but § 6 means the advance depends on the employer choosing the sector system.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add art. 31 § 5 as an exception and note § 6-7 (employer's choice of route) in conditions or limitations, quoting the Gazette annex art. 31.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 31 § 5 as an exception (no Constructiv intervention where the subrogation system cannot apply; e28), §§ 6-7 as a condition noting the employer's choice of the direct regional route and the § 7 mandate, with the unresolved effect on the advance stated (e29, e30), and the art. 55 § 3 non-cumulation rule as an exception naming lk-72b6266c-dd27-41f2-ab5f-db19907c521e (e31, e32). A negative scenario line was added.",
+          "resolutionEvidence": [
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e32",
+            "p-b677c4ed960a3a0b4e91557e",
+            "p-6b394aea195c429377933a3d",
+            "p-278a7df193c0d6addcdf4006",
+            "p-1545778ab61106865117c066"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-436a6ee16f19fa20da5f3962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc5e6b25743bc292b0ecbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69f436bbe25aeecbf21c0c09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eef5322448fea8fdd656ffb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8fea41f2233beba1874d978",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b677c4ed960a3a0b4e91557e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b394aea195c429377933a3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-278a7df193c0d6addcdf4006",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1545778ab61106865117c066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ee4a4f90e19b2c537df2bdf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2d23fe78-1ae2-4d27-b4f4-3738baead418": "1f3a5f0b9db5f7dfb8cfe363fd751c86b259d91ec888a644c223fd48d37e1606"
+      },
+      "unreadSources": [
+        "Regional paid-educational-leave / training-leave rules and amounts (not archived for this record)."
+      ],
+      "notes": "Art. 32 eligibility condition added with DEPENDS_ON lk-2d23fe78; art. 31 §§ 5-7 and art. 55 § 3 added; schemaVersion 1.1.0 -> 1.2.0 to carry relationships."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
