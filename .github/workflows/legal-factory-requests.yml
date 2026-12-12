@@ -47,6 +47,7 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
+          package-manager-cache: false # only npx prettier runs; restoring the 200 MB npm cache cost more than it saved
 
       - name: Ensure PDF text extractor is available
         run: |
@@ -55,12 +56,15 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
 
-      - name: Restore evidence and context caches
+      - name: Restore evidence, extraction and context caches
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
+          # .cache/legal-index holds pdftotext output keyed by content hash; without it every run re-extracts each
+          # archived PDF, which made publish.prepare's evidence check take about 75 s instead of about 18 s.
           path: |
             docs/legal-knowledge/review/.cache
             .cache/legal-context
+            .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ github.run_id }}
           restore-keys: |
             legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-
