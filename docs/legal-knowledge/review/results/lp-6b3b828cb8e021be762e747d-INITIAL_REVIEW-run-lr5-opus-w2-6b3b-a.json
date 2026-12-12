@@ -1,0 +1,884 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6b3b828cb8e021be762e747d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-6b3b-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d69372d74b0d34ab942b1ec72ab95c143ba6241a",
+  "startedAt": "2026-12-11T22:54:36Z",
+  "completedAt": "2026-12-11T22:59:56Z",
+  "assigned": [
+    "lk-0449aa30-2e2b-4a11-9fec-35d0a74d18ad",
+    "lk-0b72c0f0-890f-4950-abb2-ea496b4bfc63",
+    "lk-178dea15-bd6a-4026-bab9-f6c81a58f637",
+    "lk-2923c245-9283-416e-a1dc-8292bf0b2186",
+    "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+    "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+    "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73",
+    "lk-d348cf00-8aaf-45e3-ba6d-e139c3ae12de"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0449aa30-2e2b-4a11-9fec-35d0a74d18ad",
+      "inputSha256": "ec87ac13738b6b371081d92095085700a5a89bcc537d3ae69cc2ee935f064a6d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitation says the 2026 amendment was not checked against this article, but it is archived (pc124-safety-cao-binding-2026-09-03). Read: the CAO of 19 March 2026 (in force 1 April 2026) leaves arts. 9-11 unchanged and adds chapter IVbis (arts. 11/1-11/3); new art. 11/2 § 2 reuses the art. 9 trade groups ('subsectoren') for the refresher content set by the management committee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 'not checked' sentence: the CAO of 19 March 2026 (binding royal decree of 3 September 2026) does not amend arts. 9-11; its new art. 11/2 § 2 refers to the art. 9 trade groups for the refresher training content.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d66fa6fc9b939b184143b3e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c67938cd770fab8bc4ffd229",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec87ac13738b6b371081d92095085700a5a89bcc537d3ae69cc2ee935f064a6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 generally binding CAO applies to employers of PC 124 and their manual workers, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. 9 and 11 accurately summarised; art. 10 and the art. 9 decision on adaptation proposals are context. 2024 amendment touches arts. 4, 6, 8, 14 only."
+    },
+    {
+      "propositionId": "lk-0b72c0f0-890f-4950-abb2-ea496b4bfc63",
+      "inputSha256": "246030ad73510dbf152cf545ae5e18a93db08b077d9a109b330afc3da973c032",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "For reading older training records, the separate statutory transition is relevant: art. 3, second paragraph, of the royal decree of 7 April 2023 (archived, royal-decree-2023-04-07) requires persons already working on temporary or mobile sites on 15 April 2023 to have followed the statutory basic safety training by 15 April 2024 at the latest, without prejudice to the presumptions of art. 50bis § 2. Not part of CAO art. 13, but worth a pointer so the expired CAO deadline is not read as the only transition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to limitations: the statutory regime (royal decree of 7 April 2023, art. 3) had its own transition for persons already on sites on 15 April 2023 (training by 15 April 2024 at the latest); separate proposition.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a930fd664fd61a42bcee8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "246030ad73510dbf152cf545ae5e18a93db08b077d9a109b330afc3da973c032",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 generally binding CAO applies to employers of PC 124 and their manual workers, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 13 correctly stated; cap of 31 March 2023 and the two extension routes (union delegation / notice to Constructiv) are right. Historical record."
+    },
+    {
+      "propositionId": "lk-178dea15-bd6a-4026-bab9-f6c81a58f637",
+      "inputSha256": "0230683cc60e63682874a0bf1052226c787de053f4b58d9c325e872c5754cada",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Quotes come from the two-column NL/FR deposited PDF and interleave Dutch and French fragments (e.g. e1 stops before 'geleid tot een geldig VCA-certificaat en daarvan een bewijs'), so no single quote entails the VCA-and-proof condition or the attestation condition. The cited passages do entail them, and the same art. 7 is available as clean Dutch text in the archived binding decree (pc124-basic-safety-cao-binding-2023-02-17, passage of art. 7).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add evidence quotes from the binding Gazette text of art. 7 §§ 1-2 (e.g. 'indien deze heeft geleid tot een geldig VCA-certificaat en daarvan een bewijs wordt voorgelegd' and the attestation sentence) and note that the binding decree was re-read.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "For posted workers the statutory regime has its own exemption: art. 50septies of the royal decree of 25 January 2001 (inserted by the royal decree of 7 April 2023, archived) disapplies the statutory basic-safety duty for employers and self-employed established in another EU member state who show comparable conditions set in that member state. Limitation says the statutory regime was not read; it is archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to limitations: under art. 50septies of the royal decree of 25 January 2001 employers established in another EU member state are exempt from the statutory duty if they show comparable conditions; whether and how the PC 124 CAO binds such employers is not decided here.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a99ee7ae640a11384c9d707",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fdb61c5a1b7c6be3241d7f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39892f31937d369241507dfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7f88d85d9372fdccd495b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23ba29215566651968521fb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b14f8248f188cd10de314836",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0230683cc60e63682874a0bf1052226c787de053f4b58d9c325e872c5754cada",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 generally binding CAO applies to employers of PC 124 and their manual workers, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 7 §§ 1-2 correctly paraphrased; § 3 consequence noted in limitations. Inference on 'usually works' properly flagged."
+    },
+    {
+      "propositionId": "lk-2923c245-9283-416e-a1dc-8292bf0b2186",
+      "inputSha256": "ce3552ecefa2deff45ce43d8c23f0f430be70bec251794e1e795c007fdf6bc56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1c2fc0dd9fb7313422cb9af7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42e6e062171a3b447879a82f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abe992c504468f975cc8d216",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ce3552ecefa2deff45ce43d8c23f0f430be70bec251794e1e795c007fdf6bc56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 generally binding CAO applies to employers of PC 124 and their manual workers, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 3 definition and 8-hour minimum accurate; not amended in 2023 or 2026. Statutory definition (art. 50bis § 1 RD 25 January 2001) correctly flagged as separate."
+    },
+    {
+      "propositionId": "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+      "inputSha256": "9d209af34d92eeb38e5033c76e3cd36f0dbed58ba72310e0ff44a2355d64c4ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title says the contractor declares invoices cover 'only heated spaces'; the form says 'direct of indirect verwarmde ruimtes' (directly or indirectly heated), and the category page allows a heated space or an adjacent one (protected volume). The claim is in the title only, without an evidence quote.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Title: '... invoices cover only directly or indirectly heated spaces ...' and add the quote 'o dat de isolaKefacturen alleen betrekking hebben op isolaKe van direct of indirect verwarmde ruimtes;' (p-c1bb121e812a192479522f44).",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The form's purpose line (cited passage p-e9e5e2becee7b8e4c9a432c6) says the certificate is attached to an application 'voor kelder- of vloerisolatie', an apparent drafting error on an outer-wall form; worth recording so the form text is not relied on for its scope.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add to limitations: the form's 'Waarvoor dient dit attest?' line mentions basement or floor insulation, apparently a drafting error; scope taken from the form title and sections.",
+          "rootCause": "OTHER",
+          "evidenceIds": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fec7157511f2ca759a3d25ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9222545c952f7227151e35b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-263017744f54f92e05f93cdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c2c820fd42a39a1fa200122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5117e576ce8a48dba4beca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d209af34d92eeb38e5033c76e3cd36f0dbed58ba72310e0ff44a2355d64c4ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Form for Flemish renovation premium filled by the contractor who insulates outer walls; relevant to Belgian construction contractors in Flanders.",
+        "blind": true
+      },
+      "notes": "Rd 3/2 thresholds, exclusion of existing/finishing layers, architect signature for inside insulation and BIM/architect split correctly stated and labelled as form/guidance, not law. Compound record but all from one form; not split."
+    },
+    {
+      "propositionId": "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+      "inputSha256": "a722fcac56003235b22aa7b354e279d26aa0dd2d52d5376b41a1f161fc5872bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Interaction with the statutory regime is marked unverified, but the royal decree of 7 April 2023 is archived. Art. 50quater of the royal decree of 25 January 2001 requires contractors to ensure the basic safety training is followed with organisers applying a quality-assurance system, with no carve-out for internal training; the 2023 CAO amendment added this wording to art. 4 only, not art. 5. Art. 50bis § 3 also sets the timing (before starting if possible, in any case within one month).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the unverified-interaction limitation with: art. 50quater of the royal decree of 25 January 2001 (in force 15 April 2023) requires the training to be followed with an organiser applying a quality-assurance system; the CAO amendment of 2023 states this only for art. 4 centres; whether internal art. 5 training meets it is not decided here.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abe992c504468f975cc8d216",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a722fcac56003235b22aa7b354e279d26aa0dd2d52d5376b41a1f161fc5872bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 generally binding CAO applies to employers of PC 124 and their manual workers, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 5 correctly stated (internal competent person with Constructiv programme, at least 8 hours, else recognised centre). Not amended in 2023 or 2026."
+    },
+    {
+      "propositionId": "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+      "inputSha256": "563b0b548961cb779ee6401a93aaaf24a42ced1b5d870b01b0312564eb005db2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42e6e062171a3b447879a82f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe992c504468f975cc8d216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53446c0a1c721871eb1c1e9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e93b822744bb31839a0ecbea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3964d893c86fb56cd8f344a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad394501340f0f18b9483f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc4991cfb8ef381c0eb2008e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe461a171376d6f6283c0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "563b0b548961cb779ee6401a93aaaf24a42ced1b5d870b01b0312564eb005db2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 generally binding CAO applies to employers of PC 124 and their manual workers, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 4 and the 2023 quality-assurance addition (in force 15 April 2023) correctly stated; condition limited to sites where a coordinator is mandatory; art. 6/7 equivalences referenced."
+    },
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "9976abbcff1a2bd90e5ab08f352a0ff591af3daae57c343b016d8a898ee0f9f1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The cited form passage p-4daaeb61aa2d5006eeec9837 asks 'Is de warmtepomp de enige centrale verwarming voor de hele premiewoning?' and states 'Dit is altijd van toepassing bij een lucht-waterwarmtepomp'; the category page (p-b03c2375566a5d3c82f5fb81) states the air-water heat pump is the only central heating for the building. The record omits this eligibility condition for air-water heat pumps. It also omits the alternative for air-air heat pumps that are not the sole central heating or the building is not fossil-free: the contractor declares the unit cannot actively cool by default or a permanently disabling option was bought and installed (form declaration, p-38203f32f22fc10aa9d90864), and the category page requires the cooling function to be irreversibly disabled. As written, 'active cooling allowed only if...' reads as the only route for air-air units.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add conditions: (a) an air-water heat pump must always be the only central heating for the whole dwelling (form question; category page); (b) if an air-air heat pump is not the sole central heating for the whole building or the building is not fully fossil-free, the contractor declares that the unit cannot actively cool by default or that an option was bought and installed that permanently prevents active cooling (category page: cooling irreversibly disabled). Quote the form lines and p-b03c2375566a5d3c82f5fb81.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "'The minimum energy-efficiency requirement is COP divided by 2.5' misstates the form: the declaration says the requirement is calculated as COP/2.5 (the seasonal efficiency Ns is computed as COP/2.5), not that the requirement equals COP/2.5. The category page applies the minima (e.g. 123%, 137%, 150%, 160%) to non-residential buildings and air-air units without a label. Limitation 4 partly clarifies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Rephrase: 'The form has the contractor declare that the heat pump's seasonal efficiency is calculated as COP/2.5 (COP measured at 6°C wet-bulb outdoor and 20°C indoor under EN 14511); the minimum values themselves are on the category page.'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title bundles installer certification, refrigerant question, electric-heating replacement, fossil-free status, active cooling, efficiency method and the hybrid package label; these are independently amendable form requirements (the cooling rule already changed for applications from 1 March 2026). Not split here because the record is explicitly a form summary, but a split along installer / cooling / efficiency would ease future updates.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally split into installer certification, air-air active cooling and energy-efficiency records.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-542f259396ebc80ab4022127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2928962c9debe07e05ffe779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b0036df3de498e8edde146c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "RESCERT certification scheme (not archived)",
+        "Regulation (EU) No 626/2011 (not archived)",
+        "Ministerial decrees of 26 June 2025 and 25 February 2026 on Mijn VerbouwPremie technical conditions (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "9976abbcff1a2bd90e5ab08f352a0ff591af3daae57c343b016d8a898ee0f9f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish premium form filled by the heat-pump installer; relevant to Belgian HVAC contractors in Flanders.",
+        "blind": true
+      },
+      "notes": "Form and guidance clearly labelled non-law; 811/2013 scope correctly used. Missing sole-central-heating condition and cooling-disable alternative."
+    },
+    {
+      "propositionId": "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73",
+      "inputSha256": "61e4cd48cf8262005a677022db0022b22b0802afe3a98d59805d4d429d8f7378",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 7 of the PC 124 CAO of 26 June 2023 on working-time organisation, made generally binding by the royal decree of 25 December 2023 (archived, pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25, passage p-5564e5bcf0aaf1a7edf03b8c), inserts art. 8bis into chapter III (sector entrants) of the CAO of 12 May 2022: students employed on Saturdays under art. 53bis of the CAO of 22 December 2005 must follow the basic safety training within 5 working days as set by their work regime, without prejudice to the royal decree of 7 April 2023. In force 1 July 2023. This is a derogation from the one-month deadline in the same chapter; the record only mentions it in limitations as 'not read beyond its title text' although the text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception: 'From 1 July 2023, students employed on Saturdays under art. 53bis of the CAO of 22 December 2005 must follow the basic safety training within 5 working days according to their work regime (art. 8bis, inserted by art. 7 of the CAO of 26 June 2023, binding royal decree of 25 December 2023), without prejudice to the royal decree of 7 April 2023.' Quote p-5564e5bcf0aaf1a7edf03b8c and drop the 'not read' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d66fa6fc9b939b184143b3e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad394501340f0f18b9483f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc4991cfb8ef381c0eb2008e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe461a171376d6f6283c0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "61e4cd48cf8262005a677022db0022b22b0802afe3a98d59805d4d429d8f7378",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 generally binding CAO applies to employers of PC 124 and their manual workers, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Amended art. 8 (from 15 April 2023) correctly stated; July/August rule correctly treated as replaced; agency CAO 16-hour safety passport confirmed in archived pc124-agency-work-binding-2015-10-26 art. 3. Missing art. 8bis Saturday-student derogation."
+    },
+    {
+      "propositionId": "lk-d348cf00-8aaf-45e3-ba6d-e139c3ae12de",
+      "inputSha256": "52c29d846a09bd259a21e56f51aebad5f38bf74a946852a98026e78ee18dc4cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitation 2 says the 2026 amendment was not checked against this article, while limitation 4 says the CAO of 19 March 2026 leaves art. 6 unchanged and its art. 11/1 § 3 extends the 10-yearly refresher to workers relying on an art. 6 equivalence. Checked: limitation 4 is right (art. 11/1 § 3, first refresher by 31 December 2035 for entrants before 1 April 2026); also art. 11/1 § 4 accepts a new VCA diploma as alternative. The two limitations contradict each other.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Delete 'the 2026 amendment was not checked against this article' from limitation 2 and keep limitation 4.",
+          "rootCause": "STALE_NOTE",
+          "evidenceIds": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e9b07bb94761a21a63fa0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e93b822744bb31839a0ecbea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3964d893c86fb56cd8f344a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad394501340f0f18b9483f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc4991cfb8ef381c0eb2008e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe461a171376d6f6283c0a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "52c29d846a09bd259a21e56f51aebad5f38bf74a946852a98026e78ee18dc4cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 generally binding CAO applies to employers of PC 124 and their manual workers, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Five alternative equivalences (OR) correctly stated; 15->10 year change and the § 2 consequence from 15 April 2023 correctly dated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22.1,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

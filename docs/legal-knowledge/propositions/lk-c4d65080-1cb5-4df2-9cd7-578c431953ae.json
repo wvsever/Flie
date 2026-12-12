@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-c4d65080-1cb5-4df2-9cd7-578c431953ae",
   "kind": "prohibition",
-  "title": "Peppol BIS Billing 3.0 (not law): the EN 16931 UBL syntax rules forbid some UBL elements and attributes (for example the invoice ID scheme identifier, the financial institution branch ID scheme identifier and the document type code list ID, as 'shall not' warnings) and an additional document reference may not be both an invoiced object and an attachment (fatal); most other UBL-CR rules are 'should not' warnings",
+  "title": "Peppol BIS Billing 3.0 (not law): the EN 16931 UBL syntax rules forbid some UBL elements and attributes (for example the invoice ID scheme identifier, the financial institution branch ID scheme identifier and the document type code list ID, as 'shall not' warnings) and an additional document reference may not combine an invoiced-object identifier with an attachment (fatal UBL-CR-666) or with a document description (fatal UBL-CR-673); most other UBL-CR rules are 'should not' warnings",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -75,6 +75,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "A UBL invoice should not include the PartyTaxScheme CompanyID scheme identifier"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-1bbdc845b8cb2a48786fac49",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-43 (fatal)\nScheme identifier shall only be used for invoiced object (document type code with value 130 or 50)"
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4eb0462740c374894c6b846e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-CR-673 (fatal)\nA UBL invoice shall not include an AdditionalDocumentReference simultaneously referring an Invoice Object Identifier and an Document Description"
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-df5e6fa5a7209cee8726101a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-CR-656 (warning)\nA UBL invoice should not include the InvoiceTypeCode listID"
     }
   ],
   "actor": {
@@ -82,13 +112,13 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Do not include UBL elements and attributes that the EN 16931 syntax rules exclude, such as scheme identifiers on the invoice ID, the VAT identifier (PartyTaxScheme CompanyID) or bank branch ID, and list IDs on code elements.",
-    "evidenceIds": ["e1", "e2", "e3", "e4", "e7"]
+    "text": "Do not include the UBL elements and attributes that the EN 16931 syntax rules word as 'shall not' (flagged as warnings), such as the scheme identifiers on the invoice ID (UBL-CR-650) and the bank branch ID (UBL-CR-655) and the listID on the additional document type code (UBL-CR-659); avoid those worded 'should not' (warnings), such as the PartyTaxScheme CompanyID scheme identifier (UBL-CR-652) and list IDs on other code elements (for example UBL-CR-656).",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e7", "e10"]
   },
   "conditions": [
     {
-      "text": "An additional document reference carries a scheme ID only for invoiced objects (type 130), and never both an invoiced-object identifier and an attachment (the latter is fatal).",
-      "evidenceIds": ["e5", "e6"]
+      "text": "An additional document reference should carry an ID scheme identifier only where the document type code is 130 (warning UBL-CR-665), while the fatal rule UBL-SR-43 allows a scheme identifier for an invoiced object with document type code 130 or 50 (see lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9); a reference never combines an invoiced-object identifier with an attachment (fatal UBL-CR-666) or with a document description (fatal UBL-CR-673).",
+      "evidenceIds": ["e5", "e6", "e8", "e9"]
     }
   ],
   "exceptions": [],
@@ -101,6 +131,8 @@
     "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
     "The context passage opening appendix D is also cited. Most UBL-CR rules are warnings: a document breaking them may still pass validation; the severity of each was taken from the label next to the rule.",
     "The other passages of package rq-7d7d3a7e382571d48135c1955b619735 hold national rules for German, Danish, Greek, Icelandic, Italian, Dutch, Norwegian and Swedish sellers; they were read and not turned into propositions because they do not apply to invoices issued by Belgian sellers (see the validation proposition).",
+    "LR5 improvement 2026-12-11: after review A of lp-cd067dce60502866e1be7bf7 (Opus p106-a, MINOR CONDITIONS), the condition on the scheme identifier now states both the warning UBL-CR-665 (code 130) and the fatal rule UBL-SR-43 (codes 130 or 50, passage p-1bbdc845b8cb2a48786fac49), so it no longer disagrees with lk-d5759b90. The meaning of codes 130 and 50 comes from UNTDID 1001, which is not archived.",
+    "LR5 improvement 2026-12-11: after reviews A and B of lp-ed403b57026f1b55e15cc9a8 (Opus r86-a MINOR MODALITY, r86-b MINOR COVERAGE and MODALITY), the fatal rule UBL-CR-673 (passage p-4eb0462740c374894c6b846e) is quoted and named in the title and condition next to UBL-CR-666, and the action separates the 'shall not' rules from the 'should not' warnings (UBL-CR-652, UBL-CR-656 quoted); all these UBL-CR rules except 666 and 673 are flagged as warnings.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -111,14 +143,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "322883cbfd0dea14a3892fe85e266bd1b5644d0e9904298107c084a315bb2023",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the UBL-CR syntax rules in appendix D of Peppol BIS Billing 3.0.22 say what the proposition says, with each severity taken from the rule label. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
-  }
+  "review": null
 }

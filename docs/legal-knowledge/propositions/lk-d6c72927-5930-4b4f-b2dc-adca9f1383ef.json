@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
   "kind": "obligation",
-  "title": "Airborne asbestos at the workplace is measured by NBN ISO 14966:2021 (or an equivalent or more precise method) with sampling of at least 4 hours and a quantification limit of 1,000 fibres/m3; the optical method NBN T96-102 may still be used until 20 December 2027, after which, per the FPS, only electron microscopy is used (Codex arts. VI.3-19 and VI.3-25, replaced or amended by royal decree of 19 December 2025 arts. 14, 16, 61 and 62)",
+  "title": "Airborne asbestos at the workplace is measured by NBN ISO 14966:2021 or another alternative method giving equivalent or more precise results, with sampling of at least 4 hours and a quantification limit of 1,000 fibres/m3; until 20 December 2027 the optical method NBN T96-102 may still be used (for art. VI.3-19 also any method giving equivalent results); the FPS reads this as electron microscopy only from 21 December 2027 (Codex arts. VI.3-19 and VI.3-25, replaced or amended by royal decree of 19 December 2025 arts. 14, 16, 61 and 62)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
@@ -118,6 +118,16 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Deze laboratoria zijn tevens voor de methode bedoeld in het eerste lid, geaccrediteerd overeenkomstig de norm NBN EN ISO/IEC 17025, en dit uiterlijk op 20 december 2029."
+    },
+    {
+      "id": "e12",
+      "sourceId": "asbestos-codex-amendment-royal-decree-2025-12-19",
+      "sourceSha256": "16469ed4c72dbd3d99f6ce59b566ecd591094608830937a43bcf49bb072c30d2",
+      "passageId": "p-44e17037c1a653c7cacf7409",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden de woorden \", en dit uiterlijk op 20 december 2029\" opgeheven met ingang van 21 december 2029."
     }
   ],
   "actor": {
@@ -130,16 +140,16 @@
   },
   "conditions": [
     {
-      "text": "The measurements are carried out by laboratories recognised under book II, title 6 of the Codex for this method; these laboratories must also be accredited under NBN EN ISO/IEC 17025 for it by 20 December 2029 at the latest (art. VI.3-18).",
-      "evidenceIds": ["e10", "e11"]
+      "text": "The measurements are carried out by laboratories recognised under book II, title 6 of the Codex for this method; these laboratories must also be accredited under NBN EN ISO/IEC 17025 for it by 20 December 2029 at the latest (art. VI.3-18); from 21 December 2029 the words setting that date are repealed (art. 60 of the decree), leaving the accreditation requirement itself.",
+      "evidenceIds": ["e10", "e11", "e12"]
     },
     {
       "text": "The sampling duration of individual samples under art. VI.3-25 now refers to point 7.2 of NBN ISO 14966:2021.",
       "evidenceIds": ["e8"]
     },
     {
-      "text": "According to the FPS guidance, from 21 December 2027 measurements are carried out exclusively by electron microscopy.",
-      "evidenceIds": ["e7"]
+      "text": "FPS guidance, not law: the FPS news item says that from 21 December 2027 measurements are carried out exclusively by electron microscopy. The binding rule after 20 December 2027 is art. VI.3-19, first paragraph: NBN ISO 14966:2021 or another alternative method giving equivalent or more precise results.",
+      "evidenceIds": ["e1", "e7"]
     }
   ],
   "exceptions": [
@@ -150,7 +160,7 @@
   ],
   "timing": [
     {
-      "text": "Until 20 December 2027 measurements may still follow NBN T96-102 (membrane filter, phase-contrast optical microscopy) or an equivalent method, both for art. VI.3-19 and for the individual samples of art. VI.3-25; that transitional paragraph is repealed from 21 December 2027. The decree is in force from 22 December 2025.",
+      "text": "Until 20 December 2027 measurements may still follow NBN T96-102 (membrane filter, phase-contrast optical microscopy): for art. VI.3-19 also any other method giving equivalent results, for the individual samples of art. VI.3-25 only NBN T96-102 (with the sampling duration of its point 4.4); the transitional paragraphs are repealed from 21 December 2027. The decree is in force from 22 December 2025.",
       "evidenceIds": ["e4", "e5", "e6", "e9"]
     }
   ],
@@ -162,6 +172,7 @@
     "Art. VI.3-18, first paragraph, is quoted from the archived consolidated Codex (wellbeing-at-work-code-2017); the laboratory recognition rules of book II, title 6, and the standards themselves were not read.",
     "Relevance for Flie: low; measurement reports are documents the company may attach to a site, not data Flie computes.",
     "Flie does not plan or supervise asbestos removal; the relevance is records the company may keep in Flie (site, people present, training, notifications). Asbestos removal needs a recognised or listed company and a specialist prevention set-up that Flie does not replace.",
+    "LR5 improvement 2026-12-11: the FPS statement on 'only electron microscopy' from 21 December 2027 is now marked as guidance, next to the binding art. VI.3-19 rule (NBN ISO 14966:2021 or an equivalent or more precise alternative), in the title and condition; the timing limits 'or an equivalent method' to art. VI.3-19, since the new art. VI.3-25 paragraph names only NBN T96-102; art. 60 of the decree (repeal of the 2029 deadline words from 21 December 2029, e12) noted (trial follow-ups from run-trial-opus-size-h2 and run-trial-sonnet-lean-8f70). The optional ATOMICITY split of the laboratory accreditation was not made.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -172,14 +183,5 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "cc561206888af86186189a72730e47b1dc4213710d5cb7abc6b7987b13382f4b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 13, 14, 16 and 61 of the royal decree of 19 December 2025 and Codex art. VI.3-18 state the measurement standard, sampling time, laboratory rules and the transition to 20 December 2027; the FPS item is marked as guidance. It applies to an employer having asbestos measured at its workplace."
-  }
+  "review": null
 }

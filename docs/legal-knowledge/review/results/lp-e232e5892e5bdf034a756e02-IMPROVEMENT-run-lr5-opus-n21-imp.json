@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-e232e5892e5bdf034a756e02",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n21-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a841673b1c4337a8c30e11034986bfd415f2f234",
+  "startedAt": "2026-12-11T01:51:24Z",
+  "completedAt": "2026-12-11T01:53:26Z",
+  "assigned": ["lk-ec9b74cb-750b-47e4-bab8-a5a86df4da33"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  },
+  "items": [
+    {
+      "propositionId": "lk-ec9b74cb-750b-47e4-bab8-a5a86df4da33",
+      "inputSha256": "54702b98ce6353b98992f67455ff831c40fbbee34e1b7cfeb4034b380a0e3a79",
+      "outputSha256": "1477b0196a029d33ec81b6b2b3e5eb100c090a0edc66c68dbb75d10d6badd9c7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] Art. 30sexies, § 1, sets the duration itself: six weeks per parent, raised for the foster parent or both foster parents together by one week from 1 January 2019, two from 2021, three from 2023, four from 2025 and five from 1 January 2027 (only for requests and leave starting from each step's date); the extra weeks are shared between two foster parents; the maximum is doubled for a child with the stated disability score and extended by two weeks per foster parent when several children are placed at once; a shorter leave is one week or a multiple. The proposition says only 'six weeks plus phased extra weeks as for adoption': the steps, the 2027 change three weeks from now, the doubling and the multi-child extension are missing, and 'as for adoption' is not in the cited text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote and state the phased weeks with their dates (four extra weeks since 1 January 2025, five from 1 January 2027, applicable only to requests and leave starting on or after each date), the sharing between two foster parents, the doubling for a disabled child, the two-week extension per foster parent for simultaneous placements and the one-week minimum unit; drop 'as for adoption'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 30sexies, paragraph 1 (archived text to 15 June 2026): six weeks per parent, raised for the foster parent or both together by one week from 1 January 2019, two from 2021, three from 2023, four from 2025 and five from 1 January 2027, each only for requests and leave from its date (the King may advance steps 2-5; unknown whether he did); extra weeks divided between two foster parents; maximum doubled for a child with 66% incapacity or 4 points pillar 1 / 9 points over three pillars; +2 weeks per foster parent for simultaneous placement of several minors; a shorter leave is one week or a multiple. All quoted (e6-e18) as separate quantities. 'As for adoption' is not in the cited text and was dropped; it was description text, not an evidence quote, so no evidence was removed.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "p-0106a7dc2c31f62a0b3d9246"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The dismissal protection runs from two months before to one month after the leave, the employer bears the proof of unrelated reasons, the lump sum is not cumulated with other special protection indemnities, and notice is by registered letter or signed duplicate, stating start and end dates, and may be shortened by agreement; none of this is stated though the title announces dismissal protection.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the protection period, burden of proof, non-cumulation, notice form and the possibility to shorten the notice by agreement, quoting § 4 and § 5.",
+          "resolutionNote": "Paragraph 4 and 5 elements added as conditions and an exception: notice by registered letter or signed duplicate stating start and end dates, shortening by agreement, supporting documents by the start of leave; protection from two months before to one month after the leave except for unrelated reasons, employer's burden of proof; lump sum not combined with other special-protection indemnities. Kept in one record (one leave, one article) rather than split.",
+          "resolutionEvidence": [
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "p-0106a7dc2c31f62a0b3d9246",
+            "p-6e84e365305c5a137ed37b5f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The quantity says 'six weeks plus phased extra weeks as for adoption' without the numbers. Art. 30sexies, § 1, itself sets the increases: +1 week from 1 January 2019, +2 from 2021, +3 from 2023, +4 from 2025, +5 from 1 January 2027, for the foster parent or both foster parents together (shared between two foster parents), only for requests and leave starting on or after each increase; minimum one week or multiples of a week; doubled for a child with at least 66% incapacity (or the stated points on the medical-social scale); +2 weeks per foster parent for simultaneous placement of several children. 'As for adoption' is not in the cited text. The evidence quoted (e1) supports only the six-week base.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the phasing paragraph of art. 30sexies, § 1, and state the extra weeks with their dates (six weeks per foster parent plus four extra weeks now and five from 1 January 2027, the extra weeks shared between two foster parents), the sharing between two foster parents, the application only to requests and leave from each date, the week-multiple rule, the doubling and the +2 weeks for several children; drop 'as for adoption'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in art. 30sexies, paragraph 1 (archived text to 15 June 2026): six weeks per parent, raised for the foster parent or both together by one week from 1 January 2019, two from 2021, three from 2023, four from 2025 and five from 1 January 2027, each only for requests and leave from its date (the King may advance steps 2-5; unknown whether he did); extra weeks divided between two foster parents; maximum doubled for a child with 66% incapacity or 4 points pillar 1 / 9 points over three pillars; +2 weeks per foster parent for simultaneous placement of several minors; a shorter leave is one week or a multiple. All quoted (e6-e18) as separate quantities. 'As for adoption' is not in the cited text and was dropped; it was description text, not an evidence quote, so no evidence was removed.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "p-0106a7dc2c31f62a0b3d9246"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The title claims dismissal protection, but the protected period (from two months before to one month after the leave), the exception for reasons unrelated to the leave and the employer's burden of proof (§ 5) are not stated; nor are the notice form (registered letter or signed duplicate, with start and end dates), the shortening of the one-month notice by agreement, and the supporting documents due by the start of leave (§ 4). The lump sum is not cumulable with other special protection indemnities.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add these § 4 and § 5 elements as conditions/exceptions with quotes from p-0106a7dc2c31f62a0b3d9246 and p-6e84e365305c5a137ed37b5f, or split the dismissal protection into its own proposition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Paragraph 4 and 5 elements added as conditions and an exception: notice by registered letter or signed duplicate stating start and end dates, shortening by agreement, supporting documents by the start of leave; protection from two months before to one month after the leave except for unrelated reasons, employer's burden of proof; lump sum not combined with other special-protection indemnities. Kept in one record (one leave, one article) rather than split.",
+          "resolutionEvidence": [
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "p-0106a7dc2c31f62a0b3d9246",
+            "p-6e84e365305c5a137ed37b5f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0106a7dc2c31f62a0b3d9246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e84e365305c5a137ed37b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Formal review set to null (no longer binds the new digest). Benefit amount (paragraph 3), any royal decree advancing the phasing and proof of the split between foster parents stay unknown."
+    }
+  ]
+}

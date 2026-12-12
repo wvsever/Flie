@@ -8,7 +8,7 @@ import pathlib
 import re
 
 POLICY_DIR = pathlib.Path(__file__).resolve().parents[2] / "docs/legal-knowledge/review/policy"
-FAMILY_NAMES = ("Fable", "Opus", "Sonnet", "Haiku")
+FAMILY_NAMES = ("Fable", "Opus", "Sonnet", "Haiku", "GPT-6.2")
 TIERS = ("P0", "P1", "P2", "P3", "UNKNOWN")
 SEMVER = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)\Z")
 _CACHE = {}

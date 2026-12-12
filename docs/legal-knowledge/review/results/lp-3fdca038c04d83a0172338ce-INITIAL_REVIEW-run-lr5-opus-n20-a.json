@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3fdca038c04d83a0172338ce",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n20-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8d3c4b9205a0608159d7ae8271e5253f5aac3cd3",
+  "startedAt": "2026-12-11T01:44:36Z",
+  "completedAt": "2026-12-11T01:47:18Z",
+  "assigned": [
+    "lk-bd45fcae-a818-4a8a-9c71-895ba921368c",
+    "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+    "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+    "lk-c464def0-e706-4cdf-84d5-4f9ed4f34bc6",
+    "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+    "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994",
+    "lk-cd745702-9340-4061-a658-1e3cbeecacec",
+    "lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a",
+    "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+    "lk-d79e60a6-03ac-4260-92d3-dea8e7652dbf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-bd45fcae-a818-4a8a-9c71-895ba921368c",
+      "inputSha256": "621af5aaa6d5774078e5c42bbc35d33daee074d736e194a4f65d4990babc9382",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eb7fcbc704b29d2f528c793a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c81ac5a2bc15b9ad8c438b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fabf00aeff98e132c05b5dc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 12 April 1965 on wage protection, art. 23 (deduction limits) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "621af5aaa6d5774078e5c42bbc35d33daee074d736e194a4f65d4990babc9382",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Art. 18 read in full: liability limited to fraud, serious fault and habitual light fault; derogation only towards the employer by generally binding CAO; deduction only under art. 23 Wage Protection Act; both whistleblower acts (2022) covered. Art. 19 (wear and tear, accidental loss) is a related but separate rule."
+    },
+    {
+      "propositionId": "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+      "inputSha256": "4c38518ac4fc0f8c48dbef9fbfdf5b5f931ace7ca8c142a283242e7f2d7154ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty although the same article, in the cited passage, excludes or limits the guaranteed wage: § 2 (no new guaranteed wage for a relapse within eight weeks, as amended by the Act of 19 December 2025 from 1 January 2026, unless the first period was shorter than 14 days or a different illness is certified), § 3 (accident in a paid sports competition; incapacity from the worker's own serious fault), § 5 (incapacity arising during adapted work under art. 100 § 2 health-insurance law) and § 7 (art. 17 RD 28 November 1969 workers unless a generally binding CAO provides it). The limitation disclaims empty collections, so this is not material, but the edit is worth making for a payroll-mapping consumer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions quoting art. 52 §§ 2, 3, 5 and 7 from p-d9c9e135144d2300a0293d37, noting the eight-week relapse period in force from 1 January 2026 (footnote 7, W 2025-12-19/20).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39453a5761f30f3617bcca5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c8d363a8c0105844ccae22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b07e30b8233be9c6a62b4aab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ad9551d7c9561edf69b8a703",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-955b6564183c728412e0fa48",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-edf99391c00c44c565054b5d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-47141779587a13949be5ac3f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "National collective agreements nos. 12bis and 13bis (complementary guaranteed wage) not archived",
+        "Act of 19 December 2025 (amendments to art. 52 §§ 2 and 5) not archived separately; only consolidated footnotes read"
+      ],
+      "attestation": {
+        "propositionSha256": "4c38518ac4fc0f8c48dbef9fbfdf5b5f931ace7ca8c142a283242e7f2d7154ff",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Core 7 days normal wage + 7 days at 60% of capped wage, one-month seniority (printed unbracketed in the consolidated text to 15 June 2026, verified in the archived HTML) and waiting-day abolition from 1 January 2014 are correctly evidenced. Complementary CAO 12bis/13bis and PC 124 supplements remain unread, as the limitations state."
+    },
+    {
+      "propositionId": "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+      "inputSha256": "30f464d8de27b598761cc6fa91c2ed5a81937ecb957f2ecf48ddf8cca9ff46d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-038e741e60ed092ad4665868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31121073cf382246b87969b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a851ebcda6c7c46f0e521e57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "30f464d8de27b598761cc6fa91c2ed5a81937ecb957f2ecf48ddf8cca9ff46d5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Art. 22bis §§ 1-3: written per worker by start of training on pain of nullity, open-ended contracts only, contents of § 3 and generally binding PC CAO exclusions correctly stated. Contents items 2-4 are paraphrased without their own quotes but are in the cited passage. §§ 4-9 (cases without effect, 3-year and 80/50/20% caps) are deferred to a separate proposition, as stated."
+    },
+    {
+      "propositionId": "lk-c464def0-e706-4cdf-84d5-4f9ed4f34bc6",
+      "inputSha256": "6fe53f2f746809eedb35972b977f05696094f790f3bcb60b3cc0a287fd9ee593",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 30 § 1 makes prior notice (or notice as soon as possible) and use of the leave for its purpose conditions of the right to the wage ('Om gerechtigd te zijn op het loon'), not of the right to be absent. The condition text does not say this, and the purpose requirement in the action is not covered by the e2 quote, which stops before 'hij moet het verlof gebruiken voor het doel waarvoor het is toegestaan'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the condition as 'To keep the right to pay: prior notice to the employer, or as soon as possible if impossible, and use of the leave for its purpose', and extend e2 to the end of the sentence.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 August 1963 on short leave (events and number of days) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6fe53f2f746809eedb35972b977f05696094f790f3bcb60b3cc0a287fd9ee593",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Right to short leave with normal pay for family events, civic duties, civil assignments and court appearances; events and days delegated to the King (RD 28 August 1963, not archived) without prejudice to more favourable agreements. The King may also set regular-presence requirements (not mentioned; non-material)."
+    },
+    {
+      "propositionId": "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+      "inputSha256": "3e5ba207be7c9f9363f7efcc38e8db40d7d93dabaaf601463910ed6170a32589",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decree on foster-parent leave (number of days, pay, notice) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3e5ba207be7c9f9363f7efcc38e8db40d7d93dabaaf601463910ed6170a32589",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Art. 30quater: 5 days a year, shared between two employee foster parents; from 1 January 2008 the King raises it to at most 10 per calendar year and family. The actor summary names the court and recognised foster care service but omits Aide a la Jeunesse and the Comite Bijzondere Jeugdbijstand (non-material). Pay status is not claimed and depends on the unread royal decree."
+    },
+    {
+      "propositionId": "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994",
+      "inputSha256": "a7a12ce458364c40cd042846d1deaa44d8fdd4c91060ec3e158ea563c778da08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7f0f1e0981122290032a7cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a5b95cc3e44127acf5126",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-13374d765bda058856fcebb7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 December 2025 (transitional provisions for the six-month period) not archived separately",
+        "Codex over het welzijn op het werk, book I title 4 chapter VI section 3 (procedure) not read for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "a7a12ce458364c40cd042846d1deaa44d8fdd4c91060ec3e158ea563c778da08",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Art. 34 read in full in the archived HTML, including the elided § 2 third paragraph: termination only if definitive inability is established with no appeal left and adapted work was not requested, a reasoned impossibility report was given, or the plan was refused. Six months since 1 January 2026 (footnote 2). The 14-day relapse rule that keeps the period uninterrupted and § 4 (ordinary termination with notice unaffected) are not stated but are non-material for this proposition. Transitional rules of the Act of 19 December 2025 for procedures already started are not in the archive."
+    },
+    {
+      "propositionId": "lk-cd745702-9340-4061-a658-1e3cbeecacec",
+      "inputSha256": "59d67bcbc2f5cb8659d4f028b448cd5f96f24a01715e51d46a293934f278f20a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "59d67bcbc2f5cb8659d4f028b448cd5f96f24a01715e51d46a293934f278f20a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Art. 31/1 (in force 9 January 2017): no suspension during adapted or other work under art. 100 § 2 health-insurance law with employer agreement; rebuttable presumption that the former relationship continues; optional annex; annex ends immediately when the conditions are no longer met. Correct. Related: art. 52 § 5 (no guaranteed wage for incapacity arising during adapted work)."
+    },
+    {
+      "propositionId": "lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a",
+      "inputSha256": "ac37bf3790e0ce8fda1d50b17bd490a5327afd237681a2a35258c95c1d4f1f0f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9a274f2adab4901f1697823c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac37bf3790e0ce8fda1d50b17bd490a5327afd237681a2a35258c95c1d4f1f0f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Art. 30 §§ 2-5: 20 days for births from 1 January 2023 (15 before), chosen within four months; three days paid by the employer, the rest by health insurance; prior notice; protection from notice until five months after birth with six months' gross pay; non-renewal presumption with three months' gross pay. The non-renewal rule is filed under exceptions though it extends the protection (non-material). Maternity-leave exclusion and the part-time regime under § 3 are not stated."
+    },
+    {
+      "propositionId": "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+      "inputSha256": "33b23832c349e05ee997cbcbb0e54b6a47cda5e65f1a8220361a630ac132631c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition labels arts. 37, 37/1 and 37/4 first and second paragraphs as '(form and start of notice)'. In the archived text art. 37/4 first and second paragraphs concern seniority: notice periods are calculated on the seniority acquired when the notice starts, seniority meaning uninterrupted service with the same undertaking. The limitation says arts. 37-37/4 were not read although they are archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Describe the cross-reference as 'form of notice (art. 37), start on the Monday after the week of notification (art. 37/1) and seniority computed at the start of notice (art. 37/4, first and second paragraphs)', and drop the statement that these articles were not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17175eab05756527b42e3ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f219dc6de6b8fd8e22efb4ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7caadc6745767241fb03ec2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "33b23832c349e05ee997cbcbb0e54b6a47cda5e65f1a8220361a630ac132631c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Art. 130 (student contracts): 3 days employer / 1 day student for engagements of at most one month; 7 / 3 days over one month. Quantities and boundary ('niet overschrijdt' vs 'overschrijdt') correct. Applies to a construction company that employs students."
+    },
+    {
+      "propositionId": "lk-d79e60a6-03ac-4260-92d3-dea8e7652dbf",
+      "inputSha256": "b0517913e89f0f384ff3e45c635b7bbdcea8caf75212eb87bc332869b3678b23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585a254d135010a63e42cefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f90bb5e16cc97e4971b681",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a819e40f529c201ac6f7242",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0517913e89f0f384ff3e45c635b7bbdcea8caf75212eb87bc332869b3678b23",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to Belgian private-sector employment contracts, including those of a Belgian construction company (PC 124) and its manual workers and employees.",
+        "blind": true
+      },
+      "notes": "Art. 37 § 1: notice must state start and duration on pain of nullity; employer notice only by registered letter (effective the third working day after sending) or bailiff's writ, nullity raised ex officio; employee by handing over a writing, or by registered letter or bailiff. Inland-navigation exception and the §§ 3-4 minimum periods for art. 17 RD 1969 contracts noted. The latter concern duration rather than form, but the proposition labels them correctly as special periods (non-material)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; warnings only on unrelated propositions; none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6217 records, 128 edges: 0 errors, 1 warning (unrelated)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 19
+  }
+}

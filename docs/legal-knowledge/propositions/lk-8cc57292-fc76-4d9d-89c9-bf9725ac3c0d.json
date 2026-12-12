@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-8cc57292-fc76-4d9d-89c9-bf9725ac3c0d",
   "kind": "obligation",
-  "title": "For a group C or D employer without a level I/II prevention adviser, the flat-rate contribution covers listed services: policy advice and risk-analysis help, health assessments and surveillance acts, access to the health file within five working days, up to five hours' help after a serious work accident, psychosocial requests and company visits (Code art. II.3-16 § 1)",
+  "title": "For a group C or D employer without a level I/II prevention adviser, the flat-rate contribution covers listed services: policy advice and risk-analysis help, health assessments and surveillance acts, access to the health file within five working days, up to five hours' help after a serious work accident, psychosocial requests (not the formal-intervention services that follow disclosure of the requester's identity to the employer) and company visits (Code art. II.3-16 § 1)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
@@ -138,6 +138,56 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "het voorstellen van bewarende maatregelen, zoals bedoeld in artikel 94septies,"
+    },
+    {
+      "id": "e14",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met uitzondering van de prestaties in het kader van de formele psychosociale interventie die volgen op de mededeling van de identiteit van de verzoeker aan de werkgever;"
+    },
+    {
+      "id": "e15",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de re-integratiebeoordeling, op voorwaarde dat zij geleid heeft tot het aanbieden van een re-integratieplan zoals bedoeld in artikel I.4-74, "
+    },
+    {
+      "id": "e16",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van zodra de externe dienst hiervan kennis heeft, meer bepaald :"
+    },
+    {
+      "id": "e17",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het voorstellen van de preventiemaatregelen die moeten worden genomen op basis van de risicoanalyse"
+    },
+    {
+      "id": "e18",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het bijwonen van de vergaderingen van het Comit"
     }
   ],
   "actor": {
@@ -145,11 +195,21 @@
     "evidenceIds": ["e1", "e8"]
   },
   "action": {
-    "text": "Provides, in return for the flat-rate minimum contribution, the general services listed in art. II.3-16 § 1, including active help with the risk analysis, the health-surveillance acts, the right of access to the health file, assistance after a serious work accident, the tasks of the psychosocial prevention adviser arising from a worker's individual request for informal or formal psychosocial intervention, the exploratory and periodic company visits, the policy advice and an online inventory of services performed.",
-    "evidenceIds": ["e1", "e2", "e3", "e7", "e9", "e10", "e11", "e12"]
+    "text": "Provides, in return for the flat-rate minimum contribution, the general services listed in art. II.3-16 § 1 (twelve points), including active help with the risk analysis, proposals for prevention measures, the health-surveillance acts, the right of access to the health file, attending Committee meetings, assistance after a serious work accident, the tasks of the psychosocial prevention adviser arising from a worker's individual request for informal or formal psychosocial intervention, the exploratory and periodic company visits, the policy advice and an online inventory of services performed. Points 5° and 6° (screen work, food hygiene) are not restated here.",
+    "evidenceIds": ["e1", "e2", "e3", "e7", "e9", "e10", "e11", "e12", "e17", "e18"]
   },
-  "conditions": [],
-  "exceptions": [],
+  "conditions": [
+    {
+      "text": "The re-integration assessment (3°, g) is included only if it led to offering a re-integration plan under art. I.4-74, §§ 2 and 3.",
+      "evidenceIds": ["e15"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Excluded from point 9°: the services in the context of the formal psychosocial intervention that follow the communication of the requester's identity to the employer.",
+      "evidenceIds": ["e14"]
+    }
+  ],
   "timing": [
     {
       "text": "Access to the health file is organised within five working days from the external service's receipt of the request.",
@@ -158,16 +218,18 @@
   ],
   "quantities": [
     {
-      "text": "Assistance after a serious work accident (proposing protective measures and investigating the accident) is included up to a maximum of five hours of a prevention adviser.",
-      "evidenceIds": ["e5", "e6", "e13"]
+      "text": "Assistance after a serious work accident within the meaning of art. 94bis of the Welfare Act is included up to a maximum of five hours of a prevention adviser, from the moment the external service knows of the accident; it covers proposing conservatory (precautionary) measures under art. 94septies, § 2 of the Act and investigating the serious accident.",
+      "evidenceIds": ["e5", "e16", "e13", "e6"]
     }
   ],
   "limitations": [
     "Research package rq-58c4aac587652241f28bc1cf26420a7e (wellbeing-at-work-code-2017). Passages: p-cc07b1aa3c3ff5bdbab54d35 (Art. II.3-16), p-ec362a9d4585dd73c37f8ec3 (Art. II.3-16).",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
-    "The list was amended by royal decrees of 14 May 2019, 14 August 2021 and 11 September 2022 (Justel footnotes); later changes after 3 June 2026 were not checked. Services beyond the list are charged under art. II.3-19.",
+    "The list was amended by royal decrees of 14 May 2019, 14 August 2021 and 11 September 2022 (Justel footnotes); later changes after 3 June 2026 were not checked. Services beyond the list, including the excluded formal-intervention services and re-integration assessments that did not lead to a plan, are not covered by the flat-rate contribution; their charging (art. II.3-19) was not analysed here.",
     "Relevance to Flie: a serious-accident entry in Flie could remind the office that the external service's included help exists; the duty to report serious accidents is in the Welfare Act art. 94bis (not read here) and existing proposition lk-6d62c761.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "The text frames the list as the employer's entitlement ('heeft ... recht op'); it is recorded as the external service's correlative obligation.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "LR5 improvement 2026-12-12: after two blind Opus initial reviews (run-lr5-opus-w4-75a8-a and -b), added the 9° exclusion of formal-intervention services after the requester's identity is communicated to the employer (e14), the 3° g) condition on the re-integration assessment (e15), the 8° trigger 'as soon as the external service knows' (e16), points 2° and 7° in the action (e17, e18), 'conservatory' for 'bewarende' measures, and the entitlement framing."
   ],
   "secondOpinions": [
     {
@@ -177,14 +239,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "388c3bf29adf3a8454d0a7741b11524d4597ed3921993872d46d7302ef17aaf3",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. II.3-16 read in full; the listed services, the five working days and the five-hour maximum match, and they apply to a group C or D employer without a level I or II adviser, as most small construction companies are. Not legal advice."
-  }
+  "review": null
 }

@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca343eeac825b97c7d014882",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-ca34-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:15:41Z",
+  "completedAt": "2026-12-11T22:21:32Z",
+  "assigned": [
+    "lk-046879cd-4649-437c-b18c-0a3219cfb649",
+    "lk-5ed8cda8-5d99-47b7-b533-594df109662d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-046879cd-4649-437c-b18c-0a3219cfb649",
+      "inputSha256": "2769a247a4e50b25515d82023169513c43b0b47390d65b7cff481d3456db44c4",
+      "outputSha256": "2769a247a4e50b25515d82023169513c43b0b47390d65b7cff481d3456db44c4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "[Opus a f1] The § 1/1 cleanability study is a separate obligation with its own trigger (exceeding the binding heavy-metal total or leaching value) and consequences; it is not a composition criterion of § 1. Placing it among the conditions of a threshold record is misleading, and it omits the operative consequences in the same paragraph: a cleanable material must first be cleaned to obtain raw-material status and the uncleaned material may not be processed into a shaped building material; a non-cleanable material may only be processed by a specific recipe into unshaped building material of at least 6.0 N/mm2 or into shaped building material, still meeting the § 1, 3° leaching values; the study, second opinion, cleaning contract and recipe are added to the application for a raw-material declaration; cleanable means meeting the binding values with at least 60% of input mass recovered.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Remove the § 1/1 condition from this record and create a separate SPLIT successor for § 1/1 (trigger: binding heavy-metal total or leaching value exceeded; actor: producer applying for a raw-material declaration; consequences: cleanability study with independent second opinion, 60% mass criterion, cleaning first if cleanable, recipe route to unshaped >= 6.0 N/mm2 or shaped building material if not, documents added to the application; exemption for metallurgy slags and (physico-chemically treated) recycled aggregates).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. 2.3.2.1 § 1/1 (p-73413d8898837e054602045c): a separate producer obligation with its own trigger. Split: lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e keeps §§ 1 and 2; lk-53efcf30-031b-4f9c-9e91-2fe8229b7bc6 states § 1/1 with the 60% cleanability criterion, cleaning first, the ban on processing uncleaned material into shaped building material, the recipe route (unshaped >= 6.0 N/mm2 or shaped, § 1, 3° leaching values), the documents for the application, the exemption and the Minister's power. Original kept with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-73413d8898837e054602045c", "e11", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 2.3.2.1 sets composition criteria for a material to count as a raw material for use as building material; it addresses the producer seeking that status. The added 'indirectly a contractor using recycled building material' is not supported by e1; the contractor's conditions of use sit in other provisions not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor to the producer of the intended raw material; mention the contractor only in the Flie-relevance limitation.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Correct: e1 addresses the intended raw material only. In successor lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e the actor is the producer; the contractor is mentioned only in the Flie limitation.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] The title states the floating-contaminant limit as 5.0 cm3/kg as fact, while the archived text reads 'cm®/kg' and the limitation says cm3/kg is only the probable reading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Mark the unit in the title and quantities as the probable reading of an extraction artefact (cm3/kg, unverified against the Official Gazette).",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Correct: archive reads 'cm®/kg'. Successor lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e title and quantity mark the unit as the extraction reading, cm3/kg probable and unverified.",
+          "resolutionEvidence": ["e5"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "[Opus b f1] § 1/1 is a separate procedural obligation of the producer with its own trigger (exceeding the binding heavy-metal values): a cleanability study with an independent second opinion, after which a cleanable material must first be cleaned (the uncleaned material may not be made into a shaped building material) and a non-cleanable one may only be processed by a specific recipe into an unshaped building material of at least 6.0 N/mm2 or a shaped building material. The record keeps only the study and its exemption, as a 'condition' of the composition threshold, and omits these consequences and the 60% mass criterion for 'cleanable'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Either move § 1/1 into its own record (producer obligation on exceeding the binding heavy-metal values, with the cleaning-first rule, the 60% mass criterion, the recipe route and the exemption for slags and recycled aggregates) linked to this threshold, or state those consequences in the condition text.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as review a f1: § 1/1 moved into its own successor lk-53efcf30-031b-4f9c-9e91-2fe8229b7bc6 with all consequences, DEPENDS_ON lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e.",
+          "resolutionEvidence": ["p-73413d8898837e054602045c", "e11", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f267f988f1bab9d4fc88e74f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73413d8898837e054602045c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e93b9f9c477fbc54db8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528e52c232ea0807b93a792e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "successorIds": [
+        "lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e",
+        "lk-53efcf30-031b-4f9c-9e91-2fe8229b7bc6"
+      ],
+      "notes": "Original claims unchanged (digest unchanged); schemaVersion 1.2.0 and lifecycle SPLIT added, which the digest excludes. Successors are new 1.2.0 records with review null and the original's regulatory IDs."
+    },
+    {
+      "propositionId": "lk-5ed8cda8-5d99-47b7-b533-594df109662d",
+      "inputSha256": "93a4bc1e9e344a0c6c4122e052601e3a61434cd7cfe857ec80b5dbe4d43db54b",
+      "outputSha256": "93a4bc1e9e344a0c6c4122e052601e3a61434cd7cfe857ec80b5dbe4d43db54b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f1] The record bundles several independently amendable rules with different actors: (a) art. 49bis contribution owed by the employer; (b) the RD 23 December 2008 art. 2 selection test and yearly cap; (c) the art. 4/1 RD objection right; (d) the surcharge; and (e) art. 49ter, which changes the insurance contract term and limits the insurer's right to refuse renewal or terminate (actor: insurer; amended separately in 2018, 2019 and 2024). Its ~120-word title is not self-contained. Art. 49ter is also incomplete here: it omits the insurer's right to terminate or propose a premium revision at least three months before the end of the third year and the takeover by a new insurer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11", "e12", "e18", "e27", "e28"],
+          "proposedCorrection": "Keep this record for the art. 49bis contribution with the RD art. 2 test and amounts; split art. 49ter (contract extension, insurer's limits and rights, takeover, non-application where a prevention institute is appointed) and the art. 4/1 objection right (grounds, admissibility proofs, suspension, decision within three months) into SPLIT successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 49bis and 49ter and RD art. 4/1. Split into lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28 (art. 49bis finding and contribution with RD arts. 1, 2, 5, 6), lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14 (art. 49ter, insurer; now also the termination or premium-revision right at least three months before the end of the third year and the takeover by a new insurer) and lk-2c1925f8-e4ec-4bd8-820a-98f982952705 (RD art. 4/1 objection with grounds, admissibility proofs, suspension and three-month decision). Successors have SPLIT_FROM and DEPENDS_ON lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28. Original kept with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-7e3a03a2cce2cae62d70cb4a",
+            "p-a7b22da85c8c694a815bd608",
+            "p-023c0d8484e8404dd0739f07",
+            "e10",
+            "e11",
+            "e12",
+            "e18",
+            "e27",
+            "e28"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] RD art. 2 reads 'in de loop van deze beide kalenderjaren minstens 2 arbeidsongevallen'; the record states 'at least 2 in each of those years' as settled. The Dutch could also be read as at least 2 across both years; the French text was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e23"],
+          "proposedCorrection": "State the wording and mark the per-year reading as unverified against the French text.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Correct: 'in de loop van deze beide kalenderjaren minstens 2' is ambiguous. Successor lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28 quotes the wording and states the per-year reading as unsettled; French text not read.",
+          "resolutionEvidence": ["e23"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f3] RD art. 1, 7° (in force 16 March 2024) counts accidents of persons working for the undertaking under an employment contract, through a temporary employment agency, or in paid-work training; temp-agency accidents counting toward the user undertaking matters for construction firms and is omitted. Frequency (accidents x 4) and severity (lost calendar days capped at 120 per accident; 120 for a fatal one) definitions are also omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e30", "e24"],
+          "proposedCorrection": "Add the persons covered by art. 1, 7° and the art. 2 frequency and severity definitions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Correct: RD art. 1, 7° (in force 16 March 2024) counts persons under an employment contract, via a temporary employment agency or in paid-work training. Successor lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28 adds them and the art. 2 frequency (x4) and severity (calendar days, max 120; 120 if fatal) definitions.",
+          "resolutionEvidence": [
+            "e30",
+            "e24",
+            "p-5cc193505e32fac60374e7db",
+            "p-04840b2de67302517da556f9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] One record bundles at least four independently amendable rules with different actors and consequences: (a) Fedris' annual finding of an aggravated risk under art. 49bis § 1-2 and the RD art. 2 selection test and yearly cap; (b) the employer's flat-rate contribution, amount, due date, 10% surcharge and late interest (49bis § 3, RD arts. 5-6); (c) the objection to the management committee and its suspensive effect (RD art. 4/1, with its own admissibility conditions); (d) the statutory three-year extension of the insurance contract and the insurer's restrictions and duties (art. 49ter, with its own exception where a prevention institute is appointed). (d) in particular binds the insurer, sits in another article with its own commencement (1 January 2009) and amendment history, and changes contract law, not the contribution.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11", "e12", "e18", "e27", "e28"],
+          "proposedCorrection": "Keep this record for (a)+(b) (finding and contribution); split art. 49ter (contract extended to three years, no refusal of tacit renewal or termination after a claim, insurer informs employer, not applicable where a prevention institute follows up) into its own record, and the RD art. 4/1 objection into its own record with its four grounds and admissibility conditions; link them with relationships.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as review a f1: split into lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28, lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14 and lk-2c1925f8-e4ec-4bd8-820a-98f982952705.",
+          "resolutionEvidence": [
+            "p-7e3a03a2cce2cae62d70cb4a",
+            "p-a7b22da85c8c694a815bd608",
+            "p-023c0d8484e8404dd0739f07",
+            "e10",
+            "e18",
+            "e27"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] For a construction company the collecting body and whether art. 49ter applies at all depend on whether a prevention institute has been appointed for the employers of its joint committee (PC 124) under art. 49bis § 2 and RD art. 6/1; this was not checked. The follow-up obligations of RD art. 4 (insurer's registered letter within 30 days) and art. 7 (action plan before 30 June after payment, which the employer must pass without delay to the prevention service and the committee or union delegation) are also not recorded.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3", "e15", "e18"],
+          "proposedCorrection": "Add a limitation that whether a prevention institute is appointed for PC 124 is unknown and decides who collects and whether art. 49ter applies; record RD art. 7 (action plan and employer's duty to pass it on) as a separate linked record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successors lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28 and lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14 state that whether a prevention institute is appointed for PC 124 is unknown and decides the collector and whether art. 49ter applies. RD arts. 4 and 7 (insurer letter, action plan) are named as not covered in lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28; no separate record was created in this pass.",
+          "resolutionEvidence": ["e3", "e15", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c87e294c8664ceff8cd2f5ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3a03a2cce2cae62d70cb4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8130f520262c9c5c9d25bf14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b22da85c8c694a815bd608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8963b9309a9d6d5923eed8f0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ac96cfce11ad9dedc2d639d7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5cc193505e32fac60374e7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04840b2de67302517da556f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce7e1e2dbb82c4bdd25920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55ca840ab0cb059c5067370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135cae1c22c2db7cb82d0f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023c0d8484e8404dd0739f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d46555399fe0aae74212d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a68b08db3e2bd92d097e8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28",
+        "lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14",
+        "lk-2c1925f8-e4ec-4bd8-820a-98f982952705"
+      ],
+      "notes": "Original claims unchanged (digest unchanged); schemaVersion 1.2.0 and lifecycle SPLIT added, which the digest excludes. Successors are new 1.2.0 records with review null and the original's regulatory IDs."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6350 propositions; warnings only (version status, unresolved references), none on the assigned or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6350 records, 276 edges: 0 errors, 3 warnings (not on assigned or new records), 0 cycles; register 0 errors, 0 warnings"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "notes": "New successors: lk-30ced50c-ccb3-4194-99aa-1d06d6dd743e, lk-53efcf30-031b-4f9c-9e91-2fe8229b7bc6 (of lk-046879cd-4649-437c-b18c-0a3219cfb649); lk-cce2c42b-3ecf-489a-8e89-2ad42e177d28, lk-b7a7c7b6-7952-4e14-9f33-b0cbcd631d14, lk-2c1925f8-e4ec-4bd8-820a-98f982952705 (of lk-5ed8cda8-5d99-47b7-b533-594df109662d). Evidence IDs in resolutionEvidence refer to the original records' evidence unless a passage ID is given."
+}

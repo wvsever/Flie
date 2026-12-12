@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8e64b19f-ff35-41e3-bbc1-625769f03e21",
+  "kind": "obligation",
+  "title": "Issuing a structured e-invoice by the customer in the name and for the account of the supplier (self-billing) is allowed only with a prior agreement between both parties and an acceptance procedure by the supplier for each invoice (VAT Code art. 53 § 2bis, fourth paragraph, from 1 January 2026)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "e-invoicing-act-2024-02-06",
+      "sourceSha256": "987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40",
+      "passageId": "p-d87d3365b15a57a74670e78f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt enkel toegestaan op voorwaarde dat er een voorafgaandelijk akkoord is tussen beide partijen en dat iedere factuur het voorwerp uitmaakt van een procedure van aanvaarding door de belastingplichtige die de levering van het goed of de dienst verricht."
+    },
+    {
+      "id": "e2",
+      "sourceId": "e-invoicing-act-2024-02-06",
+      "sourceSha256": "987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40",
+      "passageId": "p-c19f7a0b73d1a65801fa0749",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 6.Deze wet treedt in werking op 1 januari 2026."
+    },
+    {
+      "id": "e3",
+      "sourceId": "vat-code-art-53",
+      "sourceSha256": "d3bb99169e27bb267cb8dd60fedd6afd375596fe1d2c0adf54b6ab2ce44952ca",
+      "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De uitreiking, overeenkomstig het eerste lid, van een gestructureerde elektronische factuur door de medecontractant, in naam en voor rekening van de leverancier of dienstverrichter, wordt enkel toegestaan op voorwaarde dat er een voorafgaandelijk akkoord is tussen beide partijen en dat iedere factuur het voorwerp uitmaakt van een procedure van aanvaarding door de belastingplichtige die de levering van het goed of de dienst verricht."
+    },
+    {
+      "id": "e4",
+      "sourceId": "e-invoicing-act-2024-02-06",
+      "sourceSha256": "987d3546cd6e9b1b1aa1bacbc904c641959aaa8bf9f64da521c09f46b150ff40",
+      "passageId": "p-d87d3365b15a57a74670e78f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De uitreiking, overeenkomstig het eerste lid, van een gestructureerde elektronische factuur door de medecontractant, in naam en voor rekening van de leverancier of dienstverrichter,"
+    }
+  ],
+  "actor": {
+    "text": "The customer (co-contracting party) issuing a structured electronic invoice under § 2bis, first paragraph, in the name and for the account of the supplier or service provider, and that supplier.",
+    "evidenceIds": ["e3", "e4"]
+  },
+  "action": {
+    "text": "Self-billing of a structured electronic invoice is allowed only if both conditions are met.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "A prior agreement exists between both parties, and each invoice is subject to an acceptance procedure by the taxable person who supplies the goods or services.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "From 1 January 2026 (Act of 6 February 2024, art. 6); the consolidated FisconetPlus text of § 2bis shows the same wording after the Act of 10 February 2026.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist.",
+    "Text read in the archived Justel copy of the Act of 6 February 2024 introducing structured e-invoicing (e-invoicing-act-2024-02-06, Dutch; an amending act, art. 3 inserting VAT Code art. 53 § 2bis) and in the consolidated VAT Code art. 53 (vat-code-art-53, FisconetPlus). The Justel extraction replaces the section sign, the degree sign and some accented letters with U+FFFD.",
+    "Kind 'obligation' is used for a permission subject to conditions: the self-billing route is closed unless both conditions are met.",
+    "LR5 improvement 2026-12-11: split from the compound record lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf, which an LR5 review (ATOMICITY, MAJOR) found joined four rules of VAT Code art. 53 § 2bis, second to fifth paragraphs, with different actors, two of them amended separately by the Act of 10 February 2026. This successor records the self-billing conditions of the fourth paragraph. Its claims and quotations come from the original (evidence renumbered), with the entry into force of the Act of 6 February 2024 (art. 6, p-c19f7a0b73d1a65801fa0749) added; the original keeps all its evidence and history."
+  ],
+  "review": null,
+  "legalValidity": {
+    "entryIntoForce": {
+      "status": "KNOWN",
+      "value": "2026-01-01",
+      "evidenceIds": ["e2"],
+      "note": "Act of 6 February 2024, art. 6, first paragraph: in force on 1 January 2026."
+    },
+    "verifiedOn": "2026-12-11"
+  },
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the self-billing conditions of § 2bis, fourth paragraph, which the original stated as its condition."
+    }
+  ]
+}

@@ -15,7 +15,7 @@ PROP_DIR = queue.PROP_DIR
 RESULTS = queue.RESULTS
 REPORT_DIR = "docs/legal-knowledge/research-results"
 APPLICABILITY = protocol.APPLICABILITY_TEXT  # legacy 1.0.0 free text; 1.1.0 results attest it structurally
-FORMAL_FAMILIES = ("Fable", "Opus")  # D-17105b00, D-9583b168: a Sonnet pass counts for the gate, never as formal review
+FORMAL_FAMILIES = ("Fable", "Opus", "GPT-6.2")  # Owner authorization 2026-12-11; Sonnet remains gate-only
 ANCHOR = re.compile(r"[a-z0-9-]+\Z")
 SCHEMA_1_1 = re.compile(r'^(\s*"schemaVersion": ")1\.1\.0(")', re.M)
 REVIEW_KEYS = ("decision", "reviewer", "reviewedOn", "registerId", "propositionSha256", "originalChecked",
@@ -184,6 +184,8 @@ def passing(entries, pid, digest, prefer_family=None):
         session = r["actor"]["sessionId"]
         if session in excluded or r["actor"]["family"] not in FORMAL_FAMILIES:
             continue
+        if r["actor"]["family"] == "GPT-6.2" and r["actor"]["role"] != "REVIEWER":
+            continue  # GPT-6.2 formal reviews require a reviewer attestation, never an improvement result
         for item in r["items"]:
             if item["propositionId"] != pid or item["inputSha256"] != digest or item["disposition"] != "PASS":
                 continue
@@ -382,7 +384,7 @@ def run(root, snap, topics, validator=None, ids=None, report=None, dry_run=False
             chosen = next((p for p in passes if applicability_confirmed(p["item"])), None)
             if chosen is None:
                 summary["readyNotRecorded"].append({"id": pid, "reason": "ready, applicability not checked" if passes else
-                                                    "ready, but no Fable or Opus pass to record as the formal review"})
+                                                    "ready, but no Fable, Opus or GPT-6.2 pass to record as the formal review"})
                 continue
             register = choose_register(root, proposition, topics)
             if register is None:

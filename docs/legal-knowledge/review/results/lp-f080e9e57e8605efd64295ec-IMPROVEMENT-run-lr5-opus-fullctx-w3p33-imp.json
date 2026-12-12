@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f080e9e57e8605efd64295ec",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p33-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "612580d355c70007d8a7f6ca9d0ea61421a2e601",
+  "startedAt": "2026-12-11T23:26:49Z",
+  "completedAt": "2026-12-11T23:28:54Z",
+  "assigned": ["lk-97bd6450-8ae7-420f-bd35-e9bff2754e74"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-97bd6450-8ae7-420f-bd35-e9bff2754e74",
+      "inputSha256": "059f9be24c3d3e1e53b14972894ab7c29289abd9ced1e9e206699d30d515e5b6",
+      "outputSha256": "a1d547b11da8385b012fe297fb53177d96a3d8f690990ba0acd698f220062d68",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fullctx b f1] The action restates as a rule that drivers of commercial vehicles under 18 tonnes payload are category II A (art. 7, third paragraph), but art. 8 (category III), last paragraph, of the same agreement provides that drivers of motor vehicles of 18 tonnes and more payload are assimilated to category III and that drivers of the other trucks ('de bestuurders van de andere vrachtwagens' / 'les chauffeurs des autres camions') are also assimilated to category III if they have at least 3 years' experience (passage p-7207cce3b408a1f752c3ca3c and the preceding passage). Read alone, the record would classify an experienced (3+ years) driver of a truck under 18 t at II A and underpay the category III minimum wage. The 2019, 2020 and 2022 amendments (arts. 5, 6, 11bis) do not change arts. 7-8.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add to the action (or as an exception with evidence from art. 8 last paragraph, p-7207cce3b408a1f752c3ca3c): drivers of commercial vehicles under 18 t payload are category II A, except that truck drivers with at least 3 years' experience are assimilated to category III; drivers of vehicles of 18 t payload or more are category III. Bind the 2011 counterpart lk-e6c17041-c675-454d-a202-c4d5122f36b8 for the same check.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archive: art. 8 of the deposited agreement of 12 June 2014, last paragraph (p-816e27f930a336af4d77439a ending 'De bestuurders van motorvoertuigen met een nuttig draagvermogen van 18 ton en meer worden gelijkgesteld met arbeiders van de categorie III. De be-', continued in p-7207cce3b408a1f752c3ca3c 'stuurders van de andere vrachtwagens worden eveneens gelijkgesteld met arbeiders van de categorie III als zij ten minste 3 jaren ervaring hebben.'), repeated in the binding annex of the royal decree of 10 April 2015 (p-e66567acab60cdc8a8565a3b, '3 jaar'). An exception quoting both texts was added (e15-e20), the action now points to it, the 3-year figure is in the quantities and a dated LR5 limitation records the change. Wording kept consistent with the 2011 counterpart lk-e6c17041-c675-454d-a202-c4d5122f36b8 (exception on 'andere vrachtwagens', open point whether every 'bedrijfsvoertuig' under 18 t is a 'vrachtwagen'). The amendments of 2019, 2020 and 2022 touch only arts. 5, 6 and 11bis, not art. 8.",
+          "resolutionEvidence": [
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-816e27f930a336af4d77439a",
+            "p-7207cce3b408a1f752c3ca3c",
+            "p-e66567acab60cdc8a8565a3b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b64a89200ca7adeb71294a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29428bb129ef0b7681e39688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88f10bd1a5b74549c3e4950",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7207cce3b408a1f752c3ca3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329bf2281c057d8c08e6b249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2141938c9f7229aa9628aa59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c24ccf32523a0794b6c081",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-816e27f930a336af4d77439a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66567acab60cdc8a8565a3b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Added the art. 8 counter-rule (lorry drivers under 18 t with at least 3 years' experience, and drivers of 18 t or more, assimilated to category III) as an exception with evidence from the deposited agreement and the binding 2015 annex; action and quantities point to it; LR5 limitation added. Reviewer a passed with no findings. review stays null."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6345 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6345 records, 270 edges: 0 errors, 3 warnings (unrelated records), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

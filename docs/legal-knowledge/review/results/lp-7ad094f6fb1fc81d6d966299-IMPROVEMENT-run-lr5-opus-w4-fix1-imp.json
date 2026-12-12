@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7ad094f6fb1fc81d6d966299",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fix1-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b9f6ee7c88f6f42019e751f890fc08ba4f30eb64",
+  "startedAt": "2026-12-12T02:04:15Z",
+  "completedAt": "2026-12-12T02:07:28Z",
+  "assigned": ["lk-3744d36d-8034-47f3-b71a-3f8bcd95965e"],
+  "items": [
+    {
+      "propositionId": "lk-3744d36d-8034-47f3-b71a-3f8bcd95965e",
+      "inputSha256": "6b0199d768aa38b5122f7d8bdd4056fec75723310af02f7ec921c8e381646766",
+      "outputSha256": "a74c019fbc9d95f73d4e4f53d761acf6c0096140f2720f94dd9d39f48408d4b9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. II.5-13, par. 3 (same article, read in the cited passage) qualifies the permitted subcontracting: the EDTC must inform the employer of every subcontracting and the subcontracting must be acceptable to the employer ('De uitbesteding moet voor de werkgever aanvaardbaar zijn'). The record omits this and its limitation states that a company that engages an EDTC 'is affected only as the recipient', which would lead a company to believe it has no say over subcontracted inspections.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the exception that subcontracting is in addition subject to its being acceptable to the employer (art. II.5-13, par. 3, second sentence), quoting that sentence; mention the EDTC's duty to inform the employer of every subcontracting (par. 3, first sentence) in a limitation or a separate successor record; replace the limitation 'affected only as the recipient' with a statement that the employer must be informed of and may refuse unacceptable subcontracting.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception now adds that the EDTC informs the employer of every subcontracting and that it must be acceptable to the employer (art. II.5-13, § 3; quotes e5, e6), with a text reference to sibling lk-a8f22151-3ff3-4651-8fae-dde48bebb87f, which keeps the § 3 duty; the 'affected only as the recipient' limitation was rewritten. No typed relationship added: no relationship type fits a sibling duty that qualifies this exception.",
+          "resolutionEvidence": ["p-4d27a86a043db8ab1f34df0e"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. II.5-13, § 3 adds a further limit on the permitted subcontracting: the EDTC informs the employer of every subcontracting and the subcontracting must be acceptable to the employer ('De uitbesteding moet voor de werkgever aanvaardbaar zijn'). The record mentions § 2 but not § 3, and its limitation that the company is 'affected only as the recipient' understates the employer's say. § 3 is stated in the sibling record lk-a8f22151-3ff3-4651-8fae-dde48bebb87f, so the omission does not mislead about the § 1 rule itself.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the exception or limitations that permitted subcontracting must also be notified to and acceptable to the employer (art. II.5-13, § 3), with a link to lk-a8f22151-3ff3-4651-8fae-dde48bebb87f; soften 'affected only as the recipient'.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Exception now adds that the EDTC informs the employer of every subcontracting and that it must be acceptable to the employer (art. II.5-13, § 3; quotes e5, e6), with a text reference to sibling lk-a8f22151-3ff3-4651-8fae-dde48bebb87f, which keeps the § 3 duty; the 'affected only as the recipient' limitation was rewritten. No typed relationship added: no relationship type fits a sibling duty that qualifies this exception.",
+          "resolutionEvidence": ["p-4d27a86a043db8ab1f34df0e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d27a86a043db8ab1f34df0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-074154ba2b0e41c58a02261e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Art. II.5-13, § 3 limit on permitted subcontracting added to the exception; recipient-only limitation corrected; one duty kept."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3,
+      "detail": "0 errors, 7 warnings (pre-existing, none on these records)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

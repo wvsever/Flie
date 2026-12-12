@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a16a88a44d1ab1f238b4e52b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w8p85-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41668253acfd7eeab8506ef65b47b2b8c917bc34",
+  "startedAt": "2026-12-12T01:55:53Z",
+  "completedAt": "2026-12-12T01:57:41Z",
+  "assigned": ["lk-2165a54e-e51f-460e-835f-105accf21097"],
+  "items": [
+    {
+      "propositionId": "lk-2165a54e-e51f-460e-835f-105accf21097",
+      "inputSha256": "cba214cc1ad7a41b0946952404d67593ff96e687a0da44da9cb1ea00ff599928",
+      "outputSha256": "db870e52cbac107c182e228393046d9a326c711451454ac5e67a354f3fe8a4e1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-fullctx-w8p85-a] The exception extends to all works requiring a Welfare Act prior notice, but the bill and consolidated art. 30bis § 9, third paragraph, confine it to the works referred to in § 1, 1°, b) (the other works needing a prior notice); § 1, 1°, a) construction works that also need a prior notice remain eligible for the limits.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword the exception to the works referred to in § 1, 1°, b) and note that § 1, 1°, a) works remain eligible; cite the § 1, 1°, b) definition.",
+          "resolutionNote": "Confirmed: the bill's operative § 9, third paragraph (p-065fbcaee2f2b924d1cd7453) and the consolidated art. 30bis § 9, third paragraph (p-424476065e5497d5fae724d0) exclude only 'les travaux visés au § 1er, 1°, b)' / 'de werken bedoeld in § 1, 1°, b)', which § 1, 1°, b) (p-ebd362fb1cd8f44a34dc4e57) defines as the other works needing a Welfare Act prior notice. The exception now says so (new evidence e10, e11) and states that § 1, 1°, a) works also needing a prior notice stay within the limits; a dated limitation notes the memorandum's broader paraphrase (p-288761481dea5a42ace13bdb).",
+          "resolutionEvidence": [
+            "e3",
+            "e10",
+            "e11",
+            "p-065fbcaee2f2b924d1cd7453",
+            "p-ebd362fb1cd8f44a34dc4e57",
+            "p-424476065e5497d5fae724d0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-fullctx-w8p85-b] The bill and the consolidated art. 30bis § 9, third paragraph, exclude from the King's limits only the works of § 1, 1°, b), not every work that needs a prior notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Read: 'These limits do not apply to the works referred to in § 1, 1°, b) (other works that must be the subject of a prior declaration for workers' safety and health under the Welfare Act of 4 August 1996).'",
+          "resolutionNote": "Same correction as a-f1: the exception is confined to the works of § 1, 1°, b).",
+          "resolutionEvidence": [
+            "e3",
+            "e10",
+            "e11",
+            "p-065fbcaee2f2b924d1cd7453",
+            "p-ebd362fb1cd8f44a34dc4e57",
+            "p-424476065e5497d5fae724d0"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a50088125dbae02b75e66ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065fbcaee2f2b924d1cd7453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd362fb1cd8f44a34dc4e57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bee544de8e7c9f546bf7bac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-288761481dea5a42ace13bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9d2040dcd2634bf5589203",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: exception narrowed to the works of § 1, 1°, b) with evidence e10/e11; dated limitation added; formal review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/fc/imp/run-lr5-opus-fullctx-w8p85-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}
