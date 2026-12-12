@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-84b180ddf0618a8ab279416e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n57-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d6cb297245b459da3dbeb4bec06d3974f9326d9e",
+  "startedAt": "2026-12-11T05:35:44Z",
+  "completedAt": "2026-12-11T05:38:56Z",
+  "assigned": [
+    "lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f",
+    "lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14",
+    "lk-2e2aca63-c412-4f4c-877f-2a95b418d83a",
+    "lk-54f4d192-62c0-4e64-9e57-b16bf1cc398d",
+    "lk-cf1274b7-36a8-4c90-8ac5-a40d20ba5d4a",
+    "lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628",
+    "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0",
+    "lk-e6c17041-c675-454d-a202-c4d5122f36b8",
+    "lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89",
+    "lk-ef249b10-115b-424c-9502-a48d47669865"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no errors or warnings for the changed propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6235 records, 153 edges: 0 errors, 3 warnings (unrelated), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "guard: ok; 91 changed files checked"
+    }
+  ],
+  "effort": {
+    "toolCalls": 28
+  },
+  "items": [
+    {
+      "propositionId": "lk-138d7efb-e296-4da6-908d-b6dccf6f4f6f",
+      "inputSha256": "6b6f3c7291310fecc465e5fa908f5055e5b5e289c0643c0ac922bd9cb635d05c",
+      "outputSha256": "6b6f3c7291310fecc465e5fa908f5055e5b5e289c0643c0ac922bd9cb635d05c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61dff09d5458e92c04c4cc40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d9ba5fd49171cf5ff623a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d6f8ff3ad211ec3796e0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64686182cd6716db9ddb2a78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0507730ed4c77ccfa2a5e094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3854d7ea672d350a6910895c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1f767dc75af3c58496caa06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-845a8fb1a69341c036f22bff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4c54b3a3cb88a0e8dc9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b83f6befd6cd97856f167943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75c6aa91a65011fea1d540a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf7e2253d245d8c2bc7b3ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 200 eco-cheque agreement after 9 June 2016 (none archived; FOD WASO agreement search not archived)",
+        "FOD WASO 'Sectoraal overzicht 2025-2026' of sector eco-cheque agreements (PDF linked from the archived fod-waso-eco-cheques page, not archived): would show whether PC 200 changed or ended its eco-cheques after 2016",
+        "FOD WASO 'Sectoraal overzicht ecocheques 2025-2026' (PDF linked from fod-waso-eco-cheques, not archived): would show whether PC 200 still applies or has amended/converted the 2016 eco-cheque scheme",
+        "FOD WASO agreement search for PC 200 eco-cheque agreements after 134425/CO/200 (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-20da07c3-f72b-41ab-b3c8-5cef954a4a14",
+      "inputSha256": "77569ad8dbaaf9fcf6dd518a312afdac06c25e62cc5e57dbcfe89f637189f62a",
+      "outputSha256": "77569ad8dbaaf9fcf6dd518a312afdac06c25e62cc5e57dbcfe89f637189f62a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61dff09d5458e92c04c4cc40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d9ba5fd49171cf5ff623a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d6f8ff3ad211ec3796e0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4c54b3a3cb88a0e8dc9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2aed4c3521dce96553481cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32ad89676890064fc8ccc54f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b82f31d64aed4f1a6736dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 200 eco-cheque agreement after 9 June 2016 (none archived; FOD WASO agreement search not archived)",
+        "FOD WASO 'Sectoraal overzicht 2025-2026' of sector eco-cheque agreements (PDF linked from the archived fod-waso-eco-cheques page, not archived): would show whether PC 200 changed or ended its eco-cheques after 2016",
+        "FOD WASO 'Sectoraal overzicht ecocheques 2025-2026' (PDF linked from fod-waso-eco-cheques, not archived): would show whether PC 200 still applies or has amended/converted the 2016 eco-cheque scheme",
+        "FOD WASO agreement search for PC 200 eco-cheque agreements after 134425/CO/200 (not archived)",
+        "PC 218 agreement of 16 July 2009 (95416) and PC 200 continuity agreement of 1 April 2015 (126638), not archived",
+        "PC 218 agreement of 16 July 2009 (95416) and PC 200 continuity agreement of 1 April 2015 (126638): not archived; only cited as repealed/transferred"
+      ]
+    },
+    {
+      "propositionId": "lk-2e2aca63-c412-4f4c-877f-2a95b418d83a",
+      "inputSha256": "5216f45fb38cebc2f93c3ab76d6865f6cdad9cce5bca31eae14117db53b8de3a",
+      "outputSha256": "5216f45fb38cebc2f93c3ab76d6865f6cdad9cce5bca31eae14117db53b8de3a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61dff09d5458e92c04c4cc40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d9ba5fd49171cf5ff623a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d6f8ff3ad211ec3796e0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd94f6f2dc338b837f2e146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1d6dc9cc09e54f2bacac9b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e263e55a2519bdad64f3be83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dea0e6a6d4941626e1be0638",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-022e99ed5217fc9688fa2c07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b08698e057cea7fe9878f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281206f842be34051628e8b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e4e7fdc6b2df345499ae8ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1bd2ac50f3fc48ad24eaa5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4c54b3a3cb88a0e8dc9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9e46ade0d107e8abacc4158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3925d694dc62d42db447b1f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb8cda3e69b10ece17808184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea36083d719d412f6eac336",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 200 eco-cheque agreement after 9 June 2016 (none archived; FOD WASO agreement search not archived)",
+        "FOD WASO 'Sectoraal overzicht 2025-2026' of sector eco-cheque agreements (PDF linked from the archived fod-waso-eco-cheques page, not archived): would show whether PC 200 changed or ended its eco-cheques after 2016",
+        "FOD WASO 'Sectoraal overzicht ecocheques 2025-2026' (PDF linked from fod-waso-eco-cheques, not archived): would show whether PC 200 still applies or has amended/converted the 2016 eco-cheque scheme",
+        "FOD WASO agreement search for PC 200 eco-cheque agreements after 134425/CO/200 (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-d1a0d09a-3f1d-4aa0-9c69-e3bbbbfe5628",
+      "inputSha256": "17a42c5b3570c56ff76b465eee90d80f5bbaf1e890d70f67ead6ae14a5ce4d5e",
+      "outputSha256": "4285bce552b0092ee6a7fe1a74d14bf7bf3a51687e6e519ec6160db9ecf679c6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus b f1] The fourth condition (art. 6: inform employees of the CAO 98 list at first hand-over and each time the National Labour Council changes it) is a separate employer information duty with its own trigger; it is not a condition of the June payment or the pro rata rule and is not mentioned in the title.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e23", "e24"],
+          "proposedCorrection": "Move the art. 6 information duty to its own proposition (or at least name it in the title); keep this record to payment date, reference period, pro rata and the leaving notice.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split: the art. 6 information duty is now marked in its entry as a separate obligation, not a condition of the June payment or the pro rata rule, and named in the title. A split would create a new record without other dependants; left for a later pass if wanted.",
+          "resolutionEvidence": ["e23", "e24", "p-34d9ba5fd49171cf5ff623a9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-620c5320028427d2d4bfcca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b1cdb2f7947869cd0807250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61dff09d5458e92c04c4cc40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34d9ba5fd49171cf5ff623a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de81aa5b4d40712c2bb84e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d6f8ff3ad211ec3796e0c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e4e7fdc6b2df345499ae8ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d1bd2ac50f3fc48ad24eaa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a363df5dfce767d5242671f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64686182cd6716db9ddb2a78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0507730ed4c77ccfa2a5e094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845a8fb1a69341c036f22bff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38e4b3d77ffa13404436014e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e303ca8e2325e6cc0ff0de9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eafb370bbe0e66c997103d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafe3a6540baf7a7f0100cfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80a4c54b3a3cb88a0e8dc9f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb8cda3e69b10ece17808184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea36083d719d412f6eac336",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1891d6dd4350b7414084933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b83f6befd6cd97856f167943",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 200 eco-cheque agreement after 9 June 2016 (none archived; FOD WASO agreement search not archived)",
+        "FOD WASO 'Sectoraal overzicht 2025-2026' of sector eco-cheque agreements (PDF linked from the archived fod-waso-eco-cheques page, not archived): would show whether PC 200 changed or ended its eco-cheques after 2016",
+        "FOD WASO 'Sectoraal overzicht ecocheques 2025-2026' (PDF linked from fod-waso-eco-cheques, not archived): would show whether PC 200 still applies or has amended/converted the 2016 eco-cheque scheme",
+        "FOD WASO agreement search for PC 200 eco-cheque agreements after 134425/CO/200 (not archived)",
+        "National CAO no. 98 art. 6 § 3 as amended (assimilated periods), not re-read here; relied on via lk-80e0eba0"
+      ]
+    },
+    {
+      "propositionId": "lk-54f4d192-62c0-4e64-9e57-b16bf1cc398d",
+      "inputSha256": "c98bf7a0628c376c091bf163665ef1c454a591cc24d3775cc96c9da2174750a3",
+      "outputSha256": "c98bf7a0628c376c091bf163665ef1c454a591cc24d3775cc96c9da2174750a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dbeeccc366e8105ad62bd799",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcda818e32453c9e47a0337b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274c48da6ef45e965dbe5ca2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f6431fda817dfa762fada02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68087afc8acc2afad3375c31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49f96a4d3bc4a5c7ae7bb2f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf31c8e4c8f19395d371818a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0eed47835a9820336a29c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ffebb205ff354839ca9fb14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69103485dc3fd0d0561c6ead",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34cfb4f97879760eb786843b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a87a5d84363d482e519634",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8956a41b11cc4411f71386e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26fa975ca53660cf656ea7ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c82bdbe12633f90fe22bfc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2fba0b44943d9d6875a157b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92660ca9d1390e4355ac2640",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Pension rules (pensioenreglement) art. 4.27 in force before 2026, not read",
+        "Pension rules art. 4.27 in force in 2024 (annex to 177842/182603): archived but not read here",
+        "Royal decree making 202739/CO/200 (8 October 2026) generally binding: not issued/archived"
+      ]
+    },
+    {
+      "propositionId": "lk-e8642c11-37a2-4f1c-8de3-3c9f61fb7c89",
+      "inputSha256": "d47c355e53c56720d9b47401e594fbdecdd1830d68b3b8a965ab4dc365eab479",
+      "outputSha256": "d47c355e53c56720d9b47401e594fbdecdd1830d68b3b8a965ab4dc365eab479",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] Art. 11 § 1 defines the reference salary as gross salary x 1.0368, while § 2 says the multiplication by 1.0368 'is implemented by raising the above percentages accordingly'. The proposition reproduces both statements faithfully; how RSZ applies them (2.23% of gross x 1.0368, i.e. about 2.312% of gross) is not stated as a figure in the text and should not be computed by Flie.",
+          "resolution": "DISMISSED",
+          "rootCause": "OTHER",
+          "resolutionNote": "Information only: the record reproduces both statements of art. 11 faithfully and computes no figure; nothing to change."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-16d61760480ab78232eb2d10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c98c6803c77f1ee4bf27f3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29d75c374689b84e997fab85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b08dfbd335b036a065fe454",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-366a1694db94c97fb1b8748e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a2c70040adb821ce24129c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f6c4f25e168c46852076071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af80d2df0f31afdf17895d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35915c67895f55555d7a2b00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02453ef9d839eced1f9d39e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e46c43c7b632a676560af09f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa208103d8c486fc8f3b4d54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6bb0c60b2fadfdcd2489558",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0d2f64432b495c0dfbd91f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7803a5beb92e6770f9abadff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17a532824c3ecaee7cbd8350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14b29893114de825791bf1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20e05e9cb495fc4d3db1dc71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba0f2e6063c52bce540eb86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9741516433e976c13896263",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef21cba3e604c6fff2f2dad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e2f8d09255341a390ff601f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-442eec56a905a90168046243",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2fba0b44943d9d6875a157b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92660ca9d1390e4355ac2640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52d95bf356eb0e5a354abf4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c6e9e9b9ffd2d3e2eb77446",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1a5f77a0e869f3d63ac406c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6789bf04c4eb374275870312",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e144dbb45576abdbb13e0588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e56a54fd3ebd06863cbe1fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c36516ca13e7520d9f8a9d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eae6eee0c290259a98aedabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3df1f5fab22c1387e0182833",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20deb30ba712eb6ca2d55e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e4410fa8efecd357e316d32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Binding royal decree of the agreement of 8 October 2026 (202739/CO/200): not issued or not archived",
+        "Management agreement with RSZ on how the 1.0368 factor is applied to the percentages: not archived",
+        "Royal decree making 202739/CO/200 (8 October 2026) generally binding: not issued/archived"
+      ]
+    },
+    {
+      "propositionId": "lk-cf1274b7-36a8-4c90-8ac5-a40d20ba5d4a",
+      "inputSha256": "562069034df6769aca1d270a5162e9e1d4911e3bcb784651fad32eff5db10e8f",
+      "outputSha256": "55ed3f34d46451380ce7c462bc8f5df6a18b47e1fb74efac4df51841449d0434",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title presents agreement 174155 as running 'from 1 January 2022 for an indefinite period' without saying it is historical, while the timing entry (e6-e10) shows the transport-cost regime is now agreement 199103 from 1 January 2026 (replacing 183588). A reader of the title alone could take 174155 as current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7", "e8", "e9"],
+          "proposedCorrection": "Prefix the title with 'Historical:' or add 'replaced (via 183588/CO/149.01) by 199103/CO/149.01 from 1 January 2026'.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Title now adds '(probably no longer current: the 2026 agreement 199103 replaces a 2023 agreement 183588, which is not archived)'. 'Historical' is not asserted outright because the replacement of 174155 by 183588 is not shown in an archived text.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "[Opus b f1] The timing entry states 'Agreement 174155 is therefore historical' as a conclusion, but the archived texts only show that 199103 (art. 38) replaces 183588; that 183588 replaced 174155 is an inference (the 2023 agreement is not archived), as the limitations themselves say. The title also gives the 2022 agreement as 'for an indefinite period' without marking it as no longer the current text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e10"],
+          "missingSource": "PSC 149.01 transport-costs agreement of 16 October 2023 (183588/CO/149.01)",
+          "proposedCorrection": "Qualify the timing sentence ('174155 is very likely historical: 199103 replaces the 2023 agreement 183588, which is not archived and presumably replaced 174155') and add '(historical; current transport-cost agreement 199103 of 11 February 2026)' to the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The third timing entry now says 174155 is 'probably historical' and that its replacement by 183588 is an inference because 183588 is not archived; the title says the same.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b02e0e80c41dec76a8f3cfec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10f75546f2641921ece1ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37d9ace0c1876636354b51a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b0dbad9b36989981919f340",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c6619bd9490117c9bac5eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7325a9a4466191c3785c776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9a887a91129dfcf36e5c497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f7070893b01e92e815f197b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c568cd03f20a319fef8193c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02ebe2bff87c978ed7c2f86e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5791813ba41cf2d21d45328f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e7ac48d34963c4074a462b4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Binding royal decrees of 174155 and 199103: not archived",
+        "PSC 149.01 transport-cost agreement of 16 October 2023 (183588/CO/149.01): not archived",
+        "PSC 149.01 transport-costs agreement of 16 October 2023 (183588/CO/149.01) and its binding royal decree of 3 May 2024: not archived; needed to confirm that 174155 was replaced"
+      ]
+    },
+    {
+      "propositionId": "lk-d8834d9f-1065-4251-bc28-88b037e5f2a0",
+      "inputSha256": "82ca7d4416d1088f755bfd9f903b784586a26b2679654b465ca0a9ea451f8f87",
+      "outputSha256": "4fe6957bbee5d8bc8076665fda87d6e546911f30d0875163dcd09fe9cd8e34f0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 10 (2011) and art. 9 (2014) first define category IV by skill clearly higher than category III, then state that operators of the listed machines of at least 50 hp with two years' practice 'dienen evenwel' (must nevertheless) receive the category IV wage. The machine rule is an independent entitlement that applies notwithstanding the general skill test. Listing the general skill test as conditions[0], alongside the machine and practice conditions, makes it a cumulative prerequisite and would deny the category IV wage to an operator who meets the machine and practice tests but is not judged 'clearly more skilled'. That narrows a wage entitlement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e10"],
+          "proposedCorrection": "Remove the general category IV definition from conditions (move it to limitations as context) and state in the action that the category IV wage is due to operators of the listed machines of at least 50 hp with at least two years' practice (one year after recognised training), regardless of the general skill criterion ('evenwel').",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The general category IV criterion (e1) was removed from the conditions; the action now states the machine entitlement on its own and says that the text grants it 'evenwel' (nevertheless), independent of the general skill criterion. Confirmed in art. 10 of the 2011 text and art. 9 of the 2014 binding text.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e10",
+            "p-54b25dbd55c9d19a80c164ce",
+            "p-ae9af0b546140dc8994fe9d5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] All conditions cite the 2011 text (art. 10), which was replaced from 1 July 2014 by art. 9 of 123570/CO/124; the title does not say so. Arts. 7-9 are untouched by the amendments 155214 (art. 5), 157427 (art. 5) and 172483 (art. 6, new art. 11bis), checked in the archived texts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e16"],
+          "proposedCorrection": "Mark the title as the 2011 wording (art. 10), continued from 1 July 2014 as art. 9 of 123570/CO/124 (see lk-97bd6450).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Title now reads '(2011 wording, art. 10; continued from 1 July 2014 as art. 9 of 123570/CO/124)'; the first limitation points to lk-97bd6450 for the current text.",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "p-24e406a644ff851ff24c1896",
+            "p-ae9af0b546140dc8994fe9d5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The first limitation ('very likely amended or replaced ... current consolidated version not verified') and the 2026-12-08/09 notes about decrees 'not verified'/'not archived' are superseded by the later updates and timing entries; they are flagged as superseded in the text, so no misreading results, but the record would read more clearly with them removed.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally drop or shorten the superseded limitation lines.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The stale lines ('very likely amended or replaced', 'binding decree not verified', 'no royal decree ... is archived') and the 2026-12-09/10 follow-ups were consolidated into one binding-status line listing the four archived decrees; history stays in the second-opinion reports.",
+          "resolutionEvidence": ["e5", "e13", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-176325024dd1390703c07732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54b25dbd55c9d19a80c164ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b510aee7af0fca0ca9be736f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e66567acab60cdc8a8565a3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae9af0b546140dc8994fe9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cde40cb009c8bfec8c7e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e003066a128ab2a4de4261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a63ae6a49cbc3c1df1ce297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17104f53c206fbaf2713a53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22999a4469bac289f2390aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13d771029f473ad6c454af37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5c41d5de691f84b0cb7a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76bfce169f3edcfbba54941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 worker-categories amendments after 20 January 2022, if any: not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-e6c17041-c675-454d-a202-c4d5122f36b8",
+      "inputSha256": "21a5cadfa04451c978d9d0890e5aa57bad2fbc30c200f7dd4a8aacf56fc51612",
+      "outputSha256": "a5269022fd814acc04c5c7454c2042ed76fb29dfc352db625d0e4f52624c7888",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 8 (2011) and art. 7 (2014) give three alternative routes into category II A: (a) category II workers whom the employer judges above average; (b) category II workers in marble and white/blue stone-cutting firms, deemed II A without that judgement; (c) drivers of commercial vehicles under 18 tonnes payload, deemed II A without being limited to category II workers. The proposition puts (a) in the action and (b) and (c) in conditions, which the schema reads as cumulative prerequisites of (a); the actor is also limited to category II workers, which does not hold for (c). Read as written, a driver under 18 t would need the employer's judgement and a marble-firm context to be II A, which changes classification and wage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e9"],
+          "proposedCorrection": "Restate as alternative (OR) routes: either split into separate propositions per route or move (b) and (c) out of conditions into the action as alternatives, and widen the actor to include drivers of commercial vehicles under 18 t payload.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The three routes are now stated as alternatives in the action ('any one suffices; they are not cumulative') and the conditions are empty; the actor now names category II workers and drivers of commercial vehicles under 18 tonnes. Schema 1.2.0 semanticClaims were not used, because the leaves need catalogued facts that do not exist for these routes. Confirmed in art. 8 (2011) and art. 7 (2014 binding text).",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e9",
+            "p-f873fcda1d69ae500b49e940",
+            "p-7f1d17a2c7c0ae515dcf59c8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The evidence for the rule is the 2011 art. 8, replaced from 1 July 2014 by art. 7 of 123570/CO/124 (same wording, now referring to art. 6); the title does not mark it as the 2011 wording. Arts. 6-7 routes added by 157427 (art. 5, trainees) and 172483 (art. 6, asbestos workers) are noted in limitations, correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Mark the title as the 2011 wording (art. 8), continued from 1 July 2014 as art. 7 of 123570/CO/124 (lk-b6b5e930, lk-97bd6450).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Title now reads '(2011 wording, art. 8; continued from 1 July 2014 as art. 7 of 123570/CO/124)'; the first limitation says art. 7 of 2014 repeats the three routes, referring to art. 6, and cross-refers lk-b6b5e930 and lk-97bd6450.",
+          "resolutionEvidence": ["e8", "e9", "p-7f1d17a2c7c0ae515dcf59c8"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The actor cites 'Art. 7' (2011 numbering for category II); in the current binding text category II is art. 6 and category II A art. 7, and later amendments add further routes into II A (trainees after IBO/FPIe/PFI, asbestos workers). The limitations and timing entries disclose this, so the historical record is not misleading.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Optionally mark the title '(2011 wording; current art. 7 of 123570)'.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Title and first limitation now mark the 2011 numbering and give the current numbering (category II art. 6, category II A art. 7 of 123570/CO/124).",
+          "resolutionEvidence": ["e9", "p-7f1d17a2c7c0ae515dcf59c8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57a3981b8a3fa0ab127feb5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f873fcda1d69ae500b49e940",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-176325024dd1390703c07732",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e32635c48d9dbfaa44adcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f1d17a2c7c0ae515dcf59c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0d4151a0fc2f7ae704f606d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e003066a128ab2a4de4261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a63ae6a49cbc3c1df1ce297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17104f53c206fbaf2713a53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22999a4469bac289f2390aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13d771029f473ad6c454af37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5c41d5de691f84b0cb7a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76bfce169f3edcfbba54941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Binding annex text of the amendments 157427 (2020) and 172483 (2022) adding routes into category II A: relied on through other propositions, not re-read here",
+        "PC 124 worker-categories amendments after 20 January 2022, if any: not archived"
+      ]
+    },
+    {
+      "propositionId": "lk-ef249b10-115b-424c-9502-a48d47669865",
+      "inputSha256": "52c98b7231c7eafd0befeddd5d398ff3dc7b67833a94469d72eba5a56e85291f",
+      "outputSha256": "96279d9e15631839e55c5f73cafcfe478fadfae4edf0c87a7976298d6eb5d105",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "STALE_LIMITATION",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus a f1] The update of 2026-12-09 still says 'Still open: the royal decree binding the amendment of 30 September 2019 (155214 ...) is not archived'. That decree (6 March 2020, Gazette 13 May 2020) is now archived as pc124-cao-binding-2020-03-06-worker-categories-155214 and shows the amendment only adds to art. 5 (category I A), so it does not touch art. 8.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'Still open' sentence with: the royal decree of 6 March 2020 binding 155214 is archived (pc124-cao-binding-2020-03-06-worker-categories-155214); its art. 3 only amends art. 5; amendments after 2022 were not searched for.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The 'Still open' sentence was replaced by a dated correction; a timing entry quoting the royal decree of 6 March 2020 (pc124-cao-binding-2020-03-06-worker-categories-155214: date, Gazette page, registration 155214, art. 3 amending only art. 5, effective 1 September 2019) was added.",
+          "resolutionEvidence": ["e15", "e16", "e17", "e18", "e19"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus b f1] The last limitation says 'Still open: the royal decree binding the amendment of 30 September 2019 (155214 ...) is not archived'. It is now archived as pc124-cao-binding-2020-03-06-worker-categories-155214 (decree of 6 March 2020, Gazette 13 May 2020) and only adds an indent to art. 5, so the note is stale; the binding annex sentence on drivers (p-e66567acab60cdc8a8565a3b) is also not quoted although it is the current binding wording.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the 'Still open' sentence with a reference to pc124-cao-binding-2020-03-06-worker-categories-155214 (does not touch art. 8) and add an evidence quote from the 2015 Gazette annex (p-e66567acab60cdc8a8565a3b) for the 18-tonne and 3-year rule.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same correction as review A; the action also cites the generally binding annex wording (p-e66567acab60cdc8a8565a3b). The annex is in two interleaved columns, so only two contiguous fragments (French opening, Dutch '3 jaar' ending) could be quoted verbatim.",
+          "resolutionEvidence": ["e15", "e18", "e20", "e21", "p-e66567acab60cdc8a8565a3b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5fcf6d48d2a7c74efde7579",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3936c8a1bdd2e370c1b1b37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1e6c10349f3f1f41e70674e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87499f1d8f7595fc555fdee2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3acc66e2a51a845db13ece8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-816e27f930a336af4d77439a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7207cce3b408a1f752c3ca3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329bf2281c057d8c08e6b249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 worker-categories amendments after 20 January 2022, if any: not archived"
+      ]
+    }
+  ]
+}

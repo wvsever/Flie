@@ -1,0 +1,796 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fbd0defaa1a052c236513645",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-fbd0-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d69372d74b0d34ab942b1ec72ab95c143ba6241a",
+  "startedAt": "2026-12-11T22:54:36Z",
+  "completedAt": "2026-12-11T22:59:15Z",
+  "assigned": [
+    "lk-1e5f8344-2b89-45f2-8b2d-b4e8cf6056e9",
+    "lk-30f5b11f-ba0d-435c-9cec-645f1ed2b1e3",
+    "lk-3d4f208d-5311-4db1-9b92-c062b30c9ee4",
+    "lk-4224cb67-7f34-433c-818a-c6641a561c62",
+    "lk-446a018b-a18f-4226-8710-36430a02d400",
+    "lk-4610a32d-2f0a-4211-a6e2-bdf5c3cf092b",
+    "lk-46a4a315-9051-42af-8b87-25060bddebdc",
+    "lk-5704440a-0572-4ec2-b9c0-4db1c1f05d19",
+    "lk-59450ee8-26dc-4206-aa33-65ea0f4e4d61",
+    "lk-5a609598-df6a-4af9-9eee-60cacd8569bf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e5f8344-2b89-45f2-8b2d-b4e8cf6056e9",
+      "inputSha256": "8d3ae669e4aeafd572f85ddaba2e55e30b621be8042637896a4a3e94a8ff4a2f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Title glosses section II as 'under 500 m², several contractors' but art. 4 § 2 excludes the building and demolition of annex V structures (bridges, tunnels, viaducts, aqueducts, water towers, towers, pylons, factory chimneys) from section II; art. 4septiesdecies § 2 puts them in section III whatever their area, where art. 15 makes the principal, not the control or execution management, appoint the realisation coordinator. Title and actor alone suggest the wrong duty-holder for those sites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to title/conditions: section II = total area under 500 m², at least two contractors simultaneously or successively, and not annex V construction or demolition (art. 4 § 2); cite p-0c7d82b1610b5e55622f4b02/p-2d8ef1a82ce644a9fe965346 (art. 4).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 4nonies: on a site begun by a single contractor, the art. 4decies duty arises (except force majeure) as soon as unforeseen circumstances lead to calling on additional contractors, not 'before execution starts'. Not mentioned; a separate record exists (lk-3d4f208d).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation or GRAPH edge to the art. 4nonies record noting the later trigger.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03673d47b0730b3e3aeafe67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623820c552ae4b32b154f967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9b39c769ce1c083b251f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2137592871ac992feaa1e6bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b1c726b0d922265b3cde408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f01e0f552e04a22ac31050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c9fa23e110ce2cbde8bea54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8d3ae669e4aeafd572f85ddaba2e55e30b621be8042637896a4a3e94a8ff4a2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 25 January 2001 on temporary or mobile construction sites binds contractors, execution managements and principals on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Art. 4decies §§ 1, 2, 2bis and art. 4undecies correctly read; cascade, hand-over and employer-principal option accurate. Art. 4quaterdecies written appointment agreement is a separate rule."
+    },
+    {
+      "propositionId": "lk-30f5b11f-ba0d-435c-9cec-645f1ed2b1e3",
+      "inputSha256": "3267ce4a98045fe3c5a6e1d2364dfa138a9503ba412c25e3054df8759a10ae3c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record bundles two independent qualification routes with different actors, site classes and conditions: (a) art. 65quater § 2 (head of an involved execution management or one of its employees; 10 y / 5 y / clean record / 24 h course; contractor on the FPS list), available on all under-500 m² sites and, via art. 65ter § 2, as realisation coordinator only on architect-required sites; (b) art. 65quinquies 3° (head only, no employees; sector-accepted attest of a 12 h course; no list), only on sites without architect, without art. 26 § 1 works and below art. 26 § 2 size, plus as realisation coordinator on architect-required art. 26 § 3 sites (art. 65ter § 2, 2°). Route (b) is not an exception to (a) but an alternative; presenting it under 'exceptions' misstates the logic, and each is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e14", "e17", "e19"],
+          "proposedCorrection": "Split into (1) art. 65quater § 2 route with its list requirement and art. 65ter § 2, 1° extension, and (2) art. 65quinquies 3° 12-hour route with art. 65ter § 2, 2° extension; link both to the art. 4bis/4decies § 3 records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title says 'may act as coordinator' on sites under 500 m²; on architect-required sites the art. 65ter § 2 derogation covers only the realisation coordinator (design coordinator stays reserved by art. 4bis / 65ter § 1). Actor also drops 'one of the execution managements involved' (betrokken) in the site.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State 'design and realisation coordinator on sites without a legally required architect; realisation coordinator only on architect-required sites' and 'of an execution management involved in the site'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Subsection III duties apply to every coordinator, including a contractor-coordinator: continuous training (art. 65septies) and compulsory professional liability insurance for safety and health coordinators (Act of 9 May 2019, arts. 2, 3°, and 3; art. 65sexies repealed by that act). Not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation linking the 65septies and 2019 insurance-act records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092f955a5290a0809fe068b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d77d0624c7c5b29482aa6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8766fc70822f688ad426252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c89fb9740f93ddd442484ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a003d1ebe94f0849bed275ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe5b462100e76de2a78c8a2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0d7bb72320a1928f7dde419",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c00d35ecc1ad58212fc7ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3267ce4a98045fe3c5a6e1d2364dfa138a9503ba412c25e3054df8759a10ae3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 25 January 2001 on temporary or mobile construction sites binds contractors, execution managements and principals on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Conditions a) to d), the employer proof for c) and the list procedure are accurately rendered."
+    },
+    {
+      "propositionId": "lk-3d4f208d-5311-4db1-9b92-c062b30c9ee4",
+      "inputSha256": "8e667e5671021cbb5b4c3bc6acd1ffdb70ec6f427a75b2afc73b3db048e1ff3b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Arts. 4nonies and 14 are passive ('moet de verplichting bedoeld in artikel 4decies/15 worden nageleefd'); the duty-holder is the actor of art. 4decies (control management, else the execution management cascade, or an employer-principal under § 2bis) in section II, and the principal under art. 15 in section III. The record names 'principal and contractor' as actor of the appointment duty, which is wrong for section II with a control management and wrong for the contractor in section III. Principal and contractor are only the parties whose decision to call on extra contractors triggers it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Set actor per section: section II = the art. 4decies duty-holder; section III = principal (art. 15, or jointly with other principals). Describe principal/contractor only as the trigger.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Combines section II (arts. 4octies, 4nonies) and section III (arts. 13, 14) with different duty-holders, and two different consequences: (i) design-phase coordination stops and principal and contractor apply arts. 42-43 while one contractor does all works; (ii) a realisation coordinator must be appointed once unforeseen circumstances bring in more contractors. (i) is recorded as a 'condition' of (ii), which it is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into the single-contractor regime (arts. 4octies/13 → arts. 42-43) and the later-appointment trigger per section (art. 4nonies → 4decies; art. 14 → 15), with GRAPH edges to the appointment records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82e001d2f840f07d46047a4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f11a9dd4aa60c311d85790ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03673d47b0730b3e3aeafe67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2508d05341e3fad7107fc743",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda5297d4e5befc15e6e61c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69a981be0443adcdc99245c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-623820c552ae4b32b154f967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab875aa13c34c85a6763737",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8e667e5671021cbb5b4c3bc6acd1ffdb70ec6f427a75b2afc73b3db048e1ff3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 25 January 2001 on temporary or mobile construction sites binds contractors, execution managements and principals on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Text of arts. 4octies, 4nonies, 13, 14 correctly quoted; force-majeure exception correct."
+    },
+    {
+      "propositionId": "lk-4224cb67-7f34-433c-818a-c6641a561c62",
+      "inputSha256": "d91fd91b9f903d69c04f4a518d557ed5dc06f4132b7dd61de01bd16e81ec6f37",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex III part B section II items 7 (lifting appliances), 8 (vehicles and earth-moving/material-handling machines) and 9 (installations, machines, tools, pressure equipment) are separate, independently amendable requirements on different equipment. The record turns items 8 and 9 into 'conditions' of the lifting-appliance obligation, which misstates the Boolean structure; items 7.c, 8.a and 9.a 1°-2° are also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8", "e10"],
+          "proposedCorrection": "Split into one record per item (7, 8, 9) with their full sub-items, each with actor 'contractors (art. 50)'.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 50 makes annex III apply only 'voor zover er geen specifieke of strengere bepalingen zijn die zijn vastgesteld in uitvoering van de wet'; this subsidiarity is only in limitations. The archived Codex (book IV titles 2 and 4, e.g. art. IV.4-19 on lifting equipment controls) holds such specific rules and was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Record the art. 50 subsidiarity as a condition and read or link the Codex book IV lifting and mobile-equipment records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89f0d91d81cd087e70755f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f8baedc5746b885f4e8dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a11fc943d23557ba34bcecac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d91fd91b9f903d69c04f4a518d557ed5dc06f4132b7dd61de01bd16e81ec6f37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 25 January 2001 on temporary or mobile construction sites binds contractors, execution managements and principals on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Quoted items read correctly; outdoor workplaces section (part B section II)."
+    },
+    {
+      "propositionId": "lk-446a018b-a18f-4226-8710-36430a02d400",
+      "inputSha256": "ab2926aa74fde3adb2ee885f6a792a13cb1afc8dbb273623620bed8ce0378bef",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 50 applies annex III only to the extent no specific or stricter provisions adopted under the Welfare Act exist. For work at height and scaffolds such provisions are in the archived Codex: book IV title 5 (temporary work at height; scaffold rules arts. IV.5-7 to IV.5-15 with assembly plans, instruction notes, competent persons and scaffold training) and annex IX.1-2 (collective protection when the fall exceeds 2 m; top rail 1-1.2 m, intermediate rail 40-50 cm, toe board at least 15 cm). The record presents annex III items 1, 4-6 as the operative rule and leaves the Codex as 'not read', although it is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Make the art. 50 subsidiarity a condition, read Codex book IV title 5 and annex IX.1-2, and either link those records or state which concrete rule governs guardrails and scaffold inspection.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Bundles four independent items (1 platform stability, 4 falling objects, 5 falls from height, 6 scaffolds and ladders); scaffold design and mobile-scaffold securing are recorded as 'conditions' of the platform/fall duties, which misstates the logic. Title also drops 'wanneer dat technisch mogelijk is' from the falling-objects duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e10", "e11"],
+          "proposedCorrection": "Split per item and keep the 'where technically possible' qualifier in the title.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a00e75c1ec21c8c918c23483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6edb3788e87485e275df4164",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89f0d91d81cd087e70755f09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f8baedc5746b885f4e8dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a11fc943d23557ba34bcecac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ab2926aa74fde3adb2ee885f6a792a13cb1afc8dbb273623620bed8ce0378bef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 25 January 2001 on temporary or mobile construction sites binds contractors, execution managements and principals on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; harness fallback correctly limited to cases where collective means are excluded."
+    },
+    {
+      "propositionId": "lk-4610a32d-2f0a-4211-a6e2-bdf5c3cf092b",
+      "inputSha256": "1022143fdd4a12b843e3885e0a59d8f9ac63c4ac45c5b91479ab4c85bd05726f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The vertical-projection rule (levels where outer walls are wholly or partly absent, or where no level can be defined) is part of the definition but appears only in limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add it as a condition with a quote from p-4f77171c3a75f2a18bd8f873."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34cdaf24face9d2c58c859b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f77171c3a75f2a18bd8f873",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88ce35842f9d6692666c258e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d7c36e1fae7b94acc23d946",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1022143fdd4a12b843e3885e0a59d8f9ac63c4ac45c5b91479ab4c85bd05726f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines total area used to choose the coordination regime for Belgian construction sites, which a construction company meets as contractor or execution management.",
+        "blind": true
+      },
+      "notes": "Art. 3, 5° faithfully rendered, including openings, roof and earthwork exclusions and the renovation rule; in force since 27-01-2005."
+    },
+    {
+      "propositionId": "lk-46a4a315-9051-42af-8b87-25060bddebdc",
+      "inputSha256": "06928024535c2d7c61ed2b1909d346d9709d3ebcecaf4bd19c66a735c4f9444c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2 § 2, 3° excludes from the decree (except section VI) works done by one single contractor in an establishment where the principal employs workers. Art. 42 (section V) therefore does not apply in that case, and § 2, 3° / § 4 cover only an establishment of an employer other than such a principal. The record omits this exclusion, and its Flie note ('single-contractor jobs at a client's business premises') points at exactly the excluded case, where the Welfare Act rules on external contractors apply instead.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. 2 § 2, 3° exclusion (p-34cdaf24face9d2c58c859b6) as an exception and correct the Flie note.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Three distinct duty-holders and duties in one record: principal (§ 1 hand over the plan; § 2 professional/commercial structures), contractor (§ 3 information and cooperation) and the establishment employer (§ 4 cooperation). The contractor's and employer's duties are recorded as 'conditions' of the principal's duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e8"],
+          "proposedCorrection": "Split into principal (§§ 1-2), contractor (§ 3) and establishment-employer (§ 4) records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7ed52e1eba652d83769d8a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b27006bf5fe25ee48ff5b273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b45302ac7ae0b5313aa89e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29476fafd3f85bfec811bf57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f3653943dfd66a9d9aa70fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b469f829a0567f0f3901665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2bab809481e2feeaeecc42e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "06928024535c2d7c61ed2b1909d346d9709d3ebcecaf4bd19c66a735c4f9444c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 25 January 2001 on temporary or mobile construction sites binds contractors, execution managements and principals on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Text of arts. 41-42 accurately quoted."
+    },
+    {
+      "propositionId": "lk-5704440a-0572-4ec2-b9c0-4db1c1f05d19",
+      "inputSha256": "c44464708422f3a92e949df842c48b881f02c3845361fbca0975697b024ee807",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The contracting-authority derogation refers to art. 2 of the Act of 15 June 2006, which art. 190 of the Public Procurement Act of 17 June 2016 (archived) repealed (except art. 3, 12° and one subsection). The record cites the 2006 Act without noting that the definition it relies on is repealed; how the reference now reads is not settled in the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add a limitation: the referenced 2006 definition is repealed by the 2016 Act art. 190; reading it as the 2016 Act's 'aanbestedende overheid' is an interpretation, not verified.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 30, second paragraph, 3° (principal ensures the design coordinator can carry out the tasks of arts. 4sexies 5° and 11 4°) is omitted; bidders are listed as actors although the duty is the principal's.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add item 3° or a limitation; describe bidders as the object of the principal's duty."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38e66059a38d70cbfdddf3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b49285059cee186b00f7756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5e155fedd2591854bfb6a15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58fc689bfb0dffd26eb4cff0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c44464708422f3a92e949df842c48b881f02c3845361fbca0975697b024ee807",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 25 January 2001 on temporary or mobile construction sites binds contractors, execution managements and principals on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Uses the post-2013 version after the TOEKOMSTIG RECHT marker correctly; art. 29 exemption and 1 July 2013 transition accurate."
+    },
+    {
+      "propositionId": "lk-59450ee8-26dc-4206-aa33-65ea0f4e4d61",
+      "inputSha256": "1113dcb416ba05d122b6e9e5cfaca23a88970551b03324c9f19fc59ecb0b7f8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Reading '(more than 5,000 man-days OR price above EUR 2,500,000) AND at least three contractors simultaneously' matches the sentence structure ('hetzij ..., hetzij ..., en waar ...'); art. 37 names no duty-holder for setting up the structure (passive), while the principal organises it on request.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e324b82e324730c55502589",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3658e30d30a2859f039c6af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c14244cc5960dbbcc29af9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55122d9a2c2368899122d74b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c45fc1b526c642babae0fed1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2bab809481e2feeaeecc42e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7ed52e1eba652d83769d8a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2746455fe2d39b6670b710f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe690d4d0eedaf156ac250f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6cbc79bc1407d213b786a00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1113dcb416ba05d122b6e9e5cfaca23a88970551b03324c9f19fc59ecb0b7f8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 25 January 2001 on temporary or mobile construction sites binds contractors, execution managements and principals on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Thresholds, VAT basis, indexation base 107.30, chair and membership correctly stated; indexed current amount explicitly not computed."
+    },
+    {
+      "propositionId": "lk-5a609598-df6a-4af9-9eee-60cacd8569bf",
+      "inputSha256": "3d481caf92090b549dc7c21ed03bbd708c286f9a7c3172bdaf053bce3a160812",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8e8fd66aa88ff6879675d7fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2800787ef348e3616fa1e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec01fcd5b4b81d5e5afef075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4203834ee45e15cb545bc0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e324b82e324730c55502589",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6d49fe1bf5f9c3b0768ee3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2746455fe2d39b6670b710f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe690d4d0eedaf156ac250f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6cbc79bc1407d213b786a00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c102da4addf8965aeeecc3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8223994ab218d6a347a74ffe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82e001d2f840f07d46047a4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b47b8d2936ffbaf6b226cc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5276170001d49793ec39ac4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2508d05341e3fad7107fc743",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b469f829a0567f0f3901665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c382cb9ff13a4bfe59dbd07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb79ae6eddbc42fb278404ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2005-01-19 and royal-decree-2006-03-22 amending acts (not archived)",
+        "Justel consolidation of the royal decree of 25 January 2001 after 18 April 2023 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3d481caf92090b549dc7c21ed03bbd708c286f9a7c3172bdaf053bce3a160812",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 25 January 2001 on temporary or mobile construction sites binds contractors, execution managements and principals on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Arts. 34-36, 43 and annex I part C sections I and II accurately mapped; actors (design coordinator, principal for section V) supported; realisation coordinator completion noted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22.1,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

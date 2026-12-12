@@ -1,0 +1,582 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-13f472b53616d1023b547c77",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-13f4-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "50b3c3080d01dbefc08b21270785773dfc6a181e",
+  "startedAt": "2026-12-12T01:20:47Z",
+  "completedAt": "2026-12-12T01:23:05Z",
+  "assigned": [
+    "lk-6653bf57-a61a-4e45-91c0-883f34afbb0a",
+    "lk-67d20084-e77e-4590-9442-6ec67e07b591",
+    "lk-67d634e5-f02a-42ef-8f7d-f57c5966b581",
+    "lk-6d225808-837d-40a6-bcb3-be512f2cbf43",
+    "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493",
+    "lk-70a7d98c-7287-4477-8de0-e80f93daef2c",
+    "lk-76632ddd-f1aa-4d74-a006-89ef979b1bc3",
+    "lk-768bfc66-71fa-4dc0-99ca-a6b2b6c6bef8",
+    "lk-7722d802-ac76-4f47-8747-9f9c96c3783b",
+    "lk-7a0120b1-8f6e-4074-b47e-bd9829917a5f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6653bf57-a61a-4e45-91c0-883f34afbb0a",
+      "inputSha256": "c2134408ae0a9b630cdcaad6562caacff986601c654732ca8546ad3e6cd5046e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09b6008e51af2a9473e64f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82f621a833e856a9a8297de7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34102c4198b109f4e7ec12f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720d37d457b8b0831c968c54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c2134408ae0a9b630cdcaad6562caacff986601c654732ca8546ad3e6cd5046e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 5 (equipment for temporary work at height) applies to employers whose workers use rope access, which includes construction work at height.",
+        "blind": true
+      },
+      "notes": "Prohibition in IV.5-16 and both IV.5-17 derogations verified; the cumulative structure of IV.5-17 1 (access impossible or more dangerous AND place cannot be adapted) and the alternative 2 are correctly rendered. IV.5-18 conditions are referenced as a separate record."
+    },
+    {
+      "propositionId": "lk-67d20084-e77e-4590-9442-6ec67e07b591",
+      "inputSha256": "cfd4012057cac52571ec1ac5234796691357ca52884d4c3788b15d4c0cf21933",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-720d37d457b8b0831c968c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b108a010cc7267351f2e023",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c33ed672907d4facd451a5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cfd4012057cac52571ec1ac5234796691357ca52884d4c3788b15d4c0cf21933",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer whose workers use rope access techniques under Book IV title 5, including construction work at height.",
+        "blind": true
+      },
+      "notes": "All three IV.5-19 cases and their accompanying requirements (evacuation line unless more dangerous; protection by another worker; equivalent protection and competent-person supervision, with the IV.5-17 1 risk analysis trigger for pruning) are rendered correctly."
+    },
+    {
+      "propositionId": "lk-67d634e5-f02a-42ef-8f7d-f57c5966b581",
+      "inputSha256": "83d1ac8a54b6cedc29c691b27ad42bd0f120a1c9f93caaca1a746bbc5eb95ef5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. III.1-34 sits in Book III title 1 (workplaces), whose scope article III.1-1 limits it to workplaces in buildings of the undertaking or establishment and their grounds and expressly excludes temporary or mobile construction sites (III.1-1, second paragraph, 2), transport means outside the undertaking, extractive industries, fishing vessels and agricultural fields. The record cites neither the scope nor the exclusion; the title reads as a general duty for work rooms and only a product note says 'none for sites'. For a construction company this exclusion is the decisive applicability fact.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. III.1-1 as evidence (scope: workplaces in buildings and on grounds of the undertaking; not applicable to temporary or mobile construction sites and the other listed exclusions), state it in the title and actor (offices, depots and workshops, not temporary or mobile sites), and add the exclusion as a scope limitation or exception.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The last sentence of III.1-34 para. 3 lets the employer take account of the difference when measurements show an outdoor CO2 concentration above 400 ppm; the record only states the 400 ppm assumption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that a measured outdoor concentration above 400 ppm may be taken into account by the difference between 400 ppm and the actual outdoor concentration."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record bundles the risk-analysis duty (para. 2), the CO2/ventilation targets (para. 3) and the action-plan duty for existing rooms (para. 4, second paragraph, drawn up in consultation with the prevention adviser and the Committee). Acceptable as one threshold record if kept, but the action-plan consultation requirement is omitted from the timing claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e11"],
+          "proposedCorrection": "Either split the action-plan duty into its own record or add that the plan is drawn up in consultation with the competent prevention adviser and the Committee."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ffee8220e9d3baeaec9a101",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be909e52383b16784785c640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c16c1db26355247edb2865b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83d1ac8a54b6cedc29c691b27ad42bd0f120a1c9f93caaca1a746bbc5eb95ef5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company's offices, depots and workshops; temporary or mobile construction sites are excluded by art. III.1-1.",
+        "blind": true
+      },
+      "notes": "Values, exception conditions (cumulative 1 and 2) and the 1 January 2020 building-application rule verified; scope exclusion missing."
+    },
+    {
+      "propositionId": "lk-6d225808-837d-40a6-bcb3-be512f2cbf43",
+      "inputSha256": "4079e53f8eb4e923b6d784d0fdfcb800f227d1bbdc2e804f6be942e121a1bd1e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines distinct actors, triggers and independently amendable consequences: the binding biological limit value and its 2029 step, the transitional surveillance and permission regime for workers above the limit value from exposure before 9 April 2026, the three health-surveillance triggers, the employer's duty to take measures for female workers of childbearing age above the 4.5 guidance value, and the occupational physician's power to increase surveillance frequency and duty to inform the worker and ask her consent to pass the information to her treating physician (the consent request is omitted).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e8", "e10", "e14", "e15"],
+          "proposedCorrection": "Split into at least: (a) limit value 30/15 with dates and the transitional surveillance/permission regime; (b) health-surveillance triggers; (c) employer measures for female workers of childbearing age above the 4.5 guidance value; (d) occupational-physician actions (may propose more frequent surveillance; informs the worker and asks consent to inform her treating physician). Keep successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The annex has effect through art. VI.1-37, third paragraph: where a binding biological limit value is set in annex VI.1-2, health surveillance is mandatory for work with that agent according to the annex procedures, and workers are informed of this before being assigned the task (fourth paragraph). The record does not cite or link this operative article.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. VI.1-37 (third and fourth paragraphs) or link the record that models it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7163b0b86fb5754f16358435",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4079e53f8eb4e923b6d784d0fdfcb800f227d1bbdc2e804f6be942e121a1bd1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers whose workers are exposed to lead and its inorganic compounds, such as construction workers removing old lead paint.",
+        "blind": true
+      },
+      "notes": "Values, dates, triggers and the female-worker footnote verified against annex VI.1-2 point 1 as inserted by the royal decree of 25 May 2026 (in force 13 June 2026 per the Justel note)."
+    },
+    {
+      "propositionId": "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493",
+      "inputSha256": "30f4a329158d7ae6c9ff5872e18c331bf9e0dae9d0d573204d3c9cb2732506dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. III.5-3 (in the bundle as context) also excludes from title 5 short-term storage linked to transport by road, rail, inland or sea waterways or air, including loading, unloading and transfer in ports, quays and rail yards, while stores in those places regularly used for such short-term storage remain covered. The record lists the art. III.5-1 exclusions only. Art. III.5-5 (ministerial derogations from the technical rules) is also unmentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. III.5-3 exclusion and its counter-exception as an exception with evidence, and mention the art. III.5-5 ministerial derogation power in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The safety-cabinet definition (III.5-2 11) and the duty that the expert's knowledge and experience be demonstrable to the inspector at all times (III.5-4) are neither quantities nor part of the scope threshold; III.5-4 is a separate duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Move the III.5-4 expert-demonstration duty into its own record (or limitations) and drop the safety-cabinet definition from quantities."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "30f4a329158d7ae6c9ff5872e18c331bf9e0dae9d0d573204d3c9cb2732506dc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that stores fuel, paints or solvents above the thresholds; title 5 has its own scope and does not inherit the III.1-1 site exclusion.",
+        "blind": true
+      },
+      "notes": "Thresholds, definitions and the III.5-1 exclusions verified; III.5-3 transport-related exclusion omitted."
+    },
+    {
+      "propositionId": "lk-70a7d98c-7287-4477-8de0-e80f93daef2c",
+      "inputSha256": "7d19fa57567a0e042cefaa899f08a612647934ad5c71cfa6862c44beb9fad36a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title says 'Every electrical installation', but art. III.2-12 covers installations referred to in art. III.2-6, and title 2 applies only to installations at a nominal frequency not above 10,000 Hz located in the buildings or on the grounds of the employer's undertaking or establishment (art. III.2-1); art. III.2-8 excludes installations outside the AREI scope from III.2-6 and III.2-7. III.2-8 is noted as 'read and not modelled' and III.2-1 is not cited, so title and actor suggest broader scope than the operative text, which matters for temporary site installations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Cite art. III.2-1 and III.2-8, restrict the title and actor to installations of the title's scope (up to 10 kHz, in the employer's buildings or grounds, within AREI scope), and add the III.2-8 exclusion.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The conformity inspection of AREI installations (III.2-12) and the historical first inspection of old installations by an approved body (III.2-13, deadline 1 January 2014) have different triggers and actors (approved body) and are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Split the III.2-13 first inspection into its own (historical) record, or explicitly justify the non-split."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The qualifier 'that do not fall within the AREI scope (section 7.103.1 of book 1)' applies to battery banks, not to the whole list; the record attaches it to all extra-low-voltage sources including photovoltaic cells.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Rephrase: extra-low-voltage DC installations fed exclusively by batteries, accumulators or accumulator batteries outside the scope of AREI section 7.103.1 of book 1, photovoltaic cells or similar sources."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3261f0351b344070955596e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d2bf604e46d0a5183fed5d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d849a11ae1c3ab77dd8f23f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-606a5c027b63dc99a9e7fc7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6535816b464c891e6ca3f2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5396b2eb7edf86e8e07e5f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb93acbb30197f540d3f5ed9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["AREI (Book 1, 2 and 3), not archived or not read"],
+      "attestation": {
+        "propositionSha256": "7d19fa57567a0e042cefaa899f08a612647934ad5c71cfa6862c44beb9fad36a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to electrical installations in a construction company's buildings or grounds (depot, offices); application to installations on clients' temporary sites depends on art. III.2-1 and was not established.",
+        "blind": true
+      },
+      "notes": "Quotes verified against III.2-12 and III.2-13 as amended by the royal decree of 12 May 2024."
+    },
+    {
+      "propositionId": "lk-76632ddd-f1aa-4d74-a006-89ef979b1bc3",
+      "inputSha256": "74c6b1f940e45b815fe14bc989e52e4cfa8620f3a256b0c1bc6a453981b5674a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09b0d6b1ec35ea51d1ebcb82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b84d02040f40b16653c25047",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06fad1d9b98f1f8943e2126a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "74c6b1f940e45b815fe14bc989e52e4cfa8620f3a256b0c1bc6a453981b5674a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is an employer client of an external service and is invoiced under art. II.3-19.",
+        "blind": true
+      },
+      "notes": "Rates, weighting reference and the group/adviser conditions verified. The record correctly bounds the unresolved question whether art. II.3-20's last paragraph ('the amounts in this section') indexes these rates; the chapter has no section heading in the archived text."
+    },
+    {
+      "propositionId": "lk-768bfc66-71fa-4dc0-99ca-a6b2b6c6bef8",
+      "inputSha256": "a0821a569557a8dc37c0465be881de9dce80f0c3c9549a211d4d5131dbcada59",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8704336d2f9d51d15d0b2191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-836a02cbd6f57e985bee5f73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb82c00554ee8dcece5bfe62",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0821a569557a8dc37c0465be881de9dce80f0c3c9549a211d4d5131dbcada59",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VIII applies to every employer, including construction companies with site workstations.",
+        "blind": true
+      },
+      "notes": "All three paragraphs of VIII.1-1 verified; the yearly review reading is confirmed from the source text. VIII.1-2 (participation) is a neighbouring separate duty."
+    },
+    {
+      "propositionId": "lk-7722d802-ac76-4f47-8747-9f9c96c3783b",
+      "inputSha256": "b8ad801a1fc711e04201d2cba25092473d4561d736b66dfb4ef497dec67cd138",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles five articles with distinct triggers and independently amendable consequences: prevention principles in priority order (III.4-3, also to be reviewed regularly and at every significant change, which is omitted), specific risk assessment (III.4-4), the explosion protection document and its revision (III.4-8), and equipment requirements by date of first use (III.4-9). The title also mentions zoning, which is a separate duty in III.4-7 not modelled here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5", "e7", "e19"],
+          "proposedCorrection": "Split into records for III.4-3 (prevention principles and periodic review), III.4-4 (assessment), III.4-8 (document content and revision) and III.4-9 (equipment by first-use date), each keeping the III.4-1 scope and exclusions; keep successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The gas-appliance exclusion (III.4-1 second paragraph, 2) is partial: it applies 'in the sense that these gas appliances themselves are not regarded as emission sources that can cause an explosive atmosphere'. The record presents it as a full exclusion of the use of gas appliances.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "State that gas appliances under Regulation (EU) 2016/426 are not themselves treated as emission sources; the title otherwise still applies to the space."
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. III.4-6 (second paragraph) requires the employer in whose establishment outside contractors or self-employed persons work to coordinate all well-being measures and to set out the coordination in the explosion protection document. This is directly relevant to a construction company working in a client's ATEX-zoned establishment and should be its own record or link, not only a limitation note.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Create or link a record for art. III.4-6 and III.4-7 (zoning, annex III.4-2, warning signs)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1513416ac67fd75a552969d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1780d60f0382527f7596145c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a906192fe85f20570cf55dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82558a313fdcd3c8f2d7f842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e6df5ff433770b8a199c054",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd0b91e1c5d26bdff8213c32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c68760b66ad2c10ea471714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c24c56c3800f07a207856e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 annexes III.4-1, III.4-2 and III.4-3 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b8ad801a1fc711e04201d2cba25092473d4561d736b66dfb4ef497dec67cd138",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 applies to any space where workers may be at risk from explosive atmospheres, which can include construction work in such spaces or in client establishments.",
+        "blind": true
+      },
+      "notes": "Scope and exclusions of III.4-1 and the cited duties verified; annexes III.4-1 to III.4-3 not read."
+    },
+    {
+      "propositionId": "lk-7a0120b1-8f6e-4074-b47e-bd9829917a5f",
+      "inputSha256": "35fec99ceece8933de025d74edc554fd5b352738183dea5e55710b1994ce57b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8372b4b9eb050fa6bb51b580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a44f9cb39ba3f3d55a8b160",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3429d5ed8a39f951ee8ef82f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "35fec99ceece8933de025d74edc554fd5b352738183dea5e55710b1994ce57b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book V title 1 applies to every employer, including construction companies whose workers work outdoors in heat or cold.",
+        "blind": true
+      },
+      "notes": "All cold and heat action values verified; the record correctly treats them as action values that trigger the V.1-4 programme rather than a work ban. Workload classes are defined in watts in V.1-1 para. 1, 5."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27.9,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

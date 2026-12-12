@@ -1,0 +1,699 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca343eeac825b97c7d014882",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-ca34-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:06:56Z",
+  "completedAt": "2026-12-11T22:09:50Z",
+  "assigned": [
+    "lk-046879cd-4649-437c-b18c-0a3219cfb649",
+    "lk-0d8c6b51-09f7-482a-a25d-91b728be43f0",
+    "lk-0fe7b2c4-a28c-41d9-9184-c88e037142fa",
+    "lk-13f83b20-7a98-4a63-a650-fdba87fe650d",
+    "lk-2a786cd3-fc85-4fc7-a773-cc95eb27b2f6",
+    "lk-2f529a8b-1c7d-4c65-90a1-4c6bf85fe1a2",
+    "lk-5ed8cda8-5d99-47b7-b533-594df109662d",
+    "lk-7b6e2a41-9cf8-46b7-bc51-c144bf3d02d3",
+    "lk-8c925c0e-e6f3-475b-907d-ec08b4335c91",
+    "lk-8d0b4bfe-0349-4c8c-82c6-1a527aef95c1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-046879cd-4649-437c-b18c-0a3219cfb649",
+      "inputSha256": "2769a247a4e50b25515d82023169513c43b0b47390d65b7cff481d3456db44c4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "The § 1/1 cleanability study is a separate obligation with its own trigger (exceeding the binding heavy-metal total or leaching value) and consequences; it is not a composition criterion of § 1. Placing it among the conditions of a threshold record is misleading, and it omits the operative consequences in the same paragraph: a cleanable material must first be cleaned to obtain raw-material status and the uncleaned material may not be processed into a shaped building material; a non-cleanable material may only be processed by a specific recipe into unshaped building material of at least 6.0 N/mm2 or into shaped building material, still meeting the § 1, 3° leaching values; the study, second opinion, cleaning contract and recipe are added to the application for a raw-material declaration; cleanable means meeting the binding values with at least 60% of input mass recovered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Remove the § 1/1 condition from this record and create a separate SPLIT successor for § 1/1 (trigger: binding heavy-metal total or leaching value exceeded; actor: producer applying for a raw-material declaration; consequences: cleanability study with independent second opinion, 60% mass criterion, cleaning first if cleanable, recipe route to unshaped >= 6.0 N/mm2 or shaped building material if not, documents added to the application; exemption for metallurgy slags and (physico-chemically treated) recycled aggregates).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 2.3.2.1 sets composition criteria for a material to count as a raw material for use as building material; it addresses the producer seeking that status. The added 'indirectly a contractor using recycled building material' is not supported by e1; the contractor's conditions of use sit in other provisions not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the actor to the producer of the intended raw material; mention the contractor only in the Flie-relevance limitation.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the floating-contaminant limit as 5.0 cm3/kg as fact, while the archived text reads 'cm®/kg' and the limitation says cm3/kg is only the probable reading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Mark the unit in the title and quantities as the probable reading of an extraction artefact (cm3/kg, unverified against the Official Gazette).",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f267f988f1bab9d4fc88e74f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73413d8898837e054602045c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3e93b9f9c477fbc54db8730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-528e52c232ea0807b93a792e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VLAREMA annexes 2.2, 2.3.2.A and 2.3.2.B and VLAREBO annexes V and VI (limit values not archived/read)"
+      ],
+      "attestation": {
+        "propositionSha256": "2769a247a4e50b25515d82023169513c43b0b47390d65b7cff481d3456db44c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish waste-materials rules on recycled building materials concern producers of recycled aggregates and contractors handling them in the Flemish Region; the 2024-06-29 version is open-ended in the archive and the 5 June 2026 amending decree does not touch art. 2.3.2.1.",
+        "blind": true
+      },
+      "notes": "§ 1 points 1°-3°, 5°-7° and § 2 read correctly against the 2024-06-29 version; no later amendment found in the archived 2026 amending decree. Split § 1/1 out."
+    },
+    {
+      "propositionId": "lk-0d8c6b51-09f7-482a-a25d-91b728be43f0",
+      "inputSha256": "f397528a40bc3ec974258bf69d4e83092317695026583767f20c1a883c0baad6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. VI.4-21 does not authorise; it lists the conditions an undertaking must meet to carry out simple-handling work (and to be listed under VI.4-23). Under VI.4-20, second paragraph, employers doing simple handling only in their own undertaking must also meet the section 2 conditions, so 8° applies to them too. Non-compliance leads to removal from the list (VI.4-24, 1°), so this is a condition rather than a free-standing prohibition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21", "e9"],
+          "proposedCorrection": "Actor: 'Undertaking carrying out asbestos demolition or removal by the simple-handling technique under VI.4-20 (listed undertaking or own-undertaking employer)'; note that 8° is a condition whose breach can lead to removal from the list.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated Codex on well-being at work, Book VI titles 3 and 4 (current consolidated version after the 19 December 2025 decree) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f397528a40bc3ec974258bf69d4e83092317695026583767f20c1a883c0baad6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rules on asbestos removal apply to Belgian construction undertakings that carry out asbestos demolition or removal; the decree entered into force on 22 December 2025 with no transitional delay found for this point.",
+        "blind": true
+      },
+      "notes": "Quote and in-force date verified; Art. 64, no transitional provision for VI.4-21 in arts. 59-63."
+    },
+    {
+      "propositionId": "lk-0fe7b2c4-a28c-41d9-9184-c88e037142fa",
+      "inputSha256": "e952a5d92ebff4125d61399b86d936539607f9e7e60e60541858b8906f31da99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "The tension between VI.4-4, 11° (all subcontractors of a recognised undertaking must be recognised) and VI.4-21, 9° (subcontractors of a listed or recognised undertaking must be listed or recognised) is real and correctly left unresolved; it would belong in the open-question register only if it changes Flie behaviour.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e24"],
+          "proposedCorrection": "",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated Codex on well-being at work, Book VI titles 3 and 4 (current consolidated version after the 19 December 2025 decree) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e952a5d92ebff4125d61399b86d936539607f9e7e60e60541858b8906f31da99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rules on asbestos removal apply to Belgian construction undertakings that carry out asbestos demolition or removal; the decree entered into force on 22 December 2025 with no transitional delay found for this point.",
+        "blind": true
+      },
+      "notes": "VI.4-4, 11° inserted by Art. 43, 5°; quotes verified."
+    },
+    {
+      "propositionId": "lk-13f83b20-7a98-4a63-a650-fdba87fe650d",
+      "inputSha256": "20a070f287d9fc2f1d79dbd105ab9f9f1fb54718ad09f989eb43fa4ef4f3d1e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated Codex on well-being at work, Book VI titles 3 and 4 (current consolidated version after the 19 December 2025 decree) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "20a070f287d9fc2f1d79dbd105ab9f9f1fb54718ad09f989eb43fa4ef4f3d1e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rules on asbestos removal apply to Belgian construction undertakings that carry out asbestos demolition or removal; the decree entered into force on 22 December 2025 with no transitional delay found for this point.",
+        "blind": true
+      },
+      "notes": "VI.4-4, 9° stated accurately; trigger (several recognised undertakings on one site) is in the actor."
+    },
+    {
+      "propositionId": "lk-2a786cd3-fc85-4fc7-a773-cc95eb27b2f6",
+      "inputSha256": "159231be0d3343aa07e98888d9976b27056a7f1cb200bb6fb16a90fa1d368661",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "VI.4-4, 8° says the applicant 'inzetten' (deploys) at least three persons as meant in 7°, one trained to the site-manager level of VI.3-68, § 1; 'has' is weaker than 'deploys' and the number is not in quantities. The text does not say whether three must be deployed per worksite; leave that open rather than imply headcount only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Action: 'Deploys at least three persons who completed the basic training and annual refreshers (VI.3-67 to VI.3-72), at least one trained as site manager (VI.3-68, § 1)'; add quantity 'at least 3 persons'; note that per-site application is not stated.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated Codex on well-being at work, Book VI titles 3 and 4 (current consolidated version after the 19 December 2025 decree) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "159231be0d3343aa07e98888d9976b27056a7f1cb200bb6fb16a90fa1d368661",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rules on asbestos removal apply to Belgian construction undertakings that carry out asbestos demolition or removal; the decree entered into force on 22 December 2025 with no transitional delay found for this point.",
+        "blind": true
+      },
+      "notes": "VI.4-4, 8° inserted by Art. 43, 5°."
+    },
+    {
+      "propositionId": "lk-2f529a8b-1c7d-4c65-90a1-4c6bf85fe1a2",
+      "inputSha256": "bcdb6ddfc3d96806a98abcc70e76459bb3d86645bb7d73647904933caf18c2da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "VI.4-4, 4° only presumes durable cooperation; the presumption covers an employment contract of indefinite duration, a status unilaterally governed by public authority, and partners named in the application. Citing only the indefinite contract (e2) may suggest it is the sole qualifying form.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition listing all three presumption grounds and stating that they are a presumption, not an exhaustive requirement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated Codex on well-being at work, Book VI titles 3 and 4 (current consolidated version after the 19 December 2025 decree) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "bcdb6ddfc3d96806a98abcc70e76459bb3d86645bb7d73647904933caf18c2da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rules on asbestos removal apply to Belgian construction undertakings that carry out asbestos demolition or removal; the decree entered into force on 22 December 2025 with no transitional delay found for this point.",
+        "blind": true
+      },
+      "notes": "4° and 7° read together (7° refers to the persons of 4°), so combining them is justified."
+    },
+    {
+      "propositionId": "lk-5ed8cda8-5d99-47b7-b533-594df109662d",
+      "inputSha256": "93a4bc1e9e344a0c6c4122e052601e3a61434cd7cfe857ec80b5dbe4d43db54b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "The record bundles several independently amendable rules with different actors: (a) art. 49bis contribution owed by the employer; (b) the RD 23 December 2008 art. 2 selection test and yearly cap; (c) the art. 4/1 RD objection right; (d) the surcharge; and (e) art. 49ter, which changes the insurance contract term and limits the insurer's right to refuse renewal or terminate (actor: insurer; amended separately in 2018, 2019 and 2024). Its ~120-word title is not self-contained. Art. 49ter is also incomplete here: it omits the insurer's right to terminate or propose a premium revision at least three months before the end of the third year and the takeover by a new insurer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12", "e18", "e27", "e28"],
+          "proposedCorrection": "Keep this record for the art. 49bis contribution with the RD art. 2 test and amounts; split art. 49ter (contract extension, insurer's limits and rights, takeover, non-application where a prevention institute is appointed) and the art. 4/1 objection right (grounds, admissibility proofs, suspension, decision within three months) into SPLIT successors.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "RD art. 2 reads 'in de loop van deze beide kalenderjaren minstens 2 arbeidsongevallen'; the record states 'at least 2 in each of those years' as settled. The Dutch could also be read as at least 2 across both years; the French text was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e23"],
+          "proposedCorrection": "State the wording and mark the per-year reading as unverified against the French text.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "RD art. 1, 7° (in force 16 March 2024) counts accidents of persons working for the undertaking under an employment contract, through a temporary employment agency, or in paid-work training; temp-agency accidents counting toward the user undertaking matters for construction firms and is omitted. Frequency (accidents x 4) and severity (lost calendar days capped at 120 per accident; 120 for a fatal one) definitions are also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e30", "e24"],
+          "proposedCorrection": "Add the persons covered by art. 1, 7° and the art. 2 frequency and severity definitions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c87e294c8664ceff8cd2f5ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e3a03a2cce2cae62d70cb4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8130f520262c9c5c9d25bf14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b22da85c8c694a815bd608",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8963b9309a9d6d5923eed8f0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ac96cfce11ad9dedc2d639d7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5cc193505e32fac60374e7db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04840b2de67302517da556f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59ce7e1e2dbb82c4bdd25920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55ca840ab0cb059c5067370",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135cae1c22c2db7cb82d0f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-023c0d8484e8404dd0739f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d46555399fe0aae74212d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a68b08db3e2bd92d097e8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of RD 23 December 2008 art. 2",
+        "Ministerial decrees changing the yearly number of selected undertakings",
+        "Current indexed contribution amounts"
+      ],
+      "attestation": {
+        "propositionSha256": "93a4bc1e9e344a0c6c4122e052601e3a61434cd7cfe857ec80b5dbe4d43db54b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer is insured under the Accidents at Work Act and can be selected as an aggravated risk.",
+        "blind": true
+      },
+      "notes": "Amounts, thresholds, dates and objection grounds match the passages; main defect is bundling, mainly art. 49ter."
+    },
+    {
+      "propositionId": "lk-7b6e2a41-9cf8-46b7-bc51-c144bf3d02d3",
+      "inputSha256": "1d716bc8a2abd93cafda098db0f4f724e1f1c7bb70a3311fe4e5f3f1fd05fe5c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "VI.4-21, 7° covers all undertakings meant in VI.4-20 (recognised, listed and own-undertaking employers) on the same site, not only a 'simple-handling site'; it is a condition for performing simple handling, unlike VI.4-4, 9° it does not require a separate site manager.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e21"],
+          "proposedCorrection": "Title: 'Asbestos art. VI.4-21, 7°: condition for simple handling - when several VI.4-20 undertakings work on one site, each one's zones and tasks are clearly delimited'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated Codex on well-being at work, Book VI titles 3 and 4 (current consolidated version after the 19 December 2025 decree) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1d716bc8a2abd93cafda098db0f4f724e1f1c7bb70a3311fe4e5f3f1fd05fe5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rules on asbestos removal apply to Belgian construction undertakings that carry out asbestos demolition or removal; the decree entered into force on 22 December 2025 with no transitional delay found for this point.",
+        "blind": true
+      },
+      "notes": "Quote verified."
+    },
+    {
+      "propositionId": "lk-8c925c0e-e6f3-475b-907d-ec08b4335c91",
+      "inputSha256": "5fa716015d99e132baa47530eb096c795c522253f58295e40fa94fb3a8d2ab79",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated Codex on well-being at work, Book VI titles 3 and 4 (current consolidated version after the 19 December 2025 decree) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "5fa716015d99e132baa47530eb096c795c522253f58295e40fa94fb3a8d2ab79",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rules on asbestos removal apply to Belgian construction undertakings that carry out asbestos demolition or removal; the decree entered into force on 22 December 2025 with no transitional delay found for this point.",
+        "blind": true
+      },
+      "notes": "VI.4-4, 10° stated accurately; it is a recognition condition."
+    },
+    {
+      "propositionId": "lk-8d0b4bfe-0349-4c8c-82c6-1a527aef95c1",
+      "inputSha256": "475d0bfc1f70c7015abdab665e80d71c02d955889b18c0c6b275e36411918a58",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record does not say what arts. VI.3-27 and VI.3-28 require (notification of works to the general directorate TWW and, under VI.3-28, prior consultation of the Committee and workers and passing the notification to the employer of the undertaking where the works take place), so it is not self-contained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Add a dependency link to the propositions on VI.3-27/VI.3-28 or a short description of their content with a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated Codex on well-being at work, Book VI titles 3 and 4 (current consolidated version after the 19 December 2025 decree) - not archived",
+        "Arts. VI.3-27 and VI.3-28 of the Codex (content only partly visible in the amending decree)"
+      ],
+      "attestation": {
+        "propositionSha256": "475d0bfc1f70c7015abdab665e80d71c02d955889b18c0c6b275e36411918a58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Codex rules on asbestos removal apply to Belgian construction undertakings that carry out asbestos demolition or removal; the decree entered into force on 22 December 2025 with no transitional delay found for this point.",
+        "blind": true
+      },
+      "notes": "VI.4-4, 12° quoted accurately."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

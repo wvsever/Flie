@@ -1,0 +1,732 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-37c355db40375956c3fb0917",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-37c3-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "99ee09ae0401161d1e2499d0d0bda59a12e11733",
+  "startedAt": "2026-12-10T23:28:53Z",
+  "completedAt": "2026-12-10T23:32:03Z",
+  "assigned": [
+    "lk-02af8195-9926-48d0-acc2-2a3368cb80ba",
+    "lk-0b74a1da-3ade-4dc6-914c-f42eb924b493",
+    "lk-1201a773-339e-4076-a8e2-0f70cb3f609b",
+    "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+    "lk-1cb57e61-3553-4a69-8fea-31acb32f27f5",
+    "lk-348de22f-1c68-4f54-96cc-fb21a2683481",
+    "lk-3ce21f96-4268-4863-bf55-ce09c433204a",
+    "lk-5f109a0e-b9df-433c-87d3-543fa10963b3",
+    "lk-8cb77b51-f524-4cae-8b51-8edd0d334942",
+    "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02af8195-9926-48d0-acc2-2a3368cb80ba",
+      "inputSha256": "d226748296b073292a0cf552b922f917d85ed406bd34804c01c9f9a1eb873bf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action reads 'Teams work on location when they perform the works on a site (werf) of a customer'. FAQ 12 gives the customer site only as an example of on-location work, and its example 4 (a municipal green service working at the municipality's own cemeteries, school and museum) is on location although no customer is involved. Read as a definition, the action is narrower than the circular; the condition partly repairs this. Evidence e5 quotes only the departure from the depot, not the circular's conclusion that the teams work on location.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Rephrase the action as: 'Works carried out by a team on a site (werf), for example at a customer of the employer, are on location; works at the employer's head office or an establishment unit by a team that usually works there are not.' Add the quote 'In dit voorbeeld verrichten de ploegen werken in onroerende staat op locatie.' (p-47ba75e2fcb0b5b5a7c9aba1, example 4) to e5.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58148b924d12bd322ea905a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3283763616e650de594f425d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d226748296b073292a0cf552b922f917d85ed406bd34804c01c9f9a1eb873bf8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers using the art. 275/5, § 5 WIB 92 team-work withholding exemption must decide which works are 'on location'; the provision is in the archived consolidated texts for income 2026 and 2027.",
+        "blind": true
+      },
+      "notes": "Faithful to FAQ 12 of circular 2020/C/38 and FAQ 3 of 2018/C/73; guidance status is clearly stated. One minor wording point on the positive test."
+    },
+    {
+      "propositionId": "lk-0b74a1da-3ade-4dc6-914c-f42eb924b493",
+      "inputSha256": "11678adedf6a06987023dbe38c8c07379b41b56d06026fbbeb5d4fde87d3367b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations compare the threshold and base with RD no. 38 art. 15/1 but do not mention the other debts that art. 15/1, § 1, 5° excludes (debts whose payment term has not expired when RSVZ checks; debts under a correctly observed payment plan; debts of a debtor who already has both an art. 30bis/30ter and an art. 55 Recovery Code debt), nor the entry into force of art. 15/1 (1 July 2024, Justel note to art. 15/1). A reader relying on the report's single 'debts above EUR 2,500' condition would miss them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e9"],
+          "proposedCorrection": "Add one limitation line: 'RD no. 38 art. 15/1, § 1, 5° (p-598ed73ca5f65638c93131da) also excludes debts not yet due when RSVZ checks, debts under a correctly observed payment plan and debts of a debtor already having both an art. 30bis/30ter and an art. 55 Recovery Code debt; art. 15/1 was inserted by the Act of 22 December 2023 art. 65, in force 1 July 2024 (Justel note).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20f2da8c0898cedacc334a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5120472ffe190183744f2aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00e8c29a2fda19eec1736da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3883239461c3b1c952b8288",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63b169359d11cbfbcdf0eac7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "11678adedf6a06987023dbe38c8c07379b41b56d06026fbbeb5d4fde87d3367b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RD no. 38 art. 15/1 (inserted by the Programme Act of 22 December 2023 art. 65, in force 1 July 2024 per the Justel note) applies to principals of art. 30bis, § 1, 1°, a) works, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Accurately records the committee report; title marks it as preparatory work and the limitations record the 15% excl. VAT base and the EUR 558.55 indexed threshold of the enacted text."
+    },
+    {
+      "propositionId": "lk-1201a773-339e-4076-a8e2-0f70cb3f609b",
+      "inputSha256": "3277c28276fe2b544921a41b232978ad3690b28bbaadf4ee79224ad33b9592b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 2026-12-09 line on the Act of 28 March 2022 still says 'The archive does not show whether the \"wet van 2 mei 2019\" named there is the law of 28.04.2019 cited above or another act; neither 2019 act is archived.' Two later lines say both 2019 acts are archived and settle that the 'wet van 2 mei 2019' is a different act (various-tax-provisions-act-2019-05-02). The proposition now contradicts itself.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Delete the last two sentences of that line, or replace them with a pointer to the later line that settles the point.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action states the first objective (to generalise the existing shift and night work measure), but no evidence quote covers it; e2 quotes only the second objective.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an evidence quote from p-3328ed2c68172130ffe9ffe3: 'de eerste doelstelling is om de bestaande steunmaatregel ‘vrijstelling van doorstorting van de bedrijfsvoorheffing voor ploegen- en nachtarbeid’ een meer algemeen karakter te geven'.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5567f74b938d8a9936125d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a24e774e30c38694d6ac4cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3328ed2c68172130ffe9ffe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Antwerp Court of Appeal judgments of 6 May 2025 (2023/AR/1570, 1572, 1573), not archived; already recorded as limited."
+      ],
+      "attestation": {
+        "propositionSha256": "3277c28276fe2b544921a41b232978ad3690b28bbaadf4ee79224ad33b9592b7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference proposition for the art. 275/5, § 5 WIB 92 exemption for team works in immovable property, which targets construction employers.",
+        "blind": true
+      },
+      "notes": "Reference statement faithful to both circulars. One stale limitation line contradicts later cross-checks; the first objective is not quoted."
+    },
+    {
+      "propositionId": "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+      "inputSha256": "16ffc72693fec80ca4bf287af0d56fea056094d5b837ab3a832cc3cfb8e201e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The action states the unconditional assimilation of agencies, which held only under the first form of § 5 (remuneration paid or granted from 1 January 2018). From 1 April 2022 (Act of 28 March 2022 art. 10, 8° and art. 11) assimilation requires proof that all conditions are met, and from 1 October 2022 also the user undertaking's agreement. The action labels this as the first form, but the timing array is empty, so a structured reader gets no validity window.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add timing: 'Unconditional form as described: remuneration paid or granted from 1 January 2018 to 31 March 2022 (Act of 26 March 2018 art. 75; Act of 28 March 2022 art. 11). From 1 April 2022 proof of all conditions is required, and from 1 October 2022 also the user undertaking's agreement (Act of 28 March 2022 art. 10, 8°).'",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb683b4f81c4023ebf6ee731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16ffc72693fec80ca4bf287af0d56fea056094d5b837ab3a832cc3cfb8e201e7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction user undertakings with agency workers in their teams are affected by how agencies may claim the art. 275/5, § 5 exemption.",
+        "blind": true
+      },
+      "notes": "Action is expressly limited to the first form of § 5 as the circulars state it; the 2022 proof and user-agreement conditions (checked in labour-charges-reduction-act-2022-03-28 art. 10, 8°) and RD 16 September 2024 are in the limitations. The validity bound is missing from the structured timing."
+    },
+    {
+      "propositionId": "lk-1cb57e61-3553-4a69-8fea-31acb32f27f5",
+      "inputSha256": "bcff6c901fbb4ccc79d5ad1863a13cca92044e7311e417942d3ca74967077ec8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The certificate procedure applies only when the payer finds, through the NSSO's public database with evidential value, that it must withhold on the co-contractor's invoices, and the invoice is at least EUR 7,143. The condition omits the database finding.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Begin the condition with: 'Where the payer finds, using the NSSO's publicly accessible database with evidential value for §§ 3 and 4, that it must withhold on its co-contractor's invoices, and the invoice is at least EUR 7,143, ...'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f854d32620f8b400b7069f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5608f96bb25034fb4094671d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43ad81d481323e5d139b9915",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16e5728627fefd6f7c21d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b8009572e72440a953ff767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e459af163aeb9f71859a013f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13b3585f7207187395b0a03c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f44707d7d8c72904669aacc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a53da23010c7a773799e7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad29af2b7029023fba74246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac74a4efb8f97b67ed5d869a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9479f47d14636fdbf65f4e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fdd0b396b8f19ae3dcacf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3639d2f20ab1e0aa6ba0ae78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bcff6c901fbb4ccc79d5ad1863a13cca92044e7311e417942d3ca74967077ec8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis, § 4 of the Act of 27 June 1969 applies to principals and contractors paying for construction works; the limitations record that the archived consolidated text still has 35% and EUR 7,143.",
+        "blind": true
+      },
+      "notes": "Matches the annex base text (NL and FR) closely, including the cap at the debt amount, the exclusion of joint liability, the posted-worker exception and the § 10 private-client exclusion."
+    },
+    {
+      "propositionId": "lk-348de22f-1c68-4f54-96cc-fb21a2683481",
+      "inputSha256": "e9e63a52c7726f103793284bbe37e3d3556fde7d88708391134d720793a4efca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e185b8e10a58ba4ad6e96a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58148b924d12bd322ea905a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eced12d8a2de3ca2992734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639b638ae2c4040d7b96f04c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce906f3f5101a4ee59ad8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5882015f21569746d2604e0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af18d544520f525f1e235e0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e9e63a52c7726f103793284bbe37e3d3556fde7d88708391134d720793a4efca",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers with students or alternating-training learners in on-site teams applying the art. 275/5, § 5 exemption.",
+        "blind": true
+      },
+      "notes": "The non-counting of students and learners is statutory (Act of 28 April 2019 art. 5, 6°; consolidated § 5 for income 2026). The two-step method and the students' eligibility are FAQ 11 guidance, as the limitations say. The timing matches art. 7 of the 2019 act. The current indexed amount (EUR 17.64 for income 2026) is recorded in the limitations."
+    },
+    {
+      "propositionId": "lk-3ce21f96-4268-4863-bf55-ce09c433204a",
+      "inputSha256": "325ac95a70806ea628854cf855ae1c8012fb649f460febd7afd40e5864557c63",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exceptions array states 'Private individuals and syndics of co-ownerships excluded from the withholding obligation'. This is the minister's reading, and it conflicts with the enacted art. 15/1, § 7 for syndics, co-ownership associations and private individuals acting for professional purposes. The limitations flag the conflict, but a structured reader of /exceptions sees an exclusion with no law text behind it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Reword the exception: 'Per the minister's oral answer (not law): private individuals and co-ownership syndics not concerned. The enacted RD no. 38 art. 15/1, § 7 excludes only a natural-person principal having the works done exclusively for private purposes.'",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ae6a0d12dcbaf57ba7e93ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c09272bc861a80994af26ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e80713ba711c67a5f01ed69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-110ad9d1ee03692425fae3d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "325ac95a70806ea628854cf855ae1c8012fb649f460febd7afd40e5864557c63",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns the scope of the RSVZ invoice withholding (RD no. 38 art. 15/1) for principals of construction works.",
+        "blind": true
+      },
+      "notes": "Faithfully records the minister's answer and is framed as such in the title. The limitations correctly state that RD no. 38 art. 15/1, § 7 excludes only a natural-person principal having the works done exclusively for private purposes, with no exclusion for co-ownerships or syndics. I checked this against the archived PDF (§ 1, 2°, 'opdrachtgever: eenieder'; § 7)."
+    },
+    {
+      "propositionId": "lk-5f109a0e-b9df-433c-87d3-543fa10963b3",
+      "inputSha256": "272ed81b16bf71cd9792cb296ddb0a3924a783913a3126e3cf850a1de0898338",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4a525c0a027f76cedf81c6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639eca220ece6a8bcc570024",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2038e2e8972b70182d315992",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baebafc43b30596f123e845e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "272ed81b16bf71cd9792cb296ddb0a3924a783913a3126e3cf850a1de0898338",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns how the RSVZ withholding combines with the RSZ and tax withholdings that construction principals already apply.",
+        "blind": true
+      },
+      "notes": "Accurately records Ms Houtmeyers' statement. The cumulative 'et/en' reading matches RD no. 38 art. 15/1, § 1, 5°, last indent, which I checked against the archived PDF ('30bis of 30ter ... en zoals bedoeld in artikel 55')."
+    },
+    {
+      "propositionId": "lk-8cb77b51-f524-4cae-8b51-8edd0d334942",
+      "inputSha256": "0ed2454b0e2b877c7f15e08d4b68758fc8eba9ced4ca851ffe015d7de2c766aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action ends 'so that clients can see which enterprises have which social debts', repeating the report (e4). The limitations record that the database shows only whether an enterprise is listed as debtor, with no nature or amount of debt (DPA advice 05/2024; Council of State advice 74.803). The action should not suggest otherwise, even when attributed to the report.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace the last clause with: '... so that clients can see which enterprises have social debts (the report says \"quelles dettes sociales\"; per the DPA and Council of State advice the database shows only debtor or not)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20f2da8c0898cedacc334a63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18c6dd875c187d4a5d5b0724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a62ff239e6c55974866a86b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0ed2454b0e2b877c7f15e08d4b68758fc8eba9ced4ca851ffe015d7de2c766aa",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction principals must consult the public withholding database before paying (sub)contractors under RD no. 38 art. 15/1.",
+        "blind": true
+      },
+      "notes": "Faithful to the report. The later limitations (DPA advice 05/2024, Council of State advice 74.803) correct the report's 'which social debts' wording, and the action still carries that wording."
+    },
+    {
+      "propositionId": "lk-f57c7b27-1a52-407c-95ed-b40401ed2c64",
+      "inputSha256": "403315d67dd6b13081973ac21855e8125b6cb7907aadd090e5115acb919f4742",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6dbf8a6cb566fd52ddf2abdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cd41ea6651679bd205a73b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3c7890ddb4115af8cd290cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bdec29b8a4fd7e2f51dab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-558d216e861e8ce1106c92aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5301d39faeb2e6bc04fcb3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01a6df808098f09f4262bf61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42f807f7a2d75532492c81a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72d14e79719655567263bf72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-297db637ccc0df0b8babec5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c740ec3080198cabd2441b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-342bb18537113dcc2fb44b32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07d9da8d6258c5e262f38e65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e695ef4865e27bd2e32724ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae09644461bf83570ee8fc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21bfdc48681caaa5b53b6484",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49cec96c331f9804de8a421e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-202b79592648a452fdb85218",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1b22c0b2c2d435922c11db8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e81e4218f917906475b0f05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "403315d67dd6b13081973ac21855e8125b6cb7907aadd090e5115acb919f4742",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 CAO of 10 February 2022, generally binding by RD of 8 January 2023, applies to all PC 124 construction employers and to agency workers placed with them.",
+        "blind": true
+      },
+      "notes": "Art. 5 §§ 1-2, the binding decree, art. 1 on agency workers, the Chapter IV derogations and the art. 15 term all match the archived Gazette text. The 2026 regime A/B days and the new § 5 come from the CAO of 28 October 2025 (checked in pc124-rest-days-cao-binding-2026-03-05) and are noted in the limitations. The CAO expires 31 December 2026, three weeks after review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

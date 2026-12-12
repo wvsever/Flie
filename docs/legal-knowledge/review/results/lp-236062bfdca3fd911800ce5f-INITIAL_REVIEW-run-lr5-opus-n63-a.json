@@ -1,0 +1,688 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-236062bfdca3fd911800ce5f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n63-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4b5382458e600dfd6fd5f9211e623398131f05a2",
+  "startedAt": "2026-12-11T06:21:00Z",
+  "completedAt": "2026-12-11T06:25:37Z",
+  "assigned": [
+    "lk-8df52547-763d-48ee-aba1-08d1ddbd4c8f",
+    "lk-9132f0da-bb03-46cb-b092-680a282d0f9b",
+    "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+    "lk-c26bff5b-7b49-4d24-9548-fb84f698308f",
+    "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+    "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+    "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+    "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+    "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+    "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8df52547-763d-48ee-aba1-08d1ddbd4c8f",
+      "inputSha256": "feaf7c55bf000522d95952fc921a927d4758b5b94970c08a8471797b05c26b3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "feaf7c55bf000522d95952fc921a927d4758b5b94970c08a8471797b05c26b3c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 28 November 1969 (Justel consolidated to 17 July 2026) applies to every Belgian employer under the employee social security scheme, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 19 para. 2, 4deg checked in the full archived art. 19: cap EUR 0.1929 per km (footnote 30, RD 18 May 2024, in force 1 July 2024) with no indexation clause; condition a) annulled (CoS 103.050), b) generally binding CAO; mobility-allowance (2018) and mobility-budget (2019) exceptions correct. Consistent with the open-question register note that the ceiling rose from 0.1579 to 0.1929."
+    },
+    {
+      "propositionId": "lk-9132f0da-bb03-46cb-b092-680a282d0f9b",
+      "inputSha256": "803719271c0b864247e7763278f25ef5badff7b4ebfddcdb8f9209af9042f0d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says no article read requires notifying the dates to the social inspection and that art. 15 of the Work Rules Act was not analysed. Art. 15 is archived in the same source (passage p-7fd53ed5abc9ae7491e10405): 'Bovendien zendt de werkgever binnen acht dagen na de inwerkingtreding van het reglement en de wijzigingen ervan, een afschrift daarvan aan de ambtenaar door de Koning aangewezen krachtens artikel 21.' A change of the collective-holiday dates is a change of the work rules (art. 6, para. 1, 10deg, b; exempt only from the arts. 11-13 procedure under art. 14, 2deg, p), so the statutory basis for Securex's notification step exists and carries an eight-day term after entry into force, which the proposition omits while it states only Securex's non-binding 'preferably by 31 December'. Art. 15 also requires posting and giving each worker a copy of the amendments.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Cite Work Rules Act art. 15 (p-7fd53ed5abc9ae7491e10405) as the legal basis: the employer sends a copy of the amended work rules within eight days of their entry into force to the official designated under art. 21 (the designating decree is not archived, so name the recipient as such and not as 'social inspection' as fact), and makes the amendment available to workers. Add the eight-day term to /timing, keep 31 December as Securex's preference, and remove the sentence that no article requires the notification.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states as rule that the regional dates 'bind only once in the work rules'. Under art. 63 of the RD of 30 March 1967 a joint committee decision communicated by 31 December would bind without the work rules; whether PC 124 took one for 2027 is unknown (limitation 2). The title should carry that limit, not only the 'Securex (secondary)' label.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e11"],
+          "proposedCorrection": "Title: '... regional dates are, per Securex, recommendations that bind only once in the work rules (unless PC 124 took a formal art. 63 decision, unknown) ...'.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-420795f7bfbb372704281c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d5ded66f39bfc38f0b5c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7a561e3a2ce35281ad9af54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f1af842e6b37c7c8c4e78eb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7a90060d276b8247efb803d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580ccf2ae5512c0da658a840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d89369029b92ffd3f9ef8ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbbca404931d15a887411039",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any formal PC 124 joint committee decision on 2027 holiday dates under RD 30 March 1967 art. 63 (register entry pc124-building-holiday-2027, not archived)",
+        "Royal decree designating the official under Work Rules Act art. 21 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "803719271c0b864247e7763278f25ef5badff7b4ebfddcdb8f9209af9042f0d3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Work Rules Act 1965 and RD 30 March 1967 art. 63 apply to every private employer with workers, including PC 124 construction employers; the Securex note concerns PC 124 directly.",
+        "blind": true
+      },
+      "notes": "Work Rules Act consolidated to 1 June 2026 and RD 30 March 1967 art. 63 read; art. 63 hierarchy matches Securex. Art. 15 gives the missing statutory basis and an 8-day term (f1)."
+    },
+    {
+      "propositionId": "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+      "inputSha256": "9deb2442b9417fb6b97ca236ffe6913f0d77893248a8359f09b83d20ab953cc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the interaction with the monthly wage-data transmission from 2027 was not checked. Programme Act 2026 art. 115 (new art. 21/2 of the Act of 27 June 1969, p-cee52ea1793b1cc34be5cfd7) makes that transmission 'onverminderd de kwartaalaangifte in uitvoering van artikel 21', so the art. 33 quarterly deadline stays.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace 'not checked' with: the monthly transmission (optional from 1 January 2027, mandatory from 1 January 2028) is without prejudice to the quarterly declaration (Programme Act 2026 art. 115).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a23de48b22f3a18cfcd429b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cee52ea1793b1cc34be5cfd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee464e9f90ca7c80be3063c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9deb2442b9417fb6b97ca236ffe6913f0d77893248a8359f09b83d20ab953cc9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 28 November 1969 (Justel consolidated to 17 July 2026) applies to every Belgian employer under the employee social security scheme, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 33 quotes, terms (8 days, 14 working days from 1 June 2012, 5 years, no-staff quarter) correct in the text consolidated to 17 July 2026."
+    },
+    {
+      "propositionId": "lk-c26bff5b-7b49-4d24-9548-fb84f698308f",
+      "inputSha256": "d727988b59bbe010ea430ce7afa6b19bd68309b5bb4e155e135cfbf89630f9f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d727988b59bbe010ea430ce7afa6b19bd68309b5bb4e155e135cfbf89630f9f3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 28 November 1969 (Justel consolidated to 17 July 2026) applies to every Belgian employer under the employee social security scheme, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 19 para. 2, 5deg and 6deg quoted and paraphrased correctly; unamended since 1970 in the consolidated text."
+    },
+    {
+      "propositionId": "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+      "inputSha256": "6e9cab224c01fc7fe76dda0872cb5f38336f940793e1925fa8d72adcabad307e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e9cab224c01fc7fe76dda0872cb5f38336f940793e1925fa8d72adcabad307e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 28 November 1969 (Justel consolidated to 17 July 2026) applies to every Belgian employer under the employee social security scheme, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 19 para. 1, first and second sub-paragraphs: 8% flat holiday-pay part, declared quarterly; current in the consolidated text."
+    },
+    {
+      "propositionId": "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+      "inputSha256": "14c88d0ecfa281b192e1454d52b568f26e19dd1b8335cef3f26c1c490e369089",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition presents a collective agreement and a written individual agreement as free alternatives. Art. 19quater, para. 2, 1deg allows an individual agreement only when a CAO cannot be concluded for lack of a union delegation or for a staff category not customarily covered by such agreements, and its amount may not exceed that of a CAO in the same undertaking; eco-cheques granted otherwise are wage. The title repeats the misstatement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Conditions/0: 'Granted by a sector or company CAO; only where no CAO can be concluded (no union delegation, or a staff category not usually covered) by a written individual agreement whose face value does not exceed that of a CAO in the same undertaking. The agreement sets the highest face value (max EUR 10) and the frequency per calendar year.' Adjust the title.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty although art. 19quater, para. 1, second sub-paragraph (cited passage p-2a2eaf8e54e41145fe7ae473) makes para. 2 inapplicable to eco-cheques granted to replace or convert wage, premiums, benefits in kind or any other benefit (except non-contributory meal vouchers). Para. 2 also lists further cumulative conditions not stated: no exchange for cash (5deg), gross amount on the pay slip (7deg), balance check (8deg), approved issuer (9deg), no cost to the worker (10deg). The title's 'only if' list is therefore incomplete for a wage/not-wage status.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the substitution rule as an exception (with its meal-voucher carve-out) and the 5deg and 7deg-10deg conditions, or state in the title and a limitation that the listed conditions are only some of the cumulative conditions of para. 2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b3d2990cf0800dbe7b6f71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24bfc322aa12f17f5075c825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa0dc80aa82c0bd75bc3888c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-390c85ab44cfae2b887dd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba72f00b8fe57a147ab554b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba1728f2a5eda621a63fb89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd8aad6fcd5f27157c0497b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fa3e03fc7828621cdb9f92b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72626e88560c1320dd710dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078bc36012699945ab3a048e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8c41ec594c56cff3fc5e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1edbaaf037d1fddbc033c6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-784379ba8348ceafc2de85bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d3e96dc609065281927e5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba66c865b45a030a31288ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eb9b22483b791b64c14a430",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "14c88d0ecfa281b192e1454d52b568f26e19dd1b8335cef3f26c1c490e369089",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 28 November 1969 (Justel consolidated to 17 July 2026) applies to every Belgian employer under the employee social security scheme, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Amounts (EUR 10, EUR 250, 24 months), electronic-only wording from 1 January 2022 and the 98/12 list from 1 June 2026 verified; 'replaced eleven times' checked in the archived binding decrees of 98bis to 98/11 (each replaces the list). No later instrument amending art. 19quater found in the archive."
+    },
+    {
+      "propositionId": "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+      "inputSha256": "cd601557a54bc7ca663cfc8a388744ab14a0424346c2f9c390686549fcfcaa33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Timing mentions para. 2 (added from 1 January 2014) but its content is not stated: para. 1 does not apply to the persons in art. 1bis of the Act of 27 June 1969 (holders of an art work certificate, social-security-act-1969). The second sub-paragraph (the third-party wage is capped under chapter II without adding the wage the employer pays directly) is also not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the para. 2 exclusion (art. 1bis persons, art workers) to /exceptions and the separate ceiling calculation to /conditions or a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b82033424c8310bedcc9efd9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cd601557a54bc7ca663cfc8a388744ab14a0424346c2f9c390686549fcfcaa33",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 28 November 1969 (Justel consolidated to 17 July 2026) applies to every Belgian employer under the employee social security scheme, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 36 para. 1 substitution, release condition and gross-amount duty correct."
+    },
+    {
+      "propositionId": "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+      "inputSha256": "6b528fc23abfe6f692f7465d869b0233cc46025149f022eb8d52b1adc39f6a73",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 28 concerns 'de leerlingen bedoeld bij artikel 4'. Art. 4 (p-5a267ed9c0bc49212df1983b, as replaced by RD 29 June 2014, in force 1 July 2015, 'zie ook art. 3') limits the application of the Act for apprentices to the annual-holiday scheme until 31 December of the year they turn 18. The proposition does not state this, so its title and action read as a general contribution base for all apprentices, whereas the minimum daily wage governs the contributions due under that limited application. The actor cites art. 4 without its content.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State in title, actor and a condition that art. 28 applies to the apprentices of art. 4, for whom the Act applies only to the annual-holiday scheme until 31 December of the year they turn 18 (art. 4 as in force since 1 July 2015; transitional art. 3 of RD 29 June 2014 not read), and cite art. 4. Optionally note the art. 20, para. 2, 1deg flat rates (EUR 0.55, 1.09, 0.84, 0.74 per day).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba18720a9350ae81bfd22f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4eb89013d129337cb6b404b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5f6c1d291586724676f374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 29 June 2014 amending art. 4 (its art. 3 transitional rule; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6b528fc23abfe6f692f7465d869b0233cc46025149f022eb8d52b1adc39f6a73",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 28 November 1969 (Justel consolidated to 17 July 2026) applies to every Belgian employer under the employee social security scheme, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Quotes of art. 28 correct; scope of art. 4 missing (f1)."
+    },
+    {
+      "propositionId": "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+      "inputSha256": "987c98c23da77455f0ab369cdbe7df81efae69e022185b1efc9e17015162a2b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 3, 3deg extends the Act to temporary workers and to 'de personen die hen aan het werk gesteld hebben en hen bezoldigden' (the agency), not to the user enterprise; the actor 'Enterprise that uses temporary agency workers' can be read as making the user the liable employer. The home-worker condition also omits 'in gelijkaardige voorwaarden als die van een arbeidsovereenkomst', and 8deg covers students 'die niet krachtens een arbeidsovereenkomst arbeid verrichten'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "proposedCorrection": "Actor: 'The temporary-work agency, trader or transport principal named in art. 3 that puts these persons to work and pays them.' Add the 'conditions similar to an employment contract' element to conditions/0.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72248895191518327206ee67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c2bea17a663b6ab564b6d45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "987c98c23da77455f0ab369cdbe7df81efae69e022185b1efc9e17015162a2b8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 28 November 1969 (Justel consolidated to 17 July 2026) applies to every Belgian employer under the employee social security scheme, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Points 3deg, 4deg, 5deg and 8deg of art. 3 checked against the full archived article; in force in the consolidated text."
+    },
+    {
+      "propositionId": "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c",
+      "inputSha256": "9d40116118c9a5591d654eac672ba9938ce3c0e802a03eb70a46668440b3ae8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing says the date of footnote 9 was not checked; the art. 19 footnote list (p-8363fba96cb38cd32bd592c3, in the bundle) gives '(9)<KB 2018-07-03/02, art. 1, 201; Inwerkingtreding : 01-01-2017>', so the current amounts apply from 1 January 2017.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Timing: 'Point 14deg as replaced from 1 October 2007; amounts as amended by royal decree of 3 July 2018, in force 1 January 2017 (footnote 9).' Cite p-8363fba96cb38cd32bd592c3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d40116118c9a5591d654eac672ba9938ce3c0e802a03eb70a46668440b3ae8b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree of 28 November 1969 (Justel consolidated to 17 July 2026) applies to every Belgian employer under the employee social security scheme, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Gift amounts (40/40, 120, 40 per year of service 120-1,000, 245) and voucher conditions correct in the consolidated text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6240 propositions; warnings only, none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings (none for this package), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "notes": "Blind initial review; results and research-results folders not opened, no git history commands. Claim fence 395."
+}

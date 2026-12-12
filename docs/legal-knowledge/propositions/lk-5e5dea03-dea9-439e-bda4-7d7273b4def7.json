@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-5e5dea03-dea9-439e-bda4-7d7273b4def7",
   "kind": "obligation",
-  "title": "Proof of consultation: no screenshot needed for social part; tax part requires an FOD Financiën certificate",
+  "title": "Proof of consultation: no copy or screenshot needed; the RSZ and FOD Financiën public databases have probative force; the FOD attestation is a guidance step for paying a tax withholding",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
   "evidence": [
@@ -45,6 +45,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Neen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Gelieve de stappen te volgen die bij het fiscale luik worden vermeld."
+    },
+    {
+      "id": "e6",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-15bee4ef2a912785b70b9baa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "U moet een attest aanvragen bij de FOD Financiën en de inhouding betalen met de gestructureerde mededeling die in dit attest wordt vermeld."
+    },
+    {
+      "id": "e7",
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c",
+      "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "stelt de Federale Overheidsdienst Financiën een gegevensbank ter beschikking van het publiek die bewijskracht heeft voor de toepassing van de artikelen 54 en 55."
+    },
+    {
+      "id": "e8",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met behulp van de voor het publiek toegankelijke gegevensbank die is opgericht door de Rijksdienst voor sociale zekerheid en die bewijskracht heeft voor de uitvoering van de"
     }
   ],
   "actor": {
@@ -52,17 +92,23 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Need not keep a copy or screenshot of the consultation; for the social part the database has evidential value and the consultation reference can be used; for the tax part an attestation must be requested from FOD Financiën.",
-    "evidenceIds": ["e1", "e2", "e3", "e4"]
+    "text": "Need not keep a copy or screenshot of the consultation (RSZ guidance). Social part: the RSZ database has probative force (law, art. 30bis § 4; the guidance adds that the consultation reference can be used). Tax part: FOD Financiën's public database has probative force for arts. 54 and 55 (law, Recovery Code art. 55 § 5). The RSZ guidance's 'U moet een attest aanvragen bij de FOD Financiën' refers to the steps of the tax part for paying a withholding (the attestation gives the structured communication for the payment); it is guidance, not a legal proof-of-consultation duty.",
+    "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "The FOD Financiën attestation step applies when a tax withholding is to be paid (RSZ guidance).",
+      "evidenceIds": ["e3", "e5", "e6"]
+    }
+  ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
     "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
     "Flie relevance: storing the consultation reference with each counterparty check is supported by this guidance; retention periods are not stated.",
-    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing."
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "LR5 improvement 2026-12-11: the tax-part attestation was stated as a general proof requirement from guidance alone. Read with its context (e5, e6), the guidance ties it to paying a tax withholding with the attestation's structured communication; the law gives FOD Financiën's public database probative force (Recovery Code art. 55 § 5, e7) as it does RSZ's (art. 30bis § 4, e8). Register Q-f4b4d169 (closed) records that each database has probative force, that no text requires a kept copy, and that RSZ and RSVZ may ask for documents afterwards. Retention periods stay unknown."
   ],
   "secondOpinions": [
     {
@@ -78,14 +124,5 @@
       "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
-    "propositionSha256": "1289320b2d41513e453df926f393f3086e7b697ef4bed707718519c37bf33ca4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the RSZ withholding FAQ (guidance, not law) was read; the answer 'Neen.' was added as e4 because the claim that no screenshot is needed rested only on the question; for the social part the database and consultation reference serve as proof, for the tax part a FOD Financien certificate is needed."
-  }
+  "review": null
 }

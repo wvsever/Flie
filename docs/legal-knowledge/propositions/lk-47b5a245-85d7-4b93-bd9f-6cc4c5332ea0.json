@@ -65,6 +65,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(1)<KB 2016-12-01/28, art. 1, 186; Inwerkingtreding : 01-11-2016>"
+    },
+    {
+      "id": "e7",
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+      "passageId": "p-1a03987f0fcd1779cbad0fe0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover deze betrekking heeft op de totale vervallen schuld op de datum waarop het verzoek wordt ingediend, of op een te vervallen schuld waarvan de RSZ het bedrag in bijdragen kent."
+    },
+    {
+      "id": "e8",
+      "sourceId": "rsz-royal-decree-1969",
+      "sourceSha256": "8c26e22b7b88f9443f40c645b5b47e638a49540a93436046e885f71f3b1f1593",
+      "passageId": "p-bb6fb816db3882f98639f59a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het afbetalingsplan wordt verzonden bij aangetekende brief en heeft uitwerking de derde werkdag na de datum van verzending"
+    },
+    {
+      "id": "e9",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-924ca065a71c2eff464a7f86",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Ingevoegd bij W 2005-07-03/46, art. 43; Inwerkingtreding : onbepaald"
     }
   ],
   "actor": {
@@ -72,10 +102,14 @@
     "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "May obtain an amicable payment plan from RSZ.",
+    "text": "May apply to RSZ for an amicable payment plan; RSZ may grant one (a discretionary power of RSZ, not an entitlement of the employer).",
     "evidenceIds": ["e1"]
   },
   "conditions": [
+    {
+      "text": "The request must concern the total overdue debt on the date of the request, or a future debt whose contribution amount RSZ knows.",
+      "evidenceIds": ["e7"]
+    },
     {
       "text": "Twenty-four instalments only if the employer shows, with documents RSZ asks for, that it is the only way to clear the debt given the viability of the enterprise.",
       "evidenceIds": ["e4"]
@@ -83,14 +117,18 @@
   ],
   "exceptions": [
     {
-      "text": "Debts already subject to legal action or a writ of execution by RSZ are excluded.",
-      "evidenceIds": ["e2"]
+      "text": "Debts already subject to legal action or a writ of execution by RSZ are excluded (the decree bases this on art. 40bis of the Act of 27 June 1969, whose entry into force Justel marks as undetermined).",
+      "evidenceIds": ["e2", "e9"]
     }
   ],
   "timing": [
     {
       "text": "First payment within ten days of the expected receipt of the plan; in force since 1 November 2016.",
       "evidenceIds": ["e5", "e6"]
+    },
+    {
+      "text": "The plan is sent by registered letter and takes effect on the third working day after sending, unless the addressee proves later receipt.",
+      "evidenceIds": ["e8"]
     }
   ],
   "quantities": [
@@ -104,16 +142,8 @@
     "Royal decree of 28 November 1969 implementing the Act of 27 June 1969 on social security for employees (Belgian Official Gazette 5 December 1969, in force 1 January 1970), archived Justel consolidated Dutch text with updates to 17 July 2026 (title passage p-31eb33aa4714c070f7f2c9a4). It is legislation (royal decree) and binding; amounts cited are those in the consolidated text and may since have been indexed or changed by later royal decrees not checked here.",
     "The archived HTML renders the degree and paragraph signs and some accented letters as U+FFFD, and keeps Justel amendment markers such as [9 ... ]9 inline; quotes avoid those characters or keep them exactly as extracted.",
     "For Flie: no product relevance; social debts matter for main-contractor withholding (existing propositions on art. 30bis) but Flie does not track them.",
+    "LR5 improvement 2026-12-11: the action was rephrased as a request to a discretionary RSZ power, and the total-debt condition (e7) and the registered-letter effect of art. 43decies para. 3 (e8) were added. Art. 40bis of the Act of 27 June 1969, on which the exclusion of debts under legal action rests, is archived; Justel marks its entry into force as 'onbepaald' (undetermined) (e9). What that means for the exclusion was not analysed and stays unknown.",
     "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
-    "propositionSha256": "5f01e9ed0f5f73b96b7708513acb36574e27c94cddc73fecef8044c56bf02930",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: it matches the royal decree of 28 November 1969 (RSZ power read as discretionary)."
-  }
+  "review": null
 }

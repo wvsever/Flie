@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-db8e4ea4-0155-45b2-ba0a-d8622d7638cb",
   "kind": "deadline",
   "title": "Performance of public supply contracts (royal decree of 14 January 2013, arts. 116, 118, 123, 127, 128, 130, 131 and 133): the delivery period is set in working days (excluding weekends, public holidays, paid annual holidays and regulated compensatory rest days) or in days, weeks or months (excluding the supplier's annual holiday closure unless an award criterion), starting the day after conclusion or the order day; goods are delivered at the place in the documents, and the supplier sends a delivery list (or an invoice with the same data) at the latest on the day of dispatch or delivery; delay fines are 0.1 percent per day, capped at 7.5 percent (up to ten percent where the delivery period was an award criterion and the documents say so), not charged below EUR 75 per contract; acceptance requests for goods not ready or in significantly smaller quantities are deemed not made; the authority has thirty days (sixty with a laboratory) to accept or refuse, rejected supplies are removed within fifteen days of registered notice; it checks and pays within thirty days of delivery provided it has the regular invoice; the bond may be released at once after provisional acceptance of all supplies",
@@ -188,6 +188,36 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "(1)<KB 2024-08-12/15, art. 10, 008; Inwerkingtreding : 01-01-2025>"
+    },
+    {
+      "id": "e19",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-fccd02cace629a2db473d229",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien de voorlopige oplevering volledig op de plaats van levering gebeurt, beschikt de"
+    },
+    {
+      "id": "e20",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-fccd02cace629a2db473d229",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze termijn gaat in op de dag na die waarop de goederen op de plaats van levering aankomen, op voorwaarde dat de"
+    },
+    {
+      "id": "e21",
+      "sourceId": "procurement-execution-rules-2013",
+      "sourceSha256": "5bb2beb7e3a837547cbeb2d14de64a645a0f9c2a69675e42671a49a2540d62cd",
+      "passageId": "p-fccd02cace629a2db473d229",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voorziene termijn van dertig dagen is hierin begrepen."
     }
   ],
   "actor": {
@@ -216,8 +246,8 @@
   ],
   "timing": [
     {
-      "text": "Delivery list at the latest on dispatch or delivery day; acceptance decision within thirty days (sixty with a laboratory); removal of rejected supplies within fifteen days; payment processing within thirty days of delivery.",
-      "evidenceIds": ["e5", "e12", "e13", "e14", "e9"]
+      "text": "Delivery list at the latest on dispatch or delivery day; where provisional acceptance takes place wholly at the place of delivery, the authority decides on acceptance or refusal within thirty days (sixty with a laboratory) from the day after the goods arrive there, provided it holds the delivery list or invoice, the thirty-day check and payment period of art. 127 being included (art. 131 § 1); removal of rejected supplies within fifteen days; payment processing within thirty days of delivery.",
+      "evidenceIds": ["e5", "e19", "e12", "e13", "e20", "e21", "e14", "e9"]
     },
     {
       "text": "The wording of art. 127 quoted here (check and payment within thirty days of delivery) is in force from 1 January 2025.",
@@ -237,7 +267,9 @@
     "Read but not stated as claims: under art. 127 the thirty days become sixty for authorities providing health care, run from each partial delivery, and are suspended while the supplier is late with its invoice or is asked about social or tax debts; under art. 130 the documents may set shorter acceptance periods and the periods run from receipt of the request; under art. 131 the period runs from the day after the goods arrive, provided the authority holds the delivery list or invoice, and includes the thirty days of art. 127.",
     "Construction companies mostly perform works contracts; this supply regime matters only where a company also supplies goods under a public supply contract.",
     "For Flie: Flie does not manage public tenders; this rule matters only where a company performs a public contract and keeps its own records in Flie. Flie stores no contract terms as rules and never claims a contract obligation is met.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: review A (CONDITIONS, MINOR): the thirty- or sixty-day acceptance period is tied to art. 131 § 1 and its conditions (acceptance wholly at the place of delivery; period from the day after arrival, provided the authority holds the delivery list or invoice; the art. 127 period included). Review B's suggestion to split the record per article is left open.",
+    "LR5 improvement 2026-12-11 (run-lr5-opus-i90): split into six atomic successors by article or tight article group after LR5 reviews found eight independently amendable articles joined in one record: lk-fd178fcc-8c17-4b6b-a9f6-865b06a863e9 (art. 116, delivery period), lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92 (art. 118, place of delivery and delivery list), lk-bc14e151-affe-4693-95cf-7fc0685a75e5 (art. 123, delay fines), lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae (art. 127, check and payment period), lk-126770a0-008a-4ff0-81f2-92e86061ff29 (arts. 128, 130 and 131, provisional acceptance and rejected supplies) and lk-50b47910-4b7d-4ee9-8c03-9401cca4a703 (art. 133, release of the bond). This record keeps its text, evidence and history unchanged otherwise; read the successors for the current rule."
   ],
   "secondOpinions": [
     {
@@ -247,14 +279,17 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "63695d3a5d6b4e9f6379e9353cd02c6d4a3f99a614d69abb39a3bc823f18ad8b",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 116, 118, 123, 127, 128, 130, 131 and 133 of the royal decree of 14 January 2013 were read in full; the ten percent cap was stated without its condition and without a quote, which were added, with the 1 January 2025 start of the current art. 127. It applies to a company running Flie only where it supplies goods under a public supply contract, as a limitation says."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining eight independently amendable articles of the supply-contract rules of the royal decree of 14 January 2013 (arts. 116, 118, 123, 127, 128, 130, 131 and 133) with different actors and deadlines; LR5 reviews (ATOMICITY, MAJOR and MINOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-fd178fcc-8c17-4b6b-a9f6-865b06a863e9",
+      "lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92",
+      "lk-bc14e151-affe-4693-95cf-7fc0685a75e5",
+      "lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae",
+      "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+      "lk-50b47910-4b7d-4ee9-8c03-9401cca4a703"
+    ]
   }
 }

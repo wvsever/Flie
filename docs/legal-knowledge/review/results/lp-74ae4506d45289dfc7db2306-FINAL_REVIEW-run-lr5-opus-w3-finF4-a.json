@@ -1,0 +1,445 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-74ae4506d45289dfc7db2306",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-finF4-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "06966a5ccb0234683725b23e3a848f45e865bc48",
+  "startedAt": "2026-12-12T00:31:19Z",
+  "completedAt": "2026-12-12T00:33:08Z",
+  "assigned": [
+    "lk-024a0c6e-c1b1-40a7-8ee8-b4d2b1b50048",
+    "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+    "lk-0daa8481-855d-4867-9969-d36a7ff18f1a",
+    "lk-0dbc7783-02c6-4846-bfad-b80cf9c92f29",
+    "lk-14d182b3-c92d-45ad-b839-e1b1bdba664a",
+    "lk-1906088e-04a8-4773-b054-afee42c51fbc",
+    "lk-1d075024-997d-4a1b-986f-230a3877436c",
+    "lk-63876a5e-1f82-4f57-9383-e00f6c771c15",
+    "lk-d8846aa0-8bd9-40f5-adb9-3a48f40073f3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-024a0c6e-c1b1-40a7-8ee8-b4d2b1b50048",
+      "inputSha256": "61a9ee768e4d9ec7dd9d58b98b5735efdf2a12fdf28bfcd7a7b40fce48159a11",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f0619b67c61e66e2e50f0698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94f6f878ec65ab770f276ed9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a04d8173bdcbadd26d7046fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2445406ef3fbd9791c8d3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-551b075bcb2575433cd37959",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8c8f96397a1a15afac43e10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea156a212c9bcf9ff0575b06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fb6394c4fe82a654c4303a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "61a9ee768e4d9ec7dd9d58b98b5735efdf2a12fdf28bfcd7a7b40fce48159a11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers whose workers are exposed to EMF (transformers, induction equipment, transmitters) fall under book V title 7.",
+        "blind": true
+      },
+      "notes": "Checked V.7-10, V.7-11 (Boolean ofwel/of with cumulative a-c / a-d correctly rendered), V.7-19 and V.7-20 against the archive. Earlier gaps (V.7-11 derogation, V.7-19 written justification) are now covered. Compound structure is disclosed in limitations; V.7-21 and V.7-35/36 are pointed to. Not a blocking atomicity issue."
+    },
+    {
+      "propositionId": "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+      "inputSha256": "74224477867cf0c30fb34b695869d316271ff96f7552ff92e79e29afa264d0d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. III.3-22 para 1 first sentence makes the employer apply art. IX.1-19 when checking and maintaining fire-protection means, even if they are not CBM. IX.1-19 is in the archive (context bundle) and adds checks by competent persons, written results kept for the inspector for an appropriate time, and special checks after exceptional events. The record only notes IX.1-19 as 'not read'. Also the record-keeping duty of para 3 is filed under conditions though it is a separate duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to action (with a quote of the first sentence of para 1) that the employer applies art. IX.1-19 to these checks and maintenance, and update the limitation to say IX.1-19 was read; move the para 3 keeping duty from conditions to action.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-082933e7ebb4fdaa8e9b285f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f68de5942d339b433fff89bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96a612ce246aa0b04e9a7d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "74224477867cf0c30fb34b695869d316271ff96f7552ff92e79e29afa264d0d4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 3 applies to workplaces of art. III.1-1 (art. III.3-1), i.e. a construction company's own buildings and grounds such as a depot, not temporary or mobile sites.",
+        "blind": true
+      },
+      "notes": "Interval, maker/installer/good-practice hierarchy and keeping duty match the text. Scope via III.3-1 verified."
+    },
+    {
+      "propositionId": "lk-0daa8481-855d-4867-9969-d36a7ff18f1a",
+      "inputSha256": "744fbe8e13539e778782e362016fa44ba92c8342ac80a6fd731ea9b16d0897db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The title lists all eight means of art. VI.1-12, but the action text and evidence omit 1 (design and organisation of work methods), 2 (suitable equipment and maintenance methods) and 5 (hygiene measures), so the claim block is narrower than the title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add means 1, 2 and 5 to the action with quotes from p-b334909cb01b78bd2a65eecc.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b334909cb01b78bd2a65eecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5237659cd77ea1af41319a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2b9e6c44b5df1da858196e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "744fbe8e13539e778782e362016fa44ba92c8342ac80a6fd731ea9b16d0897db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work routinely involves hazardous chemical agents (paints, solvents, resins, cement), within book VI title 1 (art. VI.1-1).",
+        "blind": true
+      },
+      "notes": "Wording and actor correct. Art. VI.1-14 (low-risk relief) disapplies chapters IV, V and IX only, not VI.1-12, so no exception is missing."
+    },
+    {
+      "propositionId": "lk-0dbc7783-02c6-4846-bfad-b80cf9c92f29",
+      "inputSha256": "d1ec2a778a187dc8b5560e4d65d49b5b2d5e8d945e2bc96c61870926c60a0f60",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-575b3a7fbd7b03203d831793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-296fdba47166381747822a1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f0271b5b732de0792dfc63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d2f33ec5602d6707e47a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d1ec2a778a187dc8b5560e4d65d49b5b2d5e8d945e2bc96c61870926c60a0f60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos pipe-insulation removal is construction/demolition work under book VI title 3.",
+        "blind": true
+      },
+      "notes": "All eight para 1 conditions and both additional para 2 conditions (including the 2025 incident-measures insertion, in force 22-12-2025) are present; the reading that para 1 conditions also apply in closed spaces is supported by 'bijkomende' and art. VI.3-60 and is flagged as a reading. Annex VI.3-3 (image only) and VI.3-59 are disclosed."
+    },
+    {
+      "propositionId": "lk-14d182b3-c92d-45ad-b839-e1b1bdba664a",
+      "inputSha256": "ccf83b35719041215ada52e63a983196bd9f571278e7d1444d0308fdff800cff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f005dd1eaa9f075c3f7122f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c63e3c5f622af9d8e2a68c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54df528c1111d16f17dede2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6aa183d06e5759b3f9b39a39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a395e37401a2ce947ff25af1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a65a2654c29e2b921a89f6a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ccf83b35719041215ada52e63a983196bd9f571278e7d1444d0308fdff800cff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to prevention advisers a construction employer appoints; the group B note (50-200 workers for bouwnijverheid) was checked against art. II.1-2.",
+        "blind": true
+      },
+      "notes": "Admission rules, both derogations (incl. group C/B to A four-year rule) and hour minimums match II.4-4 and II.4-8; one-year spread correctly limited to level II."
+    },
+    {
+      "propositionId": "lk-1906088e-04a8-4773-b054-afee42c51fbc",
+      "inputSha256": "c293a22af087db30903e47cf9a69a0c64e00212af61b2935bb36f4c6f9b842d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The art. III.2-20 duty to post a first-aid instruction is an independent duty, not a prerequisite of the art. III.2-19 knowledge duty, but is filed under conditions. The scope note on art. III.2-1 also omits its 10 000 Hz frequency limit, and the claim that the royal decree of 25 January 2001 and AREI apply on sites is not sourced in this record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the posting duty into the action (or a separate record) and make the scope limitation quote art. III.2-1 (installations up to 10 000 Hz in the employer's buildings or grounds); mark the site-law remark as unverified.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15a797a15f72cd0a1a52e74a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1568eb887b01a06a8323000f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cde729da6aebed291ce2b22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643bc074ef6a1d9757888c7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c293a22af087db30903e47cf9a69a0c64e00212af61b2935bb36f4c6f9b842d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 2 covers electrical installations in the employer's buildings or grounds (art. III.2-1), e.g. a construction company's depot.",
+        "blind": true
+      },
+      "notes": "Quotes and actor match III.2-19 and III.2-20."
+    },
+    {
+      "propositionId": "lk-1d075024-997d-4a1b-986f-230a3877436c",
+      "inputSha256": "c327d116d7c58dbc647cdd0320ced37a574724889f5286c82271aa938801f814",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a58812c330946ee9a334802e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-348deda893cd1391dbfb2ab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e37be81a31e17c94be1dbb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e7fc895190e3ea8fc2cab6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72766371f04de827581595e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14208646878925480efa3a0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c327d116d7c58dbc647cdd0320ced37a574724889f5286c82271aa938801f814",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's own premises (depot, yard) but not to temporary or mobile sites (art. III.1-1, 2\u00b0), which the record states.",
+        "blind": true
+      },
+      "notes": "III.1-22, III.1-24 with its marking exception, III.1-25 transitional derogation and III.1-1 site exclusion are correctly stated."
+    },
+    {
+      "propositionId": "lk-63876a5e-1f82-4f57-9383-e00f6c771c15",
+      "inputSha256": "0c3f40d7ec70b0b378b128ba60ca50281960e7667534cbd11df05814a1660483",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9680a75755740e732a5689ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32d10fe06f9681ab3c36156f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8953d75623f46481b32edbc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0c3f40d7ec70b0b378b128ba60ca50281960e7667534cbd11df05814a1660483",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers commonly must have PPE under the Code (helmets, harnesses, gloves).",
+        "blind": true
+      },
+      "notes": "Atomic split successor of the worker duty in art. IX.2-22; complete and does not overstate. Related employer duties pointed to."
+    },
+    {
+      "propositionId": "lk-d8846aa0-8bd9-40f5-adb9-3a48f40073f3",
+      "inputSha256": "7e7c2a6a495c11c5ac66a22ca405fdcf90f174f1f3b5c2e4c6720f849b63bb12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8953d75623f46481b32edbc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9680a75755740e732a5689ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-144a236f295e33301f87ab61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e7c2a6a495c11c5ac66a22ca405fdcf90f174f1f3b5c2e4c6720f849b63bb12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers providing PPE must give the written notes of art. IX.2-23.",
+        "blind": true
+      },
+      "notes": "Atomic split successor of the employer duty in art. IX.2-23; all para 2 items and para 3 supplement/signature present. The amending decree of 14 May 2019 not being archived does not affect the consolidated text read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.9,
+      "detail": "run once by the orchestrator at 06966a5ccb0234683725b23e3a848f45e865bc48 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.5,
+      "detail": "run once by the orchestrator at 06966a5ccb0234683725b23e3a848f45e865bc48 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

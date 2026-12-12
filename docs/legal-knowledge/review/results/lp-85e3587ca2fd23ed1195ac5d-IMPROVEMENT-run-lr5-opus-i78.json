@@ -1,0 +1,969 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-85e3587ca2fd23ed1195ac5d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i78",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "451beae8435ebff27125c3cdd531c38696a897cd",
+  "startedAt": "2026-12-11T07:52:26Z",
+  "completedAt": "2026-12-11T08:01:57Z",
+  "assigned": [
+    "lk-02e5c0de-3190-48c0-a1ce-fd436148e27a",
+    "lk-07f5495b-721d-4cfd-8f84-aa61708acfed",
+    "lk-0c7c8c6f-773b-4d1b-b073-f89c86892b2c",
+    "lk-11c5a720-00db-43e6-809b-2615f23efd51",
+    "lk-14062e7f-e05c-424e-ae14-b3b95c7adb14",
+    "lk-165ff16d-bc12-4516-9835-7966322a51f2",
+    "lk-23d140ca-9973-4251-bca8-1bb196c7a7e4",
+    "lk-24334a23-aab9-4c0b-94d9-ae1450afe227",
+    "lk-27879d01-4a2c-4451-9df3-196f584928a2",
+    "lk-286add53-0e76-4e5e-abb2-c91dffa6b62f",
+    "lk-483ce8a9-c6d3-4f83-893b-5fae7fc8550f",
+    "lk-59fd0bbe-4f0e-4af3-b69a-ae72711092ad",
+    "lk-5a1874a9-333b-46fc-bd3d-f98ec5c0298d",
+    "lk-61500d54-6e57-4df6-aa6c-2dab83479fec",
+    "lk-8a3cc658-5185-4cf5-8127-a0fc990bc731",
+    "lk-ab851672-8b75-44b9-89f1-367735f80a65",
+    "lk-ad49bad6-2270-4b3b-b268-50cc670ed884",
+    "lk-c3344835-16b1-417e-99c4-cffb595d03d0",
+    "lk-d7e5b888-c01e-4d13-b322-099301f2c4b0",
+    "lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02e5c0de-3190-48c0-a1ce-fd436148e27a",
+      "inputSha256": "f771ed9d017d8e4daa1981573fefad7a88ef4b0298afce3ea613a0534fff2954",
+      "outputSha256": "f771ed9d017d8e4daa1981573fefad7a88ef4b0298afce3ea613a0534fff2954",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db3b87b48527e264c759ada2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-07f5495b-721d-4cfd-8f84-aa61708acfed",
+      "inputSha256": "128d0f49e9858166c3130ca047c4830548f1d87ef04c1a79e40b9a4f6e4c4102",
+      "outputSha256": "128d0f49e9858166c3130ca047c4830548f1d87ef04c1a79e40b9a4f6e4c4102",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9ba2664b8a7cd15329d2a95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-0c7c8c6f-773b-4d1b-b073-f89c86892b2c",
+      "inputSha256": "af6c3bb004079704cff432b57658a451b3ee5bf748e1334934b593856f13485b",
+      "outputSha256": "af6c3bb004079704cff432b57658a451b3ee5bf748e1334934b593856f13485b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The transitional provisions of the law of 4 May 2023 (debts and contracts predating 1 September 2023) are not archived, as the limitation already says. For debts falling due in 2026 this hardly matters, but the limitation should stay.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "No change needed: the limitation on the unarchived transitional provisions of the law of 4 May 2023 already exists and stays."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-199b27c933fb9fd511c3210e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4af995514d12ed5891750bbc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-11c5a720-00db-43e6-809b-2615f23efd51",
+      "inputSha256": "8927da22a18593d3cc23a9a281ebd088e65c5b780e29844f792cf213cb318147",
+      "outputSha256": "1726c6acf92b0a52692bea62e1ee664c81bdd90bc2972bb5b5cbf39982eb199b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f1] The actor says 'every Belgian legal person and organisation without legal personality'. Art. III.82, § 1, 2° covers enterprises 'in de zin van artikel I.1, eerste lid, b) en c)', and art. I.1, 1° excludes from 'onderneming' organisations without legal personality that have no distribution aim and public-law legal persons that offer no goods or services on a market. The actor is slightly broader than the text; no effect for a construction company.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e10", "e11"],
+          "proposedCorrection": "Write 'every enterprise under Belgian law within art. I.1, first paragraph, 1°, b) and c) (legal persons and organisations without legal personality, with the exclusions of art. I.1, 1°, second subparagraph)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor rewritten to follow art. III.82's reference to art. I.1, first paragraph, 1°, b) and c), with the art. I.1, 1°, second-subparagraph exclusions (new e12); whether Book III provides otherwise was not checked and is stated.",
+          "resolutionEvidence": ["p-b63bf30eba300bbbeb0e80ed", "p-098d024696723d298aad7a76"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b63bf30eba300bbbeb0e80ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85724492a5e3d68c6c013407",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-098d024696723d298aad7a76",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-14062e7f-e05c-424e-ae14-b3b95c7adb14",
+      "inputSha256": "194d3d2e545d878d296dcecc28163a62713735ed7a66b856ec4bc525fe2797a0",
+      "outputSha256": "39a6f4471786842994dbbafaf459a613aee12cc97c2ad27457a1dcd45557d1fe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The proposition is kind 'obligation' and states that contracting authorities 'must state such measures in the contract documents', citing only the Report to the King, which is an explanatory document and not law. The binding counterpart is archived: Public Procurement Act of 17 June 2016, art. 14/1, first paragraph ('Deze laatsten vermelden deze verplichting in de opdrachtdocumenten'), inserted by W 2019-04-07/03, art. 6, in force 1 March 2024 (public-procurement-act-2016). An obligation is stated from guidance alone while the operative article exists and is not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Cite Public Procurement Act art. 14/1 (first paragraph: operators send invoices electronically and contracting authorities mention this obligation in the contract documents; third and fourth paragraphs: exclusions and the amount set by the King). Present the 'stricter measures' passage (earlier dates, contracts outside the Act) as the Report to the King's explanation, not as a duty, or change the kind to 'reference'.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The obligation now rests on Public Procurement Act art. 14/1, first paragraph, quoted verbatim (e6: 'Deze laatsten vermelden deze verplichting in de opdrachtdocumenten'), with the third-paragraph exclusions (e7, e8), the fourth-paragraph threshold (e9, with decree art. 2, e11) and the commencement note (e10). The Report to the King's stricter-measures passage (e2-e4) is kept and labelled as guidance that sets no obligation; title and action rewritten accordingly. Kind stays obligation because the binding duty is now cited.",
+          "resolutionEvidence": [
+            "p-1816f8fc2e943a7cd09f740b",
+            "p-b9c52176bf7a38c65868b57b",
+            "p-1c608ba8895c76e681ef39a6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f2] The Mercurius web form is listed as an exception and Directive 2014/55/EU recital 35 as a condition; neither qualifies the authorities' power. Both are background statements of the Report, and whether the free Mercurius form still exists is unverified.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Move both items to limitations as background from the Report to the King.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The Mercurius web form (e1) and recital 35 (e5) were removed from exceptions and conditions and are now stated in the action as background from the Report, 'neither a condition nor an exception', with current availability of the form unverified. They stay in a claim, not in limitations, because the schema requires every kept evidence item to support a claim and the orchestrator required all evidence to be kept.",
+          "resolutionEvidence": ["p-1c608ba8895c76e681ef39a6"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "[Opus b f1] The proposition is typed as an obligation and its action states that contracting authorities 'must state such measures in the contract documents', but the only evidence is the Report to the King (e2-e4), an explanatory document. Under the protocol an obligation may not be inferred from guidance alone. The archived Public Procurement Act of 17 June 2016, art. 14/1, first paragraph, does contain a binding related rule: 'Deze laatsten [de aanbesteders] vermelden deze verplichting in de opdrachtdocumenten' (the statutory e-invoicing obligation itself), which the proposition does not cite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Retype as a reference (or keep as research) stating what the Report to the King says, with no 'must' drawn from it; cite public-procurement-act-2016 art. 14/1, first paragraph, for the binding duty of contracting authorities to mention the e-invoicing obligation in the contract documents, as a separate claim.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as review a f1: Public Procurement Act art. 14/1, first paragraph, quoted as the binding source of the contracting authorities' duty to mention the e-invoicing obligation in the contract documents; the Report's stricter-measures statements are labelled as guidance, with no obligation drawn from them. The record stays one proposition (the binding mention duty, with the guidance as context) rather than being split, since the guidance sets no separate duty.",
+          "resolutionEvidence": ["p-1816f8fc2e943a7cd09f740b", "p-1c608ba8895c76e681ef39a6"]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The Mercurius free web form (e1) is not an exception to the contracting authority's freedom to impose stricter measures, and recital 35 of Directive 2014/55/EU (e5) is not a condition of it; both are background statements in the Report. The item mixes two independent claims (authority powers and an operator facility).",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Move the Mercurius statement and the recital to limitations or to a separate reference proposition, and state that the free web form's current availability was not verified.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same as review a f2: the Mercurius form and recital 35 are no longer an exception or condition and are stated as background from the Report in the action, with the form's current availability unverified; they remain in a claim because kept evidence must support a claim.",
+          "resolutionEvidence": ["p-1c608ba8895c76e681ef39a6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c608ba8895c76e681ef39a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1816f8fc2e943a7cd09f740b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9c52176bf7a38c65868b57b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-165ff16d-bc12-4516-9835-7966322a51f2",
+      "inputSha256": "1a093e31e8a94db94a09e5a58d3453452ed2ffbd0689a6eadbc79dc9f613608e",
+      "outputSha256": "8cf0e076ada4fffc97571eea76874d17d591a3bae1027553edd054849dd70e20",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus a f1] Art. VI.109/3 sits in Book VI, Title 4, 'HOOFDSTUK 2. Oneerlijke marktpraktijken tussen ondernemingen' (W 2019-04-04/53), and art. VI.104/1, 2° qualifies VI.109/1 to VI.109/3 as unfair practices 'van ondernemingen jegens andere ondernemingen'. The actor 'any other person (including another enterprise)' and the limitation that the wording 'is not limited to enterprises' read the article outside its chapter. For consumers the parallel rules are art. VI.103, 6° (aggressive practice: demanding payment for unsolicited products) and art. VI.38 (consumer exempt from paying, silence is not consent), which the proposition does not cite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Limit the actor and title to enterprise-to-enterprise dealings (art. VI.104/1, 2°), and state in a limitation that unsolicited supplies to consumers fall under arts. VI.103, 6° and VI.38, which are separate propositions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title and actor limited to dealings between enterprises, citing art. VI.104/1, introductory words and 2° (new e7, e8). The limitation that read the wording as not limited to enterprises is replaced by one naming the consumer rules, art. VI.103, 6° and art. VI.38, third paragraph (read in the archive, separate propositions).",
+          "resolutionEvidence": [
+            "p-f66adb3af415ddbfb804cd68",
+            "p-e304b1a8f4d1fd376874f670",
+            "p-d7af5494648cd81dedb2fc0d",
+            "p-5da1049eedbb8f3a7c2acdaf"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] 'The recipient is in no case obliged to pay or return; failure to respond is not consent' is a legal consequence, not a condition of the prohibition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Move it to the action text or to a consequence line.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The no-payment, no-return and no-consent consequence moved from conditions to the action (e2, e3); conditions are now empty.",
+          "resolutionEvidence": ["p-e304b1a8f4d1fd376874f670"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f1] Art. VI.109/3 sits in Book VI, title 4, chapter 2 'Oneerlijke marktpraktijken tussen ondernemingen' (section 3 'Agressieve marktpraktijken'). Despite 'aan een andere persoon', the chapter heading points to business-to-business relations; for consumers the parallel rule is art. VI.103, 6° (asking payment for, return or keeping of unsolicited products is an aggressive commercial practice in all circumstances). The actor text '(including another enterprise)' and the limitation leave the consumer case open without naming VI.103, 6°.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the actor or limitations that the article is placed in the chapter on market practices between enterprises and cite art. VI.103, 6° as the consumer-facing rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Chapter placement and art. VI.104/1, 2° now limit the actor; the limitation names art. VI.103, 6° and art. VI.38 as the consumer rules.",
+          "resolutionEvidence": [
+            "p-f66adb3af415ddbfb804cd68",
+            "p-d7af5494648cd81dedb2fc0d",
+            "p-5da1049eedbb8f3a7c2acdaf"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e304b1a8f4d1fd376874f670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f66adb3af415ddbfb804cd68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-23d140ca-9973-4251-bca8-1bb196c7a7e4",
+      "inputSha256": "5d471553bec41de63d53ecce2218258a8128d4c07a85b3b23a981571121dac10",
+      "outputSha256": "764d84f56a001a722078e771a4b6241c4acbb7e9279a54a72ee476850cec5902",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The repayment order of art. XIX.14, second paragraph, is a civil consequence that the court 'can' order, not a condition of the XIX.13 prohibition. Also worth stating that a 'schuldinvorderaar' is an enterprise collecting for another's account or collecting bought claims (art. I.22/1, 2° and 3°), so a creditor collecting its own invoices is not one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the XIX.14 line to a consequence or limitation ('the court may order repayment with late interest from payment') and add the I.22/1 definition to the actor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The art. XIX.14 repayment order moved to the action as a consequence the court may order; the actor now cites art. I.22/1, 2° and 3° (new e4, e5) and says a creditor collecting its own invoices is not a debt collector.",
+          "resolutionEvidence": ["p-52cb17aa16bbeafec4d2bc2a", "p-e2669a06c6dfe02ca721c345"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f80707856c3d5d44ef3d2d2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52cb17aa16bbeafec4d2bc2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2669a06c6dfe02ca721c345",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-24334a23-aab9-4c0b-94d9-ae1450afe227",
+      "inputSha256": "145af0092322ed86f61a574f39a6fabc26012a27a3e5ed0a57f634273a21bc7c",
+      "outputSha256": "13096410e4c69a4cc16320d9b8488d9246a59ef1612a54f78d21c0ef4601bdd3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The registration duty covers only amicable collection of consumer debts. Art. I.22/1, 1° defines 'minnelijke invordering van schulden' as a practice meant to make 'de consument' pay an unpaid debt, and the activity in 2° and XIX.6 builds on that definition (Book XIX 'Schulden van de consument', Title 2 'Minnelijke invordering van schulden van de consument'). The title, actor and action describe collection 'for another's account, or of debts bought for payment' with no consumer restriction, which reads as a general licensing duty for any debt-collection agency. The limitation that a company 'should check that any agency it instructs is on the FPS Economy list' inherits the same overreach for business debts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add 'of consumer debts' to the title, actor and action (art. I.22/1, 1° and 2°), and say in a limitation that collecting business-to-business debts is outside Book XIX.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title and actor narrowed to amicable collection of consumer debts, citing art. I.22/1, 1° (e10), the Book XIX scope sentence (e11) and the title 2 heading 'Minnelijke invordering van schulden van de consument' (e12); the limitation now says collection of business-to-business debts is outside Book XIX and limits the agency check to agencies collecting from consumers.",
+          "resolutionEvidence": [
+            "p-e2669a06c6dfe02ca721c345",
+            "p-04d97f054147c365c6e1b04c",
+            "p-47778764151caf8cc7c8e06d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f2] The dossier list leaves out the criminal-record extract the FPS Economy may request (§ 4, 4°, as amended by W 2024-05-03/21) and that the insurance may also be held by a third party meeting conditions set by the King (§ 4, 5°). The implementing royal decree ('volgens de door de Koning bepaalde voorwaarden') is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add § 4, 4° and the third-party option of § 4, 5°, and record the implementing royal decree as unread.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The action adds the criminal-record extract on request (§ 4, 4°, e13) and the third-party insurance option (§ 4, 5°, e14); the implementing royal decrees are recorded as not archived.",
+          "resolutionEvidence": ["p-720ebf5dd9790aa9f98c8654"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title and actor present registration as required for any 'amicable debt collection for another's account, or of debts bought for payment'. Art. XIX.6 sits in Book XIX ('Schulden van de consument'), title 2 'Minnelijke invordering van schulden van de consument', and the definitions in art. I.22/1 apply only to Book XIX: 'minnelijke invordering van schulden' (1°) is an act that aims to make 'de consument' pay an unpaid debt, and the 'activiteit' (2°) builds on it. The registration duty therefore concerns collection of consumer debts; collection of business-to-business debts is outside it. A construction company or a collector reading the proposition could wrongly conclude that B2B collection agencies need FPS Economy registration.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add 'of consumer debts' to the title and actor, quote art. I.22/1, 1°, and note that title 2 of Book XIX concerns amicable collection of consumer debts.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same as review a f1: 'of consumer debts' added to title and actor with art. I.22/1, 1° quoted (e10) and the title 2 heading cited (e12).",
+          "resolutionEvidence": ["p-e2669a06c6dfe02ca721c345", "p-04d97f054147c365c6e1b04c"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Timing gives only the 2024 amendment of the dossier; the registration duty itself applies from 1 September 2023 (law of 4 May 2023).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the 1 September 2023 commencement of art. XIX.6, § 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing adds the insertion of art. XIX.6 by the law of 4 May 2023, in force 1 September 2023 (e15).",
+          "resolutionEvidence": ["p-720ebf5dd9790aa9f98c8654"]
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f3] Since the law of 3 May 2024, § 4, 5° accepts an insurance certificate showing that the undertaking 'or a third party meeting conditions set by the King' holds the professional liability cover; § 4, 4° adds a criminal-record extract on request. The action omits both, and the conditions entry (FPS list publication) is not a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Mention the third-party insurance option and the criminal-record extract on request; move the list publication to limitations or a consequence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Third-party insurance option (e14) and criminal-record extract on request (e13) added to the action; the FPS list publication moved from conditions to the action's last sentence.",
+          "resolutionEvidence": ["p-720ebf5dd9790aa9f98c8654"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47778764151caf8cc7c8e06d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2669a06c6dfe02ca721c345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-720ebf5dd9790aa9f98c8654",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04d97f054147c365c6e1b04c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-27879d01-4a2c-4451-9df3-196f584928a2",
+      "inputSha256": "728d2d9f4bfeae08085d050a41877a59619a3af786088dac1c8c06cd52476b28",
+      "outputSha256": "2f70d3a99dd7a21f952339d3b2cb1330fbba74e4ee45d19e7a8f3e6e0aa92c97",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action rests on the Report to the King and the Council of State opinion (e2-e4). The binding exclusion is in the archived Public Procurement Act, art. 14/1, last paragraph ('Dit artikel is niet van toepassing op opdrachten waarvan het geraamde bedrag lager is dan of gelijk is aan het bedrag bepaald door de Koning'), read with art. 2 of the decree (e7). Note that the statutory exclusion disapplies the whole article, not only the operators' duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e7"],
+          "proposedCorrection": "Cite public-procurement-act-2016 art. 14/1, last paragraph, as the operative exclusion, keep the Report and opinion as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Public Procurement Act art. 14/1, last paragraph, quoted (e10) as the operative exclusion in conditions, noting it disapplies the whole article; the Report and the opinion remain context.",
+          "resolutionEvidence": ["p-1816f8fc2e943a7cd09f740b"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] Timing is empty. Under art. 5 of the decree, arts. 2-4 enter into force on the day fixed in art. 1, 3°, which the royal decree of 4 September 2023 set at 1 March 2024.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add: arts. 2-4 apply from 1 March 2024 (art. 5 with art. 1, 3° as amended).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing added: arts. 2-4 enter into force with the decree on the day fixed in art. 1, 3°, 1 March 2024 (art. 5, e11; art. 1, 3° as replaced, e12).",
+          "resolutionEvidence": ["p-ba965535245aab8f1d28ed83", "p-ffc9154f30d59ed16bcafce7"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] 'No duty to send electronic invoices' is a public-procurement rule only. Since 1 January 2026, art. 53, § 2bis of the VAT Code imposes a separate structured e-invoicing duty on Belgian-established taxable persons towards customers who must communicate a VAT number, which this procurement threshold does not lift.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a limitation that the EUR 3,000 procurement exclusion does not affect the VAT structured e-invoicing obligation of art. 53, § 2bis VAT Code where it applies to the customer.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Limitation added that the EUR 3,000 exclusion does not lift the VAT Code art. 53, § 2bis structured e-invoicing duty where that applies."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c608ba8895c76e681ef39a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9503db35d49f94bffd82af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c17432b9b12367a44beca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9c52176bf7a38c65868b57b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-718bb590f1515bed62e45ee8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c71a679d886f7a2caf3ea2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1816f8fc2e943a7cd09f740b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba965535245aab8f1d28ed83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc9154f30d59ed16bcafce7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-286add53-0e76-4e5e-abb2-c91dffa6b62f",
+      "inputSha256": "110293ef03fe9e5dbbaaa8135c1c2092c0e3dd08767cc226c0fb5e44780853d8",
+      "outputSha256": "110293ef03fe9e5dbbaaa8135c1c2092c0e3dd08767cc226c0fb5e44780853d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e68f11b678cd511f4fdbb9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-569f04a18ce6833de7fe7511",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-483ce8a9-c6d3-4f83-893b-5fae7fc8550f",
+      "inputSha256": "5dd59ce6024f01847f8e21c23e1904a6efb5983bee56a419b522903f6c28ee53",
+      "outputSha256": "5dd59ce6024f01847f8e21c23e1904a6efb5983bee56a419b522903f6c28ee53",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c8c45c93000381fff7711ee3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-59fd0bbe-4f0e-4af3-b69a-ae72711092ad",
+      "inputSha256": "fafc8fd14c67910dee19f7989c1c6af6b96b7a6236c95bd99e58c396c25eceb3",
+      "outputSha256": "1c42a9b0b72730434cbff2482efa3a25425de9e72dc323a4a1539604894cbee7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] The proposition rests only on the Report to the King and asks to verify the Code. VAT Code art. 53, § 3, third paragraph is archived (vat-code-art-53, text from 1 January 2026): the conditions of § 2bis, second to fourth paragraphs, apply to intra-VAT-unit invoices and special documents when a structured invoice would have been due had the recipient not been a member. The operative text agrees with the report.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite VAT Code art. 53, § 3, third paragraph (vat-code-art-53) as the binding source and keep the report as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "VAT Code art. 53, § 3, third paragraph (vat-code-art-53, text from 20 February 2026) is cited as the binding source (e2); the report stays as context.",
+          "resolutionEvidence": ["p-ebd5ebb2410ca74994b04280"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The report cites 'artikel 53, § 3, tweede lid'. In the archived VAT Code art. 53 (text from 1 January 2026 and from 20 February 2026), the rule that applies the § 2bis, second to fourth paragraph, conditions to intra-VAT-unit invoices and special documents is the third paragraph of § 3. The operative text is archived (vat-code-art-53) but not cited.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite vat-code-art-53, § 3, third paragraph, as the operative rule and note that the report's paragraph reference does not match the consolidated numbering.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "VAT Code art. 53, § 3, third paragraph cited (e2); the condition and a limitation note that the report's 'tweede lid' does not match the consolidated numbering.",
+          "resolutionEvidence": ["p-ebd5ebb2410ca74994b04280"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-30c96474815fe956e63b1e7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5a1874a9-333b-46fc-bd3d-f98ec5c0298d",
+      "inputSha256": "5edfc8a816829473025559de68b5d7407ef0d2e8d48b360f02e39eb6d0d26dac",
+      "outputSha256": "5edfc8a816829473025559de68b5d7407ef0d2e8d48b360f02e39eb6d0d26dac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3524c84a6cabb8144b60d526",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-61500d54-6e57-4df6-aa6c-2dab83479fec",
+      "inputSha256": "8d7b836c0af7f3d8bbb525cc1d8ca02bbba72c1024687e90ec78df597b52c3d9",
+      "outputSha256": "9a4301bca1672eaf5b54b4d2cff1f351fa7aa0244c8335d867383715d620f953",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] Timing is empty although point C applies from 1 January 2026 (art. 6 of the decree), and the current consolidated rubric I is archived (vat-royal-decree-44-annex-section-2-rubric-1, text from 1 January 2026) and shows point C unchanged.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'from 1 January 2026 (art. 6)' and cite the consolidated rubric I as the current text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing added: from 1 January 2026 (decree art. 6, e3), and the current consolidated rubric I is cited (e4, e5).",
+          "resolutionEvidence": ["p-71399a57e858cec7c46288aa", "p-02019e363946f3bd4bca5735"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] Timing is empty; rubric I, C of the annex to royal decree no. 44 applies from 1 January 2026 (art. 6 of the decree; confirmed by the archived Fisconet consolidation of rubric I).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the 1 January 2026 start date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "1 January 2026 start date added (e3, e5).",
+          "resolutionEvidence": ["p-71399a57e858cec7c46288aa", "p-02019e363946f3bd4bca5735"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de072463f7d587d8321cb110",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71399a57e858cec7c46288aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02019e363946f3bd4bca5735",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-8a3cc658-5185-4cf5-8127-a0fc990bc731",
+      "inputSha256": "7fb9b013b940fc38c751e87d876bd386b5b3d20fe1579aac8c29a1c1d9a5e4ce",
+      "outputSha256": "35c93da89edb6225314224e102b49864e08f3a83fc95829e71af7229934b4d37",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The obligation applies only to 'hierna vermelde leveringen', but the list is not stated; the condition reads 'Only the subsequently listed supplies' and the limitation asks to retrieve it. The list is archived in royal decree no. 1, art. 1 (vat-royal-decree-1-1992, text to 31 December 2025) and includes items that decide applicability for construction: 3° the operations of art. 20, § 2 (work in immovable property and related operations) and 4° supplies and services for erecting a building under VAT Code art. 64, § 4. The second paragraph (taxable persons under VAT Code art. 50, § 4 exempted for services) is also omitted. Without the list the proposition states no usable obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the list of art. 1, first paragraph, 1° to 12° (at least 3° and 4° for construction) and the second-paragraph exemption, citing the consolidated royal decree no. 1, and add 'replaced by KB 2025-07-08/02, art. 2, in force 1 January 2026' to timing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The list of royal decree no. 1, art. 1, first paragraph, 1° to 12° is now quoted (e2-e17), with 3° (operations of art. 20, § 2, which covers all work in immovable property within VAT Code art. 19, § 2, e4) and 4° (erection of a building, VAT Code art. 64, § 4) as a separate construction condition; the second-paragraph exemption for taxable persons under VAT Code art. 50, § 4 is an exception (e18); timing gives the 1 January 2026 replacement by KB 2025-07-08/02, art. 2 (e19).",
+          "resolutionEvidence": [
+            "p-a0031e0ab454b41e5ed8269e",
+            "p-abdad900221c584351f5d345",
+            "p-f8b1565de284a285ec7c2821"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The obligation depends entirely on 'the subsequently listed supplies', which the proposition does not read (its limitation asks to retrieve them). The archived consolidated royal decree no. 1 (Justel to 31 December 2025) shows the list in art. 1, first paragraph, 1° to 12°; for construction the decisive items are 3° (operations of art. 20, § 2, i.e. all work in immovable property within art. 19, § 2 VAT Code) and 4° (supplies and services for the erection of a building within art. 64, § 4 VAT Code). Without them the proposition cannot tell a construction company that it must invoice private customers for immovable works.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Read art. 1, first paragraph, 1° to 12° of vat-royal-decree-1-1992 and add the listed supplies, at least 3° and 4°, citing that source; keep the advance-chargeability branch.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as review a f1: art. 1, first paragraph, 1° to 12° read and added, 3° and 4° stated separately; the advance-chargeability branch is kept in conditions.",
+          "resolutionEvidence": ["p-a0031e0ab454b41e5ed8269e", "p-f8b1565de284a285ec7c2821"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] The timing entry restates the advance-chargeability condition instead of a date. The replaced introductory sentence applies from 1 January 2026 (KB 8 July 2025, art. 2, note (4) in the consolidated KB no. 1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the advance-chargeability branch to conditions and give 1 January 2026 as the start date of the new wording.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The advance-chargeability branch moved to conditions; timing now gives 1 January 2026 for the replaced introductory sentence (KB 2025-07-08/02, art. 2, e19).",
+          "resolutionEvidence": ["p-abdad900221c584351f5d345"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83555dafe009e9aae7826c73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0031e0ab454b41e5ed8269e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8b1565de284a285ec7c2821",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdad900221c584351f5d345",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ab851672-8b75-44b9-89f1-367735f80a65",
+      "inputSha256": "a005b0bbdf6351cf1f5893be793080ae41e6b110bee557856b319c1f3951210f",
+      "outputSha256": "13d6c839be6f7eb12c08d024c9475a03bf50d09c9524935033a11f01b9fd06aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Exceptions are empty although the archived Public Procurement Act art. 14/1 (public-procurement-act-2016) excludes contracts placed by autonomous public enterprises or holders of special or exclusive rights, development-cooperation contracts, diplomatic and consular contracts and international exhibitions (third paragraph), and contracts at or below the amount set by the King (fourth paragraph, EUR 3,000). The limitation says the Act was not reread.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. 14/1 third- and fourth-paragraph exclusions (or link the EUR 3,000 proposition) and cite the archived Act.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The art. 14/1 third-paragraph exclusions and the fourth-paragraph EUR 3,000 threshold (decree art. 2) were added as exceptions from the archived Public Procurement Act, which is now cited.",
+          "resolutionEvidence": ["p-1816f8fc2e943a7cd09f740b", "p-b9c52176bf7a38c65868b57b"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The exceptions are empty and the limitation says the statutory duty (Public Procurement Act art. 14/1) was not re-read, although it is archived (public-procurement-act-2016, Justel to 16 February 2026). Art. 14/1 excludes from the operators' duty contracts placed by autonomous public enterprises (art. 54/1 of the law of 21 March 1991) or persons with special or exclusive rights, development-cooperation contracts, contracts placed by diplomatic posts or consulates and contracts for international exhibitions (third paragraph), and disapplies the article for contracts with an estimated amount at or below the amount set by the King, EUR 3,000 excl. VAT (last paragraph; decree arts. 2-4). A deadline proposition that says the duty applies from given dates without these exclusions overstates its scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite public-procurement-act-2016 art. 14/1 and add as exceptions the third-paragraph exclusions and the EUR 3,000 threshold (cross-referencing the separate threshold proposition); note that the Concessions and Defence Acts were not re-read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Public Procurement Act art. 14/1 cited for the duty (action) and its third-paragraph exclusions and fourth-paragraph threshold (EUR 3,000, decree art. 2) added as exceptions; the limitation now says the Concessions and Defence Procurement Acts are not archived, so their own exclusions were not read.",
+          "resolutionEvidence": ["p-1816f8fc2e943a7cd09f740b", "p-b9c52176bf7a38c65868b57b"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f2] The archived Public Procurement Act annotates art. 14/1 as inserted by the law of 7 April 2019 with 'Inwerkingtreding: 01-03-2024', the last phase date; this is consistent with the phased commencement, and the computed earlier phase dates remain unverified inferences, as the limitation states.",
+          "resolution": "DISMISSED",
+          "resolutionNote": "No change needed: the reviewer confirms the existing limitation on the computed phase dates, which stays."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28770c8259d45b15ccfffa3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc9154f30d59ed16bcafce7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c608ba8895c76e681ef39a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9503db35d49f94bffd82af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1816f8fc2e943a7cd09f740b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9c52176bf7a38c65868b57b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-ad49bad6-2270-4b3b-b268-50cc670ed884",
+      "inputSha256": "9b012c9cc19629ac3c02f01bca5a8de0e64f7fe04f5a173c65b68d287bfb5c98",
+      "outputSha256": "00beeee1c7b458a117f2a05412db3bb6ca586776b34d56f56714b208b5d081d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The limitation asks to verify the current royal decree no. 8 and the royal decree of 17 December 2025; both are archived (vat-royal-decree-8-art-1, text from 1 January 2026; vat-royal-decree-2025-12-17). KB 17 December 2025, art. 11 repeals art. 4 and art. 10 adds a fourth paragraph to art. 1 of royal decree no. 8: structured invoices under VAT Code art. 53, § 2bis follow the rounding rules of the art. 13ter standards. The historical record should point to that current rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace the 'verify' limitation with a pointer to royal decree no. 8, art. 1, fourth paragraph (inserted by KB 17 December 2025, art. 10, from 1 January 2026), and set the actor to the taxable person rather than 'Researcher'.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The 'verify' limitation was replaced by a pointer to royal decree no. 8, art. 1, fourth paragraph, inserted by KB 17 December 2025, art. 10 (quoted, e3), with chapter 4 in force on 1 January 2026 (art. 33, e4); the actor is now the taxable person issuing structured invoices.",
+          "resolutionEvidence": ["p-8327c79033a12f2ce2455064", "p-5d92e9d8e6bb36917069d1f6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3ca8a9011ff5ff7bdc8e2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4867f58bde16a3b16bc21d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8327c79033a12f2ce2455064",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-c3344835-16b1-417e-99c4-cffb595d03d0",
+      "inputSha256": "31212ea0e116d9995c0c7d1ca3a2daeacb74b310259bce03e8e77f51c3dc418c",
+      "outputSha256": "31212ea0e116d9995c0c7d1ca3a2daeacb74b310259bce03e8e77f51c3dc418c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb2e19b764a62a143df717d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-d7e5b888-c01e-4d13-b322-099301f2c4b0",
+      "inputSha256": "1ae70d3cb7e982400ad5f550695c8bdff45acf0d66d795dac23cf4db2fdb6e47",
+      "outputSha256": "aeed8613fd46977646c2ebd868a51b97c17b2a977f258f4ed310be2a65236078",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The decree's art. 6 sets 1 January 2026, but art. 4 (rounding) was repealed by the royal decree of 17 December 2025, art. 11, before it applied (marker in passage p-4867f58bde16a3b16bc21d9e). A commencement record should say that art. 4 never took effect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: art. 4 repealed by KB 17 December 2025, art. 11; arts. 2, 3 and 5 apply from 1 January 2026.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception added: art. 4 repealed by KB 17 December 2025, art. 11 (e2, e3) before it applied; art. 33 of that decree brings art. 11 into force on publication (31 December 2025, e4, e5), the Justel note says 1 January 2026; both readings are shown and neither changes the result.",
+          "resolutionEvidence": [
+            "p-4867f58bde16a3b16bc21d9e",
+            "p-1818cdd815e78e481c157441",
+            "p-5d92e9d8e6bb36917069d1f6",
+            "p-764c6c3b3c9ace797186c718"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The proposition states the decree's commencement on 1 January 2026 without noting that art. 4 (rounding) was repealed by the royal decree of 17 December 2025, art. 11, with effect from the same date, so it never applied.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that art. 4 was repealed with effect from 1 January 2026 by KB 17 December 2025, art. 11 (vat-royal-decree-2025-12-17).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as review a f1: repeal of art. 4 by KB 17 December 2025, art. 11, added as an exception with both archived dates shown.",
+          "resolutionEvidence": ["p-4867f58bde16a3b16bc21d9e", "p-1818cdd815e78e481c157441"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71399a57e858cec7c46288aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4867f58bde16a3b16bc21d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1818cdd815e78e481c157441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-e8584279-e839-4d2d-b5ef-da4f96c2ca59",
+      "inputSha256": "868bc7299a15195f788085eb95fc60497374cf6c24c8b229214883a9e5bcab68",
+      "outputSha256": "0c65a491572f3ea7d1a8302cd79058b82bd0b6021bbb7fdee419f98ca8d95a28",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Since 20 February 2026 VAT Code art. 53, § 2bis, last paragraph (law of 10 February 2026, art. 4) relieves the issuer of the structured-invoice duty where the recipient cannot receive one for technical reasons; an ordinary invoice is still due. The duty that triggers art. 13ter is therefore narrower than the actor suggests.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the § 2bis last-paragraph exception (vat-code-art-53) as a cross-reference in exceptions or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The VAT Code art. 53, § 2bis, last-paragraph exception (recipient technically unable to receive; ordinary invoice still due) was added from the text from 20 February 2026 (e5-e7).",
+          "resolutionEvidence": ["p-72f5aef3b5b710f5b8d1cbdc", "p-c9b411e2e9d0e3a98e4a8e2c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb2e19b764a62a143df717d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20,
+      "detail": "exit 0; 6252 propositions; no warning names a proposition of this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 6252 records, 169 edges, 0 errors, 3 warnings (other propositions), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "guard: ok"
+    }
+  ],
+  "effort": {
+    "toolCalls": 66
+  },
+  "notes": "Improvement of 13 of 20 records after two blind Opus reviews; 7 records unchanged (PASS). Every finding was verified against the archived Public Procurement Act, royal decree of 9 March 2022, Code of Economic Law, royal decree no. 1, VAT Code art. 53, royal decree no. 44 rubric I and the royal decrees of 8 July and 17 December 2025. Reviews are reset to null on changed records; registers untouched."
+}

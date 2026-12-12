@@ -1,0 +1,506 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2d873fa81be8fa121834e1ca",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fin-c10d1-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f110d345cdf269c82df8abd5877867a8d3710ba3",
+  "startedAt": "2026-12-12T01:58:14Z",
+  "completedAt": "2026-12-12T01:59:50Z",
+  "assigned": [
+    "lk-1651a4c6-42e9-4ca3-9d7f-f8ff4b6435d7",
+    "lk-187be7e8-264c-454b-bc67-d53c3a2c4064",
+    "lk-3597e9f0-182a-4095-8733-f0f88e1c7e11",
+    "lk-4976c492-cd82-403a-8a17-4f2174e56294",
+    "lk-56d1bf13-d943-4dde-a725-15b0aa8432cd",
+    "lk-680f58ba-34f7-4f09-b3e0-555f730d4cd6",
+    "lk-6e9fab35-bc8d-4999-af99-241d39710a51",
+    "lk-7c91886e-43d2-4bbd-bea9-2875579bd9fe",
+    "lk-864d9aa5-bf62-42a8-96ba-3262a4e24fa7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1651a4c6-42e9-4ca3-9d7f-f8ff4b6435d7",
+      "inputSha256": "837b6c90701848f0a69f879c13a8dd7d55bda241e3c57262637adc6712f0e454",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "837b6c90701848f0a69f879c13a8dd7d55bda241e3c57262637adc6712f0e454",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer with workers, including construction companies using work equipment and organising a prevention service; no title-wide exclusion applies to the cited provisions.",
+        "blind": true
+      },
+      "notes": "Art. II.1-6 § 1, 4° read in full with II.1-1 (prevention adviser of the internal service), II.1-7 and II.1-10 (allocation to internal or external service). One actor, one task; 'bijhouden' rendered as keeping track; the record does not claim which notifications are owed. Book II title 1 has no relevant exclusion."
+    },
+    {
+      "propositionId": "lk-187be7e8-264c-454b-bc67-d53c3a2c4064",
+      "inputSha256": "ef756150ddabd0a1b8b14773728a830395b9d5bfaa985d53d8dd93e096b87178",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation adds that 'the manufacturer's limits and the risk analysis decide' when lifting must stop. Art. IV.4-17 says no such thing; it only sets the qualitative trigger. The gloss is reasonable practice but is stated as if it were the rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword to: 'Art. IV.4-17 sets no wind speed or other numeric weather threshold; this record does not say how the trigger is assessed in practice.'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f010ee0b383dce136786b7e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e1c2e57468605c8183e0379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f53c5e648e403ad239fe2bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ef756150ddabd0a1b8b14773728a830395b9d5bfaa985d53d8dd93e096b87178",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer with workers, including construction companies using work equipment and organising a prevention service; no title-wide exclusion applies to the cited provisions.",
+        "blind": true
+      },
+      "notes": "Art. IV.4-17 first sentence; actor via IV.4-5 (chapter III, non-guided loads). Both limbs of the trigger are cumulative ('en'), correctly stated. Book IV titles 1 and 4 hold no scope exclusion (IV.1-1 is only a definition of use; IV.4-1 to IV.4-4 are equipment requirements). Second sentence (anti-overturning measures) is a separate duty, left out correctly."
+    },
+    {
+      "propositionId": "lk-3597e9f0-182a-4095-8733-f0f88e1c7e11",
+      "inputSha256": "3edee69b42849f05a0c838d53dae0a1cb9e7e755b9ad50a8ae8bda450225246c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eb16a5aee552931c947e086b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15db2b915912afec182e4de0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35490653aa2856c5bfc017b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b1261b214419d9899a1cad3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3edee69b42849f05a0c838d53dae0a1cb9e7e755b9ad50a8ae8bda450225246c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer with workers, including construction companies using work equipment and organising a prevention service; no title-wide exclusion applies to the cited provisions.",
+        "blind": true
+      },
+      "notes": "Annex IV.2-1 point 3 with point 0 (risk-based applicability, subject to Book IV title 2) and art. IV.2-3 first paragraph as basis. One duty. Book IV title 2 has no scope exclusion."
+    },
+    {
+      "propositionId": "lk-4976c492-cd82-403a-8a17-4f2174e56294",
+      "inputSha256": "58f62e877f3b7e8e539d30b60fd3925a896bfb28b7005eca2d1bb5ba4ed864d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cbe8128e39abd875aa01cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71078968a03208b400eb6967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e1c2e57468605c8183e0379",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "58f62e877f3b7e8e539d30b60fd3925a896bfb28b7005eca2d1bb5ba4ed864d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer with workers, including construction companies using work equipment and organising a prevention service; no title-wide exclusion applies to the cited provisions.",
+        "blind": true
+      },
+      "notes": "Art. IV.4-15 second sentence; 'Met name' link to the planning duty correctly noted. Trigger and action match the text; procedure content not prescribed. Overlapping work zones (IV.4-11) is a separate duty."
+    },
+    {
+      "propositionId": "lk-56d1bf13-d943-4dde-a725-15b0aa8432cd",
+      "inputSha256": "03a4c8588af8a9dd62fa02b43f8e559a45f054309abeaedbfa349130df07bf8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eb16a5aee552931c947e086b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15db2b915912afec182e4de0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35490653aa2856c5bfc017b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b1261b214419d9899a1cad3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "03a4c8588af8a9dd62fa02b43f8e559a45f054309abeaedbfa349130df07bf8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer with workers, including construction companies using work equipment and organising a prevention service; no title-wide exclusion applies to the cited provisions.",
+        "blind": true
+      },
+      "notes": "Annex IV.2-1 point 2 with point 0; 'met name' and 'eventuele' (any) manufacturer instructions rendered correctly. Related post-assembly inspection of art. IV.2-14 is a separate duty."
+    },
+    {
+      "propositionId": "lk-680f58ba-34f7-4f09-b3e0-555f730d4cd6",
+      "inputSha256": "80815d9a0e84b8e21995baa94c44efcac0314993627c04275ef0d354fcc442be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor text cites 'art. II.1-6 § 1, 2° and 4°'. Point 4° (keeping track of notifications to the authorities) belongs to the sibling split record lk-1651a4c6; this record rests on 2°, c) only. A leftover from the compound record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change the actor text to 'The prevention advisers, as part of the management and operation of the prevention service (art. II.1-6 § 1, 2°, c).'",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5a888ed351a234d8209d2b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8699e7e7b309f101b45a054a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3efe93665db50b16e59e7454",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "80815d9a0e84b8e21995baa94c44efcac0314993627c04275ef0d354fcc442be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer with workers, including construction companies using work equipment and organising a prevention service; no title-wide exclusion applies to the cited provisions.",
+        "blind": true
+      },
+      "notes": "Arts. II.1-6 § 1, 2°, c) and I.6-12 read in full. Four-day trigger, replacement condition and 'only data it is competent for' match the text; employer duties of I.6-12 (copy to external medical section, 10-year retention, per operating site where there are several, availability to inspectors) are correctly kept out as separate duties. The 2024 bracketed model reference is dated correctly."
+    },
+    {
+      "propositionId": "lk-6e9fab35-bc8d-4999-af99-241d39710a51",
+      "inputSha256": "c1de9be394d3c3245824fb92fb314ddfa7f5cc63f2445cec1e096a419e4e2b20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4159bcd85783cf64eb1cbfc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fc75fa7d5dc05c62a81cd76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb16a5aee552931c947e086b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e752788d2b1b42b4c9b44620",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15db2b915912afec182e4de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e8b506bc912ad98520a083",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce88b6173587764d8cba9e3f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c1de9be394d3c3245824fb92fb314ddfa7f5cc63f2445cec1e096a419e4e2b20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer with workers, including construction companies using work equipment and organising a prevention service; no title-wide exclusion applies to the cited provisions.",
+        "blind": true
+      },
+      "notes": "Annex IV.2-2 point 3.13, third paragraph, second indent. The IV.2-12 second-paragraph scope (only insofar as directive-implementing rules do not or only partly apply), the risk-based applicability and the in-use qualification of point 1 are stated. Alternative triggers ('of') correct. Cleaning/repair and lubrication bans are separate records."
+    },
+    {
+      "propositionId": "lk-7c91886e-43d2-4bbd-bea9-2875579bd9fe",
+      "inputSha256": "1dc0cb26d7a006f1bc6a8c771d8791210d6844c9eb8ad59c08a0352136aa3163",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4159bcd85783cf64eb1cbfc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fc75fa7d5dc05c62a81cd76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb16a5aee552931c947e086b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e752788d2b1b42b4c9b44620",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15db2b915912afec182e4de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e8b506bc912ad98520a083",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce88b6173587764d8cba9e3f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1dc0cb26d7a006f1bc6a8c771d8791210d6844c9eb8ad59c08a0352136aa3163",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer with workers, including construction companies using work equipment and organising a prevention service; no title-wide exclusion applies to the cited provisions.",
+        "blind": true
+      },
+      "notes": "Annex IV.2-2 point 3.12 with the IV.2-12 scope and point 1 qualifications stated. Single prohibition. The related suitability duty of IV.2-1 applies independently of the IV.2-12 limitation but is a separate record."
+    },
+    {
+      "propositionId": "lk-864d9aa5-bf62-42a8-96ba-3262a4e24fa7",
+      "inputSha256": "0e87c94bd0fea8c8fc52921491a7791845c738c4faeb186a8f2cb97a5453042a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e1c2e57468605c8183e0379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cbe8128e39abd875aa01cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f010ee0b383dce136786b7e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0e87c94bd0fea8c8fc52921491a7791845c738c4faeb186a8f2cb97a5453042a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer with workers, including construction companies using work equipment and organising a prevention service; no title-wide exclusion applies to the cited provisions.",
+        "blind": true
+      },
+      "notes": "Art. IV.4-16 second paragraph; the exception's two limbs are cumulative ('en'), correctly stated. The power-failure duty of the first paragraph is a separate record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.4,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}
