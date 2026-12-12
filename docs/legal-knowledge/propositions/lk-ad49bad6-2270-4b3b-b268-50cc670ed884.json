@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ad49bad6-2270-4b3b-b268-50cc670ed884",
+  "kind": "reference",
+  "title": "Structured e-invoice VAT rounding: original explanatory report and repeal marker",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "e-invoicing-royal-decree-2025-07-08",
+      "sourceSha256": "d8232483ab8910f9db367b4cb71afe91f7149aea9b2edbe7af2101366a79b130",
+      "passageId": "p-b3ca8a9011ff5ff7bdc8e2a9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Overeenkomstig de Europese semantische en syntactische normen inzake elektronische facturering (zie hoger) is er voor gestructureerde elektronische facturen die aan die normen voldoen evenwel alleen afronding mogelijk van het totaalbedrag van de belasting dat op die facturen is opgenomen, en niet per lijn (per handeling) van de gestructureerde elektronische factuur."
+    },
+    {
+      "id": "e2",
+      "sourceId": "e-invoicing-royal-decree-2025-07-08",
+      "sourceSha256": "d8232483ab8910f9db367b4cb71afe91f7149aea9b2edbe7af2101366a79b130",
+      "passageId": "p-4867f58bde16a3b16bc21d9e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<Opgeheven bij KB 2025-12-17/06, art. 11, 002; Inwerkingtreding : 01-01-2026>"
+    },
+    {
+      "id": "e3",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-8327c79033a12f2ce2455064",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste tot en met het derde lid, gelden voor krachtens artikel 53, � 2bis, van het Wetboek uitgereikte gestructureerde elektronische facturen, de afrondingsregels die onderdeel uitmaken van in de in artikel 13ter van het koninklijk besluit nr. 1 van 29 december 1992 met betrekking tot de regeling voor de voldoening van de belasting over de toegevoegde waarde bedoelde normen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "vat-royal-decree-2025-12-17",
+      "sourceSha256": "84a7a2415e449d50a6e6f20f241c1b895b1ae617258fc4355fdd87e2f6806f32",
+      "passageId": "p-5d92e9d8e6bb36917069d1f6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Hoofdstuk 4 van dit besluit treedt in werking op 1 januari 2026."
+    }
+  ],
+  "actor": {
+    "text": "Taxable person issuing structured electronic invoices under VAT Code art. 53, § 2bis.",
+    "evidenceIds": ["e3"]
+  },
+  "action": {
+    "text": "The original explanatory report describes total-VAT rather than line-level rounding for conforming structured invoices; the archive marks article 4 repealed, so this is historical explanation. The current rule is royal decree no. 8, art. 1, fourth paragraph, added by the royal decree of 17 December 2025, art. 10: structured electronic invoices issued under VAT Code art. 53, § 2bis follow the rounding rules that form part of the standards referred to in art. 13ter of royal decree no. 1.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Repeal marker states effect on 1 January 2026.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Chapter 4 of the royal decree of 17 December 2025, which includes art. 10, enters into force on 1 January 2026.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived explanatory report and amendment marker. The current rule is read from the amending royal decree of 17 December 2025 (vat-royal-decree-2025-12-17); a consolidated text of royal decree no. 8 is not archived. Rounding rules inside EN 16931 and Peppol BIS are not archived.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; no executable rule. Empty arrays do not establish absence of other conditions or exceptions.",
+    "LR5 improvement 2026-12-11: after review run-lr5-opus-p102-a, the 'verify' note was replaced by a pointer to the current rule (royal decree no. 8, art. 1, fourth paragraph, inserted by the royal decree of 17 December 2025, art. 10, from 1 January 2026) and the actor changed from 'Researcher' to the taxable person."
+  ],
+  "review": null
+}

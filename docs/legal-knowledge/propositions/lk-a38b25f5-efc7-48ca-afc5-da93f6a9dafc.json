@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a38b25f5-efc7-48ca-afc5-da93f6a9dafc",
+  "kind": "obligation",
+  "title": "AI Act Annex XI: GPAI model energy information",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-47f0e78385e71ef57f9f7f98",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bekend of geraamd energieverbruik van het model."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-47f0e78385e71ef57f9f7f98",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Met betrekking tot punt e) kan, indien het energieverbruik van het model onbekend is, het energieverbruik gebaseerd zijn op informatie over de gebruikte rekenhulpmiddelen."
+    }
+  ],
+  "actor": {
+    "text": "General-purpose AI model provider under Annex XI.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Include known or estimated model energy consumption in technical documentation.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "If unknown, energy consumption can be based on information about compute resources used.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Read Article 53 and Annex XI scope, including open-source exceptions.",
+    "Archived consolidated wording only; effective period, authentic publication, amendments, exceptions and company applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
+    "propositionSha256": "97efeb9551cc12f5840412749a7c40590aa12d256e1d26cd0e0a202f2c08cf0b",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Annex XI section 1 of the AI Act was read and point 2(e) with its fallback is quoted correctly, but it binds providers of general-purpose AI models. Rejected as of no use to a company running Flie, which provides no such model."
+  }
+}

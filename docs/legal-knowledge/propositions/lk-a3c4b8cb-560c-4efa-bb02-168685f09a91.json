@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a3c4b8cb-560c-4efa-bb02-168685f09a91",
+  "kind": "financial",
+  "title": "Network operator compensation for personal-data breach damage",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-c867e7873f042048fe7b4aaa",
+      "versionId": "1375226",
+      "versionStart": "2019-06-21",
+      "versionEnd": "",
+      "quote": "Onverminderd de toepassing van artikel 82 van de algemene verordening gegevensbescherming is de netbeheerder aan de betrokkene vergoeding verschuldigd van de schade die de betrokkene lijdt als gevolg van een inbreuk in verband met de persoonsgegevens die de netbeheerder beheert, valideert en bewaart. De betrokkene dient hiervoor enkel de schade en het oorzakelijk verband tussen de inbreuk en de schade te bewijzen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-c867e7873f042048fe7b4aaa",
+      "versionId": "1375226",
+      "versionStart": "2019-06-21",
+      "versionEnd": "",
+      "quote": "De netbeheerder wordt in de rechten van de betrokkene gesteld ten opzichte van de veroorzaker van de inbreuk, voor de vergoeding die hij heeft betaald met toepassing van dit artikel."
+    }
+  ],
+  "actor": {
+    "text": "Network operator",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Compensate data subject for damage resulting from breach of personal data the operator manages, validates and stores; data subject must prove damage and causal link; operator is subrogated against breach causer for compensation paid.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Damage from breach of personal data within specified operator scope.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Article 4.1.11/6. Without prejudice to GDPR article 82; verify applicable version and liability facts.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
+    "propositionSha256": "25f17acb3fb3cd90a006e868985fd5612723cbc3a90ab0a482baec38b3e16e09",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 4.1.11/6 was read and the quotes match, but it makes network operators liable to data subjects for breaches of the data they hold. Rejected as of no use to a company running Flie."
+  }
+}

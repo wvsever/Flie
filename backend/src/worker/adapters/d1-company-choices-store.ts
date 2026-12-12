@@ -6,6 +6,7 @@ import type {
 import {
   DEFAULT_CHOICES,
   INVOICE_ARCHIVE_YEARS,
+  invoiceArchiveUntilSql,
   type AgencyAttendance,
   type ChoiceCard,
   type CompanyChoiceValues,
@@ -198,13 +199,14 @@ export class D1CompanyChoicesStore implements CompanyChoicesStore {
           .bind(...stampBinds, now, expectedVersion + 1),
       );
     // Turning the archive on keeps the invoice files already stored: each approved receipt with
-    // its image until 31 December of the seventh year after the year it was spent.
+    // its image until 31 December of the seventh year after the later of the year it was paid
+    // and the year it was sent in (ADR 0037, D-470ba215-7ab8-42d4-859a-212bd28412c4).
     if (values.invoiceArchive && changed.includes('invoiceArchive'))
       statements.push(
         this.db
           .prepare(
             `UPDATE expense_receipts
-             SET archive_until = printf('%04d-12-31', CAST(substr(spent_on, 1, 4) AS INTEGER) + ?)
+             SET archive_until = ${invoiceArchiveUntilSql('?')}
              WHERE state = 'approved' AND object_key IS NOT NULL AND archive_until IS NULL
                AND EXISTS (SELECT 1 FROM company_choices
                  WHERE id = 1 AND updated_at = ? AND version = ? AND invoice_archive = 1)`,

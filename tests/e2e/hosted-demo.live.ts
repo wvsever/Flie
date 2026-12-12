@@ -20,7 +20,7 @@ test('hosted demo authentication, personas and read-only role boundaries', async
   context,
   baseURL,
 }, testInfo) => {
-  test.setTimeout(90_000);
+  test.setTimeout(30_000);
   await page.addInitScript(() => {
     localStorage.setItem('flie.language', 'en');
   });
@@ -39,15 +39,29 @@ test('hosted demo authentication, personas and read-only role boundaries', async
   expect((await context.request.get('/api/v1/demo/personas')).status()).toBe(401);
   expect((await context.request.post('/api/v1/dev/reviewer')).status()).toBe(404);
 
+  const signInStarted = performance.now();
   await page.goto('/sign-in');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Try Flie');
+  const signInReadyMs = Math.round(performance.now() - signInStarted);
+  const navigation = await page.evaluate(() => {
+    const entry = performance.getEntriesByType('navigation')[0];
+    if (!(entry instanceof PerformanceNavigationTiming)) return null;
+    return {
+      ttfbMs: Math.round(entry.responseStart - entry.requestStart),
+      domContentLoadedMs: Math.round(entry.domContentLoadedEventEnd),
+      transferBytes: entry.transferSize,
+    };
+  });
+  console.log('Hosted sign-in timing:', JSON.stringify({ signInReadyMs, navigation }));
   await page.screenshot({ path: testInfo.outputPath('sign-in.png'), fullPage: true });
 
   const token = await identityToken();
+  const exchangeStarted = performance.now();
   const signedIn = await context.request.post('/api/v1/demo/ci-sign-in', {
     headers: { authorization: `Bearer ${token}` },
   });
   expect(signedIn.status()).toBe(204);
+  console.log('Hosted OIDC exchange ms:', Math.round(performance.now() - exchangeStarted));
   const session = await context.request.get('/api/v1/session');
   expect(await session.json()).toMatchObject({ user: null, demo: { reviewer: true } });
   expect((await context.request.get('/api/v1/members')).status()).toBe(401);
@@ -67,12 +81,17 @@ test('hosted demo authentication, personas and read-only role boundaries', async
     await page.goto('/persona');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Choose who to be');
     await page.getByText(label, { exact: true }).click();
+    const personaStarted = performance.now();
     await page
-      .getByRole('button', { name: `Continue as ${persona.displayName}`, exact: true })
+      .getByRole('button', { name: `Continue as ${persona.displayName}, ${label}` })
       .click();
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Hello', {
-      timeout: 20_000,
+      timeout: 5_000,
     });
+    console.log(
+      'Hosted persona ready:',
+      JSON.stringify({ role, durationMs: Math.round(performance.now() - personaStarted) }),
+    );
     expect(await (await context.request.get('/api/v1/session')).json()).toMatchObject({
       user: { id: persona.id, role },
     });

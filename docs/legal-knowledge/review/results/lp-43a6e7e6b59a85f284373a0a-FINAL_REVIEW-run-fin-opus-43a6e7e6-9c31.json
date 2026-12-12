@@ -1,0 +1,431 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-43a6e7e6b59a85f284373a0a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-fin-opus-43a6e7e6-9c31",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "4600e4ba1a5a49c066c53364c2589f3549c71764",
+  "startedAt": "2026-12-10T15:12:05Z",
+  "completedAt": "2026-12-10T15:15:57Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03",
+      "sourceSha256": "3bd4be08bd436cc75457cc8a5cac19c5e3528a300598f0ea45f4d4d79f5826de"
+    },
+    {
+      "sourceId": "flemish-vlarem-ii-annex-1-rubrics-16-18-2026-11-03",
+      "sourceSha256": "ab7cd3214d31e49b01b3612830750301497b9631804fc228bd7064e7ee9ad154"
+    },
+    {
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a"
+    }
+  ],
+  "assigned": [
+    "lk-a0888021-6403-43ae-83e1-749d1579abbf",
+    "lk-c1945771-37fa-429d-8ce0-c2918f5b4cb7",
+    "lk-cad9d7c1-4abe-4433-bcb2-a386c7014171",
+    "lk-fd6e9078-6892-493a-b203-699c6da3542e",
+    "lk-7016b71a-2f4a-42a2-af92-000000000073",
+    "lk-470a2ac8-80f7-47d5-8d50-a412f135d245"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a0888021-6403-43ae-83e1-749d1579abbf",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "evidenceIds": ["e10", "e11"],
+          "explanation": "The tank-park exception in art. 5.6.1.3.15 sits only in the second paragraph ('Behalve in het geval van een tankenpark brengen zij ... klever of plaat aan'). The certificate duty in the first paragraph carries no tank-park exception, so the text does state that the certificate is still drawn up and signed for tank-park tanks. Saying the text 'does not say whether the certificate duty ... still applies' casts doubt on a duty the text states plainly. Only whether the colour classification has any form without a label is genuinely open.",
+          "proposedCorrection": "Say that the certificate duty applies to tank parks as well (first paragraph has no exception) and that only the sticker or plate is not applied; keep the colour question open.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.1.1 § 1, scope rubric 6.4"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.1.1 § 2, transport short-term storage exclusion and port/quay counter-exception"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 1 rubric 6.4 1° and 2° (version 2026-11-03)"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 1 rubric 6.4 3°"
+        },
+        {
+          "passageId": "p-e785d3dbc855878e30175c6f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.2.9 (from 2025-01-01): certificate, signature, label on the fill pipe, colours"
+        },
+        {
+          "passageId": "p-1bbe4a3d0b85997d8d9927e2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.3.15 (from 2025-01-01): same duties, on or near the fill pipe, tank-park exception for the label"
+        },
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.6.1.2.10: red label at the end of the (extended) orange period, claimed in lk-c1945771"
+        },
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.6.1.3.16: as above"
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.6.1.2.11 § 1-2: existing-tank exemption covers distance, prohibition and construction rules, not the label rules"
+        }
+      ],
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+      ],
+      "notes": "Formal review: read arts. 5.6.1.1.1, 5.6.1.2.9-5.6.1.2.11 and 5.6.1.3.15-5.6.1.3.16 (versions from 1 January 2025) and annex 1 rubric 6.4 in the archive; every quote is exact (legal-review check passes), actor (expert or recognised heating-oil technician, 'zij'), modality, both colour sets and the above-ground 'on or near' and tank-park wording match, and the record is atomic (one actor, trigger 'check at placement or periodic inspection', consequence 'certificate and label'). As one of four successors of lk-6fdadc6a it carries a valid SPLIT_FROM edge with its own evidence; together with lk-c1945771, lk-cad9d7c1 and lk-fd6e9078 it covers every claim of the original (certificate and label and colours here; filling regime, orange period, once-only orange and written extension in lk-c1945771; fourteen-day report in lk-cad9d7c1), and the only addition, the operator's repair duty in lk-fd6e9078, is quoted from the same paragraphs and was requested by initial finding f1. The original keeps its text, review and digest a1a7e423 with lifecycle SPLIT listing exactly these four successors; the graph check reports no error. Applicability checked: yes — it concerns a construction company only as operator of a rubric 6.4 tank (e.g. a depot diesel or heating-oil tank of 200 l or more, flash point above 60 °C, no GHS02), where the expert's label decides whether the company may fill; classification of a particular tank is correctly left unconcluded.",
+      "inputSha256": "9af4e69ecc0ce4a446377c23f3e905bbc5cc339ec64a71c6b4a310915300d47c",
+      "digestVersion": "2"
+    },
+    {
+      "propositionId": "lk-c1945771-37fa-429d-8ce0-c2918f5b4cb7",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "evidenceIds": ["e13", "e20"],
+          "explanation": "For above-ground tanks the timing claim says the orange period starts on the first day of the month following the month on the label and that a new check is carried out before it ends. Both statements are in art. 5.6.1.3.16 ('Die gaat in op de eerste van de maand die volgt op de maand, vermeld op de bedoelde oranje klever of plaat. In dit geval wordt een nieuwe controle uitgevoerd vóór het verstrijken van voormelde termijn.'), and the passage p-599b3be0ed38b2c2bf51e60c is cited, but neither sentence is in the quotes e13 or e20, which stop at 'maximum zes maanden.' The claim is correct; its quotation is incomplete.",
+          "proposedCorrection": "Extend e13 (or add a quote) with the two following sentences of art. 5.6.1.3.16, second paragraph.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.1.1 § 1, scope rubric 6.4"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.1.1 § 2, transport short-term storage exclusion and port/quay counter-exception"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 1 rubric 6.4 1° and 2° (version 2026-11-03)"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 1 rubric 6.4 3°"
+        },
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.2.10: green may, orange transitional period with 'en geëxploiteerd', once-only orange, extension, red/no-label bans"
+        },
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.3.16: 'Alleen' green, orange only 'gevuld of bijgevuld', same bans; start-date sentence read but not quoted (f1)"
+        },
+        {
+          "passageId": "p-1bbe4a3d0b85997d8d9927e2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.3.15: tank-park exception for the label, basis of the stated unknown"
+        },
+        {
+          "passageId": "p-e785d3dbc855878e30175c6f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.6.1.2.9: colour definitions, claimed in lk-a0888021"
+        },
+        {
+          "passageId": "p-2caa81e28b60f75ad2e528ad",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.6.1.2.11 § 1-2: existing-tank exemption covers distance, prohibition and construction rules, not the label rules"
+        }
+      ],
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+      ],
+      "notes": "Formal review: read arts. 5.6.1.2.10 and 5.6.1.3.16 in full with their label articles and art. 5.6.1.1.1; the prohibitions (red label or none, 'te vullen of te laten vullen'), the green permission with 'Alleen' only above ground, the orange period (underground 'en geëxploiteerd', above ground filling only, left open), once-only orange, the exceptional written extension with follow-up and red label at its end, and the tank-park unknown all match the text; the passive addressee is correctly marked as inferred. Initial findings f2-f5 on lk-6fdadc6a are resolved here as stated; one MINOR quotation gap remains (f1). Record is atomic enough: one regime (filling by label state), with the expert appearing only for the exception to the period. SPLIT_FROM edge consistent. Applicability checked: yes — directly relevant to a construction company filling or having filled its own rubric 6.4 depot tank or a fuel supplier doing so; Flie cannot see the label and the record says so.",
+      "inputSha256": "5ea2d02a476bcbe6fc6331a0fb092b0c179039f577fe12c907ea0b0ee080324b",
+      "digestVersion": "2"
+    },
+    {
+      "propositionId": "lk-cad9d7c1-4abe-4433-bcb2-a386c7014171",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.1.1 § 1, scope rubric 6.4"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.1.1 § 2, transport short-term storage exclusion and port/quay counter-exception"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 1 rubric 6.4 1° and 2° (version 2026-11-03)"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 1 rubric 6.4 3°"
+        },
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.2.10, fifth paragraph: fourteen-day report"
+        },
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.3.16, fifth paragraph: same report"
+        },
+        {
+          "passageId": "p-e785d3dbc855878e30175c6f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.6.1.2.9: red label definition"
+        },
+        {
+          "passageId": "p-1bbe4a3d0b85997d8d9927e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.6.1.3.15: red label definition"
+        }
+      ],
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+      ],
+      "notes": "Formal review: read the fifth paragraphs of arts. 5.6.1.2.10 and 5.6.1.3.16; actor (recognised environmental expert, competent expert or heating-oil technician), trigger (red label applied), period (fourteen days, counting left open) and recipients (supervisor, and the drinking-water company for tanks in a water-catchment area or protection zone I-III) are quoted exactly from both articles; the record is atomic, its form/supervisor identity unknowns are stated, and its SPLIT_FROM edge is consistent. Applicability checked: yes — the duty falls on the expert, not on a construction company; for the company it is context only (a red label may be reported to the supervisor), which the record does not overstate.",
+      "inputSha256": "228a3349501f63dd0b7e636e679152323bfb0c5f066954cf59b38ceb16c661a8",
+      "digestVersion": "2"
+    },
+    {
+      "propositionId": "lk-fd6e9078-6892-493a-b203-699c6da3542e",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/relationships/0",
+          "explanation": "This duty was not claimed in the compound original lk-6fdadc6a; it is an addition to the split, quoted from the same paragraphs of arts. 5.6.1.2.10 and 5.6.1.3.16 and requested by initial finding f1. The trigger 'red label' is inferred from the sentence's position after the red-label ban and is labelled as such. Recorded so that the split is not read as a pure partition of the original.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.1.1 § 1, scope rubric 6.4"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.1.1 § 2, transport short-term storage exclusion and port/quay counter-exception"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 1 rubric 6.4 1° and 2° (version 2026-11-03)"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Annex 1 rubric 6.4 3°"
+        },
+        {
+          "passageId": "p-dd548b7f4e9e67fabc22086b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.2.10, fifth paragraph: 'De exploitant treft alle nodige maatregelen ...'"
+        },
+        {
+          "passageId": "p-599b3be0ed38b2c2bf51e60c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.6.1.3.16, fifth paragraph: 'De exploitant dient alle nodige maatregelen te treffen ...'"
+        }
+      ],
+      "registerLinks": [
+        "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+        "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"
+      ],
+      "notes": "Formal review: read the fifth paragraphs of arts. 5.6.1.2.10 and 5.6.1.3.16; actor (operator), action (all necessary measures in line with the expert's certificate, then a new check), the inferred red-label trigger and the open points (no period, who checks, failure) are stated correctly and quoted exactly; the reading of the incomplete above-ground verb ('dient onderworpen') as 'must be subjected' is the natural one. Atomic, SPLIT_FROM consistent. Applicability checked: yes — binds a construction company that operates a rubric 6.4 tank which received a red label.",
+      "inputSha256": "cab238a78c925834c1e1fec313c9468bb56927b024634e2551b5e7b1a99db5ee",
+      "digestVersion": "2"
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000073",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e1"],
+          "explanation": "The limitation lists paragraphs 2 to 4 of art. 5.16.4.3.3 as not claimed, but the article also has § 5 (only vehicles needed for supply, loading and unloading of the containers or indispensable works may enter the enclosed zone). § 5 is read in the archive (p-ec718c9d382f09908aa7bc09) and is neither claimed nor listed as unclaimed, so the coverage statement is incomplete.",
+          "proposedCorrection": "List paragraphs 2 to 5 as not claimed, naming the vehicle-access restriction of § 5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ed03c5cc9766e97797175b3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.16.4.3.3 § 1: enclosure at least 2.50 m and prohibitions in the zone"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.16.4.1.1: section applies to subrubric 16.4, not to loading/unloading of tankers"
+        },
+        {
+          "passageId": "p-522dacacc5141a0894b839f1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "ToC heading subsection 5.16.4.3 (LPG filling centres)"
+        },
+        {
+          "passageId": "p-ea26e5b91cc1b5abae5f619b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.16.4.3.1 § 4: degassing places plus 3 m zone"
+        },
+        {
+          "passageId": "p-10aaa2c61c4bdef3aaa03ef6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 5.16.4.3.1 § 5: pumps and compressors places"
+        },
+        {
+          "passageId": "p-bff240903245902c40108b56",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "ToC heading subsection 5.16.4.4 (LPG stations for motor vehicles), scope boundary"
+        },
+        {
+          "passageId": "p-1bf5e024841236a2a25747f7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.4.3.1 § 1: definition of the filling post (3 m)"
+        },
+        {
+          "passageId": "p-141d075708fe6a7a8c356640",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.4.3.3 § 2, listed as not claimed"
+        },
+        {
+          "passageId": "p-659b5ec7d26dbfd5a7329367",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.4.3.3 § 3, listed as not claimed"
+        },
+        {
+          "passageId": "p-9dad7cb278f2046375f50c5b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.4.3.3 § 4, listed as not claimed"
+        },
+        {
+          "passageId": "p-ec718c9d382f09908aa7bc09",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.16.4.3.3 § 5, vehicle access; not claimed and not listed (f1)"
+        }
+      ],
+      "registerLinks": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+      "notes": "Formal review: read art. 5.16.4.3.3 in full, art. 5.16.4.3.1 (filling post and other spaces), art. 5.16.4.1.1 (scope) and the table of contents of section 5.16.4 in the archive, and checked that rubric 16.4 still exists in annex 1 (version 2026-11-03, non-household filling of mobile containers and supply of motor vehicles); initial MAJOR f1 (scope misstated as gas filling station) is resolved — title, actor and conditions now name filling centres for mobile LPG containers, subrubric 16.4, with the tanker exclusion quoted — and MINOR f2-f4 are resolved (2.50 m inclusive, passive prohibition with inferred operator, single undated version described). Applicability checked: yes — a construction company is concerned only if it operates a subrubric 16.4 filling centre for LPG containers, which is rare; the record does not claim more.",
+      "inputSha256": "4a1a7e37c7d08a6a6853e89b13db0cb5076b45a15d194d1e4c6408b7b6152233",
+      "digestVersion": "2"
+    },
+    {
+      "propositionId": "lk-470a2ac8-80f7-47d5-8d50-a412f135d245",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/4/text",
+          "evidenceIds": ["e7"],
+          "explanation": "Point 6° says 'Daarvoor zijn de nodige kennis, richtlijnen en middelen beschikbaar': the knowledge, instructions and means must be available (in advance) for calamities. The condition renders it as measures 'taken immediately with the necessary knowledge, instructions and means', which loses the standing availability requirement. Not material to the main duties.",
+          "proposedCorrection": "Say: the necessary knowledge, instructions and means are available for this.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0228b9e3e01162c7381e1ca2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 6.1.1.1 (version from 2024-04-08, only version in the archive): chapeau, points 1°-8° and exception for 4°-6°"
+        },
+        {
+          "passageId": "p-abd0b71b906a8873a9ef23cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 4.4.2 (version from 2012-06-01): dilution prohibition with its three purposes"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 6.1.1.2 § 1 (version from 2026-07-23): actors 2° to 8° named in the exception; 9° and 10° correctly not included"
+        }
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Formal review: read art. 6.1.1.1 in full, art. 4.4.2 and art. 6.1.1.2 § 1 (current list 1° to 10°) in the archived VLAREMA consolidation; initial MAJOR f1 (blanket dilution ban) is resolved by restricting point 3° to dilution within the meaning of art. 4.4.2 with its three purposes quoted, MINOR f2 (actor) and f4 (collect and process according to nature) are resolved, f3 (atomicity, point 8°) is acceptably bounded as one list of one article, and the exception (points 4°-6° only, actors of art. 6.1.1.2 § 1, 2° to 8°) is correct. Applicability checked: yes — applies to any construction company transporting, loading or unloading its own site waste; the exemption for self-employed or small businesses under ten employees taking own waste to collection points and for waste from maintenance services at third parties is directly relevant and correctly limited to points 4°-6°.",
+      "inputSha256": "478a186a0d285bdf783cf7f5f9c5f25b77107184a2564e2d41b8f4659978044e",
+      "digestVersion": "2"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --today 2026-12-10 (worktree, read-only, no --output)",
+      "result": "PASS",
+      "seconds": 18,
+      "detail": "All propositions validate; quotes, passages and version dates of the six assigned records accepted; digests equal the assigned final digests; lk-6fdadc6a lifecycle SPLIT, digest a1a7e423 unchanged."
+    },
+    {
+      "command": "legalfactory.graph.check_graph over all propositions (worktree)",
+      "result": "PASS",
+      "detail": "0 errors, 0 warnings, 0 unresolved references; 4 edges (the SPLIT_FROM edges)."
+    },
+    {
+      "command": "digest v2 recomputed (legal-review.proposition_digest) against packets and assignment",
+      "result": "PASS",
+      "detail": "All six match."
+    }
+  ],
+  "effort": {
+    "wallSeconds": 232.0
+  },
+  "notes": "Single final reviewer (Opus) for this P2 package after the Fable initial review and the Sonnet improvement; not the author or last editor of any assigned record. Source hashes recomputed from the worktree files. Split of lk-6fdadc6a checked: original unchanged apart from schemaVersion 1.1.0 -> 1.2.0 and the added lifecycle block (digest unchanged, review retained as historical); lifecycle.successorIds equals the four successors, each successor carries one SPLIT_FROM to the original with its own quotes, no successor carries a lifecycle, and the union of successors covers every claim of the original; the only addition is the operator's repair duty (lk-fd6e9078), quoted from the same paragraphs. Not read: the Belgian Official Gazette texts (only the Codex Vlaanderen consolidation is archived), VLAREM II chapter 5.17 label rules for GHS02 fuels (parallel wording seen at art. 5.17.4.2.9 ff., not compared, stated as out of scope in the records), and annex 1 rubric 16.4 beyond its heading row. No CRITICAL or MAJOR finding open."
+}

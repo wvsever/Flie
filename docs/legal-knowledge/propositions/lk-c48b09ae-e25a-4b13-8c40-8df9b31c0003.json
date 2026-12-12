@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-c48b09ae-e25a-4b13-8c40-8df9b31c0003",
+  "kind": "deadline",
+  "title": "CRA severe incident reporting timetable",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-08eb28ef-900f-4ffa-bde0-51784be06bad"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "een vroegtijdige waarschuwing over een ernstig incident dat gevolgen heeft voor de beveiliging van het product met digitale elementen, zonder onnodige vertraging en in elk geval binnen 24 uur nadat de fabrikant er kennis van heeft gekregen"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tenzij de relevante informatie reeds is verstrekt, een incidentmelding, zonder onnodige vertraging en in elk geval binnen 72 uur nadat de fabrikant kennis heeft gekregen van het incident"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-b399a48edea1fba954bcc93e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tenzij de relevante informatie reeds is verstrekt, binnen één maand na de indiening van de incidentmelding uit hoofde van punt b), een eindverslag"
+    }
+  ],
+  "actor": {
+    "text": "Manufacturer of product with digital elements",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "action": {
+    "text": "Submit the Article 14(4) early warning, incident notification and final report for a serious product security incident.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Serious incident within Article 14(3)–(5); not merely any incident.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Later notifications subject to relevant information already supplied.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "24 hours and 72 hours after awareness; final report within one month after incident notification.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Verify scope, commercial activity, role, Article 71 application dates and transitional provisions; no conclusion on Flie itself.",
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
+    "propositionSha256": "2299b7dfdfb3f66d18a354e75b10a1dcdc96f2cfdd805666c9ab6418f5b85dd1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: read Article 14(3)-(7) and Article 71(2) of Regulation (EU) 2024/2847; the 24-hour, 72-hour and one-month reports for a severe incident are quoted as written, and Article 14 applies from 11 September 2026. It bears on the register's assessment and on the vulnerability handling in SECURITY."
+  }
+}

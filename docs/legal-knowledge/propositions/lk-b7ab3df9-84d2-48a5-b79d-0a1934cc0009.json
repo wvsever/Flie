@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0009",
+  "kind": "exception",
+  "title": "Limited driving without driver card",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b",
+      "passageId": "p-0af81d151156b3b8cc50725d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Onder de in lid 4 genoemde omstandigheden kan de bestuurder gedurende ten hoogste 15 kalenderdagen, of gedurende een langere termijn als dit noodzakelijk is om het voertuig naar het bedrijf terug te rijden, zonder kaart blijven rijden, mits de bestuurder kan aantonen dat hij binnen die termijn de kaart niet kan overleggen of gebruiken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien de bestuurderskaart beschadigd, defect, verloren of gestolen is, maakt de bestuurder:"
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "aan het begin van de rit een afdruk van de gegevens van het door hem bestuurde voertuig"
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-tachograph-regulation-165-2014",
+      "sourceSha256": "71abad364a26314f4ac37157a26be2278f94e38317faff4046e3ccfa84065f3b",
+      "passageId": "p-ec7c391134630582e6f1f026",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "aan het eind van de rit een afdruk van de gegevens betreffende de tijden die door de tachograaf zijn geregistreerd"
+    }
+  ],
+  "actor": {
+    "text": "Driver in Article 29(4) circumstances",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May continue without card for up to 15 calendar days, or longer where necessary to return vehicle to premises, provided inability to present or use the card can be demonstrated.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Article 29(4) circumstances and demonstrable inability to present or use card.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "While driving without the card, the driver makes a printout of the vehicle data at the start of the journey and another at the end, with identification and signature (Article 35(2)).",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Longer than 15 calendar days only when necessary to return the vehicle to the undertaking.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Dutch consolidation of 31 December 2024. Verify current law, Regulation 561/2006 scope, national procedures, derogations, amendments and cross-references; this proposition does not establish that a specific construction journey is in scope.",
+    "Research only; no effective period established. Empty claim arrays do not establish absence of conditions or exceptions."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
+    "propositionSha256": "84359322eee36fc827b406aff1eff45420ff74c2b647f7717ccfae299e6a14d8",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Art. 29(5) of Regulation 165/2014 was read with Art. 29(4) and Art. 35(2), now added as the printout condition while driving without a card. It concerns the company's drivers of vehicles that need a tachograph."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-5ec93463-6ec5-479b-94ad-2dff0fd30cb1",
+  "kind": "obligation",
+  "title": "AI Act Article 92(5): access for model evaluation",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-d7e412bc38fb3a779b6a83d2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van lid 1 kan de Commissie verzoeken om toegang tot het betrokken AI-model voor algemene doeleinden via API’s of andere passende technische middelen en instrumenten, waaronder de broncode."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-d7e412bc38fb3a779b6a83d2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "verlenen de personen die krachtens de wet of hun statuten gemachtigd zijn om hen te vertegenwoordigen, de gevraagde toegang namens de aanbieder van het betrokken AI-model voor algemene doeleinden."
+    }
+  ],
+  "actor": {
+    "text": "Authorised representatives of relevant GPAI model providers.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Provide the requested model access on behalf of the provider.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Commission request for an Article 92 evaluation.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Access is request-specific; do not infer a public source-code disclosure duty or give anyone access without verification.",
+    "Archived consolidated wording only; effective period and applicability not independently reviewed. Empty arrays are not proof of absence. No executable rule."
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
+    "propositionSha256": "f23f76d4c98f0db6d69d8808807a210b8113fb7d1b247f32f327b92d380c35a7",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Art. 92(1) to (7) of the AI Act were read and the text is quoted correctly, but it concerns access the Commission may request from providers of general-purpose AI models. Rejected as of no use to a company running Flie, which provides no such model."
+  }
+}

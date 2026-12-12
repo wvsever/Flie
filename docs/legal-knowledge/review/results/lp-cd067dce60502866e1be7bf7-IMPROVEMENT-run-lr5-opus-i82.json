@@ -1,0 +1,1422 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-cd067dce60502866e1be7bf7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i82",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d93da2ef168b6342268587c35744f47cfcc9d81b",
+  "startedAt": "2026-12-11T08:17:49Z",
+  "completedAt": "2026-12-11T08:22:41Z",
+  "assigned": [
+    "lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0",
+    "lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0",
+    "lk-2ddd2c2f-dcdc-4d58-a9aa-1845ecce896c",
+    "lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf",
+    "lk-854df95f-61da-4218-9f13-0d588d100e15",
+    "lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414",
+    "lk-9c1fbc4d-e946-425b-a240-44689505fa36",
+    "lk-9e6511b9-1c8d-4972-b1f9-d05389f0ffa8",
+    "lk-a37d60a0-8718-4e3d-9c9f-9c4a2c3b642f",
+    "lk-a46b69d1-b0b5-4787-957f-04eb49e1fcaa",
+    "lk-af703a82-1ade-4da7-ab00-adeba4bf671a",
+    "lk-bf1ff14e-c062-4c0c-9dc7-5b274a5b3275",
+    "lk-c4d65080-1cb5-4df2-9cd7-578c431953ae",
+    "lk-cb216ecc-4dff-46e4-bca5-c3688f62ecd4",
+    "lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9",
+    "lk-dfcd2e65-39d0-43e5-beca-74837cbddccc",
+    "lk-e011c25e-ae64-4a6a-afc9-29ec23700d83",
+    "lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09",
+    "lk-e50cc514-7fc7-469a-96d2-f49651165cec",
+    "lk-f139c3f0-1a55-46ad-82b0-832aa8ae7ded"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6256 propositions; 88 warnings, none naming a proposition of this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 6256 records, 173 edges, 0 errors, 3 warnings (other propositions), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "exit 0; 566 valid result files, 0 invalid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "guard: ok; 73 changed files checked"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  },
+  "items": [
+    {
+      "propositionId": "lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0",
+      "inputSha256": "38f399b1e89a693d1c7f025d130f33a70b78760f12f99dc7070b4d7460cbb94f",
+      "outputSha256": "55912371c1457bba2bac5d963aaee00671c028daecbf48414f691a9aa122c3b1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus a f1] Art. 9 § 4, first paragraph, of the same decree (p-35bfbb6cc2a21ad20599fa07, as replaced in 2017) allows the contract documents to derogate from art. 38/7 in duly justified cases without showing that the derogation is necessary. The limitations only say generically that 'art. 9 allows derogations'; the specific, lighter derogation regime for art. 38/7 qualifies the title's 'mandatory' clause and is not stated.",
+          "proposedCorrection": "Add an exception: under art. 9 § 4, first paragraph, the contract documents may derogate from art. 38/7 in duly justified cases without demonstrating necessity; the list of derogations is stated at the front of the specifications.",
+          "resolutionNote": "Art. 9, § 4, first paragraph, second sentence verified ('Van de artikelen 38/7, 38/9, ' ... 'kan echter afgeweken worden in behoorlijk verantwoorde gevallen zonder dat het noodzakelijk karakter van de afwijking moet worden aangetoond.'); added as an exception with the front-of-specifications list (last paragraph) and the financing-design-execution carve-out.",
+          "resolutionEvidence": ["p-35bfbb6cc2a21ad20599fa07"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "explanation": "[Opus b f1] Art. 9 § 4, first paragraph, second sentence (archived passage p-35bfbb6cc2a21ad20599fa07) lets the contract documents derogate from art. 38/7 in duly justified cases without having to show that the derogation is necessary, a lighter test than for other mandatory provisions; art. 38/7 is also not in the list of derogations that must be expressly motivated. The proposition only says 'art. 9 allows derogations', which understates how easily the 'mandatory' clause can be set aside.",
+          "proposedCorrection": "In the limitation, state that under art. 9 § 4 the contract documents may derogate from art. 38/7 in duly justified cases without demonstrating necessity, and that the derogation is listed at the front of the specifications (art. 9 § 4, last paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as review A f1; the exception also records that art. 38/7 is not in the express-motivation list of art. 9, § 4, second paragraph (quoted start of that list, e13). A dated limitation line records the change.",
+          "resolutionEvidence": ["p-35bfbb6cc2a21ad20599fa07"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e13312f274a00db87afcd463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ce7a2f510eb164c3afd3bdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: findings of reviews p106-a and p106-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0",
+      "inputSha256": "913f78b91688505162967543dd1e3d47c491a96698f8ed74e8477541c59b23c8",
+      "outputSha256": "584da2df620ab75c6eed119a06a71026ee3449ac5925712763086b1fb7f4a713",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12"],
+          "rootCause": "COMPOUND",
+          "explanation": "[Opus a f1] The condition restates the full art. 19 list of the royal decree of 30 June 1996, which is also stated as its own proposition (lk-e50cc514-7fc7-469a-96d2-f49651165cec). The two statements can drift apart and the art. VI.88 proposition then depends on the uncertain continued effect of the 1996 decree.",
+          "proposedCorrection": "Keep only the Code's enabling sentence (e3) here and refer to lk-e50cc514 for the art. 19 particulars, or record the link as a relationship.",
+          "resolutionNote": "The condition is split: the art. VI.88 enabling sentence (e3) stands alone, and the art. 19 particulars now point to lk-e50cc514-7fc7-469a-96d2-f49651165cec as the owning record instead of restating the list in full. The art. 19 quotations stay as evidence (the checker rejects unused evidence, and evidence is kept); lk-e50cc514 was not edited. No relationship was added.",
+          "resolutionEvidence": ["p-b3548b807026874df61e4b5b", "p-9633cc39458e5ac7a79f5922"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a8552754d8e7984d3b5efc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9633cc39458e5ac7a79f5922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd624a594323484348e4f2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fccb047e2925b48aeefc69e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3548b807026874df61e4b5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cfdf5687e519acd0c23b55f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 30 June 1996: official text and any amendment or repeal after the Justel update of 1 October 2004 (Justel header shows no repeal); continued effect under Code of Economic Law arts. VI.7 and VI.88 not established by an archived text"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: findings of reviews p106-a and p106-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-2ddd2c2f-dcdc-4d58-a9aa-1845ecce896c",
+      "inputSha256": "9487686f19828ed3daf3ef96ec27348b075f9bffa0d125ecc174230da797def6",
+      "outputSha256": "9487686f19828ed3daf3ef96ec27348b075f9bffa0d125ecc174230da797def6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-34e0145a00c17725cb55a2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff7b03ef762392d0bfadf8bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf355b96ce2626d94c21c835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b1b80d1cd073f4fea26768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b814296844fb34ae2afa31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617aa6e13c99e283e161c09d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf",
+      "inputSha256": "443df6cf1a7d9ecbde656d2764627311b840c4c6e7ee776096d4e9fd7d4df785",
+      "outputSha256": "ece7cffd2de2b423d5b7ac168db440dde1b5eb1fbc7ec16cf7cbe2cf994e475b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus a f1] Art. 9 § 4 (p-35bfbb6cc2a21ad20599fa07) also provides that arts. 38/7, 38/9 §§ 1-3 and 38/10 §§ 1-3 may be derogated from in duly justified cases without showing necessity, and that its first and second paragraphs (necessity and express motivation) do not apply to contracts covering financing, design and execution of works together. The limitation mentions that carve-out only for § 1, 3°.",
+          "proposedCorrection": "Add both points of art. 9 § 4 to the exceptions (or the limitation) so the express-motivation rule in the title is not read as applying to design-build-finance contracts.",
+          "resolutionNote": "Both points of art. 9, § 4 verified and added as exceptions with quotes e17-e20: the derogation from arts. 38/7, 38/9, §§ 1-3 and 38/10, §§ 1-3 without proof of necessity (motivation still required for 38/9 and 38/10), and the non-application of the first and second paragraphs to contracts covering financing, design and execution of works, subject to the list at the front of the specifications.",
+          "resolutionEvidence": ["p-35bfbb6cc2a21ad20599fa07"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-595fd861f69752e3d9d379a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: findings of reviews p106-a and p106-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-854df95f-61da-4218-9f13-0d588d100e15",
+      "inputSha256": "a1362d6975d69cb1a9f0b0ed4720a88e9492ab6dcf72dac69c1c888f486b4206",
+      "outputSha256": "a1362d6975d69cb1a9f0b0ed4720a88e9492ab6dcf72dac69c1c888f486b4206",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a19d91b355047e065a96d0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498d60715a6c08ef5d39cbe2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3d42a460dc31f3e777eff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95335473cd621c8005d0bcc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a56620e5787abf7e347ac5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc615792ba14bb551faa544",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414",
+      "inputSha256": "0c424f14cff9680b4d1fcc0a8d6a8d928e9190b8e0662e5f4e173d5539e9489f",
+      "outputSha256": "0c424f14cff9680b4d1fcc0a8d6a8d928e9190b8e0662e5f4e173d5539e9489f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d5ebcb13cda022839d37320e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a19d91b355047e065a96d0ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498d60715a6c08ef5d39cbe2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-375cfcf4f68cfc1c25876d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95335473cd621c8005d0bcc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a56620e5787abf7e347ac5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-9c1fbc4d-e946-425b-a240-44689505fa36",
+      "inputSha256": "29db0eb90d9cebe7d243781ebf9be20235b583bff9a87e9564f4a4c95ed6b11c",
+      "outputSha256": "29db0eb90d9cebe7d243781ebf9be20235b583bff9a87e9564f4a4c95ed6b11c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-28b496a9275d8c35bb4ad432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fccb047e2925b48aeefc69e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3548b807026874df61e4b5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74858ac3a3d881bceb79a3be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cc4279ed734633a916d50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-579787d13871cdc88d789ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85c45e6e662e31bd4d99e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d40957afecd3fed7e4d29701",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 30 June 1996: official text and any amendment or repeal after the Justel update of 1 October 2004 (Justel header shows no repeal); continued effect under Code of Economic Law arts. VI.7 and VI.88 not established by an archived text"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-9e6511b9-1c8d-4972-b1f9-d05389f0ffa8",
+      "inputSha256": "bd09f3334081ba2ba88819973feca42c2f1aad98d6a900230bcb702f10fba631",
+      "outputSha256": "bd09f3334081ba2ba88819973feca42c2f1aad98d6a900230bcb702f10fba631",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c2e17a137488824fba56a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2f837f07ba7593e78158c82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d0730762f450fb5da84bb28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be519cd331af95bab7d263d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa6f06f2d784b191bc002c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7164b1ea8d41cab268b0f67e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b4a1a30eaa24afb4b8e4ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29253d7df75461af8527c0e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af41bd80fc01c0c0e73545d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f1ae4e184e32e1690263922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e19d01f7f1692348f251581",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf6bc999d5597c14efefc55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a6b261f0a44a0a01afe85b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-202595e09bc70bd2df470857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0e858987c928135604af4e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-a37d60a0-8718-4e3d-9c9f-9c4a2c3b642f",
+      "inputSha256": "d71854c3df9ed6983a248588c16b294e3dbf3675ae2cb1fb88bcae1af9c352a0",
+      "outputSha256": "d71854c3df9ed6983a248588c16b294e3dbf3675ae2cb1fb88bcae1af9c352a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93e58f11fb94f0ad7786c9b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b75d3b6751e6d97d839e8041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d62db3966533e249308d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f2dc922ef4fd2207a00035f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6e36d98b5609d6ad9917b32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0110b421d32238db2e5cd3d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fdbc01c84f0abab9b41ce91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-300380ee8db64ee89c196dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9a529070e54149ad0009ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81eb8041895b90f79ad43bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2174215d1d44caf0ad1963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-912dc53dbcfebc0578ffcc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189ab52c630f4cb09dd34918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed3512e8c46618a872d9ebc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858d5874929c71cafff7ec3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82eb6b9735665eb513817c56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1adf3b79d4cf19c74121611e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef3a5d36180e88f90ac7df5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0e858987c928135604af4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb0d1bd05f6c7033acdb4349",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-202595e09bc70bd2df470857",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-a46b69d1-b0b5-4787-957f-04eb49e1fcaa",
+      "inputSha256": "95c538431887f53a73b696780452e3f010fc71ff40c6924bd7a22b39456621be",
+      "outputSha256": "95c538431887f53a73b696780452e3f010fc71ff40c6924bd7a22b39456621be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bf0cbf8cfb65eea03c808c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c761a24f39888601f7be253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef54fb3daefdd7055c62d2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2275f63985d2e0e12b52f478",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0c39844029811f69484b5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bbdc845b8cb2a48786fac49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2779a385739ddeb816866c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e62433e39912d50decb8fc9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4493c71b4f197abccc955524",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-af703a82-1ade-4da7-ab00-adeba4bf671a",
+      "inputSha256": "281f30015b2324fb5c605d7b7bbb0d7c7e2a4972251b4d1af3f6eafae884e9cc",
+      "outputSha256": "281f30015b2324fb5c605d7b7bbb0d7c7e2a4972251b4d1af3f6eafae884e9cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-74858ac3a3d881bceb79a3be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cc4279ed734633a916d50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b496a9275d8c35bb4ad432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fccb047e2925b48aeefc69e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92884aae202f35e6927c4110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-387ee705942ac2ca51014527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5309cfaf4ba4ed1e3f01a70d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4db380129ce1933f81b17404",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3207ce69490222401948bf65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db3b87b48527e264c759ada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-579787d13871cdc88d789ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85c45e6e662e31bd4d99e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d40957afecd3fed7e4d29701",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 30 June 1996: official text and any amendment or repeal after the Justel update of 1 October 2004 (Justel header shows no repeal); continued effect under Code of Economic Law arts. VI.7 and VI.88 not established by an archived text"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-bf1ff14e-c062-4c0c-9dc7-5b274a5b3275",
+      "inputSha256": "ae8142ad78de9894bbb0651f8cbecee8102aaee713dadd7d891cad6a03f5ac39",
+      "outputSha256": "ae8142ad78de9894bbb0651f8cbecee8102aaee713dadd7d891cad6a03f5ac39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-88e003c171207c145941f71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a4926765eb50aeccb157b6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aecb1d7337f96728816a553a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd67cd282d46a59e4641660e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f4c37dba6605c5e3d318d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a1c55f3925d05b1cf32a6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0767119cd4c6f4134cba5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0836480bfc45f6590b8391bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df61132f9b32ba651407a29e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af41bd80fc01c0c0e73545d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f1ae4e184e32e1690263922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad6acfcb2a3e315d8035c49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b98bbea7c51f80e57efaae50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30c73b42c444ff47694f611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf56945250817766561646fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae688854793488c11436beb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45192c15894a51e2ac93dc8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-c4d65080-1cb5-4df2-9cd7-578c431953ae",
+      "inputSha256": "322883cbfd0dea14a3892fe85e266bd1b5644d0e9904298107c084a315bb2023",
+      "outputSha256": "862a4c9a6dc643ca1752efcf0284832b6d883e0ffe03a8cc57cde8ca655d7b1d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus a f1] The condition says a document-reference scheme ID is allowed only for invoiced objects 'type 130', citing the warning UBL-CR-665. The fatal rule UBL-SR-43 in the same appendix (p-1bbdc845b8cb2a48786fac49) allows it for document type code 130 or 50 (project reference in a credit note), as lk-d5759b90 states. The two propositions disagree.",
+          "proposedCorrection": "State 'type 130 (warning UBL-CR-665); the fatal rule UBL-SR-43 allows 130 or 50', or drop the condition here and rely on lk-d5759b90.",
+          "resolutionNote": "UBL-SR-43 (fatal) verified in appendix D ('Scheme identifier shall only be used for invoiced object (document type code with value 130 or 50)'); cited as e8, and the condition now states the warning UBL-CR-665 (130) and the fatal UBL-SR-43 (130 or 50) side by side, pointing to lk-d5759b90.",
+          "resolutionEvidence": ["p-1bbdc845b8cb2a48786fac49", "p-680287a8c616d06abb9ab089"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df9fd0cb3129ea53c1f6b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aea1f0daa0578ac447f5d5e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df5e6fa5a7209cee8726101a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bbdc845b8cb2a48786fac49",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: findings of reviews p106-a and p106-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-cb216ecc-4dff-46e4-bca5-c3688f62ecd4",
+      "inputSha256": "9ae6b422e2eb7f7a0f296cca6a3e464e202f35287c9bd185ca37a1b6f14b3832",
+      "outputSha256": "9ae6b422e2eb7f7a0f296cca6a3e464e202f35287c9bd185ca37a1b6f14b3832",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ded023f33afe2a9729665809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d3b313f2961f9f533d1d35d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b46e15390367c9348a69333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9a529070e54149ad0009ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e753eb0affcdbffdf3b3ffc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c92c82565771faa22ef49a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30c73b42c444ff47694f611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7f4783c71b841a1c923ac01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec1283e9d571264ba0b8219b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8154b379f3df9ff6e60918fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad0b1ba2b70d0c0491a4ccf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81eb8041895b90f79ad43bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3856e1f18724ba3ffc73217f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7fe8930565a5dc6a1ce7595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-020dd48171abe2c1f7c5691e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a71c85b952ff9f18c4eb1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-202595e09bc70bd2df470857",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0e858987c928135604af4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb0d1bd05f6c7033acdb4349",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9",
+      "inputSha256": "9f869a0ed9f616581279cef314c164f7b7c29f1c15ae5fd0bbdc01e12e47834d",
+      "outputSha256": "ccdd07f7ee94d3b28b7dcf79551bed30034099525f318fe24d391c32d36b83a4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "rootCause": "OTHER",
+          "explanation": "[Opus a f1] The title says a reference may not point to an invoiced-object identifier and 'a description or attachment', but only UBL-CR-673 (description) is cited. The attachment part rests on UBL-CR-666 (p-680287a8c616d06abb9ab089), which the limitations say was read but not cited.",
+          "proposedCorrection": "Cite UBL-CR-666 from p-680287a8c616d06abb9ab089 as evidence for the attachment part, or remove 'or attachment' from the title.",
+          "resolutionNote": "UBL-CR-666 (fatal) verified ('A UBL invoice shall not include an AdditionalDocumentReference simultaneously referring an Invoice Object Identifier and an Attachment') and cited as e9 for the attachment part of the title and action; the limitation that said it was read but not cited was updated.",
+          "resolutionEvidence": ["p-680287a8c616d06abb9ab089"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "explanation": "[Opus b f1] UBL-SR-52 ('Document reference shall occur maximum once') is unqualified in the archived appendix D and its Schematron context is not archived. The title's 'document references occur at most once' can be read as allowing only one additional supporting document, whereas the specification presupposes several (BR-52: 'Each Additional supporting document (BG-24) ...'; DE-R-022 on unique file names of attached documents) and the proposition's own Flie note assumes one reference per attachment.",
+          "proposedCorrection": "Quote UBL-SR-52 as worded and add that the element it limits is not identified in the archived text and that several additional supporting documents (BG-24) remain allowed.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "UBL-SR-52 is unqualified in the archived appendix D and the Schematron is not archived. The title now quotes it as worded and says the element it limits is not identified; a new condition cites BR-52 ('Each Additional supporting document (BG-24) shall contain a Supporting document reference (BT-122).') as showing several supporting documents remain possible. The action now lists only the elements whose single occurrence the cited rules name (SR-04, SR-33, SR-56).",
+          "resolutionEvidence": ["p-2779a385739ddeb816866c87", "p-020dd48171abe2c1f7c5691e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4493c71b4f197abccc955524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0c39844029811f69484b5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bbdc845b8cb2a48786fac49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2779a385739ddeb816866c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bf0cbf8cfb65eea03c808c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c761a24f39888601f7be253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef54fb3daefdd7055c62d2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e62433e39912d50decb8fc9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2275f63985d2e0e12b52f478",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-020dd48171abe2c1f7c5691e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: findings of reviews p106-a and p106-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-dfcd2e65-39d0-43e5-beca-74837cbddccc",
+      "inputSha256": "e734a86cf685d3a5af9bbb53aaff3d4e76ccc5ac9209b94648f61f9e925a9d48",
+      "outputSha256": "e734a86cf685d3a5af9bbb53aaff3d4e76ccc5ac9209b94648f61f9e925a9d48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc0c39844029811f69484b5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bbdc845b8cb2a48786fac49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2779a385739ddeb816866c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2275f63985d2e0e12b52f478",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e62433e39912d50decb8fc9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4493c71b4f197abccc955524",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-e011c25e-ae64-4a6a-afc9-29ec23700d83",
+      "inputSha256": "7fe3802d9adeaf0c018b27e67431e3cd62412242f9a68c5d4b32ef6110de1c1b",
+      "outputSha256": "7fe3802d9adeaf0c018b27e67431e3cd62412242f9a68c5d4b32ef6110de1c1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82786181a72e109015397f61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ceb361257c9fcba141d21ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a834f6b805cad2ad6bc8cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07322275581b94a6f8bac71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-982ea7b9d602b7f1d1180149",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-071c4f6d82dcdcd19153cfb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d76cb1200f3d8ad238438f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a6b261f0a44a0a01afe85b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-202595e09bc70bd2df470857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0e858987c928135604af4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f1ae4e184e32e1690263922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad6acfcb2a3e315d8035c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98bbea7c51f80e57efaae50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af41bd80fc01c0c0e73545d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30c73b42c444ff47694f611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a6c46d7d774eb646b635e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09",
+      "inputSha256": "5557605fccfb0c33b258fbc43616c9850a13c74589840602eead952cb3b64f4f",
+      "outputSha256": "9b10773096936b778d74134f001d8737d9d72b75d82cfdbef1bc539d8f501d2f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "vat-royal-decree-1-1992 art. 12 §§ 1 and 3; vat-royal-decree-2025-12-17 art. 8",
+          "explanation": "[Opus a f1] The proposition is tagged jurisdiction BE and states, from the specification, that a credit note or negative invoice 'may' refer to the preceding invoice. For a Belgian taxable person, VAT royal decree no. 1, art. 12 § 1 requires a correcting document (verbeterend stuk) when an invoice must be corrected, and § 3 requires that document to refer to the invoice it corrects (archived consolidated text, vat-royal-decree-1-1992). Art. 8 of the royal decree of 17 December 2025 (archived) extends art. 12 § 1 to structured electronic invoices under VAT Code art. 53 § 2bis. Both texts are archived but the proposition says they were not read. For a Belgian construction company the optional reading is therefore materially wrong on whether the BG-3 reference is filled; whether a negative invoice qualifies as a correcting document remains open.",
+          "proposedCorrection": "Keep the specification statement but add, with evidence from vat-royal-decree-1-1992 art. 12 §§ 1 and 3 and vat-royal-decree-2025-12-17 art. 8: under Belgian VAT law a correcting document must be issued and must refer to the invoice it corrects, so for Belgian corrections the preceding-invoice reference (BG-3) is filled; whether a negative invoice (type 380) is an acceptable correcting document under art. 12 stays unknown. Link REG-019a5498.",
+          "resolutionNote": "Verified in the archive: royal decree no. 1, art. 12, § 1 requires a correcting document when an invoice must be corrected after issue ('Er wordt een verbeterend stuk in de zin van artikel 53, ' ... 'moeten worden verbeterd.') and § 3 says 'bedoeld verbeterend stuk bevat een verwijzing naar de te verbeteren factuur of naar het te verbeteren stuk.'; art. 8 of the royal decree of 17 December 2025 inserts art. 53, § 2bis, third paragraph into art. 12, § 1 ('2bis, derde lid,\" ingevoegd tussen de woorden \"53, '), in chapter 4 on structured electronic invoices, in force on 1 January 2026 (art. 33). These quotes were added as e11-e17; the title and a new condition state that under Belgian VAT law the correcting document must refer to the corrected invoice, while the specification's 'can refer' stays as the specification-level statement. Whether a negative invoice is an acceptable correcting document, and whether the invoicing-period alternative satisfies art. 12, § 3, stay unknown. The register was not edited (REG-019a5498 was already linked). Review set to null.",
+          "resolutionEvidence": [
+            "p-99401f32a346887e0af4c0a6",
+            "p-706534472942a08b3606bbbe",
+            "p-e2e461d262c23b930a855970",
+            "p-5d92e9d8e6bb36917069d1f6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ee835a73368f15ebafa2dd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7391d5657d0b6d16958531d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44ccf2202ca9a6d6ee6f0bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f92efdc3248db69eb76f0c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aedc0631384e40bf9c2e5050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-761bf9161feba423de8f41bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ded023f33afe2a9729665809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d3b313f2961f9f533d1d35d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-020dd48171abe2c1f7c5691e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a71c85b952ff9f18c4eb1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a8038887a410109a94f3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99401f32a346887e0af4c0a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-706534472942a08b3606bbbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e461d262c23b930a855970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network",
+        "Minister of Finance's rules on how a correcting document is issued (royal decree no. 1, art. 12, § 3, second sentence): not archived"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: findings of reviews p106-a and p106-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-e50cc514-7fc7-469a-96d2-f49651165cec",
+      "inputSha256": "a94a60863ae27520e7fb7f70fcba4c73e17b606e5774db5a5eb9e0e7254878b9",
+      "outputSha256": "a94a60863ae27520e7fb7f70fcba4c73e17b606e5774db5a5eb9e0e7254878b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fccb047e2925b48aeefc69e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3548b807026874df61e4b5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cfdf5687e519acd0c23b55f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a8552754d8e7984d3b5efc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9633cc39458e5ac7a79f5922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd624a594323484348e4f2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-579787d13871cdc88d789ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85c45e6e662e31bd4d99e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d40957afecd3fed7e4d29701",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 30 June 1996: official text and any amendment or repeal after the Justel update of 1 October 2004 (Justel header shows no repeal); continued effect under Code of Economic Law arts. VI.7 and VI.88 not established by an archived text"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-f139c3f0-1a55-46ad-82b0-832aa8ae7ded",
+      "inputSha256": "932a3dd176751932daaef0c60c58c905ef857bbf6f05a2c83fefb7ffe865a437",
+      "outputSha256": "932a3dd176751932daaef0c60c58c905ef857bbf6f05a2c83fefb7ffe865a437",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7592d7652b306d733d0f0640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0256c448221fdbc08ee6fdcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d7b32121fc0ae2e5daaadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7f4783c71b841a1c923ac01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec1283e9d571264ba0b8219b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-189ab52c630f4cb09dd34918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf6690cbca5b997924e91680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3856e1f18724ba3ffc73217f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7fe8930565a5dc6a1ce7595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2174215d1d44caf0ad1963",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-912dc53dbcfebc0578ffcc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d3dd27aec02d08f70a43d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ab60c01d672401febd2f54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5abb0fa899e9d915f998e128",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b4a1a30eaa24afb4b8e4ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50df120b2b5c82ef5adda588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aa1adc2567d0fd5a19ae91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ea6419608e1bc729dad490",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    }
+  ],
+  "notes": "Claim fence 490. Improvement after two blind Opus reviews (p106-a, p106-b): 6 of 20 records changed (1 MAJOR, 7 MINOR findings, all RESOLVED), 14 unchanged PASS. MAJOR SCOPE on lk-e0a88689 verified against royal decree no. 1 art. 12, §§ 1 and 3 and arts. 8 and 33 of the royal decree of 17 December 2025: Belgian law requires the reference to the corrected invoice; the specification's optional wording is kept as such. Reviews of changed records set to null; registers, lk-e50cc514 and lk-7eb9ae45 untouched; no split, no relationship added."
+}

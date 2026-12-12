@@ -1,0 +1,794 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-0de26c6c67191004a98cac47",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n50-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0280ed3f0b47158b4db5b5749cca50561cfe6b2b",
+  "startedAt": "2026-12-11T04:49:48Z",
+  "completedAt": "2026-12-11T04:53:19Z",
+  "assigned": [
+    "lk-2903c68b-2155-4ba4-aff8-0c869f27bea8",
+    "lk-2a2135ab-95dd-433b-9218-856ea3d5789a",
+    "lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e",
+    "lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05",
+    "lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef",
+    "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+    "lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7",
+    "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+    "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+    "lk-e5258927-66b3-4b7f-942d-c765c6683d7a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2903c68b-2155-4ba4-aff8-0c869f27bea8",
+      "inputSha256": "06be2f2be467ab9fc66bef49856106f4cd2e58d74099ba04cbff15c225a18350",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a94af6f4ab2c861f5080f96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84c5a5a3a45687a4ec160e66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 supplementary agreements for 2009-2010 on dredging workers and on ready-mix concrete plant workers (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "06be2f2be467ab9fc66bef49856106f4cd2e58d74099ba04cbff15c225a18350",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "Art. 3 read with arts. 1, 2, 35; actor, exception and fall-back clause entailed. Historical only."
+    },
+    {
+      "propositionId": "lk-2a2135ab-95dd-433b-9218-856ea3d5789a",
+      "inputSha256": "8863fdc2189926c8874864eac793dd14ae2c214c8b4951351984a82d3adeead3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The 10 km minimum in the actor is not entailed by the cited art. 30 para 5, which only refers to 'de minimumafstand bepaald in § 3, laatste lid'; the figure is in para 3 (p-12d5efe218a700c3a7f6f7d9: 'minder dan 10 km'), which is not cited. The action also omits that under para 2 workers carried in an employer-provided vehicle receive the mobility allowance over the whole journey (passenger column of scale B).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite p-12d5efe218a700c3a7f6f7d9 for the 10 km minimum and add workers travelling in an employer-provided vehicle (passenger column) to the action, citing p-ebbbbf60f47739c35d6b29ac.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "'Bestaande onkostenvergoedingen die minstens gelijkwaardig zijn blijven van kracht' stands directly after the driver's corrected mobility allowance in the same paragraph; the text supports at least a reading in which it preserves only existing equivalent driver allowances, not existing allowances in place of the mobility allowance generally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Attach the saving clause to the driver condition, or state that its reach (driver allowance only or the whole mobility allowance) is not settled by the text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84cc046cd1651c18646e7a28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-027d85355172236bd79669ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978ae49e5d7864012357cd6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d8709ab9f8c7cc0a4eb835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1faa9c33028c2e0ef7d9d32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5eb559f06afd76bed146dd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8863fdc2189926c8874864eac793dd14ae2c214c8b4951351984a82d3adeead3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "All rates checked against the para 5 table and scale B rows (driver 0.1076/km x km; passenger 0.0441 x km). Para 3 read for the 10 km minimum. Minor evidence and scope edits only."
+    },
+    {
+      "propositionId": "lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e",
+      "inputSha256": "5c7802faebec4b18d8d59e0aa3bb1a356cd9f6a4930b7719385f32088581eb83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 17, 3rd paragraph ends 'indien deze tijd niet langer duurt dan 5 minuten'; 'deze tijd' can refer to the loading or unloading time or to the first or last trip itself. The proposition states the loading-time reading as fact; only the Dutch text is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Keep the reading but add a limitation that the antecedent of 'deze tijd' (loading time or trip time) is ambiguous in the archived Dutch text."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fcfddc7158fbbb91009d65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f854690b11cdc318644b4258",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58548d8a3c1da3597d744b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbdc65da98e08760d0f47616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree under art. 19 of the Labour Act of 16 March 1971 required by art. 36 for art. 17, 3rd paragraph (not found in the archive; whether adopted is unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "5c7802faebec4b18d8d59e0aa3bb1a356cd9f6a4930b7719385f32088581eb83",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "Art. 17 and art. 36 read; deferred effect of paragraph 3 correctly stated. Art. 19 Labour Act exists in archive (labour-act-1971) but the implementing decree was not found."
+    },
+    {
+      "propositionId": "lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05",
+      "inputSha256": "1e0907edd06c600a661a9bcdebf157c4aac779c993798e2fb6e8079722ff4012",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-27500b15bb47e5557b584b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9219f38e369a079b7d443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fcfddc7158fbbb91009d65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 agreement setting the periods for handing over bad-weather and loyalty stamp cards in 2009-2010 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1e0907edd06c600a661a9bcdebf157c4aac779c993798e2fb6e8079722ff4012",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "Art. 15 paragraphs 7-9 entailed; wage protection act is archived (wage-protection-act-1965) and only referenced 'without prejudice'."
+    },
+    {
+      "propositionId": "lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef",
+      "inputSha256": "7ba7b938af29e255b863768ea9afe426e6fc4ebe4f08ddac78cc7d184b86e4ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "In art. 10 the machine-operator rule and its machine list sit inside point a) on shell-construction firms (ruwbouwondernemingen), before points b) to g) for other trades; the proposition presents it for any PC 124 employer without noting this placement, and lists the one-in-five ratio of point a) as a condition although it is not a prerequisite of the machine rule. '50 PK' is metric horsepower, rendered as 'hp'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Note that the rule appears under point a) (shell-construction firms) and that the text does not settle whether it is limited to them; move the ratio sentence to context; write '50 PK (metric horsepower)'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae6897cb1eee89d4cde37bbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5447b9a1501850c1f4d35b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7d89355588ceffcccb2da26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7ba7b938af29e255b863768ea9afe426e6fc4ebe4f08ddac78cc7d184b86e4ec",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "Machine list, 50 PK, two-year/one-year practice entailed; structural placement under point a) should be noted."
+    },
+    {
+      "propositionId": "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+      "inputSha256": "2b0888db4cc0e6d6c3c8d06ebe278a31dafd6fe291536fba8797a26e6cabfa14",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The proposition classifies drivers of company vehicles below 18 tonnes in category II A without exception. Art. 9, last paragraph (p-ae6897cb1eee89d4cde37bbf, read as context) provides: 'De bestuurders van de andere vrachtwagens worden eveneens gelijkgesteld met arbeiders van de categorie III als zij tenminste 3 jaren ervaring hebben.' Drivers of trucks below 18 tonnes with at least three years of experience are thus category III, which changes the applicable minimum wage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exception, citing p-ae6897cb1eee89d4cde37bbf: drivers of other trucks (below 18 tonnes) with at least three years of experience are assimilated to category III; note that art. 8 says 'bedrijfsvoertuigen' and art. 9 'vrachtwagens'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c374e5b2223a6ab3f38cda67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c43150ef7933588ce4664905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae6897cb1eee89d4cde37bbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1141c34aa668671e87f6589",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726327e3332f7b2666196682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27500b15bb47e5557b584b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2b0888db4cc0e6d6c3c8d06ebe278a31dafd6fe291536fba8797a26e6cabfa14",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "Art. 8 quotes correct, but art. 9 last paragraph moves experienced drivers of trucks below 18 t to category III; omitted."
+    },
+    {
+      "propositionId": "lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7",
+      "inputSha256": "67fb7b4b8d91b0d090e220d37791b94960ba28e8f2234c1ad676b4af28f3cd7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-27500b15bb47e5557b584b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9219f38e369a079b7d443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fcfddc7158fbbb91009d65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EC Treaty art. 141 / TFEU art. 157 (not archived; the limitation's mapping is unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "67fb7b4b8d91b0d090e220d37791b94960ba28e8f2234c1ad676b4af28f3cd7e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "Art. 15 equal-pay paragraphs entailed."
+    },
+    {
+      "propositionId": "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+      "inputSha256": "a85948d381205602bcb69fcc3eae9c0351ee39064d543d0f8bff48efd8465b37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d6695e47b10aa76b3a5ed4f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d2263afde0ba370210ec1a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4a821b7c6a9c30383e7bf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-951be539ae8cb7fcb2d451af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consumer price index figures 2009-2010 for the quarterly indexation (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a85948d381205602bcb69fcc3eae9c0351ee39064d543d0f8bff48efd8465b37",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "Arts. 31-32 entailed, including index formula, starting index 112.525 and the 0.02/0.05 adjustment thresholds. The 2026 comparison figures were not checked."
+    },
+    {
+      "propositionId": "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+      "inputSha256": "000d5c0373ee61dd41e398396ed6bdf9c556be4f715da31d681fb60e3c74c220",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 29 B (shell-construction firms must supply earthworkers and steel fixers with all tools) is an independent obligation towards other trades, not a derogation from the tool-wear allowance of art. 29 A.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Move art. 29 B to its own proposition or to the limitations, and remove it from exceptions and the title.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Per-trade qualifiers of art. 29 A are dropped: joiners, carpenters and stair-makers only when 'werkzaam in een schrijnwerkerij' (2°); plumbers-zinc workers with tools 'in goede staat' (3°); shell-construction carpenters and bricklayers with the tools 'op de bouwplaats' (5°, 6°); white-stone sawyers and sculptors 'die met eigen gereedschap werken' (7°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add the per-trade qualifiers to the actor or conditions, quoting 2°, 3° and 7°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee090cfdca404488847aa2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a779b891fc0aace5e1de871",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f818e33ccb88efcb4e78851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 decision of 27 June 1963, art. 3 (tool lists), made binding by royal decree of 5 September 1963 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "000d5c0373ee61dd41e398396ed6bdf9c556be4f715da31d681fb60e3c74c220",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "All eight rates checked (0.04 for 1,2,3,5,7; 0.035 for 4,6,8); payment dates and full-list condition entailed."
+    },
+    {
+      "propositionId": "lk-e5258927-66b3-4b7f-942d-c765c6683d7a",
+      "inputSha256": "288dedb111c16d7021a29bb860d19c1bcc3081d70fa9a6e3e7bbd0d5ec027d6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a779b891fc0aace5e1de871",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f818e33ccb88efcb4e78851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebbbbf60f47739c35d6b29ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d5efe218a700c3a7f6f7d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84cc046cd1651c18646e7a28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-027d85355172236bd79669ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdc65da98e08760d0f47616",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8a3eb8ebfedafa01f601243",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d8709ab9f8c7cc0a4eb835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1faa9c33028c2e0ef7d9d32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5eb559f06afd76bed146dd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-786e805b009e4fdab2fc40f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-799243b4fad5c01f519fb8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-230a09cf5286a360dd30e414",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281f185e4acb9a6f71a21801",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96bee57af2769aa29afad7d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9b4f0f18d5ffd8ea7c57d2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "288dedb111c16d7021a29bb860d19c1bcc3081d70fa9a6e3e7bbd0d5ec027d6f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding PC 124 agreement for construction employers and their blue-collar workers (art. 1 para 1), applicable only from 1 January 2009 to 31 December 2010; historical, not current law.",
+        "blind": true
+      },
+      "notes": "Art. 30 paras 1-4 and annex headings entailed; 10 km exemption and its train exception, Mappy fallback, round-trip definition and 0.25 EUR valorisation correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6235 records, 153 edges: 0 errors, 4 warnings (other records)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 35
+  }
+}

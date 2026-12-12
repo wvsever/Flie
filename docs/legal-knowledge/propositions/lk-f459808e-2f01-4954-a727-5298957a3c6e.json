@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-f459808e-2f01-4954-a727-5298957a3c6e",
+  "kind": "obligation",
+  "title": "Asbestos FAQ (guidance, not law): where loose (friable) asbestos in very bad condition (partly crumbled) is found in a room of the undertaking, the competent prevention service, line management and the employer are to be informed, and the room is to be closed immediately so that no worker can be exposed any more",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-f7c58fa66ea5eba14fffd84c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in een lokaal met losgebonden asbest in zeer slechte staat (gedeeltelijk afgebrokkeld)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-f7c58fa66ea5eba14fffd84c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien dit vastgesteld wordt dient de bevoegde preventiedienst, de hiërarchische lijn en de werkgever geïnformeerd te worden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "fps-asbestos-faq",
+      "sourceSha256": "439b0f271d82f8cfbf90a7a1cb3b693a667ce6367f1ce83e6c71c2ed3e7cb498",
+      "passageId": "p-f7c58fa66ea5eba14fffd84c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit lokaal moet onmiddellijk worden afgesloten zodat er geen werknemers meer kunnen worden blootgesteld."
+    }
+  ],
+  "actor": {
+    "text": "The undertaking where the situation is found. The FAQ states both duties passively: it names who is to be informed (the competent prevention service, line management and the employer) but not who informs or who closes the room.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "action": {
+    "text": "Once the situation is found, the competent prevention service, line management and the employer are informed, and the room is closed immediately so that no worker can be exposed any more.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "A room of the undertaking contains loose (friable) asbestos in very bad condition (partly crumbled).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: FOD WASO web page 'Vragen en antwoorden over asbest' (archived snapshot; the page says it was last updated on 30/06/2026). This is guidance by the federal public service, not law and not a legal duty in itself. FAQ passage p-f7c58fa66ea5eba14fffd84c, read on 2026-12-11.",
+    "The same FAQ answer adds that workers have the right to leave the zone as provided in Codex art. I.2-26. The binding rule is stated in lk-78f74d7f-d632-41a6-85af-c15f413ff009: a worker who leaves his workstation or a danger zone in an unavoidable, serious and immediate danger may suffer no disadvantage, and informs the competent member of line management and the internal service at once. It is not repeated here.",
+    "Negative scenario: asbestos-containing material in good condition, or bound asbestos that is not crumbling, is not the situation this answer addresses; the ordinary inventory and management programme apply (see lk-de593baa-3029-4938-a714-9e367d38a8b7 and lk-bcaf6025-1641-4d12-b51f-371bb2d70d05).",
+    "For Flie: a worker-facing hazard report (if the company switches one on) could route such a finding to the office at once; Flie must not prevent a worker from leaving or record it as an absence.",
+    "LR5 improvement 2026-12-11: split from lk-1c82894b-607d-4eca-9b8f-1aeb4f4e8b82 (inform and close only); the worker's protection is left to the existing Codex record and the management-programme update and removal to lk-69ee58be-74b0-4427-bb6b-d565d62f5f0f.",
+    "Unreviewed research proposition; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "INSTRUCTION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-1c82894b-607d-4eca-9b8f-1aeb4f4e8b82",
+      "evidenceIds": ["e1", "e2", "e3"],
+      "note": "Inform-and-close part of the compound FAQ record; the quotes come from the same FAQ answer as the original's e1 and e2."
+    }
+  ],
+  "review": null
+}

@@ -1,0 +1,602 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f44988a9ad65d082903ae6de",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n13-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "eba5c0b0add6a991ba7cf451af30cbf729d05754",
+  "startedAt": "2026-12-11T01:17:07Z",
+  "completedAt": "2026-12-11T01:20:29Z",
+  "assigned": [
+    "lk-0168b515-024a-48a5-bad9-49993df9b7bd",
+    "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+    "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+    "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+    "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+    "lk-45a68c5e-4e1d-496e-8dfa-7b1d806a03eb",
+    "lk-a152829a-8c45-46fc-bb89-cc7000f202b0",
+    "lk-a737f6c1-ce47-48ab-839e-67a4e89d8b45",
+    "lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb",
+    "lk-debdbbd9-636a-471e-990f-5332f03f8214"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0168b515-024a-48a5-bad9-49993df9b7bd",
+      "inputSha256": "ed22a4c1e3cb67508ba42367b0448d73613bb8b8793163d7e3a7d654918bf301",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says passages p-ca3e5c94aee5faaab252d0cf and p-2fdfba92833b0ebbe21c9624 (arts. 1 and 5) were read only as neighbouring context and are not in the package, yet they are cited as evidence e1, e2, e5 and e6. The note is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Drop or reword the sentence so it no longer says arts. 1 and 5 are outside the package; keep the art. 6 remark.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca3e5c94aee5faaab252d0cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b3c22be7aa27aa9a3d613d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fdfba92833b0ebbe21c9624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7467ca990aaca1a3720079df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82448328046340b73b44212b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9038edb5d8182f1d4d83f28b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f97826d90cc980fe9736584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa00074e7e0cff7ed9e1fa51",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ed22a4c1e3cb67508ba42367b0448d73613bb8b8793163d7e3a7d654918bf301",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The proposition concerns employers under PC 124 (construction), which covers a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 3 § 1 reading rule, art. 5 entry into force 1 Oct 2016 indefinite, statutes art. 1 § 2 name 'Constructiv' all entailed. The 19 March 2026 amendment (constructiv-statutes-cao-2026, read) only adds art. 4 § 1, 16° and does not touch these provisions."
+    },
+    {
+      "propositionId": "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+      "inputSha256": "5877131b387acd7097a3b9616aca91b0ecc309ddb96e697c6cb70155c691e745",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Statutes art. 27 § 2 rests expressly on art. 12 of the Act of 24 July 1987, which is archived (temporary-work-act-1987, passage p-684fa00386efa7d123d2bdda). Art. 12, second paragraph, limits the agency's duty: 'Deze verplichting strekt zich evenwel niet uit tot de betaling van bijdragen die betrekking hebben op voordelen welke reeds verleend worden door het fonds voor bestaanszekerheid waaronder het uitzendbureau ressorteert.' Its first paragraph also conditions the duty on a collective agreement of the user's joint committee having extended the fund's scope to agency workers. The proposition states the duty without this statutory exception and condition, so it overstates the contributions the agency owes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add temporary-work-act-1987 art. 12 (p-684fa00386efa7d123d2bdda) as evidence; add the exception that the duty does not extend to contributions for benefits already granted by the agency sector's own subsistence-security fund, and the condition that a PC 124 agreement has extended the fund to agency workers; remove the limitation saying art. 12 was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The agreement's own scope (art. 1) covers PC 124 employers and their workers, not agencies; the agency's duty derives from the 1987 Act. The limitation 'The 1987 Act art. 12 is not read here' is now avoidable because the Act is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the binding basis for agencies is art. 12 of the 1987 Act, read in the archived text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b23c9f0177075da41d696ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd5b64ded0b67d5c52ca873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5294988411f1501e59beb78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-684fa00386efa7d123d2bdda",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5877131b387acd7097a3b9616aca91b0ecc309ddb96e697c6cb70155c691e745",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies using agency workers are users; the duty sits on the agency, which matters to the user only for cost allocation.",
+        "blind": true
+      },
+      "notes": "Actor and core duty entailed by art. 27 § 2; the governing statutory exception in art. 12, second paragraph, of the 1987 Act is missing."
+    },
+    {
+      "propositionId": "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+      "inputSha256": "fe1524d72fefc7d7eb8540548bff57f15c4abf3cbbbff44596abf9f45734728e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The only 'condition' is the Report to the King's remark that the wording allows future use of the enterprise number. It is explanatory commentary, not a prerequisite of the duty, and should not sit in conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the remark to limitations as explanatory report text and leave conditions empty (scope exclusions of art. 3 noted as unverified).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-637d76a352a16fd09b16a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207bd2b3a680052df7190ed8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2c80bb76d8701858e8d451f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cd62201e494caf667eca4e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fe1524d72fefc7d7eb8540548bff57f15c4abf3cbbbff44596abf9f45734728e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian employer, including a construction company, files Dimona under art. 4.",
+        "blind": true
+      },
+      "notes": "Art. 4, 1° to 7°, entailed by the operative text (no amendment marker in the consolidated copy to 31 March 2022). The PC 124 extra data of art. 5 are a separate rule."
+    },
+    {
+      "propositionId": "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+      "inputSha256": "26c08968200bb7c840117fa6de35e49a4c9c55cd2a5a2e0b49bb3cdb9d83b7e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 6 § 2 is a derogation from § 1, not only a timing rule: for an open-ended agency contract the agency gives the art. 4 and 5 data at the latest at start of work, and then, for each assignment, the worker's identification number and the § 1 user data (except data the institution already holds). The second sentence of § 2 is omitted, so the proposition could read as if the user data are not given for open-ended agency workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Record § 2 as an exception to § 1 and add that, for each assignment, the agency communicates the worker's identification number and the § 1 data not already held by the institution.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64104650f21c35c487e74712",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98327094f52e4ba9f19b720b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1b07d6d360e4e5b819fcb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32343b9ac5a45ae8f23be148",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "26c08968200bb7c840117fa6de35e49a4c9c55cd2a5a2e0b49bb3cdb9d83b7e0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company as user of agency workers; the duty is the agency's.",
+        "blind": true
+      },
+      "notes": "§ 1, 1° to 5°, entailed; the 6° per-day times concern hotel, agriculture and horticulture users only and are rightly left out for construction."
+    },
+    {
+      "propositionId": "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+      "inputSha256": "49d1ebb063fadfdc389bf00679f18516335ed26f081839857e951e7db98ab93c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a7c4230f3c9646a2f203401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1e111815a9cc647d72a4f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e239e6e98f296aad5dfaad76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "49d1ebb063fadfdc389bf00679f18516335ed26f081839857e951e7db98ab93c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer filing Dimona, including a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 11 wording, ten and five working days, 'behoudens materiële vergissing' and proof effect all entailed; no amendment marker in the consolidated copy."
+    },
+    {
+      "propositionId": "lk-45a68c5e-4e1d-496e-8dfa-7b1d806a03eb",
+      "inputSha256": "ce5b6835d25fd515caf0e106959e11870624213260770fd55c7499075e78992b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 33 refers collection of the art. 29, 1° contributions to a separate binding agreement. That agreement is archived: PC 124 CAO of 12 September 2013 on fidelity and bad-weather stamps (pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps), whose art. 8 repeats the 10% surcharge and social-security-rate interest from expiry of its art. 7 term, and whose art. 9 gives recognised social secretariats 20 working days after that term to forward contributions received. The conclusion is consistent, but the proposition does not cite or mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Add the 2013 stamps agreement art. 7 to 9 as corroborating evidence (and its binding decree pc124-stamps-cao-binding-2014-04-28), and mention the social-secretariat window of art. 9.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af848962cc9e76066b951561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad198b86d5ec869709fced76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a63f2ab013b8268ceac5ef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5a147b874f611703a4082a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8710bd1bcf1b30a33ebc6605",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ce5b6835d25fd515caf0e106959e11870624213260770fd55c7499075e78992b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The proposition concerns employers under PC 124 (construction), which covers a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 35 and the art. 33/34 scope limitation verified in the original PDF; art. 30 indeed assigns art. 29, 2° to 6° to RSZ; art. 4 § 1, 9° is weather and fidelity stamps."
+    },
+    {
+      "propositionId": "lk-a152829a-8c45-46fc-bb89-cc7000f202b0",
+      "inputSha256": "403b264cedfbeff8e9041bb87ef2e5529c0efd774b1ae5c5e7ff1fe5b0678b89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 28 § 1 is an anti-avoidance rule (the employer may not invoke nullity of the contract to escape art. 27); it is not an exception to the duty and should not be modelled as one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move the art. 28 § 1 rule from exceptions to conditions or limitations, phrased as: the duty applies even where the employment contract is void, e.g. through breach of labour rules.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffd5b64ded0b67d5c52ca873",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294988411f1501e59beb78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b23c9f0177075da41d696ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0ac010e995acf3a9139700e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f08b538c951fd7ea03bb2605",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "403b264cedfbeff8e9041bb87ef2e5529c0efd774b1ae5c5e7ff1fe5b0678b89",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The proposition concerns employers under PC 124 (construction), which covers a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 27 § 1 entailed; agencies (art. 27 § 2) are a separate proposition. Not amended by the 2026 statutes agreement."
+    },
+    {
+      "propositionId": "lk-a737f6c1-ce47-48ab-839e-67a4e89d8b45",
+      "inputSha256": "2df359d5a6f6b76e2f2e245e973763401198422e8c471509234023fab1ae7c4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "In art. 29 the Dutch text names 'de bij artikel 27 beoogde werkgevers' while the French text says 'les employeurs visés à l'article 14'. The proposition follows the Dutch, which matches arts. 27 and 31; the French reference looks like a drafting error. Recorded for completeness.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Optionally note the bilingual discrepancy in limitations.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd789a0d37a62ef7fddcb624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a871ff6d1e2bc50489419c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5a147b874f611703a4082a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6e71ea3892b096e1166bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fd283ef72a6d1286e832cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6e090a2fe34a6d408c84186",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18c4f2daec81123e2e6acfac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61ed627d52f6cd5d0651970d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb8c96eaf2c2fdf5a73fa4d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87b4e59f736235def3aa39f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2df359d5a6f6b76e2f2e245e973763401198422e8c471509234023fab1ae7c4c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The proposition concerns employers under PC 124 (construction), which covers a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 29 structure and art. 32 § 2 verified in the original PDF; the Q3 2026 example amounts, the under-25 derogation (quarter of first hiring plus 7) and the 1 July to 30 September 2026 term are entailed and clearly bounded as an expired example."
+    },
+    {
+      "propositionId": "lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb",
+      "inputSha256": "44fdc5d655353d8393252729d35c52aac1166cc975de0716f08c4ee3d70fcf11",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-786add300069e82447109033",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a53ac31fc13dec29f4f3b1f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3bbac31fd30bbde2ace9ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76ba830dd18525c1bbaad57c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c57da9b23a6f8e43487692d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b8d738afd672004d74faf9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e2672651bd0c1030ac0dcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e756603e1922d816b60b99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "44fdc5d655353d8393252729d35c52aac1166cc975de0716f08c4ee3d70fcf11",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 6 April 1960 governs construction works carried out by construction employers, subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Verified in labour-act-2026-05-18 that art. 19 sits in Afdeling 4 (Nachtarbeid), Onderafdeling 4, so art. 27 brings it into force on 1 June 2026; arts. 19 and 20 are the only changes to the 1960 Act and art. 21 the only change to the decree."
+    },
+    {
+      "propositionId": "lk-debdbbd9-636a-471e-990f-5332f03f8214",
+      "inputSha256": "946b6f8136cc99e680332f32dab5d91f8bec874a471dcecb62b0744c661c0167",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the separate binding agreement under art. 33 'is not saved'. It is archived: PC 124 CAO of 12 September 2013 on fidelity and bad-weather stamps, art. 7 ('driemaandelijks en uiterlijk op de laatste dag van de maand die volgt op het kwartaal'), consistent with art. 34; art. 9 gives recognised social secretariats 20 working days after that term to forward contributions received. The stale note should be corrected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps art. 7 (last day of the month after the quarter) as corroboration, mention art. 9, and drop 'not saved'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad198b86d5ec869709fced76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a63f2ab013b8268ceac5ef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af848962cc9e76066b951561",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a147b874f611703a4082a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "946b6f8136cc99e680332f32dab5d91f8bec874a471dcecb62b0744c661c0167",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The proposition concerns employers under PC 124 (construction), which covers a Belgian construction company employing manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 34 deadline and art. 33 scope entailed; arts. 30 and 33 checked in the original PDF."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

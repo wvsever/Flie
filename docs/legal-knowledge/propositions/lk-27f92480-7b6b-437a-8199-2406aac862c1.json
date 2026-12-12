@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-27f92480-7b6b-437a-8199-2406aac862c1",
+  "kind": "obligation",
+  "title": "Regulation: emergency stop latching and restart behaviour",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-8c2baed394c540d0c3698fd5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de werking van de noodstopvoorziening wordt beëindigd nadat een stopopdracht is gegeven, moet de opdracht door inschakeling van de noodstopvoorziening gehandhaafd blijven totdat deze specifiek wordt opgeheven; de voorziening mag niet kunnen worden ingeschakeld zonder een stopopdracht te genereren; de voorziening mag alleen met een passende handeling kunnen worden uitgeschakeld en het uitschakelen mag de machine of het verwante product niet herstarten, maar mag het herstarten ervan alleen mogelijk maken."
+    }
+  ],
+  "actor": {
+    "text": "Manufacturer designing emergency stop devices",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Maintain a stop command until specifically reset; require a suitable reset action which permits but does not itself trigger restart, and prevent actuation without a stop command.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Emergency stop command has been given.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Maintain the stop command until specifically reset; reset may only permit restart.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
+    "propositionSha256": "e2029b80b4e9e3084fcfa4751ff10a53e227063dace5d4f5918bccbbdbcc1763",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Annex III point 1.2.4.3 of Regulation (EU) 2023/1230 was read in full and says the latching and reset rules as stated; a design requirement for machines the company buys or substantially modifies (Art. 18)."
+  }
+}

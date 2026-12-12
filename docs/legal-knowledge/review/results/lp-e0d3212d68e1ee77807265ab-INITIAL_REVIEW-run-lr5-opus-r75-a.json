@@ -1,0 +1,473 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-e0d3212d68e1ee77807265ab",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r75-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "317387e8d34dff413b40cc9bc152180866f28218",
+  "startedAt": "2026-12-11T07:18:20Z",
+  "completedAt": "2026-12-11T07:21:52Z",
+  "assigned": [
+    "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+    "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+    "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+    "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+    "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+      "inputSha256": "3c3989df6b791e94812ae8923d866e8b32f3eeda6da67da4fca7e3c5b38a9fe2",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions claim to list the routes that derogate from arts. 11 and 12 but omit those in the cited source labour-act-1971 as consolidated to 1 June 2026 (Act of 18 May 2026/10, arts. 14 and 16, in force 1 June 2026): art. 38 § 1, second paragraph (a night-work regime introduced by a CAO concluded with all organisations represented in the union delegation is inserted in the work rules from the CAO's deposit, in derogation from arts. 11 and 12), art. 38 § 2 (distribution and e-commerce) and art. 36, third paragraph (e-commerce work between 20:00 and 06:00 by CAO, inserted from deposit). Art. 36, first paragraph, also expressly routes 20:00-06:00 regimes that are not night-work regimes through arts. 11 and 12. Night and evening work on construction sites makes art. 38 § 1 relevant to the audience; the Flie note lists routes and so is incomplete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20", "e29", "e30"],
+          "proposedCorrection": "Add an exception quoting labour-act-1971 art. 38 § 1, second paragraph ('In afwijking van de artikelen 11 en 12 van de wet van 8 april 1965 ... vanaf de neerlegging van deze collectieve arbeidsovereenkomst'), with its 1 June 2026 date (W 2026-05-18/10, art. 16), mention art. 38 § 2 and art. 36, third paragraph, as sector-limited routes, and add them to the Flie note's list.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The timing claims (15th day without observations; 8th day after conciliation; 15 days after a joint-committee decision) omit the special entry into force in labour-act-1971 art. 36, second paragraph (general) and art. 38 § 2, third paragraph (distribution sector), in force 1 June 2026: where a 20:00-06:00 regime (art. 36) is introduced through the art. 12 procedure and the official, during the conciliation attempt of art. 12, seventh paragraph, finds it a lawful regime, he informs the employer and the work rules take effect on the 8th day after that notification. This changes the date the work rules take effect when observations were made.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e8", "e9"],
+          "proposedCorrection": "Add a timing entry: for a regime of work between 20:00 and 06:00 that is not a night-work regime (Labour Act art. 36, second paragraph) and, in the distribution sector, a night-work regime (art. 38 § 2, third paragraph), if the official at the art. 12, seventh-paragraph conciliation finds the regime lawful and notifies the employer, the work rules take effect on the 8th day after that notification; quote the archived labour-act-1971 text.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/exceptions/6",
+          "explanation": "Labour Act art. 26bis § 2bis concerns hours worked under art. 25 or art. 26 § 1, 3°, that at the worker's request are not counted towards the average; calling them '91 voluntary hours' confuses them with voluntary overtime under art. 25bis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e29"],
+          "proposedCorrection": "Replace '91 voluntary hours' with '91 hours a calendar year worked under art. 25 or 26 § 1, 3°, that at the worker's request are not counted for the average'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01bfd71e158239e41c9a7a2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ed9b49468cac45d1f9fe135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees made under Labour Act art. 26bis § 2bis (procedures to raise the 91 hours; not archived, not checked)",
+        "Belgian Official Gazette text of the Act of 18 May 2026 beyond the archived Justel copy"
+      ],
+      "attestation": {
+        "propositionSha256": "3c3989df6b791e94812ae8923d866e8b32f3eeda6da67da4fca7e3c5b38a9fe2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Work Rules Act applies to every private-sector employer, including a Belgian construction company without a works council.",
+        "blind": true
+      },
+      "notes": "Art. 12 text, the 11th-paragraph 2026 addition (Act of 18 May 2026, art. 4, section 1, in force 1 June 2026 under art. 27), arts. 12bis, 12ter, 12ter/1, 6/1 § 3, 14 and Labour Act arts. 20bis/1 § 4 and 26bis § 2bis checked against the archive; claims match. Open: night-work and 20:00-06:00 derogations and the 8th-day entry into force in Labour Act arts. 36 and 38 (2026 wording). Art. 15 (copy to the inspection within 8 days of entry into force) is a separate duty, not a defect here."
+    },
+    {
+      "propositionId": "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+      "inputSha256": "8900f03d10a87a1850011f061c3c3745a9bfc1247ac6b781da1e6b66aff78e4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 9 refers to the individual account made compulsory by the Act of 26 January 1951, which royal decree no. 5 of 23 October 1978, art. 28, 1°, repealed from 1 January 1981 (see lk-9cadcb26-d791-40e3-82c3-62f6096c0b68); the exception states the reference without noting that it now points to a repealed Act and that the individual account is kept under royal decree no. 5 and the royal decree of 8 August 1980.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Add a limitation: the Act of 26 January 1951 named in art. 9 was repealed (royal decree no. 5, art. 28, 1°, in force 1 January 1981); whether art. 9 now reads as a reference to the individual account under royal decree no. 5 is not stated in a saved text; link lk-9cadcb26-d791-40e3-82c3-62f6096c0b68.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-452a68e64179b767dfbfa286",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73c1225cdc4252cb356409c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9df20394deab7df7f705bc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70c79e3e4807ca3e0aedd08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees under Work Rules Act art. 7 requiring further entries (not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "8900f03d10a87a1850011f061c3c3745a9bfc1247ac6b781da1e6b66aff78e4a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every private-sector employer with workers, including a construction company, must have work rules with the art. 6 contents.",
+        "blind": true
+      },
+      "notes": "All items 2° to 20° of art. 6 § 1 checked against p-7d86ce5d, p-b02ac756 and p-48a6757a; footnote dates [4], [6], [7] match. Art. 8, 7 and 9 correctly placed. Only a minor stale-reference note."
+    },
+    {
+      "propositionId": "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+      "inputSha256": "993f57c62e8dffc0944a7924fb0b541c8f1a7dea89d226acd04e7e7b815cdbea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 21 December 1994 (social and miscellaneous provisions), arts. 78-83, original wording of Labour Act arts. 20bis § 1 and 26bis § 1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "993f57c62e8dffc0944a7924fb0b541c8f1a7dea89d226acd04e7e7b815cdbea",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer whose worker entered observations in the art. 12 register on flexible hours or a longer reference period, which can be a construction employer without a works council.",
+        "blind": true
+      },
+      "notes": "Art. 12quater text, the art. 12 third-paragraph register, Labour Act art. 20bis § 1 last paragraph and art. 26bis § 1 third paragraph checked. Act of 26 July 1996 art. 38 (archived) confirms the claim; its art. 42 sets entry into force six months after the chapter, and Justel shows 'onbepaald'; the proposition states this limit. No open finding."
+    },
+    {
+      "propositionId": "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+      "inputSha256": "770a5cad4079be21159fc0c959c14d3db2334164c4817d6ae38cace1ec6f93d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4815a8e7abd01dc64bde7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff50085f0fa30dab25dcf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a7a4f978232dbe7be3e3bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1bcc3a4e4236332f1665a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86bb215dad2be0dd37caae26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b539033fb1c01142218d726c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa45be5e7bc2b99f351ce4cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638e420579de95affb304683",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec69824dbb5009ec0310eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ca1a3c2c354e1c67e6105f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57894018f1b8f2749a9ebef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10bd71e4c05ee71492e0706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38c54ecee3019747ef76cacb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3279ad10bc169c6ffa105c02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 26 January 1951 (repealed; not archived)",
+        "Any royal decree under Work Rules Act art. 20, second paragraph",
+        "Amendments to royal decree no. 5 after 11 July 2022 and to the royal decree of 8 August 1980 after 29 July 2019 (Justel consolidation dates of the archived copies)"
+      ],
+      "attestation": {
+        "propositionSha256": "770a5cad4079be21159fc0c959c14d3db2334164c4817d6ae38cace1ec6f93d0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 20 addresses employers under the Work Rules Act, which include construction employers; the duty it names is spent, and the proposition says so.",
+        "blind": true
+      },
+      "notes": "Repeal by RD no. 5 art. 28, 1°, entry into force 1 January 1981 under RD 8 August 1980 art. 28 with its listed exceptions, art. 26 and art. 27, 1° of the 1980 decree all match the archive. Art. 1, second paragraph, 2° exclusion read correctly."
+    },
+    {
+      "propositionId": "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb",
+      "inputSha256": "7ce943a06b760b3af6a99e97f03f98ff1e6302f559380e0691152da0926b614f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Work Rules Act art. 15, third paragraph (archived), requires the notices prescribed by arts. 11 to 14bis to be posted at the same place as the notice stating where the work rules can be consulted; the proposition gives only 'in de lokalen van de inrichting'. This also bears on the open site-posting question in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition quoting art. 15, third paragraph ('De bij de artikelen 11 tot en met (14bis) voorgeschreven berichten ... moeten op dezelfde plaats worden aangeplakt'), as context outside the cited passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7ce943a06b760b3af6a99e97f03f98ff1e6302f559380e0691152da0926b614f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer may make temporary changes to the start and end of the working day under a working-time derogation and must then post the notice.",
+        "blind": true
+      },
+      "notes": "Art. 14, 1°, its notice paragraphs and the 2° list (a to v) and 3° (from 1 January 2024) checked; the 2° and 3° items are fairly summarised with 'such as'. Only a minor posting-place condition is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

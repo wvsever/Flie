@@ -14,10 +14,43 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# Each job gets an independent hosted runner. Keep the final check name stable
-# because the main-branch ruleset requires it.
+# Select a conservative PR scope; main always runs full CI because passing main
+# commits are eligible for demo deployment. Preserve the required check name.
 jobs:
+  scope:
+    name: Classify changes and check documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Test change routing
+        run: python3 .github/scripts/test-ci-scope.py
+      - name: Classify changes
+        id: scope
+        run: python3 .github/scripts/ci-scope.py
+      - name: Set up Node.js for reduced checks
+        if: steps.scope.outputs.mode != 'full'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Documentation, secret, licence and release-note checks
+        if: steps.scope.outputs.mode != 'full'
+        run: npm run check:repo
+      - name: Install locked dependencies for legal JSON formatting
+        if: steps.scope.outputs.mode == 'legal'
+        run: npm ci
+      - name: Format legal JSON
+        if: steps.scope.outputs.mode == 'legal'
+        run: npm run format:check
+
   static:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
     name: Static and repository checks
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -50,10 +83,15 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Fast demo quota policy tests
+        run: node --test scripts/demo-quota.spec.ts
+
       - name: Documentation, secret and licence checks
         run: npm run check:repo
 
   backend:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
     name: Backend tests and cost workload
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -83,6 +121,8 @@ jobs:
         run: npm run workload
 
   frontend:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
     name: Angular unit tests
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -107,6 +147,8 @@ jobs:
         run: npm run test -w frontend
 
   operations:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
     name: Build, smoke and operational rehearsals
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -142,6 +184,8 @@ jobs:
         run: npm run rehearse:bootstrap
 
   browser:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
     name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/3)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -187,6 +231,8 @@ jobs:
           retention-days: 7
 
   demo-guide:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full'
     name: Demo guide and export rehearsal
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -211,6 +257,8 @@ jobs:
           node scripts/demo-export.ts --output demo-company-no-photos.sql
 
   legal_index:
+    needs: scope
+    if: needs.scope.outputs.mode == 'full' || needs.scope.outputs.mode == 'legal'
     name: Legal knowledge index
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -219,6 +267,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }} # the guard needs the merge base
 
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -239,20 +288,76 @@ jobs:
       - name: Test structured legal document export
         run: python3 scripts/test-legal-json.py
 
+      - name: Test legal knowledge candidate extraction
+        run: python3 scripts/test-legal-knowledge.py
+
+      - name: Test legal context bundle
+        run: python3 scripts/test-legal-context.py
+
+      - name: Test legal research review
+        run: python3 scripts/test-legal-review.py
+
+      - name: Test legal review factory tooling
+        run: python3 scripts/test-legal-factory.py
+
+      - name: Test construction-dispute benchmark grader and fixtures
+        run: python3 scripts/test-dispute-benchmark.py
+
+      - name: Test legal review factory graph
+        run: python3 scripts/test-legal-factory-graph.py
+
+      - name: Test legal review protocol
+        run: python3 scripts/test-legal-factory-protocol.py
+
+      - name: Test legal review shared claim ledger
+        run: python3 scripts/test-legal-factory-ledger.py
+
+      - name: Test legal review change guard
+        run: python3 scripts/test-legal-factory-guard.py
+      - name: Test exclusive legal result publication
+        run: python3 scripts/test-legal-publish-result.py
+
+      - name: Test legal review graph, coverage and dashboard
+        run: python3 scripts/test-legal-factory-coverage.py
+
+      - name: Guard review history against rewrites and stale overwrites
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/legal-factory.py guard --base ${{ github.event.pull_request.base.sha }}
+
+      - name: Test legal pilot reconciliation
+        run: python3 scripts/test-legal-pilot.py
+
+      - name: Test legal research assignment Markdown
+        run: python3 scripts/test-legal-research-markdown.py
+
+      - name: Validate authored propositions against archived evidence
+        run: python3 scripts/legal-review.py check
+
       - name: Verify the generated navigation index
         run: python3 scripts/legal-index.py --check
+
+      - name: Test the archived-source personal data check
+        run: python3 scripts/test-legal-personal-data.py
+
+      - name: Test the DOCX property cleaner
+        run: python3 scripts/test-legal-docx-clean.py
+
+      - name: Reject personal data in archived legal sources
+        run: python3 scripts/legal-personal-data.py --check
 
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
     name: Lint, test, build, smoke and browser tests
-    needs: [static, backend, frontend, operations, browser, demo-guide, legal_index]
+    needs: [scope, static, backend, frontend, operations, browser, demo-guide, legal_index]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
     steps:
-      - name: Require every parallel job to succeed
+      - name: Require every selected job to succeed
         env:
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          MODE: ${{ needs.scope.outputs.mode }}
           STATIC_RESULT: ${{ needs.static.result }}
           BACKEND_RESULT: ${{ needs.backend.result }}
           FRONTEND_RESULT: ${{ needs.frontend.result }}
@@ -262,12 +367,21 @@ jobs:
           LEGAL_INDEX_RESULT: ${{ needs.legal_index.result }}
         run: |
           set -euo pipefail
+          [[ "$SCOPE_RESULT" == success ]] || exit 1
+          case "$MODE" in
+            full|legal|markdown) ;;
+            *) echo "Invalid CI scope: $MODE"; exit 1 ;;
+          esac
           failed=0
           for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER DEMO LEGAL_INDEX; do
             result_var="${job}_RESULT"
             result="${!result_var}"
-            printf '%s: %s\n' "$job" "$result"
-            if [[ "$result" != success ]]; then
+            expected=skipped
+            if [[ "$MODE" == full || ( "$MODE" == legal && "$job" == LEGAL_INDEX ) ]]; then
+              expected=success
+            fi
+            printf '%s: %s (expected %s)\n' "$job" "$result" "$expected"
+            if [[ "$result" != "$expected" ]]; then
               failed=1
             fi
           done

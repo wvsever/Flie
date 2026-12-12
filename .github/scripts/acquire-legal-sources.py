@@ -6,16 +6,13 @@ identity, completeness, dates and personal data before adding them to legal-sour
 """
 import concurrent.futures
 import hashlib
-import io
 import json
 import pathlib
 import re
 import sys
-import subprocess
 import urllib.error
 import urllib.parse
 import urllib.request
-import zipfile
 from datetime import datetime, timezone
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -76,10 +73,6 @@ def acquire(source, output, hosts):
             # Official Publications Office REST interface (not the EUR-Lex browser).
             headers.update({"Accept": "application/xhtml+xml", "Accept-Language": "eng",
                             "Accept-Max-Cs-Size": str(LIMIT)})
-        if source.get("format") == "pdf":
-            headers["Accept"] = "application/pdf"
-        if source.get("format") == "docx":
-            headers["Accept"] = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         req = urllib.request.Request(source["url"], headers=headers)
         with urllib.request.build_opener(Redirects(hosts)).open(req, timeout=25) as response:
             data = response.read(LIMIT + 1)
@@ -91,33 +84,8 @@ def acquire(source, output, hosts):
         if len(data) < 400:
             return dict(result, outcome="REJECTED", reason="response too short")
         if data.startswith(b"%PDF-") and content_type in ("application/pdf", "application/octet-stream"):
-            if source.get("format") == "pdf":
-                # A separately published PDF representation is subject to
-                # credential screening too. Never retain the flagged HTML.
-                try:
-                    scanned = subprocess.run(
-                        ["pdftotext", "-layout", "-", "-"], input=data,
-                        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                        timeout=25, check=True,
-                    ).stdout
-                except (OSError, subprocess.SubprocessError):
-                    return dict(result, outcome="MANUAL_REVIEW", reason="PDF text screening failed")
-                if not scanned.strip() or SECRET.search(data) or SECRET.search(scanned):
-                    return dict(result, outcome="MANUAL_REVIEW", reason="PDF text unavailable or possible embedded credential; raw file not retained")
             ext = "pdf"
-        elif source.get("format") == "docx" and content_type in (
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/octet-stream"
-        ) and zipfile.is_zipfile(io.BytesIO(data)):
-            with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                names = set(archive.namelist())
-                if not {"[Content_Types].xml", "word/document.xml"} <= names or any(
-                    n.lower().endswith("vbaproject.bin") for n in names
-                ):
-                    return dict(result, outcome="REJECTED", reason="not a macro-free Word document")
-            ext = "docx"
         elif content_type in ("text/html", "application/xhtml+xml"):
-            if source.get("format") in ("docx", "pdf"):
-                return dict(result, outcome="REJECTED", reason="expected document format, received HTML")
             ext = "html"
             head = data[:25000].decode("utf-8", errors="replace")
             title = re.search(r"<title[^>]*>(.*?)</title>", head, flags=re.I | re.S)

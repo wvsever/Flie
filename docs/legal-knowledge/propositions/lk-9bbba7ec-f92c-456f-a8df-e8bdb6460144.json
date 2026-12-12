@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-9bbba7ec-f92c-456f-a8df-e8bdb6460144",
+  "kind": "financial",
+  "title": "Network disturbance damage compensation",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-375cd6f67c1d59845623ff15",
+      "versionId": "1230881",
+      "versionStart": "2015-01-01",
+      "versionEnd": "",
+      "quote": "De netbeheerder is de netgebruiker die aangesloten is op zijn net in overeenstemming met de wettelijke bepalingen vergoeding verschuldigd van de schade die de netgebruiker leed als gevolg van een storing, behoudens andersluidende contractuele bepalingen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-375cd6f67c1d59845623ff15",
+      "versionId": "1230881",
+      "versionStart": "2015-01-01",
+      "versionEnd": "",
+      "quote": "De vergoeding kan echter niet meer bedragen dan 2.000.000 euro per incident, voor het geheel van de schadegevallen. Als het totale bedrag van de schadevergoedingen dat maximumbedrag overschrijdt, is de schadevergoeding die verschuldigd is aan elke netgebruiker naar evenredigheid beperkt. Dit maximumbedrag geldt niet voor schade aan personen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-375cd6f67c1d59845623ff15",
+      "versionId": "1230881",
+      "versionStart": "2015-01-01",
+      "versionEnd": "",
+      "quote": "De netbeheerder wordt in overeenstemming met de wettelijke bepalingen in de rechten van de netgebruiker gesteld ten opzichte van de veroorzaker van de storing, voor de door hem betaalde vergoeding met toepassing van dit artikel."
+    }
+  ],
+  "actor": {
+    "text": "Network operator",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "action": {
+    "text": "Compensate damage suffered by a legally connected network user due to a disturbance, subject to contractual derogation and the aggregate incident cap; acquire the user's rights against the party causing the disturbance for compensation paid.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Network user connected in accordance with statutory provisions; damage resulting from disturbance.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Contrary contractual provisions may apply. The stated incident cap does not apply to personal injury.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "EUR 2 million aggregate per incident; proportional reduction if aggregate claims exceed the cap.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Article 4.1.11/1. Read with other liability provisions; verify applicable version and contractual terms.",
+    "Archived wording only; verify authentic publication, operative dates, implementing provisions and case-specific applicability. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": null
+}

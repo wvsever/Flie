@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-527d8a1b-a39d-4c72-9b56-8e21d4f9a017",
+  "kind": "obligation",
+  "title": "Wireless machinery control fail-safe stop",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-9b34c4e51d6670b2128d3835",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij draadloze bediening wordt de machine automatisch stopgezet wanneer er geen correcte besturingssignalen worden ontvangen; dit is ook het geval wanneer de communicatie is weggevallen."
+    }
+  ],
+  "actor": {
+    "text": "Machine manufacturer (Annex I design requirement)",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Ensure wireless-controlled machinery stops automatically when correct control signals are absent, including communication loss.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Check Belgian implementation and Regulation 2023/1230 transition (general application 20 January 2027, subject to exceptions); product design obligations are not automatically employer inspection duties. https://eur-lex.europa.eu/eli/reg/2023/1230/oj",
+    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
+    "propositionSha256": "a1cf68587cc32416c0dbb41fe9e2804051c1cdaf87788a9a8e2956baad6b30c6",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Annex I point 1.2.1 was read in full; the automatic stop on loss of wireless control signals is quoted as written. It is a manufacturer's design or information duty under Directive 2006/42/EC, which Regulation (EU) 2023/1230 art. 51 repeals from 20 January 2027, and matters for machinery the company buys or modifies, not as an employer inspection duty."
+  }
+}

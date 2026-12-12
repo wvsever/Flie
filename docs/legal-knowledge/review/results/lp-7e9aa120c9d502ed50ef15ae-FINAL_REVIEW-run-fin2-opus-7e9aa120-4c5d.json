@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-7e9aa120c9d502ed50ef15ae",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-fin2-opus-7e9aa120-4c5d",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "4a6a87174dc530a58e20738976edc89ad7d1d3ab",
+  "startedAt": "2026-12-10T15:25:13Z",
+  "completedAt": "2026-12-10T15:28:42Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27",
+      "sourceSha256": "f508aeb8c8683db04a46db78325f9caf20b9f72bf819d1c1b0432ece3521933b"
+    },
+    {
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "sourceSha256": "026fa66224829e4918195a1c286c3c58a3ec3325d2ddc27df4be354ed7171890"
+    },
+    {
+      "sourceId": "royal-decree-2014-02-11",
+      "sourceSha256": "316e5a32d895ad3fd8d1bb7aa4d5fed9d1daf6423eeedddfa5634106b5c42b7c"
+    },
+    {
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a"
+    }
+  ],
+  "assigned": [
+    "lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1",
+    "lk-d82a33bc-7b72-448f-a085-2f9567c19907",
+    "lk-a256f07f-419a-49f2-85e4-27c0093d0a9b",
+    "lk-79d6267b-5dee-412a-9b15-7b8944f007d2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1",
+      "inputSha256": "cb1e34be936635ff34944fac407ee0c21bd3d8a1d9bacdfa58585bbd7e82e6a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Round-1 final MAJOR (relief stated as 'up to 50%') is resolved. The exception now says RSZ 'may reduce it by 50%', quoting the archived French first publication of art. 29 ('La somme appliquée en vertu de l'article 30bis, § 8, de ladite loi, peut' / 'être diminuée de 50 p.c. lorsque le non-respect de l'obligation de', e17 and e18, p-7092b0b16fc1422e3b900667, checked word for word) and the Dutch 'kan tot 50 pct. worden verminderd' (e10). Limitation 4 says the same and the old 'up to 50 percent' wording is gone. The discretion ('may', 'peut', 'kan') and the conditions (exceptional non-compliance, other obligations met) are kept. The neighbouring art. 28 in the same publication uses 'Dispense de 50 p.c.' / 'Vrijstelling van 50 pct.' for a fixed half, which supports this drafting reading.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e17", "e18"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Round-1 stale note is resolved: the limitation now points to footnotes 14 to 16 of the future-law version (including Act of 15 May 2024 art. 203, in force 1 January 2027) in p-2cb6eaeb3ed75a7ea7fd01ac, which I read.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "The phrase 'neither text states a range' is fair for the French. For the Dutch it is an interpretation: 'tot 50 pct.' could also be read as 'up to 50%'. The record says this openly ('could be misread as a range') and settles it with the unambiguous French text of the same authentic publication, which is a sound way to reconcile two equally authentic versions. RSZ's administrative practice on art. 29 is not archived and was not checked.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "The contractor's and subcontractor's sums are separate liabilities kept together because of the deduction clause; a limitation says so.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/exceptions/1/text",
+          "explanation": "'No sum is owed where § 7 does not apply' is inferred from art. 31 and § 9 and is sound. The § 9, third paragraph, carve-out for safety-notice works is stated. The future-law § 9 sentence on cleaning and maintenance (footnote 14, in force 'onbepaald') is covered by limitation 3's pointer to the future-law version.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 30bis §§ 7 and 8 (current text): the 5% sums, the bases, the deduction; quotes e1 to e5 verified."
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Future-law version of §§ 8 and 9: the 5% sum is repeated (e6); § 9 adds the cleaning/maintenance sentence under footnote 14 (onbepaald)."
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 9, second to fourth paragraphs: the safety-notice carve-out, reduction or waiver set by the King, three-month appeal on pain of forfeiture (e11, e12, e15, e16)."
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Footnotes 11 to 16 of the future-law version; footnote 16 Act of 15 May 2024 art. 203, in force 1 January 2027."
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§§ 3/2 to 5: neighbouring passage, no claim of this record."
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Future-law § 5; neighbouring passage."
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage of the future-law text; no new claim."
+        },
+        {
+          "passageId": "p-6f180d02a8a4d740c76cd78a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Consolidated RD art. 29 (Dutch): waiver for force majeure or a first offence, reduction \"kan tot 50 pct. worden verminderd\"; e7 to e10 verified."
+        },
+        {
+          "passageId": "p-50922e6c6af405d324353960",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 28 shown as repealed (Act of 28 February 2022, from 12 November 2020)."
+        },
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "End of art. 29 (Dimona reference) and its footnote (KB 2013-07-17, from 1 September 2013)."
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "RD art. 31: EUR 30,000 and EUR 5,000 limits, excluding VAT, strictly below (e13, e14)."
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RD art. 30 definitions of start and end dates."
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "RD art. 32, transitional registration rule; unrelated."
+        },
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Bilingual first publication of art. 29: French \"peut être diminuée de 50 p.c.\"; e17 and e18 verified word for word."
+        },
+        {
+          "passageId": "p-4c965ae89185548123f35deb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "First publication art. 28: \"Dispense de 50 p.c.\" / \"Vrijstelling van 50 pct.\" used for a fixed half, which supports the reading."
+        },
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "End of art. 29 in the first publication."
+        }
+      ],
+      "unreadSources": [
+        "The current consolidated French text of RD 27 December 2007 is not archived; the French wording is read in the 2007 first publication only.",
+        "RSZ guidance or practice on art. 29 relief is not archived; not read."
+      ],
+      "registerLinks": ["REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"],
+      "notes": "Formal review: I read art. 30bis §§ 7 to 9 of the Act of 27 June 1969 (current and future-law text with footnotes) and arts. 28, 29 and 31 of the royal decree of 27 December 2007, both in the consolidated Dutch text and in the bilingual 2007 first publication. The 5% sums, their bases excluding VAT, the deduction, the art. 31 limits and the safety-notice carve-out are right. The relief now gives a discretionary reduction by 50%, matching the French 'diminuée de 50 p.c.' and the Dutch 'tot 50 pct.' read together, so the round-1 MAJOR is resolved. The sums apply to construction contractors and subcontractors who do not declare works or do not inform the contractor. Applicability checked: yes."
+    },
+    {
+      "propositionId": "lk-d82a33bc-7b72-448f-a085-2f9567c19907",
+      "inputSha256": "43fe1c32267b7ebc57615b87de4f724c214dc092da391161c8c9f9a18298ce35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0/text",
+          "explanation": "The 'up to 50 percent' wording, the same as in lk-b449c4a0, is now corrected in the action, the second condition and the quantity: 'Reduction by 50%', quoting the French first publication (e8, e9, p-7092b0b16fc1422e3b900667, verified) next to the Dutch 'tot 50 pct.' (e3). Limitation 4 records the correction. The result now agrees with lk-b449c4a0 and lk-d47495fe.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e8", "e9"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Stale limitation: it still says 'Authentic publication, the French text and later amendments were not checked', while limitation 4 and evidence e8/e9 now rely on the French text of the authentic first publication. The two limitations contradict each other.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that the French text was read in the 2007 first publication only (royal-decree-2007-12-27-gazette); the current consolidated French text and later amendments were not checked.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/quantities/0/text",
+          "explanation": "The French first publication covers art. 30bis, § 8 only; the reference to art. 30ter, § 8 was added in 2013 (KB 2013-07-17, footnote 1), and only its Dutch consolidated wording is archived. Applying the halving to 30ter sums relies on the unchanged Dutch 'tot 50 pct.'. This is consistent, but the French wording after 2013 is not checked; limitation 4 says the French is read in the first publication only.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation calls art. 28 a 'social security fine reduction'. In the first publication (p-4c965ae89185548123f35deb) art. 28 was a waiver of the surcharge (majoration/bijslag) under art. 30bis, § 5, not of a fine. It does not affect this record's claims.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Describe art. 28 as the waiver of the art. 30bis, § 5 surcharge, repealed with effect from 12 November 2020.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f5",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/conditions/0/text",
+          "explanation": "For force majeure the Dutch says 'binnen een redelijke termijn' (within a reasonable time) and the French 'dans les délais' (within the time limits). The record follows the Dutch. This is not material to the waiver condition.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f180d02a8a4d740c76cd78a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Consolidated RD art. 29: actors, waiver grounds, reduction, conditions; e1 to e7 verified."
+        },
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "French first publication art. 29: \"peut être diminuée de 50 p.c.\"; e8 and e9 verified."
+        },
+        {
+          "passageId": "p-50922e6c6af405d324353960",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 28 repealed (consolidated)."
+        },
+        {
+          "passageId": "p-4c965ae89185548123f35deb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "First publication art. 28: surcharge waiver under § 5, showing the limitation wording is loose."
+        },
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "End of art. 29 and footnote KB 2013-07-17 (from 1 September 2013)."
+        },
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "End of art. 29 in the first publication."
+        }
+      ],
+      "unreadSources": [
+        "Act of 27 June 1969 art. 30ter, § 8 not read (not cited by this record).",
+        "Current consolidated French text of the RD not archived."
+      ],
+      "registerLinks": [
+        "REG-8bdcdf61-234c-4ec6-9741-8523cefe7819",
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+      ],
+      "notes": "Formal review: I read art. 29 of the royal decree of 27 December 2007 in the consolidated Dutch text and in the bilingual 2007 first publication, with arts. 28 and 38 as context. The waiver grounds (justified force majeure; a first offence with no related infringement found) and the discretionary reduction by 50% for exceptional non-compliance, provided the 1969 Act, its implementing decrees and the Dimona decree are complied with, are now right and agree with lk-b449c4a0. Two non-material MINORs remain in the limitations: a stale note says the French was not checked, and art. 28 is mislabelled. The relief concerns construction contractors and subcontractors liable for art. 30bis/30ter § 8 sums. This record is outside the package and was reviewed at the orchestrator's request. Applicability checked: yes."
+    },
+    {
+      "propositionId": "lk-a256f07f-419a-49f2-85e4-27c0093d0a9b",
+      "inputSha256": "3c181e49a494692fafea0cb0924f9b4834915d6e5664300534c16c18be683884",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Round-1 MINOR is resolved: timing now states the footnote 'KB 2013-12-21/07, art. 3; Inwerkingtreding : 01-01-2014' with an exact quote (e3, verified in p-2846003fe10ab52a8ea7e457) and says that the annotation is not itself the legal instrument.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships/0/note",
+          "explanation": "Stale edge note: 'The claims of this record are unchanged; only the relationship is added' is no longer true, because round 2 added a timing claim and evidence e3. The edge itself (SUPERSEDES lk-7b78e4c8, EUR 25,000 first publication) is still right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Drop the last sentence or say the timing was added later.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "explanation": "'Inserted' is slightly loose: the bracketed amendment replaced the earlier EUR 25,000 limit and added the EUR 5,000 sentence. Limitation 3 and the SUPERSEDES note make the history clear.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/5",
+          "explanation": "Limitation 6 says the consolidated § 9 does not contain the cleaning/maintenance sentence of Programme Act 2022 art. 49, citing the current-text passages. The future-law version of § 9 (p-af1069c8c6ad47cdba6ebd46) does contain it, under footnote 14 with entry into force 'onbepaald', which is consistent with the limitation's conclusion but not cited.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f5",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "Whether EUR 5,000 means the whole entrusted work or only the subcontracted part is kept open with the RSZ FAQ reading noted as guidance. The text 'de hen toevertrouwde werkzaamheden waarvan het totale bedrag' supports the action's wording.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "RD art. 31 with footnote; e1, e2 and e3 verified; strict \"lager is dan\" boundaries."
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 30 definitions; footnote 2 also KB 2013-12-21/07 from 1 January 2014."
+        },
+        {
+          "passageId": "p-51f7cd8e1176127c7ea6cd78",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 32 transitional; unrelated."
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Act art. 30bis § 9 (current): the King may limit §§ 7 and 8; safety-notice carve-out."
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Future-law § 9 with the cleaning/maintenance sentence, footnote 14 onbepaald."
+        }
+      ],
+      "unreadSources": [
+        "RSZ guidance sources cited in limitations (rsz-catena-chain-declaration-faq, rsz-withholding-contractors-clients-notice, rsz-checkinatwork-faq-2025-10-15) and programme-act-2022-12-26 were not re-read this round; their limitations are unchanged since round 1 and are guidance or context, not claims."
+      ],
+      "registerLinks": ["REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"],
+      "notes": "Formal review: I read art. 31 of the consolidated royal decree of 27 December 2007 with its footnote, arts. 30 and 32 as context, and art. 30bis § 9 of the 1969 Act (current and future-law). Art. 30bis § 7 does not apply below EUR 30,000 excluding VAT without a subcontractor, or below EUR 5,000 excluding VAT with one single subcontractor; both limits are strict and are annotated as in force from 1 January 2014, as the new timing claim now says. It applies to construction contractors who must declare works to RSZ. One stale edge note is a non-material MINOR. Applicability checked: yes."
+    },
+    {
+      "propositionId": "lk-79d6267b-5dee-412a-9b15-7b8944f007d2",
+      "inputSha256": "dad71d6b099e6869cb3f5d8390f7f190ad0eda882cb0e07ffebb6d564becc40a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Round-1 MINOR is resolved: the limitation now says neutrally that the Dutch wording alone does not settle whether the device must accept each of the four means or whether one is enough, and that the French text is not archived. Title and action keep the text's words ('through one of the means'), and art. 3, 3° stays optional ('mag ook').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Still loose, as noted in round 1: the paraphrase of § 1 says 'the contractors and subcontractors it engages', but § 1 also covers every subcontractor down the chain engaged by a contractor or another subcontractor. Not material to the device requirement.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'the construction management in charge of execution and every contractor and subcontractor in the chain under § 1'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "explanation": "The limitation carried over from the original discusses the duty to inform co-contractors, which now sits in lk-ed6caa74. This is harmless here.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "RD 11 February 2014 art. 16, second and third sentences; e1 to e3 verified (degree signs replaced in the archive)."
+        },
+        {
+          "passageId": "p-f912da2f754f71af75f9143b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 15 check of compatible means; mentioned in limitation 4."
+        },
+        {
+          "passageId": "p-6308b1783fcaa4e9c3dc3a29",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 17 RSZ consultation application."
+        },
+        {
+          "passageId": "p-08e7192b9c52777d0f568d10",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Welfare Act art. 31quater §§ 1 and 2 (wording from 1 January 2027); e4 and e5 verified."
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 31ter § 3 delegation to the King on registration means."
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 31quinquies duties of contractors to ensure registration."
+        }
+      ],
+      "unreadSources": [
+        "French text of RD 11 February 2014 is not archived.",
+        "Wording of Welfare Act art. 31quater § 2 before 1 January 2027 is not archived."
+      ],
+      "registerLinks": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"],
+      "notes": "Formal review: I read art. 16 of the royal decree of 11 February 2014 with arts. 15 and 17, and Welfare Act arts. 31ter to 31quinquies. The record states that the on-site registration device must allow registration through one of the means of art. 3, 1°, 2°, 4° and 5° and may allow the art. 3, 3° means, and the contested reading of 'een van' is now worded neutrally as open. It concerns whoever supplies the registration device on a temporary or mobile construction site. One non-material actor paraphrase MINOR remains. Applicability checked: yes."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "proposition_digest (scripts/legal-review.py) on the four worktree files",
+      "result": "PASS",
+      "detail": "All four v2 digests equal the assigned digests and the packet digest lines."
+    },
+    {
+      "command": "python3 scripts/legal-review.py check (worktree, read-only)",
+      "result": "PASS",
+      "detail": "No errors (warnings only, about other records); git status clean afterwards."
+    }
+  ],
+  "effort": {
+    "wallSeconds": 209.0
+  },
+  "notes": "Second final review, read-only, of the improver's round-2 commit 4a6a871. The round-1 final MAJOR on lk-b449c4a0 is resolved: the art. 29 relief is now a discretionary reduction by 50%, citing the archived French 'peut être diminuée de 50 p.c.' (p-7092b0b16fc1422e3b900667) with the Dutch 'kan tot 50 pct. worden verminderd'. lk-d82a33bc is corrected the same way and agrees with it and with lk-d47495fe. lk-a256f07f has a correct timing claim, and lk-79d6267b's limitation is neutral. All four PASS; there is no open CRITICAL or MAJOR. Open MINORs: lk-d82a33bc has a stale 'French text not checked' limitation and calls art. 28 a 'fine'; lk-a256f07f has a stale edge note; lk-79d6267b has a loose actor paraphrase. A follow-up for the improver outside the assignment: lk-d47495fe's limitation still says lk-d82a33bc renders 'up to 50 percent', which is now stale. Not legal advice."
+}

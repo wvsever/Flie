@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-7a843e16-a39d-4c72-9b56-8e21d4f9a00b",
+  "kind": "obligation",
+  "title": "Driving break",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-6bbf35cc84010e87882d6657",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Na een rijperiode van vier en een half uur neemt de bestuurder een aaneengesloten onderbreking van ten minste vijfenveertig minuten, tenzij hij een rusttijd neemt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-6bbf35cc84010e87882d6657",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze onderbreking kan worden vervangen door een onderbreking van ten minste 15 minuten gevolgd door een onderbreking van ten minste 30 minuten"
+    }
+  ],
+  "actor": {
+    "text": "Driver subject to the regulation",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Take uninterrupted break or qualifying split break unless taking rest.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Rest or split break of at least 15 then 30 minutes; separate passenger and multi-manning provisions require review.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "After 4.5 hours of driving; at least 45 minutes.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Check Articles 2–3, Belgian Article 13 derogations, AETR and later amendments; driving time is distinct from working time. https://eur-lex.europa.eu/eli/reg/2006/561/2024-12-31",
+    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
+    "propositionSha256": "88069e51e0c4828517bd3661869ae6ba8b7854debcaca662d215cb6349ce9f82",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: read Articles 4 and 7 of Regulation (EC) No 561/2006 (consolidated to 31 December 2024); the 45-minute break after 4.5 hours of driving, or 15 then 30 minutes, is quoted as written. It applies to a company's drivers of in-scope vehicles."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+  "kind": "deadline",
+  "title": "F-gas leak check interval for middle covered tier",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-4ca3b8d70386e4cece29d0cb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bij apparatuur die 50 ton CO2-equivalent of meer, maar minder dan 500 ton CO2-equivalent van de in bijlage I vermelde gefluoreerde broeikasgassen bevat, of 10 kg of meer, maar minder dan 100 kg van de in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen:"
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-4ca3b8d70386e4cece29d0cb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ten minste om de zes maanden of, wanneer in zulke apparatuur een lekkagedetectiesysteem is geïnstalleerd, ten minste om de twaalf maanden;"
+    }
+  ],
+  "actor": {
+    "text": "Operator or manufacturer of equipment subject to Article 5(1)",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Perform leak checks every six months or twelve months with installed leak detection.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "50 to below 500 tonnes CO2-equivalent Annex I or 10 to below 100 kg Annex II section 1.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "6 months or 12 months with detection.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Check equipment classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+    "propositionSha256": "a03ac82480a1c38d22ca92cc4c0206ddab0c78801accfaaec1290328f6b95c7b",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Art. 5(1) to (6) of Regulation 2024/573 were read; Art. 5(6)(b) sets six-monthly checks, or twelve-monthly with a leak detection system, for 50 to under 500 t CO2-eq or 10 to under 100 kg. It gives the next-due date of leak checks that the register entry names."
+  }
+}

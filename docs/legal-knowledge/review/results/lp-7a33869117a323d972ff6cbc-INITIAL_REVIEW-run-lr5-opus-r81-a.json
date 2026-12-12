@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-7a33869117a323d972ff6cbc",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r81-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6049ac74f779091d42b59da15ee0f820ab53581f",
+  "startedAt": "2026-12-11T07:56:22Z",
+  "completedAt": "2026-12-11T08:01:59Z",
+  "assigned": [
+    "lk-15218c55-c49b-4153-8f07-45df833ba8ed",
+    "lk-18ceea55-a37d-41aa-bd73-e99e0ca8790d",
+    "lk-2deaf700-c695-455a-8fe5-a8763652114b",
+    "lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf",
+    "lk-44d305de-5acf-4768-b842-05593363f33b",
+    "lk-77ac6592-0c37-4daa-b121-88714e32f0c7",
+    "lk-7ff25404-8484-49ff-8d46-30249488ccb8",
+    "lk-90f17f68-1b26-456a-b442-776063df5808",
+    "lk-98fe4203-4ba9-42c9-a202-6077e6342cbd",
+    "lk-d2a4c663-cbda-4fa7-aaca-b46cba678bd7",
+    "lk-d8fdd2cf-a2e6-4d04-9cb5-6d7398f03683"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15218c55-c49b-4153-8f07-45df833ba8ed",
+      "inputSha256": "dd93e2b3a5577f0bb658ca19ef32522ea5a90c0fb00566222344128458363c74",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Title and actor call the excluded group 'the small-business exemption scheme of VAT Code art. 56'. The cited text only says 'belastingplichtigen op wie de in artikel 56 bedoelde regeling van toepassing is'. The archived consolidated art. 53, § 1, second paragraph (vat-code-art-53, p-4d2f6444f87e62a8312e3cf7) places the small-business exemption scheme in arts. 56bis to 56undecies, and circular 2026/C/65 (p-017285ab0be381d6a725d583) calls arts. 56bis-56undecies the 'bijzondere vrijstellingsregeling'. So the art. 56 regime is a different scheme from the franchise scheme the label names. The text of art. 56 itself is not archived. As written, the record suggests that exempt small enterprises (arts. 56bis ff.) are carved out by § 2bis, which the cited text does not say, and it misdescribes who is actually excluded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "In title and actor, replace 'small-business exemption scheme of VAT Code art. 56' with 'the scheme of VAT Code art. 56 (its text is not archived)'. Add a limitation that the small-business exemption (franchise) scheme is in arts. 56bis-56undecies (art. 53, § 1, second paragraph, p-4d2f6444f87e62a8312e3cf7) and that § 2bis does not name it, so its position is not settled by the texts read. Archive VAT Code arts. 56 and 56bis before stating either exclusion.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e170a4554de73e6f41a2b130",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d87d3365b15a57a74670e78f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1324021cb3b7c19d3b0b302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdb45f336a50b1ec11c7c9fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd6b3b1019db7057dcf42f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c19f7a0b73d1a65801fa0749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9fc305190d6bf5f734416c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38022d1c9a73939346b63967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319c7fd70fb47c8991670cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3836f7dbba274702a4f4308f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-949ff5293894432b66514bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba4eeb05295827d8b3a1607b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73004f4e18877244839cbedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bec9bfa82f88c052b0a04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249ef38fefd9ee28450a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b4e65f5c88de141a3c65d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d2f6444f87e62a8312e3cf7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 53 § 1 second paragraph: arts. 56bis-56undecies"
+        },
+        {
+          "passageId": "p-92ff3abffed41989e68a496c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Act of 10 February 2026 art. 6 removes art. 6 second paragraph of the 2024 Act"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 56 and arts. 56bis-56undecies (not archived): needed to identify the excluded scheme",
+        "Former art. 6, second paragraph, of the Act of 6 February 2024 (removed; earlier version not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dd93e2b3a5577f0bb658ca19ef32522ea5a90c0fb00566222344128458363c74",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian VAT Code rule that applies to Belgian construction companies as taxable persons issuing invoices.",
+        "blind": true
+      },
+      "notes": "Evidence, both periods of point a) (1° or 3° until 19 February 2026, 1° from 20 February 2026), the technical-reasons paragraph (Act of 10 February 2026 art. 4, 4°, in force on publication per art. 22) and the removal of art. 6, second paragraph (art. 6 of the 2026 Act, in force 2 March 2026) all match the archived texts. Only the art. 56 label is wrong."
+    },
+    {
+      "propositionId": "lk-18ceea55-a37d-41aa-bd73-e99e0ca8790d",
+      "inputSha256": "2b5bfa6b42619f2dc522c212c1ce94b24043e9c4340272ecb1e5a26912e25d90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43a88d6504c57cf2c883aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43f07fcde6a29a10b138c42c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2b5bfa6b42619f2dc522c212c1ce94b24043e9c4340272ecb1e5a26912e25d90",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Civil Code evidence/obligations rule that applies to a Belgian construction company in its dealings with customers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 8.11 § 4 is quoted and paraphrased correctly, including that the nullity clause covers the consumer paragraph only. The Act of 22 July 2026 art. 10, art. 4 (new art. 1.13) and art. 50 (in force 1 September 2027, published 23 September 2026) were checked in the archive; none of them touches § 4."
+    },
+    {
+      "propositionId": "lk-2deaf700-c695-455a-8fe5-a8763652114b",
+      "inputSha256": "7421e981f15e288c00b137ff4aa2ccf8fe7038c795c3c9acb549457fe94a8649",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§ 3, second paragraph, 2°, a) requires the supplier's declaration to be sent before VAT becomes chargeable under VAT Code art. 17, § 1, or, for a sale on plan, before the taxable event under art. 16, § 1, first paragraph (p-ec0b24b86d201e648d21f578). The action names the declaration but not its deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add to action or timing: 'the declaration is sent before VAT becomes chargeable under VAT Code art. 17, § 1, or, for a sale on plan, before the taxable event under art. 16, § 1, first paragraph'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10aa98bbdf0f675db84eb6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb6f27eb5f17271562f658c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f64e7747ad5e1bfc2a67a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f1e5a656724083365e166ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf9ca3d70d4d5c4e7c36825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a439db65ad5f5a6267150a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fde9a30447f6b37e976bffe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea793cf569d9c3f98c5cda9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a058f0a11e14ca96682e3692",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72511a48998cfbaa072490e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec0b24b86d201e648d21f578",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-277a3956794a134c3817e376",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a67aeb930b1840d26f6667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6621b0a850f5142829d299f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b0a317b49c3e22af6059964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883bf4e7b90558fe629fcce1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7002e7077c3644ddf68c8ea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b12107b3bb72318a71a42fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177521850729e59393f1deed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f29add83de881d3c91947dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fb30d9c776a8ab34df2c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c298ac1a855e1a0798606ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1135525c55e5b1b690116f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69246dc966ebc7212daffd1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10c4cbbb5dddf19c2154d80e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b8e06bad644db1dd7f71dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72304fae201085ab103f1699",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616d332f59edda6873008295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d52fa8469d04d41c6a755c85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d9fd25260ed5518fef12e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac2e5e63234db8287739051c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d003ee94f4f6f0ed99a152e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56981f4faa6bf8bea1de7147",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 10 December 2024 (not archived): the 30 June 2025 chargeability date rests on FisconetPlus and circulars only"
+      ],
+      "attestation": {
+        "propositionSha256": "7421e981f15e288c00b137ff4aa2ccf8fe7038c795c3c9acb549457fe94a8649",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian VAT rate rule for immovable works and dwelling supplies carried out or invoiced by construction contractors and developers.",
+        "blind": true
+      },
+      "notes": "Re-anchoring on the Programme Act of 22 December 2023, art. 58 § 3 is correct. The 1 June 2024 re-enactment (Act of 12 May 2024, arts. 114-115) and the replacement on 29 July 2025 (Programme Act of 18 July 2025, arts. 53 and 55) check out. Keeping 31 December 2024 as the instrument value and marking 30 June 2025 (Act of 10 December 2024, not archived) as unvalidated follows D-047877e9. HISTORICAL is right. The Act of 18 July 2025, art. 53, itself confirms that the Act of 10 December 2024 amended the rubric."
+    },
+    {
+      "propositionId": "lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf",
+      "inputSha256": "1732c1657b41f960e5a82ef55f529aa2965508217264d35e17f335e32154248d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e170a4554de73e6f41a2b130",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d87d3365b15a57a74670e78f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1324021cb3b7c19d3b0b302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe67593fad1c912f204d1f6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-949ff5293894432b66514bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba4eeb05295827d8b3a1607b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73004f4e18877244839cbedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bec9bfa82f88c052b0a04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249ef38fefd9ee28450a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b4e65f5c88de141a3c65d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1732c1657b41f960e5a82ef55f529aa2965508217264d35e17f335e32154248d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian VAT Code rule that applies to Belgian construction companies as taxable persons issuing invoices.",
+        "blind": true
+      },
+      "notes": "The standards wording, corrective documents, self-billing conditions and recipient duty match art. 53 § 2bis, second to fifth paragraphs. The 2026 amendments (art. 4, 2° and 3°) and their force on 20 February 2026 are correct. Joining four rules in one record is already noted in the limitations and is not material here."
+    },
+    {
+      "propositionId": "lk-44d305de-5acf-4768-b842-05593363f33b",
+      "inputSha256": "c0d059a982b7cfc33fdb4eafed97483306d40d8b789bf0e8ab74da68b3428734",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-756f311db102db244245145a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8c554ad43ddf86851ed6ecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d4a31b05b2b01228bce2858",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32cf186b98f0bb5a6ccfa1cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0b24b86d201e648d21f578",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-277a3956794a134c3817e376",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a67aeb930b1840d26f6667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6621b0a850f5142829d299f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507318d8cc1f76ad25c4bf8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7002e7077c3644ddf68c8ea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b12107b3bb72318a71a42fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177521850729e59393f1deed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f29add83de881d3c91947dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fb30d9c776a8ab34df2c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167eb7e63be23f8743573824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3bd2d8d368c707aac5e4c8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b051d2252324dd76323251",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10c4cbbb5dddf19c2154d80e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b8e06bad644db1dd7f71dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72304fae201085ab103f1699",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616d332f59edda6873008295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d52fa8469d04d41c6a755c85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d9fd25260ed5518fef12e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac2e5e63234db8287739051c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d003ee94f4f6f0ed99a152e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56981f4faa6bf8bea1de7147",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 10 December 2024 (not archived)"],
+      "attestation": {
+        "propositionSha256": "c0d059a982b7cfc33fdb4eafed97483306d40d8b789bf0e8ab74da68b3428734",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian VAT rate rule for immovable works and dwelling supplies carried out or invoiced by construction contractors and developers.",
+        "blind": true
+      },
+      "notes": "§§ 7-8 (2023) and §§ 8-9 (from 1 June 2024) are quoted correctly. Under D-047877e9 the legal value of the declaration deadline is 31 March 2025, and the 30 September 2025 reading of circular 2025/C/2 is correctly treated as guidance. FisconetPlus's own note confirms that the Act of 10 December 2024 did not change § 9. The 30 June 2025 chargeability date is correctly marked unvalidated. HISTORICAL with an end of 29 July 2025 is supported."
+    },
+    {
+      "propositionId": "lk-77ac6592-0c37-4daa-b121-88714e32f0c7",
+      "inputSha256": "716a76cde07ef3e195c1a7e9cc3c602f40e2197f65b9b1c78f58e182cd05ece9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "The record is anchored on rubric XXXVII §§ 1-2 as replaced by Programme Act 2023 art. 58, but sets applicationUntil UNKNOWN and no lifecycle state. The archived texts fix the end: the Act of 12 May 2024, art. 114, replaced the whole rubric from 1 June 2024 (art. 115), and the Programme Act of 18 July 2025, art. 53, replaced it again from 29 July 2025 (art. 55). The current § 1 and § 2 (programme-act-2025-07-18 p-b5b8e06bad644db1dd7f71dd; vat-rates-table-a-xxxvii text from 2 March 2026) require the declaration to also state the filer's national register and telephone numbers, all owners and their shares, and the building's address and cadastral data. § 2 now also covers other social-purpose legal persons. The action describes the declaration contents only as the 2024 copies, so a reader without the limitations would apply superseded contents today. The sibling records in this package (lk-2deaf700, lk-44d305de) set their end dates and HISTORICAL state.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Either (a) set legalValidity.applicationUntil KNOWN 2024-06-01 (exclusive) for the art. 58 wording, citing various-fiscal-provisions-act-2024-05-12 p-d23af7f9f94c5d4a3b1295a4 and p-7107ed97ed79b2cf52546de2, and set lifecycle HISTORICAL with a pointer to a record on the current text; or (b) re-anchor the record on the current rubric (Programme Act of 18 July 2025, art. 53, in force 29 July 2025) and add the required declaration contents to the action. The contractor's invoice statement and the discharge are unchanged in the current text.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d1bf97ae5172fa6f59979aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-957ddfc8a213a30cf7513cf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42afe84ed5058eb6d016c01f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc5e8e8b0dbaf87f2b8838c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8742433c1fc7edde2f16ab18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c15e92ab1fb71cdf7486776a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10aa98bbdf0f675db84eb6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9c2c357d059b111d2120fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a058f0a11e14ca96682e3692",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72511a48998cfbaa072490e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0b24b86d201e648d21f578",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a67aeb930b1840d26f6667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6621b0a850f5142829d299f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b8e06bad644db1dd7f71dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "716a76cde07ef3e195c1a7e9cc3c602f40e2197f65b9b1c78f58e182cd05ece9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian VAT rate rule for immovable works and dwelling supplies carried out or invoiced by construction contractors and developers.",
+        "blind": true
+      },
+      "notes": "Evidence for the 2024 formalities is correct, and the contractor's invoice statement and discharge still read the same in the current text. The open point is the record's validity window and declaration contents."
+    },
+    {
+      "propositionId": "lk-7ff25404-8484-49ff-8d46-30249488ccb8",
+      "inputSha256": "9c827bdda01cc99e540f78614e40c8345b347296f964f266765676a2cb61fb45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43a88d6504c57cf2c883aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43f07fcde6a29a10b138c42c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9c827bdda01cc99e540f78614e40c8345b347296f964f266765676a2cb61fb45",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Civil Code evidence/obligations rule that applies to a Belgian construction company in its dealings with customers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 8.11 §§ 2-3 are quoted and paraphrased correctly. The 2027 change to the enterprise definition (Act of 22 July 2026 arts. 4, 10 and 50) was checked in the archive."
+    },
+    {
+      "propositionId": "lk-90f17f68-1b26-456a-b442-776063df5808",
+      "inputSha256": "685cdd8881e5f58044b7582137a315e8d659e5a2825b39bf5c8f08acf93b177d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 1quater/1, § 1 excludes a heat pump combined with another heating appliance only when all four listed features are present: connected to the same common hydronic system (1°), using an energy source other than electricity (2°), able to work both separately and simultaneously (3°), and installed at the same time or not (4°). The exception lists only 1° and 2°, which widens the exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "State the hybrid exclusion with all four cumulative features of § 1, first paragraph, 1° to 4°.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-085ec7922d071b27ad112518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6987399d6085bd9ac9d0f1ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58e962cabb7c60070653d895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0565356319e7db5de21ce35f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d9428ba2a378c3333c1a276",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbea36f19eb54beb4ee66038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17f5ec63a96514fa86857900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58e78039d8c247e8e68c6315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c3395ef40a2e471cfa5f8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952817f3cc0f16228b7eb2d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Instrument of the 2026-2030 heat pump measure and any 2025 text (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "685cdd8881e5f58044b7582137a315e8d659e5a2825b39bf5c8f08acf93b177d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian VAT rate rule for immovable works and dwelling supplies carried out or invoiced by construction contractors and developers.",
+        "blind": true
+      },
+      "notes": "The period (1 April 2022 to 31 December 2024), the conditions including § 2, 4°, the fixed invoice statement and the discharge all match art. 61. HISTORICAL, with the rate ending on 31 December 2024, is supported. The later 2026-2030 measure rests only on an unofficial coordination, as the record says."
+    },
+    {
+      "propositionId": "lk-98fe4203-4ba9-42c9-a202-6077e6342cbd",
+      "inputSha256": "f019b0fee290bfc8fa1bb9420686ce405649147c280715e9d5eb8480e7564d9c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "§ 1, second paragraph, subjects the reduced rate to four cumulative conditions: use and surface (1°), the client's declaration sent before VAT becomes chargeable with copies of permit and contracts and handed to the contractor (2°), chargeability by 31 December of the year of first occupation (3°), and the invoice statement (4°) (p-a058f0a11e14ca96682e3692). The record lists only 1° and 3° as conditions, does not mention 2° and 4°, and does not link the record that holds them (lk-77ac6592-0c37-4daa-b121-88714e32f0c7). Read on its own, it states the 6% rate without two cumulative conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Add a condition: 'the natural-person principal sends the declaration (§ 1, second paragraph, 2°) before VAT becomes chargeable and hands a copy to the contractor, and the contractor's invoices and duplicates state the justifying elements (4°); see lk-77ac6592-0c37-4daa-b121-88714e32f0c7', citing p-a058f0a11e14ca96682e3692.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "applicationUntil is UNKNOWN and no lifecycle is set, although the archived Act of 12 May 2024, arts. 114-115, replaced the art. 58 rubric from 1 June 2024 and the Programme Act of 18 July 2025, arts. 53 and 55, replaced it from 29 July 2025. The current § 1 adds an exclusion for fossil-fuel central-heating components and new declaration contents (programme-act-2025-07-18 p-b5b8e06bad644db1dd7f71dd). It also renumbers the five-year period to § 5 and adds a § 4 for letting to a natural person. Its exceptions are therefore incomplete for supplies today. The limitations note these changes, but the structured fields present the 2024 wording as possibly current.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e23"],
+          "proposedCorrection": "Either set applicationUntil KNOWN 2024-06-01 (exclusive) for the art. 58 wording with lifecycle HISTORICAL and a successor pointer, or re-anchor on the current rubric (Programme Act of 18 July 2025, art. 53) and add the fossil-fuel central-heating exclusion to the exceptions.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ddad8bd9cdc637584e8cfcb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d1bf97ae5172fa6f59979aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-957ddfc8a213a30cf7513cf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42afe84ed5058eb6d016c01f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cc5e8e8b0dbaf87f2b8838c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab98db2f008e52449a35f6d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c064ebf10a3a7fce37e270f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fde9a30447f6b37e976bffe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea793cf569d9c3f98c5cda9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c1762e6625866e180206eac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9c2c357d059b111d2120fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a058f0a11e14ca96682e3692",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72511a48998cfbaa072490e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0b24b86d201e648d21f578",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-277a3956794a134c3817e376",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a67aeb930b1840d26f6667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6621b0a850f5142829d299f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b8e06bad644db1dd7f71dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f019b0fee290bfc8fa1bb9420686ce405649147c280715e9d5eb8480e7564d9c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian VAT rate rule for immovable works and dwelling supplies carried out or invoiced by construction contractors and developers.",
+        "blind": true
+      },
+      "notes": "The quoted 2024 wording is accurate. The two open findings concern the omitted cumulative formal conditions and the validity window."
+    },
+    {
+      "propositionId": "lk-d2a4c663-cbda-4fa7-aaca-b46cba678bd7",
+      "inputSha256": "f80abc73ca69219e621c6544ff862fe2acbf56e073797c44d6c96966c8665836",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04fb240d9eccefcaf289c64e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106dc554d65f9ce0d25220d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1d7cda9ab03d979d348b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27598813d5bf32fcd71fcd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-098d024696723d298aad7a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ceb1588b732a9e8f9eae5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea282754549fc1e246f7924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43a88d6504c57cf2c883aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e23f101fcfa8de715aad37d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-635eba51d4c740418be4a517",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43f07fcde6a29a10b138c42c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83f27e940685b403569b150e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6dc9d49d3bff09a1971de9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225c6129bd1ec0e7c707cc0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4da9f3fe8c3d51afedf4682c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8adf05031e45a7b43f12c71a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f80abc73ca69219e621c6544ff862fe2acbf56e073797c44d6c96966c8665836",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Civil Code evidence/obligations rule that applies to a Belgian construction company in its dealings with customers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Art. 8.11 § 1, the art. I.1, 1° definition and its exclusions, and art. 8.29 are quoted correctly. The bound of 31 August 2027 follows from the Act of 22 July 2026 arts. 4, 10 and 50. The 3,500 euro threshold in the art. 8.9 note was checked in p-8adf05031e45a7b43f12c71a."
+    },
+    {
+      "propositionId": "lk-d8fdd2cf-a2e6-4d04-9cb5-6d7398f03683",
+      "inputSha256": "1f00ec3d5481d40c80f02e8eabe06f4474eb69e2200d3edb170dc5bf20bbcfd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7d7b4f2bf1b1628222166dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ba804eca753a7486e5f2a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6d77faca663f0ca1da417c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60d683906087608b37fe8417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c866f2e24280168cf87abdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adf50aa0d8348361efe84dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebe93d6bfbd0ee5acc2cb07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b6eb7c80ecbd0612cd0e125",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70519733e92a6f925df93eb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d2480bcddbfcd5844d7bfee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d96c4b317ced013d2f01e8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["French text of Civil Code Book 5 art. 5.182 (not archived)"],
+      "attestation": {
+        "propositionSha256": "1f00ec3d5481d40c80f02e8eabe06f4474eb69e2200d3edb170dc5bf20bbcfd4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Civil Code evidence/obligations rule that applies to a Belgian construction company in its dealings with customers and subcontractors.",
+        "blind": true
+      },
+      "notes": "Arts. 5.174, 5.176 and 5.179-5.182 are quoted correctly. The Dutch reading of art. 5.182 (set-off that comes about after notification) is grammatically supported, and the record says it rests on the Dutch text only. The Act of 22 July 2026 amends no article in 5.174-5.183 (checked in the archived act)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21,
+      "detail": "exit 0; 6252 propositions, no errors; no warnings for the assigned IDs"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6252 records, 169 edges: 0 errors, 3 warnings (unrelated unresolved references), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  },
+  "notes": "Blind initial review under claim fence 473. Neither results/ nor research-results/ was opened, and no git history was read."
+}
