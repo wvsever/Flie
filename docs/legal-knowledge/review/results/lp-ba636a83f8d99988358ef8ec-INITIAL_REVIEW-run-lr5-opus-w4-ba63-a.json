@@ -1,0 +1,673 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ba636a83f8d99988358ef8ec",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-ba63-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "50b3c3080d01dbefc08b21270785773dfc6a181e",
+  "startedAt": "2026-12-12T01:26:14Z",
+  "completedAt": "2026-12-12T01:29:17Z",
+  "assigned": [
+    "lk-9517b58e-8d7f-4e36-9dbe-9b581faaeb9f",
+    "lk-9600e4d0-c017-47b9-bc73-85f56f15b096",
+    "lk-9712fb75-c4c4-4342-86ac-2ef2135376a4",
+    "lk-98823eaa-8a16-4a32-ab63-7aeb727cb343",
+    "lk-98ff9800-02e2-4e61-ae1c-6a61e5e408bd",
+    "lk-9cfb02f4-ad6a-4fe3-9c33-6e2de2a99392",
+    "lk-9d4abe70-4882-4256-a92b-eba32128e394",
+    "lk-9db82bad-aa33-483d-8429-5f8ce5d09115",
+    "lk-9defba0b-5db0-40a4-b834-0633209690c4",
+    "lk-9dfbc8ff-a684-4eb9-b323-46f2c9b6fa94"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9517b58e-8d7f-4e36-9dbe-9b581faaeb9f",
+      "inputSha256": "4b1b97deedb5d6a9c907da0ee1b47ed82c6ed97b6d946b925b0bf5794ef88b64",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Title and actor say 'every hyperbaric activity'. Book V title 4 applies only to diving work and work in compressed-air caissons that expose workers to a hyperbaric environment (art. V.4-1, first paragraph, passage p-f4bf29715aa989ba4ddc3dac), and excludes diving without breathing apparatus and diving in pressure-resistant bells, suits or clothing without exposure to at least atmospheric pressure + 100 hPa (art. V.4-1, second paragraph). Caisson work is defined as a temporary or mobile construction site (art. V.4-2, 4°). None of this is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: the title applies only to diving work or compressed-air caisson work exposing workers to a hyperbaric environment (>= local atmospheric pressure + 100 hPa, art. V.4-2, 2°). Add art. V.4-1's two exclusions as exceptions and cite passage p-f4bf29715aa989ba4ddc3dac. Narrow the title accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles the risk-analysis duty of art. V.4-3 (itself done with the prevention adviser and occupational physician under art. V.4-4, not mentioned) with four separately amendable prevention duties of art. V.4-5: specific procedures (whose content is listed in art. V.4-6), safe work equipment, PPE under book IX title 2, and breathing gases meeting annex V.4-1 under permanent control.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) risk analysis per hyperbaric activity (V.4-3, with V.4-4 cooperation and factors) and (b) the V.4-5 prevention measures, or one record per V.4-5 item, linking V.4-6 for the procedure content. Keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9693c674148b7477f0fa5d3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d4743ff99c08c778a4e8555",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c236d623672d255703fc6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex annex V.4-1 (breathing-gas quality standards), not read"
+      ],
+      "attestation": {
+        "propositionSha256": "4b1b97deedb5d6a9c907da0ee1b47ed82c6ed97b6d946b925b0bf5794ef88b64",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Caisson work is by definition a temporary or mobile construction site, so the duties can apply to a Belgian construction employer doing caisson or diving work.",
+        "blind": true
+      },
+      "notes": "Quotes match the archived text; the title-wide scope (art. V.4-1) is missing and the record bundles separate duties."
+    },
+    {
+      "propositionId": "lk-9600e4d0-c017-47b9-bc73-85f56f15b096",
+      "inputSha256": "c9ddf401b9b731711a9153d2e9e52645bccc211a59a8da75db74e1b18f18bff2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record combines several duties with different actors and triggers: the scope of a recognition (VI.4-12 §1), the FPS's public list (VI.4-12 §2, an authority act), first-recognition duties for two years (VI.4-13 §1), renewal deadline and lapse (VI.4-13 §2), continued work pending renewal (VI.4-13 §3), and the inspector's power to set a deadline to comply (VI.4-15, an authority power).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e7", "e8"],
+          "proposedCorrection": "Split into at least: (a) the recognition covers only the listed techniques; (b) first-recognition duties (one notification, two TWW examinations, two certification examinations); (c) renewal at least six months before expiry, else lapse, renewal of up to five years if covered by certificates, and continued work pending a timely renewal unless TWW forbids it; (d) the inspector's power to set a compliance deadline and inform the certifier (VI.4-15). Record the FPS list as an authority fact or a context note.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Two 'conditions' are not prerequisites of the company's duty. The inspector's power (VI.4-15) is an authority action, and publication on the FPS list (VI.4-12 §2, which excludes employers recognised only for their own company under VI.4-2, second paragraph) is an FPS act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Move these to the successor records under the right actor, or to limitations.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The related consequences of VI.4-13 §4 (after non-renewal, a new application must show that the causes have been removed) and VI.4-16 (automatic lapse if certification is withdrawn or not renewed, or if no activity was notified and carried out within two years of the recognition) are not mentioned. They bear on the first-recognition duties and on reliance on a subcontractor's recognition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e11"],
+          "proposedCorrection": "Mention VI.4-13 §4 and VI.4-16 in the successor on first-recognition duties and expiry, or link the existing records for them.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83e3c7eb5cc3c4b521dabe11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57086ee801c6694d84929f27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44aa4b666e8c68d2908a265e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-335635e5d58af47e72689924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfa6bf639d29fe79f662dfb4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c9ddf401b9b731711a9153d2e9e52645bccc211a59a8da75db74e1b18f18bff2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction firms doing asbestos demolition or removal must be recognised, or must use recognised subcontractors (VI.4-2, VI.4-3).",
+        "blind": true
+      },
+      "notes": "Quotes and the 22 December 2025 amendments match; the record is a compound of company duties and authority powers."
+    },
+    {
+      "propositionId": "lk-9712fb75-c4c4-4342-86ac-2ef2135376a4",
+      "inputSha256": "e9261fa2eee175cb30003b22e5b53620f7d64887ae5cae940b73180c39a506fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The urgent notice is expressly a derogation from the fifteen-day rule ('in afwijking van het eerste lid', VI.3-27 §2, third paragraph) but is recorded under conditions, so exceptions is empty. Related: the notice must also carry the justified derogations of VI.3-14 and VI.3-55 and, after approval, the methods of VI.3-61 §2 and VI.3-73. This is context for the notice's content and does not change the deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e6"],
+          "proposedCorrection": "Move the urgent-notice clause to exceptions (urgent notice to the local TWW directorate; urgent execution only with its written agreement). Optionally note that derogations under VI.3-14, VI.3-55, VI.3-61 §2 and VI.3-73 are stated in the notice.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41b2119d0d8d65b66f98d5fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a723a8595af7de13e4cb034",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-255f3e3cc540e047213b6c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-709125ebd270c58bde7f4280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd4825aaf65539e0a5f36c5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6dccb877eb938803f29b85c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c033d484843fbeb0de0a350c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9126bfae06f532f812220500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a7f39c401646ab7c828c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd3cdbc6e3098192a3d1c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bc77f7408d24f10ad4a7288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e13fc2b194c1e38eafd1c97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "FPS Employment notification form and filing channel (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e9261fa2eee175cb30003b22e5b53620f7d64887ae5cae940b73180c39a506fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any Belgian construction employer whose workers are exposed to asbestos must notify, with fifteen days' notice for chapter X demolition and removal work.",
+        "blind": true
+      },
+      "notes": "Wording, entry into force (22 December 2025), the guidance labelled as guidance, and the scope of VI.3-28 and art. 45 are correctly bounded. The notice sub-rules share one actor and one notification duty, so not splitting them is justified."
+    },
+    {
+      "propositionId": "lk-98823eaa-8a16-4a32-ab63-7aeb727cb343",
+      "inputSha256": "1fce2714808f5d181c91c7b8ff162d8f27691597171452dab8cabd9c05bd356f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. III.1-64 is in book III title 1 (workplaces). Under art. III.1-1 (passage p-aa0e03bae59da47b0a11d80b) that title applies only to workplaces in the buildings and on the grounds of the undertaking, and expressly does not apply to temporary or mobile construction sites (2°), transport means and extractive industries, among others. The record presents the duty without this title-wide exclusion. For a construction company it applies only at its own premises (depot, workshop, offices), not on sites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies only to workplaces in the employer's buildings or on its grounds (art. III.1-1, first paragraph). Add an exception: not on temporary or mobile construction sites, or the other places excluded by art. III.1-1, second paragraph. Cite p-aa0e03bae59da47b0a11d80b and state in the title that construction sites are excluded.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The ban on taking cups or drinks before washing hands is a separate prohibition (impersonal, binding on workers in practice). It is not a prerequisite of the employer's duty to provide fountains, but it is recorded as a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Record it as a separate prohibition (or as a second clause under action with its own actor) that applies in the same risk situation.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a7184aa0d7378e4d2a889de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f23eb317ab6e507670a3812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2647a1e5eaf6092e2cfcf6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1fce2714808f5d181c91c7b8ff162d8f27691597171452dab8cabd9c05bd356f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction employer only at its fixed premises; art. III.1-1, 2° excludes temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Quotes are correct; the title-wide exclusion of construction sites is missing."
+    },
+    {
+      "propositionId": "lk-98ff9800-02e2-4e61-ae1c-6a61e5e408bd",
+      "inputSha256": "22e602d78f4b7c9a1e52f6a5bb25c75badba171da1bc43f84a9a88418807fdac",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The title says the employer 'keeps a written documented risk analysis listing measures (or a written justification submitted to the Committee)', presenting the justification as an alternative to the written analysis. Under art. VI.1-7 the written, documented risk analysis listing the measures under VI.1-11 to VI.1-20 is always required. The written justification, submitted for the Committee's prior advice, only replaces a further detailed risk analysis ('verdere uitvoerige risicoanalyse'), and must show that the nature and extent of the chemical risks make it unnecessary. Listing it as a 'condition' also misstates the logic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "State that the written risk analysis (per I.2-8 §1, second paragraph, 1° and 2°, listing measures under VI.1-11 to VI.1-20) is always kept. As an exception: if no further detailed analysis is carried out, the employer gives a written justification showing that the nature and extent of the risks make it unnecessary, submitted to the Committee's prior advice.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. VI.1-8 requires the risk analysis to include special activities such as maintenance where significant exposure is foreseeable even after technical measures, and VI.1-6 adds that the supplementary information includes the specific user risk evaluation where needed. Both are omitted. For construction (maintenance, renovation) VI.1-8 is relevant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add VI.1-8 (special activities such as maintenance included in the analysis) as a related clause or linked record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4705cd0108a32262badd82c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c78bf1ff8a0f8c23780f21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba31352a92026ecc92064bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4090e8b9a22df166bf1439a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "22e602d78f4b7c9a1e52f6a5bb25c75badba171da1bc43f84a9a88418807fdac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work routinely involves hazardous chemical agents (paints, solvents, cement, adhesives), and title VI.1 applies on any workplace where they are present (VI.1-1).",
+        "blind": true
+      },
+      "notes": "Evidence matches. The justification clause is misread as an alternative to the written analysis."
+    },
+    {
+      "propositionId": "lk-9cfb02f4-ad6a-4fe3-9c33-6e2de2a99392",
+      "inputSha256": "b68ab7d677bae2319d9f21499d351f13a81f527158000bc72ee512d09ebef496",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The title says another method may be used 'only' for special structures after approval under VI.3-61 §2. Chapter XI of the same title (art. VI.3-73, inserted by the royal decree of 19 December 2025, in force 22 December 2025, passage p-2e13fc2b194c1e38eafd1c97) provides a second route. A derogation from any provision of title 3, including the sealed-zone requirement, can be requested from the TWW head official for a new method that guarantees a better result and equal or better protection. The request needs a detailed description, a list of the provisions derogated from, a justification and a work plan, and possibly a pilot site. The approval is attached to the work plan and the works are notified under VI.3-27.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Add the VI.3-73 derogation as a second exception (state-of-the-art method approved by the TWW head official, possibly after a pilot site; company- and site-specific unless approval states otherwise), cite p-2e13fc2b194c1e38eafd1c97, and remove 'only' from the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The VI.3-61 §2 exception omits that, after approval, the approval is attached to the work plan and the works are notified under art. VI.3-27. The title mentions the attachment but the exception does not. The overlap with lk-3aed2585 is noted but not linked as a graph edge.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add 'approval attached to the work plan; works notified under VI.3-27' and link lk-3aed2585 and lk-9712fb75 as related records.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-296fdba47166381747822a1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fff5aa897918b53ab0eca300",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e13fc2b194c1e38eafd1c97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Codex annex VI.3-4, point 1.A (not read)"],
+      "attestation": {
+        "propositionSha256": "b68ab7d677bae2319d9f21499d351f13a81f527158000bc72ee512d09ebef496",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to asbestos demolition or removal on Belgian construction sites by recognised companies outside simple operations and the glove-bag method.",
+        "blind": true
+      },
+      "notes": "Afdelingen 3 and 4 were checked to be simple operations and the glove-bag method. The title-wide VI.3-73 derogation is missing."
+    },
+    {
+      "propositionId": "lk-9d4abe70-4882-4256-a92b-eba32128e394",
+      "inputSha256": "0c31eba4e23e5d96b811be1d6982f73ffb4470b246f53cd08834d553f7837fff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7535a3328916ade87a34162",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0c31eba4e23e5d96b811be1d6982f73ffb4470b246f53cd08834d553f7837fff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian employer, including construction firms, has an internal prevention service, and the identification document duty in art. II.1-7 applies to all of them.",
+        "blind": true
+      },
+      "notes": "All seven content items and the three ways of keeping the document match the text. The content list sits under conditions, which is a labelling choice and not material."
+    },
+    {
+      "propositionId": "lk-9db82bad-aa33-483d-8429-5f8ce5d09115",
+      "inputSha256": "e67b0a56479cb5a2890fe992236a717570d895d8cb4cb4ff11606f2f603c8923",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The title states that measurements 'must be representative'. Art. VI.1-52, third paragraph, provides that where the two representativeness rules (no manipulation; random spread over enough days) cannot be followed for practical reasons, it must be taken into account that the real situation may differ significantly from the result. This express derogation is omitted, turning a qualified duty into an absolute one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e13"],
+          "proposedCorrection": "Add an exception: if, for practical reasons, the VI.1-52 points 1° and 2° cannot be met, the measurement may still be used but must be interpreted on the basis that the real situation may differ significantly from the result.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles independently amendable rules: the breathing-zone definition (VI.1-46), the assessment duty (VI.1-47), remedy and reassessment on exceedance (VI.1-48 §2), control measurements and their frequency including reduction (VI.1-48 §§3-4, the reduction under VI.1-18, second paragraph), and measurement quality requirements (VI.1-52, VI.1-53). These have different triggers. The breathing-zone definition is recorded as a 'condition', though it is a definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e8", "e10", "e11"],
+          "proposedCorrection": "Split into (a) assessment of limit-value compliance and measurements where data are insufficient (VI.1-47, VI.1-48 §1); (b) exceedance: causes found without delay, immediate measures, reassessment (VI.1-48 §2); (c) control measurements, frequency agreed with the Committee and the service, and reduction (VI.1-48 §§3-4); (d) measurement representativeness and sampler qualification (VI.1-52, VI.1-53, with the f1 exception). Record VI.1-46 as a definition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b80729a7a7deca2a6847ffdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5fd3ec382825d0f223e9879",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2279e403a9e7a055543df986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ccc508d59411d40ac3c8ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-569cee8213d132de67b56346",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4286c416c1d5d3edde8a8094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851c9b6bedeeb32014a658dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16157e435ada219dd264b671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc0c14ff4db2125512c85eed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5edd7569f3d51fad28102f89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex annex VI.1-1 (limit values, measurement rules B.1 and C), not read"
+      ],
+      "attestation": {
+        "propositionSha256": "e67b0a56479cb5a2890fe992236a717570d895d8cb4cb4ff11606f2f603c8923",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work with airborne chemical agents (dusts, vapours) falls under title VI.1, whose scope (VI.1-1) covers any workplace where chemical agents may be present.",
+        "blind": true
+      },
+      "notes": "Quotes are correct; the record misses the VI.1-52 practical-reasons derogation and is a compound of the measurement regime."
+    },
+    {
+      "propositionId": "lk-9defba0b-5db0-40a4-b834-0633209690c4",
+      "inputSha256": "af6f34685cc9e947c31207fdf1b2b892e73a75376bcc9edac2dd930b0cbe5825",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. VI.1-28 applies 'without prejudice to the derogations provided in that legislation' (the CLP Regulation). This cross-referenced exception is not recorded, and exceptions is empty. The fixed-tank and glassware clauses are deemed-compliance alternatives rather than prerequisites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add an exception that labelling derogations provided by Regulation (EC) 1272/2008 are preserved (not read here). Relabel the tank and glassware clauses as alternative ways of complying.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bab7fd6afb7948387b197b1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57d005042e78362282c4565",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13d6e78420fd594f5ab08b8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) 1272/2008 (CLP) labelling derogations"
+      ],
+      "attestation": {
+        "propositionSha256": "af6f34685cc9e947c31207fdf1b2b892e73a75376bcc9edac2dd930b0cbe5825",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction firms decant or store hazardous products in containers and tanks on sites and in depots.",
+        "blind": true
+      },
+      "notes": "The 500-litre threshold ('meer dan', exclusive) and the H/P content match."
+    },
+    {
+      "propositionId": "lk-9dfbc8ff-a684-4eb9-b323-46f2c9b6fa94",
+      "inputSha256": "afc58a7e89b5a931c230fcad425323ee8592c5a273fc62bbf0aa8fe287e65a3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3272ba0eb4173617d05fd2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f1e174b799881b86cb5d4cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c12859718889ab867bf8fec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["HSG248 guide (referenced presumption, not archived)"],
+      "attestation": {
+        "propositionSha256": "afc58a7e89b5a931c230fcad425323ee8592c5a273fc62bbf0aa8fe287e65a3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos inventories before demolition or renovation are relevant to Belgian construction, either done in-house by an inventory expert or bought in.",
+        "blind": true
+      },
+      "notes": "The title says 'such as', consistent with the annex's non-limitative list. Sampling per scientific guidelines and the HSG248 presumption are in the next passage, which was not assigned."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27.9,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
