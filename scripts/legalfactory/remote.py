@@ -1,0 +1,1325 @@
+"""Remote execution interface of the legal review factory (ADR 0060).
+
+An AI session that can only commit files through a GitHub connector writes a JSON request to its own request branch.
+GitHub Actions runs this module against the latest main: it checks the request against an explicit operation
+allowlist, runs the existing factory code (queue, claim ledger, bundles, validation, guard, metrics) and stores a
+JSON response on the response branch, where any session reads it as an ordinary file.
+
+Nothing here calls a model, uses a secret beyond the workflow's own token, runs a command named by a request or
+writes to main. Request payloads, proposition text and legal documents are untrusted data: every parameter is checked
+against a fixed type and pattern, and external programs run only with argument lists built from checked values."""
+import datetime
+import hashlib
+import json
+import pathlib
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+import time
+
+from . import claims, improvement, pilot, protocol, queue, results as results_mod
+from .remotestore import AlreadyExists, git_env
+
+SCHEMA_VERSION = "1.0.0"
+SUPPORTED_SCHEMAS = ("1.0.0",)
+REQUEST_DIR = "factory-requests"
+REQUEST_PREFIX = "legal-factory/requests/"
+RESPONSE_BRANCH = "legal-factory/responses"
+PUBLISH_PREFIX = "legal-factory/publish/"
+CLAIMS_BRANCH = "legal-factory/claims"
+MAX_REQUEST_BYTES = 4 * 1024 * 1024
+REQUEST_ID = re.compile(r"fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
+SESSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{3,63}\Z")  # also a git branch name component
+REQUEST_FILE = re.compile(REQUEST_DIR + r"/(fr-[0-9a-f-]{36})\.json\Z")
+SCOPE_TOKEN = re.compile(r"(P0|P1|P2|P3|UNKNOWN|(REG|Q|D|LEG)-[a-f0-9-]{36})\Z")
+LABEL = re.compile(r"[a-z0-9][a-z0-9.-]{0,63}\Z")
+SOURCE_ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,159}\Z")
+BATCH = re.compile(r"p[0-9]-[0-9]{3}\Z")
+RESULT_FILE = re.compile(r"lp-[a-f0-9]{24}-(INITIAL_REVIEW|IMPROVEMENT|FINAL_REVIEW)-[A-Za-z0-9_.:-]{4,128}\.json\Z")
+REPORT = re.compile(r"[a-z0-9][a-z0-9.-]{0,80}\.md\Z")
+STATUSES = ("OK", "INVALID", "NOT_FOUND", "CONFLICT", "STALE", "FAILED", "ERROR")
+REVIEW_PHASES = ("INITIAL_REVIEW", "FINAL_REVIEW")
+
+
+class Refusal(Exception):
+    """A request that is answered with a non-OK status (never an infrastructure failure)."""
+
+    def __init__(self, status, code, message, result=None):
+        super().__init__(message)
+        self.status, self.code, self.message, self.result = status, code, message, result
+
+
+def invalid(message, code="INVALID_PARAMETER"):
+    return Refusal("INVALID", code, message)
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def dumps(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode()
+
+
+def pretty(value):
+    """The repository's JSON layout before Prettier (two spaces, key order kept)."""
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def utc_now():
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
+def stamp(moment):
+    return moment.astimezone(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def response_path(request_id):
+    return f"responses/{request_id}.json"
+
+
+def response_file(request_id, name):
+    return f"responses/{request_id}/{name}"
+
+
+# ---- parameter checks ------------------------------------------------------------------------------------------
+
+def _check(value, kind, name):
+    """kind: a callable (value -> value) raising Refusal, or a tuple of allowed literal values."""
+    if isinstance(kind, tuple):
+        if value not in kind:
+            raise invalid(f"{name} must be one of {', '.join(map(str, kind))}")
+        return value
+    return kind(value, name)
+
+
+def params(given, required=None, optional=None):
+    required, optional = required or {}, optional or {}
+    if not isinstance(given, dict):
+        raise invalid("parameters must be an object")
+    extra = set(given) - set(required) - set(optional)
+    missing = set(required) - set(given)
+    if extra or missing:
+        raise invalid(f"parameters: missing {sorted(missing)} unexpected {sorted(extra)}")
+    out = {}
+    for name, kind in {**required, **optional}.items():
+        if name in given:
+            out[name] = _check(given[name], kind, name)
+    return out
+
+
+def integer(low, high):
+    def check(value, name):
+        if isinstance(value, bool) or not isinstance(value, int) or not low <= value <= high:
+            raise invalid(f"{name} must be an integer from {low} to {high}")
+        return value
+    return check
+
+
+def number(low, high):
+    def check(value, name):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not low <= value <= high:
+            raise invalid(f"{name} must be a number from {low} to {high}")
+        return value
+    return check
+
+
+def boolean(value, name):
+    if not isinstance(value, bool):
+        raise invalid(f"{name} must be true or false")
+    return value
+
+
+def pattern(regex, what):
+    def check(value, name):
+        if not isinstance(value, str) or not regex.fullmatch(value):
+            raise invalid(f"{name} must be {what}")
+        return value
+    return check
+
+
+def text(limit):
+    def check(value, name):
+        if not isinstance(value, str) or not value.strip() or len(value) > limit or any(
+                ord(c) < 32 and c not in "\t" for c in value):
+            raise invalid(f"{name} must be one line of text of at most {limit} characters")
+        return value
+    return check
+
+
+def id_list(regex, what, low=1, high=25):
+    def check(value, name):
+        if (not isinstance(value, list) or not low <= len(value) <= high or len(set(map(str, value))) != len(value)
+                or not all(isinstance(v, str) and regex.fullmatch(v) for v in value)):
+            raise invalid(f"{name} must list {low} to {high} distinct {what}")
+        return value
+    return check
+
+
+def date(value, name):
+    try:
+        if not isinstance(value, str) or len(value) != 10:
+            raise ValueError
+        datetime.date.fromisoformat(value)
+    except ValueError:
+        raise invalid(f"{name} must be a YYYY-MM-DD date") from None
+    return value
+
+
+def scope(value, name):
+    if not isinstance(value, str) or len(value) > 2000:
+        raise invalid(f"{name} must be 'all' or a comma list of priorities and register IDs")
+    tokens = [t.strip() for t in value.split(",") if t.strip()]
+    if value.strip() != "all" and (not tokens or not all(SCOPE_TOKEN.fullmatch(t) for t in tokens)):
+        raise invalid(f"{name} must be 'all' or a comma list of priorities and register IDs")
+    return value
+
+
+def obj(value, name):
+    if not isinstance(value, dict):
+        raise invalid(f"{name} must be an object")
+    return value
+
+
+PROP_IDS = id_list(protocol.PROP_ID, "proposition IDs (lk-...)")
+PROP_IDS_50 = id_list(protocol.PROP_ID, "proposition IDs (lk-...)", high=50)
+PASSAGE_IDS = id_list(protocol.PASSAGE, "passage IDs (p-...)", high=50)
+REGISTER_IDS = id_list(protocol.REGISTER, "register IDs", high=25)
+PACKAGE = pattern(protocol.PACKAGE, "a package ID (lp- and 24 hex)")
+REQUEST_REF = pattern(REQUEST_ID, "a request ID (fr- and a UUID v4)")
+FENCE = integer(1, 2 ** 53)
+
+
+# ---- request -----------------------------------------------------------------------------------------------------
+
+def validate_request(raw, file_name, branch_session):
+    """Parse and check one request. Returns the request dict or raises Refusal (INVALID)."""
+    if len(raw) > MAX_REQUEST_BYTES:
+        raise invalid(f"request is larger than {MAX_REQUEST_BYTES} bytes", "REQUEST_TOO_LARGE")
+    try:
+        request = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as error:
+        raise invalid(f"request is not UTF-8 JSON: {error}", "MALFORMED_REQUEST") from None
+    if not isinstance(request, dict):
+        raise invalid("request must be a JSON object", "MALFORMED_REQUEST")
+    allowed = {"schemaVersion", "requestId", "sessionId", "operation", "parameters", "baseCommit", "createdAt",
+               "actor", "note"}
+    required = {"schemaVersion", "requestId", "sessionId", "operation", "parameters", "baseCommit", "createdAt"}
+    if set(request) - allowed or required - set(request):
+        raise invalid(f"request: missing {sorted(required - set(request))} unexpected {sorted(set(request) - allowed)}",
+                      "MALFORMED_REQUEST")
+    if request["schemaVersion"] not in SUPPORTED_SCHEMAS:
+        raise invalid(f"unsupported schemaVersion; supported: {', '.join(SUPPORTED_SCHEMAS)}", "UNSUPPORTED_SCHEMA")
+    if not isinstance(request["requestId"], str) or not REQUEST_ID.fullmatch(request["requestId"]):
+        raise invalid("requestId must be fr- followed by a lowercase UUID v4", "MALFORMED_REQUEST")
+    if file_name != f"{request['requestId']}.json":
+        raise invalid(f"file name must be {request['requestId']}.json", "MALFORMED_REQUEST")
+    if request["sessionId"] != branch_session:
+        raise invalid("sessionId must equal the request branch's session (legal-factory/requests/<sessionId>)",
+                      "SESSION_MISMATCH")
+    if not isinstance(request["baseCommit"], str) or not protocol.COMMIT.fullmatch(request["baseCommit"]):
+        raise invalid("baseCommit must be a full 40-character commit ID", "MALFORMED_REQUEST")
+    try:
+        protocol._when(request["createdAt"], "createdAt")
+    except protocol.ProtocolError as error:
+        raise invalid(str(error), "MALFORMED_REQUEST") from None
+    if request["operation"] not in OPERATIONS:
+        raise invalid(f"operation {request['operation']!r} is not in the allowlist", "UNKNOWN_OPERATION")
+    if "actor" in request:
+        actor = request["actor"]
+        if (not isinstance(actor, dict) or set(actor) - {"family", "model"} or "family" not in actor
+                or actor["family"] not in protocol.FAMILIES
+                or ("model" in actor and not (isinstance(actor["model"], str) and 0 < len(actor["model"]) <= 80))):
+            raise invalid(f"actor must be {{family, model?}} with family one of {', '.join(protocol.FAMILIES)}",
+                          "MALFORMED_REQUEST")
+    if "note" in request:
+        text(500)(request["note"], "note")
+    if not isinstance(request["parameters"], dict):
+        raise invalid("parameters must be an object", "MALFORMED_REQUEST")
+    return request
+
+
+# ---- tool runner -------------------------------------------------------------------------------------------------
+
+class Tools:
+    """Runs the repository's own Python scripts with a checked argument list; never a shell."""
+
+    SCRIPTS = {"legal-context.py", "legal-review-package.py", "legal-index.py", "legal-review.py", "legal-factory.py"}
+
+    def __init__(self, root, timeout=1500):
+        self.root, self.timeout = pathlib.Path(root), timeout
+
+    def run(self, script, *args, cwd=None):
+        if script not in self.SCRIPTS or any(not isinstance(a, str) or "\0" in a for a in args):
+            raise ValueError("tool or argument not allowed")
+        base = pathlib.Path(cwd or self.root)
+        started = time.monotonic()
+        done = subprocess.run([sys.executable, str(base / "scripts" / script), *args], cwd=base, capture_output=True,
+                              timeout=self.timeout)
+        return {"exitCode": done.returncode, "stdout": done.stdout.decode("utf-8", errors="replace"),
+                "stderr": done.stderr.decode("utf-8", errors="replace"),
+                "seconds": round(time.monotonic() - started, 1)}
+
+
+def tail(value, limit=4000):
+    return value if len(value) <= limit else "[...]\n" + value[-limit:]
+
+
+# ---- executor ----------------------------------------------------------------------------------------------------
+
+class Executor:
+    """Processes requests against the main checkout at `root`.
+
+    ledger_factory() -> claims.Ledger (the shared branch ledger); store: remotestore.Store (responses);
+    snapshot(validated) -> queue snapshot; validator(proposition) raises on an invalid record; checks(worktree) ->
+    publication check entries; formatter(paths, cwd) formats written JSON. All injectable for tests."""
+
+    def __init__(self, root, ledger_factory, store, *, snapshot=None, validator=None, digest_fn=None, tools=None,
+                 now=utc_now, run_info=None, remote="origin", main_ref="main", publish_checks=None, formatter=None,
+                 repository=None):
+        self.root = pathlib.Path(root)
+        self.ledger_factory, self.store = ledger_factory, store
+        self._snapshot_fn = snapshot
+        self._snapshots = {}
+        self._validator = validator
+        self.digest_fn = digest_fn or queue.review_module().proposition_digest
+        self.tools = tools or Tools(self.root)
+        self.now = now
+        self.run_info = run_info or {}
+        self.remote, self.main_ref = remote, main_ref
+        self.publish_checks = publish_checks or self.default_publish_checks
+        self.formatter = formatter
+        self.repository = repository
+
+    # -- shared state -------------------------------------------------------------------------------------------
+    def snapshot(self, validated=True):
+        """Snapshot of the main checkout, computed once per run. Validated: explicit evidence and graph verdicts."""
+        if validated not in self._snapshots:
+            if self._snapshot_fn:
+                self._snapshots[validated] = self._snapshot_fn(validated)
+            elif validated:
+                snap = queue.snapshot(self.root, with_commit=True)
+                graph_ok, _ = queue.validate_graph(snap["raw"])
+                evidence_ok = queue.validate_evidence(self.root, snap["raw"], snap["sources"], snap["digestFn"])
+                self._snapshots[validated] = queue.revalidate(snap, graph_ok, evidence_ok)
+            else:
+                self._snapshots[validated] = queue.snapshot(self.root, with_commit=True)
+        return self._snapshots[validated]
+
+    def validator(self):
+        if self._validator is None:
+            from . import record
+            validate, _ = record.default_validator(self.root)
+            self._validator = lambda p: validate(p, lambda path: (self.root / path).is_file())
+        return self._validator
+
+    def git(self, *args, cwd=None, check=True, input=None):
+        done = subprocess.run(["git", *args], cwd=cwd or self.root, capture_output=True, env=git_env(), input=input)
+        if check and done.returncode:
+            raise RuntimeError(f"git {args[0]} failed: {done.stderr.decode(errors='replace').strip()[:300]}")
+        return done.stdout.decode(errors="replace").strip()
+
+    def default_publish_checks(self, worktree, base_ref):
+        return default_publish_checks(self, worktree, base_ref)
+
+    def head(self):
+        try:
+            return self.git("rev-parse", "HEAD")
+        except RuntimeError:
+            return None
+
+    # -- entry point --------------------------------------------------------------------------------------------
+    def process(self, raw, file_name, branch_session, request_commit=None, branch_problem=None):
+        """Answer one request. Returns (response, files {store path: bytes}). Never raises for a bad request."""
+        started = self.now()
+        request_id = file_name[:-5] if file_name.endswith(".json") else file_name
+        response = {"schemaVersion": SCHEMA_VERSION, "requestId": request_id, "sessionId": branch_session,
+                    "operation": None, "requestSha256": sha256(raw), "status": "OK", "errors": [], "result": {},
+                    "files": []}
+        files = {}
+        try:
+            if branch_problem:
+                raise Refusal("INVALID", "REQUEST_BRANCH_NOT_CLEAN", branch_problem)
+            request = validate_request(raw, file_name, branch_session)
+            response["operation"] = request["operation"]
+            handler, _ = OPERATIONS[request["operation"]]
+            result, out_files = handler(self, request, request["parameters"])
+            response["result"] = result
+            # a name starting with "/" is a store path of its own (staged submissions); others go under the response
+            files = {(name[1:] if name.startswith("/") else response_file(request_id, name)): data
+                     for name, data in sorted(out_files.items())}
+        except Refusal as refusal:
+            response["status"] = refusal.status
+            response["errors"].append({"code": refusal.code, "message": refusal.message})
+            if refusal.result:
+                response["result"] = refusal.result
+        except claims.ConflictError as error:  # also StaleError and PushRejected after retries
+            response["status"] = "STALE" if isinstance(error, claims.StaleError) else "CONFLICT"
+            response["errors"].append({"code": type(error).__name__, "message": str(error)})
+        except subprocess.TimeoutExpired as error:  # answered, so a slow request never blocks its branch for good
+            response["status"] = "FAILED"
+            response["errors"].append({"code": "TIMEOUT", "message": f"a tool ran longer than {error.timeout:.0f} s; "
+                                                                     "ask for fewer records or a smaller budget"})
+        except (claims.LedgerError, OSError, subprocess.SubprocessError):
+            raise  # infrastructure: leave the request unanswered so the next run retries it
+        except Exception as error:  # a defect in a handler: answer, so a session is not left waiting forever
+            response["status"] = "ERROR"
+            response["errors"].append({"code": "EXECUTOR_ERROR", "message": f"{type(error).__name__}: {error}"[:500]})
+        response["files"] = [{"path": p, "sha256": sha256(d), "bytes": len(d)} for p, d in sorted(files.items())]
+        response["execution"] = {
+            "executorCommit": self.head(), "requestCommit": request_commit, "startedAt": stamp(started),
+            "completedAt": stamp(self.now()), **{k: v for k, v in self.run_info.items() if v}}
+        return response, files
+
+    def answer(self, raw, file_name, branch_session, request_commit=None, branch_problem=None):
+        """process() and store the response with its files in one write-once commit. Returns the response, or None
+        when the request had already been answered (by this or a concurrent run)."""
+        request_id = file_name[:-5]
+        if self.store.exists(response_path(request_id)):
+            return None
+        response, files = self.process(raw, file_name, branch_session, request_commit, branch_problem)
+        files[response_path(request_id)] = dumps(response)
+        try:
+            self.store.write(files, f"respond {request_id} {response['status']}")
+        except AlreadyExists as clash:
+            self.store.refresh()
+            if self.store.exists(response_path(request_id)):
+                return None  # a concurrent run answered it
+            # another request staged or published the same thing first: answer CONFLICT without those files
+            response["status"] = "CONFLICT"
+            response["result"] = None
+            response["errors"] = [{"code": "ALREADY_STORED", "message": f"{clash}: another request stored this first; "
+                                                                        "nothing was stored for this request"}]
+            response["files"] = []
+            self.store.write({response_path(request_id): dumps(response)}, f"respond {request_id} CONFLICT")
+        return response
+
+    # -- helpers ------------------------------------------------------------------------------------------------
+    def ledger(self, request):
+        led = self.ledger_factory()
+        led.request_id = request["requestId"]
+        return led
+
+    def current_digests(self):
+        return {i: r["digest"] for i, r in self.snapshot(False)["records"].items()}
+
+    def stored_json(self, request_id, name):
+        raw = self.store.read(response_file(request_id, name))
+        return json.loads(raw) if raw is not None else None
+
+    def stored_response(self, request_id):
+        raw = self.store.read(response_path(request_id))
+        return json.loads(raw) if raw is not None else None
+
+    def find_package(self, request, p):
+        """The package named by packageId, from the queue, package or plan file of an earlier response
+        (queueRequestId), or else from a fresh default queue."""
+        package_id = p["packageId"]
+        if "queueRequestId" in p:
+            earlier = self.stored_response(p["queueRequestId"])
+            if earlier is None:
+                raise Refusal("NOT_FOUND", "QUEUE_NOT_FOUND", f"no response {p['queueRequestId']} to take the package "
+                                                             f"from")
+            for name in ("queue.json", "package.json", "plan.json"):
+                data = self.stored_json(p["queueRequestId"], name)
+                if data is None:
+                    continue
+                for pack in data.get("packages", [data]):
+                    if pack.get("packageId") == package_id:
+                        return pack
+            raise Refusal("NOT_FOUND", "PACKAGE_NOT_FOUND", f"{package_id} is not in the files of {p['queueRequestId']}")
+        built = queue.build_queue(self.snapshot(True), "all", 20, 25, protocol.CURRENT_PROTOCOL_VERSION)
+        for pack in built["packages"]:
+            if pack["packageId"] == package_id:
+                return pack
+        raise Refusal("NOT_FOUND", "PACKAGE_NOT_FOUND", f"{package_id} is not in the current default queue; give "
+                                                        "queueRequestId, or rebuild the queue: digests may have changed")
+
+    def require_live_claim(self, request, package_id, fence, role=None):
+        led = self.ledger_factory()
+        now = self.now()
+        for claim in led.load()["claims"]:
+            if (claim["packageId"] == package_id and claim["session"] == request["sessionId"]
+                    and claim["state"] in claims.ACTIVE):
+                if claim.get("fence") != fence:
+                    raise Refusal("CONFLICT", "STALE_FENCE", f"fence {fence} is no longer valid for this claim")
+                if claims._parse(claim["expiresAt"]) <= now:
+                    raise Refusal("CONFLICT", "LEASE_EXPIRED", "the lease expired; claim the package again")
+                if role and claim["role"] != role:
+                    raise Refusal("CONFLICT", "WRONG_ROLE", f"this submission needs a {role} claim, not "
+                                                            f"{claim['role']}")
+                return claim
+        raise Refusal("CONFLICT", "NO_LIVE_CLAIM", f"{request['sessionId']} holds no live claim on {package_id}")
+
+    def claim_view(self, led, package_id, session):
+        for claim in led.load()["claims"]:
+            if claim["packageId"] == package_id and claim["session"] == session and claim["state"] in claims.ACTIVE:
+                return {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
+                                                  "attempt", "members")}
+        return None
+
+    def staged_results(self):
+        """Result files staged by earlier submissions and not yet in main: [(file name, result)]."""
+        out = []
+        for path in self.store.list("submissions"):
+            if path.endswith("/result.json"):
+                raw = self.store.read(path)
+                try:
+                    result = json.loads(raw)
+                    out.append((results_mod.RESULT_NAME.format(package=result["packageId"], phase=result["phase"],
+                                                               session=result["actor"]["sessionId"]), result))
+                except (ValueError, KeyError, TypeError):
+                    continue
+        return out
+
+
+# ---- operations: queue and packages -------------------------------------------------------------------------------
+
+def op_queue_build(ex, request, given):
+    p = params(given, optional={"scope": scope, "size": integer(1, 25), "maxSize": integer(1, 25),
+                                "includeRejected": boolean})
+    size, max_size = p.get("size", 20), p.get("maxSize", 25)
+    if size > max_size:
+        raise invalid("size must not exceed maxSize")
+    built = queue.build_queue(ex.snapshot(True), p.get("scope", "all"), size, max_size,
+                              protocol.CURRENT_PROTOCOL_VERSION, include_rejected=p.get("includeRejected", False))
+    summary = [{"packageId": k["packageId"], "workId": k["workId"], "priority": k["priority"], "size": k["size"],
+                "regulatoryIds": k["regulatoryIds"]} for k in built["packages"]]
+    return {"snapshot": built["snapshot"], "scope": built["scope"], "packages": summary}, {"queue.json": queue.dump(built)}
+
+
+def op_packages_define(ex, request, given):
+    """A package for explicit IDs (a follow-up or spot check of records that are no longer queued), with the same
+    identity rule as legal-review-package.py --scope (pilot.package_id, protocol 1.1.0)."""
+    p = params(given, required={"propositionIds": PROP_IDS}, optional={"label": pattern(LABEL, "a short label")})
+    records = ex.snapshot(False)["records"]
+    missing = [i for i in p["propositionIds"] if i not in records]
+    if missing:
+        raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown propositions: {', '.join(missing)}")
+    package_scope = "remote:" + p.get("label", "follow-up")
+    members = [{"id": i, "digest": records[i]["digest"]} for i in sorted(p["propositionIds"])]
+    version = protocol.CURRENT_PROTOCOL_VERSION
+    package = {"packageId": pilot.package_id(package_scope, [(m["id"], m["digest"]) for m in members], version),
+               "scope": package_scope, "protocolVersion": version, "members": members, "size": len(members),
+               "baseCommit": ex.snapshot(False)["baseCommit"]}
+    return {"package": package}, {"package.json": dumps(package)}
+
+
+def research_batch_ids(root, batch, raw):
+    path = pathlib.Path(root) / "docs/legal-knowledge/research" / f"legal-research-{batch}.md"
+    if not path.is_file():
+        raise Refusal("NOT_FOUND", "BATCH_NOT_FOUND", f"no research assignment {batch}")
+    passages = set(re.findall(r"p-[a-f0-9]{24}", path.read_text(encoding="utf-8")))
+    return {pid for pid, prop in raw.items() if any(e.get("passageId") in passages for e in prop.get("evidence", []))}
+
+
+def open_findings(snap):
+    """{id: [finding summaries]} of findings left OPEN by review results on each record's current digest."""
+    out = {}
+    for name, result in snap["results"]:
+        for item in result["items"]:
+            rec = snap["records"].get(item["propositionId"])
+            if not rec or item["inputSha256"] != rec["digest"] or result["phase"] == "IMPROVEMENT":
+                continue
+            for f in item["findings"]:
+                if f["resolution"] == "OPEN":
+                    out.setdefault(item["propositionId"], []).append(
+                        {"result": name, "finding": f["id"], "severity": f["severity"], "code": f["code"]})
+    return out
+
+
+def op_packages_find(ex, request, given):
+    p = params(given, optional={"queueRequestId": REQUEST_REF, "propositionIds": PROP_IDS_50,
+                                "registerIds": REGISTER_IDS, "priorities": id_list(re.compile(r"P[0-3]|UNKNOWN"),
+                                                                                  "priorities", high=5),
+                                "researchBatch": pattern(BATCH, "a research batch such as p1-002"),
+                                "withOpenFindings": boolean, "limit": integer(1, 200)})
+    snap = ex.snapshot(True)
+    records = snap["records"]
+    wanted = set(records)
+    if "propositionIds" in p:
+        wanted &= set(p["propositionIds"])
+    if "registerIds" in p:
+        wanted &= {i for i, r in records.items() if set(r["regulatoryIds"]) & set(p["registerIds"])}
+    if "priorities" in p:
+        wanted &= {i for i, r in records.items() if r["priority"] in p["priorities"]}
+    if "researchBatch" in p:
+        wanted &= research_batch_ids(ex.root, p["researchBatch"], snap["raw"])
+    findings = open_findings(snap)
+    if p.get("withOpenFindings"):
+        wanted &= set(findings)
+    if "queueRequestId" in p:
+        data = ex.stored_json(p["queueRequestId"], "queue.json")
+        if data is None:
+            raise Refusal("NOT_FOUND", "QUEUE_NOT_FOUND", f"no queue file in response {p['queueRequestId']}")
+        packages = data["packages"]
+    else:
+        packages = queue.build_queue(snap, "all", 20, 25, protocol.CURRENT_PROTOCOL_VERSION)["packages"]
+    matches, placed = [], set()
+    for pack in packages:
+        hit = sorted({m["id"] for m in pack["members"]} & wanted)
+        if hit:
+            placed.update(hit)
+            matches.append({"packageId": pack["packageId"], "priority": pack["priority"], "size": pack["size"],
+                            "matchingMembers": hit, "openFindings": sum(len(findings.get(i, [])) for i in hit)})
+    limit = p.get("limit", 50)
+    unqueued = [{"id": i, "factoryReady": records[i]["ready"], "lifecycle": records[i]["lifecycle"],
+                 "formalStatus": records[i]["status"], "reasons": records[i]["reasons"][:5],
+                 "openFindings": findings.get(i, [])}
+                for i in sorted(wanted - placed)]
+    return {"matchedPropositions": len(wanted), "packages": matches[:limit], "packagesTruncated": len(matches) > limit,
+            "notQueued": unqueued[:limit], "notQueuedTotal": len(unqueued),
+            "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made "
+                    "with packages.define"}, {}
+
+
+# ---- operations: claims -------------------------------------------------------------------------------------------
+
+def replayed(ex, led, request):
+    claim, entry = led.find_request(request["requestId"])
+    if claim is None:
+        return None
+    if entry.get("actor") != request["sessionId"]:
+        raise Refusal("CONFLICT", "REQUEST_ID_REUSED", "this requestId was used by another session; use a new UUID")
+    if entry.get("to") == "STALE":
+        raise Refusal("STALE", "STALE", "the claim was marked STALE by this request",
+                      {"replayed": True, "packageId": claim["packageId"], "state": claim["state"]})
+    return {"replayed": True, "packageId": claim["packageId"], "fence": claim.get("fence"), "state": claim["state"],
+            "at": entry["at"]}
+
+
+def op_claim(ex, request, given):
+    p = params(given, required={"packageId": PACKAGE, "role": claims.ROLES},
+               optional={"ttl": integer(60, claims.MAX_TTL), "queueRequestId": REQUEST_REF})
+    led = ex.ledger(request)
+    again = replayed(ex, led, request)
+    if again:
+        return again, {}
+    package = ex.find_package(request, p)
+    current = ex.current_digests()
+    changed = sorted(m["id"] for m in package["members"] if current.get(m["id"]) != results_mod.member_digest(m))
+    if changed:
+        raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
+                                                f"rebuild the queue", {"changed": changed})
+    base = ex.snapshot(False)["baseCommit"]
+    revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
+    view = ex.claim_view(led, package["packageId"], request["sessionId"])
+    return {"revision": revision, "fence": led.last_fence, "claim": view, "replayed": False}, {}
+
+
+def op_renew(ex, request, given):
+    p = params(given, required={"packageId": PACKAGE, "fence": FENCE}, optional={"ttl": integer(60, claims.MAX_TTL)})
+    led = ex.ledger(request)
+    again = replayed(ex, led, request)
+    if again:
+        return again, {}
+    revision = led.retrying(lambda: led.heartbeat(p["packageId"], request["sessionId"], p.get("ttl"), None, p["fence"]))
+    return {"revision": revision, "claim": ex.claim_view(led, p["packageId"], request["sessionId"])}, {}
+
+
+def op_release(ex, request, given):
+    p = params(given, required={"packageId": PACKAGE, "fence": FENCE}, optional={"reason": text(200)})
+    led = ex.ledger(request)
+    again = replayed(ex, led, request)
+    if again:
+        return again, {}
+    revision = led.retrying(lambda: led.release(p["packageId"], request["sessionId"], p.get("reason", "released"),
+                                                None, p["fence"]))
+    return {"revision": revision, "state": "QUEUED", "replayed": False}, {}
+
+
+def own_improvements(ex, led, request, package_id, current):
+    """An improver's claim pins the digests it read; its own recorded improvement then changes them. A member whose
+    current digest was written by this session's IMPROVEMENT of this package, from the pinned digest, counts as
+    unchanged for completion. Any other change still makes the claim STALE."""
+    claim = next((c for c in led.load()["claims"] if c["packageId"] == package_id and c["session"] ==
+                  request["sessionId"] and c["state"] in claims.ACTIVE and c["role"] == "IMPROVER"), None)
+    if claim is None:
+        return current
+    adjusted = dict(current)
+    known = results_mod.plain(ex.snapshot(False)["results"]) + [r for _, r in ex.staged_results()]
+    for member in claim["members"]:
+        pid, pinned = member["id"], member["digest"]
+        for r in known:
+            if (r["phase"] == "IMPROVEMENT" and r["packageId"] == package_id
+                    and r["actor"]["sessionId"] == request["sessionId"]):
+                for i in r["items"]:
+                    if i["propositionId"] == pid and i["inputSha256"] == pinned and i["outputSha256"] == current.get(pid):
+                        adjusted[pid] = pinned
+    return adjusted
+
+
+def op_complete(ex, request, given):
+    p = params(given, required={"packageId": PACKAGE, "fence": FENCE},
+               optional={"blocked": id_list(protocol.PROP_ID, "proposition IDs", low=0, high=50)})
+    led = ex.ledger(request)
+    again = replayed(ex, led, request)
+    if again:
+        return again, {}
+    current = own_improvements(ex, led, request, p["packageId"], ex.current_digests())
+    revision = led.retrying(lambda: led.complete(p["packageId"], request["sessionId"], current, p.get("blocked", []),
+                                                 None, fence=p["fence"], advance=True))
+    return {"revision": revision, "replayed": False}, {}
+
+
+def op_status(ex, request, given):
+    p = params(given, optional={"packageId": PACKAGE})
+    led = ex.ledger_factory()
+    status = led.status(ex.now())
+    if "packageId" in p:
+        status = {k: [r for r in v if r["packageId"] == p["packageId"]] for k, v in status.items()}
+    mine = [{k: c.get(k) for k in ("packageId", "role", "state", "fence", "expiresAt", "attempt")}
+            for c in led.load()["claims"] if c["session"] == request["sessionId"]]
+    return {"status": status, "summary": led.summary(), "ownClaims": mine}, {}
+
+
+def op_expire(ex, request, given):
+    params(given)
+    led = ex.ledger(request)
+    revision = led.retrying(lambda: led.expire_stale())
+    return {"revision": revision, "requeued": led.last_expired}, {}
+
+
+# ---- operations: bundles and sources ------------------------------------------------------------------------------
+
+def tool_output(run, what):
+    if run["exitCode"] != 0:
+        raise Refusal("FAILED", "TOOL_FAILED", f"{what} failed with exit status {run['exitCode']}: "
+                                               f"{tail(run['stderr'] or run['stdout'], 800)}")
+    return run["stdout"]
+
+
+def package_ids(ex, request, p):
+    if "propositionIds" in p:
+        return p["propositionIds"]
+    if "packageId" in p:
+        return [m["id"] for m in ex.find_package(request, p)["members"]]
+    raise invalid("give propositionIds or packageId")
+
+
+def op_bundle_context(ex, request, given):
+    p = params(given, optional={"propositionIds": PROP_IDS, "packageId": PACKAGE, "queueRequestId": REQUEST_REF,
+                                "budget": integer(1000, 400000)})
+    ids = package_ids(ex, request, p)
+    records = ex.snapshot(False)["records"]
+    files, index = {}, []
+    for pid in ids:
+        if pid not in records:
+            raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
+        args = ["--proposition", pid] + (["--budget", str(p["budget"])] if "budget" in p else [])
+        out = tool_output(ex.tools.run("legal-context.py", *args), f"legal-context.py for {pid}")
+        files[f"context/{pid}.md"] = out.encode()
+        index.append({"id": pid, "digest": records[pid]["digest"], "file": f"context/{pid}.md", "bytes": len(out)})
+    return {"bundles": index, "note": "a context bundle is a mechanical reading list, not a legal conclusion; an empty "
+                                      "section never proves that no exception, amendment or derogation exists"}, files
+
+
+def op_bundle_review(ex, request, given):
+    p = params(given, optional={"propositionIds": PROP_IDS, "packageId": PACKAGE, "queueRequestId": REQUEST_REF,
+                                "lean": boolean, "withFindingsFrom": id_list(RESULT_FILE, "result file names", high=10),
+                                "includeChecks": boolean})
+    ids = package_ids(ex, request, p)
+    with tempfile.TemporaryDirectory() as temp:
+        out = pathlib.Path(temp) / "bundle.md"
+        args = ["--ids", *ids, "--output", str(out)]
+        if p.get("lean"):
+            args.append("--lean")
+        if "withFindingsFrom" in p:
+            paths = []
+            for name in p["withFindingsFrom"]:
+                path = ex.root / queue.RESULTS / name
+                if not path.is_file():
+                    raise Refusal("NOT_FOUND", "RESULT_NOT_FOUND", f"no result file {name} in main")
+                paths.append(str(path))
+            args += ["--with-findings", *paths]
+        checks = None
+        if p.get("includeChecks"):
+            checks = precheck(ex)
+            (pathlib.Path(temp) / "checks.json").write_text(json.dumps(checks), encoding="utf-8")
+            args += ["--checks", str(pathlib.Path(temp) / "checks.json")]
+        tool_output(ex.tools.run("legal-review-package.py", *args), "legal-review-package.py")
+        data = out.read_bytes()
+    records = ex.snapshot(False)["records"]
+    return {"members": [{"id": i, "digest": records[i]["digest"]} for i in ids if i in records],
+            "checks": checks, "blind": "withFindingsFrom" not in p,
+            "note": "the bundle hides review and secondOpinions; read it before any other session's conclusions"}, \
+        {"review-bundle.md": data}
+
+
+PASSAGES = "docs/legal-knowledge/generated/passages"
+
+
+def passage_sources(root, ids):
+    """{passage ID: source ID} for the IDs found in the per-source passage files."""
+    wanted, found = set(ids), {}
+    for path in sorted((pathlib.Path(root) / PASSAGES).glob("*.jsonl")):
+        with open(path, encoding="utf-8") as handle:
+            for line in handle:
+                for pid in wanted - set(found):
+                    if pid in line and json.loads(line).get("id") == pid:
+                        found[pid] = path.stem
+        if len(found) == len(wanted):
+            break
+    return found
+
+
+def op_source_passages(ex, request, given):
+    p = params(given, required={"passageIds": PASSAGE_IDS})
+    files = {}
+    sources = passage_sources(ex.root, p["passageIds"])
+    missing = [i for i in p["passageIds"] if i not in sources]
+    if missing:
+        raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"not in the passage index: {', '.join(missing)}")
+    for passage in p["passageIds"]:
+        run = ex.tools.run("legal-index.py", "--passage", passage, "--source", sources[passage])
+        if run["exitCode"] != 0:
+            raise Refusal("NOT_FOUND", "PASSAGE_NOT_FOUND", f"{passage}: {tail(run['stderr'] or run['stdout'], 300)}")
+        files[f"passages/{passage}.txt"] = run["stdout"].encode()
+    return {"passages": sorted(files)}, files
+
+
+def op_source_context(ex, request, given):
+    p = params(given, required={"sourceId": pattern(SOURCE_ID, "a registered source ID"),
+                                "passageIds": id_list(protocol.PASSAGE, "passage IDs (p-...)", high=20)},
+               optional={"budget": integer(1000, 400000)})
+    if p["sourceId"] not in ex.snapshot(False)["sources"]:
+        raise Refusal("NOT_FOUND", "SOURCE_NOT_FOUND", f"{p['sourceId']} is not in the source registry")
+    args = ["--source", p["sourceId"]]
+    for passage in p["passageIds"]:
+        args += ["--passage", passage]
+    if "budget" in p:
+        args += ["--budget", str(p["budget"])]
+    out = tool_output(ex.tools.run("legal-context.py", *args), "legal-context.py")
+    return {"file": "source-context.md", "bytes": len(out),
+            "note": "surrounding provisions, definitions, amendments and cross-references found mechanically"}, \
+        {"source-context.md": out.encode()}
+
+
+def op_source_search(ex, request, given):
+    p = params(given, required={"query": text(200)},
+               optional={"sourceId": pattern(SOURCE_ID, "a registered source ID"), "limit": integer(1, 50)})
+    args = ["--search=" + p["query"], "--limit", str(p.get("limit", 20))]
+    if "sourceId" in p:
+        args += ["--source", p["sourceId"]]
+    out = tool_output(ex.tools.run("legal-index.py", *args), "legal-index.py --search")
+    return {"file": "search.txt"}, {"search.txt": out.encode()}
+
+
+def op_improvement_plan(ex, request, given):
+    p = params(given, required={"packageId": PACKAGE},
+               optional={"queueRequestId": REQUEST_REF, "followUp": id_list(protocol.PROP_ID, "IDs", low=0)})
+    package = ex.find_package(request, p)
+    try:
+        plan = improvement.plan(ex.snapshot(True), package, p.get("followUp", []))
+    except ValueError as error:
+        raise Refusal("FAILED", "PLAN_REFUSED", str(error)) from None
+    return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"]}, {"plan.json": dumps(plan)}
+
+
+# ---- operations: validation and checks ----------------------------------------------------------------------------
+
+def precheck(ex):
+    entries = []
+    for kind, script, args in (("EVIDENCE", "legal-review.py", ["check", "--blind"]), ("GRAPH", "legal-factory.py",
+                                                                                     ["graph"])):
+        run = ex.tools.run(script, *args)
+        entries.append({"command": "python3 scripts/" + " ".join([script] + args),
+                        "result": "PASS" if run["exitCode"] == 0 else "FAIL", "kind": kind, "seconds": run["seconds"],
+                        "detail": f"run by the remote factory executor at {ex.head() or 'an unknown commit'}"})
+    return entries
+
+
+def op_precheck(ex, request, given):
+    params(given)
+    entries = precheck(ex)
+    return {"checks": entries, "allPassed": all(e["result"] == "PASS" for e in entries)}, {}
+
+
+def check_proposition(ex, proposition, raw_corpus):
+    """(digest, problems) of one proposition against the archive validator and the graph with it replaced."""
+    problems = []
+    try:
+        digest = ex.digest_fn(proposition)
+    except Exception as error:  # noqa: BLE001 - malformed input is a validation failure
+        return None, [f"digest: {type(error).__name__}: {error}"]
+    try:
+        ex.validator()(proposition)
+    except Exception as error:  # noqa: BLE001 - the validator raises on any defect
+        problems.append(f"validator: {error}"[:1000])
+    try:
+        from . import graph
+        corpus = dict(raw_corpus)
+        corpus[proposition["id"]] = proposition
+        checked = graph.check_graph(corpus)
+        problems += [f"graph: {e['code']}: {e['message']}" for e in checked["errors"] if e["id"] == proposition["id"]]
+    except ImportError:
+        problems.append("graph: not validated")
+    return digest, problems
+
+
+def op_validate_propositions(ex, request, given):
+    p = params(given, optional={"propositionIds": PROP_IDS_50, "propositions": obj})
+    if ("propositionIds" in p) == ("propositions" in p):
+        raise invalid("give either propositionIds or propositions")
+    snap = ex.snapshot(False)
+    rows = []
+    if "propositionIds" in p:
+        candidates = []
+        for pid in p["propositionIds"]:
+            if pid not in snap["raw"]:
+                raise Refusal("NOT_FOUND", "PROPOSITION_NOT_FOUND", f"unknown proposition {pid}")
+            candidates.append(snap["raw"][pid])
+    else:
+        if not 1 <= len(p["propositions"]) <= 25:
+            raise invalid("propositions must hold 1 to 25 records keyed by ID")
+        candidates = []
+        for pid, prop in p["propositions"].items():
+            if not protocol.PROP_ID.fullmatch(pid) or not isinstance(prop, dict) or prop.get("id") != pid:
+                raise invalid(f"propositions[{pid!r}] must be a proposition whose id is its key")
+            candidates.append(prop)
+    for prop in candidates:
+        digest, problems = check_proposition(ex, prop, snap["raw"])
+        current = snap["records"].get(prop["id"], {}).get("digest")
+        rows.append({"id": prop["id"], "digest": digest, "currentDigest": current, "valid": not problems,
+                     "problems": problems})
+    return {"propositions": rows, "allValid": all(r["valid"] for r in rows),
+            "note": "the validator checks the schema, exact quotations against archived passages, evidence links, "
+                    "version dates and register links; it is not a legal review"}, {}
+
+
+def op_validate_digests(ex, request, given):
+    p = params(given, required={"propositionIds": PROP_IDS_50})
+    records = ex.snapshot(False)["records"]
+    return {"digests": {i: records[i]["digest"] if i in records else None for i in p["propositionIds"]},
+            "digestVersion": protocol.DIGEST_VERSION, "baseCommit": ex.snapshot(False)["baseCommit"]}, {}
+
+
+def op_validate_results(ex, request, given):
+    p = params(given, optional={"packageId": PACKAGE, "queueRequestId": REQUEST_REF})
+    entries, errors = results_mod.load_results(ex.root / queue.RESULTS)
+    problems = [f"{e['file']}: {e['error']}" for e in errors] + results_mod.reconcile(entries)["errors"]
+    stale = []
+    if "packageId" in p:
+        rec = results_mod.reconcile(entries, ex.find_package(request, p))
+        problems += [e for e in rec["errors"] if e not in problems]
+        stale = rec["stale"]
+    return {"validFiles": len(entries), "invalidFiles": len(errors), "problems": problems[:500], "stale": stale[:500],
+            "ok": not problems}, {}
+
+
+def op_validate_graph(ex, request, given):
+    p = params(given, optional={"limit": integer(1, 500)})
+    from . import graph
+    raw = ex.snapshot(False)["raw"]
+    checked = graph.check_graph(raw)
+    register = graph.check_register(raw, graph.load_register(ex.root))
+    limit = p.get("limit", 100)
+    report = {"relationships": checked, "register": register}
+    errors = checked["errors"] + register["errors"]
+    return {"stats": checked["stats"], "errors": errors[:limit], "errorCount": len(errors),
+            "warningCount": len(checked["warnings"]) + len(register["warnings"]), "ok": not errors}, \
+        {"graph.json": dumps(report)}
+
+
+def op_duplicates(ex, request, given):
+    p = params(given, optional={"threshold": number(0.3, 1.0), "propositionIds": PROP_IDS_50})
+    from . import graph
+    found = graph.similarity_candidates(ex.snapshot(False)["raw"], p.get("threshold", 0.5))
+    pairs = found["pairs"]
+    if "propositionIds" in p:
+        pairs = [r for r in pairs if set(r["ids"]) & set(p["propositionIds"])]
+    return {"pairs": pairs[:200], "pairCount": len(pairs), "skippedBuckets": found["skippedBuckets"],
+            "note": "advisory only; a different period, party or exception is not a duplicate and nothing is merged"}, {}
+
+
+def op_impact(ex, request, given):
+    p = params(given, optional={"propositionIds": PROP_IDS_50, "sourceIds": id_list(SOURCE_ID, "source IDs", high=50),
+                                "drift": boolean})
+    from . import graph
+    snap = ex.snapshot(False)
+    sources = list(p.get("sourceIds", []))
+    drifted = []
+    if p.get("drift"):
+        drifted = sorted(graph.drift(snap["raw"], {k: v["sha256"] for k, v in snap["sources"].items()}))
+        sources += drifted
+    if not sources and "propositionIds" not in p:
+        raise invalid("give propositionIds, sourceIds or drift")
+    rows = graph.source_impact(snap["raw"], sources) if sources else []
+    by_ids = graph.impact(snap["raw"], p["propositionIds"]) if "propositionIds" in p else []
+    return {"driftedSources": drifted, "sourceImpact": rows[:1000], "propositionImpact": by_ids[:1000],
+            "note": "a reason to review again, never a legal conclusion"}, {}
+
+
+def op_stale(ex, request, given):
+    p = params(given, optional={"priorities": id_list(re.compile(r"P[0-3]|UNKNOWN"), "priorities", high=5),
+                                "limit": integer(1, 1000)})
+    records = ex.snapshot(True)["records"]
+    rows = [{"id": i, "priority": r["priority"], "staleReview": r["stale"], "sourceDrift": r["sourceDrift"],
+             "factoryReady": r["ready"]}
+            for i, r in sorted(records.items()) if (r["stale"] or r["sourceDrift"]) and r["lifecycle"] == "ACTIVE"
+            and ("priorities" not in p or r["priority"] in p["priorities"])]
+    return {"records": rows[:p.get("limit", 200)], "total": len(rows)}, {}
+
+
+# ---- operations: submission ---------------------------------------------------------------------------------------
+
+def op_submit_result(ex, request, given):
+    """Validate and stage one review or improvement result (and, for an improvement, the corrected propositions).
+    Staging does not change main; publish.prepare turns staged submissions into a pull-request branch."""
+    p = params(given, required={"fence": FENCE, "result": obj}, optional={"propositions": obj})
+    result = p["result"]
+    try:
+        protocol.validate_result(result)
+    except protocol.ProtocolError as error:
+        raise Refusal("INVALID", "RESULT_INVALID", str(error)) from None
+    if results_mod._future(result, ex.now()):
+        raise Refusal("INVALID", "RESULT_INVALID", "startedAt or completedAt lies in the future; record real times")
+    if result["actor"]["sessionId"] != request["sessionId"]:
+        raise Refusal("INVALID", "SESSION_MISMATCH", "actor.sessionId must be the requesting session")
+    phase = result["phase"]
+    role = "IMPROVER" if phase == "IMPROVEMENT" else "REVIEWER"
+    claim = ex.require_live_claim(request, result["packageId"], p["fence"], role)
+    members = {m["id"]: m["digest"] for m in claim["members"]}
+    if sorted(result["assigned"]) != sorted(members):
+        raise Refusal("INVALID", "ASSIGNMENT_MISMATCH", "assigned must list exactly the claimed package's members")
+    name = results_mod.RESULT_NAME.format(package=result["packageId"], phase=phase, session=request["sessionId"])
+    data = pretty(result)
+    for staged_name, staged in ex.staged_results():
+        if staged_name == name:
+            if pretty(staged) == data:
+                raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{name} is already staged with the same content",
+                              {"resultFile": name, "duplicateOfIdenticalContent": True})
+            raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{name} is already staged with other content; results "
+                                                              "are append-only")
+    if (ex.root / queue.RESULTS / name).exists():
+        raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{name} is already in main; results are append-only")
+    snap = ex.snapshot(False)
+    current = {i: r["digest"] for i, r in snap["records"].items()}
+    stale = sorted({i["propositionId"] for i in result["items"]
+                    if i["inputSha256"] != members.get(i["propositionId"])
+                    or i["inputSha256"] != current.get(i["propositionId"])}
+                   | {b["propositionId"] for b in result["blocked"]
+                      if "inputSha256" in b and b["inputSha256"] != current.get(b["propositionId"])})
+    if stale:
+        raise Refusal("STALE", "DIGEST_CHANGED", f"{len(stale)} record(s) were read at a digest that is not current",
+                      {"stale": stale})
+    files = {}
+    known = results_mod.plain(snap["results"]) + [r for _, r in ex.staged_results()]
+    if phase in REVIEW_PHASES:
+        if p.get("propositions"):
+            raise invalid("a review submits findings only; corrections are an IMPROVEMENT under an IMPROVER claim")
+        own = [i["propositionId"] for i in result["items"]
+               if request["sessionId"] in protocol.writers(known, i["propositionId"], i["inputSha256"])]
+        if own:
+            raise Refusal("CONFLICT", "SELF_REVIEW", "a reviewer may not review a digest it wrote: "
+                                                     + ", ".join(sorted(own)))
+    else:
+        corrections = p.get("propositions") or {}
+        changed = {i["propositionId"]: i["outputSha256"] for i in result["items"]
+                   if i["outputSha256"] != i["inputSha256"]}
+        if set(corrections) != set(changed):
+            raise invalid("propositions must hold exactly the records whose outputSha256 differs from inputSha256")
+        for pid, prop in sorted(corrections.items()):
+            if not isinstance(prop, dict) or prop.get("id") != pid:
+                raise invalid(f"propositions[{pid}] must be the corrected record with that id")
+            digest, problems = check_proposition(ex, prop, snap["raw"])
+            if digest != changed[pid]:
+                raise Refusal("INVALID", "OUTPUT_DIGEST_MISMATCH", f"{pid}: the submitted record has digest {digest}, "
+                                                                   f"not outputSha256 {changed[pid]}")
+            if problems:
+                raise Refusal("FAILED", "PROPOSITION_INVALID", f"{pid}: " + "; ".join(problems)[:1500],
+                              {"id": pid, "problems": problems})
+            files[f"/submissions/{request['requestId']}/propositions/{pid}.json"] = pretty(prop)
+    files[f"/submissions/{request['requestId']}/result.json"] = data  # staged in the response's write-once commit
+    files[f"/staged-names/{name}"] = request["requestId"].encode()  # a concurrent duplicate collides here
+    return {"resultFile": name, "phase": phase, "packageId": result["packageId"],
+            "corrections": sorted(p.get("propositions") or {}), "staged": sorted(f[1:] for f in files),
+            "next": "publish.prepare with submissionRequestIds to open a pull request branch"}, files
+
+
+# ---- operations: publication --------------------------------------------------------------------------------------
+
+def run_check(ex, cwd, name, script, *args):
+    run = ex.tools.run(script, *args, cwd=cwd)
+    return {"name": name, "command": "python3 scripts/" + " ".join((script,) + args), "exitCode": run["exitCode"],
+            "seconds": run["seconds"], "output": tail(run["stdout"] + run["stderr"], 3000)}
+
+
+def default_publish_checks(ex, worktree, base_ref):
+    return [run_check(ex, worktree, "guard", "legal-factory.py", "guard", "--base", base_ref, "--worktree"),
+            run_check(ex, worktree, "results", "legal-factory.py", "validate"),
+            run_check(ex, worktree, "graph", "legal-factory.py", "graph"),
+            run_check(ex, worktree, "navigation index", "legal-factory.py", "navindex", "--check"),
+            run_check(ex, worktree, "evidence", "legal-review.py", "check", "--blind")]
+
+
+class Worktree:
+    def __init__(self, ex, ref):
+        self.ex, self.ref = ex, ref
+
+    def __enter__(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.path = pathlib.Path(self.temp.name) / "wt"
+        self.ex.git("worktree", "add", "--detach", str(self.path), self.ref)
+        cache = self.ex.root / "docs/legal-knowledge/review/.cache"
+        if cache.is_dir():  # reuse evidence-validation passes; the cache is keyed per record and validator
+            target = self.path / "docs/legal-knowledge/review/.cache"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["cp", "-r", str(cache), str(target)], check=False)
+        return self.path
+
+    def __exit__(self, *exc):
+        self.ex.git("worktree", "remove", "--force", str(self.path), check=False)
+        self.temp.cleanup()
+
+
+def status_paths(ex, cwd):
+    """Changed and untracked paths of a worktree (porcelain -z: 'XY path' entries)."""
+    done = subprocess.run(["git", "status", "--porcelain", "-z", "--untracked-files=all"], cwd=cwd, capture_output=True,
+                          env=git_env(), check=True)
+    return sorted(entry[3:] for entry in done.stdout.decode().split("\0") if len(entry) > 3)
+
+
+def format_files(ex, cwd, paths):
+    if ex.formatter and paths:
+        ex.formatter(paths, cwd)
+
+
+def commit_and_push(ex, cwd, branch, message, paths, new_branch=True):
+    ex.git("add", "--", *paths, cwd=cwd)
+    ex.git("commit", "--quiet", "--no-verify", "-m", message, cwd=cwd)
+    commit = ex.git("rev-parse", "HEAD", cwd=cwd)
+    done = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=cwd,
+                          capture_output=True, env=git_env())
+    if done.returncode:
+        err = done.stderr.decode(errors="replace")
+        if any(t in err for t in ("rejected", "non-fast-forward", "fetch first", "already exists")):
+            raise Refusal("CONFLICT", "BRANCH_CHANGED", f"{branch} changed or already exists; fetch its response")
+        raise claims.LedgerError(f"git push failed: {err.strip()[:300]}")
+    return commit
+
+
+def remote_branch_tip(ex, branch):
+    out = ex.git("ls-remote", "--heads", ex.remote, f"refs/heads/{branch}")
+    return out.split()[0] if out else None
+
+
+def compare_url(ex, branch):
+    if not ex.repository:
+        return None
+    return f"https://github.com/{ex.repository}/compare/{ex.main_ref}...{branch}?expand=1"
+
+
+def op_publish_prepare(ex, request, given):
+    p = params(given, required={"submissionRequestIds": id_list(REQUEST_ID, "request IDs", high=10)},
+               optional={"record": boolean, "report": pattern(REPORT, "a report file name such as remote-2026-12-12.md"),
+                         "title": text(120)})
+    branch = PUBLISH_PREFIX + request["requestId"]
+    tip = remote_branch_tip(ex, branch)
+    if tip:  # an interrupted run pushed the branch but stored no response: answer from the branch
+        ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"refs/heads/{branch}")
+        if request["requestId"] in ex.git("log", "--format=%B", f"{ex.remote}/{ex.main_ref}..FETCH_HEAD"):
+            return {"branch": branch, "commit": tip, "replayed": True, "compareUrl": compare_url(ex, branch)}, \
+                {f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
+        raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} already exists")
+    staged = []
+    for rid in p["submissionRequestIds"]:
+        response = ex.stored_response(rid)
+        if response is None or response.get("operation") != "submit.result" or response.get("status") != "OK":
+            raise Refusal("NOT_FOUND", "SUBMISSION_NOT_FOUND", f"{rid} is not an accepted submit.result request")
+        earlier = ex.store.read(f"publications/{rid}")
+        if earlier is not None:
+            raise Refusal("CONFLICT", "ALREADY_PUBLISHED", f"{rid} was published by {earlier.decode()}; use "
+                                                           f"publish.sync on that publication",
+                          {"publicationRequestId": earlier.decode(), "branch": PUBLISH_PREFIX + earlier.decode()})
+        result_raw = ex.store.read(f"submissions/{rid}/result.json")
+        props = {}
+        for path in ex.store.list(f"submissions/{rid}/propositions"):
+            props[pathlib.PurePosixPath(path).stem] = ex.store.read(path)
+        staged.append((rid, response["result"]["resultFile"], result_raw, props))
+    ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"+refs/heads/{ex.main_ref}:refs/remotes/{ex.remote}/"
+                                                       f"{ex.main_ref}")
+    base_ref = f"{ex.remote}/{ex.main_ref}"
+    with Worktree(ex, base_ref) as wt:
+        main_commit = ex.git("rev-parse", "HEAD", cwd=wt)
+        digest = ex.digest_fn
+        written = []
+        for rid, name, raw, props in staged:
+            result = json.loads(raw)
+            target = wt / queue.RESULTS / name
+            if target.exists():
+                raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{name} is already in main")
+            for item in result["items"]:  # stale-session protection against the latest main
+                path = wt / queue.PROP_DIR / f"{item['propositionId']}.json"
+                now = digest(json.loads(path.read_bytes())) if path.is_file() else None
+                if now != item["inputSha256"]:
+                    raise Refusal("STALE", "DIGEST_CHANGED", f"{item['propositionId']} changed in main after the "
+                                                             f"submission {rid}; review the new revision",
+                                  {"id": item["propositionId"], "current": now, "read": item["inputSha256"]})
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+            written.append(str(target.relative_to(wt)))
+            for pid, blob in props.items():
+                path = wt / queue.PROP_DIR / f"{pid}.json"
+                path.write_bytes(blob)
+                written.append(str(path.relative_to(wt)))
+        format_files(ex, wt, written)
+        steps = []
+        if any(props for _, _, _, props in staged):
+            steps.append(run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex"))
+        if p.get("record"):
+            args = ["record", "--results", queue.RESULTS]
+            if "report" in p:
+                args += ["--report", f"docs/legal-knowledge/research-results/{p['report']}"]
+            steps.append(run_check(ex, wt, "record", "legal-factory.py", *args))
+        checks = ex.publish_checks(wt, base_ref)
+        changed = [path for path in status_paths(ex, wt) if not path.startswith("docs/legal-knowledge/review/.cache")]
+        ok = all(c["exitCode"] == 0 for c in steps + checks)
+        summary = {"branch": branch, "baseCommit": main_commit, "checks": checks, "steps": steps,
+                   "changedFiles": sorted(changed)}
+        if not ok:
+            raise Refusal("FAILED", "PUBLICATION_CHECKS_FAILED", "deterministic checks failed; nothing was pushed",
+                          summary)
+        sessions = sorted({json.loads(raw)["actor"]["sessionId"] for _, _, raw, _ in staged})
+        title = p.get("title") or f"Legal factory: publish {len(staged)} remote result(s)"
+        message = (f"{title}\n\nPublished by the remote factory executor for request {request['requestId']}.\n"
+                   f"Submissions: {', '.join(p['submissionRequestIds'])}\nSessions: {', '.join(sessions)}\n")
+        commit = commit_and_push(ex, wt, branch, message, changed)
+    body = (f"Remote factory publication {request['requestId']} on main {main_commit[:12]}.\n\n"
+            + "\n".join(f"- `{name}` (submission {rid})" for rid, name, _, _ in staged)
+            + "\n\nDeterministic checks run by the executor: "
+            + ", ".join(f"{c['name']} exit {c['exitCode']}" for c in checks)
+            + ".\nThis is reviewed research, not a compliance rule. Required CI and review gates still apply.")
+    markers = {f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
+    return {**summary, "commit": commit, "compareUrl": compare_url(ex, branch), "replayed": False, "pullRequest": {
+        "title": title, "head": branch, "base": ex.main_ref, "body": body}}, markers
+
+
+def generated_index(path):
+    return path == "docs/legal-knowledge/propositions/README.md" or path.startswith(
+        "docs/legal-knowledge/review/navigation/")
+
+
+PUBLISHABLE = ("docs/legal-knowledge/propositions/", "docs/legal-knowledge/review/results/",
+               "docs/legal-knowledge/research-results/")
+
+
+def publishable(path):
+    """A path a publication branch may change. Anything else (scripts, policy, workflows) is refused before any of
+    the branch's files is run, so a pushed publication branch cannot bring its own code into the executor."""
+    return path.startswith(PUBLISHABLE) or generated_index(path)
+
+
+def op_publish_sync(ex, request, given):
+    """Merge the latest main into a publication branch (never a force push), regenerate the navigation index if
+    both sides changed it, and re-run the checks."""
+    p = params(given, required={"publicationRequestId": REQUEST_REF})
+    branch = PUBLISH_PREFIX + p["publicationRequestId"]
+    if not remote_branch_tip(ex, branch):
+        raise Refusal("NOT_FOUND", "BRANCH_NOT_FOUND", f"{branch} does not exist")
+    ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"+refs/heads/{ex.main_ref}:refs/remotes/{ex.remote}/"
+                                                       f"{ex.main_ref}", f"+refs/heads/{branch}:refs/remotes/{ex.remote}/"
+                                                                         f"{branch}")
+    base_ref = f"{ex.remote}/{ex.main_ref}"
+    with Worktree(ex, f"{ex.remote}/{branch}") as wt:
+        before = ex.git("rev-parse", "HEAD", cwd=wt)
+        done = subprocess.run(["git", "merge", "--no-edit", "-m", f"Merge {ex.main_ref} into {branch}", base_ref],
+                              cwd=wt, capture_output=True, env=git_env())
+        if done.returncode:
+            conflicts = ex.git("diff", "--name-only", "--diff-filter=U", cwd=wt).splitlines()
+            if conflicts and all(generated_index(c) for c in conflicts):
+                # only the generated navigation index conflicts: take main's and regenerate it below
+                ex.git("checkout", "--theirs", "--", *conflicts, cwd=wt)
+                ex.git("add", "--", *conflicts, cwd=wt)
+                ex.git("commit", "--quiet", "--no-verify", "--no-edit", cwd=wt)
+            else:
+                ex.git("merge", "--abort", cwd=wt, check=False)
+                raise Refusal("CONFLICT", "MERGE_CONFLICT", "main conflicts with the publication branch; nothing was "
+                                                            "pushed", {"conflicts": conflicts})
+        foreign = [path for path in ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
+                                           cwd=wt).split("\0") if path and not publishable(path)]
+        if foreign:
+            raise Refusal("CONFLICT", "BRANCH_NOT_PUBLISHABLE", f"{branch} changes {len(foreign)} file(s) a publication "
+                                                                f"may not change (first: {foreign[0]}); nothing was run",
+                          {"paths": foreign[:50]})
+        steps = [run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex")]
+        regenerated = [path for path in status_paths(ex, wt) if not path.startswith("docs/legal-knowledge/review/.cache")]
+        checks = ex.publish_checks(wt, base_ref)
+        if not all(c["exitCode"] == 0 for c in steps + checks):
+            raise Refusal("FAILED", "PUBLICATION_CHECKS_FAILED", "checks failed after the merge; nothing was pushed",
+                          {"checks": checks, "steps": steps})
+        if regenerated:
+            ex.git("add", "--", *regenerated, cwd=wt)
+            ex.git("commit", "--quiet", "--no-verify", "-m", "Regenerate the proposition navigation index", cwd=wt)
+        after = ex.git("rev-parse", "HEAD", cwd=wt)
+        if after != before:
+            pushed = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=wt,
+                                    capture_output=True, env=git_env())
+            if pushed.returncode:
+                raise Refusal("CONFLICT", "BRANCH_CHANGED", f"{branch} changed during the sync; request it again")
+    return {"branch": branch, "before": before, "after": after, "merged": after != before, "checks": checks}, {}
+
+
+# ---- operations: metrics ------------------------------------------------------------------------------------------
+
+def op_metrics(ex, request, given):
+    p = params(given, optional={"asOf": date, "coverage": boolean})
+    from . import coverage, graph, metrics, runs
+    snap = ex.snapshot(True)
+    summary = queue.validate_graph(snap["raw"])[1]
+    plain = results_mod.plain(snap["results"])
+    duplicates = len(graph.similarity_candidates(snap["raw"])["pairs"])
+    register = graph.check_register(snap["raw"], graph.load_register(ex.root))
+    register = None if register["stats"] == "unknown" else {"errors": len(register["errors"]),
+                                                            "warnings": len(register["warnings"])}
+    run_list, _ = runs.load_runs(ex.root / runs.RUNS_DIR)
+    cov = None
+    files = {}
+    if p.get("coverage", True):
+        cov = coverage.build_coverage(ex.root, snap["raw"], plain, {i: r["digest"] for i, r in snap["records"].items()},
+                                      p.get("asOf"))
+        files["coverage-report.json"] = coverage.dumps(cov)
+        files["coverage-report.md"] = coverage.markdown(cov).encode()
+    report = metrics.build_metrics(snap, plain, summary, duplicates, p.get("asOf"), runs=run_list or None,
+                                   passage_coverage=cov, register=register)
+    files["metrics.json"] = metrics.dumps(report)
+    files["metrics.md"] = metrics.markdown(report).encode()
+    led = ex.ledger_factory()
+    staged = ex.staged_results()
+    return {"overall": report["overall"], "claims": led.summary(), "stagedSubmissions": len(staged),
+            "baseCommit": snap["baseCommit"]}, files
+
+
+# ---- allowlist ----------------------------------------------------------------------------------------------------
+
+OPERATIONS = {
+    "queue.build": (op_queue_build, "build the deterministic review queue"),
+    "packages.find": (op_packages_find, "find packages by proposition, register, priority, batch or open finding"),
+    "packages.define": (op_packages_define, "define a package for explicit records (follow-up or spot check)"),
+    "claims.claim": (op_claim, "claim a package as REVIEWER or IMPROVER; returns the fencing token"),
+    "claims.renew": (op_renew, "renew a lease"),
+    "claims.release": (op_release, "release a claim"),
+    "claims.complete": (op_complete, "complete a claim; STALE if a member digest changed"),
+    "claims.status": (op_status, "claim status, fences and own claims"),
+    "claims.expire": (op_expire, "requeue expired leases"),
+    "bundle.context": (op_bundle_context, "full legal context bundles per proposition"),
+    "bundle.review": (op_bundle_review, "blind review bundle (or findings-only improver bundle)"),
+    "source.passages": (op_source_passages, "original passages by ID"),
+    "source.context": (op_source_context, "surrounding provisions, definitions, amendments and cross-references"),
+    "source.search": (op_source_search, "search the archived legal sources"),
+    "improvement.plan": (op_improvement_plan, "findings-only improvement routing for a package"),
+    "submit.result": (op_submit_result, "validate and stage a review result or an improvement with corrections"),
+    "validate.propositions": (op_validate_propositions, "schema, exact quotation, evidence and graph checks"),
+    "validate.digests": (op_validate_digests, "current proposition digests"),
+    "validate.results": (op_validate_results, "validate committed review results"),
+    "validate.graph": (op_validate_graph, "relationship and register consistency"),
+    "checks.precheck": (op_precheck, "the EVIDENCE and GRAPH check entries reviewers copy into results"),
+    "checks.duplicates": (op_duplicates, "advisory duplicate candidates"),
+    "checks.impact": (op_impact, "records affected by changed propositions or sources (drift)"),
+    "checks.stale": (op_stale, "records with stale reviews or changed sources"),
+    "publish.prepare": (op_publish_prepare, "build, check and push a pull-request branch from staged submissions"),
+    "publish.sync": (op_publish_sync, "merge the latest main into a publication branch and re-run the checks"),
+    "metrics.report": (op_metrics, "readiness, coverage, findings and progress metrics"),
+}

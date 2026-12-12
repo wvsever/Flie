@@ -1,0 +1,80 @@
+# Remote execution interface of the legal review factory (ADR 0060).
+#
+# An AI session commits JSON request files to its own branch legal-factory/requests/<sessionId>; this workflow answers
+# them with the factory's deterministic Python tooling and stores responses on legal-factory/responses. It never calls
+# a model and uses no secret: the workflow token pushes only legal-factory/claims, legal-factory/responses and
+# legal-factory/publish/* branches (main is protected by its ruleset). The executed code and the corpus are main's;
+# a request branch contributes request files only, read as data, and is refused if it changes anything else. GitHub
+# takes a push-triggered workflow's definition from the pushed commit, so this file's guarantees hold only while a
+# ruleset stops request branches from changing .github/ (owner action in ADR 0060).
+# Separate from application CI: request branches do not run ci.yml, and this workflow does not run on pull requests.
+name: Legal factory requests
+
+on:
+  push:
+    branches: ['legal-factory/requests/**']
+  schedule:
+    - cron: '23 */6 * * *' # sweep: answer requests a failed run left unanswered and requeue expired leases
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # One run at a time over all request branches: claims, submissions and responses are then never decided by two runs
+  # at once. GitHub keeps one pending run per group and cancels older pending ones; every run is a sweep of all request
+  # branches, so the run that replaced a cancelled one answers its requests too.
+  group: legal-factory-requests
+  cancel-in-progress: false
+
+jobs:
+  execute:
+    name: Answer legal factory requests
+    if: github.event_name != 'push' || github.event.deleted != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Check out main, not the request branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0 # the branch check needs the merge base; blob-less to keep the clone small
+          filter: blob:none
+
+      - name: Set up Node.js for the JSON formatter
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Ensure PDF text extractor is available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+
+      - name: Restore evidence and context caches
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            docs/legal-knowledge/review/.cache
+            .cache/legal-context
+          key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ github.run_id }}
+          restore-keys: |
+            legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-
+            legal-factory-
+
+      - name: Answer requests
+        env:
+          EVENT: ${{ github.event_name }}
+          REQUEST_BRANCH: ${{ github.ref_name }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+          LEGAL_FACTORY_FORMATTER: npx --yes prettier@3.10.1
+        run: |
+          if [ "$EVENT" = push ]; then
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" sweep --first "$REQUEST_BRANCH"
+          else
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" sweep
+          fi
