@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-c695582d0ee222c8f7394ae9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-c695-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6c1eeffdd554cbc72535d26bec9a959975ba44a2",
+  "startedAt": "2026-12-10T23:51:18Z",
+  "completedAt": "2026-12-10T23:53:51Z",
+  "assigned": [
+    "lk-01ccaee2-8800-4514-92e7-5422b6920a2f",
+    "lk-04d6f150-79c4-439e-beda-f3322143847b",
+    "lk-14fad8d6-f6b0-425d-8d98-6d385ca05ab1",
+    "lk-2da9e444-dd7a-4d9d-aabb-d4b189b6e38b",
+    "lk-36750a22-4e33-4d3a-8128-0ffda935fb4e",
+    "lk-3fbb504f-2837-42d4-8073-9408f80591ed",
+    "lk-4f516d9d-fa95-46a2-809a-b8ec56cba63a",
+    "lk-501f9038-4525-4a22-a716-02922e6dda1b",
+    "lk-9f9b860f-684f-4c3c-a814-8a698180cfdf",
+    "lk-f838fc1a-9be7-4798-aa47-1a8415c9ec61"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01ccaee2-8800-4514-92e7-5422b6920a2f",
+      "inputSha256": "fb877b2dd269ccc051b55dfaa4c182261e84604adead51fcc4231e4343af807c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 'quantities' entry is not a quantity: it restates two of the report's planned registration principles (voluntary registration; one registration instead of 28 partial categories). It is explanatory text about a regime abolished from 1 September 2012 and sits in the wrong field.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move the registration-principles statement to limitations (or a separate historical note) marked as the Report to the King's description of the 2008 regime, abolished from 1 September 2012; leave quantities empty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d2b77695488d488f2cfb44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0966ae5a35d1dd467b49575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c7f16d32d3806bef7ad35ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e8ae7df257f2ee2106c41a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85bfd24048374c8d682b2f56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-519e4e20a2e6315a9192637c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfdb6a02625dc0f8e2a21399",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fb877b2dd269ccc051b55dfaa4c182261e84604adead51fcc4231e4343af807c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Explanatory background to the construction-sector withholding and joint-liability scheme; correctly marked as report/preamble, not operative law.",
+        "blind": true
+      },
+      "notes": "Action entailed by the Report to the King (replacement aim, CJEU 9 Nov 2006 C-433/04, not automatic/preventive/general) and the preamble (no intention to abolish anti-fraud measures). Guidance/explanatory status is stated. Art. 42 repeal of the 1998 decree confirmed in limitations."
+    },
+    {
+      "propositionId": "lk-04d6f150-79c4-439e-beda-f3322143847b",
+      "inputSha256": "17827507e0ed62dec1aded5ae918174a644be7bfcecda7dee04240180e27c58d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title and claims state the 2007 wording of art. 23, first paragraph, as a plain obligation without a version window. The consolidated text (royal-decree-2007-12-27, art. 23) now reads 'de Staatsrekening' (KB 2026-02-04, in force 15-12-2025), 'Art. 30bis of 30ter volgens het geval' and 'de referentie' (KB 2013-07-17, in force 01-09-2013). Limitations disclose this, so not material, but the title invites use of the postal-account wording as current.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Mark the title '(2007 wording, in force from 1 January 2008; mentions amended from 1 September 2013, account from 15 December 2025)' and set versionStart 2008-01-01 / versionEnd 2013-08-31 on the evidence, pointing to lk-0f5d6242 for the current text.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12b6669db38da66f7694134d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61861b5da819039e74010f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "17827507e0ed62dec1aded5ae918174a644be7bfcecda7dee04240180e27c58d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical text of the construction withholding/registration scheme; repealed or superseded per the archived consolidated text, so not a current obligation for a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Claims match the first-published FR/NL text (simultaneous payment; name, enterprise number, where applicable address; 'Art. 30bis'; invoice date, number, amount excl. VAT). Actor inferred from art. 23 third paragraph; acceptable. Checked consolidated art. 23 in the PDF."
+    },
+    {
+      "propositionId": "lk-14fad8d6-f6b0-425d-8d98-6d385ca05ab1",
+      "inputSha256": "c17a0bda6358904bb40c85a5421654ce694f60a0167a2f524ecd53174f729cb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 28 is shown repealed in the consolidated text ('Opgeheven bij W 2022-02-28/04, art. 22; Inwerkingtreding: 12-11-2020'), confirmed in the PDF. The title and claims do not say so; only the limitations do.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add '(repealed with effect from 12 November 2020)' to the title and set the evidence versionStart 2008-01-01 / versionEnd 2020-11-11.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "The limitation calls the French 'l'entrepreneur ou les sous-traitants ne sont pas débiteurs' a divergence from the Dutch 'de aannemer en de onderaannemers geen schuldenaar zijn'. In a negative French clause 'ou' ordinarily joins the negations (neither ... nor), which matches the Dutch: none of them is a debtor. The condition claim is therefore consistent with both versions; no change needed beyond possibly softening the limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Optionally reword the limitation: both language versions read as 'neither the contractor nor the subcontractors are debtors'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c965ae89185548123f35deb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c27f516f8ba061fe80fedcee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c17a0bda6358904bb40c85a5421654ce694f60a0167a2f524ecd53174f729cb9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical text of the construction withholding/registration scheme; repealed or superseded per the archived consolidated text, so not a current obligation for a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Discretionary full/50% exemption, conditions and quantities match the text. Repeal from 12-11-2020 verified in consolidated PDF."
+    },
+    {
+      "propositionId": "lk-2da9e444-dd7a-4d9d-aabb-d4b189b6e38b",
+      "inputSha256": "17f7abe49e9b0779a2a434ead4e2d8099d88da2c9326f4a25d37f64c4bc49b28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-085febe83d7b63c5528017cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e8e6aa417cb84dcd45ee53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c85a0304bc33e64fc0911be",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "17f7abe49e9b0779a2a434ead4e2d8099d88da2c9326f4a25d37f64c4bc49b28",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Spent transitional rule of the contractor registration regime, abolished from 1 September 2012; historical only.",
+        "blind": true
+      },
+      "notes": "Actor, action and 'unless more favourable' exception match FR/NL art. 36; entry into force 1 January 2008 (art. 43) is the reference date. Consolidated art. 36 unchanged; spent status correctly stated."
+    },
+    {
+      "propositionId": "lk-36750a22-4e33-4d3a-8128-0ffda935fb4e",
+      "inputSha256": "b23a1d4cd56423005566781c812f46b09f494a7b107e8c5d0771a5e931ad9161",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-514910cc79aa186a6d9341a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-610d034184b72993fd6f7d7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c07df1fff3a73a15b3d22cde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b23a1d4cd56423005566781c812f46b09f494a7b107e8c5d0771a5e931ad9161",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "KB/WIB 92 art. 209 as replaced in 2007 is repealed from 1 January 2020 (stated in limitations); historical only.",
+        "blind": true
+      },
+      "notes": "Condition (arrears fully settled), receiver of art. 207, form set by the head of the collection administration and the request contents match the text. §2 two-month term correctly left to limitations."
+    },
+    {
+      "propositionId": "lk-3fbb504f-2837-42d4-8073-9408f80591ed",
+      "inputSha256": "03a0f85f02c77905743a4608d2d1ef219b31afadbd8b8ee23dec42aab69b4c22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-980b873d7d4f8c2766538543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ee8f8fe8b4a72f2e0ae8f5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-610d034184b72993fd6f7d7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "03a0f85f02c77905743a4608d2d1ef219b31afadbd8b8ee23dec42aab69b4c22",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "KB/WIB 92 art. 207 as replaced in 2007 is repealed from 1 January 2020 (stated in limitations); historical only.",
+        "blind": true
+      },
+      "notes": "Designated receiver, exclusive postal-account channel, mentions (name, address, enterprise number, 'Art. 403 WIB 92', invoice date and number) and simultaneous invoice copy all entailed by the text."
+    },
+    {
+      "propositionId": "lk-4f516d9d-fa95-46a2-809a-b8ec56cba63a",
+      "inputSha256": "41d2c4b799c830c49e7fe02aae2dc141bb4985f877f587c69b28cc0f38d7dc39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c239040729e2b95b2c9be4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54ee50b6b3feac572865b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-367d1b5ba568b7eb4d93d588",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "41d2c4b799c830c49e7fe02aae2dc141bb4985f877f587c69b28cc0f38d7dc39",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Current consolidated RSZ rule on refunding art. 30bis/30ter withholding paid by principals or contractors on construction works.",
+        "blind": true
+      },
+      "notes": "Refund on request, listed debts, three-month term from end of the quarter of receipt, both start limits and the bars (judicial investigation, pro justitia, inspection) match consolidated art. 25 §1, which carries no amendment marker (verified in PDF)."
+    },
+    {
+      "propositionId": "lk-501f9038-4525-4a22-a716-02922e6dda1b",
+      "inputSha256": "a11c6cb1f4e839dc18c3fc25a437d2a2585f38af2316f0e3b015461d09b5712f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36f7e321922ce8b07ca271f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2c384e0d588b4b090f12f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6c670d025bef6268a6f6ee6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a11c6cb1f4e839dc18c3fc25a437d2a2585f38af2316f0e3b015461d09b5712f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 6 repealed by KB 2012-08-03 art. 1 from 1 September 2012 (verified in consolidated PDF); historical only.",
+        "blind": true
+      },
+      "notes": "Actor, fifteen-day term, BCE/database proviso and items 1-4 match FR/NL; 'including' signals a non-exhaustive list and items 5-10 plus the new-application rule are noted in limitations."
+    },
+    {
+      "propositionId": "lk-9f9b860f-684f-4c3c-a814-8a698180cfdf",
+      "inputSha256": "626143da08c35bbc496771cdc367272de41159c3be716c1b2ac8a4419630f5c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a54ee50b6b3feac572865b74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c239040729e2b95b2c9be4ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "626143da08c35bbc496771cdc367272de41159c3be716c1b2ac8a4419630f5c5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Current consolidated RSZ allocation rule for art. 30bis/30ter § 4 withholdings in construction subcontracting.",
+        "blind": true
+      },
+      "notes": "Allocation to debts up to the preceding quarter, basis in art. 23 information, ten working days from receipt of the art. 23 third-paragraph information, booking on the date the State account is credited: all match consolidated art. 24 and its 2013/2026 footnotes; art. 23 third paragraph checked in PDF."
+    },
+    {
+      "propositionId": "lk-f838fc1a-9be7-4798-aa47-1a8415c9ec61",
+      "inputSha256": "6581d86755f699a2ac9ea651fe75a6e088ef77a437fdc8007a937f692c9fe0ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action groups 'the contribution surcharge, fixed indemnities and late-payment interest under the Act of 27 June 1969 (articles 28, 29, 29bis and 30)'. The text ties the surcharge and late-payment interest to art. 28 only and the fixed indemnities to arts. 28, 29, 29bis and 30; the grouping can be read as attaching interest and surcharge to arts. 29-30.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "List per item: contribution surcharge (art. 28), fixed indemnities (arts. 28, 29, 29bis and 30), late-payment interest (art. 28) of the Act of 27 June 1969.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-145561728582102427be2593",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f651bd6c8bdf5b4baa2fc55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efce68638d8b2517ee5cf7e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6581d86755f699a2ac9ea651fe75a6e088ef77a437fdc8007a937f692c9fe0ec",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Art. 26 § 3 still stands but §§ 1-2/1 it served are repealed from 1 April 2019; which current provision relies on it is not established (stated in limitations).",
+        "blind": true
+      },
+      "notes": "List of own social debts complete against consolidated art. 26 § 3; residual-reliance uncertainty correctly disclosed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

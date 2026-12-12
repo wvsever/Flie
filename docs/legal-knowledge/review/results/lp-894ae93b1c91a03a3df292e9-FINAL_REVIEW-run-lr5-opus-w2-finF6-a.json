@@ -1,0 +1,451 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-894ae93b1c91a03a3df292e9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-finF6-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2083614e8b80ac263553a05a9a6ad876e07152b5",
+  "startedAt": "2026-12-11T23:23:09Z",
+  "completedAt": "2026-12-11T23:25:33Z",
+  "assigned": [
+    "lk-1e8885a9-388a-47ef-940a-b6c3cc909f87",
+    "lk-1f0fa8a6-5424-40f0-92be-75198743443d",
+    "lk-206a6d91-2e08-4a6c-9072-6ef510dd5155",
+    "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+    "lk-3d2c5162-86eb-450c-995f-258212ce65ef",
+    "lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8",
+    "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+    "lk-4be84188-b0f6-4d44-9349-21caf578763f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1e8885a9-388a-47ef-940a-b6c3cc909f87",
+      "inputSha256": "ca0b3a57cde5eb13d5739c2c5040c2796a04621a332b75defbdaf05f96ac7dc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ab38cf7e3fffe736e0c32668",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5925d8675fa9c3bf01c4863",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ecb8a2972fcdad0799fd35c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6ef52f608b3e8f731040cd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2385c5aab363991831f34174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d12103bc62f336a7f13c58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-138507b0152a03c63b2b6479",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d3d9deb5bcfcc82236f4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33796a5c7216dbf0f80d8240",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b600c202122cca67e32fc22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e818cb971c65570caa385e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 3 May 1999 on the protection of young workers and royal decree of 21 September 2004 on the protection of trainees (definitions used by art. 20 § 2; not archived)",
+        "Regulation (EC) No 1107/2009 (definition of plant protection products and adjuvants)"
+      ],
+      "attestation": {
+        "propositionSha256": "ca0b3a57cde5eb13d5739c2c5040c2796a04621a332b75defbdaf05f96ac7dc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service company whose workers apply plant protection products (for example weed control on paving or verges) falls under the federal royal decree of 19 March 2013, which applies in every sector.",
+        "blind": true
+      },
+      "notes": "Arts. 2, 3, 20 and 22 read whole with arts. 19, 21, 23 and 57 (arts. 12 to 30 in force 25 November 2015). Licence list, art. 22 derogation and the art. 20 § 2 young-worker/trainee derogation are stated correctly and neutrally; P1/P2/P3 origin disclosed."
+    },
+    {
+      "propositionId": "lk-1f0fa8a6-5424-40f0-92be-75198743443d",
+      "inputSha256": "8a1a521c97648abb5047aac7b6cd01eb97d43602cae258b5ceefd5c297b1a030",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The record leaves register content and retention to Regulation (EC) No 1107/2009 art. 67 (unread). To the reviewer's knowledge, the content and format of these records are now also set by a Commission implementing regulation adopted under art. 67(1) (Implementing Regulation (EU) 2023/564, applicable from 1 January 2026, electronic records); it is not archived and was not verified here. Naming it as unread would make the unknown explicit; the record already states content and period as unknown, so no claim is wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add to the limitation on Regulation 1107/2009: 'A Commission implementing regulation on the content and format of these records (reportedly Implementing Regulation (EU) 2023/564, from 1 January 2026) was not archived or read.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63d3d9deb5bcfcc82236f4f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-112e958d123bfbf6fdbf20b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dac543f03a668e62a3d844b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EC) No 1107/2009, art. 67",
+        "Commission Implementing Regulation (EU) 2023/564 on the content and format of records of plant protection products (not archived; existence from reviewer knowledge)"
+      ],
+      "attestation": {
+        "propositionSha256": "8a1a521c97648abb5047aac7b6cd01eb97d43602cae258b5ceefd5c297b1a030",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service company whose workers apply plant protection products (for example weed control on paving or verges) falls under the federal royal decree of 19 March 2013, which applies in every sector.",
+        "blind": true
+      },
+      "notes": "Art. 24 §§ 1 to 4 correctly stated, including § 3 for the Specific professional use holder. Retention and content correctly left unknown."
+    },
+    {
+      "propositionId": "lk-206a6d91-2e08-4a6c-9072-6ef510dd5155",
+      "inputSha256": "5931a5c8b52486542cb48a46f46d18e180f9bcc087657d0f7dbf3c39e8a54d5c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0d77b090b8c33697bdc9024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac04420af2993712dc95de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f519b86564715c10bccb4358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce41d7961e53ed3187a6f99e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex on well-being at work book III title 6 / safety signs rules referred to by item 4 c (not read for this record)"
+      ],
+      "attestation": {
+        "propositionSha256": "5931a5c8b52486542cb48a46f46d18e180f9bcc087657d0f7dbf3c39e8a54d5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as contractor on a temporary or mobile construction site within art. 2 of the royal decree of 25 January 2001 applies annex III under art. 50.",
+        "blind": true
+      },
+      "notes": "Annex III part A item 4 a to c matches the archived PDF text; no preliminary remark limits part A; Codex title III.3 (fire prevention) applies only to III.1-1 workplaces, which exclude temporary or mobile construction sites, so no stricter Codex fire rule displaces it."
+    },
+    {
+      "propositionId": "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+      "inputSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service company whose workers apply plant protection products (for example weed control on paving or verges) falls under the federal royal decree of 19 March 2013, which applies in every sector. The duty falls on the individual licence holder, not the company.",
+        "blind": true
+      },
+      "notes": "Art. 34 § 7 and the § 2 data (3° repealed) correctly stated; start of the twenty-day period correctly left as unstated."
+    },
+    {
+      "propositionId": "lk-3d2c5162-86eb-450c-995f-258212ce65ef",
+      "inputSha256": "2438d989effb3f2cfafa55259d30d01da854f990c29195ef499c72ea766d7547",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0d77b090b8c33697bdc9024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac04420af2993712dc95de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f519b86564715c10bccb4358",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Safety-signs rules of the Codex on well-being at work referred to by item 3 d"
+      ],
+      "attestation": {
+        "propositionSha256": "2438d989effb3f2cfafa55259d30d01da854f990c29195ef499c72ea766d7547",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as contractor on a temporary or mobile construction site within art. 2 of the royal decree of 25 January 2001 applies annex III under art. 50.",
+        "blind": true
+      },
+      "notes": "Annex III part A item 3 a to f matches the archived text. Part B section I item 2 (emergency-exit doors open outwards, for workplaces in premises on site) is a separate item, not required here."
+    },
+    {
+      "propositionId": "lk-3eabb200-f6ba-477f-b7b7-c04d806b00a8",
+      "inputSha256": "94ed81688471247a0e8da9ef955ee92cfc5083ab7a9a5ac9f08e129f299c6cfb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The record joins the P1 holder's use restriction (art. 21 § 1, first paragraph) with the P2/P3 holder's duty to draw up the dated, signed declaration (second paragraph, inserted separately in 2019) and the ten-holder cap. The actor field states clearly who does what and the elements form one authority relationship, so the join is not misleading, but the record does not explain why it is not split.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Add a limitation explaining the justified non-split (one authority relationship of art. 21; the declaration duty lies with the P2 or P3 holder), or split the declaration duty into its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2385c5aab363991831f34174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86d12103bc62f336a7f13c58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-138507b0152a03c63b2b6479",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex 2 of the royal decree (model declaration)"],
+      "attestation": {
+        "propositionSha256": "94ed81688471247a0e8da9ef955ee92cfc5083ab7a9a5ac9f08e129f299c6cfb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service company whose workers apply plant protection products (for example weed control on paving or verges) falls under the federal royal decree of 19 March 2013, which applies in every sector.",
+        "blind": true
+      },
+      "notes": "Art. 21 §§ 1 to 3 correctly stated; § 2 correctly limited to agriculture and horticulture (art. 2, 23°)."
+    },
+    {
+      "propositionId": "lk-431c47ac-671b-4d0b-ae3c-94c8781f690e",
+      "inputSha256": "62cd7f3e12918fa22e0e3eeca68f6df2901851d22e8403ada14d42f4f70e13ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The title and timing state flatly that a withdrawal takes effect on the sixtieth calendar day after the registered letter. Art. 40 § 2 in the same cited passage qualifies this: under 2°, the delegated official may annul the withdrawal decision if the reason for it has meanwhile disappeared, and under 3°, on a reasoned request of the person concerned, may extend that period at most until the end of the objection procedure of 4° and 5°. Omitting both makes the effective date look fixed and unconditional.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add to the title and timing: 'unless the delegated official annuls the withdrawal because its reason has disappeared (§ 2, 2°) or, on the holder's reasoned request, extends the sixty-day period at most until the end of the objection procedure (§ 2, 3°)'; also state that the final decision on the objection is the minister's, notified by registered letter (§ 2, 5°), and that the objection lies only against a withdrawal, not a warning.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 40 § 1 gives the power to 'de minister of de hiertoe gemachtigde ambtenaar', but art. 39 § 2 (proof invalid, art. 34 § 7 not complied with) gives it only to 'de door de minister gemachtigde ambtenaar'. The title attributes both grounds to 'the minister or delegated official'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "State that the art. 39 § 2 grounds are decided by the delegated official.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54236a3c751d516e19213135",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c07ca3dc599de29dace65f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 February 1994, royal decree of 14 January 1992 on fumigation, royal decree of 13 March 2011 on sprayer inspection, Regulation (EC) No 1107/2009 art. 55 (other grounds in art. 40 § 1)"
+      ],
+      "attestation": {
+        "propositionSha256": "62cd7f3e12918fa22e0e3eeca68f6df2901851d22e8403ada14d42f4f70e13ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service company whose workers apply plant protection products (for example weed control on paving or verges) falls under the federal royal decree of 19 March 2013, which applies in every sector. The power belongs to the federal authority; the record matters to the company only as information about a worker's licence status.",
+        "blind": true
+      },
+      "notes": "Grounds, objection period, committee timing and immediate suspension are correct; the omitted annulment and extension of the sixty-day effect make the effective-date claim incomplete."
+    },
+    {
+      "propositionId": "lk-4be84188-b0f6-4d44-9349-21caf578763f",
+      "inputSha256": "6f1cb70c603c554eae60e744cc1f1a856fe7f85d0b30a864b4a64323d68f5110",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ff4f1b7f73bf156b0f06d4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01737e112189c2e7b7b6987f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e73c67c514c20a207c977999",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f36198d10ba0f85ba77244a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d9509a3f0de662320da1776",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea5fbe14f95ed6f482ec263",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f1cb70c603c554eae60e744cc1f1a856fe7f85d0b30a864b4a64323d68f5110",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service company whose workers apply plant protection products (for example weed control on paving or verges) falls under the federal royal decree of 19 March 2013, which applies in every sector.",
+        "blind": true
+      },
+      "notes": "Arts. 27 to 30/1 correctly stated, including the art. 28 delivery derogation (conditions §§ 1, 1° and 3°, and 2; seventy-two hours checked in the original), art. 29 manager for both stores, art. 30 and art. 30/1. Actor inference (company and manager) is cautious and labelled."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

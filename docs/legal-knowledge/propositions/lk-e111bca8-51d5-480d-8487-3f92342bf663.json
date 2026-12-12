@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+  "kind": "deadline",
+  "title": "Judicial Code arts. 1035 and 1036: an interim claim (kort geding) is heard by the president of the court or the judge replacing the president; the summons period is at least two days, and in urgent cases the president may allow a summons at a set hour, even on holidays and from day to day or hour to hour",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-bfa2eb848fbf54e4845afb8e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Op de dag en het uur bepaald in het reglement van de rechtbank, wordt de vordering in kort geding gebracht op de zitting, gehouden door de voorzitter van de rechtbank of door de rechter die hem vervangt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-bfa2eb848fbf54e4845afb8e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De termijn van dagvaarding bedraagt ten minste twee dagen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-eed58f508e168f256ecbd6a4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In spoedeisende gevallen kan de voorzitter evenwel bij een beschikking verlof geven om ter zitting of te zijnen huize te dagvaarden op het bepaalde uur, zelfs op feestdagen en van dag tot dag of van uur tot uur."
+    },
+    {
+      "id": "e4",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-bfa2eb848fbf54e4845afb8e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Heeft de verweerder geen woon- of verblijfplaats of geen gekozen woonplaats in Belgi�, dan wordt de termijn verlengd overeenkomstig artikel 55."
+    }
+  ],
+  "actor": {
+    "text": "A claimant bringing an interim claim, the defendant summoned, and the president of the court.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Bring the interim claim before the president at the hearing set by the court's rules, with a summons period of at least two days unless the president allows a shorter one in an urgent case.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The shorter summons needs a permission (beschikking) of the president and an urgent case.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Where the defendant has no domicile, residence or elected domicile in Belgium, the period is extended under art. 55.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Minimum summons period: two days.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Source: Judicial Code Part IV, Justel consolidated text (Dutch), copy saved on 5 December 2026 (`judicial-code-part-4-civil-procedure-1967`); the copy's latest amendment annotations take effect on 1 September 2026. Amendments published after the copy was taken were not checked.",
+    "The extension under art. 55 is quoted as extracted; the saved copy's extraction shows a broken character in \"België\". Art. 55 (Judicial Code Part I) is not saved, so the length of the extension is not stated here.",
+    "How the two days are counted (art. 52 et seq., Part I) is not saved; Flie must not compute a hearing or summons date from this proposition (scenario DSP-S10).",
+    "For Flie: context only. It explains why an interim order can arrive within days of a neighbour's complaint, which supports prompt escalation in triage; no date is calculated.",
+    "LR5 improvement 2026-12-10: the art. 55 extension is now quoted (e4) and the limitation on the quotation corrected (reviews run-dsp-opus-58bf-a f1, run-dsp-opus-58bf-b f1).",
+    "Research proposition authored on 10 December 2026 by an Opus session of the DSP workstream, not reviewed and not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/dsp-l02-review-2026-12-10.md#run-dsp-opus-58bf-d",
+      "propositionSha256": "00cab761077737cfa063116b8eacbf0ebb1e5e205d77ef4f7fd8cf25703f4c57",
+      "digestVersion": "2",
+      "sessionId": "run-dsp-opus-58bf-d",
+      "reviewedAt": "2026-12-10T22:24:15Z",
+      "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-d.json"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9",
+    "propositionSha256": "00cab761077737cfa063116b8eacbf0ebb1e5e205d77ef4f7fd8cf25703f4c57",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Title and all claims match arts. 1035-1036; art. 55 extension now quoted (e4). Not covered, not material: art. 1037, second paragraph (since 1 September 2020 a kort geding summons states every claimant's elected domicile in Belgium).",
+    "digestVersion": "2",
+    "sessionId": "run-dsp-opus-58bf-c",
+    "reviewedAt": "2026-12-10T22:24:51Z",
+    "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-c.json"
+  }
+}

@@ -1,0 +1,948 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-43da7203d1646c0e63b430cd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n48-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "023bf403d4b5b2b4af25ab0f056da3e2daa09954",
+  "startedAt": "2026-12-11T04:29:53Z",
+  "completedAt": "2026-12-11T04:36:41Z",
+  "assigned": [
+    "lk-0bf95f62-8143-420e-9109-e76652bd6e80",
+    "lk-29269499-1037-493c-b75c-c7bc59e7001d",
+    "lk-38f2bf6f-693c-4449-8968-15c819e9a432",
+    "lk-45a78abf-ab69-40f4-be77-e9fc063eab9c",
+    "lk-5710f24c-c262-4165-be7d-16643ad09367",
+    "lk-80c4b108-dbd6-41c3-a8a2-0fc74775b58d",
+    "lk-98b0c6b9-5280-4fd7-97dc-b02a1ac01ab1",
+    "lk-c04b75c5-817c-4236-9627-4ad593b13db5",
+    "lk-c19b412f-f125-42ea-ad4e-25c0357fe0fd",
+    "lk-c3dc6a5e-5961-48aa-a30c-6aa198fe2426",
+    "lk-5c310816-4b14-4b71-a387-b8a6f34ce1ab",
+    "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+    "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bf95f62-8143-420e-9109-e76652bd6e80",
+      "inputSha256": "8e0c88562a10b6950f9476d39fe80276e813811d5f7d5454f67a7cef8dfc085b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The follow-up of 2026-12-09 still says the rule is 'probably historical; do not use as the current rule', and the 2026-12-10 update says the follow-up above calls board and lodging chapter 14. Both are stale: the timing entry now establishes, from the archived Gazette text, that arts. 4 and 5 of agreement 123026/CO/124 (in force 1 July 2014, indefinite duration, generally binding by the royal decree of 10 April 2015) carry the same rule as the current text, and the follow-up no longer names chapter 14. The effective date of 1 July 2014 under art. 32 of the Act of 5 December 1968 is confirmed (publication 29 April 2015, so the one-year limit reaches back to 29 April 2014).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e8", "e10", "e11"],
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Delete or rewrite the 'probably historical; do not use as the current rule' sentence and the 'not chapter 14 as the follow-up above says' clause, so the limitations state once that the 2011 text is history from 1 July 2014 and that arts. 4-5 of 123026/CO/124 are the current binding wording."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cebd4326e27a88f31b4785d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc569a3834620489a02da508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24a1683fb97071a42659221f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a424969c50b5880c737b80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 amendments of agreement 123026/CO/124 after 2019, if any (not searched in the archive beyond grep for the registration number)"
+      ],
+      "attestation": {
+        "propositionSha256": "8e0c88562a10b6950f9476d39fe80276e813811d5f7d5454f67a7cef8dfc085b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Arts. 4-5 of 123026/CO/124 (RD 10 April 2015, MB 29 April 2015) confirmed; effective 1 July 2014 under art. 32 confirmed; archive grep finds no later amendment of 123026 besides 155211. Only stale limitation text."
+    },
+    {
+      "propositionId": "lk-29269499-1037-493c-b75c-c7bc59e7001d",
+      "inputSha256": "2bea7c8b3420326c74018620f9825d99d4b0b49bca79e529253f3f630e1dca38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e72824f537129fe39b9fc29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b396287e57d17a4bd18b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b77234063af1953e621857",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "FOD WASO agreement search on the binding status of 200903/CO/124 (cited by the proposition, not archived)",
+        "Constructiv management committee rules for notifying the regime (art. 21 of Constructiv's statutes), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2bea7c8b3420326c74018620f9825d99d4b0b49bca79e529253f3f630e1dca38",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Art. 5 read in both languages; deadlines and posting rule correct; no-decision gap matches Q-3da18fd8 (default unknown). RD of 4 October 2026 (RD 213 days) checked as separate. Not generally binding; art. 26 of the 1968 Act may extend individual clauses to non-member employers (not stated, not wrong).",
+      "registerLinks": ["Q-3da18fd8-1110-4e3f-9ea7-eba0e267d95c"]
+    },
+    {
+      "propositionId": "lk-38f2bf6f-693c-4449-8968-15c819e9a432",
+      "inputSha256": "4def2f58eca6cbc43307abc93560aca13ccbd7857d23d73476b50ae016ef69f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the amounts are historical, 'subject to indexation' and not to be used as current rates. Art. 3 of agreement 123026/CO/124 (generally binding by the royal decree of 10 April 2015, in force from 1 July 2014, indefinite duration; passages p-87eb9dd7bed8e7ac61130178 and p-408aba2b2bdc7d3e78f698aa) states the same amounts (masons EUR 0.035, shell-construction carpenters EUR 0.04 per hour of actual work) and contains no indexation clause, unlike art. 5 for board and lodging. The quantities entry also cites only the 2011 text (e1, e2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7", "e8", "e9"],
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the limitation with: the amounts are those of art. 3 of 123026/CO/124 in force since 1 July 2014, with no indexation clause in that article; later amendment after 2019 not searched. Add a quotation of the 2014 amounts for masons and shell-construction carpenters to the quantities entry."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afe74e8e30f4004fb79b57a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87eb9dd7bed8e7ac61130178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-408aba2b2bdc7d3e78f698aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13894706699c67e8ae12d0c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 amendments of agreement 123026/CO/124 after 2019, if any (not searched in the archive beyond grep for the registration number)"
+      ],
+      "attestation": {
+        "propositionSha256": "4def2f58eca6cbc43307abc93560aca13ccbd7857d23d73476b50ae016ef69f1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Art. 3 of 123026/CO/124 confirmed: same trades and amounts, list condition, 15 April/15 October payment, shell-construction tool supply."
+    },
+    {
+      "propositionId": "lk-45a78abf-ab69-40f4-be77-e9fc063eab9c",
+      "inputSha256": "98f2e94dc2bc41d706770722f03d32c3b832e20d9bbd4451d6ec81f626b06176",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The Dutch text of art. 7 of 123026/CO/124 (and art. 34 of the 2011 agreement) says the worker repays if he 'binnen de 5 jaar de onderneming verlaat of ontslagen wordt om dringende redenen'; the French text of art. 7 says 'quitte volontairement l'entreprise ou est licencié pour motif grave'. The exception text follows the Dutch ('leaves'), the timing text follows the French ('leaves voluntarily'). The two authentic language versions differ on whether an ordinary dismissal by the employer within 5 years triggers repayment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "rootCause": "TRANSLATION",
+          "proposedCorrection": "Make the exception and timing consistent and record both language versions: the French text limits repayment to voluntary departure or dismissal for serious cause; the Dutch says 'verlaat'. Flie should not compute a repayment on an ordinary dismissal without the company's own decision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3874b65e820b4486bed8247a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 amendments of agreement 123026/CO/124 after 2019, if any (not searched in the archive beyond grep for the registration number)"
+      ],
+      "attestation": {
+        "propositionSha256": "98f2e94dc2bc41d706770722f03d32c3b832e20d9bbd4451d6ec81f626b06176",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Art. 7 of 123026/CO/124 confirmed; only NL/FR wording divergence on 'voluntarily'."
+    },
+    {
+      "propositionId": "lk-5710f24c-c262-4165-be7d-16643ad09367",
+      "inputSha256": "1332b64562af93c276109e8fcf767dcae15c2f74d79ae4ff9da4c8c82878fdf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "The fourth exception (compensatory rest under art. 8) is not a derogation from the ban of art. 7 but a consequence of work under one of the three derogations. Listed as an exception it can be read as a fourth ground allowing work on a rest day.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "rootCause": "OTHER",
+          "proposedCorrection": "Move the art. 8 compensatory-rest sentence from exceptions to limitations (or a relationship to the art. 8 proposition), keeping exactly the three derogations 1° to 3° as exceptions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbaf41ad8bc31479443fefae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a94bf975356e4547e441caec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "FOD WASO agreement search on the binding status of 200903/CO/124 (cited by the proposition, not archived)",
+        "Royal decrees under art. 13 of the Labour Act of 16 March 1971 (not relied on)"
+      ],
+      "attestation": {
+        "propositionSha256": "1332b64562af93c276109e8fcf767dcae15c2f74d79ae4ff9da4c8c82878fdf0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Art. 7 and the three derogations confirmed; Labour Act art. 12 confirmed in archive; art. 19 validity confirmed."
+    },
+    {
+      "propositionId": "lk-80c4b108-dbd6-41c3-a8a2-0fc74775b58d",
+      "inputSha256": "6b5c8a147d3889c341cea23863bdea43b4f3b510ae215d337d771debab1dec7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-484d43d3114f13e8a1ad6189",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-153ebf54326a9a1a58166e7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "FOD WASO agreement search on the binding status of 200903/CO/124 (cited by the proposition, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6b5c8a147d3889c341cea23863bdea43b4f3b510ae215d337d771debab1dec7a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Art. 6 dates and weekdays verified; RD 4 October 2026 days (4-7 January, 26 May, 30 October 2028) confirmed as separate."
+    },
+    {
+      "propositionId": "lk-98b0c6b9-5280-4fd7-97dc-b02a1ac01ab1",
+      "inputSha256": "ad73b287d87efc5ce25d26773913f7f69dc47325fa8e036453c0231db11c17df",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The proposition states as a current binding obligation that earlier fixed-term or replacement seniority counts for the notice period, and the binding-force timing says it binds all PC 124 employers from 1 November 2007 without an end. Since 1 January 2014 art. 37/3 of the Employment Contracts Act of 3 July 1978 (inserted by art. 4 of the Act of 26 December 2013, archived: employment-contracts-act-1978 passage p-1f301fb5cb41c4ecdc16a91e; unified-status-act-2013-12-26 passage p-e6b33f8f336cd7bb5baa80f7) provides that no collective agreement concluded in a joint committee may deviate from the notice periods of art. 37/2, and art. 37/4 (passage p-48db36317e5d7756c02bcdec) defines seniority for notice as uninterrupted service with the same undertaking (plus at most one year of prior agency work). A sectoral clause that adds earlier, possibly non-continuous fixed-term periods to the seniority used for notice may be such a deviation; the proposition does not mention art. 37/3 at all and lists the relation to art. 37/4 only as 'not analysed'. Statute outranks a generally binding agreement, so the notice-period limb cannot be presented as a validated current obligation. The wage-scale limb and the probation limb (already bounded by art. 71 of the 2013 Act) are not affected by this finding.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e22", "e24", "e25"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Add art. 37/3 and art. 37/4 of the Employment Contracts Act as evidence; state that for notice given from 1 January 2014 the effect of art. 2 of 85650/CO/124 on the notice period is unknown (statute: uninterrupted service; agreement: earlier fixed-term/replacement contracts with the same employer), record the question in the open-question register with both readings, default to the statutory seniority of art. 37/4 and let the company's administrator record its own value; keep the wage-scale limb as binding. Consider splitting the seniority rule and the probation rule into separate propositions."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the probation rule ('no new probationary period') as a current rule, while the timing entry correctly records that from 1 January 2014 probation clauses no longer exist except for contracts that began earlier (art. 71 of the Act of 26 December 2013). Two independently amendable rules (seniority and probation) with different currency are combined.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e12"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Split the probation rule into its own proposition marked historical for contracts begun from 1 January 2014, or say so in the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b42c5c5e1624312c1f06590e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96fb8e07d1421538dc84a3f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a870c1b45e7d3a0799c769cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2185028e0bced4241a3cb164",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd45ff9525870db90fe97418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed895d3aa7c10f178f560e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93f3b199ebb686bcf71e5522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0d8cfbdc1b366bdf15f091f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd9f5cb22e259ab03adecdc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd745d2b4413e5fd7d7829b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e175a955f8d08087c488039",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed05876ecd27c77b29ae978",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23a7bc427457fe23d6738c9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db978f72ddc1ffc78d53e1f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3ae467862c992d21a3236fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7887b7561a443442f336a316",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Wording of art. 48 of the Employment Contracts Act before its repeal on 1 January 2014 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ad73b287d87efc5ce25d26773913f7f69dc47325fa8e036453c0231db11c17df",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Agreement 85650 and RD 18 May 2008 confirmed; art. 32 effect from 1 November 2007 confirmed. Notice-period limb conflicts with arts. 37/3 and 37/4 ECA from 2014 (open MAJOR)."
+    },
+    {
+      "propositionId": "lk-c04b75c5-817c-4236-9627-4ad593b13db5",
+      "inputSha256": "935e2f729f383d5a4e9d396f16d6fa28b95c60603051aa3f0b4c54b5d924a59d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/6",
+          "explanation": "The last limitation says that, without a royal decree making agreement 199091/CO/124 generally binding, the EUR 6.00 and 3.25 meal allowances 'bind only employers bound through a signatory organisation; for other employers the generally binding amounts remain EUR 5.5 and 2.75'. That omits art. 26 of the Act of 5 December 1968 (archived, collective-agreements-act-1968 passage p-a697d61c3b1144682431b98f): the clauses of a joint-committee agreement on individual relations between employer and worker also bind all other employers and workers within the committee's jurisdiction and the agreement's scope, unless the individual employment contract contains a contrary written clause, from fifteen days after the Gazette notice of art. 25. The meal allowance is such an individual-relations clause, and the Gazette notice of 23 April 2026 (archived cao-deposit-notice-2026-04-23, passage p-6d2c84fc3e7501fffe8a074b) lists 199091/CO/124 (ready-mixed concrete undertakings, in force 1 April 2026). For a non-member employer the new amounts therefore apply from 8 May 2026 unless the written individual contract says otherwise; the binding status changes who can be bound and how it is enforced, not simply 'members only'. The 10%/25% supplements, the 2006 wording and the art. 32 analysis (binding from 3 July 2007 at the earliest) were checked and are correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e16", "e17", "e21"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Rewrite the limitation: 199091 is not generally binding (no royal decree archived); under art. 19 it binds signatory organisations' member employers from 1 April 2026, and under art. 26 its individual-relations clauses (the art. 11 meal allowance) also bind other PC 124 ready-mixed concrete employers from fifteen days after the Gazette notice of 23 April 2026 unless the written individual contract contains a contrary clause; cite art. 26 and the deposit notice as evidence and drop 'bind only employers bound through a signatory organisation'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32a0d5a30f5087becd450d16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5888d9675434a7b370962362",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa9b2c03d4f202f9baf36b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc921eff98d1273d6002fc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b47f5b037d39ffd79706ea4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74bd948084b565bc505d5fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acd2d8cfc34886f554f16d85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd76cd7cb0360c900aedb733",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8b019ec8bb31274bada1a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa493a0d36f8041619027106",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7992372b030b85a5940e165f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e4aa98d8a98db856e7a15cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6ec5df21883f33f8b677d52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1704ad5484a9f18c80b6c444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a93bbef6228a10cf6903ad8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6780e0cfdd15b51e9c38671c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b770df28f2cecafbb0ed788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86bbe7b0ce133f95547b41a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "935e2f729f383d5a4e9d396f16d6fa28b95c60603051aa3f0b4c54b5d924a59d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 employers of blue-collar workers in undertakings producing or supplying ready-mixed concrete, a construction-sector activity within PC 124.",
+        "blind": true
+      },
+      "notes": "Arts. 10-11 of 80435 and 199091 amounts confirmed; art. 32 analysis (from 3 July 2007) confirmed. Binding-scope limitation omits art. 26 of the 1968 Act (open MAJOR)."
+    },
+    {
+      "propositionId": "lk-c19b412f-f125-42ea-ad4e-25c0357fe0fd",
+      "inputSha256": "a63fb11bef488fbd14302b1bc430be4c9e2c817e90186390486d320b854a79dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-78edadedb095c624f30e634f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25252bcb01422057352db9cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "FOD WASO agreement search on the binding status of 200903/CO/124 (cited by the proposition, not archived)",
+        "Constructiv management committee rules for notifying the regime (art. 21 of Constructiv's statutes), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a63fb11bef488fbd14302b1bc430be4c9e2c817e90186390486d320b854a79dd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Art. 4 read in both languages; deadlines (1 December decision, 15 December posting) and fallback to art. 3 correct."
+    },
+    {
+      "propositionId": "lk-c3dc6a5e-5961-48aa-a30c-6aa198fe2426",
+      "inputSha256": "dcd55a2ce72486cbce42c3262a075019690db65d2f81d993288cfff06be46e2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3083ccfa31ebbd64494e812b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-153ebf54326a9a1a58166e7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-050ea9750804db43f089030d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-765ef5c26c137eee7503429b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16b28aaf460b2aeeee17c393",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef14e3b6199bdd0c02ca804d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72824f537129fe39b9fc29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df0c2846f757a89324db3862",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "FOD WASO agreement search on the binding status of 200903/CO/124 (cited by the proposition, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dcd55a2ce72486cbce42c3262a075019690db65d2f81d993288cfff06be46e2e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Arts. 1-3 and 19 confirmed; regime A/B dates and weekdays verified; RD 213 days separate (RD 4 October 2026)."
+    },
+    {
+      "propositionId": "lk-5c310816-4b14-4b71-a387-b8a6f34ce1ab",
+      "inputSha256": "0970d3ab08e429e3321f346e14872c7ba4e75807bd42d667cb4981f9f705fb89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa28c3572e19e38f7dad0588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81adee40570179287ab541c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1240f4a203a0decb3b246ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e94e3231a2fd2049aec1685c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0887930aeafcb8e61b6de9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0970d3ab08e429e3321f346e14872c7ba4e75807bd42d667cb4981f9f705fb89",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Art. 1 scope and student exclusion, 2019 foreign-employer replacement and flexi-job exception checked; both readings shown per Q-e694eb3e row 9 with default unknown.",
+      "registerLinks": ["Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"]
+    },
+    {
+      "propositionId": "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+      "inputSha256": "53222784817bb814d2054765b3ea63cbb1b510b2cb9473b75dbfab0df58a6d07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b42c5c5e1624312c1f06590e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477c493de4364d36d50e2b60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96fb8e07d1421538dc84a3f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f121f79560c13055d43ef34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3ae467862c992d21a3236fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "53222784817bb814d2054765b3ea63cbb1b510b2cb9473b75dbfab0df58a6d07",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Art. 14 of 123570 in the RD of 10 April 2015 annex confirmed; 1.10 x 22.561 = 24.817 arithmetic verified; guidance conflict recorded as documentation only in Q-e694eb3e row 65.",
+      "registerLinks": ["Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"]
+    },
+    {
+      "propositionId": "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+      "inputSha256": "c3f480616141bab3718152033064b5d2354fe6a49de9c478d09553a4251ed00d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty, so the proposition gives no validity period for the 2011 wording it quotes. Its limitations correctly say that FOD WASO's posting sheet (guidance) attributes the special-work supplements to a PC 124 agreement of 12 June 2014 (123049/CO/124) in force from 1 July 2014, which is not archived, so whether the 2011 chapter 10 wording is the version in force is unknown. The two archived 12 June 2014 agreements read here (123026 and 123570) replace chapters III, IV, IX, XI, XIV, XVI and XVII only, so they do not settle chapter X.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e16"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "PC 124 collective agreement of 12 June 2014 (123049/CO/124) and its binding royal decree of 10 April 2015",
+          "proposedCorrection": "Add a timing entry: art. 22-24 of the 2011 agreement in force from 1 January 2011 (generally binding); from 1 July 2014 the wording in force depends on agreement 123049/CO/124, not archived, so currency is unknown. Add 123049 and its binding decree to docs/texts-to-download.md."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbdbf67a4dc461a13f79b000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7c493c57440a8a6299238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e52c3f4d3317dfed09b0e9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf37263c5a070647126622bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-857149795cfe569f168147c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4296cc60e5c5d07cb8d749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc77b9ad1279c86dde911ccf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-260fefe7b37975f05dfcb867",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 collective agreement of 12 June 2014 (123049/CO/124) on wage supplements for special works and its binding royal decree of 10 April 2015 (not archived; currency of the 2011 wording depends on it)"
+      ],
+      "attestation": {
+        "propositionSha256": "c3f480616141bab3718152033064b5d2354fe6a49de9c478d09553a4251ed00d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint committee 124 (construction) sectoral rule binding on Belgian construction employers and their blue-collar workers within the agreement's stated scope.",
+        "blind": true
+      },
+      "notes": "Art. 22-24 rows and percentages checked against the 2011 text; currency after 1 July 2014 unknown pending agreement 123049 (bounded in limitations)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6235 propositions; 87 version-status warnings, none for the assigned propositions; no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6235 records, 153 edges: 0 errors, 2 warnings (unrelated propositions), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

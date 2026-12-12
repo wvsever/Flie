@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cd9630a823af206683f1cb07",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-fin3-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d8e9daef78ba8b7515bba51836885a72acfa622a",
+  "startedAt": "2026-12-11T22:47:22Z",
+  "completedAt": "2026-12-11T22:48:16Z",
+  "assigned": ["lk-31d35d32-4684-4c76-8581-3f4028fef066"],
+  "items": [
+    {
+      "propositionId": "lk-31d35d32-4684-4c76-8581-3f4028fef066",
+      "inputSha256": "c93eea62104f58fcae61a4ea25375fff5bbb03747debe762af70e9d8d5dfffc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9728f7c33e98572df6beb095",
+          "outcome": "CONTEXT_ONLY"
+        },
+        { "passageId": "p-13520a31e0b7068cdf33235a", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {
+        "lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580": "673b92efcc6de93ddb9fb0a597ae03745e1e52301ce29551716919eac88d46ae"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c93eea62104f58fcae61a4ea25375fff5bbb03747debe762af70e9d8d5dfffc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as contractor on a public works contract within the decree's scope (art. 5, 6) is the opdrachtnemer entitled under art. 66, para. 2.",
+        "blind": true
+      },
+      "notes": "Corrections verified against the archived operative text: 'door toedoen van' requires causation, not fault; art. 4 makes the thirty days calendar days. Checked art. 5, 6 (scope, art. 6 para. 5 opt-in), art. 9 para. 1 (art. 66 is not among the non-derogable articles, so contract documents may derogate, as the limitation says), art. 38/12 (separate compensation for suspensions, not an exception) and art. 162 (no derogation from art. 4). Report to the King confirms the reading. No new error introduced; atomic."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.5,
+      "detail": "run once by the orchestrator at d8e9daef78ba8b7515bba51836885a72acfa622a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at d8e9daef78ba8b7515bba51836885a72acfa622a for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 13 }
+}

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.1.0",
   "id": "lk-c9a2fb41-58d6-4533-a16e-029ac03d549a",
-  "kind": "obligation",
-  "title": "Besluit Vlaamse Codex Wonen art. 5.191 § 1 (version from 1 January 2026): the renovation allowance is calculated on invoices in the name of the applicant, the adult(s) living with the applicant or the housing company, dated no more than two years before and not after the application date, for works carried out by a contractor issuing invoices under Royal Decree no. 1 of 29 December 1992 (VAT) or by a recognised local service-economy service, with enough information on the exact nature and extent of the works; for category 6° only, invoices for materials the applicant placed personally also count",
+  "kind": "financial",
+  "title": "Besluit Vlaamse Codex Wonen art. 5.191 § 1 (version from 1 January 2026), eligibility rule for the renovation allowance, not a contractor duty: the allowance is calculated on invoices in the name of the applicant, the adult(s) living with the applicant or the housing company, dated no more than two years before and not after the application date, for works carried out by a contractor issuing invoices under Royal Decree no. 1 of 29 December 1992 (VAT) or by a recognised local service-economy service, with enough information on the exact nature and extent of the works; for category 6° only, invoices for materials the applicant placed personally also count; § 5 derogates for works on the common parts of an apartment building",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -38,14 +38,34 @@
       "versionStart": "2026-01-01",
       "versionEnd": "",
       "quote": "2° de aankoop van materialen of uitrustingsgoederen die de aanvrager zelf heeft verwerkt of geplaatst voor werkzaamheden uit te voeren in de categorieën, vermeld in artikel 5.189, § 2, eerste lid, 6° ;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Als de tegemoetkoming die overeenkomstig dit hoofdstuk wordt verleend betrekking heeft op werkzaamheden, vermeld in artikel 5.189, §2, eerste lid, 1° tot en met 6°, die worden uitgevoerd aan de gemeenschappelijke delen in een appartementsgebouw, dient eerst de vereniging van mede-eigenaars de aanvraag in bij het unieke loket."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-73cea6099c65273d8e6d19a3",
+      "versionId": "1536102",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "In afwijking van paragraaf 1, zal de tegemoetkoming die wordt toegekend aan de aanvrager, voor de werkzaamheden, vermeld in het eerste lid, die worden uitgevoerd aan de gemeenschappelijke delen, berekend worden op basis van de in aanmerking genomen facturen, gevoegd bij de aanvraag, vermeld in het eerste lid."
     }
   ],
   "actor": {
-    "text": "Contractor issuing the invoices (and the applicant who submits them).",
-    "evidenceIds": ["e2"]
+    "text": "The applicant for the renovation allowance (or the adult(s) living with the applicant, or the housing company), in whose name the invoices counted for the allowance must be; the text sets no duty on the contractor.",
+    "evidenceIds": ["e1"]
   },
   "action": {
-    "text": "Invoices must be in the applicant's (or co-resident adult's or housing company's) name, be VAT invoices under Royal Decree no. 1 from a contractor, and describe the exact nature and extent of the works.",
+    "text": "Only invoices submitted in the applicant's (or co-resident adult's or housing company's) name, for works carried out by a contractor who issues invoices for them under Royal Decree no. 1 of 29 December 1992 (or by a recognised local service-economy service), and containing enough information on the exact nature and extent of the works, are the basis on which the amount of the allowance is calculated. An invoice that does not meet these requirements is not counted; the text does not make this a breach by the contractor.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [],
@@ -57,6 +77,10 @@
     {
       "text": "Works by a service recognised for the local service economy also count.",
       "evidenceIds": ["e2"]
+    },
+    {
+      "text": "§ 5: for works in categories 1° to 6° of art. 5.189, § 2, first paragraph, on the common parts of an apartment building, the association of co-owners (or, where none exists, one individual investor with the written agreement of all owners) applies first and attaches the invoices; by derogation from § 1, the individual applicant's allowance for those works is calculated on the counted invoices attached to that application, proportionally to the dwelling's share in the common parts.",
+      "evidenceIds": ["e4", "e5"]
     }
   ],
   "timing": [
@@ -69,7 +93,8 @@
   "limitations": [
     "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); art. 5.191 is shown in its version from 1 January 2026 (version ID 1536102). Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
     "Royal Decree no. 1 (VAT invoicing) and the ministerial technical decree on what the invoice and the contractor's attestation must state were not read here (see REG-4a1509f9 progress notes).",
-    "This is the clearest contractor-facing rule of the chapter: a quote and invoice template could carry the customer's name, the address of the premium dwelling and a description of nature and extent per category. Flie must not tell a customer that an invoice qualifies or compute the allowance.",
+    "Practical consequence, not a legal duty: a contractor's invoice content determines whether its customer's invoice is counted. A quote and invoice template could carry the customer's name, the address of the premium dwelling and a description of nature and extent per category. Flie must not tell a customer that an invoice qualifies or compute the allowance.",
+    "LR5 improvement 2026-12-11: reframed from a contractor obligation to an eligibility and calculation rule for the allowance (kind financial; actor the applicant, co-resident adult or housing company per § 1); added the § 5 derogation for common parts of apartment buildings (e4, e5, passage p-73cea6099c65273d8e6d19a3); the two-year window and other details of § 5 are summarised, not modelled.",
     "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
   ],
   "secondOpinions": [

@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-a3c9531a-f6f1-4f5f-9f23-dcccc3b9f362",
   "kind": "obligation",
-  "title": "Royal decree no. 1 art. 15 §§ 1, 2 and 4 (text from 10 January 2026): registers are identified by the taxable person's name and VAT number; entries rely on dated supporting documents; paper entries are made without delay, in date order, without gaps, and corrections leave the original legible; daily receipts are recorded per day, with a separate entry for goods above EUR 500 per unit including VAT",
+  "title": "Royal decree no. 1 art. 15 §§ 1, 2 and 4 (text from 10 January 2026): registers are identified by the taxable person's name and VAT number; entries rely on dated supporting documents; paper entries are made without delay, in date order, without gaps, and corrections leave the original legible; daily receipts are recorded per day, with a separate entry for goods above EUR 500 per unit including VAT unless the supporting documents state the nature of the goods sold (then a global daily entry suffices), and per rate where rates differ",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
   "evidence": [
@@ -75,6 +75,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "recettes provenant de la livraison des biens dont le prix par unité commerciale usuelle, excède 500 EUR , y"
+    },
+    {
+      "id": "e8",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-722da58b90fc79a8fcf8dd74",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "L'inscription distincte visée à l'alinéa 2 peut être remplacée par une inscription globale journalière lorsque les"
+    },
+    {
+      "id": "e9",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-722da58b90fc79a8fcf8dd74",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "documents justificatifs qui doivent être établis, portent, outre la recette, l'indication précise de la nature des"
+    },
+    {
+      "id": "e10",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-722da58b90fc79a8fcf8dd74",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Lorsque les recettes sont soumises à des taux différents, elles sont inscrites par taux. Dans les cas qu'ils"
+    },
+    {
+      "id": "e11",
+      "sourceId": "vat-royal-decrees-fisconet-collection-2026-02",
+      "sourceSha256": "823f6b958ee8af8037cf33e870e8f5aa94c6afc9b0b02721ae85718b6d433472",
+      "passageId": "p-722da58b90fc79a8fcf8dd74",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "déterminent et aux conditions qu'ils fixent, le Ministre des Finances peuvent cependant déroger à cette"
     }
   ],
   "actor": {
@@ -89,9 +129,18 @@
     {
       "text": "Daily receipts are recorded per day per establishment; a separate entry with the nature of goods for goods above EUR 500 per unit including VAT.",
       "evidenceIds": ["e6", "e7"]
+    },
+    {
+      "text": "Receipts subject to different rates are recorded per rate; the Minister of Finance may, in cases and on conditions the Minister sets, allow recording without distinction by rate with formulas to split them (art. 15 § 4, fourth paragraph).",
+      "evidenceIds": ["e10", "e11"]
     }
   ],
-  "exceptions": [],
+  "exceptions": [
+    {
+      "text": "The separate entry for goods above EUR 500 may be replaced by a global daily entry when the supporting documents that must be drawn up state, besides the receipt, the precise nature of the goods sold (art. 15 § 4, third paragraph).",
+      "evidenceIds": ["e8", "e9"]
+    }
+  ],
   "timing": [
     {
       "text": "Text from 10 January 2026 according to the publisher.",
@@ -109,6 +158,7 @@
     "Source: unofficial FisconetPlus coordination of the VAT royal decrees in French (updated to the royal decree of 14 February 2026), copy hosted by a chamber of commerce; registered as a SECONDARY source extracted with gaps, not the authentic text. Version notes are the publisher's; force on 9 December 2026 was not verified against the Belgian Official Gazette.",
     "The EUR 500 threshold agrees with the guidance proposition lk-687789ed-2829-454a-8fe8-2083193b1790 (circular, not law).",
     "For Flie: the principle that corrections leave the original legible matches Flie's append-only corrections; Flie does not keep the VAT registers.",
+    "LR5 improvement 2026-12-11: added the global-daily-entry alternative and the per-rate rule of art. 15 § 4 (review lp-d182aebca78816e92df516d1).",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -119,14 +169,5 @@
       "report": "docs/legal-knowledge/research-results/p1-066-070-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "f4e845b959b508c1e920459288e7577b886d8048dccf310e2a4142be5c782f07",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 15 of royal decree no. 1 (text from 10 January 2026) was read in full in the unofficial French FisconetPlus collection (a secondary source) and matches. It applies to the VAT registers a company running Flie keeps in its accounts."
-  }
+  "review": null
 }

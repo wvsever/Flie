@@ -23,10 +23,12 @@ REG = {
     "REG-4e0f2326-13fa-43e4-9c47-686b9783b0a4": "P1",
     "REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d": "P1",
     "REG-96ac678f-1845-4ae9-9916-89baa3ad985f": "P1",
+    "REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9": "P1",  # Construction disputes: interim measures, penalty payments, expertise
     # P2: environment, permits, soil, waste, energy, subsidies and site-level regional rules
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362": "P2",
     "REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c": "P2",
     "REG-1cc2f949-a294-424f-92f2-1da01744e317": "P2",
+    "REG-13bb05c1-4dc9-4261-abea-04c747b06c05": "P2",  # Flanders soil investigation and remediation duties
     "REG-a72cab9c-7b96-411c-93f5-a0770ae45bca": "P2",
     "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a": "P2",
     "REG-156e4988-c82a-4661-955d-4c6d0841d0a4": "P2",

@@ -1,0 +1,374 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-631e4c24ed6f991bdbfd6d2d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r78-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b0a25492d24323df31ad2cf603d6a370c4d71bb0",
+  "startedAt": "2026-12-11T07:29:33Z",
+  "completedAt": "2026-12-11T07:33:08Z",
+  "assigned": [
+    "lk-55446441-3bc1-49aa-aea7-039f6601394a",
+    "lk-65cd6283-555b-46cd-b677-de17c898981d",
+    "lk-c4ab9a63-bd18-429e-872e-edd801514b85",
+    "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-55446441-3bc1-49aa-aea7-039f6601394a",
+      "inputSha256": "5f293cc0a1a726bb1cc18db774f7dc1f8af54a3d89b8a4887d94e9959f94af3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition introduces the derogations from professional secrecy ('In afwijking van deze verplichting') but lists only art. 32quinquiesdecies, second paragraph, 2° a) to c). The same paragraph also lets the adviser and confidential person share information in an informal intervention (1°), give proposals to the requester and the other person directly concerned and to the internal service (2° d) and e)), give the listed information in violence/harassment cases (3° a) to f)), keep the file available to the inspection and, with written consent, the public prosecutor (4°, 5°), and exchange information with the occupational physician and with each other (6°, 7°). Read alone the record can suggest a closed list.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e12", "e13", "e14"],
+          "proposedCorrection": "Say in the condition (or a limitation) that 2° a) to c) are selected derogations and that 1°, 2° d)-e), 3° and 4° to 7° of art. 32quinquiesdecies, second paragraph, contain further ones not stated here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 32septiesdecies makes each listed document subject to reservations: notes of informal interviews subject to art. 32quinquiesdecies, second paragraph, 1°; the request subject to art. 32quaterdecies, first paragraph (the requester receives a copy of his request) and art. 32quinquiesdecies, second paragraph, 3° b); statements subject to art. 32quaterdecies, second paragraph (the accused and witnesses receive a copy of their statements). The exception mentions a reservation only for the adviser's opinion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add that the exclusion of access to items 1° to 3° is itself subject to arts. 32quaterdecies and 32quinquiesdecies, second paragraph, 1° and 3° b), citing passage p-31b294cd6c055ab967ad5b9a and p-1e77ab4128f3d83f938c894a.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0373747d51a8a9d409566d1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805e51fe8380e290232af35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31b294cd6c055ab967ad5b9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e77ab4128f3d83f938c894a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a53f6a25e9b7ba56709db55a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17e023384f688c0bcde3f409",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2af3c7ea6c46fcd72dd5ed20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724887f8365fba921e77e149",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b99d6ba2c4c445b99f74fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8415742218e520eda236434b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e45a3f582a2fc1f704de13e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "GDPR (Regulation 2016/679) arts. 15 and 23 and the Belgian Privacy Act 2018 provisions restricting access rights: interplay with art. 32septiesdecies not checked (the record already states this as a limitation)",
+        "Criminal Code (Strafwetboek) of 29 February 2024, art. 352 and its entry into force: not read; the in-force date of art. 3 of the Act of 16 March 2026 rests on the Justel annotation (01-09-2026) and art. 64 of that Act"
+      ],
+      "attestation": {
+        "propositionSha256": "5f293cc0a1a726bb1cc18db774f7dc1f8af54a3d89b8a4887d94e9959f94af3f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Welfare Act of 4 August 1996 applies to all employers and workers (art. 2, § 1), so a Belgian construction employer's psychosocial procedure, its prevention adviser and confidential persons fall under arts. 32quinquiesdecies to 32septiesdecies.",
+        "blind": true
+      },
+      "notes": "Claims entailed by the archived Dutch consolidation (text to 1 June 2026, already showing the art. 352 wording of the Act of 16 March 2026, art. 3, which art. 64 of that Act brings into force with the new Criminal Code; Justel gives 1 September 2026). Repeal of the Act of 8 December 1992 by art. 280 Privacy Act 2018 (in force on publication, art. 281) confirmed. Two MINOR coverage points on unlisted secrecy derogations and access-exclusion reservations; no CRITICAL or MAJOR finding. Not checked against the Official Gazette after the archive date."
+    },
+    {
+      "propositionId": "lk-65cd6283-555b-46cd-b677-de17c898981d",
+      "inputSha256": "ae1c2c7b9b43c447044af09cf7c4205ea2392e970655f8d068cc9e2ad9ee1e2c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Art. 47, § 2, second paragraph, last sentence (delay fines and penalties applied during performance of a contract for account fall on the new contractor) and art. 47, § 4 (defaulting provider bears the extra price; a lower price benefits the authority) sit next to the art. 155 claims; § 4 is already named as not stated in the limitations, the § 2 sentence is not. Not wrong as stated; noted for completeness.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e15"],
+          "proposedCorrection": "Optionally add to the limitation that art. 47, § 2, second paragraph places the delay fines and penalties of the contract for account on the new contractor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b2495e4770a37a2bfa81cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1d37975438d494a64903b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5344b71735999c5cb7bc0646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-250313752ad50898308f827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-daf62e77-e8ca-40f6-b2dc-aba694ace59f": "86ec13d283947999bba14658b6bed3c161ce3600f9bc2c3a4ebba22f62789a0c",
+        "lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb": "c7d840ad1d1dcf92beb26cb92a27486efb62a881a48eee3d57760bdc872abd55"
+      },
+      "unreadSources": [
+        "Royal decree of 14 January 2013: amendments published after the Justel text update of 16 September 2024 (not archived)",
+        "Contract documents of any specific tender (art. 9 derogations)"
+      ],
+      "attestation": {
+        "propositionSha256": "ae1c2c7b9b43c447044af09cf7c4205ea2392e970655f8d068cc9e2ad9ee1e2c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that holds a public service contract (for example maintenance services) within arts. 5 and 6 of the royal decree of 14 January 2013 (estimated amount of EUR 30,000 or more, not excluded) is the service provider these articles bind.",
+        "blind": true
+      },
+      "notes": "Arts. 153 and 155 and the cited parts of arts. 44, § 2 and 47, §§ 1 and 3 are quoted and paraphrased correctly in the archived consolidation (update to 16 September 2024); 1% with a EUR 15,000 cap, the extra-cost basis, VAT, and the exclusion of price revisions (art. 38/7, § 2) and lesser-value reductions (art. 71) match. Scope limits (arts. 5, 6, 9) checked. Dependencies bound at the bundle digests. No CRITICAL, MAJOR or MINOR finding."
+    },
+    {
+      "propositionId": "lk-c4ab9a63-bd18-429e-872e-edd801514b85",
+      "inputSha256": "3eb91c828a80ba95e86b8be66427059632e025bf61b9cad8ba9877d61c39c589",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 30ter, § 4, fourth and fifth paragraphs give the legal consequence of the withholding: where it was correctly made at every payment to a co-contractor with social debts, the § 2 joint liability is not applied; where it was not, amounts paid are deducted from the liability. The record states the withholding duty and surcharge but not this release, which the sibling record on art. 30quinquies does state.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a claim (quoted from passage p-81c700faff01c9b309822f48, § 4, fourth and fifth paragraphs) that correct withholding and payment at every payment disapplies the § 2 joint liability and that amounts paid are otherwise deducted, or state in a limitation that this consequence is not covered.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b2cc2930a5bc682b64a5828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81c700faff01c9b309822f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b93fb53b5a53c168e799bf4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9f78a1be2ed37592eeb856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf14d67d8b7ed3f1028b4608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996bf4ebdcc372e5be6e62b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92618feb80904d44f7981383",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees implementing art. 30ter other than the royal decree of 27 December 2007 (any adjustment of the EUR 7,143 amount, withholding arrangements, list of debts) not archived",
+        "Royal decree of 7 November 1983 on joint committee 317 (scope of the security and surveillance activities designated by art. 1 of the royal decree of 27 December 2007) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "3eb91c828a80ba95e86b8be66427059632e025bf61b9cad8ba9877d61c39c589",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Under art. 30ter, § 1, 2° anyone who orders designated activities for a price is a principal, and art. 1 of the royal decree of 27 December 2007 (archived consolidation, read) designates security and surveillance services of joint committee 317, so a construction company ordering such site guarding is bound; its own construction works fall under art. 30bis instead.",
+        "blind": true
+      },
+      "notes": "Dutch and French archived consolidations (update to 2 July 2026) entail the 35% withholding excluding VAT, the limit to the debts, the EUR 7,143 inclusive certificate threshold with the one-month consequence, the posted-employer exception, § 10 private-purpose exclusion and the § 5 surcharge, defence, exemption and appeal. The ambiguous 'vermindering tot 20 procent' is presented with both readings and is conflict 38 of Q-e694eb3e (documentation only, no default from guidance), as required. One MINOR coverage point."
+    },
+    {
+      "propositionId": "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1",
+      "inputSha256": "7f0e0520db6d6f2aaea2e2dfbb6010cd08c9a2f82f707ba890e516828a10ebb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The activities are defined only by reference to art. 4/2, first to third paragraphs, of the royal decree of 22 January 2010 on the transport and logistics joint subcommittees, plus activities carried out with lifting or handling equipment in that context (§ 1, 1°). That decree is not archived and the record does not say it was not read, so the boundary of 'removals' used in the title and actor is unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e25"],
+          "proposedCorrection": "Add to the limitations that art. 4/2 of the royal decree of 22 January 2010 was not read, so which activities count (including lifting or handling activities in that context) is not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 22 January 2010 instituting the transport and logistics joint subcommittees, art. 4/2 (definition of the removals activities to which art. 30quinquies applies): not archived",
+        "Royal decrees implementing art. 30quinquies (withholding arrangements, list of debtors, amount below which an employer is not a debtor): not archived",
+        "Belgian Official Gazette after 2 July 2026: any royal decree setting an earlier start for chapter 12 of the Act of 15 May 2024 or a later amendment of art. 30quinquies"
+      ],
+      "attestation": {
+        "propositionSha256": "7f0e0520db6d6f2aaea2e2dfbb6010cd08c9a2f82f707ba890e516828a10ebb6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30quinquies, § 1, 2° defines the principal as anyone ordering works for a price, so a Belgian construction company that orders removals activities from a contractor becomes a principal under § 2 from the entry into force (at the latest 1 January 2027); the activity boundary in the 2010 decree was not read.",
+        "blind": true
+      },
+      "notes": "Text of art. 30quinquies in the Act of 15 May 2024, art. 201, is word-for-word identical to the Dutch Justel consolidation of the Act of 27 June 1969 (marked future law, 'Inwerkingtreding : 01-01-2027'); art. 201 lies in chapter 12 (Verhuisactiviteiten), which art. 204 brings into force at the latest on 1 January 2027. Paragraph counting of § 2 (seventh and eighth paragraphs), § 4, § 5 (fourth and fifth) and § 6 (second) verified. Not yet in force on 11 December 2026 and the timing claim says so. One MINOR scope point; no CRITICAL or MAJOR finding."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-e9b267ecaed86edaf954a218",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i83",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "65c36c6d67bdaaa25d5f2f89b6bec266b02b7b63",
+  "startedAt": "2026-12-11T08:23:33Z",
+  "completedAt": "2026-12-11T08:26:35Z",
+  "assigned": [
+    "lk-2cada0c2-7d42-4fc9-aced-674722629877",
+    "lk-2f144c70-517c-4253-a53a-fb56b7bfbe31",
+    "lk-4c5494cb-c56a-4c2b-8abc-60ed1d4fb325",
+    "lk-d204e068-3004-4c49-8c0a-f7f94bdce068"
+  ],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-2cada0c2-7d42-4fc9-aced-674722629877",
+      "inputSha256": "94aee5fb8001344e414266f02b61b5e916ee1c0910ccb183269f7fc416d3a365",
+      "outputSha256": "94aee5fb8001344e414266f02b61b5e916ee1c0910ccb183269f7fc416d3a365",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4493c71b4f197abccc955524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c761a24f39888601f7be253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00b7ea88b44fd5a55ebd017e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ed344d9089e6905671a5bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea0b4443176903dd517130e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a99bb19519c53a62f8a71d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bf0cbf8cfb65eea03c808c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef54fb3daefdd7055c62d2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c39c65d78d09bd5069bbd870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44c2f9c8784334f2c68d587c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EN 16931 CEN UBL Schematron (exact XPath context of UBL-DT-01; not archived)",
+        "Peppol release in force on the network in December 2026 (only 3.0.22 archived)",
+        "Peppol BIS Billing 3.0 releases after 3.0.22 and the EN 16931 UBL Schematron (exact XPath context of UBL-DT-01): not archived; whether 3.0.22 is the release in force on the network is unverified, as the limitations state"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-2f144c70-517c-4253-a53a-fb56b7bfbe31",
+      "inputSha256": "ef785176f8e2b1b84417a687cbe294f3101695915a9120edf6fa81438cb38129",
+      "outputSha256": "88bbc07d20d4ad8c22f2f00a16eaaa470b125918e331daa56abe06037e09d7d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] Besluit Vlaamse Codex Wonen van 2021 art. 5.191, § 5 (version from 1 January 2026, read in the archived JSON, ArtikelVersie 1536102) derogates from § 1 for works on the common parts of an apartment building (art. 5.189, § 9 refers to it): the association of co-owners (or one investor with all owners' written consent) first applies and attaches the invoices dated not more than two years before, nor after, ITS application date; the individual applicant may then apply up to two years after the one-stop shop's notification, and 'in afwijking van paragraaf 1' the premium is calculated on the invoices attached to the association's application, proportionally to the dwelling's share. The proposition states without qualification that invoices may be dated at most two years before the (applicant's) application date, which is wrong for common-part works, a scope a construction contractor regularly invoices.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add an exception citing art. 5.191, § 5 (passage p-73cea6099c65273d8e6d19a3) and art. 5.189, § 9: for common parts of an apartment building the two-year window is measured from the application of the association of co-owners (or single investor), the individual application may follow up to two years after the notification, and the premium is proportional to the dwelling's share; qualify the title and timing accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 5.191, § 5 (p-73cea6099c65273d8e6d19a3, version 1536102 from 2026-01-01) and art. 5.189, § 9 (p-35edb1bf69889c5331b2f853, version 1535853): for category 1° to 6° works on the common parts of an apartment building the association of co-owners (or one investor with all owners' written consent) applies first with invoices not more than two years before, nor after, its own application date; the individual applicant may apply up to two years after the one-stop shop's notification and, 'In afwijking van paragraaf 1', is paid on the invoices attached to the association's application, limited to the dwelling's proportional share. Added as a binding exception quoted verbatim (e23-e29); title and timing qualified.",
+          "resolutionEvidence": [
+            "p-73cea6099c65273d8e6d19a3",
+            "p-35edb1bf69889c5331b2f853",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Exceptions is empty, but art. 5.191 of the Besluit Vlaamse Codex Wonen van 2021 (version 1536102 from 1 January 2026) has two alternatives a contractor will meet: § 1, second paragraph, 2° admits invoices for materials the applicant placed himself for category 5.189, § 2, first paragraph, 6°; and § 5 has the association of co-owners (or one investor with all owners' written consent) apply for works on the common parts of an apartment building, with all invoices for those works and the two-year limit counted from the association's application date, so the invoice is not in the name of the individual applicant. The action states only the § 1, 1° contractor route.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add two exceptions citing art. 5.191, § 1, second paragraph, 2° and § 5 (same JSON article version 1536102): self-placed materials in category 6° and the co-owners' application for common parts, with the two-year limit counted from that application date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 5.191, § 1, second paragraph, 1° and 2° verified (p-ae008a4f13c92912eeb01d14): the local-service-economy route and the self-installed materials route for category 6° are quoted verbatim (e21, e22) in a new exception and named in the action; the § 5 common-parts part of this finding is resolved with f1.",
+          "resolutionEvidence": [
+            "p-ae008a4f13c92912eeb01d14",
+            "e21",
+            "e22",
+            "p-73cea6099c65273d8e6d19a3"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Art. 5.191, § 1, second paragraph lists alternatives: invoices for works by a contractor invoicing under royal decree no. 1 OR by a service recognised for the local service economy (1°), and invoices for materials or equipment the applicant installed himself for the category of art. 5.189, § 2, first paragraph, 6° (2°). The action presents only contractor invoices as the eligible kind.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "State that contractor invoices are one of the alternatives of art. 5.191, § 1, second paragraph, and name the local-service-economy and self-installed-materials (category 6°) alternatives, or limit the action explicitly to contractor-performed works.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The action now states that the contractor route is one of the alternatives of art. 5.191, § 1, second paragraph and names the other two archived ones (e21, e22); item 3° reads only '...' in the archive and is recorded as unknown in a limitation.",
+          "resolutionEvidence": ["p-ae008a4f13c92912eeb01d14", "e21", "e22"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f3] Energiebesluit art. 6.4.1/6, § 5, first paragraph (same cited passage, also in the version from 1 January 2027): the premiums of arts. 6.4.1/1 to 6.4.1/5/2, § 1 can only be applied for after the final invoice for the works has been drawn up. This binding prerequisite, directly relevant to the contractor's invoicing, is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Add a binding condition quoting art. 6.4.1/6, § 5, first paragraph (p-2a1acc49ff737f3dd350cc60): the Energiebesluit premiums can be applied for only after the final invoice is drawn up.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Energiebesluit art. 6.4.1/6, § 5, first paragraph (p-2a1acc49ff737f3dd350cc60, version 1527401) quoted verbatim as e30 and added as a binding condition; the title mentions it. The 2027 version narrows the list to arts. 6.4.1/1 to 6.4.1/5/1, noted in a limitation.",
+          "resolutionEvidence": ["p-2a1acc49ff737f3dd350cc60", "e30"]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/18",
+          "explanation": "[Opus a f2] e19 and e20 quote Energiebesluit art. 6.4.1/6, § 5 in version 1527401, which ends on 31 December 2026 (check --blind reports ENDS_SOON). The archived version 1545978 from 1 January 2027 (p-340f1787b5a6bce02506ad24) repeats both sentences word for word; the limitation already says so but the evidence has not been added.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e20"],
+          "proposedCorrection": "Add evidence quoting the 24-month and EUR 1,000 per-category sentences from p-340f1787b5a6bce02506ad24 (version 1545978, from 2027-01-01) next to e19 and e20, and cite both in timing and quantities.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Not fixed by design: version_period in scripts/legal-review.py takes the latest versionStart and earliest versionEnd over all evidence, so a quotation from p-340f1787b5a6bce02506ad24 (version 1545978, from 2027-01-01) next to e19, e20 and e30 (ending 2026-12-31) yields an EMPTY period, and replacing them would make the record NOT_YET_IN_FORCE today. The record has no legalValidity field and that field does not affect the computed period. Verified that the 2027 text repeats the 24-month and EUR 1,000 per-category sentences word for word (its first paragraph differs: arts. 6.4.1/1 to 6.4.1/5/1); kept in limitations. Needs either a successor record for the 2027 version or a validity model that allows consecutive versions; to be re-examined when the 2027 version enters into force.",
+          "resolutionEvidence": ["p-340f1787b5a6bce02506ad24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcfba12963b825e43414f559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bd16e53a7ef76b59c53ff96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae008a4f13c92912eeb01d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db05b827b639e0eb3d0a1483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-213f97515681c185d8ce8d02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3510e8d61cd7c3dcc8cf01e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f221693726ca0ee2ecfbe0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35edb1bf69889c5331b2f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial implementing decrees for Mijn VerbouwPremie (mvp-technical-ministerial-decree-2026 not read for invoice content requirements)",
+        "Agency web pages the information sheet points to for current information",
+        "Earlier versions of Besluit Vlaamse Codex Wonen arts. 5.189 and 5.191 (before 1 January 2026) for applications covering older invoices: not read",
+        "Ministerial decrees on Mijn VerbouwPremie and the allocation of categories between the Codex Wonen and the Energiebesluit: not checked, as the limitation states",
+        "Art. 5.191, § 1, second paragraph, 3° of the Besluit Vlaamse Codex Wonen van 2021: archived text reads only '...'"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11: four of five findings resolved with verbatim quotations (e21-e30); f5 (2027 Energiebesluit evidence) left OPEN with reason. Review stays null; no relationship, split or register change."
+    },
+    {
+      "propositionId": "lk-4c5494cb-c56a-4c2b-8abc-60ed1d4fb325",
+      "inputSha256": "7a20d21b47bf8347d18ce26f27f2a34257d99f82adb1fcdf0e133d3b37de0d26",
+      "outputSha256": "7a20d21b47bf8347d18ce26f27f2a34257d99f82adb1fcdf0e133d3b37de0d26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-47a8038887a410109a94f3d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a71c85b952ff9f18c4eb1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c46d7a8347742dc586015e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52d28894f1f667fa2759a386",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b1565de284a285ec7c2821",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EN 16931 Schematron and VATEX code list (not archived)",
+        "Peppol release in force on the network in December 2026 (only 3.0.22 archived)",
+        "EN 16931 standard and Peppol Schematron/code-list files (VATEX codes): not archived; Peppol releases after 3.0.22 not verified, as the limitations state"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    },
+    {
+      "propositionId": "lk-d204e068-3004-4c49-8c0a-f7f94bdce068",
+      "inputSha256": "05ea30ba0140ab8facebb208c0938a49dcfe424a9c9e174e86916a562e6bac81",
+      "outputSha256": "05ea30ba0140ab8facebb208c0938a49dcfe424a9c9e174e86916a562e6bac81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a0ba7790339a75b17d2c9fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-175a7fcdf75b80abb337fa7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fdf329e8d0269e8a3b7b0b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459f016c239e29f1ee5d590b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3d6c5b09a9a1194818be622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e11a9af1062a0b84ab1bab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1912915b20b445aedaa71c88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 14 August 2021 (W 2021-08-14/12) itself: any transitional rule for contracts concluded before 1 February 2022 was not checked (the consolidation only shows art. 14 for the 2013 reform)",
+        "Belgian Official Gazette after the Justel consolidation (last amendment shown: royal decree of 18 April 2022, in force 11 June 2022)",
+        "Belgian Official Gazette amendments to the Act of 2 August 2002 after the archived Justel consolidation (latest annotation in force 11 June 2022): not archived, so force of art. 4 in its current wording on 11 December 2026 is unverified, as the limitation states"
+      ],
+      "dependencyDigests": {},
+      "notes": "No finding in either review; unchanged."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0, 0 errors; 88 warnings, of this package only lk-2f144c70 ENDS_SOON (Energiebesluit version ending 2026-12-31, as before)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 6256 records, 173 edges, 0 errors, 3 warnings (other propositions), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "exit 0 with this result file valid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "guard: ok; 76 changed files checked"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  },
+  "notes": "Claim fence 497. Improvement after blind Opus reviews r85-a and r85-b: 1 of 4 records changed (lk-2f144c70: 1 MAJOR and 3 MINOR findings RESOLVED, 1 MINOR OPEN), 3 unchanged PASS. Registers and other records untouched."
+}

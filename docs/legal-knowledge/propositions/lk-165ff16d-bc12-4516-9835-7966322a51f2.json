@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-165ff16d-bc12-4516-9835-7966322a51f2",
   "kind": "prohibition",
-  "title": "An enterprise may not provide a service to another person who did not first ask for it and request payment for it; the recipient need not pay or return anything and silence is not consent (Code of Economic Law art. VI.109/3)",
+  "title": "Between enterprises: an enterprise may not send goods or provide a service to another enterprise that did not first ask for it and request payment for it; the recipient need not pay or return anything and silence is not consent (Code of Economic Law art. VI.109/3)",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
@@ -68,22 +68,37 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Het is verboden voor een onderneming om aan een andere persoon, zonder dat deze hierom eerst heeft verzocht, enig goed toe te zenden, met het verzoek dit tegen betaling van zijn prijs te verwerven"
+    },
+    {
+      "id": "e7",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-f66adb3af415ddbfb804cd68",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Zijn in het bijzonder oneerlijk in de zin van artikel VI.104, de marktpraktijken van ondernemingen jegens andere ondernemingen die :"
+    },
+    {
+      "id": "e8",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-f66adb3af415ddbfb804cd68",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "agressief zijn in de zin van de artikelen VI.109/1 tot VI.109/3;"
     }
   ],
   "actor": {
-    "text": "An enterprise dealing with any other person (including another enterprise).",
-    "evidenceIds": ["e1"]
+    "text": "An enterprise in its dealings with another enterprise: art. VI.109/3 is in the chapter on unfair market practices between enterprises, and art. VI.104/1, 2° treats practices that are aggressive under arts. VI.109/1 to VI.109/3 as unfair market practices of enterprises towards other enterprises.",
+    "evidenceIds": ["e1", "e7", "e8"]
   },
   "action": {
-    "text": "Does not provide a service, or send goods, to a person who did not first ask for it with a request to accept it against payment of its price.",
-    "evidenceIds": ["e1", "e6"]
+    "text": "Does not provide a service, or send goods, to a person who did not first ask for it with a request to accept it against payment of its price. The recipient is in no case obliged to pay for or return it, and failure to respond is not consent.",
+    "evidenceIds": ["e1", "e6", "e2", "e3"]
   },
-  "conditions": [
-    {
-      "text": "The recipient is in no case obliged to pay for or return it; failure to respond is not consent.",
-      "evidenceIds": ["e2", "e3"]
-    }
-  ],
+  "conditions": [],
   "exceptions": [],
   "timing": [
     {
@@ -93,10 +108,11 @@
   ],
   "quantities": [],
   "limitations": [
-    "Research package rq-31f73a05946d31a7db7c9bed178fc432. The article sits in the chapter on unfair market practices between enterprises; its wording ('aan een andere persoon') is not limited to enterprises.",
+    "Research package rq-31f73a05946d31a7db7c9bed178fc432. The article sits in Book VI, title 4, chapter 2 on unfair market practices between enterprises; although its wording says 'aan een andere persoon', it is read here within that chapter. Unsolicited supplies to consumers fall under art. VI.103, 6° (demanding payment for, return or keeping of products the consumer did not ask for is an aggressive commercial practice in all circumstances) and art. VI.38, third paragraph (the consumer is exempt from paying the price and silence is not consent); those articles are separate propositions and are not cited as evidence here.",
     "For Flie: a subcontractor's or main contractor's extra works invoiced without a prior request are a dispute for the company; Flie could keep the record of who asked for additional work and when.",
     "Evidence is the archived Dutch Justel consolidated text of the Code of Economic Law (copy updated to 4 August 2026, saved 4 December 2026). The passages have no versionId; Justel consolidations are reading aids, so check the Belgian Official Gazette, the French text and amendments after 4 August 2026. Current force not certified (research date 8 December 2026).",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: after reviews run-lr5-opus-p102-a and -b, the title and actor are limited to dealings between enterprises (art. VI.104/1, 2°, now cited), the consumer rules of arts. VI.103, 6° and VI.38 are named, and the no-payment, no-return and no-consent consequence moved from conditions to the action."
   ],
   "secondOpinions": [
     {
@@ -106,14 +122,5 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "1a093e31e8a94db94a09e5a58d3453452ed2ffbd0689a6eadbc79dc9f613608e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. VI.109/3 read in full with its notes; the ban covers goods and services sent or provided to any other person without a prior request. It applies to extra work or supplies a company invoices without a request."
-  }
+  "review": null
 }

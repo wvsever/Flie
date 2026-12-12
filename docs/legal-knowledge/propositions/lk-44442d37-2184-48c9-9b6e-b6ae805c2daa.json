@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-44442d37-2184-48c9-9b6e-b6ae805c2daa",
   "kind": "financial",
   "title": "6% VAT on demolition and rebuilding of a dwelling on the same cadastral parcel (rubric XXXVII of table A, royal decree no. 20, as replaced by art. 114 of the Act of 12 May 2024, applicable from 1 June 2024; historical): four cases (owner-occupier, social letting, transitional sale, and new long-term letting to a natural person), excluding landscaping, fencing, pools, saunas and cleaning",
@@ -238,7 +238,8 @@
     "Historical text: rubric XXXVII as replaced by art. 114 applied from 1 June 2024; according to an existing cross-check (lk-77ac6592-0c37-4daa-b121-88714e32f0c7) it was amended by the Act of 10 December 2024 and replaced again by art. 53 of the Programme Act of 18 July 2025 (in force 29 July 2025), and the archived FisconetPlus rubric (vat-rates-table-a-xxxvii) gives the text in force from 2 March 2026 followed by earlier versions, including its own copy of the 1 June 2024 version (cited by lk-44537055-77cf-4c23-a3ef-b7da245de5d9). Use this proposition only for operations governed by the June 2024 version; the current conditions and the FisconetPlus copy were not compared here.",
     "Related bill propositions (chamber-55-3697-016, DOC 55 3697/016) record the earlier December 2023 text of §§ 1 to 3 and its transition; they are a different source and not duplicates, but the owner-occupier and social-rental conditions are largely the same wording.",
     "For Flie: a quote or invoice feature for demolition-rebuild jobs would need per-case conditions and the client's declaration (see the companion proposition); no product rule.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: split. Two independent reviews found that this record joins four paragraphs with different actors, transactions, exclusions and formalities (ATOMICITY and CONDITIONS, MAJOR) and that its § 3 condition 'VAT chargeable by 31 December 2024' is bounded in time (CURRENCY, MAJOR): per the FisconetPlus history (vat-rates-table-a-xxxvii, p-f29add83de881d3c91947dea, unofficial) the Act of 10 December 2024 (not archived) amended § 3, first paragraph, 2° and § 8, 2° from 24 December 2024, and the rubric was replaced from 29 July 2025 (Programme Act of 18 July 2025, art. 53 and 55). Read the successors and the existing records instead: § 1 (owner-occupier works, re-enacted from 1 June 2024) in lk-98fe4203-4ba9-42c9-a202-6077e6342cbd; § 2 (social letting works) in lk-0cf5b9fc-8893-47ee-9453-cc79cd861603; § 3 (transitional sale by the developer, a supply and not works, which excludes only the price part for pools, saunas and similar installations; 31 December 2024 bound to the versions until 23 December 2024, 30 June 2025 shown as the unvalidated FisconetPlus reading) in lk-2deaf700-c695-455a-8fe5-a8763652114b; § 4 (letting to a natural person) in lk-4938592a-6af2-4579-abe0-8ff06626b44c; declaration and invoice formalities in lk-c495fe5e-5d15-4c6f-be20-ea779e508492; five- and fifteen-year periods in lk-ae04f58b-0f71-43f0-b767-22d9a81e4b0a; the § 8 transition in lk-87eca3cb-f1a8-4866-b652-f33cd08f3571. This record keeps its text and evidence unchanged otherwise."
   ],
   "secondOpinions": [
     {
@@ -248,14 +249,13 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "12c40b4051ab269322dfab9e689dc758903974eedfe690004fd659a85279553e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 114 of the Act of 12 May 2024 (rubric XXXVII, §§ 1 to 4) and art. 115 were read; the four cases, the 200 m2 limits and the exclusions are as stated. It is the version applicable from 1 June 2024, kept as historical for a contractor's invoices under that version."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining §§ 1 to 4 of rubric XXXVII as replaced from 1 June 2024 (works for an owner-occupier, social letting and private letting, and the transitional supply by the developer), with different actors, exclusions and formalities; two independent LR5 reviews (ATOMICITY, CONDITIONS and CURRENCY, MAJOR). New successors for §§ 2 and 4; §§ 1 and 3 were already stated in lk-98fe4203-4ba9-42c9-a202-6077e6342cbd and lk-2deaf700-c695-455a-8fe5-a8763652114b (not edited here). Original text and evidence kept.",
+    "successorIds": [
+      "lk-0cf5b9fc-8893-47ee-9453-cc79cd861603",
+      "lk-4938592a-6af2-4579-abe0-8ff06626b44c"
+    ]
   }
 }

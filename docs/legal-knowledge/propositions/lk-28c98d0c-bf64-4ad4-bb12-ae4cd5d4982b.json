@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b",
+  "kind": "threshold",
+  "title": "Judicial Code art. 1385ter: the judge sets a penalty payment as a lump sum, an amount per unit of time or an amount per violation, and for the last two may set a ceiling above which no further penalty is forfeited",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De rechter kan de dwangsom hetzij op een bedrag ineens, hetzij op een bedrag per tijdseenheid of per overtreding vaststellen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In de laatste twee gevallen kan de rechter eveneens een bedrag bepalen waarboven geen dwangsom meer verbeurd wordt."
+    }
+  ],
+  "actor": {
+    "text": "The judge imposing a penalty payment.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Fix the form of the penalty payment and, for per-time or per-violation penalties, optionally a cap.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Three forms: lump sum, amount per unit of time, amount per violation.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Optional ceiling for the per-time and per-violation forms.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Source: Judicial Code Part IV, Justel consolidated text (Dutch), copy saved on 5 December 2026 (`judicial-code-part-4-civil-procedure-1967`); the copy's latest amendment annotations take effect on 1 September 2026. Amendments published after the copy was taken were not checked.",
+    "The unit, amount and ceiling are whatever the decision states; this article sets no default. A per-day unit or a ceiling must never be assumed (scenario DSP-S16).",
+    "For Flie (proposed DSP-P4, not built): exposure is computed only from the unit, amount and ceiling typed from the decision, shown separately from amounts actually claimed or paid, and capped at the recorded ceiling; a missing ceiling is shown as none recorded, not as unlimited.",
+    "Research proposition authored on 10 December 2026 by an Opus session of the DSP workstream, not reviewed and not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/dsp-l02-review-2026-12-10.md#run-dsp-opus-58bf-b",
+      "propositionSha256": "6641822730d01c0b8833c1a4982238b5b4e6f42be75cd69371f78639f50cc09a",
+      "digestVersion": "2",
+      "sessionId": "run-dsp-opus-58bf-b",
+      "reviewedAt": "2026-12-10T22:15:07Z",
+      "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-INITIAL_REVIEW-run-dsp-opus-58bf-b.json"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9",
+    "propositionSha256": "6641822730d01c0b8833c1a4982238b5b4e6f42be75cd69371f78639f50cc09a",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Faithful: three forms, optional ceiling only for per-time and per-violation penalties; no default unit or ceiling assumed.",
+    "digestVersion": "2",
+    "sessionId": "run-dsp-opus-58bf-a",
+    "reviewedAt": "2026-12-10T22:15:13Z",
+    "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-INITIAL_REVIEW-run-dsp-opus-58bf-a.json"
+  }
+}

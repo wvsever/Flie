@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-67b924fc-b950-4022-bf2f-be538683fdc5",
   "kind": "prohibition",
-  "title": "Public contracts, no seizure or assignment of the contractor's claims before acceptance (Public Procurement Act of 17 June 2016, art. 87/1, from 9 June 2022): until acceptance (the provisional acceptance of the whole contract where there are two), the contractor's claims under a public contract cannot be seized, opposed, assigned or pledged, except that, advances aside, the contractor's workers and employees may seize them for their wages for work on that contract, its subcontractors and suppliers for amounts due for that contract, and lenders may take an assignment or pledge securing credit used for that contract; such an assignment is notified by bailiff or registered letter at the latest with the payment request and takes effect only after the seizing workers, subcontractors and suppliers are paid",
+  "title": "Classic-sector public contracts with an estimated value of at least EUR 30,000, no seizure or assignment of the contractor's claims before acceptance (Public Procurement Act of 17 June 2016, art. 87/1, from 9 June 2022; not applicable below EUR 30,000 under art. 92): until acceptance (the provisional acceptance of the whole contract where there are two), the contractor's claims under such a public contract cannot be seized, opposed, assigned or pledged, except that, advances aside, the contractor's workers and employees may seize them for their wages for work on that contract, its subcontractors and suppliers for amounts due for that contract, and lenders may take an assignment or pledge securing credit used for that contract at the same time as or after notice of the assignment; such an assignment is notified by bailiff or registered letter at the latest with the payment request and takes effect only after the seizing workers, subcontractors and suppliers are paid",
   "jurisdiction": "BE",
   "regulatoryIds": [
     "REG-019a5498-2f02-43db-8529-6529811af2ee",
@@ -88,6 +88,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Met uitzondering [2 van de voorschotten bedoeld in de artikelen 12/1 tot 12/8,]2 mag op deze schuldvorderingen v"
+    },
+    {
+      "id": "e9",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De overheidsopdrachten waarvan de geraamde waarde lager is dan 30.000 euro zijn uitsluitend onderworpen aan :"
+    },
+    {
+      "id": "e10",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-a87745043ee071a5a07da9ba",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de bepalingen inzake het personeel en materieel toepassingsgebied bedoeld in hoofdstuk 1 van titel 2;"
+    },
+    {
+      "id": "e11",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-2dbed3b63636d84ae851231b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor zover dit krediet of deze voorschotten gelijktijdig met of na de betekening van deze overdracht of inpandgeving worden aangewend."
+    },
+    {
+      "id": "e12",
+      "sourceId": "public-procurement-act-2016",
+      "sourceSha256": "55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48",
+      "passageId": "p-2dbed3b63636d84ae851231b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zullen door de kredietverlener, de cessionaris of de pandhoudende schuldeiser niet kunnen worden aangewend tot dekking van schuldvorderingen uit anderen hoofde ontstaan tegen de opdrachtnemer"
     }
   ],
   "actor": {
@@ -98,15 +138,20 @@
     "text": "The contractor's claims under the public contract may not be seized, opposed, assigned or pledged before acceptance.",
     "evidenceIds": ["e1"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Scope: art. 87/1 is in title 2 (classic sectors), chapter 5, of the Act; public contracts with an estimated value below EUR 30,000 are subject only to title 1 (except arts. 12 to 12/8 and 14), chapter 1 of title 2 and art. 165 § 2 (art. 92), so art. 87/1 does not apply to them.",
+      "evidenceIds": ["e9", "e10"]
+    }
+  ],
   "exceptions": [
     {
       "text": "Before acceptance, except for advances, the contractor's workers and employees may seize the claims for wages due for work on that contract, and its subcontractors and suppliers for amounts due for that contract.",
       "evidenceIds": ["e3", "e4", "e8"]
     },
     {
-      "text": "The contractor may assign or pledge the claims to lenders securing credit or advances used for that contract; the assignment takes effect only after seizing workers, subcontractors and suppliers are paid.",
-      "evidenceIds": ["e5", "e7"]
+      "text": "Advances (arts. 12/1 to 12/8) aside, the contractor may assign or pledge the claims to lenders securing credit or advances granted for that contract, in so far as the credit or advances are used at the same time as or after notice of the assignment or pledge; the assignment takes effect only after seizing workers, subcontractors and suppliers are paid, and until acceptance the lender or assignee may not use the sums to cover other claims against the contractor.",
+      "evidenceIds": ["e5", "e8", "e11", "e7", "e12"]
     }
   ],
   "timing": [
@@ -126,7 +171,8 @@
     "The Act governs the award (and some execution aspects) of public contracts by contracting authorities; private construction contracts are outside it.",
     "Inserted by the Act of 18 May 2022 (in force 9 June 2022 per Justel); the exclusion of advances added from 1 January 2024.",
     "For Flie: Flie's per-contract records of hours worked by employees and subcontractors on a public-works site could support the office or a worker in proving wages due 'for that contract'; Flie must not start any seizure.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-11: two independent reviews (SCOPE, MAJOR) found that the record stated the rule for every public contract. Added the scope condition from art. 92 (p-a87745043ee071a5a07da9ba): below an estimated value of EUR 30,000 only title 1 (except arts. 12 to 12/8 and 14), chapter 1 of title 2 and art. 165 § 2 apply, which excludes art. 87/1 (title 2, chapter 5). Title 3 (special sectors) has no corresponding article in the archived text (its chapter 5 holds arts. 156 and 157; art. 156 leaves the general execution rules to the King); whether a comparable protection applies to special-sector contracts through the execution rules was not checked and is unknown. Also added the § 3 timing condition for credit and the § 5, second paragraph, restriction on the lender."
   ],
   "secondOpinions": [
     {
@@ -136,14 +182,5 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
-    "propositionSha256": "5346482a3baf16682379cf7180f51ea3cb854c4c7f007d5cc800a7867ce28543",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 87/1 §§ 1 to 6 was read in full with its two Justel footnotes (inserted from 9 June 2022, advances excluded from 1 January 2024); every claim has a quote that says it. It applies to a construction company as contractor, and as subcontractor or supplier that may seize for amounts due for the contract."
-  }
+  "review": null
 }

@@ -26,6 +26,7 @@ Research and proposed scope, 30 November 2026; research candidates added 5 Decem
 | [REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46](regulations-details.md#reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46) | Gas installations |
 | [REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8](regulations-details.md#reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8) | Chemicals (REACH and CLP) |
 | [REG-1cc2f949-a294-424f-92f2-1da01744e317](regulations-details.md#reg-1cc2f949-a294-424f-92f2-1da01744e317) | Flanders soil movement (grondverzet) |
+| [REG-13bb05c1-4dc9-4261-abea-04c747b06c05](regulations-details.md#reg-13bb05c1-4dc9-4261-abea-04c747b06c05) | Flanders soil investigation and remediation duties |
 | [REG-a72cab9c-7b96-411c-93f5-a0770ae45bca](regulations-details.md#reg-a72cab9c-7b96-411c-93f5-a0770ae45bca) | Wallonia soil traceability (Walterre) |
 | [REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a](regulations-details.md#reg-c7c04735-ee42-4472-93d3-adda0b5d6c4a) | Brussels construction and demolition waste |
 | [REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740](regulations-details.md#reg-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740) | Asbestos by region |
@@ -41,3 +42,4 @@ Research and proposed scope, 30 November 2026; research candidates added 5 Decem
 | [REG-8e5fec06-2c21-4866-a437-72607cea98c9](regulations-details.md#reg-8e5fec06-2c21-4866-a437-72607cea98c9) | Machinery (Directive 2006/42/EC, Regulation (EU) 2023/1230) |
 | [REG-e969177c-6815-4727-8dd5-6e1d6b6f2274](regulations-details.md#reg-e969177c-6815-4727-8dd5-6e1d6b6f2274) | EU AI Act governance |
 | [REG-08eb28ef-900f-4ffa-bde0-51784be06bad](regulations-details.md#reg-08eb28ef-900f-4ffa-bde0-51784be06bad) | EU Cyber Resilience Act applicability |
+| [REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9](regulations-details.md#reg-f6500fe8-bb36-48a8-97e1-977438cf6ab9) | Construction disputes: interim measures, penalty payments, expertise and enforcement |

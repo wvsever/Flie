@@ -1,0 +1,575 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d95773b62879af07407c60e4",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w8p90-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d92914a828182fd2bfb01abb92365007cdb39ed2",
+  "startedAt": "2026-12-12T01:49:09Z",
+  "completedAt": "2026-12-12T01:51:43Z",
+  "assigned": [
+    "lk-24c097ce-f8f5-459b-89f9-4ef67ae4ddd2",
+    "lk-2999ef4b-ec18-43e4-9771-f22ab0ab85e4",
+    "lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055",
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-6a377af1-d058-43f9-8374-2a4ef986cce7",
+    "lk-8f6da454-deaf-43f5-96fc-66bf29e77b4e",
+    "lk-8f726ad9-f7ff-4677-a286-23a6e982c3e3",
+    "lk-c158fddb-cc9f-4ff8-8615-b082d706c479",
+    "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219",
+    "lk-ffd44207-075e-4225-85eb-2c519d82b381"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-24c097ce-f8f5-459b-89f9-4ef67ae4ddd2",
+      "inputSha256": "74bce683c13bf30394c810f2e13fc60c357df9e0a51307b037d31dd27098ab10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0106a7dc2c31f62a0b3d9246",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "74bce683c13bf30394c810f2e13fc60c357df9e0a51307b037d31dd27098ab10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "Art. 30quinquies read whole; consequence (normal wage for outsourced days) and 2018 entry into force match. Arts. 51 and 77/4 notices carry the commitment; no derogation found."
+    },
+    {
+      "propositionId": "lk-2999ef4b-ec18-43e4-9771-f22ab0ab85e4",
+      "inputSha256": "ec0d494d64fe7909db8a9aaa60138b61cc6a84050819f0072e6135932be77a41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec0d494d64fe7909db8a9aaa60138b61cc6a84050819f0072e6135932be77a41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "Art. 51 \u00a7 8 EUR 2 minimum, fund exception and arts. 49/50 extension verified; doubling correctly held not in force (footnote 4 onbepaald, art. 51ter onbepaald). No archived decree raising the minimum found."
+    },
+    {
+      "propositionId": "lk-5cc8baa7-45fa-4bec-b0ba-b8e393623055",
+      "inputSha256": "232094794cdbca933761a4f77c2bda35962f8aed382e947bf4a829bc98efb065",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The monthly first-day notice of art. 49 \u00a7 2 is stated as due 'immediately'. The implementing royal decree of 14 November 2011, art. 1 (as replaced by the royal decrees of 20 September 2012 and 3 February 2014; rva-communications-royal-decree-2011), makes it due on the first day of actual suspension after the seven paid days of art. 49 \u00a7 1, or the next working day, or the preceding working day when the suspension is certain, and lets the first month's notice also serve as the six-day list of \u00a7 1, fifth paragraph. A planner built on 'immediately from the disruption' would date the notice too early.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to timing: per RD 14 November 2011 art. 1, the monthly notice concerns the first day of actual suspension after the seven-day paid period, due that day or the next working day (or the working day before if certain); in the first month it may also count as the six-day list.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "232094794cdbca933761a4f77c2bda35962f8aed382e947bf4a829bc98efb065",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "\u00a7 1 paragraph count re-done independently and agrees (seventh paragraph = 'In dat geval ...'). Art. 51bis link bound. Only the implementing-decree timing of the monthly notice is missing (MINOR)."
+    },
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "f10e1060f16a8897dc85fa30e49cba765204c32de33ef29ae951ebf05c9650d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ae8874e7bd71226e0701f79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1deed6bd109dfc19ea25614a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee8edb3763b03a3aeaf9a89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8625fb7fc8534d711469c8a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feaec25a417a101fad006eb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b11c385528a7dd98e713336d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddc45b91d0859e2734a95fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07f0e0b3e3757836f9cc3007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1716dd217ba265e7c67b0859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-133366f3c17fbe7a268d210a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f10e1060f16a8897dc85fa30e49cba765204c32de33ef29ae951ebf05c9650d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "Art. 39ter as replaced (in force 1 April 2025) and the 2026 amendment verified in consolidated text; exceptions (restructuring, transition trajectory) present; art. 131 indexation and unknown current amount correctly bounded; FOD figure kept as guidance."
+    },
+    {
+      "propositionId": "lk-6a377af1-d058-43f9-8374-2a4ef986cce7",
+      "inputSha256": "534572c4e6c3389639c1ff32b285872e9101c0b026b10276f316171b9c8f6d72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf30d417bb184a66a5246af7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "534572c4e6c3389639c1ff32b285872e9101c0b026b10276f316171b9c8f6d72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "Art. 28, 1\u00b0 quoted exactly; reference record states only the suspension. Applies to all contracts under the 1978 Act."
+    },
+    {
+      "propositionId": "lk-8f6da454-deaf-43f5-96fc-66bf29e77b4e",
+      "inputSha256": "489ce11917c177d2069ec8ed4c1f848c8e661c1d9588ee46dda6375a62920015",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6970cae28ef32fd25596e58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9caaef7af09dd9cb99d5bb2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f875f1ea355f55e1ae571d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f433197792a43328bd0072b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d3e89c08df0e2067bb0d40b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a3402840c7199f4b1e01110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "489ce11917c177d2069ec8ed4c1f848c8e661c1d9588ee46dda6375a62920015",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "Default \u00a7 2 regime, \u00a7 3 boundaries and \u00a7 7 sanctions checked against the full art. 51 text; PC 124 royal decree of 30 July 2010 (no amendment markers in archived Justel text) correctly recorded as the \u00a7 1 derogation. Art. 51bis bound."
+    },
+    {
+      "propositionId": "lk-8f726ad9-f7ff-4677-a286-23a6e982c3e3",
+      "inputSha256": "1158d7a359625876bb3f67adc3392d1da1543136995e214c03ad5718b70e65c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action states as current law suspension during leave under arts. 39 and 42-43bis of the Labour Act (art. 28, 2\u00b0), but the archived consolidated text marks that wording (Act of 3 April 1995, art. 11) 'Inwerkingtreding : onbepaald'; only a limitation records this. The suspension during maternity leave is not in practical doubt, so no company would act wrongly, but the action should not present the 1995 wording as in force without qualification.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Qualify the 2\u00b0 part of the action: 'leave and interruptions under arts. 39 and 42-43bis of the Labour Act (wording of the Act of 3 April 1995, entry into force undetermined in the consolidated text)'.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf30d417bb184a66a5246af7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1158d7a359625876bb3f67adc3392d1da1543136995e214c03ad5718b70e65c4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "Art. 28 read whole; all listed grounds match. 2\u00b0 in-force marker only noted in limitations (MINOR)."
+    },
+    {
+      "propositionId": "lk-c158fddb-cc9f-4ff8-8615-b082d706c479",
+      "inputSha256": "8ce2547f698d9dc15a5995cf6ee89826ff5e510b3a0cd1c67f3c01a1aefad216",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The title and action present impossibility of work and prior warning as the only conditions ('suspends ... only if'). Art. 51bis of the same Act (p-1480a7883b2375ca735b67a7) adds a cumulative prerequisite for every suspension under art. 50: it is possible only once the worker has been granted all full compensatory rest days due under arts. 16 and 26bis of the Labour Act and art. 11 of the public holidays Act, and it must be postponed while hours exceed the art. 20bis average. An employer relying on this record would place workers on bad-weather unemployment while catch-up rest is still owed. The sibling records for arts. 49 and 51 (lk-5cc8baa7, lk-8f6da454) were corrected to depend on lk-f7cb768c; this one was not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition quoting art. 51bis (suspension under art. 50 only after all full compensatory rest days have been granted; postponed while art. 20bis hours exceed the average) and a DEPENDS_ON relationship to lk-f7cb768c-bbd0-4c04-a624-bc6afec56219; drop 'only' from the title or name the art. 51bis prerequisite.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Royal decree of 14 November 2011, art. 1bis, allows the monthly notice on the first day of actual suspension or the next working day (or the working day before if certain); the normal wage due for a missing notice is defined by the royal decree of 3 May 1999 (capped after seven days at the unemployment-benefit wage ceiling).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Add the RD 14 November 2011 art. 1bis timing and the RD 3 May 1999 definition of normal wage for the art. 50 sanction.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8ce2547f698d9dc15a5995cf6ee89826ff5e510b3a0cd1c67f3c01a1aefad216",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "Art. 50 wording verified; the art. 51bis prerequisite from the same chapter is missing (MAJOR)."
+    },
+    {
+      "propositionId": "lk-f7cb768c-bbd0-4c04-a624-bc6afec56219",
+      "inputSha256": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "96abb5f38bf529dbccb76d1e51f3804e70864345db63941577371694e20bb617",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "Art. 51bis read whole with cited Labour Act arts. 16, 20bis, 26bis and public holidays Act art. 11; claim matches. No derogation found in context."
+    },
+    {
+      "propositionId": "lk-ffd44207-075e-4225-85eb-2c519d82b381",
+      "inputSha256": "d0ff7940457d2f3adffe1017f40432db340b3a7273dc764b85ba0dcfde051c08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9140e9aa2f60ee217c371b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45625552f7df22d516941265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f3af85f22f83b110646401b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9f8e881c92a8b86d322a4b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef00b64a8c9a60772b1f4775",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eb2119fa33bdadfc8a5719e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9300d3f67fbf3c5461be9250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44ecc03c887f0a7defe74706",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d0ff7940457d2f3adffe1017f40432db340b3a7273dc764b85ba0dcfde051c08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment-contract and social-security rules applying to employers and workers of a Belgian construction company (PC 124 where relevant).",
+        "blind": true
+      },
+      "notes": "Art. 53 and art. 36 definitions verified; Report to the King labelled as such; art. 49 conditions match the Act."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

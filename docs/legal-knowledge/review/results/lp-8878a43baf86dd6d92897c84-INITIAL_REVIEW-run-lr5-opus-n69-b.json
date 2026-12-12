@@ -1,0 +1,626 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8878a43baf86dd6d92897c84",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n69-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "538f9a85d981c14a867ca54875df0b45e54fdb7d",
+  "startedAt": "2026-12-11T06:51:46Z",
+  "completedAt": "2026-12-11T06:55:56Z",
+  "assigned": [
+    "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+    "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+    "lk-142913a9-0634-4aa3-a4e1-80164f887643",
+    "lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64",
+    "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+    "lk-30491791-cb74-4e13-a1c7-a16fa35a6506",
+    "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+    "lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a",
+    "lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905",
+    "lk-82254ddd-d871-43b6-9091-b0ea3756481f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+      "inputSha256": "c25c60fb0d0fc8c7c6180e4fd775967060c37e4a1c0b5120e8d7a8aa6f1ce2c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f0545a5565edea762c1a26bf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d23edd388901c431da9d016f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a485429338605511a09961",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-696a06c294f2f991fee4aa35",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95c9d2c4246e69f302e6fbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08d687e7c48e9bba1e238134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27861bf59b3c5ef04e7b34d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 joint-committee decisions made generally binding that derogate from art. 9, first paragraph (none checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "c25c60fb0d0fc8c7c6180e4fd775967060c37e4a1c0b5120e8d7a8aa6f1ce2c7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Justel text of the Wage Protection Act of 12 April 1965 (all employers and workers, art. 1) read; it applies to a Belgian construction employer and its workers.",
+        "blind": true
+      },
+      "notes": "Art. 9 frequencies, CAO/work-rules/4th-working-day cascade and 7th-working-day ceiling match the text; RD 5 March 1986 art. 2 read in its version with the RD of 19 November 2026 (in force 26 November 2026). No open-question or relationship fields to check."
+    },
+    {
+      "propositionId": "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+      "inputSha256": "4b3ced5973f6107f2577a1eb589d2f4cd4afd70c9612d9e4d5c31c41512ff07d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 29 runs both periods from dispatch ('na de verzending van de in artikel 28, 1, bedoelde kennisgeving' and 'na de verzending van de brief van de overdrager'), not from the notice or letter as such; the timing text omits the dispatch trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Say: the worker may oppose within 10 days after dispatch of the assignee's notice under art. 28, 1°; the employer informs the assignee within 5 days after dispatch of the worker's letter.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed197da2adc8ccb9e20bcd7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2def108539642b26ad3b4e76",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fa4067b01e59c94cc7e9b746",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e754293551c4721f3e247df9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dd0517f45301911b01584a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4b3ced5973f6107f2577a1eb589d2f4cd4afd70c9612d9e4d5c31c41512ff07d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Justel text of the Wage Protection Act of 12 April 1965 (all employers and workers, art. 1) read; it applies to a Belgian construction employer and its workers.",
+        "blind": true
+      },
+      "notes": "Arts. 27-31 and 34 read in context; ceded-debtor duties of arts. 31bis, 32 and 33 are recorded elsewhere or out of this claim."
+    },
+    {
+      "propositionId": "lk-142913a9-0634-4aa3-a4e1-80164f887643",
+      "inputSha256": "37f1d31536234e4c180c74bcbfcfcfd55a61bc08a225dcfe2818aa6233fed209",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Under arts. 31bis § 3 and 34bis § 3 the dispute may be brought by the assignee or the assignor (justice of the peace, respectively attachment judge); the ceded debtor's duty to make the disputed increase unavailable arises once it is notified of the dispute by judicial letter, and under art. 31bis it does not apply where the assignor opposed under art. 29. The proposition names only the assignee and omits the trigger and the art. 29 carve-out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Rewrite: if the assignee or the worker brings a dispute before the court and the employer is notified by judicial letter, the employer keeps the disputed increase unavailable from the next pay date until notice of the order (art. 31bis: except where the worker opposed the assignment under art. 29).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95214bec1a16b8573d9308c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dd0517f45301911b01584a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39d0d6820583596981ad297f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e754293551c4721f3e247df9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Judicial Code arts. 1409 and 1409quater (amounts and proofs referred to; not re-read)"
+      ],
+      "attestation": {
+        "propositionSha256": "37f1d31536234e4c180c74bcbfcfcfd55a61bc08a225dcfe2818aa6233fed209",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Justel text of the Wage Protection Act of 12 April 1965 (all employers and workers, art. 1) read; it applies to a Belgian construction employer and its workers.",
+        "blind": true
+      },
+      "notes": "Effect from the month after receipt with ten working days and the cumulative conditions match the text."
+    },
+    {
+      "propositionId": "lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64",
+      "inputSha256": "1a9a0c2050752bb07976a5fc785067419becbae087581c301bd2f5359976d965",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e738e4a9114107d5c945fd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1a9a0c2050752bb07976a5fc785067419becbae087581c301bd2f5359976d965",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Justel text of the Wage Protection Act of 12 April 1965 (all employers and workers, art. 1) read; it applies to a Belgian construction employer and its workers.",
+        "blind": true
+      },
+      "notes": "Art. 36 and art. 1, second paragraph, 2° (assimilated employers) checked; RD no. 5 of 1978 archived Justel text shows it still in force."
+    },
+    {
+      "propositionId": "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+      "inputSha256": "1c91b3cd49b88dfea949a781a9e4a4d3a10dd97730dea1b47a193355ef68725c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 19 refers dynamically to 'the law on units, measurement standards and measuring instruments' (Act of 16 June 1970). The archived Code of Economic Law (economic-law-code-2013) now contains those rules in Book VIII, Title 3 (legal units art. VIII.33-VIII.39, calibrated instruments art. VIII.43-VIII.54). The proposition does not say where the referenced rules now sit; whether the 1970 Act was formally repealed was not visible in the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a limitation that the referenced units and calibration rules are now found in Code of Economic Law Book VIII, Title 3 (archived economic-law-code-2013), and that the repeal of the Act of 16 June 1970 was not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ec43794bc4c2929648b4bcb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2463e37a1f35e143bfa7c2ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18ec40f5ac68970a4e5c5856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5064abaf3bc68fe3275e1cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decrees under art. 20 of the Wage Protection Act (not archived)"],
+      "attestation": {
+        "propositionSha256": "1c91b3cd49b88dfea949a781a9e4a4d3a10dd97730dea1b47a193355ef68725c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Justel text of the Wage Protection Act of 12 April 1965 (all employers and workers, art. 1) read; it applies to a Belgian construction employer and its workers.",
+        "blind": true
+      },
+      "notes": "Arts. 19, 20 and 22 match the text."
+    },
+    {
+      "propositionId": "lk-30491791-cb74-4e13-a1c7-a16fa35a6506",
+      "inputSha256": "4e03aeb9147b1585f12d14409275286665137bd750812b9908f5e2e19194bf8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f78b273552aebf88e0222b80",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-15cabdc4401969fe1d11c126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb6bb5351a200a37b10ff0f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ec43794bc4c2929648b4bcb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "4e03aeb9147b1585f12d14409275286665137bd750812b9908f5e2e19194bf8d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Justel text of the Wage Protection Act of 12 April 1965 (all employers and workers, art. 1) read; it applies to a Belgian construction employer and its workers.",
+        "blind": true
+      },
+      "notes": "Arts. 16 and 17 match the text; low product relevance."
+    },
+    {
+      "propositionId": "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+      "inputSha256": "ab33f955fbb01f150e737586ef1ea9fd1b6b6e5a2d37c60b50e778bd6d804cd9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The proposition says the binding decree of the PC 124 agreement of 12 June 2014 (123026/CO/124) was not found. It is archived: royal decree of 10 April 2015 (pc124-cao-binding-2015-04-10-working-conditions-123026, Gazette 29 April 2015) makes it generally binding, with arts. 6 and 7 identical and scope art. 1 covering PC 124 employers and their workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e18"],
+          "proposedCorrection": "Replace 'deposited text, its binding decree was not found' with 'made generally binding by the royal decree of 10 April 2015 (archived); later PC 124 agreements replacing arts. 6 and 7 were not checked'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2751d491bbf7b924a6bd4afb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d259e16e615a1422b00fd75e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0bd50622b2b476eb55b328",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dbb4eea20586f59023f1f6a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-15646291b41d4a0fc3a6de8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f30736457c4763b6ec06b2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-57d30f23caee3e38c50c9fd8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9bbe38192263c541a949bcf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf93a8d426df4a629ab9b45f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-698215664c3a50b2aa2e7747",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ab33f955fbb01f150e737586ef1ea9fd1b6b6e5a2d37c60b50e778bd6d804cd9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Justel text of the Wage Protection Act of 12 April 1965 (all employers and workers, art. 1) read; it applies to a Belgian construction employer and its workers.",
+        "blind": true
+      },
+      "notes": "Art. 23 list, one-fifth cap and exceptions match the text; Programme Act 2022 art. 53 in force since 1 January 2023 (art. 56); RVA leaflet correctly labelled guidance and no reading chosen on the open interaction."
+    },
+    {
+      "propositionId": "lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a",
+      "inputSha256": "c1f28a2ff0495e8707a2811c424d30f045fdcd7d6465a68f9338ccc6d3351b02",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Eligibility requires that all shift workers receive a 'ploegenpremie', which § 1/1 defines by reference to art. 275/5, § 1, seventh paragraph. That definition is omitted. In the archived FisconetPlus texts it requires a premium raising hourly pay for shift work by at least 2% and, for premiums from 1 April 2024, laid down in a CAO, work rules or employment contract (income 2025); the Programme Act of 30 May 2026, art. 34 (applicable to pay from 1 June 2026, art. 35) replaced it: premium for shift work of at least 2%, laid down in a CAO, work rules or employment contract, and a night premium of § 2 also counts (income 2026/2027 versions). This changes eligibility for the exemption amount.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e15"],
+          "proposedCorrection": "Add a condition: the shift premium is the premium of art. 275/5, § 1, seventh paragraph — at least 2% of hourly pay for shift work and laid down in a CAO, work rules or employment contract; from 1 June 2026 (Programme Act 30 May 2026, arts. 34-35) the replaced wording applies and a night premium under § 2 counts as a shift premium. Cite the archived income-tax-code-art-275-5 versions and programme-act-2026.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the Income Tax Code is not archived in consolidated form, but FisconetPlus versions of art. 275/5 (income 2020-2027 and historical) and income-tax-code-1992 are archived; the income 2027 version still ends § 1/1 and § 3/1 on 31 December 2026 and no extension was found in the archived 2026 acts (Programme Act 30 May 2026, personal income tax reform act 15 July 2026).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Replace the limitation with a reference to the archived consolidated art. 275/5 versions and state that no extension beyond 31 December 2026 appears in them.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-669bc7eac53eb13a42f1e380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce7a91921537576f1d789f95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c93b481944861e8ddfd25b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb7f7468de9a91c314bde179",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63e7a5d0687b55d01687ccd",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree setting the proof modalities for § 1/1 (not read)"],
+      "attestation": {
+        "propositionSha256": "c1f28a2ff0495e8707a2811c424d30f045fdcd7d6465a68f9338ccc6d3351b02",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer of category-1 workers with qualifying shift work, including a construction company; checked against the act and the archived art. 275/5 versions.",
+        "blind": true
+      },
+      "notes": "Rates 22.8% and 2.2 points, one-third test, non-cumulation and end date match the text; definition of shift premium and its 1 June 2026 amendment missing."
+    },
+    {
+      "propositionId": "lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905",
+      "inputSha256": "04f8a2b536e934491332784385fd28045679070d8f081b04071869d13ce79c33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'Het loon in geld' means the wage in money (as opposed to in kind), not cash; under art. 5, § 1 the wage is paid in scriptural money by default. Calling it 'cash wages' could be read as hand-to-hand payment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Use 'wages in money' (not in kind) in the title, action and condition.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e27a51a10b6a5abb5dfa093c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-90e60a778c8216a697caccd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "04f8a2b536e934491332784385fd28045679070d8f081b04071869d13ce79c33",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Archived Justel text of the Wage Protection Act of 12 April 1965 (all employers and workers, art. 1) read; it applies to a Belgian construction employer and its workers.",
+        "blind": true
+      },
+      "notes": "Art. 4 three paragraphs match; art. 5 read as context."
+    },
+    {
+      "propositionId": "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+      "inputSha256": "52104c28b84f708712a81a4bdd91580898dda795c638d5fabf059d7caef2f050",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0a88afbe7a51d152f47a0e33",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-586c458d4878a2334fd74dd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e30bd877c4550155cdeee4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98820bdd8b2f43f17f993f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7e40971f899372709f2ae74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2492181937206913f2ab9310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19c777947922027fe031bf38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c7638e7d7931eecfa89dc02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree under art. 60 of the Act of 12 May 2024 (proof rules; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "52104c28b84f708712a81a4bdd91580898dda795c638d5fabf059d7caef2f050",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Autonomous credit for employers subject to the Act of 5 December 1968, which includes a Belgian construction employer; arts. 56-61 read.",
+        "blind": true
+      },
+      "notes": "79.3% threshold, 59.57% minimum, 7.5-point cap, formula, exclusions and 2024-2027 window match; no later amendment found in the archive; the non-resident limit (art. 57, 5°) is not material here."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6252 propositions; no error and no warning for the ten assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6252 records, 162 edges: 0 errors, 4 warnings (none for this package), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
