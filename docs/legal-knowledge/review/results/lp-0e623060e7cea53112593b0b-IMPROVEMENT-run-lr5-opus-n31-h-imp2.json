@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e623060e7cea53112593b0b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-h-imp2",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e5c0204a8acdd35877499faf65b3b91d2f067d44",
+  "startedAt": "2026-12-11T16:52:01Z",
+  "completedAt": "2026-12-11T16:55:12Z",
+  "assigned": ["lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6"],
+  "items": [
+    {
+      "propositionId": "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6",
+      "inputSha256": "201bcab02da706e65102141caf9f915486762d22ee7c013ac91e931a18745512",
+      "outputSha256": "d543d2267d2b117d58c52a32efb024d67fa31950be46252af4c85389b6bbe841",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/8",
+          "explanation": "[Opus fin-h-a f1] Exemption 9 omits its second sentence (municipal exemptions based on research by a recognised archaeologist employed by the recognised immovable-heritage municipality), and the sixth-paragraph definition behind exemption 1 is not summarised.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e7"],
+          "proposedCorrection": "Add the second sentence of exemption 9 and the sixth-paragraph definition for exemption 1.",
+          "resolutionNote": "Extended quote e15 with the second sentence of 9° and added e19 (art. 5.4.1, sixth paragraph, version 1455665); exemption texts 1° and 9° updated. Dated limitation added.",
+          "resolutionEvidence": ["p-1d887400c37a314050e1a07d"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus fin-h-b f1] Exemption 9 quote (e15) omits its second sentence, and the sixth paragraph of art. 5.4.1 defining the areas without expected heritage (exemption 1) is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e15"],
+          "proposedCorrection": "Add the second sentence of 9 and a pointer to the sixth-paragraph definition for exemption 1.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Resolved by the same edit as f1.",
+          "resolutionEvidence": ["p-1d887400c37a314050e1a07d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "LR5 improvement 2; review stays null until re-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 24
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

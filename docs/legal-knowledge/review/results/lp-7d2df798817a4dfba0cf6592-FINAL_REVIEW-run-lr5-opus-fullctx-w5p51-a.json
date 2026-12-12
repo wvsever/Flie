@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7d2df798817a4dfba0cf6592",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p51-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4fa7e800d88518a050a3980656499f58d63c5176",
+  "startedAt": "2026-12-12T00:12:49Z",
+  "completedAt": "2026-12-12T00:15:26Z",
+  "assigned": [
+    "lk-a1e63b42-1fe5-4517-8237-4d6dcf4c88ab",
+    "lk-d7a38811-f2d3-4fae-a257-7ef92f4dc959",
+    "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+    "lk-68f21792-e93a-4de1-aff5-e97061e467a2",
+    "lk-6d29dfc6-24e2-4197-86c7-a5c7ef82bc86",
+    "lk-ba4f0324-050d-4e09-b463-c87078c6d342",
+    "lk-d9e04195-0f4b-406d-a01f-bf8703a478b6",
+    "lk-ef17af57-85db-49dc-93b9-f47dfc22b03c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a1e63b42-1fe5-4517-8237-4d6dcf4c88ab",
+      "inputSha256": "b704b664cce4c4619b1184d206ee93a1c3e7e7369b1575e20a3b3afe6cb68d5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say the implementing royal decree is not archived. contribution-reductions-royal-decree-2003-05-16 (Justel, text updated to 7 July 2026) is archived. Its art. 16, para. 1, was replaced by KB 2026-06-30/01, art. 2, in force 1 July 2026: G21 for the whole employment of a first worker hired from 1 July 2026, and G1 for at most 12 quarters within 20 for a 2nd to 5th worker hired from 1 July 2026. Its art. 2 also defines G21 by reference to art. 336. The amendment claims are correct. Whether the KB of 30 June 2026 also holds the art. 107 transitional regime in its own articles was not checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Replace 'the royal decree under art. 107 remains unarchived' with a note that the consolidated RD of 16 May 2003 is archived (art. 16 as amended by KB 2026-06-30/01, in force 1 July 2026). Keep the art. 107 transitional regime marked as not verified unless the KB's own transitional articles are archived.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-827740c8739e22977acf1fae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e4f8b45a5558ad840c3b83c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d55dcc8a4346241fd3c2485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b17c1b122e772fb3a2ca20fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7511aeba68caa1e34022c685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821dbb1eaacf0e73a035722e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78993d62a1de8d4d364c39c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe9d09387da200dce30b8a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-878601fb1cddad1196ffaebf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb9bc1137f65adfc612aeee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e85f177c39b083f283a24b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc16d7332da5307539568bb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bad26eb9ac218f81124bb3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64668f457aabfce0fb7392b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea72d2c8017e2047ea51f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dadb3e8409468677178e2c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25dbef82668e7852605714f1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 30 June 2026 (KB 2026-06-30/01) as published, for any autonomous art. 107 transitional articles"
+      ],
+      "attestation": {
+        "propositionSha256": "b704b664cce4c4619b1184d206ee93a1c3e7e7369b1575e20a3b3afe6cb68d5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian legislation applying to private-sector employers, including construction companies (PC 124) employing workers in Belgium.",
+        "blind": true
+      },
+      "notes": "Amendment claims (G21 EUR 2,000, three to five, in force 1 July 2026) match arts. 103, 104, 107 and 108 and the consolidated arts. 336 and 342. The implementing RD is archived and agrees."
+    },
+    {
+      "propositionId": "lk-d7a38811-f2d3-4fae-a257-7ef92f4dc959",
+      "inputSha256": "1d5a5ab8bdf3b02ef33b7e43b1ef8d7f78d4daf96ed52dc8b19d498186e418bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations still say the royal decree of 16 May 2003 is not archived. contribution-reductions-royal-decree-2003-05-16 (text updated to 7 July 2026) is archived and shows chapter VI and arts. 21 to 28 'Opgeheven bij W 2026-05-30/01, art. 112', in force 1 July 2026. That confirms art. 112, but the archive does not hold the wording as it stood on 30 June 2026. Art. 353ter, which art. 113 excludes during the transition, is the continuation of reductions after legal restructurings. The timing entry's 'remaining term of the scheme' is one reading of 'resterende looptijd' and should be marked as such.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Update the stale limitation: the consolidated RD of 16 May 2003 is archived and shows arts. 21 to 28 as repealed from 1 July 2026, without their former wording. Explain that art. 353ter is the continuation of reductions after restructurings. Mark 'remaining term (of the scheme)' as an interpretation of 'resterende looptijd'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dcaaffc59b1487d2d673a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4c9390335fe96c8c31e82a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0236ca621fba1a471d84b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d557811a17c9fe49501c949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b485fbe809305ad90009620b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cee52ea1793b1cc34be5cfd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-878601fb1cddad1196ffaebf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb9bc1137f65adfc612aeee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e85f177c39b083f283a24b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3912296f0d70959c8919a6ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c67387459059d7bfe026397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d784f3feb55efc945e55ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5a830710ee6fc49cf4f786",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c68291aed9e517ba6d5d3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed8a947b86c4c6918147bc3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa8d05d96894d844cad3c912",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51312df35b76663f5041ff3c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act (I) arts. 348-353 and RD 16 May 2003 arts. 21-28 as they stood on 30 June 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "1d5a5ab8bdf3b02ef33b7e43b1ef8d7f78d4daf96ed52dc8b19d498186e418bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian legislation applying to private-sector employers, including construction companies (PC 124) employing workers in Belgium.",
+        "blind": true
+      },
+      "notes": "Repeal (arts. 111-112), transitional retention for schemes introduced before 1 July 2026 as they stood on 30 June 2026, exclusion of art. 353ter and the 1 July 2026 commencement are correctly stated."
+    },
+    {
+      "propositionId": "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+      "inputSha256": "223799f37b6f020f1e8eb8c2f3298caad30f1b5b02e535e9b4c2728412553d3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The title and condition state without qualification that holiday work is allowed where Sunday work is allowed under the Labour Act. For the audience, the construction-works Act of 6 April 1960 (construction-works-act-1960, Justel updated to 1 June 2026) also applies. Art. 4, 4°, forbids carrying out the works listed in art. 1 on a public holiday or paid replacement day, and art. 4, 3°, forbids them on Sundays. Under art. 5 the working-time derogations (such as Sunday work allowed by the Labour Act) remain available. But when works are carried out outside the art. 4 limits, the Minister must be informed in the way and within the time the King sets, unless the work schedule is in the work rules. An employer without work rules available at the place where the works are carried out cannot invoke the derogations. A construction company relying on this record would treat holiday work as allowed without that notice and work-rules condition. The record's limitation names only sector rules under art. 12 or the Labour Act, not this Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or exception: for works covered by the Act of 6 April 1960 (art. 1 list, art. 3 exclusions), art. 4, 4°, prohibits work on public holidays and paid replacement days. A derogation under the working-time laws can be relied on only as art. 5 allows: the Minister is informed as the King prescribes unless the schedule is in the work rules, and the work rules must be available at the site. Cite construction-works-act-1960 arts. 4 and 5. Qualify the title ('...where Sunday work is allowed, subject for construction works to the 1960 Act').",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The King used the art. 11, third paragraph, power. Royal decree of 18 April 1974 (royal-decree-1974-04-18), art. 1bis: a part-time worker employed on a public holiday is entitled to catch-up rest equal to the actual duration of the work done that day. The full-day / half-day quantities therefore do not apply to part-time workers. The record mentions the power only in the abstract.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e10"],
+          "proposedCorrection": "Add an exception: for part-time workers, catch-up rest equals the actual duration of the work on the holiday (RD 18 April 1974, art. 1bis).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03868b11f2d0ad2bc16bce7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4504dd88c364e53a767f6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea43371c55879a264aada94d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4877576935ea42f3aa2402aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-665fdd4a1c52ecb27e4b7de8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decree on the ministerial notice under art. 5 of the Act of 6 April 1960"
+      ],
+      "attestation": {
+        "propositionSha256": "223799f37b6f020f1e8eb8c2f3298caad30f1b5b02e535e9b4c2728412553d3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian legislation applying to private-sector employers, including construction companies (PC 124) employing workers in Belgium.",
+        "blind": true
+      },
+      "notes": "Art. 10 and 11 wording is quoted correctly. The construction-specific overlay of the 1960 Act and the part-time rule in RD 1974 art. 1bis are missing."
+    },
+    {
+      "propositionId": "lk-68f21792-e93a-4de1-aff5-e97061e467a2",
+      "inputSha256": "bf86c3212c1413dbb9a2e2f5bb1404020ae616f4015a1e25ae9b78e7e231a9b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "Exception 3 (art. 10 derogation) refers to lk-62f2468a for the consequences. For construction works it should also point to the Act of 6 April 1960. Art. 4, 4°, separately prohibits the works on public holidays and paid replacement days, and art. 5 makes the working-time derogations usable only with notice to the Minister (unless the schedule is in the work rules) and work rules available on site. The prohibition itself is correctly stated. The ten holiday dates are in royal-decree-1974-04-18, art. 1, which is archived; the record says it is not part of this package.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "In exception 3, add: 'for construction works covered by the Act of 6 April 1960, see arts. 4 and 5 of that Act (separate prohibition; derogations need ministerial notice unless in the work rules, and work rules on site)'. Optionally cite RD 18 April 1974 art. 1 for the ten dates.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-949370b6f6e64dd7a3ba7108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d64d489c7bef15bd9812e81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef70dbeed8d4d2faf1d2ab5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2530f5f3042375633e6cdd95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d23a246bb64a4a061e36e77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2131697b27055a5de7f16b8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dddbece621799c176ae471f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b69595e3cc79174ae6ba8cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-863d37dbaf40933dd57c0f9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e9c5e11b93f0c8bf81fe957",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03868b11f2d0ad2bc16bce7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4504dd88c364e53a767f6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea43371c55879a264aada94d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decree on the ministerial notice under art. 5 of the Act of 6 April 1960"
+      ],
+      "attestation": {
+        "propositionSha256": "bf86c3212c1413dbb9a2e2f5bb1404020ae616f4015a1e25ae9b78e7e231a9b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian legislation applying to private-sector employers, including construction companies (PC 124) employing workers in Belgium.",
+        "blind": true
+      },
+      "notes": "Scope (art. 1), extension or exclusion by RD (art. 2), work abroad (art. 3), PWA (art. 3bis) and the ten-holiday prohibition (art. 4) match the text."
+    },
+    {
+      "propositionId": "lk-6d29dfc6-24e2-4197-86c7-a5c7ef82bc86",
+      "inputSha256": "989d81aedc92facbeb27d284f9a3a0ed8b15dec84a3106b57a0d4db45a36930e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record says the royal decree of 18 April 1974 was not read, but it is archived (royal-decree-1974-04-18, updated to 14 February 2008) and sets the conditions the record leaves open. Art. 9: the employer employing the worker at that time pays. Art. 10: no pay for a holiday when the worker was absent without justification on the usual working day before or after it, with justified absences listed in art. 11. Art. 12: during suspension, pay is kept only within 30 days (illness, accident, maternity, recognised strike) or 14 days (other suspensions) of its start. Art. 13: partial unemployment. Art. 14: holidays within 14 or 30 days after the contract ends. Art. 15: only the difference where accident or occupational-disease benefits are paid. The record flags that conditions exist, so this is not material, but it is worth adding.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Replace the 'royal decree not read' limitation with the RD 1974 conditions (arts. 9, 10-12, 14, 15), or at least cite them as conditions on the art. 14 entitlement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-665fdd4a1c52ecb27e4b7de8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4fb75bf9d2de2a959e7862d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42cf856ba3986d2b17df503c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c938cac190e818ff1ef41ad5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 generally binding agreements charging the subsistence fund with public-holiday pay"
+      ],
+      "attestation": {
+        "propositionSha256": "989d81aedc92facbeb27d284f9a3a0ed8b15dec84a3106b57a0d4db45a36930e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian legislation applying to private-sector employers, including construction companies (PC 124) employing workers in Belgium.",
+        "blind": true
+      },
+      "notes": "Arts. 14 and 15 are correctly stated. The PC 124 subsistence-fund position is left open, and the record says so."
+    },
+    {
+      "propositionId": "lk-ba4f0324-050d-4e09-b463-c87078c6d342",
+      "inputSha256": "015ee2caa563401bbc857c0b22984177cf6a236d5ce286209c96004f56ee7103",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d23a246bb64a4a061e36e77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2131697b27055a5de7f16b8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa85fbb13ac1f5b740ca77a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b69595e3cc79174ae6ba8cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-863d37dbaf40933dd57c0f9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e9c5e11b93f0c8bf81fe957",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "015ee2caa563401bbc857c0b22984177cf6a236d5ce286209c96004f56ee7103",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian legislation applying to private-sector employers, including construction companies (PC 124) employing workers in Belgium.",
+        "blind": true
+      },
+      "notes": "Art. 5 is correctly stated. The archived RD of 18 April 1974 contains no make-up exception, so the \"cases set by the King\" are unread elsewhere, as the record says."
+    },
+    {
+      "propositionId": "lk-d9e04195-0f4b-406d-a01f-bf8703a478b6",
+      "inputSha256": "a332b3a2ad6e34fcc9122020efe8413fcf014293b02492717a669ca1afee0b87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4877576935ea42f3aa2402aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-665fdd4a1c52ecb27e4b7de8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4fb75bf9d2de2a959e7862d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a332b3a2ad6e34fcc9122020efe8413fcf014293b02492717a669ca1afee0b87",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian legislation applying to private-sector employers, including construction companies (PC 124) employing workers in Belgium.",
+        "blind": true
+      },
+      "notes": "Art. 13 paras. 1-3 (work-rules dates, the notice before 15 December, the para. 2 variant with a copy to the official, and notice to the official within eight days and before the catch-up rest) are correctly stated."
+    },
+    {
+      "propositionId": "lk-ef17af57-85db-49dc-93b9-f47dfc22b03c",
+      "inputSha256": "48493e707e00b1fad59a20d1331385817d0528ec3bb342dd9580317cef329984",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2131697b27055a5de7f16b8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa85fbb13ac1f5b740ca77a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-464c1333c58a84fa47c51df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-060aa16377733b48a8b7173c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03868b11f2d0ad2bc16bce7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4504dd88c364e53a767f6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "48493e707e00b1fad59a20d1331385817d0528ec3bb342dd9580317cef329984",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian legislation applying to private-sector employers, including construction companies (PC 124) employing workers in Belgium.",
+        "blind": true
+      },
+      "notes": "Arts. 6-9 cascade and the 1 October notice and generally binding condition match the text. The art. 3bis PWA exclusion is not mentioned, which does not matter for construction."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

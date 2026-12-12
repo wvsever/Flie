@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db04dab52dd5055ef50d8cb2",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p15-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:54:47Z",
+  "completedAt": "2026-12-11T22:58:04Z",
+  "assigned": [
+    "lk-ba57cc98-1ef1-48df-97cb-13456a40cb43",
+    "lk-bd45fcae-a818-4a8a-9c71-895ba921368c",
+    "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+    "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+    "lk-c464def0-e706-4cdf-84d5-4f9ed4f34bc6",
+    "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+    "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994",
+    "lk-cd745702-9340-4061-a658-1e3cbeecacec",
+    "lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a",
+    "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ba57cc98-1ef1-48df-97cb-13456a40cb43",
+      "inputSha256": "a06c7822e0aa76632fa3983626a0ab663f0a4f35ca6e0b0d95da51a0245b14bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 22bis § 4 (clause deemed non-existent when annual pay does not exceed the indexed EUR 16,100 base amount, when the training is not specific, when it is required by law or regulation for the occupation, or when it is under 80 hours or below twice the average minimum monthly income) and § 8 (first and third conditions of § 4 disapplied for regional shortage occupations) are stated only in limitations, while /exceptions lists § 6 and § 9 as if complete. Because many construction workers may fall under the wage threshold, the void-clause cases belong in the operative claims. The limitation also still says § 4 is 'outside this package' although the later note quotes it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a condition or exception: the clause is deemed non-existent in the four § 4 cases (wage threshold indexed yearly under art. 131; current amount not in the archive), with § 8 disapplying the wage and legally-required-training conditions for regional shortage occupations; remove the outdated 'outside this package' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a31121073cf382246b87969b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038e741e60ed092ad4665868",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a06c7822e0aa76632fa3983626a0ab663f0a4f35ca6e0b0d95da51a0245b14bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Limits, percentages, 30% cap, § 6 and § 9 verified against archived art. 22bis §§ 5-9; amounts and footnotes match. The § 4 void cases sit only in limitations."
+    },
+    {
+      "propositionId": "lk-bd45fcae-a818-4a8a-9c71-895ba921368c",
+      "inputSha256": "621af5aaa6d5774078e5c42bbc35d33daee074d736e194a4f65d4990babc9382",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eb7fcbc704b29d2f528c793a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "621af5aaa6d5774078e5c42bbc35d33daee074d736e194a4f65d4990babc9382",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Art. 18 read whole with art. 17, 19 and wage protection act art. 23 (one-fifth cap on deductions); whistleblower paragraphs (2023) and the derogation by generally binding CAO are captured. No missed derogation found."
+    },
+    {
+      "propositionId": "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+      "inputSha256": "4c38518ac4fc0f8c48dbef9fbfdf5b5f931ace7ca8c142a283242e7f2d7154ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39453a5761f30f3617bcca5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c8d363a8c0105844ccae22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees under art. 53 (if any)",
+        "National collective agreements nos. 12bis/13bis"
+      ],
+      "attestation": {
+        "propositionSha256": "4c38518ac4fc0f8c48dbef9fbfdf5b5f931ace7ca8c142a283242e7f2d7154ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Art. 52 § 1 and the 2013 repeal of the waiting day verified. Relapse rule (§ 2, eight weeks from 1 January 2026), § 3 exclusions, § 5 adapted work, § 6 and § 7 are carried by separate existing records (lk-1a1f621d, lk-692207fa, lk-4e5334ab, lk-ac46c8cb), so the empty exceptions array is not a material gap. The one-month seniority condition is unbracketed in the archive updated to 15 June 2026; art. 53 lets the King change it (no decree read)."
+    },
+    {
+      "propositionId": "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+      "inputSha256": "30f464d8de27b598761cc6fa91c2ed5a81937ecb957f2ecf48ddf8cca9ff46d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-038e741e60ed092ad4665868",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "30f464d8de27b598761cc6fa91c2ed5a81937ecb957f2ecf48ddf8cca9ff46d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Art. 22bis §§ 1-3 verified (writing on pain of nullity, per worker, by start of training, open-ended contracts only, contents, CAO exclusions). PC 124 training CAOs (art. 53/60) only refer to art. 22bis and exclude nothing."
+    },
+    {
+      "propositionId": "lk-c464def0-e706-4cdf-84d5-4f9ed4f34bc6",
+      "inputSha256": "6fe53f2f746809eedb35972b977f05696094f790f3bcb60b3cc0a287fd9ee593",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree of 28 August 1963 on short leave (kort verzuim)"],
+      "attestation": {
+        "propositionSha256": "6fe53f2f746809eedb35972b977f05696094f790f3bcb60b3cc0a287fd9ee593",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Art. 30 § 1 verified; the royal decree of 28 August 1963 listing events and days is not archived and is correctly stated as unread."
+    },
+    {
+      "propositionId": "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+      "inputSha256": "3e5ba207be7c9f9363f7efcc38e8db40d7d93dabaaf601463910ed6170a32589",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 30quater § 2, second paragraph, reads 'Vanaf 1 januari 2008 verhoogt de Koning ... het aantal dagen ... tot maximum 10 per kalenderjaar en per gezin': the King must raise the number of days from 1 January 2008 (to at most 10 per calendar year and family). The title presents 'up to five days a year' as the operative cap and the increase as optional ('King may raise'). Under the Act itself the 5-day figure is not the value in force after 2008; the operative number is whatever the implementing royal decree set (not archived; commonly reported as more than five). A company reading the title would refuse foster-parent absence days the worker is entitled to.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retitle, e.g. 'Foster parents: right to absence for placement-related duties; Act's 5 days a year must be raised by royal decree from 2008 (max 10 per calendar year and family); current number unknown'. State in quantities that 5 days is the Act's base figure, superseded by the implementing royal decree (unread, value UNKNOWN), and do not present 5 as the current maximum.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says nothing about pay during the absence, the notice to the employer (left to the King) or the separate long-term foster-parent leave of art. 30sexies; a reader may assume the absence is paid by the employer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that pay, notice and the definition of foster parent are set by the unread royal decree, and that art. 30sexies foster-parent leave is a different right.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree implementing art. 30quater § 2 (number of foster-care absence days)"
+      ],
+      "attestation": {
+        "propositionSha256": "3e5ba207be7c9f9363f7efcc38e8db40d7d93dabaaf601463910ed6170a32589",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Title understates the entitlement: the Act obliges the King to raise the 5 days from 2008."
+    },
+    {
+      "propositionId": "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994",
+      "inputSha256": "a7a12ce458364c40cd042846d1deaa44d8fdd4c91060ec3e158ea563c778da08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The six-month condition omits that the period is interrupted by an effective return to work unless incapacity recurs within the first fourteen days, and that a failed procedure can be restarted only after a new six months. The Act of 19 December 2025 that replaced the former period with six months (in force 1 January 2026) is not archived, so any transitional rule for incapacities already running is unread.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add the fourteen-day interruption rule and the restart rule to conditions/timing, and a limitation that transitional provisions of the Act of 19 December 2025 were not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7f0f1e0981122290032a7cc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 19 December 2025 (W 2025-12-19/20) amending art. 34"],
+      "attestation": {
+        "propositionSha256": "a7a12ce458364c40cd042846d1deaa44d8fdd4c91060ec3e158ea563c778da08",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Art. 34 §§ 1-4 read in full, including the three alternative termination cases; well-being code art. I.4-82/1 (6 months) agrees. The RIZIV notification and EUR 1,800 contribution are in a separate record (lk-08bec99c)."
+    },
+    {
+      "propositionId": "lk-cd745702-9340-4061-a658-1e3cbeecacec",
+      "inputSha256": "59d67bcbc2f5cb8659d4f028b448cd5f96f24a01715e51d46a293934f278f20a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "59d67bcbc2f5cb8659d4f028b448cd5f96f24a01715e51d46a293934f278f20a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Art. 31/1 verified; related art. 52 § 5 (no guaranteed wage for new incapacity during adapted work) is a separate existing record."
+    },
+    {
+      "propositionId": "lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a",
+      "inputSha256": "ac37bf3790e0ce8fda1d50b17bd490a5327afd237681a2a35258c95c1d4f1f0f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac37bf3790e0ce8fda1d50b17bd490a5327afd237681a2a35258c95c1d4f1f0f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Art. 30 §§ 2-5 verified: 20 days for births from 1 January 2023, four months, three days employer-paid, rest by health insurance, prior notice, protection to five months after birth with six months' pay, non-renewal presumption with three months' pay."
+    },
+    {
+      "propositionId": "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+      "inputSha256": "33b23832c349e05ee997cbcbb0e54b6a47cda5e65f1a8220361a630ac132631c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 127 of the same Act makes the first three working days of a student contract a trial period in which either party may end the contract without notice or compensation (successive trial periods in the same function forbidden), and art. 129 lets the employer end it after more than seven days of incapacity against payment of the notice wage. Neither is mentioned. Also the condition describes art. 37/4 as 'form and start of notice'; art. 37/4 defines seniority, while art. 37/1 starts the notice on the Monday after the week of notification.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add art. 127 (trial period, no notice in the first three working days) and art. 129 as exceptions, and correct the condition: art. 37 (written notice, form, nullity), art. 37/1 (notice starts on the following Monday), art. 37/4 first and second paragraphs (seniority).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17175eab05756527b42e3ac6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "33b23832c349e05ee997cbcbb0e54b6a47cda5e65f1a8220361a630ac132631c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act 1978 is federal Belgian law applying to private-sector employers, including construction (PC 124) companies and their workers.",
+        "blind": true
+      },
+      "notes": "Art. 130 figures verified; derogations in arts. 127 and 129 not carried."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

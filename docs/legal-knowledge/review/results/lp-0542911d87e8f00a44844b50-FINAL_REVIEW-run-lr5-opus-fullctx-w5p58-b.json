@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0542911d87e8f00a44844b50",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p58-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4fa7e800d88518a050a3980656499f58d63c5176",
+  "startedAt": "2026-12-12T00:17:11Z",
+  "completedAt": "2026-12-12T00:19:35Z",
+  "assigned": [
+    "lk-04962908-1428-44b4-9c82-48a8430488b0",
+    "lk-39fb0d38-5c12-4477-b459-56f132054553",
+    "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+    "lk-6d162466-df3d-4e21-9845-6769164a077a",
+    "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+    "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+    "lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc",
+    "lk-f7cb73bd-ec84-418a-a547-8644c449450b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04962908-1428-44b4-9c82-48a8430488b0",
+      "inputSha256": "6f87f06160a7deb2013bf694c8ad790ff7760f3f23e4c634a078b1a329237e6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c094245ae73cb7cce723c8ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c568ebabe89c7b8a7b5118f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbd6932a9b57f52753c0be8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f87f06160a7deb2013bf694c8ad790ff7760f3f23e4c634a078b1a329237e6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 143 of the Social Penal Code applies to any employer in Belgium, including construction employers, that must post the public-holiday replacement notice under article 13 of the Public Holidays Act of 4 January 1974.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 143 as archived; level 1 and the deletion in 1° date from the Act of 15 May 2024 (in force 1 July 2024). Cross-checked against article 13, §§ 1 and 2, of the archived Public Holidays Act (posting before 15 December, copy attached to the work rules). No scope, exception or transitional provision found that changes the record."
+    },
+    {
+      "propositionId": "lk-39fb0d38-5c12-4477-b459-56f132054553",
+      "inputSha256": "31d6a4548ccdcf2927f480df810cd09b6d436ce3ea9ad877dac6021b8f0530ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-257b04d0de4d21d197c9162a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979223ca757177a52820d1d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-814574f54593a52254b3c360",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 7 October 2022 partially transposing Directive (EU) 2019/1152 (not archived; sets the 'cases provided by law' in which an employer may restrict other employment)"
+      ],
+      "attestation": {
+        "propositionSha256": "31d6a4548ccdcf2927f480df810cd09b6d436ce3ea9ad877dac6021b8f0530ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 174/1 applies to every employer of workers covered by the Act of 7 October 2022, which includes Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 174/1 (inserted by the Act of 7 October 2022, in force 10 November 2022). The record correctly keeps 'except in cases provided by law' and states those cases are unknown because the Act of 7 October 2022 is not archived."
+    },
+    {
+      "propositionId": "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+      "inputSha256": "a99f8515c8d466a2a6b67ba9363bac89b414b25e04650910f4f29ec41a4a2003",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The LR5 limitation says neither article states the length of the period over which the average weekly working time must be respected and that article 20bis of the Labour Act of 16 March 1971 was not read, so the length is unknown. Article 20bis is archived (labour-act-1971, passage p-3187d811727ce7eb439c21fa) and its § 1, first paragraph, 1°, states that the reference period is a calendar year unless another period of twelve consecutive months is set, and that neither the work rules nor a collective agreement may derogate from it. The retention deadline of § 2, 3° (and art. 14bis, fourth paragraph, of the Work Rules Act) can therefore be stated as six months after the end of that calendar year or other twelve-month reference period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e14", "e15"],
+          "proposedCorrection": "Replace 'the length remains unknown' with: 'Under article 20bis, § 1, first paragraph, 1°, of the Labour Act (labour-act-1971, p-3187d811727ce7eb439c21fa) the reference period is one calendar year unless another period of twelve consecutive months is set; neither the work rules nor a collective agreement may derogate from it.' Cite that passage as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcb6faac0c1685fa6c54b2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fbbfac2e3d19a669c82167e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3544c67f2f558086927ae262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3131339ad727fd1b9b81e856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c41570ac6046f041091d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab9259e574e50e6d29c546af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b870cd2065df1fdddc351c1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a99f8515c8d466a2a6b67ba9363bac89b414b25e04650910f4f29ec41a4a2003",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Articles 14 and 14bis of the Work Rules Act and article 202 of the Social Penal Code apply to private-sector employers that have work rules, including construction employers.",
+        "blind": true
+      },
+      "notes": "Quotes and the posting duties match art. 202 §§ 1-2 SPC and arts. 14 and 14bis of the Work Rules Act; the archived Work Rules Act gives no electronic alternative for these posted notices (the electronic-document rule in art. 6 concerns individual documents under the Act of 3 June 2007). Only the reference-period length is left unknown although it is in the archived Labour Act."
+    },
+    {
+      "propositionId": "lk-6d162466-df3d-4e21-9845-6769164a077a",
+      "inputSha256": "89c8bda01dbd71f6655df8ee5956fb90222f5ff8ede563bc523b2002a9fa7803",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition says the offence requires the denial to breach 'the Recovery Act of 22 January 1985, the royal decrees implementing it, and the applicable collective labour agreements', which can be read as cumulative. Article 149 ('in strijd met de herstelwet ..., met de koninklijke besluiten ... alsmede met de terzake geldende collectieve arbeidsovereenkomsten') names the body of rules whose breach is punished; a denial contrary to any of them, for example to the time-credit right of a generally binding collective agreement such as CLA No. 103, suffices. The article heading names time credit, which is granted by CLA No. 103, not by the Recovery Act itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7", "e8"],
+          "proposedCorrection": "Reword: 'The denial (or the failure to respect duration or conditions) must be contrary to the rules that grant the right: the Recovery Act of 22 January 1985, its implementing royal decrees or the applicable collective labour agreements (a breach of any of them suffices).'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dde65a1ad62c83b30afffae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b47b27ed0d27e5284536f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be5f0ccb31b15b8d34897b36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Recovery Act of 22 January 1985 containing social provisions and its implementing royal decrees (not archived; define the career-break rights)"
+      ],
+      "attestation": {
+        "propositionSha256": "89c8bda01dbd71f6655df8ee5956fb90222f5ff8ede563bc523b2002a9fa7803",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 149 applies to any employer bound by the career-break and time-credit rules, including Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 149 and the 2022 amendment (Act of 7 October 2022, in force 10 November 2022). Only the cumulative-looking wording of the legal basis needs an edit."
+    },
+    {
+      "propositionId": "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+      "inputSha256": "9a148d0382d760bf7ecced33f3b44199a6bd8420a548160b970977c57c578bb2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The record gives the deadline only as 'within the term set by the King' and says the implementing royal decrees were not verified. The archived implementing royal decree of 28 November 1969 (rsz-royal-decree-1969, art. 33, last paragraph, inserted by the royal decree of 20 July 2000, in force 1 October 2000) sets it: the employer informs RSZ under article 21bis of the Act at the latest on the last day of the month following the complete calendar quarter in which it employed no staff subject to social security.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry citing rsz-royal-decree-1969, art. 33, last paragraph: notification at the latest on the last day of the month following the complete calendar quarter during which no staff subject to social security were employed; adjust the limitation that the implementing decrees were not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-130787ec50606974ba1ea198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-671e9215b59ab1a41035326c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0f8b548ac55bd3d30918ff5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a148d0382d760bf7ecced33f3b44199a6bd8420a548160b970977c57c578bb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 21bis applies to every employer under the Act of 27 June 1969, including construction employers that stop employing staff for a calendar quarter.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 21bis (inserted 1999). The deadline is available in the archived implementing royal decree and should be recorded."
+    },
+    {
+      "propositionId": "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+      "inputSha256": "67290935f45014c432849c40e6213bae9d27600d757b9b919e570dc7681dc39a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The record presents the scope as all employees and employers bound by an employment contract, with exceptions limited to association work (art. 1, § 4) and art. 1, §§ 2-3. It misses that article 2, § 1, of the same Act lets the King restrict the Act to some schemes (2°), set derogating rules (3°) and withdraw from the Act workers in secondary or essentially short-term employment and their employers (4°), and that the archived implementing royal decree of 28 November 1969 uses this power: art. 17bis withdraws from the application of the Act students employed under a student employment contract (title VII of the Act of 3 July 1978) for up to 650 declared hours per calendar year outside compulsory attendance periods, provided they were declared in Dimona; arts. 16, 16bis and 17 withdraw further categories. Construction companies commonly hire students, so a company applying this record would treat student work within the quota as fully subject to the Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add an exception: 'Under article 2, § 1, 2° to 4°, the King may limit the Act to certain schemes, set derogating rules or withdraw categories of workers in secondary or short-term employment; the royal decree of 28 November 1969 (rsz-royal-decree-1969) does so, among others in art. 17bis for students under a student employment contract up to 650 declared hours per calendar year outside compulsory attendance periods, declared in Dimona, and in arts. 16, 16bis and 17.' Cite art. 2 (p-e83c0dd31932819cba7558be) and the royal decree, and state that the list of exclusions is not complete.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The assimilations in art. 1, § 1, 1° b) and 2° b) (persons to whom the King extends the Act under art. 2, § 1, 1°, and the persons designated as their employers) are not recorded; the condition names only apprentices.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to the condition: 'also assimilated are persons to whom the King extends the Act under article 2, § 1, 1°, and the persons He designates as their employers.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe024510a0909936d99ca467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e18fd24956c6c51363b5c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6cfced2d1f894c91208feea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feac0d03323e0caa0d8c9ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "67290935f45014c432849c40e6213bae9d27600d757b9b919e570dc7681dc39a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 27 June 1969 applies to Belgian construction employers and their employees under an employment contract, subject to the exclusions made under article 2.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 1 as archived. Material gap: exclusions made under art. 2, § 1, 4°, notably student work under art. 17bis of the royal decree of 28 November 1969, are missing."
+    },
+    {
+      "propositionId": "lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc",
+      "inputSha256": "6b0ca03d9f8814e7e585fd73745ef1650d501b67ebc44ac2575d6951f704a4a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6b0ca03d9f8814e7e585fd73745ef1650d501b67ebc44ac2575d6951f704a4a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 14, § 4, applies to every employer under the Act of 27 June 1969, including construction employers that reimburse costs.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 14, § 4 (inserted by the Act of 23 December 2009, in force 1 January 2010); the means of proof, the exclusion of the oath and the ex officio additional declaration are rendered correctly. The record does not claim which reimbursements are costs and says so."
+    },
+    {
+      "propositionId": "lk-f7cb73bd-ec84-418a-a547-8644c449450b",
+      "inputSha256": "2455f999c22ea5b223dd6651ded88964eaa55684d7d958c0977589d3fada0329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e1d9374d5a02c4b78b0c6158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f4577aaa34a59e285a205a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9552b0ce95cba5d65e815e13",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2455f999c22ea5b223dd6651ded88964eaa55684d7d958c0977589d3fada0329",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 26 applies to every employer under the Act of 27 June 1969, including construction employers.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 26 (unamended). The second paragraph is filed as a condition though it is a separate duty; the title states both, so no edit is needed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

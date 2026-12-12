@@ -139,6 +139,19 @@ def units_of(source_id, rows, texts):
     return units
 
 
+def navigation_only(unit):
+    """Recognise bare article labels and reference-only concordance rows, not operative text."""
+    if not unit.article or not article_number(unit.article):
+        return False
+    remainder = REFERENCE.sub("", unit.text)
+    return bool(REFERENCE.search(unit.text)) and not re.sub(r"[\s.,;:()–—-]+", "", remainder)
+
+
+def matching_articles(units, number):
+    """Keep distinct substantive occurrences; a trailing table label must not shadow the law."""
+    return [u for u in units if article_number(u.article) == number and not navigation_only(u)]
+
+
 def references(text):
     """Article numbers a text refers to, each with its match offset; a reference to another act is marked external."""
     out = []
@@ -318,7 +331,7 @@ def gather(targets, sources, load, mentions, limits=None):
 
     def article_units(other_sid, number):
         _, other_units = load(other_sid)
-        return [u for u in other_units if article_number(u.article) == number]
+        return matching_articles(other_units, number)
     out = {"target": [], "neighbours": [], "scope": [], "inbound": [], "outbound": [], "external": [], "cited": [],
            "versions": [],
            "amendedBy": [], "externalMore": [], "linked": [], "missing": []}
@@ -350,6 +363,8 @@ def gather(targets, sources, load, mentions, limits=None):
         # Same instrument: articles that refer to the target article (derogations first), and articles it refers to.
         inbound = []
         for unit in units:
+            if navigation_only(unit):
+                continue
             for number in numbers:
                 hits = mentions_article(unit.text, number)
                 if hits and article_number(unit.article) != number:
@@ -361,10 +376,11 @@ def gather(targets, sources, load, mentions, limits=None):
         refs = []
         for unit in wanted:
             refs += [r for r, _, external in references(unit.text) if not external and r not in numbers]
-        labelled = {article_number(u.article): u for u in units if u.article}
-        for number in list(dict.fromkeys(refs))[:lim["outbound"]]:
-            if number in labelled:
-                add("outbound", labelled[number], f"article cited by the target (art. {number})")
+        for number in list(dict.fromkeys(refs)):
+            for candidate in matching_articles(units, number):
+                if len(out["outbound"]) >= lim["outbound"]:
+                    break
+                add("outbound", candidate, f"article cited by the target (art. {number})")
         # Articles of other instruments that the target cites ('artikel 30bis van de wet van 27 juni 1969'): the
         # binding text behind guidance, or the act a decree implements. Binding sources first.
         cited = []
@@ -375,7 +391,7 @@ def gather(targets, sources, load, mentions, limits=None):
                     words = type_words(other)
                     if other_sid == sid or (words and not words.search(before)):
                         continue
-                    for found_unit in article_units(other_sid, number)[-1:]:
+                    for found_unit in article_units(other_sid, number):
                         rank = 1 if other.get("authority") in GUIDANCE else 0
                         cited.append((rank, other_sid, number, found_unit))
         for rank, other_sid, number, found_unit in sorted(cited, key=lambda x: x[:3])[:lim["cited"]]:
@@ -389,7 +405,7 @@ def gather(targets, sources, load, mentions, limits=None):
                         type_words(other).pattern != words.pattern:
                     continue
                 for number in sorted(numbers):
-                    for found_unit in article_units(other_sid, number)[-1:]:
+                    for found_unit in article_units(other_sid, number):
                         if len(out["versions"]) < lim["versions"]:
                             add("versions", found_unit, "same article in another archived version or copy of this instrument")
         # Neighbouring articles (or neighbouring passages when the source has no article labels).

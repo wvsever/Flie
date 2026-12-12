@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-6d225808-837d-40a6-bcb3-be512f2cbf43",
   "kind": "threshold",
   "title": "Lead: the binding biological limit value is 30 micrograms Pb per 100 ml blood up to 31 December 2028 and 15 from 1 January 2029; health surveillance applies when air exposure exceeds 0.015 mg/m3 (40-hour weekly average), when a blood lead level above 9 micrograms per 100 ml is measured, and for female workers of childbearing age, for whom a guidance value of 4.5 is recommended (Codex annex VI.1-2, point 1)",
@@ -206,7 +206,8 @@
     "Research package rq-1b24a6ee7bf1ffea294c62cee70d27e0. Passages cited: p-aad7eb694cd48c5cfc8c5ce4.",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
     "Relevant to renovation work removing old lead paint. The micro sign is replaced by U+FFFD in the extraction; quotes stop before it. Flie should not store blood values; at most that a worker is in a surveillance group.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "LR5 improvement 2026-12-12 (run-lr5-opus-w4-13f4-imp): split into four atomic successors after two LR5 reviews found the record joined independently amendable rules with different actors: lk-3fe6fa9d-41d1-4871-98b5-92dc52d14673 (limit value 30 then 15 micrograms and the transitional surveillance and permission regime), lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9 (health-surveillance triggers, with art. VI.1-37), lk-dfa12874-d14f-4f9a-9191-02b0c828c721 (employer measures above the 4.5 guidance value) and lk-c111fa99-cc91-4182-b68b-467fee4ad01b (occupational physician: more frequent surveillance, information and consent request for the treating physician, which this record omitted). This record keeps its text, evidence and history; read the successors for the current rule. The 'Fable' review no longer binds this digest and was cleared."
   ],
   "secondOpinions": [
     {
@@ -216,14 +217,15 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "4079e53f8eb4e923b6d784d0fdfcb800f227d1bbdc2e804f6be942e121a1bd1e",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Codex annex VI.1-2 point 1 read in full; the lead limit values and their dates, the health-surveillance triggers and the recommended value for female workers of childbearing age are as stated, and it applies to an employer whose workers are exposed to lead, for example in renovation or demolition."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the binding biological limit value for lead and its transitional regime, the health-surveillance triggers, the employer's measures for female workers of childbearing age and the occupational physician's actions; two LR5 reviews (ATOMICITY, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-3fe6fa9d-41d1-4871-98b5-92dc52d14673",
+      "lk-5c2b1ed6-60bf-43b7-a91a-41ccab31e3b9",
+      "lk-dfa12874-d14f-4f9a-9191-02b0c828c721",
+      "lk-c111fa99-cc91-4182-b68b-467fee4ad01b"
+    ]
   }
 }

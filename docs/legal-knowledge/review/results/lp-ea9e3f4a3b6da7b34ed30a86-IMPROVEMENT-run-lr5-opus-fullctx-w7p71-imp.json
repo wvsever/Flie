@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ea9e3f4a3b6da7b34ed30a86",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p71-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "25f59cdc337f825e57c7359b942228813fdefcee",
+  "startedAt": "2026-12-12T01:21:08Z",
+  "completedAt": "2026-12-12T01:23:21Z",
+  "assigned": ["lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f"],
+  "items": [
+    {
+      "propositionId": "lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f",
+      "inputSha256": "3686b0b31f7e472d8f952adb2e2acc091c892c8a4729551fcdef49974bbca114",
+      "outputSha256": "3644ae8dee77b589bb6a499ecf90f8027105c69641743d995a13630c86ba945c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The trigger is that the payee 'has fiscal and non-fiscal debts at the moment of payment', with § 3 as the only exception. Art. 53, first paragraph, 5°, last sentence, of the same code (recovery-code-art-53, which defines the terms 'for the application of arts. 54 to 59') provides that sums covered by a correctly respected payment plan and debts suspended during judicial reorganisation (Code of Economic Law, book XX) are not debts within the meaning of arts. 54 to 59; 5° also includes unpaid art. 54 joint-liability amounts and foreign tax claims under recovery assistance. A company reading this record would withhold 15% from a (sub)contractor whose only debts are under a respected payment plan, which the law does not require. The definition is already recorded in lk-bf226084-6a40-4352-97fa-36af425ea03b, but this record neither states the carve-out nor links it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition/exception citing recovery-code-art-53 (art. 53, first paragraph, 5°): 'debts' means fiscal and non-fiscal debts as defined there, excluding sums under a correctly respected payment plan and debts suspended in judicial reorganisation, and including unpaid art. 54 joint-liability amounts and assisted foreign tax claims; add a DEPENDS_ON (or DEFINES-target) relationship to lk-bf226084-6a40-4352-97fa-36af425ea03b with its digest; note that in practice the FPS Finance database of art. 55, § 5 has evidential value for establishing the debts.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against recovery-code-art-53 p-8bce7cf4f3abf43d13f95723: art. 53, 5° defines the debts for arts. 54 to 59 and its last sentence excludes sums under a correctly observed payment plan and debts suspended in judicial reorganisation. Added evidence e4-e6, widened the condition to the 5° definition (incl. unpaid art. 54 amounts and assisted foreign tax claims), added the carve-out as the first exception and DEPENDS_ON lk-bf226084-6a40-4352-97fa-36af425ea03b (digest 793fb472…). The art. 55, § 5 database is already noted in limitations (separate record).",
+          "resolutionEvidence": ["p-8bce7cf4f3abf43d13f95723", "e4", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The condition rests on the defined term 'fiscale en niet-fiscale schulden' of recovery-code-art-53, 5°, whose second paragraph excludes sums under a correctly respected payment plan and debts suspended during judicial reorganisation, and art. 58 excludes a natural-person principal acting for purely private purposes. Neither is linked or mentioned, and the title says 'tax debts', narrower than 'fiscal and non-fiscal debts'. Separate records exist (lk-bf226084-6a40-4352-97fa-36af425ea03b for art. 53; lk-abd95904-7ee4-47cf-905d-4169aba39be0 for art. 58), so the rule is captured in the corpus; read alone this record could suggest withholding where the debt is under a respected payment plan.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add DEPENDS_ON/DEFINES to lk-bf226084 and EXCEPTION_TO from lk-abd95904 (or a limitation naming both carve-outs); change the title's 'tax debts' to 'fiscal and non-fiscal debts'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title now says 'fiscal and non-fiscal debts'; DEPENDS_ON lk-bf226084 added; the art. 58 private natural-person exclusion is stated as an exception with its own quote (e7, p-54dfe4105857b24085801843) and named in a limitation. No EXCEPTION_TO edge was added here, because that edge belongs on lk-abd95904 (unassigned).",
+          "resolutionEvidence": ["p-8bce7cf4f3abf43d13f95723", "p-54dfe4105857b24085801843"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Corrected in place: art. 53, 5° debt definition and payment-plan/reorganisation carve-out (DEPENDS_ON lk-bf226084), art. 58 private-principal exclusion, title widened; schemaVersion 1.2.0 for relationships; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}
