@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e5d5a94156680811e2ad2a2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-011-20261212"
+  },
+  "baseCommit": "e300e56432bd523a743966b8ba9924f344307209",
+  "startedAt": "2026-12-12T09:49:29Z",
+  "completedAt": "2026-12-12T09:49:29Z",
+  "assigned": [
+    "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-dada9d71-3d6f-44c4-b0d1-019f076c135e",
+      "inputSha256": "ca9fec7653e1ac42c60c069e1a13b2402c7d21205746ebd53cbcf078a27e4d7d",
+      "outputSha256": "41405c6454cd468ef5a75b3d5e37e3965be608b3e5117bc29bfd1600abe16dd8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Prior actor was an owner or operator inferred from guidance; implementing art. 9.4.1 instead designates the system owner or real-right holder with a rebuttable building-owner presumption.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added exact legal actor and presumption evidence; does not assign automatic contractor liability.",
+          "resolutionEvidence": [
+            "p-cb4d0d876dfbd7e6d42cfe18"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Missing operative exemption for a building with only one of the three named installations.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added the exemption with separate exact list-item quotations; distinguished delegated feasibility exceptions from an automatic exemption.",
+          "resolutionEvidence": [
+            "p-cb4d0d876dfbd7e6d42cfe18"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Nominal capacity not defined; connected generators and unrelated systems could be treated identically.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Added statutory connected-generator aggregation; ministerial calculation/technical details and historical version remain explicitly bounded.",
+          "resolutionEvidence": [
+            "p-cb4d0d876dfbd7e6d42cfe18"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0d44efd78f554f65197013ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb4d0d876dfbd7e6d42cfe18",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": [
+        "REG-4819b631-7f3c-4896-8dbc-69b6f477665c"
+      ],
+      "unreadSources": [
+        "Applicable ministerial technical and nominal-power calculation requirements not fully verified."
+      ],
+      "notes": "Existing main record corrected rather than importing PR #183 duplicate. Prior formal review cannot bind the changed digest; preserved in git history, prior second opinions retained. No self-review."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "EVIDENCE",
+      "command": "remote validate.propositions fr-c7c01f9c-634a-48a2-abcf-08ed2fd91062",
+      "result": "PASS",
+      "detail": "Exact evidence and schema passed on revised list quotations."
+    },
+    {
+      "kind": "GRAPH",
+      "command": "remote validate.propositions fr-c7c01f9c-634a-48a2-abcf-08ed2fd91062",
+      "result": "PASS",
+      "detail": "Per-record graph check passed; full corpus checks pending publication."
+    }
+  ],
+  "notes": "Targeted correction following PR #262. No new proposition or executable rule."
+}
