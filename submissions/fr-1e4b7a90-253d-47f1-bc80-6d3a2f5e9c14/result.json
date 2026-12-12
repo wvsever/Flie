@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a0e13aabf117cdbcb2626b76",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-005-20261212-b"
+  },
+  "baseCommit": "3cbec1b46f666d6cc25491e38005ab529f0b3e5c",
+  "startedAt": "2026-12-12T09:10:22Z",
+  "completedAt": "2026-12-12T09:10:24Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c",
+    "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d",
+    "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+    "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a2c83f71-e25a-4b13-8c40-8df9b31c000c",
+      "inputSha256": "6a37c7bacfadf2f02fc516fd04716a3a300acf11ead602b456449d7fc94754d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5(1) places the duty to ensure leak checking on operators and manufacturers; Article 5(3)-(4) distinguishes qualified natural persons who perform checks for listed equipment. The present action tells the operator/manufacturer to perform checks and does not bind the actor to the Article 5(1) wording. This may misassign a technician task to a legal person. The frequency is a minimum, not a prohibition on earlier checking.",
+          "proposedCorrection": "Add exact Article 5(1) evidence from p-6975987d39b50a9d12797e28; say ensure checks are carried out at least every 3 months or, where a leakage detection system is installed, at least every 6 months. Distinguish the applicable qualification requirements in Article 5(3)-(4); do not impose personal performance on the operator.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The cited Article 5 passage itself contains Article 5(5): paragraphs 1 and 6 do not apply until 12 March 2027 to operators (not manufacturers as a category) of mobile equipment listed in Article 5(3)(b)-(c). Article 5(7) also provides deemed compliance regimes. The empty exceptions array and generic limitation fail to surface a material timing/scope exclusion relevant to vans and construction machinery. Article 5(1) exempts certain labelled hermetically sealed equipment and switchgear.",
+          "proposedCorrection": "Add exact Article 5(5) and relevant 5(7) evidence from p-4ca3b8d70386e4cece29d0cb; make the Article 5(1)-(3) scope and exceptions explicit or link the operative trigger record, preserving the operator-only mobile transition. Negative scenario: an operator of qualifying construction-machine air conditioning under Article 5(3)(c) on 12 December 2026 does not yet have the Article 5(1)/(6) duty; a covered stationary heat pump may already have it. Do not equate deemed compliance with a general exemption from all rules.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The existing Article 5 trigger proposition lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e defines the prerequisite and contains the initial thresholds and some exceptions. These intervals should not be retrieved as independent blanket duties.",
+          "proposedCorrection": "Inspect and link the existing trigger as a DEPENDS_ON relationship under schema 1.2.0, with supporting evidence for the Article 5(1) reference; review the target's own incomplete switchgear and transitional conditions before relying on it. Keep the three separate numeric tiers; do not generate duplicates.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(1)-(2): actor, thresholds, listed exceptions and stationary scope"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(2)-(3): equipment classes and qualified checkers"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Article 5(4)-(7): exact tier, transition and deemed compliance"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(8): implementing measures"
+        },
+        {
+          "passageId": "p-17ce83cbc9f52e6225dd42b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 6: separate leakage detection duties; the longer interval is not permission to omit a required detector"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "unreadSources": [
+        "No exhaustive regional/national implementing measure or competent-authority practice review; the finding is limited to the binding EU text and archived context."
+      ],
+      "notes": "Non-blind review: prior conclusions for some P1-005 records had been seen before this package. The archived Dutch Article 5 and EUR-Lex 2024/573 Article 5 were compared. No legal applicability attestation or PASS. Preserve the correct 3/6-month intervals. The Article 6 mandatory detection system rules are separate; include a bounded reference, not a universal detector requirement."
+    },
+    {
+      "propositionId": "lk-b7a910cd-e25a-4b13-8c40-8df9b31c000d",
+      "inputSha256": "184611de15b528cf21f695e39d7904c5dc1f60efe9ad71019800a9a5eb5bf863",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 7(2)(b) retains a copy of the records under Article 7(1). Article 7(1) applies to operators of equipment required to be checked under Article 5(1), not every F-gas service. The title and actor are broad and the conditions array omits that explicit prerequisite, while the database exception is correctly recorded. The distinction affects whether a service event triggers this specific EU five-year retention duty.",
+          "proposedCorrection": "Add exact Article 7(1) introductory evidence from p-aedb66dee82941a2b87665ca; restrict actor/conditions to a service undertaking carrying out Article 7(1)(e) activities for operators of equipment requiring Article 5(1) leak checks. Retain the five-year minimum and competent-authority database exception. Negative scenario: this particular Article 7(2)(b) obligation does not follow solely from servicing equipment excluded from Article 5(1); check other retention obligations independently.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The existing equipment-register proposition lk-25e3b817-a39d-4c72-9b56-8e21d4f9a00f establishes what Article 7(1) records are. The servicing-copy duty depends on that distinct record and the Article 5 trigger.",
+          "proposedCorrection": "Review and link the register and trigger propositions using evidence-backed DEPENDS_ON relationships where appropriate; preserve the distinction between operator record keeping and service-provider copy retention.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aedb66dee82941a2b87665ca",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Article 7(1) scope, fields and database exception in paragraph 2"
+        },
+        {
+          "passageId": "p-b74e06c07974f48e5ea039e4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Article 7(2)(b) five-year copy retention and separate access-on-request provision"
+        },
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(1) trigger and exemptions"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Equipment categories"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(5) mobile transition and check frequencies"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "unreadSources": [
+        "Existence and applicability of a competent-authority database in each Belgian region have not been established; national and regional record obligations are separate and have not been exhaustively audited."
+      ],
+      "notes": "Non-blind review. Article 7(2)(b) five-year period and database exception are correct; correction is scope and graph only. The existing regional enforcement proposition lk-0344dcf5-87c4-4df9-9f93-2a8ce67143f2 notes a separate unresolved enforcement issue involving a repealed EU reference; this review does not resolve that conflict."
+    },
+    {
+      "propositionId": "lk-e4b2f6d1-e25a-4b13-8c40-8df9b31c000b",
+      "inputSha256": "a03ac82480a1c38d22ca92cc4c0206ddab0c78801accfaaec1290328f6b95c7b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5(1) places the duty to ensure leak checking on operators and manufacturers; Article 5(3)-(4) distinguishes qualified natural persons who perform checks for listed equipment. The present action tells the operator/manufacturer to perform checks and does not bind the actor to the Article 5(1) wording. This may misassign a technician task to a legal person. The frequency is a minimum, not a prohibition on earlier checking.",
+          "proposedCorrection": "Add exact Article 5(1) evidence from p-6975987d39b50a9d12797e28; say ensure checks are carried out at least every 6 months or, where a leakage detection system is installed, at least every 12 months. Distinguish the applicable qualification requirements in Article 5(3)-(4); do not impose personal performance on the operator.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The cited Article 5 passage itself contains Article 5(5): paragraphs 1 and 6 do not apply until 12 March 2027 to operators (not manufacturers as a category) of mobile equipment listed in Article 5(3)(b)-(c). Article 5(7) also provides deemed compliance regimes. The empty exceptions array and generic limitation fail to surface a material timing/scope exclusion relevant to vans and construction machinery. Article 5(1) exempts certain labelled hermetically sealed equipment and switchgear.",
+          "proposedCorrection": "Add exact Article 5(5) and relevant 5(7) evidence from p-4ca3b8d70386e4cece29d0cb; make the Article 5(1)-(3) scope and exceptions explicit or link the operative trigger record, preserving the operator-only mobile transition. Negative scenario: an operator of qualifying construction-machine air conditioning under Article 5(3)(c) on 12 December 2026 does not yet have the Article 5(1)/(6) duty; a covered stationary heat pump may already have it. Do not equate deemed compliance with a general exemption from all rules.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The existing Article 5 trigger proposition lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e defines the prerequisite and contains the initial thresholds and some exceptions. These intervals should not be retrieved as independent blanket duties.",
+          "proposedCorrection": "Inspect and link the existing trigger as a DEPENDS_ON relationship under schema 1.2.0, with supporting evidence for the Article 5(1) reference; review the target's own incomplete switchgear and transitional conditions before relying on it. Keep the three separate numeric tiers; do not generate duplicates.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(1)-(2): actor, thresholds, listed exceptions and stationary scope"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(2)-(3): equipment classes and qualified checkers"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Article 5(4)-(7): exact tier, transition and deemed compliance"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(8): implementing measures"
+        },
+        {
+          "passageId": "p-17ce83cbc9f52e6225dd42b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 6: separate leakage detection duties; the longer interval is not permission to omit a required detector"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "unreadSources": [
+        "No exhaustive regional/national implementing measure or competent-authority practice review; the finding is limited to the binding EU text and archived context."
+      ],
+      "notes": "Non-blind review: prior conclusions for some P1-005 records had been seen before this package. The archived Dutch Article 5 and EUR-Lex 2024/573 Article 5 were compared. No legal applicability attestation or PASS. Preserve the correct 6/12-month intervals. "
+    },
+    {
+      "propositionId": "lk-f811e9b0-e25a-4b13-8c40-8df9b31c000a",
+      "inputSha256": "aa5a7f1cccf643de4dfc1ed044928f40384520fe4c88796768ea6cb46f5b606d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 5(1) places the duty to ensure leak checking on operators and manufacturers; Article 5(3)-(4) distinguishes qualified natural persons who perform checks for listed equipment. The present action tells the operator/manufacturer to perform checks and does not bind the actor to the Article 5(1) wording. This may misassign a technician task to a legal person. ",
+          "proposedCorrection": "Add exact Article 5(1) evidence from p-6975987d39b50a9d12797e28; say ensure checks are carried out at least every 12 months or, where a leakage detection system is installed, at least every 24 months. Distinguish the applicable qualification requirements in Article 5(3)-(4); do not impose personal performance on the operator.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The cited Article 5 passage itself contains Article 5(5): paragraphs 1 and 6 do not apply until 12 March 2027 to operators (not manufacturers as a category) of mobile equipment listed in Article 5(3)(b)-(c). Article 5(7) also provides deemed compliance regimes. The empty exceptions array and generic limitation fail to surface a material timing/scope exclusion relevant to vans and construction machinery. Article 5(1) exempts certain labelled hermetically sealed equipment and switchgear.",
+          "proposedCorrection": "Add exact Article 5(5) and relevant 5(7) evidence from p-4ca3b8d70386e4cece29d0cb; make the Article 5(1)-(3) scope and exceptions explicit or link the operative trigger record, preserving the operator-only mobile transition. Negative scenario: an operator of qualifying construction-machine air conditioning under Article 5(3)(c) on 12 December 2026 does not yet have the Article 5(1)/(6) duty; a covered stationary heat pump may already have it. Do not equate deemed compliance with a general exemption from all rules.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The existing Article 5 trigger proposition lk-b271f4ad-a39d-4c72-9b56-8e21d4f9a00e defines the prerequisite and contains the initial thresholds and some exceptions. These intervals should not be retrieved as independent blanket duties.",
+          "proposedCorrection": "Inspect and link the existing trigger as a DEPENDS_ON relationship under schema 1.2.0, with supporting evidence for the Article 5(1) reference; review the target's own incomplete switchgear and transitional conditions before relying on it. Keep the three separate numeric tiers; do not generate duplicates.",
+          "evidenceIds": [
+            "e1",
+            "e2"
+          ],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6975987d39b50a9d12797e28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(1)-(2): actor, thresholds, listed exceptions and stationary scope"
+        },
+        {
+          "passageId": "p-d7c1328bc6c06cbbe632c931",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(2)-(3): equipment classes and qualified checkers"
+        },
+        {
+          "passageId": "p-4ca3b8d70386e4cece29d0cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Article 5(4)-(7): exact tier, transition and deemed compliance"
+        },
+        {
+          "passageId": "p-7cd27c8d5630b49354d15a64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 5(8): implementing measures"
+        },
+        {
+          "passageId": "p-17ce83cbc9f52e6225dd42b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Article 6: separate leakage detection duties; the longer interval is not permission to omit a required detector"
+        }
+      ],
+      "registerLinks": [
+        "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+      ],
+      "unreadSources": [
+        "No exhaustive regional/national implementing measure or competent-authority practice review; the finding is limited to the binding EU text and archived context."
+      ],
+      "notes": "Non-blind review: prior conclusions for some P1-005 records had been seen before this package. The archived Dutch Article 5 and EUR-Lex 2024/573 Article 5 were compared. No legal applicability attestation or PASS. Preserve the correct 12/24-month intervals. "
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.7,
+      "detail": "run by the remote factory executor at 3cbec1b46f666d6cc25491e38005ab529f0b3e5c"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.5,
+      "detail": "run by the remote factory executor at 3cbec1b46f666d6cc25491e38005ab529f0b3e5c"
+    }
+  ],
+  "notes": "Targeted P1-005 stabilization. Prior contextual reading began before claim; confirmed the pinned digests against the granted claim. Assessment not blind; no PASS, no independent pass attestation, no new propositions or executable rules. Current official EU text: https://eur-lex.europa.eu/eli/reg/2024/573/oj and consolidated text https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R0573-20240220. Review bundle and full context returned by run 48955876126; claim returned by run 48956070994."
+}
